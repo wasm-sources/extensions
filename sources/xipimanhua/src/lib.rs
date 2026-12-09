@@ -1,3 +1,4 @@
+mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -60,12 +61,13 @@ const GENRE_VALUES: &[(&str, &str)] = &[
 pub struct Xipimanhua {
     info: SourceInfo,
     net: Net,
+    now: Clock,
     line: Mutex<String>,
 }
 
 impl Xipimanhua {
     #[must_use]
-    pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
+    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
         Self {
             info: SourceInfo {
                 id: SOURCE_ID,
@@ -78,6 +80,7 @@ impl Xipimanhua {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            now,
             line: Mutex::new(LINE_1.to_owned()),
         }
     }
@@ -97,7 +100,7 @@ impl Xipimanhua {
             .map_err(|error| SourceError::Other(error.to_string()))?;
         let data = envelope.data.ok_or_else(|| {
             SourceError::Other(format!(
-                "API error: {}",
+                "API 錯誤：{}",
                 envelope.message.unwrap_or_default()
             ))
         })?;
@@ -124,6 +127,9 @@ impl Xipimanhua {
             pairs.append_pair("sort", sort);
             pairs.append_pair("page", &page.to_string());
             pairs.append_pair("per_page", "18");
+            if sort != "popular" {
+                pairs.append_pair("_", &(self.now)().to_string());
+            }
         }
         let data: MangaListDto = self.get_json(url.to_string()).await?;
         Ok(MangasPage {
@@ -143,7 +149,12 @@ impl Xipimanhua {
         Ok(manga)
     }
 
-    async fn chapter_page(&self, mid: &str, page: i32) -> Result<ChapterListDto, SourceError> {
+    async fn chapter_page(
+        &self,
+        mid: &str,
+        page: i32,
+        cache_buster: &str,
+    ) -> Result<ChapterListDto, SourceError> {
         let mut url = Url::parse(&format!("{API_URL}/v1/manga/chapters"))
             .map_err(|error| SourceError::Other(error.to_string()))?;
         {
@@ -152,15 +163,17 @@ impl Xipimanhua {
             pairs.append_pair("page", &page.to_string());
             pairs.append_pair("per_page", "50");
             pairs.append_pair("order", "desc");
+            pairs.append_pair("_", cache_buster);
         }
         self.get_json(url.to_string()).await
     }
 
     async fn chapter_list(&self, mid: &str) -> Result<Vec<SChapter>, SourceError> {
-        let first = self.chapter_page(mid, 1).await?;
+        let cache_buster = (self.now)().to_string();
+        let first = self.chapter_page(mid, 1, &cache_buster).await?;
         let mut chapters: Vec<SChapter> = first.items.iter().map(ChapterDto::to_schapter).collect();
         for page in 2..=first.total_pages {
-            let next = self.chapter_page(mid, page).await?;
+            let next = self.chapter_page(mid, page, &cache_buster).await?;
             chapters.extend(next.items.iter().map(ChapterDto::to_schapter));
         }
         Ok(chapters)
@@ -254,6 +267,10 @@ struct MangaDto {
     #[serde(default)]
     genres: Vec<NameDto>,
     #[serde(default)]
+    tags: Vec<NameDto>,
+    #[serde(default)]
+    alt_titles: Vec<String>,
+    #[serde(default)]
     status: Option<String>,
     #[serde(rename = "vertical_image_url", default)]
     cover: Option<String>,
@@ -261,21 +278,38 @@ struct MangaDto {
 
 impl MangaDto {
     fn to_smanga(&self) -> SManga {
-        let names = |list: &[NameDto]| {
-            list.iter()
-                .map(|name| name.name.trim().to_owned())
-                .collect::<Vec<_>>()
-                .join(", ")
-        };
-        let author = names(&self.authors);
-        let mut genres = self.categories.clone();
-        genres.extend(self.genres.iter().map(|name| NameDto {
-            name: name.name.clone(),
-        }));
-        let genre = names(&genres);
+        let title = self.title.trim();
+        let author = self
+            .authors
+            .iter()
+            .map(|name| name.name.trim())
+            .collect::<Vec<_>>()
+            .join(", ");
+        let mut distinct_genres: Vec<&str> = Vec::new();
+        for name in self
+            .categories
+            .iter()
+            .chain(self.genres.iter())
+            .chain(self.tags.iter())
+            .map(|item| item.name.trim())
+        {
+            if !distinct_genres.contains(&name) {
+                distinct_genres.push(name);
+            }
+        }
+        let genre = distinct_genres.join(", ");
+        let filtered_alts: Vec<String> = self
+            .alt_titles
+            .iter()
+            .filter(|alt| alt.trim() != title)
+            .cloned()
+            .collect();
+        let mut description = markdown::MarkdownDescription::default();
+        description.description(self.description.as_deref());
+        description.alt_titles(&filtered_alts, "別名");
         SManga {
-            title: Some(self.title.trim().to_owned()),
-            description: self.description.clone(),
+            title: Some(title.to_owned()),
+            description: description.build(),
             author: (!author.is_empty()).then_some(author),
             genre: (!genre.is_empty()).then_some(genre),
             status: match self.status.as_deref() {
@@ -710,5 +744,43 @@ mod tests {
         assert!(parsed > 0);
         assert_eq!(parse_instant(None), 0);
         assert_eq!(parse_instant(Some("nope")), 0);
+    }
+
+    #[test]
+    fn manga_details_include_tags_and_alt_titles() {
+        let dto = MangaDto {
+            title: " 主標題 ".to_owned(),
+            description: Some("故事簡介".to_owned()),
+            authors: vec![NameDto {
+                name: "作者".to_owned(),
+            }],
+            categories: vec![NameDto {
+                name: "韓漫".to_owned(),
+            }],
+            genres: vec![NameDto {
+                name: "劇情".to_owned(),
+            }],
+            tags: vec![
+                NameDto {
+                    name: "劇情".to_owned(),
+                },
+                NameDto {
+                    name: "熱血".to_owned(),
+                },
+            ],
+            alt_titles: vec![
+                "主標題".to_owned(),
+                "別名一".to_owned(),
+                "別名二".to_owned(),
+            ],
+            status: Some("ongoing".to_owned()),
+            cover: Some("/cover.jpg".to_owned()),
+        };
+        let manga = dto.to_smanga();
+        assert_eq!(manga.genre.as_deref(), Some("韓漫, 劇情, 熱血"));
+        assert_eq!(
+            manga.description.as_deref(),
+            Some("故事簡介\n\n**別名:**\n- 別名一\n- 別名二")
+        );
     }
 }

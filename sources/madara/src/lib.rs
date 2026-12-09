@@ -134,6 +134,14 @@ impl Madara {
                 },
             );
         }
+        if self.site.has(Quirk::ClassicViewCookie)
+            && url(&request.url)
+                .ok()
+                .zip(self.base().ok())
+                .is_some_and(|(url, base)| url.host_str() == base.host_str())
+        {
+            request = request.header("Cookie", "mtp_view=classic");
+        }
         if self.site.has(Quirk::SmallerProxyImage) {
             request = request.header("Accept", "image/webp,*/*");
         }
@@ -155,6 +163,92 @@ impl Madara {
             }
         }
         Ok(response)
+    }
+
+    async fn fetch_chapter_response(&self, chapter_url: &str) -> Result<Response, SourceError> {
+        let response = if self.site.quirks.contains(&Quirk::PostVerifiedChapter) {
+            let mut form = Form::new();
+            form.add("verified", "1");
+            self.send(
+                Request::post(chapter_url, form.0.into_bytes())
+                    .header("Content-Type", "application/x-www-form-urlencoded"),
+            )
+            .await?
+            .success()?
+        } else if self.site.has(Quirk::MhclMathUnlock) {
+            self.fetch_mhcl_unlocked(chapter_url).await?
+        } else {
+            self.send(Request::get(chapter_url)).await?.success()?
+        };
+        if self.site.has(Quirk::ProgressiveReaderFallback) {
+            return self
+                .resolve_progressive_fallback(chapter_url, response)
+                .await;
+        }
+        Ok(response)
+    }
+
+    async fn fetch_mhcl_unlocked(&self, chapter_url: &str) -> Result<Response, SourceError> {
+        let response = self.send(Request::get(chapter_url)).await?;
+        let unlock_form = {
+            let doc = self.document(&response)?;
+            extract_mhcl_form(&doc)
+        };
+        let Some(form) = unlock_form else {
+            return response.success();
+        };
+        self.send(
+            Request::post(chapter_url, form.0.into_bytes())
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .header("Referer", chapter_url),
+        )
+        .await?
+        .success()
+    }
+
+    async fn resolve_progressive_fallback(
+        &self,
+        chapter_url: &str,
+        response: Response,
+    ) -> Result<Response, SourceError> {
+        let fallback_req = {
+            let doc = self.document(&response)?;
+            extract_progressive_fallback(&doc)?
+        };
+        let Some((endpoint, body)) = fallback_req else {
+            return Ok(response);
+        };
+        let target_endpoint = self.on_site_url(&endpoint)?;
+        let fallback_resp = self
+            .send(
+                Request::post(target_endpoint.to_string(), body)
+                    .header("Content-Type", "application/json; charset=utf-8")
+                    .header("Referer", chapter_url)
+                    .header("X-Requested-With", "XMLHttpRequest"),
+            )
+            .await?
+            .success()?;
+        let parsed: serde_json::Value = serde_json::from_str(&fallback_resp.text())
+            .map_err(|err| error(format!("invalid fallback json: {err}")))?;
+        let next_url = parsed
+            .get("url")
+            .and_then(serde_json::Value::as_str)
+            .ok_or_else(|| error("missing fallback url"))?;
+        let target = self.on_site_url(next_url)?;
+        self.send(Request::get(target.to_string()).header("Referer", chapter_url))
+            .await?
+            .success()
+    }
+
+    fn on_site_url(&self, raw: &str) -> Result<Url, SourceError> {
+        let site = self.base()?;
+        let target = site
+            .join(raw)
+            .map_err(|err| error(format!("invalid fallback url {raw}: {err}")))?;
+        let mut out = site;
+        out.set_path(target.path());
+        out.set_query(target.query());
+        Ok(out)
     }
 
     fn wait_for_slot(&self, request_url: &str) {
@@ -776,18 +870,7 @@ impl Source for Madara {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         self.refresh_base().await;
         let chapter_url = self.chapter_url(chapter)?;
-        let response = if self.site.quirks.contains(&Quirk::PostVerifiedChapter) {
-            let mut form = Form::new();
-            form.add("verified", "1");
-            self.send(
-                Request::post(&chapter_url, form.0.into_bytes())
-                    .header("Content-Type", "application/x-www-form-urlencoded"),
-            )
-            .await?
-            .success()?
-        } else {
-            self.send(Request::get(&chapter_url)).await?.success()?
-        };
+        let response = self.fetch_chapter_response(&chapter_url).await?;
         if self.site.has(Quirk::DriveReader) {
             let files = {
                 let doc = self.document(&response)?;
@@ -922,6 +1005,56 @@ fn form_escape(out: &mut String, input: &str) {
             let _ = write!(out, "%{byte:02X}");
         }
     }
+}
+
+fn extract_mhcl_form(doc: &Document) -> Option<Form> {
+    let form_el = doc.first(".mhcl-lock-box form")?;
+    let desc = doc
+        .first(".mhcl-lock-description")?
+        .text()
+        .collect::<String>();
+    let re = regex::Regex::new(r"(\d+)\s*\+\s*(\d+)").ok()?;
+    let caps = re.captures(&desc)?;
+    let a: i64 = caps.get(1)?.as_str().parse().ok()?;
+    let b: i64 = caps.get(2)?.as_str().parse().ok()?;
+    let mut form = Form::new();
+    if let Ok(sel) = scraper::Selector::parse("input[type=hidden]") {
+        for input in form_el.select(&sel) {
+            if let Some(name) = input.attr("name") {
+                form.add(name, input.attr("value").unwrap_or_default());
+            }
+        }
+    }
+    form.add("mhcl_password", (a + b).to_string());
+    Some(form)
+}
+
+fn extract_progressive_fallback(doc: &Document) -> Result<Option<(String, Vec<u8>)>, SourceError> {
+    let Some(reader) = doc.first("[data-reader-progressive]") else {
+        return Ok(None);
+    };
+    let chapter_id: i64 = reader
+        .attr("data-fallback-chapter-id")
+        .unwrap_or_default()
+        .parse()
+        .map_err(|err| error(format!("invalid data-fallback-chapter-id: {err}")))?;
+    let generation = reader.attr("data-generation").unwrap_or_default();
+    let grant = reader.attr("data-fallback-grant").unwrap_or_default();
+    let endpoint = reader
+        .attr("data-fallback-endpoint")
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| error("missing data-fallback-endpoint"))?
+        .to_owned();
+    let payload = serde_json::json!({
+        "schema": "manga-reader-fallback/v1",
+        "chapterId": chapter_id,
+        "generation": generation,
+        "grant": grant,
+        "reason": "reader_fallback",
+    });
+    let body = serde_json::to_vec(&payload)
+        .map_err(|err| error(format!("failed to encode fallback payload: {err}")))?;
+    Ok(Some((endpoint, body)))
 }
 
 #[cfg(test)]

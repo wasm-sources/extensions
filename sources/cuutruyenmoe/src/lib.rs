@@ -1,7 +1,8 @@
+mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use chrono::{FixedOffset, NaiveDateTime, TimeZone};
@@ -12,8 +13,12 @@ use ext_common::api::{
 use ext_common::{Net, Request, Response};
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
 use tokio::sync::mpsc::Sender;
 use url::Url;
+
+use crate::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -24,9 +29,12 @@ const PREF_PASSWORD: &str = "website_password";
 const DEFAULT_PASSWORD: &str = "5";
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 const VIETNAM_OFFSET_SECONDS: i32 = 7 * 3600;
+const WRONG_PASSWORD_MESSAGE: &str = "Sai mật khẩu truy cập website, hãy kiểm tra trong cài đặt";
 
 static BACKGROUND_IMAGE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"background-image:\s*url\(['"]?(.*?)['"]?\)"#).ok());
+static LIVEWIRE_TOKEN_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"livewire_token\s*=\s*'([^']+)'").ok());
 
 const SORTS: &[(&str, &str)] = &[
     ("Mới cập nhật", "-updated_at"),
@@ -37,22 +45,35 @@ const SORTS: &[(&str, &str)] = &[
     ("Z-A", "-name"),
 ];
 
-const STATUSES: &[(&str, &str)] = &[
-    ("Tất cả", "2,1"),
-    ("Đang tiến hành", "2"),
-    ("Đã hoàn thành", "1"),
-];
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct LivewireComponent {
+    fingerprint: Map<String, Value>,
+    server_memo: Map<String, Value>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct LivewireMessage<'a> {
+    fingerprint: &'a Map<String, Value>,
+    server_memo: &'a Map<String, Value>,
+    updates: Vec<LivewireUpdate>,
+}
+
+#[derive(Serialize)]
+struct LivewireUpdate {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    payload: Value,
+}
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-fn jsoup_text(element: ElementRef<'_>) -> String {
-    element
-        .text()
-        .collect::<String>()
-        .chars()
+fn normalize_text(raw: &str) -> String {
+    raw.chars()
         .map(|character| match character {
             '\u{200b}' | '\u{200c}' | '\u{200d}' | '\u{feff}' => ' ',
             other => other,
@@ -61,6 +82,18 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+fn jsoup_text(element: ElementRef<'_>) -> String {
+    normalize_text(&element.text().collect::<String>())
+}
+
+fn own_text(element: ElementRef<'_>) -> String {
+    let raw: String = element
+        .children()
+        .filter_map(|child| child.value().as_text().map(|text| text.text.as_ref()))
+        .collect();
+    normalize_text(&raw)
 }
 
 fn resolve_url(base: &Url, raw: &str) -> String {
@@ -91,13 +124,6 @@ fn background_image(element: ElementRef<'_>) -> Option<String> {
         .map(|url| url.as_str().to_owned())
 }
 
-fn image_url(element: ElementRef<'_>, base: &Url) -> Option<String> {
-    ["src", "data-src", "data-original", "data-lazy-src"]
-        .into_iter()
-        .map(|attribute| abs_attr(base, element, attribute))
-        .find(|url| !url.is_empty())
-}
-
 fn parse_date(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
@@ -115,9 +141,61 @@ fn document_base(response: &Response) -> Result<Url, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid url {}: {error}", response.url)))
 }
 
-fn parse_manga_page(response: &Response) -> Result<MangasPage, SourceError> {
-    let base = document_base(response)?;
-    let document = Html::parse_document(&response.text());
+fn find_password_gate(document: &Html) -> Option<LivewireComponent> {
+    let gate_selector = Selector::parse(r#"[wire\:initial-data*="enter-secret"]"#).ok()?;
+    let raw = document
+        .select(&gate_selector)
+        .next()?
+        .attr("wire:initial-data")?;
+    serde_json::from_str(raw).ok()
+}
+
+fn extract_livewire_token(document: &Html) -> Option<String> {
+    let script_selector = Selector::parse("script").ok()?;
+    let regex = LIVEWIRE_TOKEN_RE.as_ref()?;
+    for script in document.select(&script_selector) {
+        let data: String = script.text().collect();
+        if let Some(token) = regex
+            .captures(&data)
+            .and_then(|captures| captures.get(1))
+            .map(|matched| matched.as_str().to_owned())
+        {
+            return Some(token);
+        }
+    }
+    None
+}
+
+fn info_row<'a>(document: &'a Html, label: &str) -> Option<ElementRef<'a>> {
+    let div_selector = Selector::parse("div").ok()?;
+    let needle = label.to_lowercase();
+    document.select(&div_selector).find(|div| {
+        div.children().filter_map(ElementRef::wrap).any(|child| {
+            let value = child.value();
+            value.name() == "span"
+                && value.classes().any(|class| class == "font-semibold")
+                && own_text(child).to_lowercase().contains(&needle)
+        })
+    })
+}
+
+fn join_links_text(row: ElementRef<'_>) -> Option<String> {
+    let link_selector = Selector::parse("a").ok()?;
+    let items: Vec<String> = row.select(&link_selector).map(jsoup_text).collect();
+    (!items.is_empty()).then(|| items.join(", "))
+}
+
+fn row_plain_span(row: ElementRef<'_>) -> Option<String> {
+    row.children()
+        .filter_map(ElementRef::wrap)
+        .find(|child| {
+            let value = child.value();
+            value.name() == "span" && !value.classes().any(|class| class == "font-semibold")
+        })
+        .map(jsoup_text)
+}
+
+fn parse_manga_page(document: &Html, base: &Url, page: i32) -> Result<MangasPage, SourceError> {
     let item = selector("div.manga-vertical")?;
     let link = selector("div.p-2 a")?;
     let cover = selector("div.cover")?;
@@ -128,21 +206,13 @@ fn parse_manga_page(response: &Response) -> Result<MangasPage, SourceError> {
             .next()
             .ok_or_else(|| SourceError::Other("Manga linki bulunamadı".to_owned()))?;
         mangas.push(SManga {
-            url: without_domain(&abs_attr(&base, link_element, "href")),
+            url: without_domain(&abs_attr(base, link_element, "href")),
             title: Some(jsoup_text(link_element)),
             thumbnail_url: element.select(&cover).next().and_then(background_image),
             ..SManga::default()
         });
     }
-    let current_page = Url::parse(&response.url)
-        .ok()
-        .and_then(|url| {
-            url.query_pairs()
-                .find(|(key, _)| key == "page")
-                .and_then(|(_, value)| value.parse::<i32>().ok())
-        })
-        .unwrap_or(1);
-    let next_marker = format!("page={}", current_page + 1);
+    let next_marker = format!("page={}", page + 1);
     let next = selector(&format!(r#"a[href*="{next_marker}"]"#))?;
     Ok(MangasPage {
         mangas,
@@ -150,60 +220,43 @@ fn parse_manga_page(response: &Response) -> Result<MangasPage, SourceError> {
     })
 }
 
-fn parse_details(document: &Html, manga: &SManga) -> Result<SManga, SourceError> {
+fn parse_details(document: &Html, url: &str) -> Result<SManga, SourceError> {
     let title = document
         .select(&selector("span.grow.text-lg")?)
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("Manga başlığı bulunamadı".to_owned()))?;
-    let mut updated = SManga {
-        url: manga.url.clone(),
-        title: Some(title),
-        author: document
-            .select(&selector(r#"a[href*="/tac-gia/"]"#)?)
-            .next()
-            .map(jsoup_text),
-        genre: Some(
-            document
-                .select(&selector(
-                    r#"div.mt-2.flex.flex-wrap.gap-1 a[href*="/the-loai/"]"#,
-                )?)
-                .map(jsoup_text)
-                .collect::<Vec<_>>()
-                .join(", "),
-        ),
-        thumbnail_url: document
-            .select(&selector("div.cover-frame div.cover, div.cover-frame")?)
-            .next()
-            .and_then(background_image),
-        ..SManga::default()
-    };
-    let plot_selector = selector("div.mg-plot")?;
-    let paragraph_selector = selector("p")?;
-    let paragraphs: Vec<String> =
-        document
-            .select(&plot_selector)
-            .next()
-            .map_or_else(Vec::new, |plot| {
-                plot.select(&paragraph_selector)
-                    .skip(1)
-                    .map(jsoup_text)
-                    .collect()
-            });
-    let description = paragraphs.join("\n").trim().to_owned();
-    updated.description = Some(description).filter(|text| !text.is_empty());
-    let status = document
-        .select(&selector(
-            r#"a[href*="filter[status]"] span, a[href*="filter%5Bstatus%5D"] span"#,
-        )?)
+    let author = info_row(document, "Tác giả:").and_then(join_links_text);
+    let genre = info_row(document, "Thể loại:").and_then(join_links_text);
+    let thumbnail_url = document
+        .select(&selector("div.cover-frame div.cover, div.cover-frame")?)
         .next()
-        .map(jsoup_text);
-    updated.status = match status {
-        Some(text) if text.contains("Đã hoàn thành") => 2,
-        Some(text) if text.contains("Đang tiến hành") => 1,
+        .and_then(background_image);
+    let mut description = MarkdownDescription::default();
+    description.description_element(document.select(&selector("div.mg-plot")?).next(), true);
+    let alt_name = info_row(document, "Tên khác:").and_then(row_plain_span);
+    description.field("Tên khác", alt_name.as_deref());
+    let group = info_row(document, "Nhóm dịch:").and_then(join_links_text);
+    description.field("Nhóm dịch", group.as_deref());
+    let status_text = info_row(document, "Tình trạng:").and_then(|row| {
+        let link_selector = Selector::parse("a").ok()?;
+        row.select(&link_selector).next().map(jsoup_text)
+    });
+    let status = match status_text.as_deref() {
+        Some("Đã hoàn thành") => 2,
+        Some("Đang tiến hành") => 1,
         _ => 0,
     };
-    Ok(updated)
+    Ok(SManga {
+        url: url.to_owned(),
+        title: Some(title),
+        author,
+        genre,
+        thumbnail_url,
+        description: description.build(),
+        status,
+        ..SManga::default()
+    })
 }
 
 fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
@@ -236,9 +289,20 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
+fn listing_url(sort: &str, page: i32) -> Result<String, SourceError> {
+    let mut url = Url::parse(&format!("{BASE_URL}/tim-kiem"))
+        .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
+    url.query_pairs_mut()
+        .append_pair("sort", sort)
+        .append_pair("filter[status]", "2,1")
+        .append_pair("page", &page.to_string());
+    Ok(url.into())
+}
+
 pub struct Cuutruyenmoe {
     info: SourceInfo,
     net: Net,
+    password: Mutex<String>,
 }
 
 impl Cuutruyenmoe {
@@ -256,6 +320,7 @@ impl Cuutruyenmoe {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            password: Mutex::new(DEFAULT_PASSWORD.to_owned()),
         }
     }
 
@@ -267,6 +332,12 @@ impl Cuutruyenmoe {
         format!("{BASE_URL}{}", chapter.url)
     }
 
+    fn current_password(&self) -> String {
+        self.password
+            .lock()
+            .map_or_else(|_| DEFAULT_PASSWORD.to_owned(), |guard| guard.clone())
+    }
+
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self
             .net
@@ -276,24 +347,87 @@ impl Cuutruyenmoe {
             .into_fetched())
     }
 
-    async fn get_document(&self, url: &str) -> Result<Html, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        Ok(Html::parse_document(&response.text()))
+    async fn submit_password(
+        &self,
+        gate: &LivewireComponent,
+        csrf_token: String,
+        page_url: &str,
+    ) -> Result<(), SourceError> {
+        let configured = self.current_password();
+        let password = if configured.is_empty() {
+            DEFAULT_PASSWORD.to_owned()
+        } else {
+            configured
+        };
+        let message = LivewireMessage {
+            fingerprint: &gate.fingerprint,
+            server_memo: &gate.server_memo,
+            updates: vec![
+                LivewireUpdate {
+                    kind: "syncInput",
+                    payload: serde_json::json!({
+                        "id": "s1",
+                        "name": "password",
+                        "value": password,
+                    }),
+                },
+                LivewireUpdate {
+                    kind: "callMethod",
+                    payload: serde_json::json!({
+                        "id": "c1",
+                        "method": "submit",
+                        "params": [],
+                    }),
+                },
+            ],
+        };
+        let body = serde_json::to_vec(&message)
+            .map_err(|error| SourceError::Other(format!("json: {error}")))?;
+        let request = Request::post(format!("{BASE_URL}/livewire/message/enter-secret"), body)
+            .header("Content-Type", "application/json")
+            .header("X-CSRF-TOKEN", csrf_token)
+            .header("X-Livewire", "true")
+            .header("Accept", "text/html, application/xhtml+xml")
+            .header("Referer", page_url)
+            .header("Origin", BASE_URL);
+        self.net.send(request).await?.success()?;
+        Ok(())
     }
 
-    async fn listing(&self, url: String) -> Result<MangasPage, SourceError> {
+    async fn get_document(&self, url: &str) -> Result<(Html, Url), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
-        parse_manga_page(&response)
+        let gate_info = {
+            let document = Html::parse_document(&response.text());
+            find_password_gate(&document).map(|gate| {
+                let token = extract_livewire_token(&document);
+                (gate, token)
+            })
+        };
+        let Some((gate, token)) = gate_info else {
+            return Ok((
+                Html::parse_document(&response.text()),
+                document_base(&response)?,
+            ));
+        };
+        let csrf_token =
+            token.ok_or_else(|| SourceError::Other("Gate: CSRF token not found".to_owned()))?;
+        self.submit_password(&gate, csrf_token, url).await?;
+        let retry = self.net.send(Request::get(url)).await?.success()?;
+        let retry_doc = Html::parse_document(&retry.text());
+        if find_password_gate(&retry_doc).is_some() {
+            return Err(SourceError::Other(WRONG_PASSWORD_MESSAGE.to_owned()));
+        }
+        Ok((retry_doc, document_base(&retry)?))
     }
 
-    fn build_preferences() -> Vec<Preference> {
+    fn build_preferences(&self) -> Vec<Preference> {
         vec![Preference::EditTextPreference {
             key: Some(PREF_PASSWORD.to_owned()),
             title: Some("Mật khẩu truy cập website".to_owned()),
             summary: Some(format!("Mặc định: {DEFAULT_PASSWORD}")),
             visible: true,
             enabled: true,
-            current_value: Some(DEFAULT_PASSWORD.to_owned()),
+            current_value: Some(self.current_password()),
             default: Some(DEFAULT_PASSWORD.to_owned()),
             dialog_title: None,
             dialog_message: None,
@@ -315,14 +449,6 @@ impl Source for Cuutruyenmoe {
                 values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
                 default: 0,
             },
-            Filter::Select {
-                name: "Trạng thái".to_owned(),
-                values: STATUSES
-                    .iter()
-                    .map(|(label, _)| (*label).to_owned())
-                    .collect(),
-                default: 0,
-            },
             Filter::Separator {
                 name: String::new(),
             },
@@ -333,29 +459,33 @@ impl Source for Cuutruyenmoe {
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        Ok(Self::build_preferences())
+        Ok(self.build_preferences())
     }
 
     async fn set_preference(
         &self,
-        _position: usize,
-        _value: PrefValue,
+        position: usize,
+        value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        Ok(Self::build_preferences())
+        if position == 0
+            && let PrefValue::Text(text) = value
+            && let Ok(mut guard) = self.password.lock()
+        {
+            *guard = text;
+        }
+        Ok(self.build_preferences())
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.listing(format!(
-            "{BASE_URL}/tim-kiem?sort=-views&filter[status]=2,1&page={page}"
-        ))
-        .await
+        let url = listing_url("-views", page)?;
+        let (document, base) = self.get_document(&url).await?;
+        parse_manga_page(&document, &base, page)
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.listing(format!(
-            "{BASE_URL}/tim-kiem?sort=-updated_at&filter[status]=2,1&page={page}"
-        ))
-        .await
+        let url = listing_url("-updated_at", page)?;
+        let (document, base) = self.get_document(&url).await?;
+        parse_manga_page(&document, &base, page)
     }
 
     async fn search(
@@ -373,34 +503,18 @@ impl Source for Cuutruyenmoe {
         let sort = SORTS
             .get(sort_index)
             .map_or(SORTS[0].1, |(_, value)| *value);
-        let status_index = filters
-            .iter()
-            .find(|change| change.position == 1)
-            .and_then(|change| change.select_state)
-            .and_then(|value| usize::try_from(value).ok())
-            .unwrap_or(0);
-        let status = STATUSES
-            .get(status_index)
-            .map_or(STATUSES[0].1, |(_, value)| *value);
         let mut url = Url::parse(&format!("{BASE_URL}/tim-kiem"))
             .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
         {
             let mut pairs = url.query_pairs_mut();
             pairs.append_pair("sort", sort);
-            if !status.is_empty() {
-                pairs.append_pair("filter[status]", status);
-            }
             if !query.is_empty() {
                 pairs.append_pair("keyword", query);
             }
             pairs.append_pair("page", &page.to_string());
         }
-        let response = self
-            .net
-            .send(Request::get(url.to_string()))
-            .await?
-            .success()?;
-        parse_manga_page(&response)
+        let (document, base) = self.get_document(url.as_str()).await?;
+        parse_manga_page(&document, &base, page)
     }
 
     async fn manga_update(
@@ -410,8 +524,8 @@ impl Source for Cuutruyenmoe {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let document = self.get_document(&Self::manga_url(&manga)).await?;
-        let mut updated = parse_details(&document, &manga)?;
+        let (document, _) = self.get_document(&Self::manga_url(&manga)).await?;
+        let mut updated = parse_details(&document, &manga.url)?;
         updated.initialized = true;
         Ok(MangaUpdate {
             manga: updated,
@@ -434,27 +548,14 @@ impl Source for Cuutruyenmoe {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let response = self
-            .net
-            .send(Request::get(Self::chapter_url(chapter)))
-            .await?
-            .success()?;
-        let base = document_base(&response)?;
-        let document = Html::parse_document(&response.text());
-        let images: Vec<String> = document
+        let (document, base) = self.get_document(&Self::chapter_url(chapter)).await?;
+        Ok(document
             .select(&selector("div.text-center > img.max-w-full")?)
-            .filter_map(|image| image_url(image, &base))
-            .collect();
-        if images.is_empty() {
-            return Err(SourceError::Other("Could not find image data".to_owned()));
-        }
-        Ok(images
-            .into_iter()
             .enumerate()
-            .map(|(index, image_url)| Page {
+            .map(|(index, image)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(image_url),
+                image_url: Some(abs_attr(&base, image, "src")),
             })
             .collect())
     }
@@ -516,5 +617,44 @@ mod tests {
             "/truyen/higanjima"
         );
         assert_eq!(without_domain("/truyen/higanjima"), "/truyen/higanjima");
+    }
+
+    #[test]
+    fn detects_password_gate_and_livewire_token() {
+        let html = r#"
+            <div wire:initial-data="{&quot;fingerprint&quot;:{&quot;name&quot;:&quot;enter-secret&quot;},&quot;serverMemo&quot;:{&quot;checksum&quot;:&quot;abc&quot;}}"></div>
+            <script>window.livewire_token = 'tok123';</script>
+        "#;
+        let doc = Html::parse_document(html);
+        let gate = find_password_gate(&doc).expect("gate");
+        assert_eq!(
+            gate.fingerprint.get("name").and_then(Value::as_str),
+            Some("enter-secret")
+        );
+        assert_eq!(extract_livewire_token(&doc).as_deref(), Some("tok123"));
+    }
+
+    #[test]
+    fn parses_info_rows_and_markdown_description() {
+        let html = r#"
+            <span class="grow text-lg">Test Manga</span>
+            <div><span class="font-semibold">Tác giả:</span> <a href="/tac-gia/1">Author A</a>, <a href="/tac-gia/2">Author B</a></div>
+            <div><span class="font-semibold">Thể loại:</span> <a href="/the-loai/1">Action</a> <a href="/the-loai/2">Drama</a></div>
+            <div><span class="font-semibold">Tên khác:</span> <span>Alt Title</span></div>
+            <div><span class="font-semibold">Nhóm dịch:</span> <a href="/nhom/1">Group One</a></div>
+            <div><span class="font-semibold">Tình trạng:</span> <a href="/tim-kiem">Đang tiến hành</a></div>
+            <div class="mg-plot"><p class="font-semibold">Giới thiệu</p><p>First line.</p><p>Second *line*.</p></div>
+        "#;
+        let doc = Html::parse_document(html);
+        let manga = parse_details(&doc, "/truyen/test").expect("details");
+        assert_eq!(manga.author.as_deref(), Some("Author A, Author B"));
+        assert_eq!(manga.genre.as_deref(), Some("Action, Drama"));
+        assert_eq!(manga.status, 1);
+        assert_eq!(
+            manga.description.as_deref(),
+            Some(
+                "First line.\n\nSecond \\*line\\*.\n\n**Tên khác:** Alt Title · **Nhóm dịch:** Group One"
+            )
+        );
     }
 }

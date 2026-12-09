@@ -64,6 +64,8 @@ pub struct SeriesBook {
     pub title: Option<String>,
     #[serde(rename = "issue_number")]
     pub issue_number: Option<String>,
+    #[serde(rename = "print_release")]
+    pub print_release: Option<String>,
     #[serde(rename = "publish_date")]
     pub publish_date: Option<String>,
     #[serde(rename = "release_date")]
@@ -72,6 +74,46 @@ pub struct SeriesBook {
     pub authors: Vec<Creator>,
     #[serde(default)]
     pub pencillers: Vec<Creator>,
+    #[serde(default, rename = "exclusive_to_plans")]
+    pub exclusive_to_plans: Vec<String>,
+    #[serde(default, rename = "program_schedule")]
+    pub program_schedule: Vec<Schedule>,
+}
+
+#[derive(Deserialize)]
+pub struct Book {
+    #[serde(rename = "series_uuid")]
+    pub series_uuid: String,
+}
+
+#[derive(Deserialize)]
+pub struct Claims {
+    pub data: ClaimsData,
+}
+
+#[derive(Deserialize)]
+pub struct ClaimsData {
+    #[serde(rename = "urn:df:clm:premium")]
+    pub premium: PremiumClaim,
+}
+
+#[derive(Deserialize)]
+pub struct PremiumClaim {
+    pub plan: Option<String>,
+    #[serde(rename = "user_type")]
+    pub user_type: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct Schedule {
+    #[serde(rename = "start_time")]
+    pub start_time: Option<String>,
+    #[serde(rename = "end_time")]
+    pub end_time: Option<String>,
+    #[serde(default, rename = "type")]
+    pub kind: Vec<String>,
+    #[serde(default)]
+    pub plan: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -88,8 +130,8 @@ pub struct Rights {
 pub struct RightsInfo {
     #[serde(rename = "can_read")]
     pub can_read: bool,
-    #[serde(rename = "hd_available")]
-    pub hd_available: bool,
+    #[serde(default, rename = "hd_available")]
+    pub hd_available: Option<bool>,
 }
 
 #[derive(Deserialize)]

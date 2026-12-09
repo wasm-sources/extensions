@@ -214,9 +214,16 @@ pub fn parse_chapters_v2(
             label.to_owned()
         };
         let date_upload = row
-            .select(&date_sel)
-            .next()
-            .map_or(0, |el| parse_date(&jsoup_text(el), now_ms));
+            .attr("data-ch-date")
+            .and_then(|s| s.parse::<i64>().ok())
+            .map_or_else(
+                || {
+                    row.select(&date_sel)
+                        .next()
+                        .map_or(0, |el| parse_date(&jsoup_text(el), now_ms))
+                },
+                |s| s.saturating_mul(1000),
+            );
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, row, "href")),
             name,

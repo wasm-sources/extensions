@@ -1,0 +1,159 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 2499283573021220255
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "thumbnailQuality_en",
+   "title": "Cover quality",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "entries": [
+    "Original",
+    "Medium",
+    "Low"
+   ],
+   "entryValues": [
+    "",
+    ".512.jpg",
+    ".256.jpg"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "tryUsingFirstVolumeCover_en",
+   "title": "Attempt to use the first volume cover as cover",
+   "summary": "May need to manually refresh entries already in library. Otherwise, clear database to have new covers to show up.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "dataSaverV5_en",
+   "title": "Data saver",
+   "summary": "Enables smaller, more compressed images",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "usePort443_en",
+   "title": "Use HTTPS port 443 only",
+   "summary": "Enable to only request image servers that use port 443. This allows users with stricter firewall restrictions to access MangaDex images",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "preferredTitle_en",
+   "title": "Preferred title",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "extension",
+   "default": "extension",
+   "entries": [
+    "Extension language",
+    "Romanized original language",
+    "MangaDex main title"
+   ],
+   "entryValues": [
+    "extension",
+    "romanized",
+    "main"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "includeUnavailable_en",
+   "title": "Show unavailable chapters",
+   "summary": "Include chapters that have been marked as unavailable by the source in the chapter list",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "contentRatingLevel_en",
+   "title": "Default content rating",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "erotica",
+   "default": "erotica",
+   "entries": [
+    "Up to Safe",
+    "Up to Suggestive",
+    "Up to Erotica",
+    "Up to Pornographic"
+   ],
+   "entryValues": [
+    "safe",
+    "suggestive",
+    "erotica",
+    "pornographic"
+   ]
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "originalLanguage_en",
+   "title": "Filter original languages",
+   "summary": "Only show content that was originally published in the selected languages in both latest and browse",
+   "visible": true,
+   "enabled": true,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [
+    "Japanese",
+    "Chinese",
+    "Korean"
+   ],
+   "entryValues": [
+    "ja",
+    "zh",
+    "ko"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "blockedGroups_en",
+   "title": "Block groups by UUID",
+   "summary": "Chapters from blocked groups will not show up in Latest or Manga feed. Enter as a Comma-separated list of group UUIDs",
+   "visible": true,
+   "enabled": true,
+   "currentValue": null,
+   "default": null,
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "blockedUploader_en",
+   "title": "Block uploader by UUID",
+   "summary": "Chapters from blocked uploaders will not show up in Latest or Manga feed. Enter as a Comma-separated list of uploader UUIDs",
+   "visible": true,
+   "enabled": true,
+   "currentValue": null,
+   "default": null,
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1796814390897
+}

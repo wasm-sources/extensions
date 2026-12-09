@@ -388,7 +388,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(count, 35);
+        assert_eq!(count, 34);
     }
 
     #[test]

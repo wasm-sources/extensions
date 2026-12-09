@@ -7,6 +7,8 @@ use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use chrono::{Datelike, NaiveDate};
+#[cfg(not(target_arch = "wasm32"))]
+use chrono::{Local, TimeZone};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
@@ -18,8 +20,8 @@ use serde_json::Value;
 use tokio::sync::mpsc::Sender;
 
 use crate::dto::{
-    BrowseResponse, Download, FilterOption, FilterSection, Record, Rights, SearchResponse, Series,
-    SeriesBook, SeriesBooks,
+    Book, BrowseResponse, Claims, Download, FilterOption, FilterSection, Record, Rights, Schedule,
+    SearchResponse, Series, SeriesBook, SeriesBooks,
 };
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -36,37 +38,53 @@ const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 static ISSUE_NUMBER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]+(\.[0-9]+)?").ok());
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Tier {
+    Free,
+    Standard,
+    Ultra,
+}
+
 pub struct SortOption {
     pub name: &'static str,
-    pub field: &'static str,
-    pub direction: &'static str,
+    pub field: Option<&'static str>,
+    pub direction: Option<&'static str>,
 }
+
+const SORT_NEWEST: SortOption = SortOption {
+    name: "Newest",
+    field: Some("first_released"),
+    direction: Some("desc"),
+};
+
+const SORT_RECENTLY_UPDATED: SortOption = SortOption {
+    name: "Recently updated",
+    field: Some("last_released"),
+    direction: Some("desc"),
+};
 
 pub const SORTS: &[SortOption] = &[
     SortOption {
-        name: "Newest",
-        field: "first_released",
-        direction: "desc",
+        name: "Relevance",
+        field: None,
+        direction: None,
     },
-    SortOption {
-        name: "Recently updated",
-        field: "last_released",
-        direction: "desc",
-    },
+    SORT_NEWEST,
+    SORT_RECENTLY_UPDATED,
     SortOption {
         name: "Oldest",
-        field: "first_released",
-        direction: "asc",
+        field: Some("first_released"),
+        direction: Some("asc"),
     },
     SortOption {
         name: "Title A-Z",
-        field: "title",
-        direction: "asc",
+        field: Some("title"),
+        direction: Some("asc"),
     },
     SortOption {
         name: "Title Z-A",
-        field: "title",
-        direction: "desc",
+        field: Some("title"),
+        direction: Some("desc"),
     },
 ];
 
@@ -317,6 +335,45 @@ impl DCUniverseInfinite {
         .await
     }
 
+    async fn fetch_user_tier(&self) -> Result<Option<Tier>, SourceError> {
+        let claims: Claims = self.get_json(format!("{}/claims", Self::api_url())).await?;
+        let premium = claims.data.premium;
+        let plan = premium.plan.as_deref().map(str::to_lowercase);
+        Ok(match plan.as_deref() {
+            None => {
+                if premium.user_type.as_deref() == Some("anonymous") {
+                    None
+                } else {
+                    Some(Tier::Free)
+                }
+            }
+            Some(plan) if plan.contains("ultra") => Some(Tier::Ultra),
+            Some("free") => Some(Tier::Free),
+            Some(_) => Some(Tier::Standard),
+        })
+    }
+
+    async fn manga_by_url(&self, raw: &str) -> Result<Option<SManga>, SourceError> {
+        let Some((kind, uuid)) = parse_deeplink(raw) else {
+            return Ok(None);
+        };
+        let series_uuid = match kind {
+            "series" => uuid.to_owned(),
+            "book" => {
+                let book: Book = self
+                    .get_json(format!(
+                        "{}/comics/1/book/{uuid}/?trans=en",
+                        Self::api_url()
+                    ))
+                    .await?;
+                book.series_uuid
+            }
+            _ => return Ok(None),
+        };
+        let series = self.fetch_series(&series_uuid).await?;
+        Ok(Some(series_to_manga(&series, &[])))
+    }
+
     async fn fetch_books_page(
         &self,
         uuid: &str,
@@ -454,15 +511,22 @@ fn search_body(
         body.push(':');
         body.push_str(&json_value(value));
     }
-    body.push_str("}},\"sort_field\":{\"");
-    body.push_str(DOC_TYPE);
-    body.push_str("\":");
-    body.push_str(&json_string(sort.field));
-    body.push_str("},\"sort_direction\":{\"");
-    body.push_str(DOC_TYPE);
-    body.push_str("\":");
-    body.push_str(&json_string(sort.direction));
-    body.push_str("},\"apply_transform\":true}");
+    body.push_str("}}");
+    if let Some(field) = sort.field {
+        body.push_str(",\"sort_field\":{\"");
+        body.push_str(DOC_TYPE);
+        body.push_str("\":");
+        body.push_str(&json_string(field));
+        body.push('}');
+    }
+    if let Some(direction) = sort.direction {
+        body.push_str(",\"sort_direction\":{\"");
+        body.push_str(DOC_TYPE);
+        body.push_str("\":");
+        body.push_str(&json_string(direction));
+        body.push('}');
+    }
+    body.push_str(",\"apply_transform\":true}");
     body
 }
 
@@ -513,7 +577,24 @@ fn record_to_manga(record: &Record) -> SManga {
     }
 }
 
+fn parse_deeplink(raw: &str) -> Option<(&str, &str)> {
+    let rest = raw
+        .strip_prefix("https://")
+        .or_else(|| raw.strip_prefix("http://"))?;
+    let path = rest.split_once('/')?.1;
+    let path = path.split(['?', '#']).next().unwrap_or(path);
+    let segments: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
+    let index = segments.iter().position(|segment| *segment == "comics")?;
+    let kind = *segments.get(index + 1)?;
+    let uuid = *segments.get(index + 3)?;
+    matches!(kind, "series" | "book").then_some((kind, uuid))
+}
+
 fn series_to_manga(series: &Series, books: &[&SeriesBook]) -> SManga {
+    let is_vertical = series
+        .tags
+        .iter()
+        .any(|tag| tag.name.as_deref() == Some("Vertical"));
     let genre = series
         .tags
         .iter()
@@ -530,6 +611,7 @@ fn series_to_manga(series: &Series, books: &[&SeriesBook]) -> SManga {
                 .filter(|rating| !rating.trim().is_empty())
                 .cloned(),
         )
+        .chain(is_vertical.then(|| "Long Strip".to_owned()))
         .collect::<Vec<_>>()
         .join(", ");
     SManga {
@@ -569,14 +651,70 @@ fn iso_date_ms(raw: Option<&str>) -> i64 {
     };
     let head: String = text.chars().take(10).collect();
     NaiveDate::parse_from_str(&head, "%Y-%m-%d").map_or(0, |date| {
-        date.and_hms_opt(0, 0, 0)
-            .map_or(0, |time| time.and_utc().timestamp_millis())
+        date.and_hms_opt(0, 0, 0).map_or(0, |time| {
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                Local.from_local_datetime(&time).earliest().map_or_else(
+                    || time.and_utc().timestamp_millis(),
+                    |dt| dt.timestamp_millis(),
+                )
+            }
+            #[cfg(target_arch = "wasm32")]
+            {
+                time.and_utc().timestamp_millis()
+            }
+        })
     })
 }
 
-fn issue_number(book: &SeriesBook, book_type: &str) -> f32 {
-    if book_type != "issue" {
-        return -1.0;
+fn schedule_is_open(schedule: &Schedule, now_ms: i64) -> bool {
+    let started = schedule
+        .start_time
+        .as_deref()
+        .and_then(|raw| chrono::DateTime::parse_from_rfc3339(raw).ok())
+        .is_none_or(|dt| dt.timestamp_millis() <= now_ms);
+    let not_ended = schedule
+        .end_time
+        .as_deref()
+        .and_then(|raw| chrono::DateTime::parse_from_rfc3339(raw).ok())
+        .is_none_or(|dt| dt.timestamp_millis() > now_ms);
+    started && not_ended
+}
+
+fn required_tier(book: &SeriesBook, now_ms: i64) -> Tier {
+    if !book.exclusive_to_plans.is_empty() {
+        return Tier::Ultra;
+    }
+    let open: Vec<&Schedule> = book
+        .program_schedule
+        .iter()
+        .filter(|window| schedule_is_open(window, now_ms))
+        .collect();
+    if open.iter().any(|window| {
+        window
+            .kind
+            .iter()
+            .any(|kind| kind == "registered" || kind == "anonymous")
+    }) {
+        Tier::Free
+    } else if !open.is_empty() && open.iter().all(|window| !window.plan.is_empty()) {
+        Tier::Ultra
+    } else {
+        Tier::Standard
+    }
+}
+
+fn issue_number(book: &SeriesBook, book_type: &str, series_title: &str) -> f32 {
+    let is_main_issue = book_type == "issue"
+        && book.title.as_deref().is_none_or(|title| {
+            title
+                .strip_prefix(series_title)
+                .unwrap_or(title)
+                .trim_start()
+                .starts_with('#')
+        });
+    if !is_main_issue {
+        return -2.0;
     }
     book.issue_number
         .as_deref()
@@ -587,7 +725,7 @@ fn issue_number(book: &SeriesBook, book_type: &str) -> f32 {
                 .map(|found| found.as_str().to_owned())
         })
         .and_then(|found| found.parse::<f32>().ok())
-        .unwrap_or(-1.0)
+        .unwrap_or(-2.0)
 }
 
 fn book_type_label(book_type: &str) -> String {
@@ -604,40 +742,69 @@ fn book_type_label(book_type: &str) -> String {
     }
 }
 
-fn book_to_chapter(book: &SeriesBook, book_type: &str) -> SChapter {
-    let name = book.title.clone().unwrap_or_else(|| {
+fn book_to_chapter(
+    book: &SeriesBook,
+    book_type: &str,
+    series_title: &str,
+    user_tier: Option<Tier>,
+    now_ms: i64,
+) -> SChapter {
+    let mut name = book.title.clone().unwrap_or_else(|| {
         book.issue_number
             .as_ref()
             .map_or_else(|| "Issue".to_owned(), |number| format!("Issue #{number}"))
     });
+    if user_tier.is_none_or(|tier| required_tier(book, now_ms) > tier) {
+        name = format!("🔒 {name}");
+    }
     SChapter {
         url: book.uuid.clone(),
         name,
-        chapter_number: issue_number(book, book_type),
+        chapter_number: issue_number(book, book_type, series_title),
         scanlator: Some(book_type_label(book_type)),
         date_upload: iso_date_ms(
-            book.publish_date
+            book.print_release
                 .as_deref()
+                .or(book.publish_date.as_deref())
                 .or(book.release_date.as_deref()),
         ),
         memo: slug_memo(book.slug.as_deref()),
     }
 }
 
-fn books_to_chapters(books: &[SeriesBook], book_type: &str) -> Vec<SChapter> {
+fn books_to_chapters(
+    books: &[SeriesBook],
+    book_type: &str,
+    series_title: &str,
+    user_tier: Option<Tier>,
+    now_ms: i64,
+) -> Vec<SChapter> {
     let mut chapters: Vec<SChapter> = books
         .iter()
-        .map(|book| book_to_chapter(book, book_type))
+        .map(|book| book_to_chapter(book, book_type, series_title, user_tier, now_ms))
         .collect();
-    if book_type == "issue" {
-        chapters.sort_by(|left, right| {
-            left.chapter_number
-                .partial_cmp(&right.chapter_number)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
+    if book_type != "issue" {
+        chapters.reverse();
+        return chapters;
     }
-    chapters.reverse();
-    chapters
+    let (mut numbered, mut specials): (Vec<SChapter>, Vec<SChapter>) = chapters
+        .into_iter()
+        .partition(|chapter| chapter.chapter_number >= 0.0);
+    numbered.sort_by(|left, right| {
+        left.chapter_number
+            .partial_cmp(&right.chapter_number)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    specials.sort_by_key(|chapter| chapter.date_upload);
+    for special in specials {
+        let pos = numbered
+            .iter()
+            .rposition(|chapter| chapter.date_upload <= special.date_upload)
+            .map_or(0, |index| index + 1);
+        numbered.insert(pos, special);
+    }
+    numbered.reverse();
+    numbered
 }
 
 fn decode_jwt_payload(jwt: &str) -> Result<String, SourceError> {
@@ -684,11 +851,13 @@ impl Source for DCUniverseInfinite {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.search_page(page, None, &SORTS[1], &[], true).await
+        self.search_page(page, None, &SORT_RECENTLY_UPDATED, &[], true)
+            .await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.search_page(page, None, &SORTS[1], &[], false).await
+        self.search_page(page, None, &SORT_RECENTLY_UPDATED, &[], false)
+            .await
     }
 
     async fn search(
@@ -697,7 +866,19 @@ impl Source for DCUniverseInfinite {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let sort = &SORTS[Self::selected_sort(filters)];
+        if query.starts_with("http://") || query.starts_with("https://") {
+            let mangas: Vec<SManga> = self.manga_by_url(query).await?.into_iter().collect();
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
+        let selected = &SORTS[Self::selected_sort(filters)];
+        let sort = if selected.field.is_none() && query.trim().is_empty() {
+            &SORT_NEWEST
+        } else {
+            selected
+        };
         self.search_page(
             page,
             Some(query).filter(|query| !query.trim().is_empty()),
@@ -743,9 +924,14 @@ impl Source for DCUniverseInfinite {
             .collect();
         let details = series_to_manga(&series, &books);
         let chapter_list = if fetch_chapters {
+            let user_tier = self.fetch_user_tier().await?;
+            let now_ms = (self.now)();
             books_by_type
                 .iter()
-                .flat_map(|(book_type, books)| books_to_chapters(books, book_type))
+                .rev()
+                .flat_map(|(book_type, books)| {
+                    books_to_chapters(books, book_type, &series.title, user_tier, now_ms)
+                })
                 .collect()
         } else {
             chapters
@@ -793,7 +979,7 @@ impl Source for DCUniverseInfinite {
                 host_unreachable: false,
             });
         }
-        let quality = if rights.rights.hd_available {
+        let quality = if rights.rights.hd_available == Some(true) {
             let hd = self.fetch_download(1, "HD", Some(&jwt)).await?;
             if (200..300).contains(&hd.code) {
                 "HD"
@@ -897,7 +1083,7 @@ mod tests {
             TRENDING_KEY.to_owned(),
             Value::String(TRENDING_VALUE.to_owned()),
         )];
-        let body = search_body(1, None, &SORTS[1], &filters);
+        let body = search_body(1, None, &SORT_RECENTLY_UPDATED, &filters);
         assert_eq!(
             body,
             r#"{"page":1,"per_page":20,"document_types":["comicseries"],"filters":{"comicseries":{"data_driven_tags":"Trending"}},"sort_field":{"comicseries":"last_released"},"sort_direction":{"comicseries":"desc"},"apply_transform":true}"#
@@ -905,11 +1091,11 @@ mod tests {
     }
 
     #[test]
-    fn builds_a_query_search_body_with_the_default_sort() {
+    fn builds_a_query_search_body_with_the_default_relevance_sort() {
         let body = search_body(2, Some("love"), &SORTS[0], &[]);
         assert_eq!(
             body,
-            r#"{"page":2,"per_page":20,"document_types":["comicseries"],"q":"love","filters":{"comicseries":{}},"sort_field":{"comicseries":"first_released"},"sort_direction":{"comicseries":"desc"},"apply_transform":true}"#
+            r#"{"page":2,"per_page":20,"document_types":["comicseries"],"q":"love","filters":{"comicseries":{}},"apply_transform":true}"#
         );
     }
 
@@ -928,28 +1114,38 @@ mod tests {
     }
 
     #[test]
-    fn parses_issue_numbers() {
+    fn parses_issue_numbers_and_specials() {
         let mut book = SeriesBook {
             uuid: String::new(),
             slug: None,
             title: None,
             issue_number: Some("12.5".to_owned()),
+            print_release: None,
             publish_date: None,
             release_date: None,
             authors: Vec::new(),
             pencillers: Vec::new(),
+            exclusive_to_plans: Vec::new(),
+            program_schedule: Vec::new(),
         };
-        assert!((issue_number(&book, "issue") - 12.5).abs() < f32::EPSILON);
-        book.issue_number = Some("Annual 1".to_owned());
-        assert!((issue_number(&book, "issue") - 1.0).abs() < f32::EPSILON);
+        assert!((issue_number(&book, "issue", "Batman") - 12.5).abs() < f32::EPSILON);
+        book.title = Some("Batman 2025 Annual #1".to_owned());
+        book.issue_number = Some("1".to_owned());
+        assert!((issue_number(&book, "issue", "Batman") + 2.0).abs() < f32::EPSILON);
+        book.title = Some("Batman #7".to_owned());
         book.issue_number = Some("7".to_owned());
-        assert!((issue_number(&book, "volume") + 1.0).abs() < f32::EPSILON);
+        assert!((issue_number(&book, "volume", "Batman") + 2.0).abs() < f32::EPSILON);
     }
 
     #[test]
     fn parses_iso_dates_and_keeps_the_first_ten_chars() {
-        assert_eq!(iso_date_ms(Some("2026-11-02")), 1_793_577_600_000);
-        assert_eq!(iso_date_ms(Some("2026-11-02T14:00:00Z")), 1_793_577_600_000);
+        let expected = Local
+            .with_ymd_and_hms(2026, 11, 2, 0, 0, 0)
+            .earliest()
+            .unwrap()
+            .timestamp_millis();
+        assert_eq!(iso_date_ms(Some("2026-11-02")), expected);
+        assert_eq!(iso_date_ms(Some("2026-11-02T14:00:00Z")), expected);
         assert_eq!(iso_date_ms(None), 0);
         assert_eq!(iso_date_ms(Some("nonsense")), 0);
     }
@@ -963,15 +1159,39 @@ mod tests {
             slug: Some("slug".to_owned()),
             title: None,
             issue_number: Some("3".to_owned()),
+            print_release: Some("2026-11-20".to_owned()),
             publish_date: Some("2026-11-30".to_owned()),
             release_date: None,
             authors: Vec::new(),
             pencillers: Vec::new(),
+            exclusive_to_plans: Vec::new(),
+            program_schedule: Vec::new(),
         };
-        let chapter = book_to_chapter(&book, "issue");
+        let chapter = book_to_chapter(&book, "issue", "Batman", Some(Tier::Standard), 0);
         assert_eq!(chapter.name, "Issue #3");
         assert_eq!(chapter.url, "uuid");
         assert_eq!(chapter.memo.get("slug"), Some(&Value::from("slug")));
-        assert_eq!(chapter.date_upload, 1_795_996_800_000);
+        assert_eq!(chapter.date_upload, iso_date_ms(Some("2026-11-20")));
+
+        let locked = book_to_chapter(&book, "issue", "Batman", None, 0);
+        assert_eq!(locked.name, "🔒 Issue #3");
+    }
+
+    #[test]
+    fn parses_series_and_book_deeplinks() {
+        assert_eq!(
+            parse_deeplink("https://www.dcuniverseinfinite.com/comics/series/batman/abc-123"),
+            Some(("series", "abc-123"))
+        );
+        assert_eq!(
+            parse_deeplink(
+                "https://www.dcuniverseinfinite.com/comics/book/batman-1/def-456/c/reader"
+            ),
+            Some(("book", "def-456"))
+        );
+        assert_eq!(
+            parse_deeplink("https://www.dcuniverseinfinite.com/news/something"),
+            None
+        );
     }
 }

@@ -41,6 +41,7 @@ struct Manga {
     id: i64,
     total_page: i32,
     title: String,
+    image_server: String,
 }
 
 #[derive(Deserialize)]
@@ -69,18 +70,6 @@ struct Tag {
 
 fn default_tag_type() -> i32 {
     1
-}
-
-fn cover_url(id: i64) -> String {
-    format!("{}/{id}/cover.jpg", image_base_url())
-}
-
-fn image_base_url() -> String {
-    let host = Url::parse(BASE_URL)
-        .ok()
-        .and_then(|url| url.host_str().map(str::to_owned))
-        .unwrap_or_else(|| "9hentai.so".to_owned());
-    format!("https://i.{host}/images")
 }
 
 pub struct NineHentai {
@@ -175,14 +164,11 @@ impl NineHentai {
             return Ok(());
         };
         manga.title = Some(jsoup_text_of(&info, "h1")?);
-        manga.thumbnail_url = manga
-            .url
-            .split_once("/g/")
-            .map_or(manga.url.as_str(), |(_, rest)| rest)
-            .split('/')
+        manga.thumbnail_url = document
+            .select(&selector(r#"meta[property="og:image"]"#)?)
             .next()
-            .and_then(|id| id.parse::<i64>().ok())
-            .map(cover_url)
+            .and_then(|element| element.value().attr("content"))
+            .map(|content| content.replace("/cover.jpg", "/1.jpg"))
             .or_else(|| manga.thumbnail_url.clone());
         manga.status = 2;
         manga.artist = select_text(&info, "div.field-name:contains(Artist:) a.tag")?;
@@ -224,7 +210,7 @@ fn to_smanga(manga: &Manga) -> SManga {
     SManga {
         url: format!("/g/{}", manga.id),
         title: Some(manga.title.clone()),
-        thumbnail_url: Some(cover_url(manga.id)),
+        thumbnail_url: Some(format!("{}1.jpg", manga.image_server)),
         ..SManga::default()
     }
 }
@@ -567,22 +553,12 @@ impl Source for NineHentai {
             .ok_or_else(|| SourceError::Other("missing manga id".to_owned()))?
             .parse::<i64>()
             .map_err(|error| SourceError::Other(error.to_string()))?;
-        let image_url = format!("{}/{manga_id}", image_base_url());
-        let mut total_pages = self.fetch_by_id(manga_id).await?.total_page;
-        let preview = self
-            .net
-            .send(Request::get(format!(
-                "{image_url}/preview/{total_pages}t.jpg"
-            )))
-            .await?;
-        if preview.code == 404 {
-            total_pages -= 1;
-        }
-        Ok((1..=total_pages)
+        let manga = self.fetch_by_id(manga_id).await?;
+        Ok((1..=manga.total_page)
             .map(|page| Page {
                 index: page - 1,
                 url: String::new(),
-                image_url: Some(format!("{image_url}/{page}.jpg")),
+                image_url: Some(format!("{}{page}.jpg", manga.image_server)),
             })
             .collect())
     }
@@ -689,7 +665,32 @@ mod tests {
     }
 
     #[test]
-    fn covers_use_the_image_host() {
-        assert_eq!(cover_url(42), "https://i.9hentai.so/images/42/cover.jpg");
+    fn thumbnails_use_image_server() {
+        let manga = Manga {
+            id: 42,
+            total_page: 10,
+            title: "Example".to_owned(),
+            image_server: "https://cdn.example/42/".to_owned(),
+        };
+        assert_eq!(
+            to_smanga(&manga).thumbnail_url.as_deref(),
+            Some("https://cdn.example/42/1.jpg")
+        );
+    }
+
+    #[test]
+    fn details_replace_cover_with_first_page() {
+        let html = Html::parse_document(
+            r#"<html><head><meta property="og:image" content="https://cdn.example/42/cover.jpg"></head><body><div id="bigcontainer"><h1>Title</h1></div></body></html>"#,
+        );
+        let mut manga = SManga {
+            url: "/g/42".to_owned(),
+            ..SManga::default()
+        };
+        NineHentai::parse_details(&mut manga, &html).unwrap();
+        assert_eq!(
+            manga.thumbnail_url.as_deref(),
+            Some("https://cdn.example/42/1.jpg")
+        );
     }
 }

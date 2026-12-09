@@ -386,12 +386,7 @@ impl Madara {
             }
             let mangas = parse::archive(&doc, &self.site);
             let next =
-                if self.site.has(Quirk::ArchivePageThreshold) && !matches!(mode, Browse::Search) {
-                    mangas.len() >= self.site.page_size
-                } else {
-                    (!direct_search || !self.site.supports_post_id)
-                        && doc.first(&self.site.next_page_selector).is_some()
-                };
+                html_browse_has_next(&doc, &self.site, mode, direct_search, page, mangas.len());
             let cards = if direct_search && mangas.is_empty() {
                 parse::search_cards(&doc, &self.site)
             } else {
@@ -483,6 +478,53 @@ impl Madara {
         }
         Ok(parse::manga_id(&self.get_doc(url).await?, &self.site))
     }
+}
+
+fn html_browse_has_next(
+    doc: &crate::Document,
+    site: &crate::Site,
+    mode: &Browse,
+    direct_search: bool,
+    page: i32,
+    count: usize,
+) -> bool {
+    if site.has(Quirk::ArchiveTotalCount) {
+        archive_total_has_next(doc, page)
+    } else if site.has(Quirk::ArchivePageThreshold) && !matches!(mode, Browse::Search) {
+        count >= site.page_size
+    } else {
+        (!direct_search || !site.supports_post_id) && doc.first(&site.next_page_selector).is_some()
+    }
+}
+
+fn archive_total_has_next(doc: &crate::Document, page: i32) -> bool {
+    let total = doc
+        .first(".c-blog__heading .h4")
+        .map(|el| el.text().collect::<String>())
+        .and_then(|text| {
+            let re = regex::Regex::new(r"\d[\d,]*").ok()?;
+            let digits: String = re
+                .find(&text)?
+                .as_str()
+                .chars()
+                .filter(char::is_ascii_digit)
+                .collect();
+            digits.parse::<i32>().ok()
+        });
+    let per_page = regex::Regex::new(r#""posts_per_page":(\d+)"#)
+        .ok()
+        .and_then(|re| {
+            doc.all("script").into_iter().find_map(|script| {
+                let data: String = script.text().collect();
+                if !data.contains("var manga_args") {
+                    return None;
+                }
+                re.captures(&data)?.get(1)?.as_str().parse::<i32>().ok()
+            })
+        });
+    total
+        .zip(per_page)
+        .is_some_and(|(total, per_page)| page.saturating_mul(per_page) < total)
 }
 
 pub(crate) fn html_page_url(mut url: Url, page: i32) -> Url {

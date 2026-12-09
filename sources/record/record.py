@@ -893,7 +893,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "hentaithaicom": {
-        "jar": "tachiyomi-th.hentaithaicom-v1.6.2.jar",
+        "jar": "tachiyomi-th.hentaithaicom-v1.6.3.jar",
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1013,7 +1013,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "hentaithainet": {
-        "jar": "tachiyomi-th.hentaithainet-v1.6.1.jar",
+        "jar": "tachiyomi-th.hentaithainet-v1.6.2.jar",
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3389,7 +3389,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "ninehentai": {
-        "jar": "tachiyomi-en.ninehentai-v1.6.1.jar",
+        "jar": "tachiyomi-en.ninehentai-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3917,7 +3917,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "xipimanhua": {
-        "jar": "tachiyomi-zh.xipimanhua-v1.6.3.jar",
+        "jar": "tachiyomi-zh.xipimanhua-v1.6.4.jar",
         "langs": ["zh"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4295,7 +4295,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "seikowo": {
-        "jar": "tachiyomi-vi.seikowo-v1.6.5.jar",
+        "jar": "tachiyomi-vi.seikowo-v1.6.6.jar",
         "langs": ["vi"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5194,7 +5194,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "blitztoons": {
-        "jar": "tachiyomi-pt.blitztoons-v1.6.2.jar",
+        "jar": "tachiyomi-pt.blitztoons-v1.6.3.jar",
         "langs": ["pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5602,7 +5602,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "roxinha": {
-        "jar": "tachiyomi-pt.roxinha-v1.6.1.jar",
+        "jar": "tachiyomi-pt.roxinha-v1.6.2.jar",
         "langs": ["pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5764,7 +5764,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "cuutruyenmoe": {
-        "jar": "tachiyomi-vi.cuutruyenmoe-v1.6.4.jar",
+        "jar": "tachiyomi-vi.cuutruyenmoe-v1.6.5.jar",
         "langs": ["vi"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -6142,7 +6142,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "dcuniverseinfinite": {
-        "jar": "tachiyomi-en.dcuniverseinfinite-v1.6.1.jar",
+        "jar": "tachiyomi-en.dcuniverseinfinite-v1.6.5.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -6388,7 +6388,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "toonkotsu": {
-        "jar": "tachiyomi-en.toonkotsu-v1.6.7.jar",
+        "jar": "tachiyomi-en.toonkotsu-v1.6.8.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -7015,71 +7015,8 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangadex": {
-        "jar": "tachiyomi-all.mangadex-v1.6.6.jar",
-        "langs": [
-            "af",
-            "all",
-            "ar",
-            "az",
-            "be",
-            "bg",
-            "bn",
-            "ca",
-            "cs",
-            "cv",
-            "da",
-            "de",
-            "el",
-            "en",
-            "eo",
-            "es",
-            "es-419",
-            "et",
-            "eu",
-            "fa",
-            "fi",
-            "fil",
-            "fr",
-            "ga",
-            "he",
-            "hi",
-            "hr",
-            "hu",
-            "id",
-            "it",
-            "ja",
-            "jv",
-            "ka",
-            "kk",
-            "ko",
-            "la",
-            "lt",
-            "mn",
-            "ms",
-            "my",
-            "ne",
-            "nl",
-            "no",
-            "pl",
-            "pt",
-            "pt-BR",
-            "ro",
-            "ru",
-            "sk",
-            "sq",
-            "sr",
-            "sv",
-            "ta",
-            "te",
-            "th",
-            "tr",
-            "uk",
-            "ur",
-            "uz",
-            "vi",
-            "zh-Hans",
-            "zh-Hant",
-        ],
+        "jar": "tachiyomi-all.mangadex-v1.6.7.jar",
+        "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -7372,15 +7309,49 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "homocdrs": {
+        "jar": "tachiyomi-es.homocdrs-v1.6.20.jar",
+        "langs": ["es"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "mhkami": {
+        "jar": "tachiyomi-zh.mhkami-v1.6.0.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "shonensemanal": {
+        "jar": "tachiyomi-es.shonensemanal-v1.6.0.jar",
+        "langs": ["es"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "randomscan": {
+        "jar": "tachiyomi-pt.randomscan-v1.6.4.jar",
+        "langs": ["pt-BR"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
 class Host:
     def __init__(self, tape: Path, mode: str, data_root: Path, log: TextIO) -> None:
         env = dict(os.environ, HOST_HTTP_TAPE=str(tape), HOST_HTTP_TAPE_MODE=mode)
+        jvm_props: list[str] = []
+        flare_url = os.environ.get("FLARESOLVERR_URL")
+        if flare_url is not None and flare_url != "" and mode == "record":
+            jvm_props.extend(
+                [
+                    "-Dsuwayomi.tachidesk.config.server.flareSolverrEnabled=true",
+                    f"-Dsuwayomi.tachidesk.config.server.flareSolverrUrl={flare_url}",
+                ]
+            )
         self.proc = subprocess.Popen(
             [
                 "java",
+                *jvm_props,
                 "-cp",
                 f"{SERVER_JAR}{SEP}{HOST_JAR}",
                 "suwayomi.tachidesk.host.MainKt",

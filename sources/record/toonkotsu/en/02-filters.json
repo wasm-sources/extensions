@@ -1,0 +1,165 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 3504033188132514684
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Sort",
+   "values": [
+    "Best match",
+    "Most read",
+    "Top rated",
+    "Latest chapter",
+    "Recently added",
+    "A-Z",
+    "Newest first"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Type",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Comics",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Hiatus",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Cancelled",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Demographic",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "None",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Content rating",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Safe",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Suggestive",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Erotica",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pornographic",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "name": "Year from",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Year to",
+   "default": ""
+  },
+  {
+   "type": "Select",
+   "name": "Chapters",
+   "values": [
+    "Any",
+    "Up to 30",
+    "30 to 100",
+    "100 to 200",
+    "200 or more"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796814341956
+}

@@ -62,8 +62,8 @@ pub struct FeedEntryResponse {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SeriesMetadata {
-    #[serde(rename = "series_id")]
-    pub series_id: String,
+    #[serde(rename = "series_id", default)]
+    pub series_id: Option<String>,
     pub title: String,
     pub author: Option<String>,
     pub artist: Option<String>,
@@ -71,6 +71,7 @@ pub struct SeriesMetadata {
     pub description: Option<String>,
     pub cover_image: Option<String>,
     pub tags: Option<Vec<String>>,
+    pub alternative_titles: Option<Vec<String>>,
     pub chapters: Option<Vec<SeriesChapter>>,
 }
 

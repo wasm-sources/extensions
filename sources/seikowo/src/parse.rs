@@ -45,6 +45,9 @@ static WHITESPACE: LazyLock<Option<Regex>> =
 static GOOGLE_IMAGE_SIZE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)/s[0-9]+(?:-[a-z0-9]+)?/").ok());
 
+static AUTO_CHAPTER_TITLE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)^(?:chương|chap|chapter)\s+\d+(?:\.\d+)?\.?$").ok());
+
 pub fn popular_data(script: &str) -> String {
     POPULAR_DATA
         .as_ref()
@@ -119,6 +122,13 @@ pub fn format_chapter_number(number: f64) -> String {
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
+#[must_use]
+pub fn is_auto_chapter_title(title: &str) -> bool {
+    AUTO_CHAPTER_TITLE
+        .as_ref()
+        .is_some_and(|re| re.is_match(title))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -179,5 +189,13 @@ mod tests {
             secure_payload(r#"<div id="seikowo-data-node"> <b>ab</b> c </div>"#).as_deref(),
             Some("abc")
         );
+    }
+
+    #[test]
+    fn recognizes_auto_chapter_titles() {
+        assert!(is_auto_chapter_title("Chương 12"));
+        assert!(is_auto_chapter_title("chapter 12.5."));
+        assert!(is_auto_chapter_title("CHAP 3"));
+        assert!(!is_auto_chapter_title("Chương 12 - Khởi đầu"));
     }
 }

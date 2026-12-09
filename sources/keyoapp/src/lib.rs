@@ -407,6 +407,30 @@ impl Keyoapp {
         Ok(Some(manga))
     }
 
+    async fn fetch_series_v2(
+        &self,
+        slug: &str,
+        parse_details: bool,
+    ) -> Result<(String, Option<SManga>), SourceError> {
+        let series_url = self.series_url_v2(slug)?;
+        let (doc, doc_base) = self.get_doc(series_url.into()).await?;
+        let uid_sel = parse_selector("[data-series-uid][data-series-slug]")?;
+        let resolved = doc
+            .select(&uid_sel)
+            .next()
+            .and_then(|el| el.attr("data-series-slug"))
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .ok_or_else(|| SourceError::Other("Series not found, migrate the entry".to_owned()))?;
+        let details = if parse_details {
+            let series_path = self.series_url_v2(&resolved)?.path().to_owned();
+            Some(parse_details_v2(&doc, &doc_base, &series_path)?)
+        } else {
+            None
+        };
+        Ok((resolved, details))
+    }
+
     async fn manga_update_v2(
         &self,
         manga: SManga,
@@ -414,24 +438,19 @@ impl Keyoapp {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let slug = manga
+        let raw_slug = manga
             .url
             .trim_matches('/')
             .rsplit('/')
             .next()
             .unwrap_or("")
             .to_owned();
-        let mut updated_manga = if fetch_details {
-            let series_url = self.series_url_v2(&slug)?;
-            let series_path = series_url.path().to_owned();
-            let (doc, doc_base) = self.get_doc(series_url.into()).await?;
-            let uid_sel = parse_selector("[data-series-uid]")?;
-            if doc.select(&uid_sel).next().is_none() {
-                return Err(SourceError::Other("Series not found".to_owned()));
-            }
-            parse_details_v2(&doc, &doc_base, &series_path)?
+        let is_v1_url = manga.url.starts_with("/series/");
+        let (slug, mut updated_manga) = if is_v1_url || fetch_details {
+            let (resolved, details) = self.fetch_series_v2(&raw_slug, fetch_details).await?;
+            (resolved, details.unwrap_or(manga))
         } else {
-            manga
+            (raw_slug, manga)
         };
         updated_manga.initialized = true;
 

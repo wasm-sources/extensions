@@ -1,0 +1,586 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2499283573021220255
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Author or artist",
+   "default": ""
+  },
+  {
+   "type": "CheckBox",
+   "name": "Has available chapters",
+   "default": false
+  },
+  {
+   "type": "Group",
+   "name": "Original language",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Japanese (Manga)",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Chinese (Manhua)",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Korean (Manhwa)",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Content rating",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Safe",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Suggestive",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Erotica",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pornographic",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Publication demographic",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "None",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Hiatus",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Cancelled",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Sort",
+   "name": "Sort",
+   "values": [
+    "Alphabetic",
+    "Chapter uploaded at",
+    "Number of follows",
+    "Content created at",
+    "Content info updated at",
+    "Relevance",
+    "Year",
+    "Rating"
+   ],
+   "default": {
+    "index": 5,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Select",
+   "name": "Created within last",
+   "values": [
+    "Any",
+    "Day",
+    "Week",
+    "Month",
+    "Year"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Tags mode",
+   "filters": [
+    {
+     "type": "Select",
+     "name": "Included tags mode",
+     "values": [
+      "And",
+      "Or"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Select",
+     "name": "Excluded tags mode",
+     "values": [
+      "And",
+      "Or"
+     ],
+     "default": 1
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Content",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Gore",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sexual violence",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Format",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "4-Koma",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Adaptation",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Anthology",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Award Winning",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Doujinshi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Fan Colored",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Full Color",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Long Strip",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Official Colored",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Oneshot",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "User Created",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Web Comic",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Genre",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Action",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Adventure",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Boy's Love",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Comedy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Crime",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Drama",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Fantasy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Girl's Love",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Historical",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Horror",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Isekai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Magical Girls",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mecha",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Medical",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mystery",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Philosophical",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Romance",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sci-Fi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Slice of Life",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sports",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Superhero",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Thriller",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Tragedy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Wuxia",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Theme",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Aliens",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Animals",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Cooking",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Crossdressing",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Delinquents",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Demons",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Genderswap",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ghosts",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Gyaru",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Harem",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Incest",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Loli",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mafia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Magic",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mahjong",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Martial Arts",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Military",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Monster Girls",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Monsters",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Music",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ninja",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Office Workers",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Police",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Post-Apocalyptic",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Psychological",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Reincarnation",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Reverse Harem",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Samurai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "School Life",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shota",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Supernatural",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Survival",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Time Travel",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Traditional Games",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Vampires",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Video Games",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Villainess",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Virtual Reality",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Zombies",
+     "default": "IGNORE"
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796814389867
+}

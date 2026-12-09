@@ -531,7 +531,8 @@ fn plan_page_list(doc: &Html, base: Url) -> Result<PagePlan, SourceError> {
         .find(|s| s.contains("\"ciphertext\""))
         .and_then(|s| object_literal(s));
     let Some(payload_literal) = payload_literal else {
-        let plain_sel = parse_selector("div#chapter-content > img")?;
+        let plain_sel =
+            parse_selector("div#chapter-content > img, div#chapter-content canvas[data-enc]")?;
         return Ok(PagePlan::Done(elements_to_pages(
             doc.select(&plain_sel),
             &base,

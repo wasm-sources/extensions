@@ -2,6 +2,7 @@ mod decrypt;
 mod dto;
 mod filters;
 mod html;
+mod markdown;
 mod parse;
 
 use std::collections::HashMap;
@@ -430,6 +431,62 @@ fn is_chapter_number_match(number: f64, raw: &str) -> bool {
     }
 }
 
+fn resolve_series_id(metadata: &SeriesMetadata, entry: &FeedEntry, post_id: &str) -> String {
+    metadata
+        .series_id
+        .clone()
+        .or_else(|| {
+            entry
+                .category
+                .iter()
+                .flatten()
+                .filter_map(|category| category.term.as_deref())
+                .find_map(|term| {
+                    term.strip_prefix("ID_")
+                        .filter(|id| !id.trim().is_empty())
+                        .map(str::to_owned)
+                })
+        })
+        .unwrap_or_else(|| post_id.to_owned())
+}
+
+fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> SManga {
+    let mut memo = Map::new();
+    memo.insert("postId".to_owned(), Value::from(post_id.to_owned()));
+    let mut description = markdown::MarkdownDescription::default();
+    let decoded_description = metadata.description.as_deref().map(html::html_text);
+    description.description(decoded_description.as_deref());
+    let alt_titles: Vec<String> = metadata
+        .alternative_titles
+        .as_deref()
+        .unwrap_or_default()
+        .iter()
+        .map(|title| html::html_text(title))
+        .collect();
+    description.alt_titles(&alt_titles, "Tên khác");
+    SManga {
+        url: url.to_owned(),
+        title: Some(html::html_text(&metadata.title)),
+        author: metadata.author.as_deref().map(html::html_text),
+        artist: metadata.artist.as_deref().map(html::html_text),
+        description: description.build(),
+        thumbnail_url: metadata.cover_image.clone(),
+        status: parse_status(metadata.status.as_deref()),
+        initialized: true,
+        genre: metadata.tags.as_ref().map(|tags| {
+            let joined = tags
+                .iter()
+                .filter(|tag| !is_internal_label(tag))
+                .map(String::as_str)
+                .collect::<Vec<_>>()
+                .join(", ");
+            html::html_text(&joined)
+        }),
+        memo,
+        ..SManga::default()
+    }
+}
+
 fn entry_to_manga(entry: &CatalogueEntry) -> SManga {
     let mut memo = Map::new();
     memo.insert("postId".to_owned(), Value::from(entry.post_id.clone()));
@@ -634,24 +691,8 @@ impl Source for Seikowo {
                 .and_then(|content| content.value.as_deref()),
         )
         .ok_or_else(|| SourceError::Other("Cannot find metadata".to_owned()))?;
-        let mut memo = Map::new();
-        memo.insert("postId".to_owned(), Value::from(post_id));
-        let updated = SManga {
-            url: manga.url.clone(),
-            title: Some(html::html_text(&metadata.title)),
-            author: metadata.author.as_deref().map(html::html_text),
-            artist: metadata.artist.as_deref().map(html::html_text),
-            description: metadata.description.as_deref().map(html::html_text),
-            thumbnail_url: metadata.cover_image.clone(),
-            status: parse_status(metadata.status.as_deref()),
-            genre: metadata
-                .tags
-                .as_ref()
-                .map(|tags| html::html_text(&tags.join(", "))),
-            memo,
-            ..SManga::default()
-        };
-        let series_id = metadata.series_id.clone();
+        let updated = build_updated_manga(&manga.url, &metadata, &post_id);
+        let series_id = resolve_series_id(&metadata, &entry, &post_id);
         let source_path = Url::parse(&format!("{BASE_URL}{}", manga.url)).map_or_else(
             |_| manga.url.split('?').next().unwrap_or("").to_owned(),
             |url| url.path().to_owned(),
@@ -679,12 +720,14 @@ impl Source for Seikowo {
             .into_iter()
             .map(|item| {
                 let number = format_chapter_number(item.number);
-                let title = item.title.as_deref().map(html::html_text);
+                let title = item
+                    .title
+                    .as_deref()
+                    .map(|raw| html::html_text(raw).trim().to_owned())
+                    .filter(|title| !title.is_empty() && !parse::is_auto_chapter_title(title));
                 let name = match title {
-                    Some(title) if !title.trim().is_empty() => {
-                        format!("Chương {number} - {title}")
-                    }
-                    _ => format!("Chương {number}"),
+                    Some(title) => format!("Chương {number} - {title}"),
+                    None => format!("Chương {number}"),
                 };
                 let name = name.strip_suffix(" - None").unwrap_or(&name).to_owned();
                 SChapter {

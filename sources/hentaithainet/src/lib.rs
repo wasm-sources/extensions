@@ -1,34 +1,39 @@
-mod html;
+mod layer;
+mod markdown;
+mod theme;
+#[cfg(target_arch = "wasm32")]
+mod wasm;
 
-use std::collections::HashMap;
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
-use regex::Regex;
-use scraper::{ElementRef, Html};
+use scraper::Html;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::html::{abs_url, doc_base_url, encoded_path, jsoup_text, parse_selector};
+use crate::layer::fetch_layered_image;
+use crate::theme::{
+    DetailsInput, POPULAR_TAG_ID, SortOrder, build_manga_details, css_card_list_parse,
+    doc_base_url, element_image_url, gallery_id, jsoup_text, parse_filter_selection,
+    parse_selector, parse_tags, query_param, site_url, sort_filter, tag_filter,
+};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://hentaithai.net";
-const HOME_URL: &str = "https://hentaithai.net/";
-
-static THUMBNAIL_RE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"\.(post_\d+)\s*\{\s*background-image:\s*url\('([^']+)'\)").ok());
-static PAGE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"page-(\d+)").ok());
+const SOURCE_ID: i64 = 4_193_399_775_119_194_496;
+const PAGE_SIZE: i32 = 24;
+const PAGE_SELECTOR: &str = "div.col-12 > p img.img-fluid:not([src*=change-to-bw])";
 
 pub struct HentaiThaiNet {
     info: SourceInfo,
     net: Net,
-    max_page: Mutex<Option<i32>>,
+    tags: Mutex<Option<Vec<(String, String)>>>,
 }
 
 impl HentaiThaiNet {
@@ -36,7 +41,7 @@ impl HentaiThaiNet {
     pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
         Self {
             info: SourceInfo {
-                id: 4_193_399_775_119_194_496,
+                id: SOURCE_ID,
                 name: "HentaiThai.net".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
@@ -46,135 +51,140 @@ impl HentaiThaiNet {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
-            max_page: Mutex::new(None),
+            tags: Mutex::new(None),
         }
     }
 
-    async fn get_document(&self, url: String) -> Result<(Html, Url), SourceError> {
+    async fn get_document(&self, url: &str) -> Result<(Html, Url), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
-        let document = Html::parse_document(&response.text());
-        let base = doc_base_url(&document, &response.url)?;
-        Ok((document, base))
+        let doc = Html::parse_document(&response.text());
+        let base = doc_base_url(&doc, &response.url)?;
+        Ok((doc, base))
     }
 
-    async fn get_html(&self, url: String) -> Result<String, SourceError> {
-        let (document, _) = self.get_document(url).await?;
-        Ok(document.html())
-    }
-
-    async fn get_max_page(&self) -> Result<i32, SourceError> {
-        if let Some(cached) = self.max_page.lock().ok().and_then(|guard| *guard) {
-            return Ok(cached);
+    async fn get_manga_list(&self, url: &Url) -> Result<MangasPage, SourceError> {
+        let response = self.net.send(Request::get(url.as_str())).await?.success()?;
+        let final_url = Url::parse(&response.url).map_err(|error| {
+            SourceError::Other(format!("invalid url {}: {error}", response.url))
+        })?;
+        if query_param(&final_url, "page") != query_param(url, "page") {
+            return Ok(MangasPage::default());
         }
-        let home = self.get_html(HOME_URL.to_owned()).await?;
-        let first_max = max_page_in(&home).unwrap_or(1);
-        let page = self
-            .get_html(format!("{BASE_URL}/page-{first_max}"))
-            .await?;
-        let true_max = max_page_in(&page).unwrap_or(first_max);
-        if let Ok(mut guard) = self.max_page.lock() {
-            *guard = Some(true_max);
+        let doc = Html::parse_document(&response.text());
+        let base = doc_base_url(&doc, &response.url)?;
+        let mangas = css_card_list_parse(&doc, &base)?;
+        let has_next_page = has_next_page(&doc)?;
+        Ok(MangasPage {
+            mangas,
+            has_next_page,
+        })
+    }
+
+    async fn load_tags(&self) -> Result<Vec<(String, String)>, SourceError> {
+        if let Ok(guard) = self.tags.lock()
+            && let Some(cached) = guard.as_ref()
+        {
+            return Ok(cached.clone());
         }
-        Ok(true_max)
-    }
-
-    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
-        Ok(self
-            .net
-            .send(Request::get(url))
-            .await?
-            .success()?
-            .into_fetched())
-    }
-}
-
-fn parse_listing(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
-    let thumbnails = parse_thumbnails(document)?;
-    let selector = parse_selector("a.col-6[href*=\"/t\"]")?;
-    document
-        .select(&selector)
-        .map(|element| listing_parse(element, base, &thumbnails))
-        .collect()
-}
-
-fn max_page_in(html: &str) -> Option<i32> {
-    let regex = PAGE_RE.as_ref()?;
-    regex
-        .captures_iter(html)
-        .filter_map(|captures| captures.get(1))
-        .filter_map(|group| group.as_str().parse::<i32>().ok())
-        .max()
-}
-
-fn parse_thumbnails(document: &Html) -> Result<HashMap<String, String>, SourceError> {
-    let selector = parse_selector("style")?;
-    let mut thumbnails = HashMap::new();
-    for style in document.select(&selector) {
-        let data: String = style.text().collect();
-        if let Some(regex) = THUMBNAIL_RE.as_ref() {
-            for captures in regex.captures_iter(&data) {
-                if let (Some(class), Some(url)) = (captures.get(1), captures.get(2)) {
-                    thumbnails.insert(class.as_str().to_owned(), url.as_str().to_owned());
-                }
-            }
+        let (doc, _) = self.get_document(&site_url(BASE_URL, "top-tag/")).await?;
+        let parsed = parse_tags(&doc)?;
+        if let Ok(mut guard) = self.tags.lock() {
+            *guard = Some(parsed.clone());
         }
+        Ok(parsed)
     }
-    Ok(thumbnails)
+
+    async fn manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
+        let base = Url::parse(BASE_URL)
+            .map_err(|error| SourceError::Other(format!("invalid base url: {error}")))?;
+        if url.host_str() != base.host_str() {
+            return Ok(None);
+        }
+        let Some(id) = gallery_id(url) else {
+            return Ok(None);
+        };
+        let manga_path = format!("t{id}");
+        let (doc, doc_base) = self.get_document(&site_url(BASE_URL, &manga_path)).await?;
+        Ok(Some(manga_details_parse(&doc, &doc_base, manga_path)?))
+    }
 }
 
-fn post_class(element: ElementRef<'_>) -> Option<String> {
-    let first = element
-        .attr("class")
-        .unwrap_or_default()
-        .split_whitespace()
-        .find(|name| name.starts_with("post_"));
-    if let Some(name) = first {
-        return Some(name.to_owned());
-    }
-    let selector = parse_selector("[class*=\"post_\"]").ok()?;
-    element.select(&selector).find_map(|child| {
-        child
-            .attr("class")
-            .unwrap_or_default()
-            .split_whitespace()
-            .find(|name| name.starts_with("post_"))
-            .map(str::to_owned)
-    })
+fn forum_url() -> Result<Url, SourceError> {
+    Url::parse(&site_url(BASE_URL, "forum/index.php"))
+        .map_err(|error| SourceError::Other(format!("invalid forum url: {error}")))
 }
 
-fn listing_parse(
-    element: ElementRef<'_>,
-    base: &Url,
-    thumbnails: &HashMap<String, String>,
-) -> Result<SManga, SourceError> {
-    let href = abs_url(base, element, "href");
-    let path = encoded_path(&href)
-        .ok_or_else(|| SourceError::Other(format!("invalid entry url: {href}")))?;
-    let url = path.strip_prefix('/').unwrap_or(&path).to_owned();
-    let title_attr = element.attr("title").unwrap_or_default();
-    let raw_title = if title_attr.trim().is_empty() {
-        let selector = parse_selector("h3.font_name")?;
-        element
-            .select(&selector)
-            .next()
-            .map_or_else(String::new, jsoup_text)
-    } else {
-        title_attr.to_owned()
-    };
-    let title = raw_title.trim();
-    if title.is_empty() {
-        return Err(SourceError::Other(format!("Empty title for entry: {url}")));
+fn latest_url(page: i32) -> Result<Url, SourceError> {
+    let mut url = forum_url()?;
+    let start = page.saturating_sub(1).saturating_mul(PAGE_SIZE);
+    url.query_pairs_mut()
+        .append_pair("board", &format!("1.{start}"));
+    Ok(url)
+}
+
+fn tag_url(tag_id: &str, page: i32) -> Result<Url, SourceError> {
+    let mut url = forum_url()?;
+    let start = page.saturating_sub(1).saturating_mul(PAGE_SIZE);
+    url.query_pairs_mut()
+        .append_pair("action", "tags")
+        .append_pair("tagid", tag_id)
+        .append_pair("start", &start.to_string());
+    Ok(url)
+}
+
+fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+    let older_sel = parse_selector("button[onclick]")?;
+    if doc
+        .select(&older_sel)
+        .any(|el| jsoup_text(el).contains("เก่ากว่า"))
+    {
+        return Ok(true);
     }
-    let thumbnail = post_class(element)
-        .and_then(|name| thumbnails.get(&name))
-        .filter(|url| !url.is_empty())
-        .cloned();
-    Ok(SManga {
-        url,
-        title: Some(title.to_owned()),
-        thumbnail_url: thumbnail,
-        ..SManga::default()
-    })
+    let next_sel = parse_selector("a[href]")?;
+    Ok(doc
+        .select(&next_sel)
+        .any(|el| jsoup_text(el).contains("ถัดไป")))
+}
+
+fn manga_details_parse(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
+    let title_sel = parse_selector("li.breadcrumb-item.active")?;
+    let raw_title = doc
+        .select(&title_sel)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other(format!("missing breadcrumb title for {url}")))?;
+    let title = raw_title
+        .strip_prefix("อ่าน: ")
+        .unwrap_or(&raw_title)
+        .to_owned();
+    let card_sel = parse_selector(".card")?;
+    let h1_sel = parse_selector("h1")?;
+    let details = doc
+        .select(&card_sel)
+        .find(|card| card.select(&h1_sel).next().is_some())
+        .ok_or_else(|| SourceError::Other(format!("missing details card for {url}")))?;
+    let card_h1_sel = parse_selector(".card h1")?;
+    let prefix = format!("{title} | ");
+    let alt_title = doc
+        .select(&card_h1_sel)
+        .next()
+        .map(jsoup_text)
+        .and_then(|h1| {
+            let stripped = h1.strip_prefix(&prefix).unwrap_or(&h1);
+            (stripped != title && !stripped.is_empty()).then(|| stripped.to_owned())
+        });
+    build_manga_details(
+        DetailsInput {
+            doc,
+            base,
+            url,
+            title,
+            details,
+            alt_title,
+            page_selector: PAGE_SELECTOR,
+        },
+        |tag| (None, jsoup_text(tag)),
+    )
 }
 
 #[async_trait]
@@ -184,7 +194,22 @@ impl Source for HentaiThaiNet {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(Vec::new())
+        let mut filters = vec![sort_filter()];
+        let cached = self.tags.lock().ok().and_then(|guard| guard.clone());
+        if let Some(tags) = cached {
+            if !tags.is_empty() {
+                filters.push(tag_filter(&tags));
+            }
+        } else {
+            let _ = self.load_tags().await;
+            filters.push(Filter::Separator {
+                name: String::new(),
+            });
+            filters.push(Filter::Header {
+                name: "Tap 'Reset' to load filters".to_owned(),
+            });
+        }
+        Ok(filters)
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -201,81 +226,86 @@ impl Source for HentaiThaiNet {
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
         let url = if page == 1 {
-            HOME_URL.to_owned()
+            Url::parse(&site_url(BASE_URL, "top-doujin/"))
+                .map_err(|error| SourceError::Other(format!("invalid popular url: {error}")))?
         } else {
-            format!("{BASE_URL}/page-{page}")
+            tag_url(POPULAR_TAG_ID, page)?
         };
-        let (document, base) = self.get_document(url).await?;
-        let mangas = parse_listing(&document, &base)?;
-        let next_selector =
-            parse_selector(&format!("a[href*=\"page-{}\"]", page.saturating_add(1)))?;
-        Ok(MangasPage {
-            mangas,
-            has_next_page: document.select(&next_selector).next().is_some(),
-        })
+        self.get_manga_list(&url).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let max_page = self.get_max_page().await?;
-        let site_page = max_page - page + 1;
-        if site_page < 1 {
-            return Ok(MangasPage::default());
-        }
-        let url = if site_page == 1 {
-            HOME_URL.to_owned()
-        } else {
-            format!("{BASE_URL}/page-{site_page}")
-        };
-        let (document, base) = self.get_document(url).await?;
-        Ok(MangasPage {
-            mangas: parse_listing(&document, &base)?,
-            has_next_page: site_page > 1,
-        })
+        let url = latest_url(page)?;
+        self.get_manga_list(&url).await
     }
 
     async fn search(
         &self,
-        _page: i32,
-        _query: &str,
-        _filters: &[FilterChange],
+        page: i32,
+        query: &str,
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        Err(SourceError::Unsupported)
+        if let Ok(parsed) = Url::parse(query)
+            && matches!(parsed.scheme(), "http" | "https")
+        {
+            let mangas = self.manga_by_url(&parsed).await?.into_iter().collect();
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
+        if !query.is_empty() {
+            let mut url = Url::parse(&site_url(BASE_URL, "search/"))
+                .map_err(|error| SourceError::Other(format!("invalid search url: {error}")))?;
+            {
+                let mut pairs = url.query_pairs_mut();
+                pairs.append_pair("q", query);
+                if page > 1 {
+                    pairs.append_pair("page", &page.to_string());
+                }
+            }
+            return self.get_manga_list(&url).await;
+        }
+        let (sort, tag_index) = parse_filter_selection(filters);
+        if let Some(idx) = tag_index {
+            let tags = self.load_tags().await?;
+            if let Some((_, tag_id)) = tags.get(idx) {
+                let url = tag_url(tag_id, page)?;
+                return self.get_manga_list(&url).await;
+            }
+        }
+        if let Some(path) = sort.ranking_path() {
+            let (doc, base) = self.get_document(&site_url(BASE_URL, path)).await?;
+            return Ok(MangasPage {
+                mangas: css_card_list_parse(&doc, &base)?,
+                has_next_page: false,
+            });
+        }
+        if sort == SortOrder::Latest {
+            self.latest(page).await
+        } else {
+            self.popular(page).await
+        }
     }
 
     async fn manga_update(
         &self,
-        mut manga: SManga,
+        manga: SManga,
         _chapters: Vec<SChapter>,
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let (document, _) = self
-            .get_document(format!("{BASE_URL}/{}", manga.url))
-            .await?;
-        let title_selector = parse_selector("title")?;
-        let raw_title = document
-            .select(&title_selector)
-            .next()
-            .map_or_else(String::new, jsoup_text);
-        if raw_title.is_empty() {
-            return Err(SourceError::Other(format!("Empty title for {}", manga.url)));
-        }
-        manga.title = Some(raw_title);
-        let thumbnail_selector = parse_selector("img[src*=\"/thai/\"]")?;
-        manga.thumbnail_url = document
-            .select(&thumbnail_selector)
-            .next()
-            .and_then(|image| image.attr("src"))
-            .filter(|url| !url.is_empty())
-            .map(str::to_owned);
-        manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
-        manga.initialized = true;
+        let (doc, base) = self.get_document(&site_url(BASE_URL, &manga.url)).await?;
+        let updated = manga_details_parse(&doc, &base, manga.url.clone())?;
         let chapters = vec![SChapter {
-            url: manga.url.clone(),
+            url: manga.url,
             name: "Oneshot".to_owned(),
             ..SChapter::default()
         }];
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga: updated,
+            chapters,
+        })
     }
 
     async fn urls(
@@ -283,26 +313,25 @@ impl Source for HentaiThaiNet {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let manga_url = manga.map(|manga| format!("{BASE_URL}{}", manga.url));
-        let chapter_urls = chapters
-            .iter()
-            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
-            .collect();
-        Ok((manga_url, chapter_urls))
+        Ok((
+            manga.map(|manga| site_url(BASE_URL, &manga.url)),
+            chapters
+                .iter()
+                .map(|chapter| Some(site_url(BASE_URL, &chapter.url)))
+                .collect(),
+        ))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (document, _) = self
-            .get_document(format!("{BASE_URL}/{}", chapter.url))
-            .await?;
-        let selector = parse_selector("img[src*=\"/thai/\"]")?;
-        Ok(document
+        let (doc, base) = self.get_document(&site_url(BASE_URL, &chapter.url)).await?;
+        let selector = parse_selector(PAGE_SELECTOR)?;
+        Ok(doc
             .select(&selector)
             .enumerate()
-            .map(|(index, image)| Page {
+            .map(|(index, img)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+                image_url: Some(element_image_url(&base, img)),
             })
             .collect())
     }
@@ -319,7 +348,7 @@ impl Source for HentaiThaiNet {
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = self.image_url(page).await?;
-        let fetched = self.fetch_to_file(&url).await?;
+        let fetched = fetch_layered_image(&self.net, &url).await?;
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
@@ -327,60 +356,88 @@ impl Source for HentaiThaiNet {
     }
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url).await
+        fetch_layered_image(&self.net, url).await
     }
 }
-
-#[cfg(target_arch = "wasm32")]
-mod wasm;
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn max_page_is_the_largest_page_link() {
-        let html = r#"<a href="/page-3">3</a><a href="/page-17">17</a><a href="/page-2">2</a>"#;
-        assert_eq!(max_page_in(html), Some(17));
-        assert_eq!(max_page_in("no links here"), None);
+    fn forum_urls_match_expected_offsets() {
+        assert_eq!(
+            latest_url(1).unwrap().as_str(),
+            "https://hentaithai.net/forum/index.php?board=1.0"
+        );
+        assert_eq!(
+            latest_url(2).unwrap().as_str(),
+            "https://hentaithai.net/forum/index.php?board=1.24"
+        );
+        assert_eq!(
+            tag_url("3", 2).unwrap().as_str(),
+            "https://hentaithai.net/forum/index.php?action=tags&tagid=3&start=24"
+        );
     }
 
     #[test]
-    fn thumbnails_map_each_post_class_to_its_first_image() {
-        let document = Html::parse_document(
+    fn details_parse_strips_breadcrumb_prefix_and_alt_title_prefix() {
+        let base = Url::parse("https://hentaithai.net/t77").unwrap();
+        let doc = Html::parse_document(
             r#"
-            <style type="text/css">
-            .post_0 {
-                background-image:url('https://cdn/one.webp'), url('https://cdn/one-clean.webp');
-            }
-            .post_0:hover {
-                background-image:url('https://cdn/hover.webp');
-            }
-            .post_1 { background-image:url('https://cdn/two.webp'); }
-            </style>
+            <li class="breadcrumb-item active">อ่าน: Main Title</li>
+            <div class="card">
+                <h1>Main Title | Original JP Title</h1>
+                <p class="card-text">Synopsis text</p>
+                <a href="/tag-10">Tag One</a>
+                <a href="/tag-11">Tag Two</a>
+            </div>
+            <div class="col-12">
+                <p>
+                    <img class="img-fluid" src="https://cdn/change-to-bw.jpg">
+                    <img class="img-fluid" src="https://cdn/1.webp" data-layer="https://cdn/1.png">
+                </p>
+            </div>
             "#,
         );
-        let thumbnails = parse_thumbnails(&document).unwrap();
+        let manga = manga_details_parse(&doc, &base, "t77".to_owned()).unwrap();
+        assert_eq!(manga.title.as_deref(), Some("Main Title"));
+        assert_eq!(manga.genre.as_deref(), Some("Tag One, Tag Two"));
         assert_eq!(
-            thumbnails.get("post_0").map(String::as_str),
-            Some("https://cdn/one.webp")
+            manga.thumbnail_url.as_deref(),
+            Some("https://cdn/1.webp#https://cdn/1.png")
         );
         assert_eq!(
-            thumbnails.get("post_1").map(String::as_str),
-            Some("https://cdn/two.webp")
+            manga.description.as_deref(),
+            Some("Synopsis text\n\n**Alternative Names:**\n- Original JP Title")
         );
     }
 
     #[test]
-    fn listings_fall_back_to_the_heading_when_the_title_is_blank() {
-        let document = Html::parse_document(
-            r#"<a class="col-6" href="/t7" title="  "><h3 class="font_name">The Heading</h3></a>"#,
+    fn next_page_detects_older_button_and_next_link() {
+        let older = Html::parse_document(r#"<button onclick="go()">เก่ากว่า</button>"#);
+        assert!(has_next_page(&older).unwrap());
+        let next = Html::parse_document(r#"<a href="/search/?q=a&page=2">ถัดไป</a>"#);
+        assert!(has_next_page(&next).unwrap());
+        let empty = Html::parse_document("<div>end</div>");
+        assert!(!has_next_page(&empty).unwrap());
+    }
+
+    #[test]
+    fn tag_list_parses_top_tag_links() {
+        let doc = Html::parse_document(
+            r#"
+            <a href="/tag-3">Popular</a>
+            <a href="/tag-42">Romance</a>
+            <a href="/tag-42-page-2">Ignored</a>
+            "#,
         );
-        let selector = parse_selector("a.col-6").unwrap();
-        let link = document.select(&selector).next().unwrap();
-        let base = Url::parse(BASE_URL).unwrap();
-        let manga = listing_parse(link, &base, &HashMap::new()).unwrap();
-        assert_eq!(manga.url, "t7");
-        assert_eq!(manga.title.as_deref(), Some("The Heading"));
+        assert_eq!(
+            parse_tags(&doc).unwrap(),
+            vec![
+                ("Popular".to_owned(), "3".to_owned()),
+                ("Romance".to_owned(), "42".to_owned()),
+            ]
+        );
     }
 }

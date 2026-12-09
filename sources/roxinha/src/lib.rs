@@ -1,3 +1,4 @@
+mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -9,9 +10,12 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, SortSelection, Source, SourceError, SourceInfo,
 };
-use ext_common::{Net, Request, Response};
+use ext_common::{Net, Request};
 use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
+use url::Url;
+
+use crate::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -21,6 +25,13 @@ const PAGE_SIZE: i32 = 24;
 const EMAIL_PREF: &str = "email";
 const PASSWORD_PREF: &str = "password";
 const LOGIN_HINT: &str = "Informe o e-mail e a senha da sua conta da Roxinha para ler os capítulos";
+const LOGIN_MESSAGE: &str = "Faça login na WebView para ler os capítulos";
+
+const SESSION_ERRORS: &[&str] = &[
+    "token nao fornecido",
+    "token invalido ou expirado",
+    "usuario inativo ou nao encontrado",
+];
 
 const SORT_OPTIONS: &[&str] = &["title", "updated", "views", "rating"];
 const SORT_NAMES: &[&str] = &["Título", "Atualização", "Visualizações", "Avaliação"];
@@ -32,6 +43,8 @@ const TYPE_NAMES: &[&str] = &["Todos", "Manga", "Manhua", "Manhwa", "Webtoon"];
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
+const STATUS_CANCELLED: i32 = 5;
+const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 struct LoginResponse {
@@ -40,7 +53,8 @@ struct LoginResponse {
 
 #[derive(Deserialize)]
 struct ErrorResponse {
-    error: String,
+    #[serde(default)]
+    error: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -65,6 +79,12 @@ struct Manga {
     status: Option<String>,
     #[serde(default)]
     genres: Option<String>,
+    #[serde(default, rename = "type")]
+    kind: Option<String>,
+    #[serde(default, rename = "title_original")]
+    title_original: Option<String>,
+    #[serde(default, rename = "alt_titles")]
+    alt_titles: Option<String>,
     #[serde(default)]
     chapters: Option<Vec<Chapter>>,
 }
@@ -91,30 +111,110 @@ struct ChapterDetails {
     pages: Vec<String>,
 }
 
+fn resolve_base_url(path: &str) -> Option<String> {
+    Url::parse(BASE_URL)
+        .ok()
+        .and_then(|base| base.join(path).ok())
+        .map(Into::into)
+}
+
+fn parse_status(status: Option<&str>) -> i32 {
+    let normalized = status.map(|value| value.trim().to_lowercase());
+    match normalized.as_deref() {
+        Some(
+            "ongoing"
+            | "publishing"
+            | "currently_publishing"
+            | "em_andamento"
+            | "em andamento"
+            | "lancamento"
+            | "lançamento",
+        ) => STATUS_ONGOING,
+        Some("completed" | "complete" | "finished" | "finished_publishing" | "completo") => {
+            STATUS_COMPLETED
+        }
+        Some("cancelled" | "canceled" | "dropped" | "discontinued" | "cancelado" | "dropado") => {
+            STATUS_CANCELLED
+        }
+        Some("hiatus" | "on_hiatus" | "hiato") => STATUS_ON_HIATUS,
+        _ => STATUS_UNKNOWN,
+    }
+}
+
+fn strip_diacritics_lower(input: &str) -> String {
+    input
+        .to_lowercase()
+        .chars()
+        .map(|ch| match ch {
+            'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            'ñ' => 'n',
+            other => other,
+        })
+        .collect()
+}
+
+fn is_session_error(error: &str) -> bool {
+    let normalized = strip_diacritics_lower(error);
+    SESSION_ERRORS
+        .iter()
+        .any(|needle| normalized.contains(needle))
+}
+
 impl Manga {
+    fn alt_title_list(&self) -> Vec<String> {
+        let parsed: Vec<String> = match self.alt_titles.as_deref() {
+            None | Some("") => Vec::new(),
+            Some(raw) => serde_json::from_str::<Vec<Option<String>>>(raw).map_or_else(
+                |_| raw.split(['\n', '|', ';']).map(str::to_owned).collect(),
+                |items| items.into_iter().flatten().collect(),
+            ),
+        };
+        let title_lower = self.title.to_lowercase();
+        let mut seen = Vec::new();
+        let mut result = Vec::new();
+        for raw in self.title_original.iter().cloned().chain(parsed) {
+            let cleaned = raw.split_whitespace().collect::<Vec<_>>().join(" ");
+            if cleaned.is_empty() {
+                continue;
+            }
+            let lower = cleaned.to_lowercase();
+            if lower == title_lower || seen.contains(&lower) {
+                continue;
+            }
+            seen.push(lower);
+            result.push(cleaned);
+        }
+        result
+    }
+
     fn to_smanga(&self) -> SManga {
+        let mut description = MarkdownDescription::default();
+        description.description(self.description.as_deref());
+        description.alt_titles(&self.alt_title_list(), "Títulos alternativos");
+        let genres: Vec<&str> = [self.kind.as_deref(), self.genres.as_deref()]
+            .into_iter()
+            .flatten()
+            .collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
-            thumbnail_url: self
-                .cover
-                .as_ref()
-                .map(|cover| format!("{BASE_URL}{cover}")),
+            thumbnail_url: self.cover.as_deref().and_then(resolve_base_url),
             author: self.author.clone(),
-            description: self.description.clone(),
-            genre: self.genres.clone(),
-            status: match self.status.as_deref() {
-                Some("ongoing") => STATUS_ONGOING,
-                Some("completed") => STATUS_COMPLETED,
-                _ => STATUS_UNKNOWN,
-            },
+            description: description.build(),
+            genre,
+            status: parse_status(self.status.as_deref()),
             ..SManga::default()
         }
     }
 
     fn to_chapters(&self) -> Vec<SChapter> {
-        let mut chapters: Vec<SChapter> = self
-            .chapters
+        self.chapters
             .as_deref()
             .unwrap_or_default()
             .iter()
@@ -125,9 +225,8 @@ impl Manga {
                 date_upload: chapter.created_at.as_deref().map_or(0, parse_instant),
                 ..SChapter::default()
             })
-            .collect();
-        chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
-        chapters
+            .rev()
+            .collect()
     }
 }
 
@@ -135,9 +234,7 @@ fn chapter_name(chapter: &Chapter) -> String {
     if let Some(title) = chapter
         .title
         .as_deref()
-        .map(str::trim)
-        .filter(|title| !title.is_empty())
-        .filter(|title| title.parse::<f64>().is_err())
+        .filter(|title| !title.is_empty() && title.trim().parse::<f64>().is_err())
     {
         return title.to_owned();
     }
@@ -205,14 +302,6 @@ fn default_sort() -> SortSelection {
     }
 }
 
-fn path_starts_api(url: &str) -> bool {
-    url::Url::parse(url).is_ok_and(|parsed| {
-        parsed
-            .path_segments()
-            .is_some_and(|mut segments| segments.next() == Some("api"))
-    })
-}
-
 struct Credentials {
     email: String,
     password: String,
@@ -252,6 +341,10 @@ impl Roxinha {
         format!("{BASE_URL}/api{path}")
     }
 
+    fn chapter_page_url(chapter: &SChapter) -> String {
+        format!("{BASE_URL}/reader/{}", chapter.url)
+    }
+
     fn build_preferences(&self) -> Vec<Preference> {
         let (email, password) = self.credentials.lock().map_or_else(
             |_| (String::new(), String::new()),
@@ -289,10 +382,7 @@ impl Roxinha {
         self.token.lock().ok().and_then(|guard| guard.clone())
     }
 
-    async fn token(&self) -> Result<Option<String>, SourceError> {
-        if let Some(token) = self.cached_token() {
-            return Ok(Some(token));
-        }
+    async fn login_token(&self) -> Result<Option<String>, SourceError> {
         let (email, password) = self.credentials.lock().map_or_else(
             |_| (String::new(), String::new()),
             |guard| (guard.email.clone(), guard.password.clone()),
@@ -311,9 +401,7 @@ impl Roxinha {
             .header("Content-Type", "application/json");
         let response = self.net.send(request).await?;
         if response.code < 200 || response.code >= 300 {
-            return Err(SourceError::Io {
-                host_unreachable: false,
-            });
+            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
         }
         let login: LoginResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json: {error}")))?;
@@ -329,68 +417,99 @@ impl Roxinha {
         }
     }
 
-    async fn send(&self, url: &str, headers: &[(&str, String)]) -> Result<Response, SourceError> {
-        let is_api = path_starts_api(url);
-        let token = if is_api { self.token().await? } else { None };
-        let request = |token: Option<&str>| {
-            let mut request = Request::get(url);
-            for (name, value) in headers {
-                request = request.header(name, value);
-            }
-            match token {
-                Some(token) => request.header("Authorization", format!("Bearer {token}")),
-                None => request,
-            }
-        };
-        let response = self.net.send(request(token.as_deref())).await?;
-        if is_api && token.is_some() && response.code == 401 {
-            self.clear_token();
-            if let Some(fresh) = self.token().await? {
-                return self.net.send(request(Some(fresh.as_str()))).await;
-            }
-            return self.net.send(request(None)).await;
+    async fn access_ticket(
+        &self,
+        chapter_url: &str,
+        referer: &str,
+        token: &str,
+    ) -> Result<Option<String>, SourceError> {
+        let request = Request::get(format!("{chapter_url}/access"))
+            .header("Authorization", format!("Bearer {token}"))
+            .header("Referer", referer);
+        let response = self.net.send(request).await?;
+        if (200..300).contains(&response.code) {
+            let ticket: Ticket = serde_json::from_slice(&response.body)
+                .map_err(|error| SourceError::Other(format!("json: {error}")))?;
+            return Ok(Some(ticket.ticket));
         }
-        Ok(response)
+        let error = serde_json::from_slice::<ErrorResponse>(&response.body)
+            .ok()
+            .and_then(|parsed| parsed.error);
+        if response.code == 401 {
+            return Ok(None);
+        }
+        if response.code == 403 && error.as_deref().is_some_and(is_session_error) {
+            return Ok(None);
+        }
+        if let Some(message) = error {
+            return Err(SourceError::Other(message));
+        }
+        response.success()?;
+        Ok(None)
+    }
+
+    async fn chapter_auth(
+        &self,
+        chapter_url: &str,
+        referer: &str,
+    ) -> Result<(String, String), SourceError> {
+        if let Some(cached) = self.cached_token()
+            && let Some(ticket) = self.access_ticket(chapter_url, referer, &cached).await?
+        {
+            return Ok((cached, ticket));
+        }
+        self.clear_token();
+        let Some(fresh) = self.login_token().await? else {
+            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
+        };
+        let Some(ticket) = self.access_ticket(chapter_url, referer, &fresh).await? else {
+            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
+        };
+        Ok((fresh, ticket))
     }
 
     async fn get_json<T: for<'de> Deserialize<'de>>(&self, url: &str) -> Result<T, SourceError> {
-        let response = self.send(url, &[]).await?.success()?;
+        let response = self.net.send(Request::get(url)).await?.success()?;
         serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json: {error}")))
     }
 
-    async fn manga_update_inner(&self, manga: &SManga) -> Result<MangaUpdate, SourceError> {
-        let url = format!("{}/manga/{}", Self::api_url(""), manga.url);
-        let dto: Manga = self.get_json(&url).await?;
-        let mut details = dto.to_smanga();
-        details.initialized = true;
-        Ok(MangaUpdate {
-            manga: details,
-            chapters: dto.to_chapters(),
-        })
+    async fn fetch_manga(&self, id: &str) -> Result<Manga, SourceError> {
+        self.get_json(&format!("{}/manga/{id}", Self::api_url("")))
+            .await
     }
 
-    async fn manga_by_url(&self, url: &url::Url) -> Result<Option<SManga>, SourceError> {
-        let Some(id) = url.path_segments().and_then(|mut segments| segments.nth(1)) else {
+    async fn manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
+        let base_host = Url::parse(BASE_URL)
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_owned));
+        if url.host_str() != base_host.as_deref() {
+            return Ok(None);
+        }
+        let mut segments = url.path_segments().into_iter().flatten();
+        if segments.next() != Some("manga") {
+            return Ok(None);
+        }
+        let Some(id) = segments
+            .next()
+            .and_then(|segment| segment.parse::<i32>().ok())
+        else {
             return Ok(None);
         };
-        let update = self
-            .manga_update_inner(&SManga {
-                url: id.to_owned(),
-                ..SManga::default()
-            })
-            .await?;
-        Ok(Some(update.manga))
+        let dto = self.fetch_manga(&id.to_string()).await?;
+        let mut manga = dto.to_smanga();
+        manga.initialized = true;
+        Ok(Some(manga))
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
-        Ok(self.send(url, &[]).await?.success()?.into_fetched())
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
-}
-
-fn error_message(body: &[u8], code: u16) -> String {
-    serde_json::from_slice::<ErrorResponse>(body)
-        .map_or_else(|_| format!("Erro HTTP {code}"), |error| error.error)
 }
 
 #[async_trait]
@@ -477,7 +596,7 @@ impl Source for Roxinha {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if let Ok(url) = url::Url::parse(query)
+        if let Ok(url) = Url::parse(query)
             && matches!(url.scheme(), "http" | "https")
         {
             let mangas: Vec<SManga> = self.manga_by_url(&url).await?.into_iter().collect();
@@ -522,7 +641,13 @@ impl Source for Roxinha {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        self.manga_update_inner(&manga).await
+        let dto = self.fetch_manga(&manga.url).await?;
+        let mut details = dto.to_smanga();
+        details.initialized = true;
+        Ok(MangaUpdate {
+            manga: details,
+            chapters: dto.to_chapters(),
+        })
     }
 
     async fn urls(
@@ -534,29 +659,20 @@ impl Source for Roxinha {
             manga.map(|manga| format!("{BASE_URL}/manga/{}", manga.url)),
             chapters
                 .iter()
-                .map(|chapter| Some(format!("{BASE_URL}/manga/chapter/{}", chapter.url)))
+                .map(|chapter| Some(Self::chapter_page_url(chapter)))
                 .collect(),
         ))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let chapter_url = format!("{}/manga/chapter/{}", Self::api_url(""), chapter.url);
-        let access = self.send(&format!("{chapter_url}/access"), &[]).await?;
-        if access.code < 200 || access.code >= 300 {
-            let message = error_message(&access.body, access.code);
-            let message = if access.code == 401 {
-                format!("{message}. {LOGIN_HINT}")
-            } else {
-                message
-            };
-            return Err(SourceError::Other(message));
-        }
-        let ticket: Ticket = serde_json::from_slice(&access.body)
-            .map_err(|error| SourceError::Other(format!("json: {error}")))?;
-        let response = self
-            .send(&chapter_url, &[("x-chapter-access", ticket.ticket)])
-            .await?
-            .success()?;
+        let referer = Self::chapter_page_url(chapter);
+        let (token, ticket) = self.chapter_auth(&chapter_url, &referer).await?;
+        let request = Request::get(&chapter_url)
+            .header("Authorization", format!("Bearer {token}"))
+            .header("X-Chapter-Access", ticket)
+            .header("Referer", referer);
+        let response = self.net.send(request).await?.success()?;
         let details: ChapterDetails = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json: {error}")))?;
         Ok(details
@@ -566,7 +682,7 @@ impl Source for Roxinha {
             .map(|(index, page)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(format!("{BASE_URL}{page}")),
+                image_url: resolve_base_url(&page),
             })
             .collect())
     }
@@ -653,10 +769,41 @@ mod tests {
     }
 
     #[test]
-    fn detects_api_paths() {
-        assert!(path_starts_api(
-            "https://roxinha.online/api/manga/search/advanced"
-        ));
-        assert!(!path_starts_api("https://roxinha.online/manga/65"));
+    fn parses_expanded_statuses_and_alt_titles() {
+        assert_eq!(parse_status(Some("Lançamento")), STATUS_ONGOING);
+        assert_eq!(parse_status(Some("Completo")), STATUS_COMPLETED);
+        assert_eq!(parse_status(Some("Cancelado")), STATUS_CANCELLED);
+        assert_eq!(parse_status(Some("Hiato")), STATUS_ON_HIATUS);
+
+        let manga = Manga {
+            id: 7,
+            title: "Main Title".to_owned(),
+            cover: Some("/uploads/a.jpg".to_owned()),
+            author: Some("Author".to_owned()),
+            description: Some("Hello *world*".to_owned()),
+            status: Some("em_andamento".to_owned()),
+            genres: Some("Action, Drama".to_owned()),
+            kind: Some("Manhwa".to_owned()),
+            title_original: Some("Original  Title".to_owned()),
+            alt_titles: Some(r#"["Main Title", "Alt One", "alt one"]"#.to_owned()),
+            chapters: None,
+        };
+        let smanga = manga.to_smanga();
+        assert_eq!(smanga.genre.as_deref(), Some("Manhwa, Action, Drama"));
+        assert_eq!(
+            smanga.thumbnail_url.as_deref(),
+            Some("https://roxinha.online/uploads/a.jpg")
+        );
+        assert_eq!(
+            smanga.description.as_deref(),
+            Some("Hello \\*world\\*\n\n**Títulos alternativos:**\n- Original Title\n- Alt One")
+        );
+    }
+
+    #[test]
+    fn detects_session_errors_ignoring_diacritics() {
+        assert!(is_session_error("Token inválido ou expirado"));
+        assert!(is_session_error("Usuário inativo ou não encontrado"));
+        assert!(!is_session_error("Capítulo bloqueado"));
     }
 }

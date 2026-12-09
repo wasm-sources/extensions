@@ -108,7 +108,9 @@ pub struct ImageKeyDto {
 }
 
 pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
-    let card_sel = parse_selector("div.manga-card, div.manga-item-grid > div.uk-panel")?;
+    let card_sel = parse_selector(
+        "div.manga-card, div.manga-item-grid > div.uk-panel, div.manga-item-details",
+    )?;
     let link_sel = parse_selector("h2 a, h3 a")?;
     let img_sel = parse_selector("img")?;
     let mut mangas = Vec::new();

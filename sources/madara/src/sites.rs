@@ -214,6 +214,10 @@ pub enum Quirk {
     VipEarlyAccess,
     WorkCatalogueFilters,
     YearlessChapterDates,
+    ClassicViewCookie,
+    ArchiveTotalCount,
+    MhclMathUnlock,
+    ProgressiveReaderFallback,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -398,8 +402,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 201);
-        assert_eq!(sites, 209);
+        assert_eq!(files, 200);
+        assert_eq!(sites, 208);
     }
 
     #[test]

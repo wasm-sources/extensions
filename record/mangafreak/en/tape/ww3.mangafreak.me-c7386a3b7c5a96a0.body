@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Search Query for love - MangaFreak</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="/style.css?v84" type="text/css">
+	<link rel="shortcut icon" href="/misc/MF.ico?1">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+	<script src="/misc/advanced_search.js?1" defer></script>
+	<script defer>
+		function togglemobile() {
+			document.getElementsByClassName("navigation")[0].classList.toggle("responsive");
+		}
+		function show_description(element) {
+			var desc;
+			var info = document.getElementsByClassName('genre_info')[0];
+			desc = element.getAttribute('datagenre');
+			info.innerHTML = '<strong>' + element.innerHTML + '</strong>' + desc;
+		}
+		function hide_description(element) {
+			var info = document.getElementsByClassName('genre_info')[0];
+			info.innerHTML = '<strong>Click To Include Genre<br>Double Click To Exclude Genre</strong>';
+		}
+	</script>
+<META NAME="ROBOTS" CONTENT="NOINDEX, FOLLOW">
+</head>
+<body>
+	<div id="tooltip">
+	</div>
+	<div class="god_box">
+		<script src="/misc/search.js"></script>
+ 		<div class="header">
+			<div class="header_section">
+				<ul class="navigation">
+					<li><a href="/">Home</a></li>
+					<li><a href="/Mangalist">Manga List</a></li>
+					<li><a href="/Latest_Releases">New Release</a></li>
+					<li><a href="/Genre">Genre</a></li>
+					<li><a href="/History">History</a></li>
+					<li><a href="/Bookmark">Bookmark</a></li>					
+					<li><a href="/Random">Random</a></li>
+					<li>
+						<form class="search_bar" onsubmit="return dosearch(this);">
+							<input type="submit" value='' aria-label="Search">
+							<input name="search" class="search" type="text" placeholder="Search" required>
+						</form>
+					</li>
+					<li><a href="/Find">Search More</a></li>
+					<li class="icon">
+						<div href="javascript:void(0);" onclick="togglemobile()">&#9776;</div>
+					</li>
+				</ul>
+			</div>
+		</div>		<div class="main">
+			<div class="main_section">
+				<div class="search_main">
+					<div class="search_box">
+						<input id="search_both" name="search" type="text" placeholder="You can search both manga and mangaka here" value="love">
+						<input type="submit" value="" class="submit_button" onsubmit="return false">
+					</div>
+					<div class="select_genre">
+						<div class="genre_table">
+							<div class="genre_info">
+							<strong>Click To Include Genre<br>Double Click To Exclude Genre</strong>
+							</div>
+							<div id="genrebox">
+								<!-- <div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="One or more heroes is thrust into a series of challenges that require physical feats, extended fights and frenetic chases.">Action</div>-->
+								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="One or more heroes is thrust into a series of challenges that require physical feats, extended fights and frenetic chases.">Act</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Actions</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Add</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Adult</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Adventure</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Animated</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Comedy</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Demons</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Drama</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Ecchi</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Fantasy</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Full Color</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Gender Bender</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Harem</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Historica</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Ancients</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Horror</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Isekai</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Josei</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Life</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Lolicon</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Magic</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Manhwa</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Martial Arts</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Mature</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Mecha</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Military</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Mystery</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">One Shot</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Psychological</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Reincarnation</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Romance</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">School</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">School Life</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">School Of Life</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Sci Fi</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Seinen</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shotacon</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shoujo</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shoujo Ai</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shoujoai</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shounen</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shounen Ai</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Shounenai</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Slice Of Life</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Smut</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Sports</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Super Power</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Superhero</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Supernatural</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Tragedy</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Vampire</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Villainess</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Web Comic</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Webtoon</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Yaoi</div>								<div class="genreoption check0" onmouseover="show_description(this)" onmouseout="hide_description()" datagenre="">Yuri</div>															</div>
+						</div>
+						<div class="options_table">
+							<div>
+								<span>Manga Type:</span>
+								<select id="type" name="type">
+									<option value="0" selected="selected">Both (Manga And Manhwa)</option>
+									<option value="1">Manga</option>
+									<option value="2">Manhwa</option>
+								</select>
+							</div>
+							<div>
+								<span>Manga Status:</span>
+								<select id="status" name="status">
+									<option value="0" selected="selected">Both (Completed And Ongoing)</option>
+									<option value="1">Completed</option>
+									<option value="2">Ongoing</option>
+								</select>
+							</div>
+							<div>
+								<span></span>
+								<span>
+									<input type="hidden" name="genre" id="genre"/>
+									<input type="hidden" class="firsturl" value="/Find/" name="firsturl"/>
+									<input type="hidden" class="secondurl" value="/Genre/" name="secondurl"/>
+									<input type="hidden" class="thirdurl" value="/Status/" name="thirdurl"/>
+									<input type="hidden" class="fourthurl" value="/Type/" name="fourthurl"/>
+									<input type="hidden" class="fifthurl" value="https://ww3.mangafreak.me" name="fifthurl"/>
+									<input type="submit" value="" class="submit_button" onsubmit="return false">
+									<input type="button" value="" class="reset_button">
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="search_result_box">
+					
+						<div class="pagination">
+						<a class="n_p active" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=1">1</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=2">2</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=3">3</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=4">4</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=5">5</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=6">6</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=7">7</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=8">8</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=9">9</a><a class="next_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=2">›</a><a class="last_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=15">»</a>						</div>
+					
+						<div class="search_result">
+							<div class="manga_result">
+						<h3>Manga/Manhwa Result</h3>								<div class="manga_search_item">
+									<h6>1.</h6>
+									<span>
+										<a href="/Manga/Kimi_O_Aisuru_Koto_Wa_Nai_To_Itta_Koori_No_Majutsushi_Sama_No_Kataomoi_Aite_Ga_Hensou_Shita_Watashi_Datta"><img src="https://images.mangafreak.me/manga_images/kimi_o_aisuru_koto_wa_nai_to_itta_koori_no_majutsushi_sama_no_kataomoi_aite_ga_hensou_shita_watashi_datta.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Kimi_O_Aisuru_Koto_Wa_Nai_To_Itta_Koori_No_Majutsushi_Sama_No_Kataomoi_Aite_Ga_Hensou_Shita_Watashi_Datta">"Kimi o Aisuru koto wa Nai" to Itta Koori no Majutsushi-sama no Kataomoi Aite ga, Hensou Shita Watashi datta</a>
+										</h3>
+										<div>
+											24 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+																					</strong>
+										<div>
+											<a href="/Genre/Fantasy">Fantasy</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>2.</h6>
+									<span>
+										<a href="/Manga/1_2_Love"><img src="https://images.mangafreak.me/manga_images/1_2_love.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/1_2_Love">1/2 Love!</a>
+										</h3>
+										<div>
+											2 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Gender_Bender">Gender Bender</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>3.</h6>
+									<span>
+										<a href="/Manga/1_3_No_Kareshi"><img src="https://images.mangafreak.me/manga_images/1_3_no_kareshi.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/1_3_No_Kareshi">1/3 No Kareshi</a>
+										</h3>
+										<div>
+											0 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>4.</h6>
+									<span>
+										<a href="/Manga/10_Nenkan_Tomodachida_To_Omotteta_Otokonoko_Ni_Kokuhaku_Sareru_Ohanashi"><img src="https://images.mangafreak.me/manga_images/10_nenkan_tomodachida_to_omotteta_otokonoko_ni_kokuhaku_sareru_ohanashi.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/10_Nenkan_Tomodachida_To_Omotteta_Otokonoko_Ni_Kokuhaku_Sareru_Ohanashi">10-Nenkan Tomodachida to Omotteta Otokonoko ni Kokuhaku sareru Ohanashi</a>
+										</h3>
+										<div>
+											40b Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Ecchi">Ecchi</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shounen">Shounen</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>5.</h6>
+									<span>
+										<a href="/Manga/3q_Love_Stories"><img src="https://images.mangafreak.me/manga_images/3q_love_stories.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/3q_Love_Stories">3Q love stories</a>
+										</h3>
+										<div>
+											3 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Romance">Romance</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>6.</h6>
+									<span>
+										<a href="/Manga/A_Business_Proposal"><img src="https://images.mangafreak.me/manga_images/a_business_proposal.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/A_Business_Proposal">A Business Proposal</a>
+										</h3>
+										<div>
+											124 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manhwa (Read Left to Right)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Drama">Drama</a>, <a href="/Genre/Josei">Josei</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Slice_Of_Life">Slice Of Life</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>7.</h6>
+									<span>
+										<a href="/Manga/A_Love_Guard"><img src="https://images.mangafreak.me/manga_images/a_love_guard.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/A_Love_Guard">A Love Guard</a>
+										</h3>
+										<div>
+											3 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manhwa (Read Left to Right)										</strong>
+										<div>
+											<a href="/Genre/Action">Action</a>, <a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>8.</h6>
+									<span>
+										<a href="/Manga/A_Love_That_Feels_The_Cold"><img src="https://images.mangafreak.me/manga_images/a_love_that_feels_the_cold.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/A_Love_That_Feels_The_Cold">A Love That Feels The Cold</a>
+										</h3>
+										<div>
+											1 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Drama">Drama</a>, <a href="/Genre/One_Shot">One Shot</a>, <a href="/Genre/Shounenai">Shounenai</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>9.</h6>
+									<span>
+										<a href="/Manga/A_Sign_Of_Affection"><img src="https://images.mangafreak.me/manga_images/a_sign_of_affection.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/A_Sign_Of_Affection">A Sign of Affection</a>
+										</h3>
+										<div>
+											61 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>, <a href="/Genre/Slice_Of_Life">Slice Of Life </a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>10.</h6>
+									<span>
+										<a href="/Manga/Accept_My_Fist_Of_Love"><img src="https://images.mangafreak.me/manga_images/accept_my_fist_of_love.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Accept_My_Fist_Of_Love">ACCEPT MY FIST OF LOVE</a>
+										</h3>
+										<div>
+											4 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujoai">Shoujoai</a>, <a href="/Genre/Yuri">Yuri</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>11.</h6>
+									<span>
+										<a href="/Manga/Ai_Ga_Kami_Wo_Korosu_Toki"><img src="https://images.mangafreak.me/manga_images/ai_ga_kami_wo_korosu_toki.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Ga_Kami_Wo_Korosu_Toki">Ai ga Kami wo Korosu Toki</a>
+										</h3>
+										<div>
+											2 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Drama">Drama</a>, <a href="/Genre/Yaoi">Yaoi</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>12.</h6>
+									<span>
+										<a href="/Manga/Ai_Heya"><img src="https://images.mangafreak.me/manga_images/ai_heya.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Heya">Ai Heya</a>
+										</h3>
+										<div>
+											1 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Josei">Josei</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Slice_Of_Life">Slice Of Life</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>13.</h6>
+									<span>
+										<a href="/Manga/Ai_Hime_Ai_To_Himegoto"><img src="https://images.mangafreak.me/manga_images/ai_hime_ai_to_himegoto.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Hime_Ai_To_Himegoto">Ai Hime Ai To Himegoto</a>
+										</h3>
+										<div>
+											13 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Drama">Drama</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>14.</h6>
+									<span>
+										<a href="/Manga/Ai_Kora"><img src="https://images.mangafreak.me/manga_images/ai_kora.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Kora">Ai Kora</a>
+										</h3>
+										<div>
+											119 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Drama">Drama</a>, <a href="/Genre/Ecchi">Ecchi</a>, <a href="/Genre/Harem">Harem</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shounen">Shounen</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>15.</h6>
+									<span>
+										<a href="/Manga/Ai_Ore"><img src="https://images.mangafreak.me/manga_images/ai_ore.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Ore">Ai Ore!</a>
+										</h3>
+										<div>
+											23 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Drama">Drama</a>, <a href="/Genre/Gender_Bender">Gender Bender</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>16.</h6>
+									<span>
+										<a href="/Manga/Ai_Wo_Chodai"><img src="https://images.mangafreak.me/manga_images/ai_wo_chodai.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Wo_Chodai">Ai wo Chodai!</a>
+										</h3>
+										<div>
+											16 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Josei">Josei</a>, <a href="/Genre/Romance">Romance</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>17.</h6>
+									<span>
+										<a href="/Manga/Ai_Wo_Utau_Yori_Ore_Ni_Oborero"><img src="https://images.mangafreak.me/manga_images/ai_wo_utau_yori_ore_ni_oborero.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Ai_Wo_Utau_Yori_Ore_Ni_Oborero">Ai wo Utau Yori Ore ni Oborero</a>
+										</h3>
+										<div>
+											5 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+																					</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Drama">Drama</a>, <a href="/Genre/Gender_Bender">Gender Bender</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>18.</h6>
+									<span>
+										<a href="/Manga/Aiki"><img src="https://images.mangafreak.me/manga_images/aiki.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Aiki">Aiki</a>
+										</h3>
+										<div>
+											98 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Action">Action</a>, <a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Ecchi">Ecchi</a>, <a href="/Genre/Harem">Harem</a>, <a href="/Genre/Martial_Arts">Martial Arts</a>, <a href="/Genre/Mature">Mature</a>, <a href="/Genre/Seinen">Seinen</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>19.</h6>
+									<span>
+										<a href="/Manga/Aishiteru_Game_Wo_Owarasetai"><img src="https://images.mangafreak.me/manga_images/aishiteru_game_wo_owarasetai.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Aishiteru_Game_Wo_Owarasetai">Aishiteru Game wo Owarasetai</a>
+										</h3>
+										<div>
+											73 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shounen">Shounen </a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>20.</h6>
+									<span>
+										<a href="/Manga/Aishiteru_Tte_Itte_Mo_Ii_Yo"><img src="https://images.mangafreak.me/manga_images/aishiteru_tte_itte_mo_ii_yo.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Aishiteru_Tte_Itte_Mo_Ii_Yo">Aishiteru tte Itte mo Ii yo</a>
+										</h3>
+										<div>
+											9 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>21.</h6>
+									<span>
+										<a href="/Manga/Aishiteruze_Baby"><img src="https://images.mangafreak.me/manga_images/aishiteruze_baby.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Aishiteruze_Baby">Aishiteruze Baby</a>
+										</h3>
+										<div>
+											33 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Animated">Animated</a>, <a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Drama">Drama</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>, <a href="/Genre/Slice_Of_Life">Slice Of Life</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>22.</h6>
+									<span>
+										<a href="/Manga/Akuma_De_Koi_Shiyou"><img src="https://images.mangafreak.me/manga_images/akuma_de_koi_shiyou.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Akuma_De_Koi_Shiyou">Akuma de Koi Shiyou</a>
+										</h3>
+										<div>
+											1 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>23.</h6>
+									<span>
+										<a href="/Manga/Akuma_De_Sourou"><img src="https://images.mangafreak.me/manga_images/akuma_de_sourou.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Akuma_De_Sourou">Akuma De Sourou</a>
+										</h3>
+										<div>
+											42 Chapters Published. (Completed)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>24.</h6>
+									<span>
+										<a href="/Manga/Akuma_Demo_Koi_Ga_Shitai"><img src="https://images.mangafreak.me/manga_images/akuma_demo_koi_ga_shitai.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Akuma_Demo_Koi_Ga_Shitai">Akuma demo Koi Ga Shitai!</a>
+										</h3>
+										<div>
+											12 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+																					</strong>
+										<div>
+											<a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Ecchi">Ecchi</a>, <a href="/Genre/Romance">Romance</a>, <a href="/Genre/Shounen">Shounen</a>, <a href="/Genre/Supernatural">Supernatural</a>										</div>
+									</span>
+								</div>
+								
+														<div class="manga_search_item">
+									<h6>25.</h6>
+									<span>
+										<a href="/Manga/Akuma_To_Love_Song"><img src="https://images.mangafreak.me/manga_images/akuma_to_love_song.jpg"></a>
+									</span>
+									<span>
+										<h3>
+											<a href="/Manga/Akuma_To_Love_Song">Akuma To Love Song</a>
+										</h3>
+										<div>
+											91 Chapters Published. (Ongoing)
+										</div>
+										<strong>
+											Manga (Read Right to Left)										</strong>
+										<div>
+											<a href="/Genre/Romance">Romance</a>, <a href="/Genre/School_Life">School Life</a>, <a href="/Genre/Shoujo">Shoujo</a>										</div>
+									</span>
+								</div>
+								
+													</div>
+							<div class="mangaka_result">
+								<h3>Author Result</h3>								<div class="mangaka_search_item">
+									<h6>1. Ak Lovelace</h6>
+									<div class="mangaka_manga_list">
+																			<div class="mangaka_manga_item">
+											<span>
+												<img src="https://images.mangafreak.me/manga_images/city_of_walls.jpg">
+											</span>
+											<span class="mangaka_manga_info">
+												<h5>
+													<a href="/Manga/City_Of_Walls">City of Walls</a>
+												</h5>
+												<div>
+													<a href="/Genre/Action">Action</a>												</div>
+											</span>
+										</div>
+																		</div>
+								</div>
+																<div class="mangaka_search_item">
+									<h6>2. Love Black Cat</h6>
+									<div class="mangaka_manga_list">
+																			<div class="mangaka_manga_item">
+											<span>
+												<img src="https://images.mangafreak.me/manga_images/shishang_zui_qiang_jiazu.jpg">
+											</span>
+											<span class="mangaka_manga_info">
+												<h5>
+													<a href="/Manga/Shishang_Zui_Qiang_Jiazu">SHISHANG ZUI QIANG JIAZU</a>
+												</h5>
+												<div>
+													<a href="/Genre/Action">Action</a>, <a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Martial_Arts">Martial Arts</a>, <a href="/Genre/Shounen">Shounen</a>, <a href="/Genre/Supernatural">Supernatural</a>												</div>
+											</span>
+										</div>
+																		</div>
+								</div>
+																<h3>Artist Result</h3>								<div class="mangaka_search_item">
+									<h6>1. Love Black Cat</h6>
+									<div class="mangaka_manga_list">
+																			<div class="mangaka_manga_item">
+											<span>
+												<img src="https://images.mangafreak.me/manga_images/shishang_zui_qiang_jiazu.jpg">
+											</span>
+											<span class="mangaka_manga_info">
+												<h5>
+													<a href="/Manga/Shishang_Zui_Qiang_Jiazu">SHISHANG ZUI QIANG JIAZU</a>
+												</h5>
+												<div>
+													<a href="/Genre/Action">Action</a>, <a href="/Genre/Comedy">Comedy</a>, <a href="/Genre/Martial_Arts">Martial Arts</a>, <a href="/Genre/Shounen">Shounen</a>, <a href="/Genre/Supernatural">Supernatural</a>												</div>
+											</span>
+										</div>
+																		</div>
+								</div>
+															</div>
+						</div>
+					
+						<div class="pagination">
+						<a class="n_p active" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=1">1</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=2">2</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=3">3</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=4">4</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=5">5</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=6">6</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=7">7</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=8">8</a><a class="n_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=9">9</a><a class="next_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=2">›</a><a class="last_p" href="/Find/love/Genre/000000000000000000000000000000000000000/Type/0/Status/0?page=15">»</a>						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<button id="back-to-top" onclick="scrollToTop()">↑</button>
+		<div class="footer">
+			<div class="footer_section">
+				<div class="title">
+					&nbsp
+				</div>
+				<div class="box">
+					<div class="footer_box">
+						<div>
+							<span>
+								<div>
+								    <script type="text/javascript">
+								        aclib.runBanner({
+								            zoneId: '12219906',
+								        });
+								    </script>
+								</div>
+							</span>
+						</div>
+						<div>
+							<span>
+
+							</span>
+						</div>
+						<div>
+							<span>
+								<div>
+								    <script type="text/javascript">
+								        aclib.runBanner({
+								            zoneId: '12219906',
+								        });
+								    </script>
+								</div>					 
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="title">
+					[MANGAFREAK]
+				</div>
+				<div class="box footer_info">
+					<div>Mangafreak&copy; Copyright 2026 | <a href="/About-Us">About Us</a> | <a href="/Contact">Contact Us</a> | <a href="/Privacy-Policy">Privacy Policy</a> | <a href="/Term-Of-Use">Term of Use</a></div>
+					Be reminded that we don't take any credit for any of the manga. We are just sharing the manga to promote the creator's work.
+					<div class="social_sharing">
+						<a href="https://www.facebook.com/mangafreakme" class="facebook" target="_blank" rel="noreferrer"><img src="/share/fb2.webp" id="fb" alt="Mangafreak Facebook" width="32" height="32"></a>
+						<a href="https://mastodon.social/@euko" class="mastodon" target="_blank" rel="noreferrer"><img src="/share/mastodon.webp" id="tm" alt="Mangafreak Mastodon" width="32" height="32"></a>
+						<a href="https://www.pinterest.com/mfana876/mangafreak/" class="pinterest" target="_blank" rel="noreferrer"><img src="/share/pin2.webp" id="pn" alt="Mangafreak Pinterest" width="32" height="32"></a>
+						<a href="https://bsky.app/profile/mangafreakme.bsky.social" class="bluesky" target="_blank" rel="noreferrer"><img src="/share/bluesky.webp" id="pn" alt="Mangafreak Bluesky" width="32" height="32"></a>
+						<a href="https://www.tumblr.com/mfreakme" class="tumblr" target="_blank" rel="noreferrer"><img src="/share/tumb2.webp" id="pn" alt="Mangafreak Tumblr" width="32" height="32"></a>
+					</div>
+					<div class="backlinks">
+					</div>
+				</div>
+			</div>
+<script type="text/javascript">
+  aclib.runPop({
+      zoneId: '8366274',
+  });
+</script>			
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N7EZS9JGMJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-N7EZS9JGMJ");</script>
+<script src="/misc/top.js"></script>	</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d32fe7e1525d404ba057f642998e9d53","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

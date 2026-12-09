@@ -1,0 +1,83 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 203984087587807085
+ },
+ "result": [
+  {
+   "type": "Header",
+   "name": "Les filtres sont ignorés par la recherche texte"
+  },
+  {
+   "type": "Select",
+   "name": "Trier par",
+   "values": [
+    "Populaires",
+    "Récemment mis à jour",
+    "Récemment ajoutés",
+    "Alphabétique (A-Z)",
+    "Meilleures notes"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Type",
+   "values": [
+    "Tous",
+    "Manhwa",
+    "Manga"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Statut",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "En cours",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Terminé",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "En pause",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Minimum de chapitres",
+   "values": [
+    "Tous",
+    "10+",
+    "50+",
+    "100+",
+    "200+",
+    "300+",
+    "500+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "CheckBox",
+   "name": "Premium uniquement",
+   "default": false
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796587131555
+}

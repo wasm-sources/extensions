@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('mv-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var htmlEl = document.documentElement;
+          if (theme === 'dark' || (!theme && prefersDark)) {
+            htmlEl.classList.add('dark');
+            htmlEl.style.backgroundColor = '#15171a';
+            htmlEl.style.color = '#eceff4';
+          } else {
+            htmlEl.classList.remove('dark');
+            htmlEl.style.backgroundColor = '#f7f8fc';
+            htmlEl.style.color = '#222831';
+          }
+        } catch (e) { }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    
+    <!-- ↓↓↓ SECTION GÉRÉE PAR LE MIDDLEWARE ↓↓↓ -->
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <title> - Les Poroïniens</title>
+    <meta name="description" content="Retrouvez toutes les sorties des Poroïniens en un seul et unique endroit !">
+    <meta property="og:title" content=" - Les Poroïniens" />
+    <meta property="og:description" content="Retrouvez toutes les sorties des Poroïniens en un seul et unique endroit !" />
+    <meta property="og:image" content="https://lesporoiniens.org/img/banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://lesporoiniens.org/zzzz-missing" />
+    <meta name="twitter:title" content=" - Les Poroïniens">
+    <meta name="twitter:description" content="Retrouvez toutes les sorties des Poroïniens en un seul et unique endroit !">
+    <meta name="twitter:image" content="https://lesporoiniens.org/img/banner.jpg">
+  
+    <!-- ↑↑↑ FIN DE LA SECTION ↑↑↑ -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/img/icon.png" /> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+    <link rel="stylesheet" href="/css/style.css" /> 
+    <link rel="stylesheet" href="/css/layout.css" /> 
+    <link rel="stylesheet" href="/css/components/header.css" />
+    <link rel="stylesheet" href="/css/components/mobile-menu.css" />
+    <link rel="stylesheet" href="/css/components/general.css" />
+    <link rel="stylesheet" href="/css/components/cards.css" />
+    <link rel="stylesheet" href="/css/components/carousel.css" />
+    <link rel="stylesheet" href="/css/components/gallery-lightbox.css" />
+    <link rel="stylesheet" href="/css/components/accordion.css" />
+    <link rel="stylesheet" href="/css/components/interactions.css" /> <!-- AJOUT DE CETTE LIGNE -->
+    <link rel="stylesheet" href="/css/pages/series-detail.css" /> 
+  
+    <script src="/js/theme-init.js"></script> 
+</head>
+<body id="seriesdetailpage">
+    <header id="main-header"></header>
+    <div class="mobile-menu-overlay" id="main-mobile-menu-overlay"></div>
+  
+    <main>
+      <section id="series-detail-section" class="series-detail-page">
+        <p class="loading-message">Chargement...</p>
+      </section>
+    </main>
+  
+    <!-- NOUVELLE LIGNE : Placeholder pour les données de la série -->
+    <script id="series-data-placeholder" type="application/json">SERIES_DATA_PLACEHOLDER</script>
+  
+    <script src="/js/index.js" type="module"></script> 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8712b5f7daff4ee6ba001ed58a2386df","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <meta name="robots" content="noarchive" />
+
+ <meta name="viewport" content="width=device-width">
+
+
+ <link rel="stylesheet" href="/css/common.css.php" media="screen">
+ <script type="text/javascript" src="/js/jquery-3.6.0.min.js"></script>
+
+ 
+
+<style type="text/css" media="screen">
+/* ヘッダ：検索窓 */
+.common-header .search_icon {
+	text-align: right;
+	vertical-align: middle;
+	padding-right:10px;
+}
+.common-header .search_icon img {
+	width:20%;
+	max-width: 30px;
+}
+@media screen and (max-width: 767px) {
+	.common-header .search_icon img {
+		max-width: 23px;
+		margin-top:12px;
+	}
+}
+
+.common-header .search_box {
+	display: none;
+	background-color: initial;
+	margin: 0;
+	padding: 2px 10px 0px 5px;
+	vertical-align: top;
+}
+
+.common-header .search {
+	width:100%;
+	/*margin-top: 10px;*/
+	position:relative;
+}
+.common-header .search-input-box {
+	height:34px;
+	width: 100%;
+	padding: 0 30px;
+	border: solid 1px #D5D4D5;
+	border-radius:3px 0 0 3px;
+}
+.common-header .search-button{
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/icon-search-gray.png') no-repeat 0 0;
+	background-position: center;
+	background-size:25px auto;
+	position:absolute;
+	top:2px;
+	left:2px;
+	cursor : pointer;
+}
+.common-header .search-close-button {
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/close.png') no-repeat 0 0;
+	background-position: center;
+	background-size:16px auto;
+	position:absolute;
+	top:2px;
+	right:2px;
+	cursor : pointer;
+}
+</style>
+<script type="text/javascript">
+$(function() {
+	$('.common-header .search_icon').on('click', function() {
+		var h = $('.common-header .parent').height();
+		$('.common-header .parent').height(h);
+		$('.common-header-logo').css('display', 'none');
+		$('.common-header .search_icon').css('display', 'none');
+		$('.common-header .search_box').css('display', 'table-cell');
+		$('.common-header .search-input-box').focus();
+	});
+	$('.common-header .search-close-button').on('click', function() {
+		$('.common-header .search_box').css('display', 'none');
+		$('.common-header-logo').css('display', 'table-cell');
+		$('.common-header .search_icon').css('display', 'table-cell');
+	});
+});
+</script>
+
+
+<link rel="apple-touch-icon" href="/img/common/web_icon.png">
+
+<title>学園 のマンガ一覧｜マンガほっとWEB</title>
+
+<meta property="fb:app_id" content="1668188140098602" />
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="学園 のマンガ一覧｜マンガほっとWEB"/>
+<meta property="og:description" content="" />
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mangahot_jp">
+<meta name="twitter:title" content="学園 のマンガ一覧｜マンガほっとWEB">
+<meta name="twitter:description" content="">
+<meta property="og:url" content="http://web.mangahot.jp/" />
+<meta name="twitter:url" content="http://web.mangahot.jp/" />	
+
+
+</head>
+
+
+<body>
+
+<header class="common-header">
+	<div class="parent">
+		<div class="child common-header-logo">
+			<a href="/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'logo','value': '1'});"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a>
+		</div>
+		<div class="child search_icon">
+			<a href="javascript:void(0);"><img src="/img/common/search_icon_white.png" alt="マンガほっと 検索"></a>
+		</div>
+		<div class="child100 search_box">
+			<form action="/search/" method="get">
+				<div class="search">
+					<input type="text" name="keyword" class="search-input-box" value="" placeholder="作品名、作家名で検索" maxlength="50" required="required">
+					<input class="search-button" type="submit" value="">
+					<div class="search-close-button"></div>
+				</div>
+			</form>
+		</div>
+	</div><!-- .parent -->
+	<div class="menu-link">
+
+
+		
+		<a href="/login.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'login','value': '1'});">ログイン</a>
+		<a href="/ranking/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'ranking','value': '1'});">ランキング</a>
+		<a href="/zenon/list.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'zenon','value': '1'});">ゼノン</a>
+
+
+
+	</div>
+</header>
+
+<style type="text/css" media="screen">
+
+/*----------------------------------------------*/
+.content {
+	width:  100%;
+}
+.box {
+	margin-bottom: 0;
+}
+
+.content .title {
+	background-color: #FCE7E6;
+	font-weight: bold;
+	font-size: 110%;
+	color: #000;
+	padding: 15px;
+	text-align: left;
+}
+
+
+/* --------------*/
+/*    ジャンル     */
+/* --------------*/
+.list_box1 {
+	padding: 10px;
+}
+.genre {
+	/*display: none;*/
+}
+.genre .work_name {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top:10px;
+}
+
+
+/* -------------*/
+/*  リストタイプ1   */
+/* -------------*/
+.list_box1 {
+	background-color: #fff;
+	padding:10px;
+}
+.list_box1 a {
+	color: #000;
+}
+
+.list_box1 .parent {
+	#border-top: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .end {
+	border-bottom: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .child30,
+.list_box1 .child35 {
+	vertical-align: top;
+	padding-top:0px;
+}
+.list_box1 .child30 img,
+.list_box1 .child35 img {
+	width: 100%;
+	padding:4px 0;
+}
+.list_box1 .child70,
+.list_box1 .child65 {
+	padding: 5px 0px 5px 10px;
+	vertical-align: top;
+}
+.list_box1 .work_name {
+	font-weight: bold;
+	font-size: 100%;
+	font-size:16px;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.list_box1 .catchphrase {
+	font-size: 13px;
+	line-height:120%;
+	margin-top:5px;
+}
+.list_box1 .author {
+	margin-top: 5px;
+	font-size: 85%;
+
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ellipsis {
+	position: relative;
+	/*
+	height: 28px;
+	line-height: 14px;
+	*/
+	height: 24px;
+	line-height: 12px;
+	overflow: hidden;
+}
+
+.ellipsis:before, .ellipsis:after {
+	position: absolute;
+	background: #fff;
+}
+
+.ellipsis:before {
+	content: "…";
+	bottom: 0;
+	right: 11px;
+}
+
+.ellipsis:after {
+	content: "";
+	width: 100%;
+	height: 100%;
+}
+
+/* for webkit */
+.ellipsis2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+</style>
+
+<div class="content">
+	<div class="title">
+		学園のマンガ一覧
+	</div>
+		<div class="list_box1 box genre">			<a href="/works/detail.php?work_code=z_R0186" class="parent">
+				<div class="child30">
+					<img src="/app_img/337/banner_medium_1759291019.6092.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #fff; margin-top:-8px;"></div>
+					<div class="work_name">オタクに優しいギャルはいない!?</div>
+					<div class="catchphrase ellipsis2">どっちの「好き」と一緒にいたい!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0012" class="parent">
+				<div class="child30">
+					<img src="/app_img/377/banner_medium_1687745772.2287.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">フィルター越しのカノジョ 無修正版</div>
+					<div class="catchphrase ellipsis2">クラスメイトが裏垢女子!? ちょっぴりえっちな学園ラブコメ♡</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0198" class="parent">
+				<div class="child30">
+					<img src="/app_img/376/banner_medium_1687744849.3503.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">フィルター越しのカノジョ</div>
+					<div class="catchphrase ellipsis2">クラスメイトが裏垢女子!? ちょっぴりえっちな学園ラブコメ♡</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0241" class="parent">
+				<div class="child30">
+					<img src="/app_img/471/banner_medium_1751519046.9657.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">狼少年真神くん</div>
+					<div class="catchphrase ellipsis2">彼の愛情表現は、赤面するほど直球（ストレート）。　</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=e_R0031" class="parent">
+				<div class="child30">
+					<img src="/app_img/469/banner_medium_1729732222.0974.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">Secret Girl through the Filter English version</div>
+					<div class="catchphrase ellipsis2">My classmate runs a thirst trap account!? A naughty school romcom ♥</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0092" class="parent">
+				<div class="child30">
+					<img src="/app_img/72/banner_medium_1564535190.7721.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">女子高生のつれづれ</div>
+					<div class="catchphrase ellipsis2">男子禁制！女子高生の刺激的な日常!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0081" class="parent">
+				<div class="child30">
+					<img src="/app_img/163/banner_medium_1530602478.548.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">籠球者－バスケモノ－</div>
+					<div class="catchphrase ellipsis2">絶対無理なんて絶対ねぇ!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0230" class="parent">
+				<div class="child30">
+					<img src="/app_img/445/banner_medium_1720139701.3623.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">嫌われ者の悪役令嬢アリーシャ・リブラはまげられない</div>
+					<div class="catchphrase ellipsis2">悪役令嬢、現実世界に逆転生!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0076" class="parent">
+				<div class="child30">
+					<img src="/app_img/4/banner_medium_1496313912.4045.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">漫画専門学校生の青春</div>
+					<div class="catchphrase ellipsis2">男子高校生より理解不能!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0224" class="parent">
+				<div class="child30">
+					<img src="/app_img/425/banner_medium_1705538497.3519.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">青と恋のアトリビュート</div>
+					<div class="catchphrase ellipsis2">僕の好きな人は、僕の●が分からない。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0150" class="parent">
+				<div class="child30">
+					<img src="/app_img/239/banner_medium_1597633060.5756.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">綿谷さんの友だち</div>
+					<div class="catchphrase ellipsis2">いぶり暮らし／大島千春の新作！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0133" class="parent">
+				<div class="child30">
+					<img src="/app_img/168/banner_medium_1539058543.0329.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">尾かしら付き。</div>
+					<div class="catchphrase ellipsis2">「しっぽ」を巡る、奇跡の日々─。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0025" class="parent">
+				<div class="child30">
+					<img src="/app_img/410/banner_medium_1688373798.9933.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">山下たろーくん －うみとそらの物語－</div>
+					<div class="catchphrase ellipsis2">離島に生きる スローライフ学園物語</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0204" class="parent">
+				<div class="child30">
+					<img src="/app_img/390/banner_medium_1697013932.7647.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">いじめられっ子の悪役令嬢転生記 第2の人生も不幸だなんて冗談じゃないです！</div>
+					<div class="catchphrase ellipsis2">転生先は乙女ゲームの世界!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0168" class="parent">
+				<div class="child30">
+					<img src="/app_img/295/banner_medium_1614132139.197.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">土曜日のランチメイト</div>
+					<div class="catchphrase ellipsis2">90年代、健気女子の放課後ランチストーリー。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0062" class="parent">
+				<div class="child30">
+					<img src="/app_img/355/banner_medium_1652773271.9457.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">魂魂ハラスメント</div>
+					<div class="catchphrase ellipsis2">下ネタ大好き女子高生(幽霊)との振り回され生活!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0108" class="parent">
+				<div class="child30">
+					<img src="/app_img/354/banner_medium_1652773065.1065.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">おむじょ！</div>
+					<div class="catchphrase ellipsis2">ボーイ・ミーツ・おむつ女子♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0003" class="parent">
+				<div class="child30">
+					<img src="/app_img/150/banner_medium_1524123040.4843.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">G女子！</div>
+					<div class="catchphrase ellipsis2">女の子の70%が、ひとり○○○してるってホント？</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0047" class="parent">
+				<div class="child30">
+					<img src="/app_img/158/banner_medium_1528335906.8426.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">花むすび</div>
+					<div class="catchphrase ellipsis2">“普通“に憧れるふたりのある秘密とは―</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0121" class="parent">
+				<div class="child30">
+					<img src="/app_img/310/banner_medium_1626678881.7914.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">私と私</div>
+					<div class="catchphrase ellipsis2">優しく儚い珠玉の短篇集────。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0036" class="parent">
+				<div class="child30">
+					<img src="/app_img/124/banner_medium_1514292335.384.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">探偵アプリ</div>
+					<div class="catchphrase ellipsis2">探偵はスマホの中にいる!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0098" class="parent">
+				<div class="child30">
+					<img src="/app_img/25/banner_medium_1496315396.5585.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">嘘酔い少女</div>
+					<div class="catchphrase ellipsis2">完璧美少女、嘘で乱れる――!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0052" class="parent">
+				<div class="child30">
+					<img src="/app_img/40/banner_medium_1496636467.0249.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">まりもとくん こまってる</div>
+					<div class="catchphrase ellipsis2">困り顔系青春コメディ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0075" class="parent">
+				<div class="child30">
+					<img src="/app_img/49/banner_medium_1532598380.6362.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">文豪アクト</div>
+					<div class="catchphrase ellipsis2">手に汗にぎる熱き高校演劇の世界!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0021" class="parent">
+				<div class="child30">
+					<img src="/app_img/105/banner_medium_1508151196.2838.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">こじらせホリック</div>
+					<div class="catchphrase ellipsis2">過激でアブノーマルなゴシック学園コメディ♪</div>
+				</div>
+			</a>
+	</div><!-- .list_box1 -->
+</div><!-- .content -->
+
+<footer class="common-footer">
+	<div><a href="/"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a></div>
+	
+	<div class="link">
+		<a href="/ranking/">ランキング</a>
+		<a href="/zenon/list.php">月刊コミックゼノン</a><br>
+		<a href="/contract/">利用規約</a>
+		<a href="/contract/privacy.php">プライバシーポリシー</a><br>
+		<a href="/inquiry/">お問い合わせ</a>
+		<a href="/faq/">よくあるご質問</a>
+		<a href="/environment/">推奨環境</a><br>
+		<a href="/contract/transaction.php">特定商取引法に基づく表示</a>
+		<a href="/contract/fund_settlement.php">資金決済法に基づく表示</a><br>
+
+
+
+		<div style="height:5px;"></div>
+		<a href="https://mangahot.jp/koreyomo/" target="_blank">コレヨモ</a>
+		<a href="https://mangahot.jp/new_page.php?hash=Dfi44tZtqT" target="_blank">LINEスタンプ</a>
+		<a href="https://twitter.com/mangahot_jp" target="_blank">Twitter</a>
+		<div style="height:30px;"></div>
+		
+		<div class="copyright">
+			©Coamix Inc.<br>
+			©Imagineer Co., Ltd.
+		</div>
+	</div>
+</footer>
+</body>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9YVB992D8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X9YVB992D8');
+</script>
+
+
+</html>

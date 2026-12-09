@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login necessário</title>
+        <link rel="stylesheet" href="/assets/css/style.css?v=1796624460">
+    </head>
+    <body><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2710683539699252"
+     crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/assets/css/style.css?v=7">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="icon" type="image/png" href="/assets/img/SHIRAILOGOooosfu.png">
+<style>
+    /* --- VARIÁVEIS DE COR (Mantidas) --- */
+    :root {
+        --primary-color: #d1779b;       /* Rosa Shirai */
+        --primary-hover: #b02a6c;
+        --bg-light: #f8d6e7;
+        --text-light: #8f3a5b;
+        --border-light: #e0e0e0;
+        
+        --bg-dark: #151226;
+        --bg-dark-sec: #1a1a2e;
+        --text-dark: #f5f5f5;
+        --border-dark: #2a244d;
+    }
+
+    /* ... (SEU CSS ANTERIOR MANTIDO AQUI - Header, Busca, Menu Bunny etc.) ... */
+    
+    /* --- 1. LAYOUT GERAL DO HEADER --- */
+    .main-header {
+        background-color: var(--bg-light);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 90px;
+        transition: background-color 0.3s ease;
+    }
+
+    .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .header-left, .header-right {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        gap: 15px;
+    }
+
+    /* --- LOGO --- */
+    .logo-link {
+        display: flex; align-items: center; height: 100%; padding: 5px 0;
+    }
+    .pro-logo {
+        height: 110%; width: auto; max-height: 120px; object-fit: contain; display: block;
+    }
+    
+    /* MENU DESKTOP */
+    .desktop-nav a {
+        text-decoration: none; color: var(--text-light); font-weight: 600;
+        margin-left: 25px; font-size: 15px; text-transform: uppercase;
+        letter-spacing: 0.5px; transition: color 0.2s ease; position: relative;
+    }
+    .desktop-nav a::after {
+        content: ''; position: absolute; width: 0; height: 2px;
+        bottom: -4px; left: 0; background-color: var(--primary-color); transition: width 0.3s;
+    }
+    .desktop-nav a:hover { color: var(--primary-color); }
+    .desktop-nav a:hover::after { width: 100%; }
+
+    /* BOTÕES DE ÍCONE */
+    .btn-icon {
+        background: none; border: none; cursor: pointer; padding: 10px;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--text-light); border-radius: 50%; transition: all 0.2s;
+    }
+    .btn-icon:hover { background-color: #fff0f6; color: var(--primary-color); }
+
+    /* --- 2. BUSCA DESKTOP --- */
+    .shirai-search-desktop-wrapper { position: relative; }
+    .shirai-search-box-pc {
+        display: flex; align-items: center; background-color: #f8f9fa;
+        border: 1px solid var(--border-light); border-radius: 50px;
+        padding: 8px 20px; width: 300px; transition: all 0.3s ease;
+    }
+    .shirai-btn-inside {
+        background: none; border: none; padding: 0; margin-right: 10px;
+        color: #999; cursor: pointer; display: flex; align-items: center; transition: color 0.2s;
+    }
+    .shirai-search-box-pc input {
+        border: none !important; outline: none !important; background: transparent !important;
+        width: 100%; font-size: 15px; color: var(--text-light); height: auto;
+    }
+    .shirai-search-box-pc:focus-within {
+        background-color: #fff; border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+    }
+    .shirai-search-box-pc:focus-within .shirai-btn-inside { color: var(--primary-color); }
+
+    /* --- 3. BUSCA MOBILE (OVERLAY) --- */
+    .shirai-search-overlay {
+        position: fixed; top: -100%; left: 0; width: 100%; height: 90px;
+        background: var(--bg-light); z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        display: flex; align-items: center; justify-content: center; padding: 0 15px;
+        transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1); visibility: hidden;
+    }
+    .shirai-search-overlay.is-visible { top: 0; visibility: visible; }
+    .shirai-overlay-content { width: 100%; max-width: 600px; display: flex; align-items: center; gap: 15px; }
+    .shirai-mobile-form {
+        flex: 1; background: #f1f1f1; border-radius: 25px;
+        display: flex; align-items: center; padding: 10px 20px;
+    }
+    .shirai-mobile-form input {
+        flex: 1; border: none !important; background: transparent !important;
+        outline: none !important; font-size: 16px; color: #333;
+    }
+    .shirai-mobile-submit { background: none; border: none; color: #666; padding: 0; cursor: pointer; }
+    .shirai-close-btn { background: none; border: none; font-size: 28px; color: #555; padding: 5px; cursor: pointer; line-height: 1; }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (min-width: 769px) {
+        .shirai-mobile-trigger-btn { display: none !important; }
+        .mobile-menu-btn { display: none !important; }
+        .shirai-search-desktop-wrapper { display: block; }
+        .profile-dropdown-container { display: block; }
+    }
+    @media (max-width: 768px) {
+        .main-header { height: 75px; } 
+        .desktop-nav { display: none; }
+        .shirai-search-desktop-wrapper { display: none; }
+        .profile-dropdown-container { display: none !important; }
+        .header-container { padding-left: 0 !important; }
+        .header-left { padding-left: 0 !important; }
+        .logo-link { padding: 0; margin-right: 10px; }
+        .pro-logo { max-height: 75px; width: auto; object-fit: cover; }
+        .shirai-mobile-trigger-btn { 
+            display: flex; align-items: center; justify-content: center;
+            background: none; border: none; padding: 8px;
+            color: var(--text-light); cursor: pointer;
+        }
+    }
+
+    /* --- 5. PERFIL & MENU BUNNY (MANTIDO IGUAL) --- */
+    .header-avatar-circle {
+        display: block;
+        color: transparent; /* Esconde o texto 'Avatar' */
+        text-indent: -9999px; /* Joga o texto para fora da tela */
+        background-color: rgba(0,0,0,0.05); /* Fundo suave enquanto carrega */
+        position: relative;
+    }
+    .header-avatar-circle:not([src]), 
+    .header-avatar-circle[src=""] {
+        visibility: hidden;}
+    .header-avatar-circle:hover { border-color: var(--primary-color); }
+    .profile-dropdown-container { position: relative; }
+
+    .profile-menu {
+        position: absolute; right: 0; top: 100px; width: 250px;
+        background-color: #fff; border: 3px solid var(--primary-color);
+        border-radius: 25px; box-shadow: 0 10px 25px rgba(209, 119, 155, 0.25);
+        overflow: visible; display: none; flex-direction: column;
+        z-index: 2001; padding: 6px; animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .profile-menu.active { display: flex; }
+    .profile-menu::before, .profile-menu::after {
+        content: ''; position: absolute; width: 38px; border: 3px solid var(--primary-color); z-index: 1;
+        background: radial-gradient(ellipse at 50% 110%, #ffdae9 30%, #ffdae9 55%, #ffffff 56%);
+    }
+    .profile-menu::before {
+        height: 90px; left: 60px; top: -45px; border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+    }
+    .profile-menu::after {
+        height: 90px; right: 60px; top: -45px; border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+    }
+    
+    /* MODO DARK: Altera apenas o visual (cores), mantendo a estrutura original */
+    body.dark-mode .profile-menu::before, 
+    body.dark-mode .profile-menu::after {
+        background: radial-gradient(
+            ellipse at 50% 110%, 
+            #2d1b24 30%,    /* Rosa escuro */
+            #bb86fc 55%,    /* Rosa escuro */
+            #121212 56%     /* Cor de fundo escura do menu */
+        ) !important;
+        border-color: var(--primary-color) !important;
+    }
+    .profile-menu .menu-ears-patch {
+        position: absolute; top: 3px; left: 50px; right: 40px; height: 12px;
+        background-color: #fff; z-index: 2; border-radius: 10px;
+    }
+    .profile-menu-inner {
+        border: 2px dashed #f0c0d8; border-radius: 18px; background-color: #fff;
+        overflow: hidden; position: relative; z-index: 3; display: flex; flex-direction: column;
+    }
+    .menu-header {
+        padding: 15px 0 10px 0; text-align: center; background: linear-gradient(to bottom, #fff5f9, #fff);
+        color: var(--primary-color); font-weight: 800; font-size: 15px; letter-spacing: 1px;
+        text-transform: uppercase; border-bottom: 2px dashed #f0c0d8; margin-bottom: 5px;
+        font-family: 'Courier New', Courier, monospace; 
+    }
+    .profile-menu-inner a {
+        padding: 12px 25px; text-decoration: none; color: var(--text-light); font-size: 14px;
+        font-weight: 600; display: flex; align-items: center; gap: 12px; transition: all 0.2s;
+    }
+    .profile-menu-inner a:hover {
+        background-color: #fff0f6; color: var(--primary-color); padding-left: 30px;
+    }
+    .profile-menu-inner a:last-child {
+        border-top: 1px dashed #f0c0d8; margin-top: 5px; color: #d1779b;
+    }
+
+    /* LOGIN BTN (Alterado para botão com cursor pointer) */
+    .btn-login-desktop {
+        padding: 10px 25px; background: var(--primary-color); color: #fff; border-radius: 25px;
+        text-decoration: none; font-weight: bold; font-size: 14px;
+        transition: background 0.3s, transform 0.2s;
+        box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+        border: none; cursor: pointer; display: inline-block;
+    }
+    .btn-login-desktop:hover { background: #8f3a5b; transform: translateY(-2px); }
+
+    /* MENU LATERAL MOBILE */
+    .menu-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6); z-index: 1500; display: none; backdrop-filter: blur(2px);
+    }
+    .menu-overlay.active { display: block; }
+    .side-menu {
+        position: fixed; top: 0; right: -280px; width: 280px; height: 100%;
+        background: var(--bg-light); z-index: 1600; transition: right 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        padding: 20px; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+    .side-menu.active { right: 0; }
+    .side-content a { 
+        display: flex; align-items: center; gap: 12px;
+        padding: 15px 10px; text-decoration: none; color: var(--text-light); 
+        border-bottom: 1px solid var(--border-light); font-weight: 500; 
+    }
+    .side-content a:hover { color: var(--primary-color); padding-left: 15px; transition: padding 0.2s; }
+    .side-menu-icon { color: var(--primary-color); width: 18px; height: 18px; }
+
+    /* --- [NOVO] ESTILOS DO MODAL DE LOGIN --- */
+    .login-overlay-modal {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6); 
+        z-index: 3000; /* Mais alto que tudo */
+        display: none; 
+        justify-content: center; align-items: center;
+        backdrop-filter: blur(8px); /* Efeito borrado chique */
+        opacity: 0; 
+        transition: opacity 0.3s ease;
+    }
+
+    .login-overlay-modal.is-open {
+        display: flex; opacity: 1;
+    }
+
+    .login-card {
+        background: #fff;
+        width: 90%; max-width: 400px;
+        padding: 40px;
+        border-radius: 30px;
+        position: relative;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        border: 2px solid var(--primary-color);
+        transform: scale(0.8);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .login-overlay-modal.is-open .login-card { transform: scale(1); }
+
+    .close-login-btn {
+        position: absolute; top: 15px; right: 20px;
+        background: none; border: none; font-size: 24px;
+        color: var(--text-light); cursor: pointer; transition: color 0.3s;
+    }
+    .close-login-btn:hover { color: var(--primary-color); }
+
+    .login-title {
+        color: var(--primary-color); font-size: 24px; font-weight: 800;
+        margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .login-subtitle {
+        color: #888; font-size: 14px; margin-bottom: 25px; display: block;
+    }
+
+    .login-form-group { margin-bottom: 15px; position: relative; }
+    
+    .login-input {
+        width: 100%; padding: 12px 15px 12px 45px; /* Espaço para ícone */
+        border: 2px solid var(--border-light); border-radius: 12px;
+        font-size: 15px; outline: none; transition: all 0.3s;
+        background: #f9f9f9; color: #333;
+    }
+    .login-input:focus {
+        border-color: var(--primary-color); background: #fff;
+        box-shadow: 0 0 0 4px rgba(209, 119, 155, 0.1);
+    }
+    .login-icon {
+        position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+        color: var(--text-light); opacity: 0.7;
+    }
+
+    .btn-submit-login {
+        width: 100%; padding: 12px; border: none; border-radius: 12px;
+        background: var(--primary-color); color: #fff;
+        font-size: 16px; font-weight: bold; cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        margin-top: 10px;
+    }
+    .btn-submit-login:hover { background: #b04a6f; transform: translateY(-2px); }
+
+    .login-footer { margin-top: 20px; font-size: 13px; color: #666; }
+    .login-footer a { color: var(--primary-color); text-decoration: none; font-weight: bold; }
+    .login-footer a:hover { text-decoration: underline; }
+
+    /* --- DARK MODE GERAL --- */
+    body.dark-mode .main-header { background-color: var(--bg-dark); }
+    body.dark-mode .shirai-search-overlay, body.dark-mode .side-menu { background-color: var(--bg-dark); border-color: var(--border-dark); }
+    body.dark-mode .profile-menu .menu-ears-patch { background: var(--bg-dark-sec); }
+    body.dark-mode .profile-menu-inner { background-color: var(--bg-dark-sec); border-color: #3f3b61; }
+    body.dark-mode .menu-header { background: linear-gradient(to bottom, #232040, var(--bg-dark-sec)); border-bottom-color: #3f3b61; color: var(--primary-color); }
+    body.dark-mode .profile-menu-inner a:hover { background-color: var(--bg-dark); }
+    body.dark-mode .shirai-search-box-pc { background-color: var(--bg-dark-sec); }
+    body.dark-mode  .login-icon {
+        color: #bb86fc;
+    }
+    body.dark-mode .btn-submit-login:hover { background: #2a244d; transform: translateY(-2px); }
+    
+    /* Text Colors Dark Mode */
+    body.dark-mode .shirai-search-box-pc input,
+    body.dark-mode .desktop-nav a,
+    body.dark-mode .btn-icon,
+    body.dark-mode .shirai-mobile-trigger-btn,
+    body.dark-mode .shirai-close-btn,
+    body.dark-mode .side-content a,
+    body.dark-mode .side-username,
+    body.dark-mode .side-header span,
+    body.dark-mode .header-right button { color: var(--text-dark) !important; }
+    
+    body.dark-mode .shirai-mobile-form { background-color: var(--bg-dark-sec); }
+    body.dark-mode .shirai-mobile-form input { color: #fff !important; }
+    
+    body.dark-mode .btn-icon:hover { background-color: var(--bg-dark-sec); color: var(--primary-color) !important; }
+    body.dark-mode .header-avatar-circle { border-color: var(--border-dark); }
+    body.dark-mode .side-content a { border-bottom-color: var(--border-dark); }
+    body.dark-mode .btn-login-desktop:hover { background: #2a244d; transform: translateY(-2px); }
+    body.dark-mode .btn-login-desktop { box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);}
+
+    /* --- [NOVO] DARK MODE PARA O MODAL --- */
+    body.dark-mode .login-card {
+        background: var(--bg-dark-sec);
+        border-color: var(--border-dark);
+    }
+    body.dark-mode .login-input {
+        background: var(--bg-dark);
+        border-color: var(--border-dark);
+        color: #fff;
+    }
+    body.dark-mode .login-subtitle, 
+    body.dark-mode .login-footer {
+        color: #bbb;
+    }
+    body.dark-mode .close-login-btn {
+        color: #fff;
+    }
+</style>
+    
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="/" class="logo-link">
+                    <img src="/assets/img/SHIRAILOGOooosfu.png" class="pro-logo" alt="Logo Shirai">
+                </a>
+                <nav class="desktop-nav">
+                    <a href="/">INÍCIO</a>
+                    <a href="/biblioteca.php">Obras</a>
+                    <a href="/lancamento.php">Lançamentos</a>
+                     <a href="/finalizados.php">Finalizados</a>
+                </nav>
+            </div>
+    
+            <div class="header-right">
+                <div class="shirai-search-desktop-wrapper">
+                    <form action="biblioteca.php" method="GET" class="shirai-search-box-pc">
+                        <button type="submit" class="shirai-btn-inside">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                        <input type="text" name="q" placeholder="Pesquisar na toca..." autocomplete="off">
+                    </form>
+                </div>
+                
+                <button class="shirai-mobile-trigger-btn" onclick="toggleShiraiSearch()" aria-label="Abrir busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                
+                <button id="dark-toggle" onclick="toggleDarkMode()" class="btn-icon" aria-label="Alternar tema">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+    
+                                    <button onclick="toggleLoginPopup()" class="btn-login-desktop desktop-nav">Entrar</button>
+                                
+                <button class="btn-icon mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="shiraiMobileOverlay" class="shirai-search-overlay">
+            <div class="shirai-overlay-content">
+                    <button class="shirai-close-btn" onclick="toggleShiraiSearch()">✕</button>
+                    <form action="biblioteca.php.php" method="GET" class="shirai-mobile-form">
+                        <input type="text" id="mobileSearchInput" name="q" placeholder="Pesquisar na toca..." autocomplete="off">
+                        <button type="submit" class="shirai-mobile-submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="menuOverlay" class="menu-overlay" onclick="toggleMobileMenu()"></div>
+                <aside id="sideMenu" class="side-menu">
+                    <div class="side-header">
+                        <span class="menu-title">Menu</span>
+                        <button onclick="toggleMobileMenu()" class="btn-close">✕</button>
+                    </div>
+                
+                    <style>
+                        /* === ESTILOS GERAIS (LIGHT MODE - PADRÃO) === */
+                        .side-menu {
+                            font-family: 'Segoe UI', sans-serif;
+                            background: #fff;
+                            transition: background 0.3s, color 0.3s; /* Transição suave ao trocar tema */
+                        }
+                
+                        .side-header {
+                            display: flex; 
+                            justify-content: space-between; 
+                            align-items: center; 
+                            padding-bottom: 20px;
+                        }
+                        
+                        .menu-title {
+                            font-weight: 800; 
+                            font-size: 20px; 
+                            color: var(--primary-color);
+                            letter-spacing: -0.5px;
+                        }
+                
+                        .btn-close {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        
+                            font-size: 18px;
+                            line-height: 1;
+                            padding: 0;
+                        
+                            width: 32px;
+                            height: 32px;
+                        }
+
+                        .btn-close:hover { background: #e0e0e0; color: #000; }
+                
+                        /* === PERFIL CARD === */
+                        .profile-card {
+                            background: linear-gradient(to right, rgba(0,0,0,0.03), rgba(0,0,0,0.01));
+                            border-radius: 12px;
+                            padding: 12px;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            margin-bottom: 20px;
+                            border: 1px solid rgba(0,0,0,0.05);
+                        }
+                        .user-info { display: flex; flex-direction: column; }
+                        .user-name { font-weight: 700; font-size: 15px; color: #333; }
+                        .user-role { font-size: 12px; color: #888; }
+                
+                        /* === BOTÕES ACORDEÃO === */
+                        .accordion-btn {
+                            width: 100%;
+                            background: transparent;
+                            border: none;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 14px 10px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: #444;
+                            cursor: pointer;
+                            border-radius: 8px;
+                            transition: background 0.2s ease;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .accordion-btn:hover {
+                            background-color: #f8f9fa;
+                            color: var(--primary-color);
+                        }
+                
+                        .accordion-btn.active {
+                            background-color: rgba(var(--primary-rgb), 0.08); /* Fallback se não tiver var: #eef2ff */
+                            color: var(--primary-color);
+                        }
+                
+                        .cat-icon { margin-right: 10px; opacity: 0.7; font-size: 16px; }
+                        .arrow-icon { font-size: 10px; transition: transform 0.3s ease; opacity: 0.5; }
+                        .accordion-btn.active .arrow-icon { transform: rotate(180deg); opacity: 1; }
+                
+                        /* === CONTEÚDO (LINKS) === */
+                        .accordion-content {
+                            display: none;
+                            margin-left: 12px;
+                            padding-left: 12px;
+                            border-left: 2px solid #eee;
+                            margin-bottom: 10px;
+                        }
+                
+                        .accordion-content.show { display: block; animation: slideDown 0.3s ease forwards; }
+                
+                        .sub-link {
+                            display: block;
+                            padding: 10px 10px;
+                            font-size: 13px;
+                            color: #666;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            transition: all 0.2s;
+                        }
+                
+                        .sub-link:hover {
+                            color: var(--primary-color);
+                            background: #fff;
+                            transform: translateX(3px);
+                            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+                        }
+                
+                        /* === AÇÃO (SAIR/ENTRAR) === */
+                        .btn-action {
+                            margin-top: 20px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 100%;
+                            padding: 12px;
+                            border-radius: 10px;
+                            font-weight: 600;
+                            text-decoration: none;
+                            transition: opacity 0.2s;
+                        }
+                        .btn-logout { background: #ffb7c5; color: #d32f2f; }
+                        .btn-login { background: var(--primary-color); color: #fff; border: none; cursor: pointer; }
+                
+                        @keyframes slideDown {
+                            from { opacity: 0; transform: translateY(-5px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                
+                        
+                        body.dark-mode {
+                        --primary-blue: #bb86fc;
+                        --soft-blue: #2a244d;
+                        --anime-pink: #bb86fc;
+                        --active-pink: #caa9ff;
+                    
+                        --glass-white: rgba(26, 22, 46, 0.95);
+                        --card-bg: #1a162e;
+                    
+                        background: #0f0d1c;
+                        color: #e0e0e0;
+                    }
+                    body.dark-mode .side-menu {
+                        background: var(--card-bg);
+                        color: #e0e0e0;
+                    }
+                    
+                    body.dark-mode .menu-title {
+                        color: var(--primary-blue);
+                    }
+                    
+                    body.dark-mode .btn-close {
+                        background: var(--soft-blue);
+                        color: #e0e0e0;
+                    }
+                    
+                    body.dark-mode .btn-close:hover {
+                        background: var(--primary-blue);
+                        color: #000;
+                    }
+                    
+                    body.dark-mode .profile-card {
+                        background: linear-gradient(
+                            to right,
+                            rgba(187, 134, 252, 0.12),
+                            rgba(187, 134, 252, 0.05)
+                        );
+                        border: 1px solid rgba(187, 134, 252, 0.25);
+                    }
+                    
+                    body.dark-mode .user-name {
+                        color: #f2f2f2;
+                    }
+                    
+                    body.dark-mode .user-role {
+                        color: #b8b8b8;
+                    }
+                    
+                    body.dark-mode .accordion-btn {
+                        color: #d0d0d0;
+                    }
+                    
+                    body.dark-mode .accordion-btn:hover {
+                        background: rgba(187, 134, 252, 0.12);
+                        color: var(--primary-blue);
+                    }
+                    
+                    body.dark-mode .accordion-btn.active {
+                        background: rgba(187, 134, 252, 0.2);
+                        color: var(--primary-blue);
+                    }
+                    
+                    body.dark-mode .arrow-icon {
+                        opacity: 0.8;
+                    }
+                    
+                    body.dark-mode .accordion-content {
+                        border-left: 2px solid var(--primary-blue);
+                    }
+                    
+                    body.dark-mode .sub-link {
+                        color: #cfcfcf;
+                    }
+                    
+                    body.dark-mode .sub-link:hover {
+                        background: var(--soft-blue);
+                        color: var(--anime-pink);
+                        box-shadow: none;
+                    }
+                    
+                    body.dark-mode .btn-logout {
+                        background: #bb86fc;
+                        color: #0f0d1c;
+                        border: none;
+                    }
+                    
+                    body.dark-mode .btn-login {
+                        background: var(--primary-blue);
+                        color: #000;
+                    }
+                        
+                    </style>
+                    
+                    
+                
+                    <nav class="side-content">
+                                                    <button class="accordion-btn active" onclick="toggleAccordion('nav-visitante', this)">
+                                <span>
+                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cat-icon"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                                    Explorar
+                                </span>
+                                <span class="arrow-icon">▼</span>
+                            </button>
+                            <div id="nav-visitante" class="accordion-content show">
+                                <a href="/" class="sub-link">Home</a>
+                                <a href="/biblioteca.php" class="sub-link">Obras</a>
+                                <a href="/lancamento.php" class="sub-link">Lançamentos</a>
+                                <a href="/finalizados.php" class="sub-link">Finalizados</a>
+                            </div>
+                            
+                            <button onclick="toggleMobileMenu(); toggleLoginPopup();" class="btn-action btn-login">
+                                Entrar / Cadastrar
+                            </button>
+                                            </nav>
+                </aside>
+                
+                <script>
+                    function toggleAccordion(contentId, btnElement) {
+                        const content = document.getElementById(contentId);
+                        content.classList.toggle('show');
+                        btnElement.classList.toggle('active');
+                    }
+                </script>
+            
+        <div id="loginOverlayModal" class="login-overlay-modal" onclick="closeLoginPopupOutside(event)">
+           <div class="login-card">
+               <button class="close-login-btn" onclick="toggleLoginPopup()">✕</button>
+               <div id="loginContent">
+                    <h2 class="login-title">Bem-vindo</h2>
+                    <span class="login-subtitle">Faça login para continuar</span>
+                    <form id="formLogin" method="POST">
+                         <div id="loginError" style="color: #ff4d4d; font-size: 14px; margin-bottom: 10px; display: none; text-align: center;"></div>
+                         <div class="login-form-group">
+                            <i class="fas fa-envelope login-icon"></i>
+                            <input type="text" name="email" class="login-input" placeholder="E-mail ou Usuário" required>
+                         </div>
+                         <div class="login-form-group">
+                            <i class="fas fa-lock login-icon"></i>
+                            <input type="password" name="password" class="login-input" placeholder="Sua Senha" required>
+                         </div>
+                         <div style="text-align:right; margin-bottom:10px;">
+                            <a href="javascript:void(0)" onclick="showForgot()" style="font-size:12px; color:#888; text-decoration:none;">Esqueceu a senha?</a>
+                         </div>
+                         <button type="submit" class="btn-submit-login">ACESSAR CONTA</button>
+                    </form>
+                    <div class="login-footer">
+                        Não tem uma conta? <a href="javascript:void(0)" onclick="showRegister()">Cadastre-se</a>
+                    </div>
+               </div>
+    
+               <div id="registerContent" style="display: none;">
+                    <h2 class="login-title">Criar Conta</h2>
+                     <span class="login-subtitle">Junte-se à nossa comunidade</span>
+                     <form id="formRegister" action="/auth/register.php" method="POST">
+                          <div id="registerError" style="color: #ff4d4d; font-size: 14px; margin-bottom: 10px; display: none; text-align: center;"></div>
+                          <div id="registerSuccess" style="color: #4dff88; font-size: 14px; margin-bottom: 10px; display: none; text-align: center;"></div>
+                          <div class="login-form-group">
+                              <i class="fas fa-user login-icon"></i>
+                              <input type="text" name="username" class="login-input" placeholder="Usuário, máximo 10 caracteres." required>
+                          </div>
+                          <div class="login-form-group">
+                              <i class="fas fa-envelope login-icon"></i>
+                              <input type="email" name="email" class="login-input" placeholder="Seu E-mail" required>
+                          </div>
+                          <div class="login-form-group">
+                              <i class="fas fa-lock login-icon"></i>
+                              <input type="password" name="password" class="login-input" placeholder="Crie uma senha mínimo 8 caracteres" required>
+                          </div>
+                          <div class="login-form-group">
+                              <i class="fas fa-check-circle login-icon"></i>
+                              <input type="password" name="confirm_password" class="login-input" placeholder="Confirme a Senha" required>
+                          </div>
+                          <button type="submit" class="btn-submit-login">CADASTRAR</button>
+                     </form>
+                     <div class="login-footer">
+                          Já tem uma conta? <a href="javascript:void(0)" onclick="showLogin()">Fazer Login</a>
+                     </div>
+               </div>
+               
+               <div id="forgotContent" style="display: none;">
+                        <h2 class="login-title">Recuperar</h2>
+                        <span class="login-subtitle">Digite seu e-mail para recuperar</span>
+                        
+                        <form id="formForgot" onsubmit="enviarEmailRecuperacao(event)">
+                            <div id="forgotFeedback" style="display:none; margin-bottom:15px; padding:10px; border-radius:8px; font-size:14px; text-align:center;"></div>
+                
+                            <div class="login-form-group">
+                                <i class="fas fa-envelope login-icon"></i>
+                                <input type="email" id="forgotEmailInput" class="login-input" placeholder="Seu E-mail Cadastrado" required>
+                            </div>
+                
+                            <button type="submit" class="btn-submit-login" id="btnForgotSend">ENVIAR LINK</button>
+                        </form>
+                
+                        <div class="login-footer">
+                            Lembrou a senha? <a href="javascript:void(0)" onclick="showLogin()">Voltar ao Login</a>
+                        </div>
+                    </div>
+                </div>
+               
+               
+           </div>
+        </div>
+        
+    </header>
+    
+<script>
+
+
+    /* --- 1. CONTROLE DA BUSCA MOBILE --- */
+function toggleShiraiSearch() {
+    const overlay = document.getElementById('shiraiMobileOverlay');
+    const inputMobile = document.getElementById('mobileSearchInput');
+    if (overlay) {
+        overlay.classList.toggle('is-visible');
+        if (overlay.classList.contains('is-visible') && inputMobile) {
+            setTimeout(() => inputMobile.focus(), 100);
+        }
+    }
+}
+
+/* --- 2. CONTROLE DO MENU LATERAL (MOBILE) --- */
+function toggleMobileMenu() {
+    const sideMenu = document.getElementById('sideMenu');
+    const overlay = document.getElementById('menuOverlay');
+    if (sideMenu && overlay) {
+        sideMenu.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+}
+
+/* --- 3. DARK MODE --- */
+function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+// Aplica o tema salvo ao carregar a página
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+
+/* --- 4. CONTROLE DO MENU DE PERFIL (DESKTOP) --- */
+function toggleProfileMenu(event) {
+    event.stopPropagation();
+    if(event.currentTarget.tagName === 'A') event.preventDefault(); 
+    
+    const menu = document.getElementById('profileMenu');
+    if (menu) {
+        menu.classList.toggle('active');
+    }
+}
+
+// Fecha o menu se clicar fora dele
+document.addEventListener('click', function(event) {
+    const profileMenu = document.getElementById('profileMenu');
+    const profileTrigger = document.querySelector('.profile-trigger');
+    
+    if (profileMenu && profileMenu.classList.contains('active')) {
+        if (!profileMenu.contains(event.target) && (!profileTrigger || !profileTrigger.contains(event.target))) {
+            profileMenu.classList.remove('active');
+        }
+    }
+});
+
+/* --- 5. CONTROLE DO POPUP (LOGIN / REGISTER / FORGOT) --- */
+function toggleLoginPopup() {
+    const modal = document.getElementById('loginOverlayModal');
+    if(modal) {
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+            modal.classList.remove('is-open');
+        } else {
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('is-open'), 10);
+            showLogin(); // Reseta para login ao abrir
+        }
+    }
+}
+
+function closeLoginPopupOutside(event) {
+    if (event.target.id === 'loginOverlayModal') {
+        toggleLoginPopup();
+    }
+}
+
+// Alternar entre as telas do Modal
+function showLogin() {
+    setDisplay('loginContent', 'block');
+    setDisplay('registerContent', 'none');
+    setDisplay('forgotContent', 'none');
+    document.getElementById('loginError').style.display = 'none';
+}
+
+function showRegister() {
+    setDisplay('loginContent', 'none');
+    setDisplay('registerContent', 'block');
+    setDisplay('forgotContent', 'none');
+}
+
+function showForgot() {
+    setDisplay('loginContent', 'none');
+    setDisplay('registerContent', 'none');
+    setDisplay('forgotContent', 'block');
+    // Reseta form
+    document.getElementById('forgotFeedback').style.display = 'none';
+    document.getElementById('formForgot').reset();
+}
+
+// Função auxiliar para evitar repetição de código
+function setDisplay(id, status) {
+    const el = document.getElementById(id);
+    if(el) {
+        el.style.display = status;
+        if(status === 'block') {
+            el.style.opacity = 0;
+            setTimeout(() => el.style.opacity = 1, 10);
+        }
+    }
+}
+
+/* --- 6. SUBMISSÃO DE FORMULÁRIOS (AJAX) --- */
+
+// -- A. LOGIN --
+const formLogin = document.getElementById('formLogin');
+if(formLogin) {
+    formLogin.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+        const errorMsg = document.getElementById('loginError');
+        
+        btn.innerText = "Entrando...";
+        btn.disabled = true;
+        errorMsg.style.display = 'none';
+
+        const formData = new FormData(this);
+
+        // ATENÇÃO: Se der erro, tente remover a barra inicial: 'auth/login.php'
+        fetch('/auth/login.php', { 
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            if(data.success) {
+                window.location.reload();
+            } else {
+                errorMsg.innerText = data.message || "Dados incorretos.";
+                errorMsg.style.display = 'block';
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        })
+        .catch(err => {
+            errorMsg.innerText = "Erro de conexão.";
+            errorMsg.style.display = 'block';
+            btn.innerText = originalText;
+            btn.disabled = false;
+        });
+    });
+}
+
+// -- B. REGISTRO --
+const formRegister = document.getElementById('formRegister');
+if(formRegister) {
+    formRegister.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+        const errorMsg = document.getElementById('registerError');
+        const successMsg = document.getElementById('registerSuccess');
+
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'none';
+        
+        const pass = this.querySelector('input[name="password"]').value;
+        const confirm = this.querySelector('input[name="confirm_password"]').value;
+        
+        // --- INÍCIO DA NOVA VALIDAÇÃO DE SENHA FORTE ---
+        
+        // Regex explicado:
+        // (?=.*[a-z]) -> Pelo menos uma minúscula
+        // (?=.*[A-Z]) -> Pelo menos uma maiúscula
+        // (?=.*[0-9]) -> Pelo menos um número
+        // (?=.{8,})   -> Pelo menos 8 caracteres no total
+        const strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})");
+
+        if (!strongRegex.test(pass)) {
+            // Se a senha não passar no teste, exibe erro e para o código aqui.
+            errorMsg.innerText = "A senha é muito fraca! Use: Mínimo 8 caracteres, 1 Letra Maiúscula, 1 Minúscula e 1 Número.";
+            errorMsg.style.display = 'block';
+            return; 
+        }
+        
+        // --- FIM DA VALIDAÇÃO ---
+
+        if(pass !== confirm) {
+            errorMsg.innerText = "As senhas não coincidem!";
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        btn.innerText = "Criando...";
+        btn.disabled = true;
+
+        const formData = new FormData(this);
+
+        fetch('/auth/register.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            if(data.success) {
+                successMsg.innerText = data.message || "Conta criada!";
+                successMsg.style.display = 'block';
+                this.reset();
+                setTimeout(() => showLogin(), 2000);
+            } else {
+                errorMsg.innerText = data.message || "Erro ao criar conta.";
+                errorMsg.style.display = 'block';
+            }
+            btn.innerText = originalText;
+            btn.disabled = false;
+        })
+        .catch(err => {
+            errorMsg.innerText = "Erro de conexão.";
+            errorMsg.style.display = 'block';
+            btn.innerText = originalText;
+            btn.disabled = false;
+        });
+    });
+}
+// -- C. ESQUECI A SENHA --
+function enviarEmailRecuperacao(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('forgotEmailInput').value;
+    const btn = document.getElementById('btnForgotSend');
+    const feedback = document.getElementById('forgotFeedback');
+
+    const textoOriginal = btn.innerText;
+    btn.innerText = "ENVIANDO...";
+    btn.disabled = true;
+
+    fetch('/auth/api_recuperar.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=' + encodeURIComponent(email)
+    })
+    .then(response => response.json())
+    .then(data => {
+        feedback.style.display = 'block';
+        feedback.innerText = data.mensagem;
+        
+        if (data.sucesso) {
+            feedback.style.backgroundColor = 'rgba(77, 255, 136, 0.15)'; 
+            feedback.style.color = '#4dff88';
+            document.getElementById('forgotEmailInput').value = ''; 
+        } else {
+            feedback.style.backgroundColor = 'rgba(255, 77, 77, 0.15)'; 
+            feedback.style.color = '#ff4d4d';
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        feedback.style.display = 'block';
+        feedback.innerText = "Erro ao conectar. Verifique o console (F12).";
+        feedback.style.color = '#ff4d4d';
+    })
+    .finally(() => {
+        btn.innerText = textoOriginal;
+        btn.disabled = false;
+    });
+}
+</script>
+
+
+<script src="/assets/js/ajax-loader.js"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof toggleLoginPopup === 'function') {
+                toggleLoginPopup();
+            }
+        });
+    </script>
+    
+    <link rel='stylesheet' href='/assets/css/loading.css?v=1796624460'>
+
+    <style>
+        @media print {
+            html, body {
+                display: none !important;
+            }
+        }
+
+        #shirai-block {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #0d0a16;
+            z-index: 2147483647;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        #shirai-block img {
+            max-width: 85%;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(187, 134, 252, 0.4);
+        }
+
+        #shirai-block h2 {
+            color: #fff;
+            font-family: sans-serif;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        .img-desktop { display: block; }
+        .img-mobile { display: none; }
+
+        @media (max-width: 768px) {
+            .img-desktop { display: none; }
+            .img-mobile { display: block; }
+        }
+
+        .shirai-protegido {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
+
+        input, textarea, select {
+            -webkit-user-select: text !important;
+            user-select: text !important;
+        }
+    </style>
+
+    <div id='loading'>
+        <div class='loading-wrapper'>
+            <img src='/assets/loading/gif.png' class='loading-logo'>
+            <div class='ring-of-dots'></div>
+        </div>
+    </div>
+
+    <div id='shirai-block'>
+        <img src='https://img.shiraixis.space/avataruser/padrao/print.png' class='img-desktop'>
+        <img src='https://img.shiraixis.space/avataruser/padrao/celular.png' class='img-mobile'>
+        <h2>Conteúdo Protegido</h2>
+    </div>
+
+    <script>
+    (function() {
+        'use strict';
+
+        if (
+            localStorage.getItem('theme') === 'dark' ||
+            document.body.classList.contains('dark-mode')
+        ) {
+            document.body.classList.add('dark-mode');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('shirai-protegido');
+        });
+
+        function initLoader() {
+            const loader = document.getElementById('loading');
+
+            if (!loader) return;
+
+            let finished = false;
+
+            const finish = () => {
+                if (finished) return;
+
+                finished = true;
+                loader.classList.add('hide-loader');
+
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 300);
+            };
+
+            const allImgs = Array.from(document.querySelectorAll('img:not(.loading-logo):not(#shirai-block img)'));
+
+            const criticalImgs = allImgs.filter(img => {
+                if (img.complete) return true;
+                if (img.getAttribute('loading') === 'lazy') return false;
+                return true;
+            });
+
+            if (criticalImgs.length === 0) {
+                setTimeout(finish, 200);
+                return;
+            }
+
+            let loadedCount = 0;
+            const totalToWait = criticalImgs.length;
+
+            const checkProgress = () => {
+                loadedCount++;
+
+                if (loadedCount >= totalToWait) {
+                    finish();
+                }
+            };
+
+            criticalImgs.forEach(img => {
+                if (img.complete && img.naturalHeight > 0) {
+                    checkProgress();
+                } else {
+                    img.addEventListener('load', checkProgress);
+                    img.addEventListener('error', checkProgress);
+                }
+            });
+
+            window.addEventListener('load', finish);
+
+            setTimeout(() => {
+                if (!finished) finish();
+            }, 3000);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLoader);
+        } else {
+            initLoader();
+        }
+
+        const kill = (e) => {
+            var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+                return true;
+            }
+
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || e.keyCode === 123) {
+                return kill(e);
+            }
+
+            if (e.ctrlKey) {
+                var k = e.key.toUpperCase();
+
+                if (['U', 'S', 'P', 'A', 'C'].includes(k)) {
+                    var tag = e.target.tagName ? e.target.tagName.toLowerCase() : '';
+
+                    if (tag !== 'input' && tag !== 'textarea') {
+                        return kill(e);
+                    }
+                }
+            }
+        }, false);
+
+        document.addEventListener('contextmenu', kill, false);
+        document.addEventListener('dragstart', kill, false);
+
+        const showBlock = () => {
+            const block = document.getElementById('shirai-block');
+
+            if (block) {
+                block.style.display = 'flex';
+
+                setTimeout(() => {
+                    block.style.display = 'none';
+                }, 2000);
+            }
+        };
+
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'PrintScreen') {
+                showBlock();
+            }
+        });
+    })();
+    </script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d516a350298b4b3f87b1fe12ee4dcd95","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6616d7b18a3ce3e',t:'MTc5NjYyNDQ2MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6616d7b18a3ce3e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    </html>

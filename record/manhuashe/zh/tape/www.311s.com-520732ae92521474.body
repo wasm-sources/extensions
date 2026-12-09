@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>漫画大全 - 漫画分类检索 - 免费漫画大全 | 更新最快最全的漫画站 | 漫画社</title>
+    <meta name="keywords" content="免费漫画，漫画大全，最新漫画更新，漫画在线阅读，漫画社" />
+    <meta name="description" content="漫画社提供全网最新最全的免费漫画资源，每日高速更新热门连载，海量日漫、国漫、韩漫一网打尽，无需付费即可畅读！" />
+    <!-- Mccms core JS build, must be loaded -->
+<script>var Mcpath = {url:'www.311s.com',web:'/',basepath:'/packs/',tpl:'/template/pc/zizhi001/',istel:1};</script>
+<link rel="stylesheet" href="/packs/layui/css/layui.css">
+<script src="/packs/layui/layui.all.js"></script>
+<script src="/packs/mccms/base.js"></script>
+<!-- //Mccms core JS build, must be loaded -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#75a4b4">
+<meta http-equiv="Cache-Control" content="no-transform">
+<meta http-equiv="Cache-Control" content="no-siteapp">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="renderer" content="webkit">
+<!-- This template needs to be built -->
+<link rel="shortcut icon" href="/template/pc/zizhi001/img/favicon.ico" type="image/x-icon"/>
+<link rel="Bookmark" href="/template/pc/zizhi001/img/favicon.ico"/>
+<link rel="stylesheet" href="/template/pc/zizhi001/css/index.css" />
+<link rel="stylesheet" href="/template/pc/zizhi001/css/all.min.css" />
+<script type="text/javascript" src="/packs/jquery/jquery.min.js"></script>
+</head>
+<body class="listbox">
+        <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- 网站Logo -->
+                <div class="logo">
+                    <a href="https://www.311s.com/">
+                        <img src="/template/pc/zizhi001/img/logo.png" alt="免费漫画大全 | 更新最快最全的漫画站 | 漫画社" />
+                    </a>
+                </div>
+                <!-- 搜索框 -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索漫画、作者" />
+                    <button type="submit" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="userinfo">
+                    <a href="/user/login" class="login" id="userbox">登录/注册</a>
+                    <div class="info" id="userinfo" style="display: none;">
+                        <a href="/user" class="user">个人中心</a>
+                        <a href="javascript:mccms.logout();" target="_self" class="logout">退出</a>
+                    </div>
+                </div>
+                <style type="text/css">
+                    
+                </style>
+            </div>
+        </div>
+    </header>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("searchInput");
+            const searchButton = document.getElementById("searchButton");
+            function performSearch() {
+                const keyword = searchInput.value.trim();
+                if (keyword) {
+                    // 构建搜索URL并跳转
+                    const searchUrl =
+                        "/search?key=" + encodeURIComponent(keyword);
+                    window.location.href = searchUrl;
+                }
+            };
+            searchButton.addEventListener("click", performSearch);
+            searchInput.addEventListener("keypress", function (event) {
+                if (event.key === "Enter") {
+                    performSearch();
+                }
+            });
+        });
+        $(function(){
+            // $('.userinfo').hover(function() {
+            //     if(mccms.user.log == 1){
+            //         $('.login').hide();
+            //         $('.info').show();
+            //     }
+            // };
+            //退出登陆
+            // $('body').on("click",".userinfo .info .logout",function(){
+            //     if(mccms.user.log == 1) mccms.logout();
+            //     $('.userinfo .info').hide();
+            //     $('.userinfo .login').show();
+            //     mccms.msg('退出成功',1);
+            // });
+        });
+    </script>
+    <!-- 主导航 -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a id="nav_index" href="https://www.311s.com/">首页</a></li>
+                <li><a id="nav_recom" href="/custom/recom">热门推荐</a></li>
+                <li><a id="nav_new" href="/custom/new">最新更新</a></li>
+                <li><a id="nav_end" href="/custom/end">完结漫画</a></li>
+                <li><a id="nav_categor" href="/category/order/hits">分类浏览</a></li>
+                <li><a id="nav_top" href="/custom/top">排行榜</a></li>
+            </ul>
+        </div>
+    </nav>
+    <script>$('#nav_categor').addClass('active');</script>
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 内容主体 -->
+            <div class="content-body">
+                <!-- 分类筛选区域 -->
+                <div class="category-filters">
+                    <!-- 漫画类型筛选 -->
+                    <div class="filter-section">
+                        <h3 class="filter-title"><i class="fas fa-th-large"></i>漫画类型</h3>
+                        
+                        <div class="filter-options">
+                            <a href="/category/order/hits" class="filter-item">全部</a>
+                            
+                            <a href="/category/order/hits/tags/6" class="filter-item">热血</a>
+                            
+                            <a href="/category/order/hits/tags/7" class="filter-item">冒险</a>
+                            
+                            <a href="/category/order/hits/tags/8" class="filter-item">科幻</a>
+                            
+                            <a href="/category/order/hits/tags/9" class="filter-item">霸总</a>
+                            
+                            <a href="/category/order/hits/tags/10" class="filter-item">玄幻</a>
+                            
+                            <a href="/category/order/hits/tags/11" class="filter-item">校园</a>
+                            
+                            <a href="/category/order/hits/tags/12" class="filter-item">修真</a>
+                            
+                            <a href="/category/order/hits/tags/13" class="filter-item">搞笑</a>
+                            
+                            <a href="/category/order/hits/tags/14" class="filter-item">穿越</a>
+                            
+                            <a href="/category/order/hits/tags/15" class="filter-item">后宫</a>
+                            
+                            <a href="/category/order/hits/tags/16" class="filter-item">耽美</a>
+                            
+                            <a href="/category/order/hits/tags/17" class="filter-item">恋爱</a>
+                            
+                            <a href="/category/order/hits/tags/18" class="filter-item">悬疑</a>
+                            
+                            <a href="/category/order/hits/tags/19" class="filter-item">恐怖</a>
+                            
+                            <a href="/category/order/hits/tags/20" class="filter-item">战争</a>
+                            
+                            <a href="/category/order/hits/tags/21" class="filter-item">动作</a>
+                            
+                            <a href="/category/order/hits/tags/22" class="filter-item">同人</a>
+                            
+                            <a href="/category/order/hits/tags/23" class="filter-item">竞技</a>
+                            
+                            <a href="/category/order/hits/tags/24" class="filter-item">励志</a>
+                            
+                            <a href="/category/order/hits/tags/25" class="filter-item">架空</a>
+                            
+                            <a href="/category/order/hits/tags/26" class="filter-item">灵异</a>
+                            
+                            <a href="/category/order/hits/tags/27" class="filter-item">百合</a>
+                            
+                            <a href="/category/order/hits/tags/28" class="filter-item">古风</a>
+                            
+                            <a href="/category/order/hits/tags/29" class="filter-item">生活</a>
+                            
+                            <a href="/category/order/hits/tags/30" class="filter-item">真人</a>
+                            
+                            <a href="/category/order/hits/tags/31" class="filter-item">都市</a>
+                            
+                            <a href="/category/order/hits/tags/48" class="filter-item">日常</a>
+                            
+                            <a href="/category/order/hits/tags/49" class="filter-item">神鬼</a>
+                            
+                            <a href="/category/order/hits/tags/50" class="filter-item">幽默爆笑</a>
+                            
+                            <a href="/category/order/hits/tags/51" class="filter-item">推理</a>
+                            
+                            <a href="/category/order/hits/tags/52" class="filter-item">青春</a>
+                            
+                            <a href="/category/order/hits/tags/53" class="filter-item">爆笑</a>
+                            
+                            <a href="/category/order/hits/tags/54" class="filter-item">纯爱</a>
+                            
+                            <a href="/category/order/hits/tags/55" class="filter-item">剧情</a>
+                            
+                            <a href="/category/order/hits/tags/56" class="filter-item">逆袭</a>
+                            
+                            <a href="/category/order/hits/tags/57" class="filter-item">少年</a>
+                            
+                            <a href="/category/order/hits/tags/58" class="filter-item">奇幻冒险</a>
+                            
+                            <a href="/category/order/hits/tags/59" class="filter-item">美食</a>
+                            
+                            <a href="/category/order/hits/tags/60" class="filter-item">奇幻</a>
+                            
+                            <a href="/category/order/hits/tags/61" class="filter-item">唯美</a>
+                            
+                            <a href="/category/order/hits/tags/62" class="filter-item">治愈</a>
+                            
+                            <a href="/category/order/hits/tags/63" class="filter-item">爱情</a>
+                            
+                            <a href="/category/order/hits/tags/64" class="filter-item">TL</a>
+                            
+                            <a href="/category/order/hits/tags/65" class="filter-item">搞笑喜剧</a>
+                            
+                            <a href="/category/order/hits/tags/66" class="filter-item">合集</a>
+                            
+                            <a href="/category/order/hits/tags/67" class="filter-item">短篇</a>
+                            
+                            <a href="/category/order/hits/tags/68" class="filter-item">后宫·宮廷</a>
+                            
+                            <a href="/category/order/hits/tags/69" class="filter-item">格斗</a>
+                            
+                            <a href="/category/order/hits/tags/70" class="filter-item">魔幻</a>
+                            
+                            <a href="/category/order/hits/tags/71" class="filter-item">恐怖·惊悚</a>
+                            
+                            <a href="/category/order/hits/tags/72" class="filter-item">西幻</a>
+                            
+                            <a href="/category/order/hits/tags/73" class="filter-item">推理悬疑</a>
+                            
+                            <a href="/category/order/hits/tags/74" class="filter-item">韩漫</a>
+                            
+                            <a href="/category/order/hits/tags/75" class="filter-item">脑洞</a>
+                            
+                            <a href="/category/order/hits/tags/76" class="filter-item">暗黑</a>
+                            
+                            <a href="/category/order/hits/tags/77" class="filter-item">欢乐向</a>
+                            
+                            <a href="/category/order/hits/tags/78" class="filter-item">长条</a>
+                            
+                            <a href="/category/order/hits/tags/79" class="filter-item">武侠</a>
+                            
+                            <a href="/category/order/hits/tags/80" class="filter-item">大女主</a>
+                            
+                            <a href="/category/order/hits/tags/81" class="filter-item">异形</a>
+                            
+                            <a href="/category/order/hits/tags/82" class="filter-item">职场</a>
+                            
+                            <a href="/category/order/hits/tags/83" class="filter-item">总裁</a>
+                            
+                            <a href="/category/order/hits/tags/84" class="filter-item">异能</a>
+                            
+                            <a href="/category/order/hits/tags/85" class="filter-item">亲情</a>
+                            
+                            <a href="/category/order/hits/tags/86" class="filter-item">现代</a>
+                            
+                            <a href="/category/order/hits/tags/87" class="filter-item">异世界</a>
+                            
+                            <a href="/category/order/hits/tags/88" class="filter-item">复仇</a>
+                            
+                            <a href="/category/order/hits/tags/89" class="filter-item">西方</a>
+                            
+                            <a href="/category/order/hits/tags/90" class="filter-item">言情</a>
+                            
+                            <a href="/category/order/hits/tags/91" class="filter-item">其他</a>
+                            
+                            <a href="/category/order/hits/tags/92" class="filter-item">欧式宫廷</a>
+                            
+                            <a href="/category/order/hits/tags/93" class="filter-item">养成</a>
+                            
+                            <a href="/category/order/hits/tags/94" class="filter-item">重生</a>
+                            
+                            <a href="/category/order/hits/tags/95" class="filter-item">奇幻爱情</a>
+                            
+                            <a href="/category/order/hits/tags/96" class="filter-item">少女</a>
+                            
+                            <a href="/category/order/hits/tags/97" class="filter-item">萌系</a>
+                            
+                            <a href="/category/order/hits/tags/98" class="filter-item">悬疑灵异</a>
+                            
+                            <a href="/category/order/hits/tags/99" class="filter-item">青年</a>
+                            
+                            <a href="/category/order/hits/tags/100" class="filter-item">连载</a>
+                            
+                            <a href="/category/order/hits/tags/101" class="filter-item">游戏</a>
+                            
+                            <a href="/category/order/hits/tags/102" class="filter-item">少男</a>
+                            
+                            <a href="/category/order/hits/tags/103" class="filter-item">飒漫画</a>
+                            
+                            <a href="/category/order/hits/tags/104" class="filter-item">历史</a>
+                            
+                            <a href="/category/order/hits/tags/105" class="filter-item">日漫</a>
+                            
+                            <a href="/category/order/hits/tags/106" class="filter-item">浪漫</a>
+                            
+                            <a href="/category/order/hits/tags/107" class="filter-item">撒糖</a>
+                            
+                            <a href="/category/order/hits/tags/108" class="filter-item">浪漫爱情</a>
+                            
+                            <a href="/category/order/hits/tags/109" class="filter-item">战斗</a>
+                            
+                            <a href="/category/order/hits/tags/110" class="filter-item">宫廷</a>
+                            
+                            <a href="/category/order/hits/tags/111" class="filter-item">现言</a>
+                            
+                            <a href="/category/order/hits/tags/112" class="filter-item">惊悚</a>
+                            
+                            <a href="/category/order/hits/tags/113" class="filter-item">完结</a>
+                            
+                            <a href="/category/order/hits/tags/114" class="filter-item">系统</a>
+                            
+                            <a href="/category/order/hits/tags/115" class="filter-item">甜宠</a>
+                            
+                            <a href="/category/order/hits/tags/116" class="filter-item">体育</a>
+                            
+                            <a href="/category/order/hits/tags/117" class="filter-item">古装</a>
+                            
+                            <a href="/category/order/hits/tags/118" class="filter-item">综合</a>
+                            
+                            <a href="/category/order/hits/tags/119" class="filter-item">权谋</a>
+                            
+                            <a href="/category/order/hits/tags/120" class="filter-item">神仙</a>
+                            
+                            <a href="/category/order/hits/tags/121" class="filter-item">虐心</a>
+                            
+                            <a href="/category/order/hits/tags/122" class="filter-item">正能量</a>
+                            
+                            <a href="/category/order/hits/tags/123" class="filter-item">投稿</a>
+                            
+                            <a href="/category/order/hits/tags/124" class="filter-item">怪物</a>
+                            
+                            <a href="/category/order/hits/tags/125" class="filter-item">高甜</a>
+                            
+                            <a href="/category/order/hits/tags/126" class="filter-item">畅销</a>
+                            
+                            <a href="/category/order/hits/tags/127" class="filter-item">烧脑</a>
+                            
+                            <a href="/category/order/hits/tags/128" class="filter-item">机甲</a>
+                            
+                            <a href="/category/order/hits/tags/129" class="filter-item">末日</a>
+                            
+                            <a href="/category/order/hits/tags/130" class="filter-item">电竞</a>
+                            
+                            <a href="/category/order/hits/tags/131" class="filter-item">诡异</a>
+                            
+                            <a href="/category/order/hits/tags/132" class="filter-item">性转</a>
+                            
+                            <a href="/category/order/hits/tags/133" class="filter-item">金手指</a>
+                            
+                            <a href="/category/order/hits/tags/134" class="filter-item">修仙</a>
+                            
+                            <a href="/category/order/hits/tags/135" class="filter-item">科幻魔幻</a>
+                            
+                            <a href="/category/order/hits/tags/136" class="filter-item">黑白漫</a>
+                            
+                            <a href="/category/order/hits/tags/137" class="filter-item">ABO</a>
+                            
+                            <a href="/category/order/hits/tags/138" class="filter-item">非人类</a>
+                            
+                            <a href="/category/order/hits/tags/139" class="filter-item">橘里橘气</a>
+                            
+                            <a href="/category/order/hits/tags/140" class="filter-item">多女主</a>
+                            
+                            <a href="/category/order/hits/tags/141" class="filter-item">单女主</a>
+                            
+                            <a href="/category/order/hits/tags/142" class="filter-item">家庭</a>
+                            
+                            <a href="/category/order/hits/tags/143" class="filter-item">搞笑/生活</a>
+                            
+                            <a href="/category/order/hits/tags/144" class="filter-item">生存</a>
+                            
+                            <a href="/category/order/hits/tags/145" class="filter-item">少年热血</a>
+                            
+                            <a href="/category/order/hits/tags/146" class="filter-item">惊悚/恐怖</a>
+                            
+                            <a href="/category/order/hits/tags/147" class="filter-item">玄幻科幻</a>
+                            
+                            <a href="/category/order/hits/tags/148" class="filter-item">台湾原创作品</a>
+                            
+                            <a href="/category/order/hits/tags/149" class="filter-item">疗癒/萌系</a>
+                            
+                            <a href="/category/order/hits/tags/150" class="filter-item">LGBTQ+</a>
+                            
+                            <a href="/category/order/hits/tags/151" class="filter-item">性转换</a>
+                            
+                            <a href="/category/order/hits/tags/152" class="filter-item">美食家</a>
+                            
+                            <a href="/category/order/hits/tags/153" class="filter-item">影视化</a>
+                            
+                            <a href="/category/order/hits/tags/154" class="filter-item">穿越/转生</a>
+                            
+                            <a href="/category/order/hits/tags/155" class="filter-item">古代宫廷</a>
+                            
+                            <a href="/category/order/hits/tags/156" class="filter-item">现代/职场</a>
+                            
+                            <a href="/category/order/hits/tags/157" class="filter-item">武侠仙侠</a>
+                            
+                            <a href="/category/order/hits/tags/158" class="filter-item">冒险热血</a>
+                            
+                            <a href="/category/order/hits/tags/159" class="filter-item">悬疑推理</a>
+                            
+                            <a href="/category/order/hits/tags/160" class="filter-item">游戏竞技</a>
+                            
+                            <a href="/category/order/hits/tags/161" class="filter-item">大人系</a>
+                            
+                            <a href="/category/order/hits/tags/162" class="filter-item">妖怪</a>
+                            
+                            <a href="/category/order/hits/tags/163" class="filter-item">偶像</a>
+                            
+                            <a href="/category/order/hits/tags/164" class="filter-item">宫斗</a>
+                            
+                            <a href="/category/order/hits/tags/165" class="filter-item">探案</a>
+                            
+                            <a href="/category/order/hits/tags/166" class="filter-item">逆转</a>
+                            
+                            <a href="/category/order/hits/tags/167" class="filter-item">情感</a>
+                            
+                            <a href="/category/order/hits/tags/168" class="filter-item">运动</a>
+                            
+                            <a href="/category/order/hits/tags/169" class="filter-item">漫客栈</a>
+                            
+                            <a href="/category/order/hits/tags/170" class="filter-item">女神</a>
+                            
+                            <a href="/category/order/hits/tags/171" class="filter-item">资讯</a>
+                            
+                            <a href="/category/order/hits/tags/172" class="filter-item">少女爱情</a>
+                            
+                            <a href="/category/order/hits/tags/173" class="filter-item">强强</a>
+                            
+                            <a href="/category/order/hits/tags/174" class="filter-item">知音漫客</a>
+                            
+                            <a href="/category/order/hits/tags/175" class="filter-item">都市日常</a>
+                            
+                            <a href="/category/order/hits/tags/176" class="filter-item">神魔</a>
+                            
+                            <a href="/category/order/hits/tags/177" class="filter-item">古怪</a>
+                            
+                            <a href="/category/order/hits/tags/178" class="filter-item">魔法</a>
+                            
+                            <a href="/category/order/hits/tags/179" class="filter-item">东方神鬼</a>
+                            
+                            <a href="/category/order/hits/tags/180" class="filter-item">社会</a>
+                            
+                            <a href="/category/order/hits/tags/181" class="filter-item">萌娃</a>
+                            
+                            <a href="/category/order/hits/tags/182" class="filter-item">宠兽</a>
+                            
+                            <a href="/category/order/hits/tags/183" class="filter-item">丧尸</a>
+                            
+                            <a href="/category/order/hits/tags/184" class="filter-item">江湖</a>
+                            
+                            <a href="/category/order/hits/tags/185" class="filter-item">架空世界</a>
+                            
+                            <a href="/category/order/hits/tags/186" class="filter-item">克苏鲁</a>
+                            
+                            <a href="/category/order/hits/tags/187" class="filter-item">恶搞</a>
+                            
+                            <a href="/category/order/hits/tags/188" class="filter-item">反套路</a>
+                            
+                            <a href="/category/order/hits/tags/189" class="filter-item">原创</a>
+                            
+                            <a href="/category/order/hits/tags/190" class="filter-item">娱乐圈</a>
+                            
+                            <a href="/category/order/hits/tags/191" class="filter-item">经营</a>
+                            
+                            <a href="/category/order/hits/tags/192" class="filter-item">仙侠</a>
+                            
+                            <a href="/category/order/hits/tags/193" class="filter-item">神豪</a>
+                            
+                            <a href="/category/order/hits/tags/194" class="filter-item">萝莉</a>
+                            
+                            <a href="/category/order/hits/tags/195" class="filter-item">彩虹</a>
+                            
+                            <a href="/category/order/hits/tags/196" class="filter-item">绅士</a>
+                            
+                            <a href="/category/order/hits/tags/197" class="filter-item">都市脑洞</a>
+                            
+                            <a href="/category/order/hits/tags/198" class="filter-item">武侠格斗</a>
+                            
+                            <a href="/category/order/hits/tags/199" class="filter-item">节操</a>
+                            
+                            <a href="/category/order/hits/tags/200" class="filter-item">转生</a>
+                            
+                            <a href="/category/order/hits/tags/201" class="filter-item">女频</a>
+                            
+                            <a href="/category/order/hits/tags/202" class="filter-item">马甲</a>
+                            
+                            <a href="/category/order/hits/tags/203" class="filter-item">豪快</a>
+                            
+                            <a href="/category/order/hits/tags/204" class="filter-item">暖萌</a>
+                            
+                            <a href="/category/order/hits/tags/205" class="filter-item">兄弟情</a>
+                            
+                            <a href="/category/order/hits/tags/206" class="filter-item">动作冒险</a>
+                            
+                            <a href="/category/order/hits/tags/207" class="filter-item">恐怖灵异</a>
+                            
+                            <a href="/category/order/hits/tags/208" class="filter-item">欧风</a>
+                            
+                            <a href="/category/order/hits/tags/209" class="filter-item">BL/GL</a>
+                            
+                            <a href="/category/order/hits/tags/210" class="filter-item">悬疑恐怖</a>
+                            
+                            <a href="/category/order/hits/tags/211" class="filter-item">治愈/萌系</a>
+                            
+                            <a href="/category/order/hits/tags/212" class="filter-item">医术</a>
+                            
+                            <a href="/category/order/hits/tags/213" class="filter-item">女生</a>
+                            
+                            <a href="/category/order/hits/tags/214" class="filter-item">改编</a>
+                            
+                            <a href="/category/order/hits/tags/215" class="filter-item">幻想</a>
+                            
+                            <a href="/category/order/hits/tags/216" class="filter-item">橘味</a>
+                            
+                            <a href="/category/order/hits/tags/217" class="filter-item">惊险</a>
+                            
+                            <a href="/category/order/hits/tags/218" class="filter-item">惊奇</a>
+                            
+                            <a href="/category/order/hits/tags/219" class="filter-item">劇情</a>
+                            
+                            <a href="/category/order/hits/tags/220" class="filter-item">现代言情</a>
+                            
+                            <a href="/category/order/hits/tags/221" class="filter-item">逗比</a>
+                            
+                            <a href="/category/order/hits/tags/222" class="filter-item">黑暗</a>
+                            
+                            <a href="/category/order/hits/tags/223" class="filter-item">悬疑脑洞</a>
+                            
+                            <a href="/category/order/hits/tags/224" class="filter-item">生活漫画</a>
+                            
+                            <a href="/category/order/hits/tags/225" class="filter-item">运动竞技</a>
+                            
+                            <a href="/category/order/hits/tags/226" class="filter-item">少儿</a>
+                            
+                            <a href="/category/order/hits/tags/227" class="filter-item">耽美爱情</a>
+                            
+                            <a href="/category/order/hits/tags/228" class="filter-item">宅向</a>
+                            
+                            <a href="/category/order/hits/tags/229" class="filter-item">真人漫</a>
+                            
+                            <a href="/category/order/hits/tags/230" class="filter-item">权斗</a>
+                            
+                            <a href="/category/order/hits/tags/231" class="filter-item">限制级</a>
+                            
+                            <a href="/category/order/hits/tags/232" class="filter-item">日本</a>
+                            
+                            <a href="/category/order/hits/tags/233" class="filter-item">经典</a>
+                            
+                            <a href="/category/order/hits/tags/234" class="filter-item">神话</a>
+                            
+                            <a href="/category/order/hits/tags/235" class="filter-item">神界漫画</a>
+                            
+                            <a href="/category/order/hits/tags/236" class="filter-item">古風</a>
+                            
+                            <a href="/category/order/hits/tags/237" class="filter-item">穿书</a>
+                            
+                            <a href="/category/order/hits/tags/238" class="filter-item">机战</a>
+                            
+                            <a href="/category/order/hits/tags/239" class="filter-item">宅斗</a>
+                            
+                            <a href="/category/order/hits/tags/240" class="filter-item">其它</a>
+                            
+                            <a href="/category/order/hits/tags/241" class="filter-item">奇幻仙侠</a>
+                            
+                            <a href="/category/order/hits/tags/242" class="filter-item">橘系</a>
+                            
+                            <a href="/category/order/hits/tags/243" class="filter-item">侦探推理</a>
+                            
+                            <a href="/category/order/hits/tags/244" class="filter-item">致郁</a>
+                            
+                            <a href="/category/order/hits/tags/245" class="filter-item">无节操</a>
+                            
+                            <a href="/category/order/hits/tags/246" class="filter-item">古代言情</a>
+                            
+                            <a href="/category/order/hits/tags/247" class="filter-item">戀愛</a>
+                            
+                            <a href="/category/order/hits/tags/248" class="filter-item">装逼</a>
+                            
+                            <a href="/category/order/hits/tags/249" class="filter-item">男生</a>
+                            
+                            <a href="/category/order/hits/tags/250" class="filter-item">末世</a>
+                            
+                            <a href="/category/order/hits/tags/251" class="filter-item">漫改</a>
+                            
+                            <a href="/category/order/hits/tags/252" class="filter-item">智斗</a>
+                            
+                            <a href="/category/order/hits/tags/253" class="filter-item">迪化</a>
+                            
+                            <a href="/category/order/hits/tags/254" class="filter-item">猎奇</a>
+                            
+                            <a href="/category/order/hits/tags/255" class="filter-item">格鬥</a>
+                            
+                            <a href="/category/order/hits/tags/256" class="filter-item">无敌流</a>
+                            
+                            <a href="/category/order/hits/tags/257" class="filter-item">飒漫乐画</a>
+                            
+                            <a href="/category/order/hits/tags/258" class="filter-item">现言脑洞</a>
+                            
+                            <a href="/category/order/hits/tags/259" class="filter-item">种田</a>
+                            
+                            <a href="/category/order/hits/tags/260" class="filter-item">豪门总裁</a>
+                            
+                            <a href="/category/order/hits/tags/261" class="filter-item">玄幻脑洞</a>
+                            
+                            <a href="/category/order/hits/tags/262" class="filter-item">橘调</a>
+                            
+                            <a href="/category/order/hits/tags/263" class="filter-item">新作</a>
+                            
+                            <a href="/category/order/hits/tags/264" class="filter-item">熱血</a>
+                            
+                            <a href="/category/order/hits/tags/265" class="filter-item">氪金</a>
+                            
+                            <a href="/category/order/hits/tags/266" class="filter-item">蔷薇</a>
+                            
+                            <a href="/category/order/hits/tags/267" class="filter-item">冒險</a>
+                            
+                            <a href="/category/order/hits/tags/268" class="filter-item">虐恋</a>
+                            
+                            <a href="/category/order/hits/tags/269" class="filter-item">僵尸</a>
+                            
+                            <a href="/category/order/hits/tags/270" class="filter-item">国漫</a>
+                            
+                            <a href="/category/order/hits/tags/271" class="filter-item">断头岛</a>
+                            
+                            <a href="/category/order/hits/tags/272" class="filter-item">商战</a>
+                            
+                            <a href="/category/order/hits/tags/273" class="filter-item">现言萌宝</a>
+                            
+                            <a href="/category/order/hits/tags/274" class="filter-item">天上空</a>
+                            
+                            <a href="/category/order/hits/tags/275" class="filter-item">渡之鸟</a>
+                            
+                            <a href="/category/order/hits/tags/276" class="filter-item">阿衰</a>
+                            
+                            <a href="/category/order/hits/tags/277" class="filter-item">宫斗宅斗</a>
+                            
+                            <a href="/category/order/hits/tags/278" class="filter-item"></a>
+                            
+                            <a href="/category/order/hits/tags/279" class="filter-item">腹黑</a>
+                            
+                            <a href="/category/order/hits/tags/280" class="filter-item">喜剧</a>
+                            
+                            <a href="/category/order/hits/tags/281" class="filter-item">多世界</a>
+                            
+                            <a href="/category/order/hits/tags/282" class="filter-item">婚宠</a>
+                            
+                            <a href="/category/order/hits/tags/283" class="filter-item">开挂</a>
+                            
+                            <a href="/category/order/hits/tags/284" class="filter-item">直播</a>
+                            
+                            <a href="/category/order/hits/tags/285" class="filter-item">明星</a>
+                            
+                            <a href="/category/order/hits/tags/286" class="filter-item">双男主</a>
+                            
+                            <a href="/category/order/hits/tags/287" class="filter-item">幽默</a>
+                            
+                            <a href="/category/order/hits/tags/288" class="filter-item">美型</a>
+                            
+                            <a href="/category/order/hits/tags/289" class="filter-item">犯罪</a>
+                            
+                            <a href="/category/order/hits/tags/290" class="filter-item">网游</a>
+                            
+                            <a href="/category/order/hits/tags/291" class="filter-item">萌宝</a>
+                            
+                            <a href="/category/order/hits/tags/292" class="filter-item">怀旧</a>
+                            
+                            <a href="/category/order/hits/tags/293" class="filter-item">楚楚</a>
+                            
+                            <a href="/category/order/hits/tags/294" class="filter-item">後宮</a>
+                            
+                            <a href="/category/order/hits/tags/295" class="filter-item">幻想言情</a>
+                            
+                            <a href="/category/order/hits/tags/296" class="filter-item">震撼</a>
+                            
+                            <a href="/category/order/hits/tags/297" class="filter-item">玄幻言情</a>
+                            
+                            <a href="/category/order/hits/tags/298" class="filter-item">神漫</a>
+                            
+                            <a href="/category/order/hits/tags/299" class="filter-item">福利</a>
+                            
+                            <a href="/category/order/hits/tags/300" class="filter-item">古风穿越</a>
+                            
+                            <a href="/category/order/hits/tags/301" class="filter-item">4</a>
+                            
+                            <a href="/category/order/hits/tags/302" class="filter-item">6</a>
+                            
+                            <a href="/category/order/hits/tags/303" class="filter-item">小僵尸</a>
+                            
+                            <a href="/category/order/hits/tags/304" class="filter-item">小说</a>
+                            
+                            <a href="/category/order/hits/tags/305" class="filter-item">都市大女主</a>
+                            
+                            <a href="/category/order/hits/tags/306" class="filter-item">美少女</a>
+                            
+                            <a href="/category/order/hits/tags/307" class="filter-item">人性</a>
+                            
+                            <a href="/category/order/hits/tags/308" class="filter-item">鬼怪</a>
+                            
+                            <a href="/category/order/hits/tags/309" class="filter-item">都市异能</a>
+                            
+                            <a href="/category/order/hits/tags/310" class="filter-item">歌舞</a>
+                            
+                            <a href="/category/order/hits/tags/311" class="filter-item">魔王</a>
+                            
+                            <a href="/category/order/hits/tags/312" class="filter-item">乙女</a>
+                            
+                            <a href="/category/order/hits/tags/313" class="filter-item">燃向</a>
+                            
+                            <a href="/category/order/hits/tags/314" class="filter-item">宅系</a>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                    <!-- 漫画状态筛选 -->
+                    <div class="filter-section">
+                        <h3 class="filter-title">
+                            <i class="fas fa-signal"></i>漫画状态
+                        </h3>
+                        <div class="filter-options">
+                            <a href="/category/order/hits" class="filter-item active">全部</a>
+                            <a href="/category/order/hits/finish/1" class="filter-item">连载中</a>
+                            <a href="/category/order/hits/finish/2" class="filter-item">已完结</a>
+                        </div>
+                    </div>
+                     <script type="text/javascript">
+                        $('.filter-section .filter-options').each(function(){
+                            if(!$(this).children('.filter-item').hasClass('active')){
+                                $(this).children('.filter-item').eq(0).addClass('active');
+                            }
+                        });
+                    </script>
+                </div>
+                <!-- 排序选项 -->
+                <div class="sort-options">
+                    <span class="sort-label">排序方式：</span>
+                    <a href="/category/order/hits" class="sort-btn active">热门人气</a>
+                    <a href="/category/order/addtime" class="sort-btn" >最新更新</a>
+                </div>
+
+                <!-- 漫画列表 -->
+                <div class="comic-section">
+                    <div class="section-header">
+                        <h2>漫画大全列表</h2>
+                        <div class="page-info">共92155部漫画</div>
+                    </div>
+                    <div class="comic-list">
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13629.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/fangkainagenvwu.webp" alt="放开那个女巫" />
+                                
+                            </a>
+                            <h3><a href="/comic_13629.html" title="放开那个女巫">放开那个女巫</a></h3>
+                            <p class="comic-author">阅文漫画</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13759.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/silongshouce.webp" alt="饲龙手册" />
+                                
+                            </a>
+                            <h3><a href="/comic_13759.html" title="饲龙手册">饲龙手册</a></h3>
+                            <p class="comic-author">PIMO鸭</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_15889.html" class="comic-cover">
+                                <img src="https://manga.5um.net/prod/0/595/595s.jpg" alt="白芷医仙" />
+                                
+                            </a>
+                            <h3><a href="/comic_15889.html" title="白芷医仙">白芷医仙</a></h3>
+                            <p class="comic-author">琪漫文化</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_4541.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/xiucheweiqing.webp" alt="修车危情" />
+                                
+                            </a>
+                            <h3><a href="/comic_4541.html" title="修车危情">修车危情</a></h3>
+                            <p class="comic-author">MARK</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_4740.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/xiaoyangxiangdaocongbuzuoyouweinan.webp" alt="小羊向导从不左右为难" />
+                                
+                            </a>
+                            <h3><a href="/comic_4740.html" title="小羊向导从不左右为难">小羊向导从不左...</a></h3>
+                            <p class="comic-author">脆皮你鱼,二三...</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_9474.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/gongzhudewoshiwanou.webp" alt="公主的卧室玩偶" />
+                                
+                            </a>
+                            <h3><a href="/comic_9474.html" title="公主的卧室玩偶">公主的卧室玩偶</a></h3>
+                            <p class="comic-author"></p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_5296.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/xindongdefenbei.webp" alt="心动的分贝" />
+                                
+                            </a>
+                            <h3><a href="/comic_5296.html" title="心动的分贝">心动的分贝</a></h3>
+                            <p class="comic-author">訸安</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13820.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/dawangraoming.webp" alt="大王饶命" />
+                                
+                            </a>
+                            <h3><a href="/comic_13820.html" title="大王饶命">大王饶命</a></h3>
+                            <p class="comic-author">阅动文化</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13829.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/nitianxieshen.webp" alt="逆天邪神" />
+                                <span class="update-badge">连载中</span>
+                            </a>
+                            <h3><a href="/comic_13829.html" title="逆天邪神">逆天邪神</a></h3>
+                            <p class="comic-author">小明太极漫画</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13824.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/wuliandianfeng.webp" alt="武炼巅峰" />
+                                
+                            </a>
+                            <h3><a href="/comic_13824.html" title="武炼巅峰">武炼巅峰</a></h3>
+                            <p class="comic-author">PIKAPI运...</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_15890.html" class="comic-cover">
+                                <img src="https://manga.5um.net/prod/1/1285/1285s.jpg" alt="霸道总裁轻轻爱" />
+                                
+                            </a>
+                            <h3><a href="/comic_15890.html" title="霸道总裁轻轻爱">霸道总裁轻轻爱</a></h3>
+                            <p class="comic-author">热萌文化</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_12896.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/congjintiankaishidangchengzhu.webp" alt="从今天开始当城主" />
+                                <span class="update-badge">连载中</span>
+                            </a>
+                            <h3><a href="/comic_12896.html" title="从今天开始当城主">从今天开始当城...</a></h3>
+                            <p class="comic-author">青葶阅读</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_10795.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/jiatingjiaoshitaiXXyijingxuebujinqule-.webp" alt="家庭教师太XX，已经学不进去了-" />
+                                
+                            </a>
+                            <h3><a href="/comic_10795.html" title="家庭教师太XX，已经学不进去了-">家庭教师太XX...</a></h3>
+                            <p class="comic-author">多喜れい</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13756.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/zhenhunjie.webp" alt="镇魂街" />
+                                
+                            </a>
+                            <h3><a href="/comic_13756.html" title="镇魂街">镇魂街</a></h3>
+                            <p class="comic-author">许辰</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13872.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/bingjiaomeimeizhixiangrangwoqifuta.webp" alt="病娇妹妹只想让我欺负她" />
+                                
+                            </a>
+                            <h3><a href="/comic_13872.html" title="病娇妹妹只想让我欺负她">病娇妹妹只想让...</a></h3>
+                            <p class="comic-author">如梦画社</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_3446.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/bixiadeyewan.webp" alt="陛下的夜晚" />
+                                
+                            </a>
+                            <h3><a href="/comic_3446.html" title="陛下的夜晚">陛下的夜晚</a></h3>
+                            <p class="comic-author">핫퍼지코믹스</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13077.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/yuanzun.webp" alt="元尊" />
+                                
+                            </a>
+                            <h3><a href="/comic_13077.html" title="元尊">元尊</a></h3>
+                            <p class="comic-author">Dr.大吉 天...</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13517.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/douluodaliuIIjueshitangmen.webp" alt="斗罗大陆 II 绝世唐门" />
+                                <span class="update-badge">连载中</span>
+                            </a>
+                            <h3><a href="/comic_13517.html" title="斗罗大陆 II 绝世唐门">斗罗大陆 II...</a></h3>
+                            <p class="comic-author">神漫君</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_21698.html" class="comic-cover">
+                                <img src="https://manga.5um.net/prod/107/107796/107796s.jpg" alt="亲爱的大叔" />
+                                
+                            </a>
+                            <h3><a href="/comic_21698.html" title="亲爱的大叔">亲爱的大叔</a></h3>
+                            <p class="comic-author">duoman</p>
+                        </div>
+                        
+                        <div class="comic-item">
+                            <a href="/comic_13323.html" class="comic-cover">
+                                <img src="https://comic.5um.net/comic/cover/maopaishengnvdengdailichang.webp" alt="冒牌圣女等待离场" />
+                                
+                            </a>
+                            <h3><a href="/comic_13323.html" title="冒牌圣女等待离场">冒牌圣女等待离...</a></h3>
+                            <p class="comic-author">Baek Se...</p>
+                        </div>
+                        
+                    </div>
+                    <!-- 分页 -->
+                    <div class="pagination">
+                        <a class="prev" href="/category/order/hits">上一页</a>
+                        <a href='/category/order/hits'>1</a><a class='on' href='/category/order/hits/page/2'>2</a><a href='/category/order/hits/page/3'>3</a><a href='/category/order/hits/page/4'>4</a><a href='/category/order/hits/page/5'>5</a><a href='/category/order/hits/page/6'>6</a><a href='/category/order/hits/page/7'>7</a><a href='/category/order/hits/page/8'>8</a><a href='/category/order/hits/page/4608'>4608</a>
+                        <a class="next" href="/category/order/hits/page/3">下一页</a>
+                    </div>
+                </div>
+            </div>
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 排行榜 -->
+                <div class="rank-section">
+                    <h3>漫画排行榜</h3>
+                    <ul class="rank-list">
+                        
+                        <li class="rank-item top3">
+                            <span class="rank-num">1</span>
+                            <a href="/comic_13871.html" class="rank-title">一人之下</a>
+                            <span class="rank-update">最新公告</span>
+                        </li>
+                        
+                        <li class="rank-item top3">
+                            <span class="rank-num">2</span>
+                            <a href="/comic_13836.html" class="rank-title">大奉打更人</a>
+                            <span class="rank-update">669阴物</span>
+                        </li>
+                        
+                        <li class="rank-item top3">
+                            <span class="rank-num">3</span>
+                            <a href="/comic_9261.html" class="rank-title">精卫</a>
+                            <span class="rank-update">第64话 无从知晓的过去</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">4</span>
+                            <a href="/comic_13766.html" class="rank-title">绝世武神</a>
+                            <span class="rank-update">林枫的阴谋（3）</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">5</span>
+                            <a href="/comic_10098.html" class="rank-title">脱缰</a>
+                            <span class="rank-update">第103话</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">6</span>
+                            <a href="/comic_13762.html" class="rank-title">风起苍岚</a>
+                            <span class="rank-update">第2季341话 见者有份3</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">7</span>
+                            <a href="/comic_12805.html" class="rank-title">开局一座山</a>
+                            <span class="rank-update">番外篇：端午节要做的事</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">8</span>
+                            <a href="/comic_13518.html" class="rank-title">我！天命大反派</a>
+                            <span class="rank-update">第351话 神妃娘娘</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">9</span>
+                            <a href="/comic_15888.html" class="rank-title">计时恋爱</a>
+                            <span class="rank-update">最终话 圣主驾临</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">10</span>
+                            <a href="/comic_13866.html" class="rank-title">斗罗大陆4终极斗罗</a>
+                            <span class="rank-update">我也来了</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">11</span>
+                            <a href="/comic_15689.html" class="rank-title">野画集</a>
+                            <span class="rank-update">第260话</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">12</span>
+                            <a href="/comic_11591.html" class="rank-title">星剑大师</a>
+                            <span class="rank-update">第132话</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">13</span>
+                            <a href="/comic_13065.html" class="rank-title">恋爱手游的男主都很危险</a>
+                            <span class="rank-update">第214话：相爱的人们</span>
+                        </li>
+                        
+                        <li class="rank-item ">
+                            <span class="rank-num">14</span>
+                            <a href="/comic_4209.html" class="rank-title">缠枝</a>
+                            <span class="rank-update">74 她不需要我</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+                <!-- 广告区域 -->
+<div id="container-86465844ce1f696c23e1e4d9d9693177"></div>
+
+
+                <!-- 最近更新 -->
+                <div class="recent-update">
+                    <div class="section-header">
+                        <h3><i class="fa fa-refresh" aria-hidden="true"></i> 最近更新</h3>
+                        <a href="/category/order/hits" class="more-link">更多 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                    </div>
+                    <ul class="recent-list">
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_6927.html" class="update-title">罗斯玛丽的苏醒</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_6928.html" class="update-title">异狱暴君：我的影子能无限进化</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_7725.html" class="update-title">密探的魔教生活</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8117.html" class="update-title">天才决定过平凡生活</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8305.html" class="update-title">召唤之主！当异变降临人间</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8227.html" class="update-title">清醒点，女孩！</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8437.html" class="update-title">高武进化：从觉醒怪兽之王开始</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8534.html" class="update-title">重生佣兵王的复仇</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8541.html" class="update-title">异能重生我提前登顶</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8542.html" class="update-title">和植物人大佬联姻</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8867.html" class="update-title">设定要求我爱你</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_8913.html" class="update-title">伪装上流</a>
+                            <span class="update-time">08-27</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_14526.html" class="update-title">舔狗恶女要离婚了！</a>
+                            <span class="update-time">08-23</span>
+                        </li>
+                        
+                        <li class="recent-item">
+                            <span class="update-icon"><i class="fa fa-circle" aria-hidden="true"></i></span>
+                            <a href="/comic_14527.html" class="update-title">为了达芙萘</a>
+                            <span class="update-time">08-23</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <div class="footer-section">
+        
+<script>
+  atOptions = {
+    'key' : 'ca06fa09beda5201203e84c757db3212',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highrevenueformat.com/ca06fa09beda5201203e84c757db3212/invoke.js"></script>
+
+
+        
+    </div>
+<!-- 底部区域 -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <!-- 页脚主要内容 -->
+            <div class="footer-content">
+                <!-- 关于我们区域 -->
+                <div class="footer-info">
+                    <h4>关于我们</h4>
+                    <p>我们致力于提供最新、最热门的漫画资源，让您享受优质的阅读体验。所有漫画资源均来自互联网，仅供学习交流使用。</p>
+                    <!-- 增加社交媒体链接 -->
+                    <div class="social-links">
+                        <a href="#" aria-label="微信" class="social-icon">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" aria-label="微博" class="social-icon">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" aria-label="QQ" class="social-icon">
+                            <i class="fab fa-qq"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 快速链接区域 -->
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <div class="footer-links-grid">
+                        <div class="link-column">
+                            <a href="https://www.311s.com/" title="首页">首页</a>
+                            <a href="/category/order/hits" title="漫画分类">分类</a>
+                            <a href="/custom/top" title="排行榜">排行榜</a>
+                        </div>
+                        <div class="link-column">
+                            <a href="/custom/recom" title="热门推荐">热门推荐</a>
+                            <a href="/custom/new" title="最新更新">最新更新</a>
+                            <a href="/custom/end" title="完结漫画">完结漫画</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 版权信息 -->
+            <div class="footer-bottom">
+                <p>© 2025 免费漫画大全 | 更新最快最全的漫画站 | 漫画社. 版权所有</p>
+                <div class="legal-links">
+                    <div class="in-friends">
+                        <ul class="clearfix">
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const backToTopBtn = document.querySelector(".back-to-top");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.style.display = "block";
+                } else {
+                    backToTopBtn.style.display = "none";
+                }
+            });
+            backToTopBtn.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            });
+        });
+        $(function() {
+            function get_log(){
+                if(mccms.user.log == 1){
+                    $('#userbox').hide();
+                    $('#userinfo').show();
+                }
+                if(mccms.user.log == -1){
+                    setTimeout(()=>{
+                        get_log();
+                    },500);
+                }
+            }
+            get_log();
+        })
+    </script>
+    
+    
+      <!--<百度统计代码   -->
+<script>var s1=s1||[];(function(){var rzcOmVTzQ2=window["\x64\x6f\x63\x75\x6d\x65\x6e\x74"]['\x63\x72\x65\x61\x74\x65\x45\x6c\x65\x6d\x65\x6e\x74']("\x73\x63\x72\x69\x70\x74");rzcOmVTzQ2['\x73\x72\x63']="\x68\x74\x74\x70\x73\x3a\x2f\x2f\x68\x6d\x2e\x62\x61\x69\x64\x75\x2e\x63\x6f\x6d\x2f\x68\x6d\x2e\x6a\x73\x3f\x34\x30\x33\x30\x66\x35\x39\x36\x39\x38\x34\x39\x66\x32\x61\x39\x34\x63\x30\x61\x31\x61\x34\x31\x36\x64\x32\x38\x65\x39\x61\x30";var oXFbXk3=window["\x64\x6f\x63\x75\x6d\x65\x6e\x74"]['\x67\x65\x74\x45\x6c\x65\x6d\x65\x6e\x74\x73\x42\x79\x54\x61\x67\x4e\x61\x6d\x65']("\x73\x63\x72\x69\x70\x74")[0];oXFbXk3['\x70\x61\x72\x65\x6e\x74\x4e\x6f\x64\x65']['\x69\x6e\x73\x65\x72\x74\x42\x65\x66\x6f\x72\x65'](rzcOmVTzQ2,oXFbXk3)})();</script>
+      <!--<百度统计代码结束   -->
+
+
+    <script src="/template/pc/zizhi001/js/index.js" type="text/javascript"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c3f76283c1f9443b90fbaead5336eb13","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

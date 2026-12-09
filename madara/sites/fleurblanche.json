@@ -1,0 +1,27 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.fleurblanche",
+    "name": "Fleur Blanche",
+    "lang": "pt",
+    "versionCode": 69,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 2748000026130339026,
+      "name": "Fleur Blanche",
+      "lang": "pt-BR",
+      "baseUrl": "https://squadxfbs.com",
+      "archiveUrlSelector": ".post-title a:not(:has(.manga-title-badges))",
+      "mangaDetailsSelectorStatus": "div.post-content_item:contains(Status) > div.summary-content",
+      "mangaDetailsSelectorDescription": "div.manga-summary",
+      "chapterMode": "mangaAjax",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "chapterDateLocale": "pt-BR",
+      "quirks": [
+        "filterFromHome",
+        "noticeForLoginRequired"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f4f7fd" id="theme-color">
+    <title>404 - Halaman Tidak Ditemukan</title>
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="/storage/cropped-themangalogo1-32x32.jpg">
+    <script>
+        (function () {
+            var keys = ['themanga-theme', 'shuuid-theme', 'dbtontonan-theme', 'theme'];
+            var theme = null;
+
+            for (var i = 0; i < keys.length; i += 1) {
+                try { theme = localStorage.getItem(keys[i]); } catch (error) { theme = null; }
+                if (theme === 'light' || theme === 'dark') break;
+                theme = null;
+            }
+
+            if (!theme) {
+                var match = document.cookie.match(/(?:^|;\s*)(?:themanga-theme|shuuid-theme|dbtontonan-theme|theme)=([^;]+)/);
+                theme = match ? decodeURIComponent(match[1]) : null;
+            }
+
+            theme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+            document.getElementById('theme-color').setAttribute('content', theme === 'dark' ? '#0A0E17' : '#f4f7fd');
+        })();
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f4f7fd;
+            --panel: rgba(255, 255, 255, .98);
+            --border: rgba(15, 23, 42, .08);
+            --text: #0f172a;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --status: #1d4ed8;
+            --secondary: rgba(241, 245, 249, .96);
+            --shadow: 0 20px 55px rgba(15, 23, 42, .11);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --page: #0A0E17;
+            --panel: #0f1a2c;
+            --border: rgba(255, 255, 255, .08);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --status: #bfdbfe;
+            --secondary: rgba(255, 255, 255, .06);
+            --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100dvh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(700px 340px at 50% -10%, rgba(37, 99, 235, .10), transparent 62%),
+                var(--page);
+            color: var(--text);
+            font-family: "Rubik", "Segoe UI", sans-serif;
+        }
+
+        .status-card {
+            width: min(500px, 100%);
+            padding: clamp(24px, 6vw, 36px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .hero-image {
+            width: min(170px, 54vw);
+            height: auto;
+            display: block;
+            margin: -8px auto 10px;
+        }
+
+        .code {
+            margin: 0 0 10px;
+            color: var(--accent);
+            font-size: clamp(44px, 11vw, 62px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 7vw, 34px);
+            line-height: 1.15;
+        }
+
+        .description {
+            margin: 14px auto 0;
+            max-width: 410px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .redirect-status {
+            min-height: 20px;
+            margin: 16px 0 0;
+            color: var(--status);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 17px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover { background: var(--accent-hover); }
+
+        .button.secondary {
+            border: 1px solid var(--border);
+            background: var(--secondary);
+            color: var(--text);
+        }
+
+        html[data-theme="dark"] body {
+            background:
+                radial-gradient(700px 340px at 50% -10%, rgba(37, 99, 235, .16), transparent 62%),
+                var(--page);
+        }
+    </style>
+</head>
+<body>
+    <main class="status-card">
+        <img class="hero-image" src="/storage/404.png" alt="Halaman tidak ditemukan" decoding="async">
+        <p class="code">404</p>
+        <h1>Halaman tidak ditemukan</h1>
+        <p class="description">
+            Maaf, halaman yang dicari tidak ditemukan atau sudah dihapus.
+        </p>
+        <p class="redirect-status">
+            Kembali ke beranda dalam <span id="countdown">5</span> detik...
+        </p>
+        <div class="actions">
+            <button class="button" type="button" id="back-button">Kembali</button>
+            <a class="button secondary" href="/">Ke Beranda</a>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var countdown = document.getElementById('countdown');
+            var backButton = document.getElementById('back-button');
+            var remaining = 5;
+
+            backButton.addEventListener('click', function () {
+                if (window.history.length > 1) {
+                    window.history.back();
+                    return;
+                }
+                window.location.href = '/';
+            });
+
+            var timer = setInterval(function () {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    clearInterval(timer);
+                    window.location.href = '/';
+                    return;
+                }
+                countdown.textContent = String(remaining);
+            }, 1000);
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"de677cebf4e94c0ba6aee25565482a33","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

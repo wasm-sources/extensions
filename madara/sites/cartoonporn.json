@@ -1,0 +1,36 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.cartoonporn",
+    "name": "CartoonPorn",
+    "lang": "en",
+    "versionCode": 63,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 7034264791241222160,
+      "name": "CartoonPorn",
+      "lang": "en",
+      "baseUrl": "https://cartoonporn.to",
+      "mangaSubString": "porncomic",
+      "archiveSelector": "div.item_content, div.item-thumb",
+      "mangaDetailsSelectorTitle": "h1.comic-hero__title",
+      "mangaDetailsSelectorThumbnail": ".comic-hero__image-wrap img",
+      "mangaDetailsSelectorArtist": ".meta-tag--artist",
+      "mangaDetailsSelectorGenre": ".meta-tag--genre",
+      "supportsPostId": false,
+      "supportsLatest": false,
+      "quirks": [
+        "htmlBrowseOnly",
+        "archiveNoMemo",
+        "chaptersFromSeriesLinks",
+        "uniqueReaderImages"
+      ],
+      "archiveUrlSelector": "a[href*=\"/porncomic/\"]",
+      "pageListParseSelector": "img.manga-img",
+      "latestOrder": "recent",
+      "nextPageSelector": "a.next, .nav-previous",
+      "archivePageParameter": null
+    }
+  ]
+}

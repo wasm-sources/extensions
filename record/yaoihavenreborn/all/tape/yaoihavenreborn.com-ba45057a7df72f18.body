@@ -1,0 +1,1613 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="7XcTpgmkWZrRmn1OLgCn0HORBzQRjlNshwiFi9-ah2g"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=10, minimal-ui">
+  <title>Daddy&#x27;s Boy | Yaoi Haven Reborn | The best of Boys' Love, Bara, and Furries</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vuetify@2/dist/vuetify.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-snotify@3.2.1/styles/dark.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="shortcut icon" href="/static/images/icons/favicon.png" type="image/png">
+  <link rel="icon" href="/static/images/icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/images/icons/favicon.png" type="image/png">
+  <script defer src="/static/js/all.min.js"></script>
+  
+  
+  <meta property="og:title" content="Daddy&#x27;s Boy"/>
+  <meta property="og:description" content="Read Daddy&#x27;s Boy and other yaoi & furry comics and doujinshi online for free on Yaoi Haven Reborn. Join the biggest yaoi community online today! Discord, Forums, Steam group, and more."/>
+  <meta property="og:image" content="https://yaoihavenreborn.com/media/doujinshi/asmodis-daddys-boy-eng/3b26934d-20e0-46b6-bb1a-818fe79f5c5b.webp"/>
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta property="og:site_name" content="Yaoi Haven Reborn">
+  <meta property="og:type" content="website">
+  <meta name="twitter:site" content="@YaoihavenReborn">
+</head>
+<body style="background-color: #121212">
+  <v-app id="app" v-cloak>
+    
+
+
+<v-app-bar app :clipped-left="false">
+  <v-app-bar-nav-icon
+      @click.stop="sidebar = !sidebar"
+      class="d-lg-none"
+  ></v-app-bar-nav-icon>
+  <v-toolbar-title>
+    <a href="/" class="d-flex align-center no-decoration">
+      <v-img
+          src="/static/images/icons/yhr-circle.png"
+          max-height="55"
+          max-width="55"
+          contain
+      ></v-img>
+      <div class="text-h4 white--text ml-2 hidden-sm-and-down">Yaoi Haven <span style="color:#1fb3dd;">Reborn</span></div>
+    </a>
+  </v-toolbar-title>
+  <v-spacer></v-spacer>
+  
+    <v-toolbar-items>
+      <v-btn href="/accounts/login/" text>Login</v-btn>
+      <v-btn text color="#1FB3DD" href="/accounts/signup/">Register</v-btn>
+    </v-toolbar-items>
+  
+</v-app-bar>
+    
+
+
+<v-navigation-drawer
+    v-model="sidebar"
+    app
+    :expand-on-hover="false"
+    :clipped="false"
+>
+  <v-list>
+
+    
+    <v-list-item href="/" id="nav-home">
+      <v-list-item-icon>
+        <i class="fas fa-home fa-lg white--text"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Home</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    <v-divider></v-divider>
+
+    
+    <v-list-item href="/gallery/" id="nav-galleries" color="red">
+      <v-list-item-icon>
+        <i class="fas fa-images fa-lg red--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Galleries</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="/doujinshi/" id="nav-doujinshi">
+      <v-list-item-icon>
+        <i class="fas fa-book-open fa-lg orange--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Doujinshi</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="/videos/" id="nav-media">
+      <v-list-item-icon>
+        <i class="fas fa-video fa-lg yellow--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Videos</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="https://yaoi.chat" id="nav-chat">
+      <v-list-item-icon>
+        <i class="fas fa-comments-alt fa-lg green--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Chat</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-group class="nav-members">
+
+      
+      <template v-slot:activator>
+        <v-list-item-icon>
+          <i class="fas fa-address-book fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-title>Members</v-list-item-title>
+      </template>
+
+      
+      <v-list-item href="/staff/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fad fa-users-crown fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Staff</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item href="/supporters/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fas fa-smile fa-lg fa-fw blue--text text--lighten-1" data-fa-transform="grow-2"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR+ Supporters</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item href="/members/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fas fa-users fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>All Members</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+    </v-list-group>
+
+    
+    <v-list-group class="nav-community">
+
+      
+      <template v-slot:activator>
+        <v-list-item-icon>
+          <i class="fas fa-plus-circle fa-lg purple--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-title>More</v-list-item-title>
+      </template>
+
+      
+      <v-list-item class="nav-community" href="https://yaoi.link/discord" target="_blank">
+        <v-list-item-icon>
+          <i class="fab fa-discord fa-lg" color="#7289DA"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR Discord</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+
+
+
+
+
+
+
+
+
+      
+      <v-list-item class="nav-community" href="https://steamcommunity.com/groups/YaoiHavenReborn" target="_blank">
+        <v-list-item-icon>
+          <i class="fab fa-steam fa-lg"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR Steam Community</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item class="nav-community" href="/page/star-citizen/">
+        <v-list-item-icon>
+          <i class="fad fa-starship-freighter fa-lg" style="color: #08b2d7"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Star Citizen</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item class="nav-community" href="/page/minecraft/">
+        <v-list-item-icon>
+          <v-icon color="#0f800f">mdi-minecraft</v-icon>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Minecraft Server</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+    </v-list-group>
+
+    
+    
+
+  </v-list>
+
+</v-navigation-drawer>
+
+    <v-main>
+      
+<v-container class="mb-0 pb-0">
+  <v-card>
+    <v-card-text>
+      <v-row>
+        <v-col cols="12" class="d-none d-md-flex justify-center">
+          
+          <ins data-revive-zoneid="1" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+        </v-col>
+        <v-col cols="12" class="d-flex d-md-none justify-center">
+          
+          <ins data-revive-zoneid="10" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+        </v-col>
+      </v-row>
+    </v-card-text>
+  </v-card>
+</v-container>
+
+      <v-container class="mb-0 pb-0" v-if="donate_open">
+  
+  <v-card>
+    <v-row class="d-flex justify-center" dense>
+      <v-col md="7" cols="12" class="d-flex flex-column justify-center align-center text-center">
+        <v-card-title class="d-flex text-center text-h3">Help Fund YHR</v-card-title>
+        <v-card-text>
+          <v-progress-linear
+            rounded
+            height="25"
+            value="40.25"
+            color="success"
+            background-color="error"
+          >
+            <template v-slot:default="{ value }">
+              <strong>We are 40% funded for December!</strong>
+            </template>
+          </v-progress-linear>
+          <v-row class="mt-2 d-flex justify-center" dense>
+            <v-col cols="12" class="d-flex flex-column justify-center align-center text-center text-h6">
+              <span>Running a large site and delivering new updates is a costly expense. Please consider <span class="">becoming a Patron</span> or <span class="">feel free to send a donation!</span></span>
+            </v-col>
+          </v-row>
+        </v-card-text>
+        <v-card-actions>
+          <v-row class="d-flex justify-center" dense>
+            <v-btn href="https://www.patreon.com/YaoiHavenReborn" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1" style="color: #f96854;">mdi-patreon</v-icon> Become a Patreon
+            </v-btn>
+            <v-btn href="/page/donate/" @click="CloseDonate" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 success--text">mdi-hand-coin</v-icon> Send a Donation
+            </v-btn>
+            <v-btn href="/page/expenses/" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 info--text">mdi-finance</v-icon> View Expense Reports
+            </v-btn>
+            <v-btn @click="CloseDonate" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 error--text">mdi-close</v-icon> Close
+            </v-btn>
+          </v-row>
+        </v-card-actions>
+      </v-col>
+    </v-row>
+  </v-card>
+
+</v-container>
+      
+  <v-container>
+    
+    <v-card class="mb-6">
+      <v-card-title>
+        <h1 class="text-h5">Daddy&#x27;s Boy</h1>
+        <v-spacer></v-spacer>
+        <v-tooltip left>
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn
+              fab small
+              :color="favorite ? 'red' : 'secondary'"
+              class="mr-3"
+              v-bind="attrs"
+              v-on="on"
+              @click="addRemoveFavorite"
+            >
+              <v-icon v-if="favorite">mdi-heart</v-icon>
+              <v-icon v-else>mdi-heart-outline</v-icon>
+            </v-btn>
+          </template>
+          <span>[[ favorite ? 'Remove from' : 'Add to' ]] favorites</span>
+        </v-tooltip>
+      </v-card-title>
+      <v-card-text class="text-body-1">
+        <v-row>
+          <v-col cols="4" md="2">Artist:</v-col>
+          <v-col class="text-h6">
+            <a href="/doujinshi/?artist=3184" target="_blank" class="text-decoration-none">
+              Asmodis
+            </a>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2" align-self="center">Artist Links:</v-col>
+          <v-col>
+            
+
+
+<v-chip-group column>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</v-chip-group>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Tags:</v-col>
+          <v-col>
+            <v-chip-group column>
+              
+                <v-chip href="/doujinshi/?tags=Multi Penetration&tagsearchtype=all">Multi Penetration</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Group/Orgy&tagsearchtype=all">Group/Orgy</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Incest&tagsearchtype=all">Incest</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Uncensored&tagsearchtype=all">Uncensored</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Size Difference&tagsearchtype=all">Size Difference</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Erotic&tagsearchtype=all">Erotic</v-chip>
+              
+                <v-chip href="/doujinshi/?tags=Story&tagsearchtype=all">Story</v-chip>
+              
+            </v-chip-group>
+            
+              <v-tooltip top>
+                <template v-slot:activator="{ on, attrs }">
+                  <v-chip v-on="on" v-bind="attrs">
+                    <v-avatar left>
+                      <v-icon>mdi-plus</v-icon>
+                    </v-avatar>
+                    Recommend Tags
+                  </v-chip>
+                </template>
+                <span>You must be logged in to do this</span>
+              </v-tooltip>
+            
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Language:</v-col>
+          <v-col class="text-h6">English</v-col>
+        </v-row>
+        
+        <v-row>
+          <v-col cols="4" md="2">Uploaded:</v-col>
+          <v-col class="text-h6">Nov. 23, 2026, 9:20 p.m.</v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Image Count:</v-col>
+          <v-col class="text-h6">47</v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Updated:</v-col>
+          <v-col class="text-h6">Nov. 23, 2026, 9:27 p.m.</v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Favorites:</v-col>
+          <v-col class="text-h6">2</v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" md="2">Comments:</v-col>
+          <v-col class="text-h6">0</v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        
+        <v-spacer></v-spacer>
+        <v-tooltip left>
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn
+              fab small
+              class="mr-3 mb-3"
+              v-bind="attrs"
+              v-on="on"
+              
+                color="secondary"
+              
+            >
+              <v-icon> mdi-download</v-icon>
+            </v-btn>
+          </template>
+          <span>Log in to download</span>
+        </v-tooltip>
+      </v-card-actions>
+    </v-card>
+    <v-card class="mb-6">
+      <v-card-text>
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/3b26934d-20e0-46b6-bb1a-818fe79f5c5b.webp"
+              lazy-src="/media/cache/be/65/be65a8356529d003b4ac7f64aa45313a.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/22f1520e-f51b-41fd-a6c2-95556ebd7ad7.webp"
+              lazy-src="/media/cache/95/7f/957f890f73540ba2622ac6fd56a9a613.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/f7a76548-c43c-4970-a929-7ee458d48852.webp"
+              lazy-src="/media/cache/80/0f/800f87b511cb1a19734fae9075577a9e.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/77e883aa-7ebd-4566-b61c-c9d0d3db1e3a.webp"
+              lazy-src="/media/cache/bf/59/bf5904dd938354dd22d8a36cbf63a621.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/48a0ee34-d6e1-4fcb-8e10-6b843ce7fbb8.webp"
+              lazy-src="/media/cache/5b/74/5b746b945cb8f7d2c67153a90739f163.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/ffa94734-de1f-4edd-8d1b-606d9a21bf0c.webp"
+              lazy-src="/media/cache/74/73/74735887a74e8cf04f9e603dba6ae018.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/b706e1c6-b74c-4113-9ca5-1f7edbdab187.webp"
+              lazy-src="/media/cache/2d/fe/2dfe107f737b7499aa4a07d2b262fe4b.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/3ffa23fb-178d-4d26-86f6-ce17c2073db7.webp"
+              lazy-src="/media/cache/e7/ec/e7ecc517e300e46da985cce2f84a375c.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/4b9c58cf-564d-47b4-b040-aedbe10f7a8b.webp"
+              lazy-src="/media/cache/82/9f/829feeae6d2804a1678eca969a6db258.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/0ea2a486-3c65-4db5-b88e-c10e78bad7ed.webp"
+              lazy-src="/media/cache/55/d2/55d2447ea64279c548e2e825487ea0bb.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/51b2135a-87ca-48db-b126-ee0de78f9ac5.webp"
+              lazy-src="/media/cache/47/e1/47e12af6acdc09f7307407e163877277.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/e303ad0b-97cc-47bc-9aa3-0c431d3222b2.webp"
+              lazy-src="/media/cache/60/1e/601eead56f0202be20173396f5285be7.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/cd3035a1-9dd4-4191-a98b-5e13309e7592.webp"
+              lazy-src="/media/cache/e5/73/e573e3d0474cd392e7b2540f8fb5bbf8.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/c37e40af-2f61-4014-88d2-798f85037e12.webp"
+              lazy-src="/media/cache/8f/6b/8f6b3bd28c73109ab982f0961006f32d.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/82f25285-205c-4b9a-99c4-918847626945.webp"
+              lazy-src="/media/cache/82/7f/827f1bac5c617bd70b05cc5eafc18767.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/438f214e-143f-4df5-bb59-9dcef77cd6c9.webp"
+              lazy-src="/media/cache/f7/e9/f7e98cbdd527c5d593228993a1f657f0.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/aa4ae6d7-9751-4996-8c52-cfe8ae72ab66.webp"
+              lazy-src="/media/cache/f8/5e/f85e23c0e9c0c6d0ac24f3eda5345b9b.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/00e62c27-703a-45b0-8c8e-487974c3845b.webp"
+              lazy-src="/media/cache/13/04/13042870aedc33e290bb32017caf6bfe.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/2b20000b-e1ac-41ae-b252-219b178dc0a0.webp"
+              lazy-src="/media/cache/3a/d2/3ad23e758fb08a43bf8a2fd5ce698972.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/7e069dc5-8200-4969-8f1f-8c2dd807ee3c.webp"
+              lazy-src="/media/cache/af/85/af85f2aa46c9f3dd6677a0574e259e9a.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/05c075d4-0a42-4f1f-b9bf-9bb5c1d5d05b.webp"
+              lazy-src="/media/cache/d7/a7/d7a7ed4579dd0c07198c307a04c8d43a.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/df2e1af2-cbc4-4d6a-9782-bc6f50c8db99.webp"
+              lazy-src="/media/cache/ca/91/ca912a59d8963e4596e65cc3ab0b4788.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/72b9342f-845e-4745-a8a1-a64f65f3a47b.webp"
+              lazy-src="/media/cache/29/c7/29c76b82d4fd7c96d4b2f40861d4856c.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/3c6ec8f0-1716-4102-aedc-289534a37b5e.webp"
+              lazy-src="/media/cache/a6/a7/a6a7041d81798f67eac0588a43d6d93b.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/dd353e3b-e76e-4561-a13e-9277f2a3ddb0.webp"
+              lazy-src="/media/cache/6b/53/6b53e85b55e2f5c7a7e88a47acaf553f.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/6c04e574-540c-47b7-b26a-f610f48e7c8e.webp"
+              lazy-src="/media/cache/a8/71/a87115be8dbc36c1008de3ed18e9f508.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/5df270d7-24fd-4bea-9a62-6078b13b0cf3.webp"
+              lazy-src="/media/cache/26/bb/26bb390495c4e58ef6480f437713de3b.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/840aca0a-4795-44d7-a8d6-ccbc9c67c836.webp"
+              lazy-src="/media/cache/b8/01/b801e8694376bab05d00b921970514e5.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/5ab2a8df-43af-4d84-8e9b-c5d696c0d6ed.webp"
+              lazy-src="/media/cache/b7/e7/b7e7c95fa4e77a8241692865e2743181.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/e87a725e-28aa-49f5-b62e-345b7f3f0bfe.webp"
+              lazy-src="/media/cache/f3/1e/f31ed4c5197215c4917a55dab17203b1.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/bd28528d-e709-49c3-a31a-8270105f4ae1.webp"
+              lazy-src="/media/cache/80/9e/809e3b8431f7099573acabf74820d88c.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/2dcaad35-a467-4f71-ba05-e23f7e09faf5.webp"
+              lazy-src="/media/cache/5e/68/5e684d54160b7ca3e1f5a82257996be9.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/0366e5a3-bdd5-4e80-bca4-2ac054a5f906.webp"
+              lazy-src="/media/cache/eb/a2/eba2a6feae8a9f860c50d734b5f2e2fd.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/bc04a8c5-ff1f-4489-89f0-e63989618658.webp"
+              lazy-src="/media/cache/49/12/49123a7a3dbc39e345dd6779ff43e82e.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/45e2a584-831b-4656-819c-9bb302555485.webp"
+              lazy-src="/media/cache/4f/50/4f50b453e44f2348018aee45cf103e8a.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/8e8d0adb-c9c4-48c2-8525-f01493e1e575.jpeg"
+              lazy-src="/media/cache/6c/07/6c073d62933afb9b5e21499fa81515e6.jpg"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/ccf7dd66-17ad-48ba-aed3-f878cd35ed3f.jpeg"
+              lazy-src="/media/cache/57/4a/574aa8393f93e1f38fecedcbe2902887.jpg"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/25cb9420-a7f2-47cc-bc80-698307a8173e.jpeg"
+              lazy-src="/media/cache/cb/28/cb281864e080cdcfc10332be5143a9c9.jpg"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/4e712493-5d1c-49c8-9a59-a17f48bbf13f.jpeg"
+              lazy-src="/media/cache/fd/de/fddeaeab39fa40ab0b3cdd31cb21a4f3.jpg"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/ca690d0b-facc-4b9b-8fff-6ac5b369d116.jpeg"
+              lazy-src="/media/cache/9c/c2/9cc2ed3a3ea88dfdb4e866e86d92d5c4.jpg"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/26f592f5-a105-4d04-afef-19f31468c781.webp"
+              lazy-src="/media/cache/c2/24/c224e64bd92a63307fa6349b102dac56.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/59e8c0ee-5388-40f4-9240-0de7eb4bc8c1.webp"
+              lazy-src="/media/cache/15/80/15807c458fee23739d240556a577c67e.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/c1671aba-143b-4d85-87fe-faaebf0b1e40.webp"
+              lazy-src="/media/cache/af/8e/af8e92aefe06df09357f7a8ca9c294f4.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/bbede1fe-0930-4d18-9bd1-c32fd3b4ecb5.webp"
+              lazy-src="/media/cache/c2/bf/c2bfdf4760b49a980d5e7f2947d3daa0.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/aef1777b-ef45-43d3-847c-26c0667ad632.webp"
+              lazy-src="/media/cache/86/55/865537fafd1fab1507c94fcfb86166c7.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/d8a5ba62-3a4d-4034-bb30-eda26fea1fd0.webp"
+              lazy-src="/media/cache/81/de/81de6886f0c9951c4356f7a5aa955d10.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+          
+            <v-img
+              contain
+              src="/media/doujinshi/asmodis-daddys-boy-eng/64b983f2-1817-46b1-b55c-b96715038fcf.webp"
+              lazy-src="/media/cache/51/3a/513ae70477965715416389081bdf6c8d.webp"
+              :max-width="width"
+              :max-height="height"
+              class="mx-auto my-1"
+            ></v-img>
+          
+        
+        <v-speed-dial absolute top right v-model="fab" direction="bottom" class="d-none d-md-block">
+          <template v-slot:activator>
+            <v-btn fab dark v-model="fab" color="info">
+              <i class="fas fa-expand-arrows-alt fa-2x"></i>
+            </v-btn>
+          </template>
+          <v-btn fab dark small :color="size == 1 ? 'success' : 'info'" @click="size = 1">
+            <i class="fas fa-compress-alt fa-lg"></i>
+          </v-btn>
+          <v-btn fab dark small :color="size == 2 ? 'success' : 'info'" @click="size = 2">
+            <i class="fas fa-arrows-alt-v fa-lg"></i>
+          </v-btn>
+          <v-btn fab dark small
+            :color="size == 3 ? 'success' : 'info'"
+            @click="size = 3"
+          >
+            <i class="fas fa-arrows-alt-h fa-lg"></i>
+          </v-btn>
+        </v-speed-dial>
+      </v-card-text>
+    </v-card>
+
+    <v-card class="mb-6" v-if="!!similarDoujinshi.length">
+      <v-card-title class="text-h5">Similar doujinshi</v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="12" sm="6" md="4" lg="3" xl="2" v-for="doujin in similarDoujinshi" :key="doujin.slug">
+            <v-hover
+              v-slot:default="{ hover }"
+            >
+              <v-card color="grey darken-3">
+                <a :href="`/doujinshi/${doujin.slug}/`">
+                  <v-img :src="doujin.coverImage" :aspect-ratio="0.7">
+                    <v-badge
+                      overlap
+                      bordered
+                      :value="doujin.favorite"
+                      color="red"
+                      icon="mdi-heart"
+                      class="fav-icon"
+                    ></v-badge>
+                    <v-expand-transition>
+                      <div
+                        v-if="hover"
+                        class="d-flex transition-fast-in-fast-out primary darken-4 v-card--reveal title white--text"
+                        style="height:100%"
+                      >
+                        &#91;&#8203;[[ doujin.artist ]]&#8203;&#93; [[ doujin.name ]] ([[ doujin.language ]])
+                      </div>
+                    </v-expand-transition>
+                  </v-img>
+                </a>
+                <v-card-text class="body-1 pa-1 text-center text-truncate" style="position: relative">
+                  <img :src="`/static/images/flags/${doujin.language}.png`" style="height: 20px;" alt="Japanese language" class="float-left mr-2">
+                  <span class="text-subtitle-1 white--text">&#91;&#8203;[[ doujin.artist ]]&#8203;&#93; [[ doujin.name ]] ([[ doujin.language ]])</span><br/>
+                </v-card-text>
+              </v-card>
+            </v-hover>
+          </v-col>
+        </v-row>
+      </v-card-text>
+    </v-card>
+
+    <v-card>
+      <v-card-title>Comments</v-card-title>
+      <v-card-text>
+
+        
+
+        
+          <p class="text-h5 text-center mt-6">No comments yet!</p>
+        
+      </v-card-text>
+    </v-card>
+  </v-container>
+
+  
+  <v-dialog
+    persistent
+    v-model="addReplyDialog"
+    max-width="600"
+  >
+    <v-card v-if="!!selectedComment">
+      <v-card-title class="text-h5">Reply to [[ selectedComment.user.display_name ? selectedComment.user.display_name : selectedComment.user.username ]]</v-card-title>
+      <v-card-text class="text-body-1">
+        <p>[[ selectedComment.user.display_name ? selectedComment.user.display_name : selectedComment.user.username ]] says: <span class="font-weight-bold">"[[ selectedComment.text ]]"</span></p>
+        <v-row>
+          <v-col cols="12">
+            <v-textarea
+              outlined
+              v-model="replyCommentText"
+              label="Reply here"
+            ></v-textarea>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+          color="secondary"
+          @click="closeReplyDialog"
+        >
+          Cancel
+        </v-btn>
+        <v-btn
+          color="info"
+          @click="addNewComment"
+        >
+          Reply
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  
+  <v-dialog
+    persistent
+    v-model="editCommentDialog"
+    max-width="600"
+>
+  <v-card v-if="!!selectedComment">
+    <v-card-title class="text-h5">Editing comment</v-card-title>
+    <v-card-text class="text-body-1">
+      <v-row>
+        <v-col cols="12">
+          <v-textarea
+            outlined
+            v-model="selectedComment.text"
+            label="Comment text"
+          ></v-textarea>
+        </v-col>
+      </v-row>
+    </v-card-text>
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn
+        color="secondary"
+        @click="editCommentDialog = false"
+      >
+        Cancel
+      </v-btn>
+      <v-btn
+        color="info"
+        @click="editComment"
+      >
+        Save
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>
+
+  
+  <v-dialog
+    persistent
+    v-model="reportDialog"
+    max-width="600"
+  >
+    <v-card>
+      <v-card-title class="text-h5">Report comment</v-card-title>
+      <v-card-text class="text-body-1">
+        <p>Enter a reason for the report below and a member of staff will look into this comment</p>
+        <v-textarea
+            outlined
+            v-model="reportMessage"
+            label="Report reason"
+        ></v-textarea>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+            color="secondary"
+            @click="reportDialog=false"
+        >
+          cancel
+        </v-btn>
+        <v-btn
+            color="error"
+            @click="sendReport"
+            :disabled="!reportMessage"
+        >
+          Send report
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  
+  <v-dialog
+    persistent
+    v-model="recommendTagsDialog"
+    max-width="600"
+  >
+    <v-card>
+      <v-card-title class="text-h5">Recommend Tags</v-card-title>
+      <v-card-text class="text-body-1">
+        <p>This will submit a recommendation for the staff to add the tags you suggest. Suggestions are reviewed and added if staff agrees with the tag suggestions. You can only select tags which are not already used on this doujinshi.</p>
+        <v-autocomplete
+          outlined
+          multiple
+          chips
+          deletable-chips
+          clearable
+          label="Tags"
+          v-model="recommendedTags.tags"
+          :items="recommendedTagsOptions"
+        ></v-autocomplete>
+        <v-text-field
+          outlined
+          label="Notes"
+          v-model="recommendedTags.notes"
+          hint="Want to suggest a tag we don't have? Other notes about this doujin?"
+        ></v-text-field>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+          text
+          color="secondary"
+          @click="recommendTagsDialog = false"
+        >
+          Cancel
+        </v-btn>
+        <v-btn
+          color="success"
+          @click="submitTagRecommendations"
+        >
+          Submit
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
+      <vue-snotify></vue-snotify>
+    </v-main>
+
+    <v-footer app absolute padless inset>
+  <v-card flat tile width="100%" class="text-center">
+    <v-card-text>
+      <v-btn icon class="mx-4" href="https://twitter.com/YHR_Updates">
+        <i class="fab fa-twitter fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="https://www.facebook.com/YaoihavenReborn/">
+        <i class="fab fa-facebook fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="mailto:Atoro@yaoihavenreborn.com">
+        <i class="fas fa-envelope fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="https://www.patreon.com/YaoiHavenReborn">
+        <i class="fab fa-patreon fa-lg"></i>
+      </v-btn>
+    </v-card-text>
+    <v-divider></v-divider>
+    <v-card-text>
+      <p class="text-body-1">Website Copyright &copy; 2009 - 2026 Yaoi Haven Reborn</p>
+      <a href="/terms-of-service/">Terms of Service</a> &ndash; <a href="/privacy-policy/">Privacy Policy</a> &ndash;
+      <a href="/page/dmca-requests/">DMCA Takedown Requests</a>
+    </v-card-text>
+    
+      <v-divider></v-divider>
+      <v-card-text>
+        <v-row dense>
+          <v-col cols="12" class="d-none d-md-flex justify-center" style="min-height:102px;">
+            
+            <ins data-revive-zoneid="3" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex d-md-none justify-center" style="min-height: 112px;">
+            
+            <ins data-revive-zoneid="6" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+          </v-col>
+        </v-row>
+      </v-card-text>
+    
+  </v-card>
+</v-footer>
+  </v-app>
+  
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@2/dist/vuetify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-resource@1/dist/vue-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-snotify@3/vue-snotify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+  <script async src="https://ads.yaoihavenreborn.com/www/delivery/asyncjs.php"></script>
+  
+
+  <script>
+    const None = null;
+    const False = false;
+    const True = true;
+    const csrf_token = Cookies.get('csrftoken')
+    
+    Vue.http.interceptors.push((request, next) => {
+      request.headers.set("X-CSRFToken", csrf_token)
+      next()
+    })
+    var app = new Vue({
+      delimiters: ['[[', ']]'],
+      el: '#app',
+      vuetify: new Vuetify({
+        theme: {
+          dark: true,
+        },
+      }),
+      data: {
+        sidebar: null,
+        donate_open: null,
+        notifications: [],
+friendRequests: [],
+notificationCount: 0,
+        
+  width: '800px',
+  height: null,
+  size: 1,
+  fab: false,
+  currentPage: 0,
+  isIntersecting: false,
+  favorite: false,
+  selectedComment: null,
+addReplyDialog: false,
+newCommentText: null,
+replyCommentText: null,
+reportDialog: false,
+reportMessage: null,
+editCommentDialog: false,
+  similarDoujinshi: [
+    
+      {
+        name: 'Confidental Dossier',
+        slug: 'various-confidental-dossier-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 25, 2022, 10:18 a.m.',
+        artist: 'Various',
+        
+          coverImage: '/media/cache/27/f7/27f7b9000b6d9fb94966202b957bb012.jpg',
+        
+        inProgress: false,
+        color: true,
+        language: 'ENG',
+        favorite: false
+      },
+    
+      {
+        name: 'Gathering Wood',
+        slug: 'bonk-gathering-wood-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Jan. 22, 2023, 10:15 p.m.',
+        artist: 'Bonk',
+        
+          coverImage: '/media/cache/15/14/151464b83b80ca05dfcf635712cbe0aa.jpg',
+        
+        inProgress: false,
+        color: true,
+        language: 'ENG',
+        favorite: false
+      },
+    
+      {
+        name: 'Bachi Bachi',
+        slug: 'kijima-hyougo-bachi-bachi-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 14, 2022, 9:54 a.m.',
+        artist: 'Kijima Hyougo',
+        
+          coverImage: '/media/cache/10/ac/10acfd42f58d3d859fdd4621af5f83bc.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+      },
+    
+      {
+        name: 'The Bed Guys (The Bad Guys/Zootopia)',
+        slug: 'kuma-hachi-the-bed-guys-the-bad-guyszootopia-eng',
+        createdAt: 'March 11, 2023, 1:42 p.m.',
+        updatedAt: 'March 11, 2023, 1:44 p.m.',
+        artist: 'Kuma Hachi',
+        
+          coverImage: '/media/cache/0c/87/0c87dd2bb7d0b6ba103ade9f1e96a04a.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+      }
+    
+  ],
+  recommendTagsDialog: false,
+  recommendedTagsOptions: [{'header': 'Censorship'}, {'text': 'Bar Censorship', 'value': 'Bar Censorship', 'disabled': False}, {'text': 'Mosaic Censorship', 'value': 'Mosaic Censorship', 'disabled': False}, {'text': 'Uncensored', 'value': 'Uncensored', 'disabled': True}, {'text': 'Censorship', 'value': 'Censorship', 'disabled': False}, {'header': 'Eroticism'}, {'text': 'Erotic', 'value': 'Erotic', 'disabled': True}, {'text': 'Non-erotic', 'value': 'Non-erotic', 'disabled': False}, {'text': 'Story', 'value': 'Story', 'disabled': True}, {'text': 'Hardcore', 'value': 'Hardcore', 'disabled': False}, {'header': 'Fandom'}, {'text': 'Ensemble Stars', 'value': 'Ensemble Stars', 'disabled': False}, {'text': 'Katekyo Hitman Reborn!', 'value': 'Katekyo Hitman Reborn!', 'disabled': False}, {'text': 'Ookiku Furikabutte/Big Windup!', 'value': 'Ookiku Furikabutte/Big Windup!', 'disabled': False}, {'text': 'Neon Genesis Evangelion', 'value': 'Neon Genesis Evangelion', 'disabled': False}, {'text': 'Boku no Hero Academia/My Hero Academia', 'value': 'Boku no Hero Academia/My Hero Academia', 'disabled': False}, {'text': 'Big Hero 6', 'value': 'Big Hero 6', 'disabled': False}, {'text': 'Tokyo Ghoul', 'value': 'Tokyo Ghoul', 'disabled': False}, {'text': 'Youkai Watch', 'value': 'Youkai Watch', 'disabled': False}, {'text': 'One-Punch Man', 'value': 'One-Punch Man', 'disabled': False}, {'text': 'Okuni Kazushi', 'value': 'Okuni Kazushi', 'disabled': False}, {'text': 'Yowamushi Pedal', 'value': 'Yowamushi Pedal', 'disabled': False}, {'text': 'DC Universe', 'value': 'DC Universe', 'disabled': False}, {'text': 'Dog Days', 'value': 'Dog Days', 'disabled': False}, {'text': 'Kid Icarus', 'value': 'Kid Icarus', 'disabled': False}, {'text': 'Whistle!', 'value': 'Whistle!', 'disabled': False}, {'text': 'Death Note', 'value': 'Death Note', 'disabled': False}, {'text': 'Onmyou Taisenki', 'value': 'Onmyou Taisenki', 'disabled': False}, {'text': 'Jormungand', 'value': 'Jormungand', 'disabled': False}, {'text': 'Inazuma Eleven', 'value': 'Inazuma Eleven', 'disabled': False}, {'text': 'Baka to Test to Shoukanjuu', 'value': 'Baka to Test to Shoukanjuu', 'disabled': False}, {'text': 'Kuroko no Basuke', 'value': 'Kuroko no Basuke', 'disabled': False}, {'text': 'How to Train Your Dragon', 'value': 'How to Train Your Dragon', 'disabled': False}, {'text': 'Gintama', 'value': 'Gintama', 'disabled': False}, {'text': 'One Piece', 'value': 'One Piece', 'disabled': False}, {'text': 'Tiger & Bunny', 'value': 'Tiger & Bunny', 'disabled': False}, {'text': 'Haikyuu!!', 'value': 'Haikyuu!!', 'disabled': False}, {'text': 'Yu-Gi-Oh!', 'value': 'Yu-Gi-Oh!', 'disabled': False}, {'text': 'Sword Art Online', 'value': 'Sword Art Online', 'disabled': False}, {'text': 'Cardfight!! Vanguard', 'value': 'Cardfight!! Vanguard', 'disabled': False}, {'text': 'Magi', 'value': 'Magi', 'disabled': False}, {'text': 'Attack on Titan', 'value': 'Attack on Titan', 'disabled': False}, {'text': 'Megaman', 'value': 'Megaman', 'disabled': False}, {'text': 'Free!', 'value': 'Free!', 'disabled': False}, {'text': 'Pokemon', 'value': 'Pokemon', 'disabled': False}, {'text': 'Fullmetal Alchemist', 'value': 'Fullmetal Alchemist', 'disabled': False}, {'text': 'Hunter X Hunter', 'value': 'Hunter X Hunter', 'disabled': False}, {'text': 'Naruto', 'value': 'Naruto', 'disabled': False}, {'text': 'Digimon', 'value': 'Digimon', 'disabled': False}, {'text': 'Marvel Universe', 'value': 'Marvel Universe', 'disabled': False}, {'text': 'Legend of Zelda', 'value': 'Legend of Zelda', 'disabled': False}, {'text': 'Vocaloid', 'value': 'Vocaloid', 'disabled': False}, {'text': 'Teenage Mutant Ninja Turtles', 'value': 'Teenage Mutant Ninja Turtles', 'disabled': False}, {'text': 'Soul Eater', 'value': 'Soul Eater', 'disabled': False}, {'text': 'Sonic', 'value': 'Sonic', 'disabled': False}, {'text': 'Prince of Tennis', 'value': 'Prince of Tennis', 'disabled': False}, {'text': 'Promare', 'value': 'Promare', 'disabled': False}, {'text': 'Ouran Highschool Host Club', 'value': 'Ouran Highschool Host Club', 'disabled': False}, {'text': 'Kingdom Hearts', 'value': 'Kingdom Hearts', 'disabled': False}, {'text': 'Inuyasha', 'value': 'Inuyasha', 'disabled': False}, {'text': 'Hetalia', 'value': 'Hetalia', 'disabled': False}, {'text': 'Gravitation', 'value': 'Gravitation', 'disabled': False}, {'text': 'Gamerz Heaven', 'value': 'Gamerz Heaven', 'disabled': False}, {'text': 'Dragon Ball', 'value': 'Dragon Ball', 'disabled': False}, {'text': 'DN Angel', 'value': 'DN Angel', 'disabled': False}, {'text': 'D.Gray-man', 'value': 'D.Gray-man', 'disabled': False}, {'text': 'Code Geass', 'value': 'Code Geass', 'disabled': False}, {'text': 'Bleach', 'value': 'Bleach', 'disabled': False}, {'text': 'Black Butler', 'value': 'Black Butler', 'disabled': False}, {'text': 'Beyblade', 'value': 'Beyblade', 'disabled': False}, {'text': 'Avatar', 'value': 'Avatar', 'disabled': False}, {'text': 'Ao no Exorcist/Blue Exorcist', 'value': 'Ao no Exorcist/Blue Exorcist', 'disabled': False}, {'text': 'Ace of Diamond', 'value': 'Ace of Diamond', 'disabled': False}, {'text': 'Toriko', 'value': 'Toriko', 'disabled': False}, {'text': 'Psycho-Pass', 'value': 'Psycho-Pass', 'disabled': False}, {'text': 'Hypnosis Mic', 'value': 'Hypnosis Mic', 'disabled': False}, {'text': 'Darkness Hound', 'value': 'Darkness Hound', 'disabled': False}, {'text': 'Jojo’s Bizarre Adventure', 'value': 'Jojo’s Bizarre Adventure', 'disabled': False}, {'text': 'Granblue Fantasy', 'value': 'Granblue Fantasy', 'disabled': False}, {'text': 'Fate', 'value': 'Fate', 'disabled': False}, {'text': 'Durarara!!', 'value': 'Durarara!!', 'disabled': False}, {'text': 'Final Fantasy', 'value': 'Final Fantasy', 'disabled': False}, {'text': 'Persona', 'value': 'Persona', 'disabled': False}, {'text': 'Yuri on Ice', 'value': 'Yuri on Ice', 'disabled': False}, {'text': 'Gundam', 'value': 'Gundam', 'disabled': False}, {'text': 'World Trigger', 'value': 'World Trigger', 'disabled': False}, {'text': 'Octopath Traveler', 'value': 'Octopath Traveler', 'disabled': False}, {'text': 'Megido 72', 'value': 'Megido 72', 'disabled': False}, {'text': 'Show by Rock!!', 'value': 'Show by Rock!!', 'disabled': False}, {'text': 'Demon Slayer', 'value': 'Demon Slayer', 'disabled': False}, {'text': 'Touken Ranbu', 'value': 'Touken Ranbu', 'disabled': False}, {'text': 'Uta no Prince-sama', 'value': 'Uta no Prince-sama', 'disabled': False}, {'text': 'King of Prism', 'value': 'King of Prism', 'disabled': False}, {'text': 'Ace Attorney', 'value': 'Ace Attorney', 'disabled': False}, {'text': 'Golden Kamuy', 'value': 'Golden Kamuy', 'disabled': False}, {'text': 'The iDOLM@STER/The Idolmaster', 'value': 'The iDOLM@STER/The Idolmaster', 'disabled': False}, {'text': 'IDOLiSH7/Idolish7', 'value': 'IDOLiSH7/Idolish7', 'disabled': False}, {'text': 'Detective Conan/Case Closed', 'value': 'Detective Conan/Case Closed', 'disabled': False}, {'text': 'Days', 'value': 'Days', 'disabled': False}, {'text': 'Adventure Time', 'value': 'Adventure Time', 'disabled': False}, {'text': 'Supernatural', 'value': 'Supernatural', 'disabled': False}, {'text': 'Cells at Work', 'value': 'Cells at Work', 'disabled': False}, {'text': 'South Park', 'value': 'South Park', 'disabled': False}, {'text': 'ClassicaLoid', 'value': 'ClassicaLoid', 'disabled': False}, {'text': 'A3!', 'value': 'A3!', 'disabled': False}, {'text': 'K Project', 'value': 'K Project', 'disabled': False}, {'text': 'Osomatsu-san', 'value': 'Osomatsu-san', 'disabled': False}, {'text': 'My Teen Romantic Comedy Snafu', 'value': 'My Teen Romantic Comedy Snafu', 'disabled': False}, {'text': 'Natsume Yuujinchou', 'value': 'Natsume Yuujinchou', 'disabled': False}, {'text': 'The Devil is a Part Timer', 'value': 'The Devil is a Part Timer', 'disabled': False}, {'text': 'Hoozuki no Reitetsu', 'value': 'Hoozuki no Reitetsu', 'disabled': False}, {'text': 'Pop’n Music', 'value': 'Pop’n Music', 'disabled': False}, {'text': 'Aldnoah.Zero', 'value': 'Aldnoah.Zero', 'disabled': False}, {'text': 'Phantasy Star', 'value': 'Phantasy Star', 'disabled': False}, {'text': 'Silver Spoon', 'value': 'Silver Spoon', 'disabled': False}, {'text': 'Winx', 'value': 'Winx', 'disabled': False}, {'text': 'Overwatch', 'value': 'Overwatch', 'disabled': False}, {'text': 'Hidoku Shinaide', 'value': 'Hidoku Shinaide', 'disabled': False}, {'text': 'Eyeshield 21', 'value': 'Eyeshield 21', 'disabled': False}, {'text': 'Togainu no Chi', 'value': 'Togainu no Chi', 'disabled': False}, {'text': 'Sengoku Basara', 'value': 'Sengoku Basara', 'disabled': False}, {'text': 'Barakamon', 'value': 'Barakamon', 'disabled': False}, {'text': 'Star Fox', 'value': 'Star Fox', 'disabled': False}, {'text': 'Danganronpa', 'value': 'Danganronpa', 'disabled': False}, {'text': 'Hellsing', 'value': 'Hellsing', 'disabled': False}, {'text': 'Beastars', 'value': 'Beastars', 'disabled': False}, {'text': 'Homestuck', 'value': 'Homestuck', 'disabled': False}, {'text': 'Fire Emblem', 'value': 'Fire Emblem', 'disabled': False}, {'text': 'Dead by Daylight', 'value': 'Dead by Daylight', 'disabled': False}, {'text': 'SSSS.Gridman', 'value': 'SSSS.Gridman', 'disabled': False}, {'text': 'Itsuka Hataraku Onii-san', 'value': 'Itsuka Hataraku Onii-san', 'disabled': False}, {'text': 'Stardew Valley', 'value': 'Stardew Valley', 'disabled': False}, {'text': 'Fire Force', 'value': 'Fire Force', 'disabled': False}, {'text': 'Yarichin Bitch Club', 'value': 'Yarichin Bitch Club', 'disabled': False}, {'text': 'Summer Wars', 'value': 'Summer Wars', 'disabled': False}, {'text': 'Tokyo Afterschool Summoners', 'value': 'Tokyo Afterschool Summoners', 'disabled': False}, {'text': 'Frozen', 'value': 'Frozen', 'disabled': False}, {'text': 'Castlevania', 'value': 'Castlevania', 'disabled': False}, {'text': 'Beauty and The Beast', 'value': 'Beauty and The Beast', 'disabled': False}, {'text': 'Sengoku Puzzle', 'value': 'Sengoku Puzzle', 'disabled': False}, {'text': 'Animal Crossing', 'value': 'Animal Crossing', 'disabled': False}, {'text': 'Xenoblade Chronicles', 'value': 'Xenoblade Chronicles', 'disabled': False}, {'text': 'Shinkansen Henkei Robo Shinkalion', 'value': 'Shinkansen Henkei Robo Shinkalion', 'disabled': False}, {'text': 'Dragon Quest', 'value': 'Dragon Quest', 'disabled': False}, {'text': 'Ben10', 'value': 'Ben10', 'disabled': False}, {'text': 'Dramatical Murder/DRAMAtical Murder', 'value': 'Dramatical Murder/DRAMAtical Murder', 'disabled': False}, {'text': 'Undertale', 'value': 'Undertale', 'disabled': False}, {'text': 'Sarazanmai', 'value': 'Sarazanmai', 'disabled': False}, {'text': 'Monster Hunter', 'value': 'Monster Hunter', 'disabled': False}, {'text': 'My Little Pony', 'value': 'My Little Pony', 'disabled': False}, {'text': 'Monster Prom', 'value': 'Monster Prom', 'disabled': False}, {'text': 'Super Smash Bros.', 'value': 'Super Smash Bros.', 'disabled': False}, {'text': 'Donkey Kong', 'value': 'Donkey Kong', 'disabled': False}, {'text': 'Punch-Out!!', 'value': 'Punch-Out!!', 'disabled': False}, {'text': 'Harry Potter', 'value': 'Harry Potter', 'disabled': False}, {'text': 'Yu Yu Hakusho', 'value': 'Yu Yu Hakusho', 'disabled': False}, {'text': "Bakusou Kyoudai Let's & Go!!", 'value': "Bakusou Kyoudai Let's & Go!!", 'disabled': False}, {'text': 'Jujutsu Kaisen', 'value': 'Jujutsu Kaisen', 'disabled': False}, {'text': 'King of Fighters', 'value': 'King of Fighters', 'disabled': False}, {'text': 'Tales', 'value': 'Tales', 'disabled': False}, {'text': 'Berserk', 'value': 'Berserk', 'disabled': False}, {'text': 'Conker', 'value': 'Conker', 'disabled': False}, {'text': 'Banjo-Kazooie', 'value': 'Banjo-Kazooie', 'disabled': False}, {'text': "Five Nights at Freddy's", 'value': "Five Nights at Freddy's", 'disabled': False}, {'text': 'Dinosaur King', 'value': 'Dinosaur King', 'disabled': False}, {'text': 'Looney Tunes', 'value': 'Looney Tunes', 'disabled': False}, {'text': 'Genji Tsuushin Agedama', 'value': 'Genji Tsuushin Agedama', 'disabled': False}, {'text': 'Dodge Danpei', 'value': 'Dodge Danpei', 'disabled': False}, {'text': 'Cooking Papa', 'value': 'Cooking Papa', 'disabled': False}, {'text': 'Call of Duty', 'value': 'Call of Duty', 'disabled': False}, {'text': 'Valvrave the Liberator', 'value': 'Valvrave the Liberator', 'disabled': False}, {'text': 'Kantai Collection/KanColle', 'value': 'Kantai Collection/KanColle', 'disabled': False}, {'text': 'Kemono Jihen', 'value': 'Kemono Jihen', 'disabled': False}, {'text': 'Ratchet & Clank', 'value': 'Ratchet & Clank', 'disabled': False}, {'text': 'Devil May Cry', 'value': 'Devil May Cry', 'disabled': False}, {'text': 'Hacka Doll', 'value': 'Hacka Doll', 'disabled': False}, {'text': 'Zatch Bell', 'value': 'Zatch Bell', 'disabled': False}, {'text': 'Tenkai Knights', 'value': 'Tenkai Knights', 'disabled': False}, {'text': 'Brocken Blood', 'value': 'Brocken Blood', 'disabled': False}, {'text': 'Seven Deadly Sins', 'value': 'Seven Deadly Sins', 'disabled': False}, {'text': 'Kimi no Na wa/Your Name', 'value': 'Kimi no Na wa/Your Name', 'disabled': False}, {'text': 'Kaitou Tenshi Twin Angel', 'value': 'Kaitou Tenshi Twin Angel', 'disabled': False}, {'text': 'Maria Holic', 'value': 'Maria Holic', 'disabled': False}, {'text': 'Touhou Project', 'value': 'Touhou Project', 'disabled': False}, {'text': 'BlazBlue', 'value': 'BlazBlue', 'disabled': False}, {'text': 'Captain Tsubasa', 'value': 'Captain Tsubasa', 'disabled': False}, {'text': 'Tsurune', 'value': 'Tsurune', 'disabled': False}, {'text': 'Medabots', 'value': 'Medabots', 'disabled': False}, {'text': 'Winnie the Pooh', 'value': 'Winnie the Pooh', 'disabled': False}, {'text': 'Crush Gear', 'value': 'Crush Gear', 'disabled': False}, {'text': 'Shaman King', 'value': 'Shaman King', 'disabled': False}, {'text': 'Disney', 'value': 'Disney', 'disabled': False}, {'text': 'Zootopia', 'value': 'Zootopia', 'disabled': False}, {'text': 'Mamoru-kun', 'value': 'Mamoru-kun', 'disabled': False}, {'text': 'Solatorobo', 'value': 'Solatorobo', 'disabled': False}, {'text': 'Tail Concerto', 'value': 'Tail Concerto', 'disabled': False}, {'text': 'Little Tail Bronx', 'value': 'Little Tail Bronx', 'disabled': False}, {'text': 'Fuga: Melodies of Steel', 'value': 'Fuga: Melodies of Steel', 'disabled': False}, {'text': 'Aggretsuko', 'value': 'Aggretsuko', 'disabled': False}, {'text': 'Jungle wa Itsumo Hare nochi Guu / Haré+Guu', 'value': 'Jungle wa Itsumo Hare nochi Guu / Haré+Guu', 'disabled': False}, {'text': 'Fate/stay night', 'value': 'Fate/stay night', 'disabled': False}, {'text': 'Fate/Zero', 'value': 'Fate/Zero', 'disabled': False}, {'text': 'Fate/Grand Order', 'value': 'Fate/Grand Order', 'disabled': False}, {'text': 'Haiyore! Nyaruko-san', 'value': 'Haiyore! Nyaruko-san', 'disabled': False}, {'text': 'High*Speed', 'value': 'High*Speed', 'disabled': False}, {'text': 'Rick & Morty', 'value': 'Rick & Morty', 'disabled': False}, {'text': 'Hikaru no Go', 'value': 'Hikaru no Go', 'disabled': False}, {'text': 'Toward the Terra', 'value': 'Toward the Terra', 'disabled': False}, {'text': 'Battle Spirits', 'value': 'Battle Spirits', 'disabled': False}, {'text': 'Gyrozetter', 'value': 'Gyrozetter', 'disabled': False}, {'text': 'Monsters, Inc.', 'value': 'Monsters, Inc.', 'disabled': False}, {'text': 'Gatchaman', 'value': 'Gatchaman', 'disabled': False}, {'text': 'Princess Connect!', 'value': 'Princess Connect!', 'disabled': False}, {'text': 'Onii-chan to Issho', 'value': 'Onii-chan to Issho', 'disabled': False}, {'text': 'xxxHolic', 'value': 'xxxHolic', 'disabled': False}, {'text': "Friday Night Funkin'", 'value': "Friday Night Funkin'", 'disabled': False}, {'text': 'Odin Sphere', 'value': 'Odin Sphere', 'disabled': False}, {'text': 'Pretty Rhythm', 'value': 'Pretty Rhythm', 'disabled': False}, {'text': 'League of Legends', 'value': 'League of Legends', 'disabled': False}, {'text': 'Shin Megami Tensei', 'value': 'Shin Megami Tensei', 'disabled': False}, {'text': 'Gravity Falls', 'value': 'Gravity Falls', 'disabled': False}, {'text': 'Rise of The Guardians', 'value': 'Rise of The Guardians', 'disabled': False}, {'text': 'Assassination Classroom', 'value': 'Assassination Classroom', 'disabled': False}, {'text': 'Starry Sky', 'value': 'Starry Sky', 'disabled': False}, {'text': 'K', 'value': 'K', 'disabled': False}, {'text': 'Happiness!', 'value': 'Happiness!', 'disabled': False}, {'text': 'Mob Psycho 100', 'value': 'Mob Psycho 100', 'disabled': False}, {'text': 'Angel Beats!', 'value': 'Angel Beats!', 'disabled': False}, {'text': 'Cult of the Lamb', 'value': 'Cult of the Lamb', 'disabled': False}, {'text': 'Future Card Buddyfight', 'value': 'Future Card Buddyfight', 'disabled': False}, {'text': 'Koukoku no Shugosha', 'value': 'Koukoku no Shugosha', 'disabled': False}, {'text': 'Shiki', 'value': 'Shiki', 'disabled': False}, {'text': 'World of Warcraft (WOW)', 'value': 'World of Warcraft (WOW)', 'disabled': False}, {'text': 'Tokyo Revengers', 'value': 'Tokyo Revengers', 'disabled': False}, {'text': 'Elden Ring', 'value': 'Elden Ring', 'disabled': False}, {'text': 'Guild Wars 2', 'value': 'Guild Wars 2', 'disabled': False}, {'text': 'Zenless Zone Zero', 'value': 'Zenless Zone Zero', 'disabled': False}, {'text': 'BNA: Brand New Animal', 'value': 'BNA: Brand New Animal', 'disabled': False}, {'text': 'Genshin Impact', 'value': 'Genshin Impact', 'disabled': False}, {'text': 'Crash Bandicoot', 'value': 'Crash Bandicoot', 'disabled': False}, {'text': 'NU: Carnival', 'value': 'NU: Carnival', 'disabled': False}, {'text': 'Sakura Wars', 'value': 'Sakura Wars', 'disabled': False}, {'text': 'Mario', 'value': 'Mario', 'disabled': False}, {'text': 'Tales of Zestiria', 'value': 'Tales of Zestiria', 'disabled': False}, {'text': 'Camp Buddy', 'value': 'Camp Buddy', 'disabled': False}, {'text': 'Voltron', 'value': 'Voltron', 'disabled': False}, {'text': 'Fairy Tail', 'value': 'Fairy Tail', 'disabled': False}, {'header': 'Genre'}, {'text': 'Furry/Anthro', 'value': 'Furry/Anthro', 'disabled': False}, {'text': 'Bara', 'value': 'Bara', 'disabled': False}, {'text': 'Animated', 'value': 'Animated', 'disabled': False}, {'text': 'Yaoi', 'value': 'Yaoi', 'disabled': False}, {'header': 'Kinks/Fetishes'}, {'text': 'Masturbation/Pawing', 'value': 'Masturbation/Pawing', 'disabled': False}, {'text': 'Handjob', 'value': 'Handjob', 'disabled': False}, {'text': 'Chastity', 'value': 'Chastity', 'disabled': False}, {'text': 'Diapers', 'value': 'Diapers', 'disabled': False}, {'text': 'Internal', 'value': 'Internal', 'disabled': False}, {'text': 'Small Penis', 'value': 'Small Penis', 'disabled': False}, {'text': 'Crossdressing', 'value': 'Crossdressing', 'disabled': False}, {'text': 'Sounding', 'value': 'Sounding', 'disabled': False}, {'text': 'Feet/Paws', 'value': 'Feet/Paws', 'disabled': False}, {'text': 'Rape', 'value': 'Rape', 'disabled': False}, {'text': 'Bondage', 'value': 'Bondage', 'disabled': False}, {'text': 'Guro/Gore', 'value': 'Guro/Gore', 'disabled': False}, {'text': 'Death', 'value': 'Death', 'disabled': False}, {'text': 'Netorare/Infidelity', 'value': 'Netorare/Infidelity', 'disabled': False}, {'text': 'Chubby/Fat', 'value': 'Chubby/Fat', 'disabled': False}, {'text': 'Ugly Bastard', 'value': 'Ugly Bastard', 'disabled': False}, {'text': 'Incest', 'value': 'Incest', 'disabled': True}, {'text': 'Mind Break', 'value': 'Mind Break', 'disabled': False}, {'text': 'Vore', 'value': 'Vore', 'disabled': False}, {'text': 'Hyper', 'value': 'Hyper', 'disabled': False}, {'text': 'Self Facial', 'value': 'Self Facial', 'disabled': False}, {'text': 'Cum Eating', 'value': 'Cum Eating', 'disabled': False}, {'text': '3D', 'value': '3D', 'disabled': False}, {'text': 'Sleep/Somnophilia', 'value': 'Sleep/Somnophilia', 'disabled': False}, {'text': 'Drugs/Alcohol', 'value': 'Drugs/Alcohol', 'disabled': False}, {'text': 'Knotting', 'value': 'Knotting', 'disabled': False}, {'text': 'Glory Hole', 'value': 'Glory Hole', 'disabled': False}, {'text': 'Tentacles', 'value': 'Tentacles', 'disabled': False}, {'text': 'Sheath', 'value': 'Sheath', 'disabled': False}, {'text': 'Group/Orgy', 'value': 'Group/Orgy', 'disabled': True}, {'text': 'Hypnosis', 'value': 'Hypnosis', 'disabled': False}, {'text': 'Futanari', 'value': 'Futanari', 'disabled': False}, {'text': 'Selfcest', 'value': 'Selfcest', 'disabled': False}, {'text': 'Omorashi/Watersports', 'value': 'Omorashi/Watersports', 'disabled': False}, {'text': 'Musk', 'value': 'Musk', 'disabled': False}, {'text': 'Bioluminescence/Unnatural Colors', 'value': 'Bioluminescence/Unnatural Colors', 'disabled': False}, {'text': 'Sci-Fi', 'value': 'Sci-Fi', 'disabled': False}, {'text': 'Cloaca', 'value': 'Cloaca', 'disabled': False}, {'text': 'Multiple Penises', 'value': 'Multiple Penises', 'disabled': False}, {'text': 'Inflation', 'value': 'Inflation', 'disabled': False}, {'text': 'Excessive Cum', 'value': 'Excessive Cum', 'disabled': False}, {'text': 'Big Penis', 'value': 'Big Penis', 'disabled': False}, {'text': 'Size Difference', 'value': 'Size Difference', 'disabled': True}, {'text': 'Cute/Small', 'value': 'Cute/Small', 'disabled': False}, {'text': 'Scat/Scatophilia', 'value': 'Scat/Scatophilia', 'disabled': False}, {'text': 'Femboy', 'value': 'Femboy', 'disabled': False}, {'text': 'Omegaverse/ABO', 'value': 'Omegaverse/ABO', 'disabled': False}, {'text': 'Male Pregnancy', 'value': 'Male Pregnancy', 'disabled': False}, {'text': 'Time Stop', 'value': 'Time Stop', 'disabled': False}, {'text': 'Slit', 'value': 'Slit', 'disabled': False}, {'text': 'Macro/Micro', 'value': 'Macro/Micro', 'disabled': False}, {'text': 'Public Sex', 'value': 'Public Sex', 'disabled': False}, {'text': 'Dark Skin', 'value': 'Dark Skin', 'disabled': False}, {'text': 'Autofellatio', 'value': 'Autofellatio', 'disabled': False}, {'text': 'Muscle', 'value': 'Muscle', 'disabled': False}, {'text': 'Photography/Filming', 'value': 'Photography/Filming', 'disabled': False}, {'text': 'Beastiality', 'value': 'Beastiality', 'disabled': False}, {'text': 'Sex Toys', 'value': 'Sex Toys', 'disabled': False}, {'text': 'Frotting', 'value': 'Frotting', 'disabled': False}, {'text': 'Fantasy', 'value': 'Fantasy', 'disabled': False}, {'text': 'Animal Boy', 'value': 'Animal Boy', 'disabled': False}, {'text': 'Multi Penetration', 'value': 'Multi Penetration', 'disabled': True}, {'text': 'Lactation/Milking', 'value': 'Lactation/Milking', 'disabled': False}, {'text': 'Blood', 'value': 'Blood', 'disabled': False}, {'text': 'Prostitution', 'value': 'Prostitution', 'disabled': False}, {'text': 'Feral', 'value': 'Feral', 'disabled': False}, {'header': 'Sexuality'}, {'text': 'Transfem', 'value': 'Transfem', 'disabled': False}, {'text': 'Transmasc', 'value': 'Transmasc', 'disabled': False}, {'text': 'Males Only', 'value': 'Males Only', 'disabled': False}, {'text': 'Bisexual', 'value': 'Bisexual', 'disabled': False}, {'text': 'Females', 'value': 'Females', 'disabled': False}, {'header': 'Species'}, {'text': 'Monster', 'value': 'Monster', 'disabled': False}, {'text': 'Demon', 'value': 'Demon', 'disabled': False}, {'text': 'Android/Robot', 'value': 'Android/Robot', 'disabled': False}, {'text': 'Canine', 'value': 'Canine', 'disabled': False}, {'text': 'Human', 'value': 'Human', 'disabled': False}, {'text': 'Bird/Avian', 'value': 'Bird/Avian', 'disabled': False}, {'text': 'Shark', 'value': 'Shark', 'disabled': False}, {'text': 'Ox/Bull/Cow', 'value': 'Ox/Bull/Cow', 'disabled': False}, {'text': 'Horse/Pony/Equine', 'value': 'Horse/Pony/Equine', 'disabled': False}, {'text': 'Rodent', 'value': 'Rodent', 'disabled': False}, {'text': 'Reptile', 'value': 'Reptile', 'disabled': False}, {'text': 'Otter', 'value': 'Otter', 'disabled': False}, {'text': 'Raccoon', 'value': 'Raccoon', 'disabled': False}, {'text': 'Feline', 'value': 'Feline', 'disabled': False}, {'text': 'Dragon', 'value': 'Dragon', 'disabled': False}, {'text': 'Dinosaur', 'value': 'Dinosaur', 'disabled': False}, {'text': 'Dragon test', 'value': 'Dragon test', 'disabled': False}, {'text': 'Deer', 'value': 'Deer', 'disabled': False}, {'text': 'Lamb/Sheep/Ovine', 'value': 'Lamb/Sheep/Ovine', 'disabled': False}, {'text': 'Pig/Swine', 'value': 'Pig/Swine', 'disabled': False}, {'text': 'Alien', 'value': 'Alien', 'disabled': False}, {'text': 'Bunny/Rabbit', 'value': 'Bunny/Rabbit', 'disabled': False}, {'text': 'Bear', 'value': 'Bear', 'disabled': False}, {'text': 'Yordle', 'value': 'Yordle', 'disabled': False}, {'text': 'Angel', 'value': 'Angel', 'disabled': False}, {'text': 'Monkey/Primate', 'value': 'Monkey/Primate', 'disabled': False}, {'text': 'Fish', 'value': 'Fish', 'disabled': False}, {'text': 'Amphibian', 'value': 'Amphibian', 'disabled': False}, {'text': 'Fox', 'value': 'Fox', 'disabled': False}, {'text': 'Wolf', 'value': 'Wolf', 'disabled': False}, {'text': 'Dog', 'value': 'Dog', 'disabled': False}, {'text': 'Cat', 'value': 'Cat', 'disabled': False}, {'text': 'Lion', 'value': 'Lion', 'disabled': False}, {'text': 'Hyena', 'value': 'Hyena', 'disabled': False}, {'text': 'Mouse/Rat', 'value': 'Mouse/Rat', 'disabled': False}, {'text': 'Squirrel', 'value': 'Squirrel', 'disabled': False}, {'text': 'Kangaroo', 'value': 'Kangaroo', 'disabled': False}, {'text': 'Cheetah', 'value': 'Cheetah', 'disabled': False}, {'text': 'Gryphon', 'value': 'Gryphon', 'disabled': False}, {'text': 'Bat', 'value': 'Bat', 'disabled': False}, {'text': 'Hybrid', 'value': 'Hybrid', 'disabled': False}, {'text': 'Leopard/Panther', 'value': 'Leopard/Panther', 'disabled': False}, {'text': 'Tiger', 'value': 'Tiger', 'disabled': False}, {'text': 'Coyote', 'value': 'Coyote', 'disabled': False}, {'text': 'Jackal', 'value': 'Jackal', 'disabled': False}, {'text': 'Owl', 'value': 'Owl', 'disabled': False}, {'text': 'Insect/Parasyte', 'value': 'Insect/Parasyte', 'disabled': False}, {'text': 'Crocodile', 'value': 'Crocodile', 'disabled': False}, {'text': 'Lizard', 'value': 'Lizard', 'disabled': False}, {'text': 'Snake', 'value': 'Snake', 'disabled': False}, {'text': 'Mustela/Weasel', 'value': 'Mustela/Weasel', 'disabled': False}, {'text': 'Koala', 'value': 'Koala', 'disabled': False}, {'text': 'Hedgehog', 'value': 'Hedgehog', 'disabled': False}, {'text': 'Fennec', 'value': 'Fennec', 'disabled': False}, {'text': 'Alpaca', 'value': 'Alpaca', 'disabled': False}, {'text': 'Duck', 'value': 'Duck', 'disabled': False}, {'text': 'Panda', 'value': 'Panda', 'disabled': False}, {'text': 'Red Panda', 'value': 'Red Panda', 'disabled': False}, {'text': 'Jaguar', 'value': 'Jaguar', 'disabled': False}, {'text': 'Polar Bear', 'value': 'Polar Bear', 'disabled': False}, {'text': 'Penguin', 'value': 'Penguin', 'disabled': False}, {'text': 'Orc', 'value': 'Orc', 'disabled': False}, {'text': 'Rhino', 'value': 'Rhino', 'disabled': False}, {'text': 'Turtle', 'value': 'Turtle', 'disabled': False}, {'text': 'Basitin', 'value': 'Basitin', 'disabled': False}, {'text': 'Lynx', 'value': 'Lynx', 'disabled': False}, {'text': 'Cougar', 'value': 'Cougar', 'disabled': False}, {'text': 'Kemonomimi', 'value': 'Kemonomimi', 'disabled': False}, {'text': 'Elf', 'value': 'Elf', 'disabled': False}, {'text': 'Armadillo', 'value': 'Armadillo', 'disabled': False}, {'text': 'Skunk', 'value': 'Skunk', 'disabled': False}, {'text': 'Elephant', 'value': 'Elephant', 'disabled': False}, {'text': 'Donkey', 'value': 'Donkey', 'disabled': False}, {'text': 'Zebra', 'value': 'Zebra', 'disabled': False}, {'text': 'Tauren', 'value': 'Tauren', 'disabled': False}, {'text': 'Puma', 'value': 'Puma', 'disabled': False}, {'text': 'Seal/Sea Lion', 'value': 'Seal/Sea Lion', 'disabled': False}, {'text': 'Llama', 'value': 'Llama', 'disabled': False}],
+  recommendedTags: {
+    notes: null,
+    tags: [],
+    doujinshi: 8344,
+    user: None
+  },
+
+      },
+      props: {},
+      methods: {
+                CloseDonate() {
+          this.donate_open = false;
+          localStorage.setItem('donate', 'false');
+          localStorage.setItem('donate_hidden', new Date().toISOString())
+        },
+        CreateCheckDonate() {
+          if(!localStorage.getItem('donate')) {
+            localStorage.setItem('donate', 'true');
+          }
+          if (!localStorage.getItem('donate_hidden')) {
+            localStorage.setItem('donate_hidden', new Date().toISOString());
+          }
+          this.donate_open = (localStorage.getItem('donate') === 'true');
+          let hiddenTime = new Date(localStorage.getItem('donate_hidden'));
+          let checkTime = new Date(new Date().setDate(new Date().getDate()-7));
+          if(hiddenTime < checkTime){
+            this.donate_open = true;
+            localStorage.setItem('donate', 'true');
+          }
+        },
+        acceptFriendRequest(id) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.patch(`/api/users/friends/${id}/`, {action: 'accept'}, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => {
+      this.$snotify.success("You are now friends", "Accepted")
+      this.notificationCount--
+    })
+    .then(() => {
+      let removeIndex = this.friendRequests.findIndex( i => i.id === id )
+      this.friendRequests.splice(removeIndex, 1)
+    })
+    .catch(err => {
+      this.$snotify.error("Check console for errors", "Error")
+      console.log(err)
+    })
+},
+rejectFriendRequest(id) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.patch(`/api/users/friends/${id}/`, {action: 'reject'}, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => {
+      this.$snotify.success("Request rejected", "Rejected")
+      this.notificationCount--
+    })
+    .then(() => {
+      let removeIndex = this.friendRequests.findIndex( i => i.id === id )
+      this.friendRequests.splice(removeIndex, 1)
+    })
+    .catch(err => {
+      this.$snotify.error("Check console for errors", "Error")
+      console.log(err)
+    })
+},
+        deleteNotification(nid) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.delete(`/api/notifications/${nid}/`, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => this.notifications.filter(i => i.id == nid)[0].deleted = true)
+    .then(() => this.notificationCount--)
+    .catch(err => console.log(err))
+},
+        
+
+  setSizePreference() {
+    let csrf_token = Cookies.get('csrftoken')
+    this.$http.post('/api/accounts/doujinshi-size/', {'doujinshi_size': this.size}, {headers: {'X-CSRFToken': csrf_token}})
+      .catch(err => console.log(err))
+  },
+  addRemoveFavorite() {
+    let csrf_token = Cookies.get('csrftoken')
+    this.$http.post('/api/doujinshi/favorite/', {doujinshi: 8344}, {headers: {'X-CSRFToken': csrf_token}})
+      .then(r => {
+        this.favorite = !this.favorite
+        this.$snotify.success(`Daddy\u0027s Boy ${this.favorite ? 'added to' : 'removed from'} favorites`, 'Success')
+      })
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, 'Error')
+    })
+  },
+  commentVote(action, comment) {
+    let csrf_token = Cookies.get('csrftoken')
+    this.$http.post('/api/comment/doujinshi/vote/', {action: action, comment: comment}, {headers: {'X-CSRFToken': csrf_token}})
+      .then(r => window.location.reload())
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, 'Error')
+      })
+  },
+  openReplyDialog(pk) {
+    this.$http.get(`/api/comment/doujinshi/${pk}/`)
+      .then(r => r.json())
+      .then(r => this.selectedComment = r)
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, 'Error')
+      })
+    this.newCommentText = null
+    this.addReplyDialog = true
+  },
+  closeReplyDialog() {
+    this.selectedComment = null
+    this.replyCommentText = null
+    this.addReplyDialog = false
+  },
+  addNewComment() {
+    csrf_token = Cookies.get('csrftoken')
+    if (!!this.newCommentText || !!this.replyCommentText) {
+      this.$http.post('/api/comment/doujinshi/new/', {
+        doujinshi: 8344,
+        text: this.selectedComment ? this.replyCommentText : this.newCommentText,
+        reply_to: this.selectedComment ? this.selectedComment.id : null
+        },
+        {headers: {'X-CSRFToken': csrf_token}}
+      )
+        .then(r => window.location.reload())
+        .catch(err => {
+          console.log(err)
+          this.$snotify.error(err.body, 'Error')
+        })
+    }
+  },
+  openReportCommentDialog(pk) {
+    this.$http.get(`/api/comment/doujinshi/${pk}/`)
+      .then(r => r.json())
+      .then(r => this.selectedComment = r)
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, 'Error')
+      })
+    this.reportDialog = true
+  },
+  sendReport() {
+    csrf_token = Cookies.get('csrftoken')
+    this.$http.post('/api/comment/report/', {
+      commentType: 'D',
+      comment:  this.selectedComment.id,
+      message: this.reportMessage
+      },
+      {headers: {'X-CSRFToken': csrf_token}}
+    )
+      .then(r => {
+        console.log(r)
+        this.$snotify.success(r.body, "Success")
+      })
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, "Error")
+      })
+  },
+  submitTagRecommendations() {
+    let csrf_token = Cookies.get('csrftoken')
+    this.$http.post('/api/recommendtags/', this.recommendedTags, {headers: {'X-CSRFToken': csrf_token}})
+      .then(r => this.$snotify.success("Staff will review these suggestions shortly", "Submitted!"))
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error("Check console for errors", "Error!")
+      })
+      .finally(() => this.recommendTagsDialog = false)
+  },
+  openEditCommentDialog(pk) {
+  
+  this.$http.get(`/api/comment/doujinshi/${pk}/`)
+  
+      .then(r => r.json())
+      .then(r => this.selectedComment = r)
+      .catch(err => {
+        console.log(err)
+        this.$snotify.error(err.body, 'Error')
+      })
+    this.editCommentDialog = true
+},
+editComment() {
+  csrf_token = Cookies.get('csrftoken')
+  this.$http.patch(
+    
+    `/api/comment/doujinshi/${this.selectedComment.id}/`,
+    
+    {text: this.selectedComment.text, edited: true},
+    {headers: {'X-CSRFToken': csrf_token}}
+  )
+    .then(r => window.location.reload())
+    .catch(err => {
+      console.log(err)
+      this.$snotify.error(err.body, "Error!")
+    })
+    .finally(() => this.editCommentDialog = false)
+},
+deleteComment(pk) {
+  csrf_token = Cookies.get('csrftoken')
+  this.$http.delete(
+    
+    `/api/comment/doujinshi/${pk}/`,
+    
+    {headers: {'X-CSRFToken': csrf_token}}
+  )
+    .then(r => window.location.reload())
+    .catch(err => {
+      console.log(err)
+      this.$snotify.error("Couldn't delete comment, try again later", "Error!")
+    })
+},
+highlight(comment) {
+  let url = new URL(window.location)
+  if (url.toString().endsWith(comment)) {
+    this.$vuetify.goTo('#' + comment, {duration: 300, easing: 'easeInOutCubic', offset:60})
+    return 'info'
+  } else {
+    return 'secondary'
+  }
+},
+getCommentStyle(level) {
+  const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
+  return `2px solid ${colors[level % 6]} !important`
+},
+getDividerStyle(level) {
+  const colors = ['#F4433680', '#FF980080', '#FFEB3B80', '#4CAF5080', '#2196F380', '#9C27B080']
+  level = level -1
+  return `thin solid ${colors[level % 6]} !important`
+},
+
+
+      },
+      watch: 
+  {
+    size: function(value) {
+      if(value == 1) {
+        this.width = '800px'
+        this.height = null
+        this.setSizePreference()
+      } else if(value == 2) {
+        this.width = null
+        this.height = '100vh'
+        this.setSizePreference()
+      } else if(value == 3) {
+        this.width = '100%'
+        this.height = null
+        this.setSizePreference()
+      }
+    }
+  }
+,
+      computed: {},
+      mounted() {
+        this.CreateCheckDonate();
+        
+        
+      },
+      created() {
+        
+      },
+      filters: {}
+    });
+  </script>
+
+  
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cb1e35cad5b04ad1b2e4561c7ddbfa3e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

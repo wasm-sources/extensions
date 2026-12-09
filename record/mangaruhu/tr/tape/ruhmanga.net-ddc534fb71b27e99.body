@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="tr" prefix="og: https://ogp.me/ns#"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script data-no-optimize="1">(function() {
+        const defaultMode = "dark";
+        const disableToggle = true;
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const stored = localStorage.getItem("darkMode");
+
+        let isDark;
+
+        if (disableToggle && (defaultMode === "dark" || defaultMode === "light")) {
+            isDark = (defaultMode === "dark");
+        } else {
+            if (stored === "true") {
+                isDark = true;
+            } else if (stored === "false") {
+                isDark = false;
+            } else {
+                if (defaultMode === "dark") {
+                    isDark = true;
+                } else if (defaultMode === "light") {
+                    isDark = false;
+                } else {
+                    isDark = prefersDark;
+                }
+            }
+        }
+
+        const html = document.documentElement;
+        if (isDark) {
+            html.classList.add("uk-light", "uk-background-secondary", "init-dark-mode-pending");
+        }
+
+        const theme = isDark ? "dark" : "light";
+        const plugins = [
+            "InitPluginSuiteLiveSearchConfig",
+            "InitPluginSuiteEmbedPostsConfig",
+            "InitPluginSuiteUserEngineConfig",
+            "InitPluginSuiteReviewSystemConfig",
+        ];
+        // v4.2.2: nhớ các plugin để "auto" để nút sáng/tối (main.js) đổi theo luôn
+        window.InitMangaAutoThemePlugins = [];
+        plugins.forEach(function(plugin) {
+            window[plugin] = window[plugin] || { theme: "auto" };
+            if (window[plugin].theme === "auto") {
+                window[plugin].theme = theme;
+                window.InitMangaAutoThemePlugins.push(plugin);
+            }
+        });
+    })();</script><style data-no-optimize="1">.init-dark-mode-pending .mode-checkbox-label { background: linear-gradient(to right, #2c3e50, #2980b9) !important; }
+            .init-dark-mode-pending .mode-checkbox-label:after { display: none !important; }
+            .init-dark-mode-pending .mode-checkbox-label:before { content: '' !important; position: absolute !important; width: 10px !important; height: 10px !important; top: 2px !important; left: 15px !important; background: url('data:image/svg+xml,<svg viewBox="0 0 24 24" fill="%23fff" xmlns="http://www.w3.org/2000/svg"><path d="M7.45 2.71a1.13 1.13 0 0 1 2.1 0l1.16 2.95q.18.45.63.63l2.95 1.16c.95.38.95 1.72 0 2.1l-2.95 1.16q-.45.18-.63.63L9.55 14.3c-.38.95-1.72.95-2.1 0L6.3 11.34a1.1 1.1 0 0 0-.63-.63L2.7 9.55a1.13 1.13 0 0 1 0-2.1L5.66 6.3q.45-.18.63-.63zm9.47 10.69a.62.62 0 0 1 1.16 0l.9 2.28q.1.24.34.34l2.29.9c.52.21.52.95 0 1.16l-2.29.9a.6.6 0 0 0-.34.34l-.9 2.29a.62.62 0 0 1-1.16 0l-.9-2.29a.6.6 0 0 0-.34-.34l-2.29-.9a.62.62 0 0 1 0-1.16l2.29-.9a.6.6 0 0 0 .34-.34z" /></svg>') !important; animation: fade-stars 3s ease infinite !important; pointer-events: none !important; z-index: 0 !important; }
+            .init-dark-mode-pending .mode-checkbox-label .ball { transform: translateX(28px) !important; }</style>
+<title>Page Not Found - RuhManga</title><meta name="robots" content="follow, noindex"/><meta property="og:locale" content="tr_TR" /><meta property="og:type" content="article" /><meta property="og:title" content="Page Not Found - RuhManga" /><meta property="og:site_name" content="MangaRuhu" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Page Not Found - RuhManga" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ruhmanga.net/#person","name":"MangaRuhu","url":"https://ruhmanga.net"},{"@type":"WebSite","@id":"https://ruhmanga.net/#website","url":"https://ruhmanga.net","name":"MangaRuhu","publisher":{"@id":"https://ruhmanga.net/#person"},"inLanguage":"tr"},{"@type":"WebPage","@id":"#webpage","url":"","name":"Page Not Found - RuhManga","isPartOf":{"@id":"https://ruhmanga.net/#website"},"inLanguage":"tr"}]}</script><link rel='dns-prefetch' href='//www.googletagmanager.com' /><link data-optimized="2" rel="stylesheet" href="https://ruhmanga.net/wp-content/litespeed/css/94bd1d6befacd2b6805603ba2f5b0cce.css?ver=0d343" />
+<script src="https://ruhmanga.net/wp-content/themes/init-manga/assets/uikit/js/uikit.min.js?ver=3.25.31" data-no-defer="1"></script>
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=GT-P3HWRTVB" async></script>
+<script id="google_gtagjs-js-after">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["ruhmanga.net"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-P3HWRTVB");
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after</script><link rel="https://api.w.org/" href="https://ruhmanga.net/wp-json/" /><meta name="generator" content="Site Kit by Google 1.193.0" /><meta name="generator" content="webp-uploads 2.7.1">
+<script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MangaRuhu",
+      "url": "https://ruhmanga.net/",
+      "logo": "https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp",
+      "sameAs": [
+        "https://www.youtube.com/@MangaRuhu"
+      ]
+    }</script>
+<script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MangaRuhu",
+      "url": "https://ruhmanga.net/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ruhmanga.net/?s={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }</script><meta name="theme-color" content="#4900b0"><link rel="icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-32x32.webp" sizes="32x32" /><link rel="icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-192x192.webp" sizes="192x192" /><link rel="apple-touch-icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-180x180.webp" /><meta name="msapplication-TileImage" content="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-270x270.webp" /></head><body class="error404 wp-theme-init-manga im-pg-rounded im-reduce-mobile-fx"><header id="im-header"><nav class="uk-navbar-container"><div class="uk-container uk-container-xmedium"><div uk-navbar><div class="uk-navbar-left"><div class="uk-navbar-item uk-logo uk-margin-remove site-title" data-site-title="RuhManga">
+<a href="https://ruhmanga.net">
+<img src="https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp"
+                                 class="site-logo"
+                                 width="1024"
+                                 height="1024"
+                                 alt="RuhManga Logo"
+                                 loading="lazy"
+                                 decoding="async">
+</a></div><div>
+<a class="uk-navbar-toggle uk-navbar-toggle-animate" uk-navbar-toggle-icon href="#"></a><div class="uk-navbar-dropdown uk-navbar-dropdown-width-4"
+                             uk-drop="boundary: .uk-navbar-container; stretch: x; flip: false; boundary-align: true"><div class="uk-drop-grid uk-child-width-1-2 uk-child-width-1-4@s" uk-grid><div><ul class="uk-nav uk-navbar-dropdown-nav"><li class="uk-nav-header uk-text-truncate">
+Seriler</li><li id="menu-item-48" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-48"><a href="https://ruhmanga.net/recently-updated/">Son Güncellemeler</a></li><li id="menu-item-49" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="https://ruhmanga.net/a-to-z-listing/">A-Z Listesi</a></li><li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="https://ruhmanga.net/completed-manga/">Final Yapanlar</a></li><li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="https://ruhmanga.net/trending-manga/">Trend Seriler</a></li><li id="menu-item-16915" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16915"><a href="https://ruhmanga.net/seri-istek/">Seri İstek</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav"><li class="uk-nav-header uk-text-truncate">
+Sıralamalar</li><li id="menu-item-52" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-52"><a href="https://ruhmanga.net/manga-ranking/">Seri Sıralaması</a></li><li id="menu-item-53" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53"><a href="https://ruhmanga.net/power-ranking/">Tılsım Sıralaması</a></li><li id="menu-item-54" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-54"><a href="https://ruhmanga.net/top-rated-manga/">Oylama Sıralaması</a></li><li id="menu-item-55" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-55"><a href="https://ruhmanga.net/top-follow/">Takip Sıralaması</a></li><li id="menu-item-20656" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-20656"><a href="https://ruhmanga.net/rewind/">Neler Yaptın</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav"><li class="uk-nav-header uk-text-truncate">
+Kullanıcılar</li><li id="menu-item-56" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-56"><a href="https://ruhmanga.net/my-library/">Kütüphane</a></li><li id="menu-item-57" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-57"><a href="https://ruhmanga.net/reading-history/">Okuma Geçmişi</a></li><li id="menu-item-58" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-58"><a href="https://ruhmanga.net/unlock-center/">Kilidi Açılmışlar</a></li><li id="menu-item-59" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-59"><a href="https://ruhmanga.net/user-ranking/">Kullanıcı Sıralaması</a></li><li id="menu-item-60" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-60"><a href="https://ruhmanga.net/reading-ranking/">Okuma Sıralaması</a></li></ul></div><div><ul class="uk-nav uk-navbar-dropdown-nav"><li class="uk-nav-header uk-text-truncate">
+Arşivler</li><li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="https://ruhmanga.net/manga/">Tüm Seriler</a></li><li id="menu-item-62" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-62"><a href="https://ruhmanga.net/novel/">Novel</a></li><li id="menu-item-63" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63"><a href="https://ruhmanga.net/recent-reviews/">Son İncelemeler</a></li><li id="menu-item-28697" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28697"><a href="https://ruhmanga.net/son-yorumlar/">Son Yorumlar</a></li></ul></div></div></div></div><ul id="menu-main" class="uk-navbar-nav"><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1707 uk-navbar-item-first"><a href="https://ruhmanga.net/">Ana Sayfa</a></li><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-1709 uk-visible@s"><a href="https://ruhmanga.net/manga/">Arşiv</a></li><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-1708 uk-visible@m"><a href="https://ruhmanga.net/advanced-filter/">Gelişmiş Arama</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-5128 uk-visible@l"><a href="https://edit-rehber.vercel.app/">Manga Edit Rehber</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-7151 uk-visible@l"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Manga Oku</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-7152 uk-visible@l"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Webtoon Oku</a></li></ul></div><div class="uk-navbar-right"><div class="uk-navbar-item">
+<a href="#init-live-search" uk-search-icon></a></div><div class="uk-navbar-item"><div class="iue-avatar-wrapper"><div class="iue-avatar is-guest" id="init-user-engine-avatar">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 200 200"><path fill="#C5C5C5" d="M200-.5H0v200h26.1c2.9-35.3 24-64.4 52.4-74.3a45 45 0 1 1 42.7-.1c28.5 9.8 49.8 39 52.7 74.4H200z"/><path fill="#FFF" d="M121.2 125a45 45 0 1 0-42.7.2c-28.3 10-49.5 39-52.4 74.3h147.8c-2.9-35.4-24.2-64.6-52.7-74.4"/></svg></div></div></div></div></div></div></nav></header><main class="uk-section uk-flex uk-flex-middle uk-flex-center uk-text-center" uk-height-viewport="offset-top: true; offset-bottom: true"><div class="uk-container"><div class="uk-animation-slide-bottom-small">
+<svg class="uk-text-secondary" width="200px" height="200px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" xml:space="preserve" fill="currentColor"><path d="M47.5 8.6q.9 9.1-.8 16-1.4 4.2-4.5 8C36.6 39.3 33.5 46 35 52.1c2.4 8.4 7.9 10.2 13.3 10.2 8 0 12-5 12-13.2 0-6.9-3.2-11-8.5-11.2-4-.2-9.6 2.8-8.4 9.7 1.2 4 4 4.5 7.5 4-3.6-1.5-4.6-3.2-4.3-5q.8-4.7 5.2-4.5c3.5.6 5.4 3.9 4.6 8q-1.7 8.3-9.5 7.5c-5.3-.6-8.7-4.7-7.4-11 .3-2 1.3-5.6 5.3-10.5s4.6-10 4.6-10c1.3-5.2-.2-16.3-1.9-17.6"/><path d="M63.2 44c.2.6.2 2.8.2 3.3a23 23 0 0 1-1.9 9.4c-.6 1.2-1.6 3-2.5 4q-2.2 2.1-4.8 3.7a35 35 0 0 0-4.8 3.7 16 16 0 0 0-3.4 4A18 18 0 0 0 44.1 83q.5 2.6 2 4.7l1.6 2c.5.6 1.4 1.3 1.6 2-1.8-5-2.6-10-1-14.9q2.3-4.5 8.7-9.1 2.6-1.7 4.5-4.1a15 15 0 0 0 2.6-5.7q1.6-6.2-.2-12.2z"/></svg><h1 class="uk-heading-large uk-text-bold uk-text-uppercase uk-margin-remove">404</h1><p class="uk-text-lead uk-margin-small-top uk-margin-bottom">
+Oops! Aradığınız sayfa mevcut değil veya taşındı.</p><a href="https://ruhmanga.net" class="uk-button uk-button-primary uk-border-pill uk-button-large uk-margin-top">
+Ana Sayfaya Geri Dön            </a></div></div></main><footer id="im-footer" class="uk-section uk-section-small uk-section-muted"><div class="uk-container uk-container-xmedium"><div class="uk-child-width-expand@s" uk-grid><div class="uk-width-1-3@s"><div class="uk-margin-bottom">
+<a class="uk-logo footer-logo" href="https://ruhmanga.net">
+<img src="https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp"
+                             class="site-logo"
+                             width="1024"
+                             height="1024"
+                             alt="RuhManga"
+                             loading="lazy"
+                             decoding="async">
+</a></div><div class="social-icons uk-margin-small-bottom uk-flex uk-flex-wrap">
+<a class="uk-margin-small-right"
+                                    href="https://www.instagram.com/mangaruhu/"
+                                    uk-icon="icon: instagram"
+                                    uk-tooltip="title: Instagram; pos: top; delay: 150"
+                                    aria-label="Instagram"
+                                    title="Instagram"
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow">
+</a><a class="uk-margin-small-right"
+                                    href="https://www.youtube.com/@MangaRuhu"
+                                    uk-icon="icon: youtube"
+                                    uk-tooltip="title: YouTube; pos: top; delay: 150"
+                                    aria-label="YouTube"
+                                    title="YouTube"
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow">
+</a></div><div class="footer-text"><p>
+&copy; 2026 RuhManga v4.3.5</p></div></div><div uk-slider="autoplay: true"><div class="uk-grid-small uk-slider-items uk-child-width-1-2 uk-child-width-1-3@m"><div><h3 class="uk-h5 uk-text-bold init-title-pill">Politikalar</h3><ul class="uk-nav uk-nav-default"><li id="menu-item-2435" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-2435"><a rel="privacy-policy" href="https://ruhmanga.net/gizlilik-politikasi/">Gizlilik Politikası</a></li><li id="menu-item-27830" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-27830"><a href="https://ruhmanga.net/sorumluluk-reddi/">Sorumluluk Reddi</a></li><li id="menu-item-27831" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-27831"><a href="https://ruhmanga.net/dmca/">DMCA</a></li></ul></div><div><h3 class="uk-h5 uk-text-bold init-title-pill">SEO</h3><ul class="uk-nav uk-nav-default"><li id="menu-item-7784" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7784"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Manga, Webtoon ve Manhwa Oku</a></li><li id="menu-item-7785" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-7785"><a href="https://ruhmanga.net/">Manga Oku</a></li><li id="menu-item-7786" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-7786"><a href="https://ruhmanga.net/">Webtoon Oku</a></li></ul></div><div><h3 class="uk-h5 uk-text-bold init-title-pill">İletişim-Destek</h3><ul class="uk-nav uk-nav-default"><li id="menu-item-11149" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11149"><a href="https://ruhmanga.net/destek-merkezi/">Destek Merkezi</a></li><li id="menu-item-16914" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16914"><a href="https://ruhmanga.net/seri-istek/">Seri İstek</a></li><li id="menu-item-20657" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-20657"><a href="https://ruhmanga.net/rewind/">Neler Yaptın ?</a></li><li id="menu-item-34122" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34122"><a href="https://ruhmanga.net/sikca-sorulan-sorular/">Sıkça Sorulan Sorular</a></li></ul></div></div></div></div><div class="footer-disclaimer uk-card uk-card-default uk-card-body uk-background-default uk-text-small uk-text-justify uk-margin-top">Bu web sitesindeki tüm çizgi romanlar, orijinal çizgi romanların yalnızca önizlemeleridir, birçok dil hatası, karakter adı ve hikaye satırı olabilir. Orijinal versiyonu için lütfen çizgi romanı şehrinizde mevcutsa satın alın.</div></div></footer><script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/init-manga/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}</script><div id="init-user-engine-login-modal"><div class="iue-overlay"></div><div class="iue-content"><div class="iue-header"><h3>Giriş Yap</h3>
+<button class="iue-close" id="init-user-engine-modal-close">
+<svg width="20" height="20" viewBox="0 0 24 24"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button></div><div class="iue-body"><div id="iue-form-login" class="iue-login-form"><form name="loginform" id="loginform" action="https://ruhmanga.net/wp-login.php" method="post"><p class="login-username">
+<label for="user_login">Kullanıcı adı ya da e-posta adresi</label>
+<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" /></p><p class="login-password">
+<label for="user_pass">Parola</label>
+<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" /></p><div id="iue-turnstile-login" class="cf-turnstile"
+		data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+		data-theme="dark"
+		data-size="normal"
+		style="margin-bottom:10px"></div><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> Beni hatırla</label></p><p class="login-submit">
+<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Oturum aç" />
+<input type="hidden" name="redirect_to" value="https://ruhmanga.net/manga/zzzz-missing/" /></p></form></div><div id="iue-form-register" class="iue-register-form iue-hidden"><form id="iue-register-form" class="iue-form" onsubmit="return false;"><p class="iue-form-group iue-register-username">
+<label for="iue_register_username">Kullanıcı adı</label><br>
+<input type="text" name="username" id="iue_register_username" class="iue-input" autocomplete="username"
+			placeholder="Havalı bir kullanıcı adı seçin" required></p><p class="iue-form-group iue-register-email">
+<label for="iue_register_email">E-posta</label><br>
+<input type="email" name="email" id="iue_register_email" class="iue-input" autocomplete="email"
+			placeholder="Size asla spam göndermeyeceğiz" required></p><p class="iue-form-group iue-register-password">
+<label for="iue_register_password">Şifre</label><br>
+<input type="password" name="password" id="iue_register_password" class="iue-input" autocomplete="new-password"
+			placeholder="Güçlü yapın" required></p><p class="iue-form-group iue-hidden">
+<label for="iue_hp">Leave this field empty</label>
+<input type="text" name="iue_hp" id="iue_hp" autocomplete="off" tabindex="-1"></p><p class="iue-form-group iue-register-captcha"><div id="iue-turnstile"
+					data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+					data-theme="dark"
+					data-size="normal"></div></p><p class="iue-form-group iue-register-submit">
+<button type="submit" class="iue-submit">
+Kayıt Ol		</button></p></form></div><div id="iue-form-lostpassword" class="iue-lostpassword-form iue-hidden"><form id="iue-lostpassword-form" name="lostpasswordform" class="iue-form" action="https://ruhmanga.net/wp-login.php?action=lostpassword" method="post"><p class="iue-lostpassword-intro">
+Lütfen kullanıcı adınızı veya e-posta adresinizi girin. Şifrenizi nasıl sıfırlayacağınızla ilgili talimatların yer aldığı bir e-posta alacaksınız.</p><p class="iue-form-group iue-lostpassword-user">
+<label for="iue_lostpassword_user_login">Kullanıcı Adı veya E-posta Adresi</label><br>
+<input type="text" name="user_login" id="iue_lostpassword_user_login" class="iue-input" autocomplete="username" autocapitalize="off" spellcheck="false" required></p><div class="iue-wp-form-captcha"><div id="iue-turnstile-wplostpassword" class="cf-turnstile"
+		data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+		data-theme="dark"
+		data-size="normal"
+		style="margin-bottom:10px"></div></div><input type="hidden" name="redirect_to" value="">
+<input type="hidden" name="iue_lostpassword" value="1"><p class="iue-form-group iue-lostpassword-submit">
+<button type="submit" class="iue-submit">
+Yeni Şifre Al		</button></p></form></div><div class="iue-reset-link">
+<a href="https://ruhmanga.net/wp-login.php?action=lostpassword" id="iue-lostpass-link" data-iue-modal="1">
+Şifrenizi mi unuttunuz?	</a></div><div class="iue-register-link">
+<a href="#" id="iue-register-link" data-has-custom-url="0">
+Yeni bir hesap oluştur			</a></div></div></div></div>
+<script data-optimized="1" src="https://ruhmanga.net/wp-content/litespeed/js/bc6610c8a47731f4fcf1cade54bd1b8b.js?ver=0d343"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"99b7cb0646824b0796c642ef674aeb64","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>
+<!-- Page optimized by LiteSpeed Cache @2026-12-05 21:47:57 -->
+
+<!-- Page cached by LiteSpeed Cache 7.9.4 on 2026-12-05 21:47:57 -->

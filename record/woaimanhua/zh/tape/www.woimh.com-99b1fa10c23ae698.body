@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>404-我爱漫画</title>
+
+    <link rel="shortcut icon" href="/static/images/favicon.ico">
+    <link href="/static/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/userinfo-vendor.css" rel="stylesheet" type="text/css">
+    <link href="/static/css/dm5_style.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="/static/css/jquery-ui-1.7.3.custom.css">
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/index.js"></script>
+
+
+<script type="text/javascript" src="//api.tongjiniao.com/c?_=642733073945530368" async></script>
+
+<script>
+if(/Android|Windows Phone|webOS|iPhone|iPod|BlackBerry/i.test(navigator.userAgent)){
+    window.location.href="https://www.woimh.com/m404.html"
+}
+</script>
+
+</head>
+
+<body class="white" style="">
+<!-- 页面头部 -->
+<header class="header container-fluid " style="left: 0px;">
+    <div class="container">
+        <!-- 左侧logo -->
+        <a href="/">
+            <img class="header-logo" src="/static/images/header-logo.png">
+        </a>
+        <!-- 左侧菜单标题 -->
+        <ul class="header-title">
+            <li><a href="/">首页</a></li>
+            <li><a href="/booklist?end=0">连载</a></li>
+            <li><a href="/booklist?end=1">完结</a></li>
+            <li><a href="/rank">排行</a></li>
+            <li><a href="/booklist"><i class="icon icon-cat" style="font-size:19px;vertical-align: sub;"></i></a></li>
+        </ul>
+        <script>
+            var url = location.href;
+            if (url.indexOf('booklist') > -1) {
+                if (url.indexOf('end=0') > -1) {
+                    $('.header-title li a').eq(1).addClass('active');
+                } else if (url.indexOf('end=1') > -1) {
+                    $('.header-title li a').eq(2).addClass('active');
+                } else {
+                    $('.header-title li a').eq(4).addClass('active');
+                }
+            }  else if (url.indexOf('rank') > -1) {
+                $('.header-title li a').eq(3).addClass('active');
+            } else if (url.indexOf('search') > -1) {
+
+            } else {
+                $('.header-title li a').eq(0).addClass('active');
+            }
+        </script>
+        <!-- 搜索栏 -->
+        <div class="header-search">
+            <input id="txtKeywords" type="text" value="">
+            <a id="btnSearch">搜索</a>
+            <script>
+                $('#btnSearch').click(function () {
+                    var keyword = $('#txtKeywords').val();
+                    window.location.href = '/search?keyword=' + keyword;
+                })
+            </script>
+        </div>
+        <ul class="header-bar">
+            <li class="vip">
+                <a href="/vip">
+                    <div class="header-vip"></div>
+                    <p>VIP</p>
+                </a>
+            </li>
+            <li class="hover">
+                <a href="/history" target="_blank">
+                    <i class="icon icon-clock"></i>
+                    <p>历史</p>
+                </a>
+            </li>
+            <li class="hover">
+                <a href="/bookshelf" data-isload="0" target="_blank">
+                    <i class="icon icon-fav"></i>
+                    <p>收藏</p>
+                    <span class="red-sign"></span>
+                </a>
+            </li>
+        </ul>
+        <div class="header_login hover">
+                        <a href="/login" class="js_header_login_btn">
+                            <img data-isload="0" class="header-avatar" src="/static/images/mrtx.gif">
+            </a>
+        </div>
+    </div>
+</header>
+
+<div style="width:1200px; margin:0 auto; height:500px; padding-top:200px; text-align:center;">
+   <p>页面走丢了，回首页再看看吧！！！</p>
+   <a href="https://www.woimh.com/index.html" style="background:#fd113a; width:100px; height:30px;; border-radius:5px; margin:20px auto 0; display:block; color:#fff; line-height:30px;">返回首页</a>   
+</div>
+
+<div class="footer mt16 cf">
+    <div class="footer-wrap">
+        <div class="footer-cont container">
+            <p>我爱漫画为纯属个人爱好收集。并不具备版权，我们收集旨在传播优秀的漫画作品。如果你们不乐意我们的行为，请发邮件告知我们将尽快删除。
+            </p>
+            <p>Copyright © 2016-2019 <em>/</em> https://www.kuimh.com <em>/</em> All Rights Reserved <em>/</em>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

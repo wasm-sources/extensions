@@ -1,0 +1,41 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.vi.quadaocute",
+    "name": "QuaDaoCute",
+    "lang": "vi",
+    "versionCode": 63,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 8445264442348647171,
+      "name": "QuaDaoCute",
+      "lang": "vi",
+      "baseUrl": "https://qadcuteo.cc",
+      "mangaSubString": "manga",
+      "genreDirectory": "manga-genre",
+      "archiveSelector": ".page-item-detail",
+      "mangaDetailsSelectorTitle": "div.post-title h1, div.post-title h3, #manga-title > h1",
+      "mangaDetailsSelectorAuthor": ".post-content_item:contains(Tác giả) .author-content a",
+      "mangaDetailsSelectorArtist": ".post-content_item:contains(Họa sĩ) .artist-content a",
+      "mangaDetailsSelectorStatus": ".post-content_item:contains(Trạng thái) .summary-content",
+      "mangaDetailsSelectorDescription": ".summary_content .manga-excerpt, .description-summary",
+      "mangaDetailsSelectorThumbnail": ".summary_image img",
+      "mangaDetailsSelectorGenre": ".genres-content a",
+      "mangaDetailsSelectorTag": ".tags-content a",
+      "seriesTypeSelector": ".post-content_item:contains(Type) .summary-content",
+      "altNameSelector": ".post-content_item:contains(Tên khác) .summary-content",
+      "filterGenresSelector": ".genres-content",
+      "pageListParseSelector": ".reading-content .text-left:not(:has(.blocks-gallery-item))",
+      "chapterUrlSelector": "> a",
+      "chapterDateSelector": ".chapter-release-date a[title], .chapter-release-date",
+      "filterNonMangaItems": false,
+      "chapterDateFormat": "dd/MM/uuuu",
+      "customBaseUrl": true,
+      "quirks": [
+        "vietnameseOngoingStatus",
+        "vietnameseChapterTimezone"
+      ]
+    }
+  ]
+}

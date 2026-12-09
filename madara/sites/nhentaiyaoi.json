@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.all.nhentaiyaoi",
+    "name": "nHentai Yaoi",
+    "lang": "all",
+    "versionCode": 62,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 8357440793543203648,
+      "name": "nHentai Yaoi",
+      "lang": "all",
+      "baseUrl": "https://nhentaiyaoi.com",
+      "mangaDetailsSelectorAuthor": "div.artist-content > a",
+      "seriesTypeSelector": ".post-content_item:contains(Language) .summary-content",
+      "supportsPostId": false,
+      "chapterMode": "mangaAjax",
+      "chapterDateFormat": "MMMM d, yyyy",
+      "chapterDateLocale": "pt-BR",
+      "quirks": [
+        "htmlArchive",
+        "originalThumbnails",
+        "languageArchiveFilters",
+        "onlyFetchOnce",
+        "httpsImages",
+        "homeRedirectMissing",
+        "normalizeChapterDeeplink"
+      ]
+    }
+  ]
+}

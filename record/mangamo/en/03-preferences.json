@@ -1,0 +1,64 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 6458420328066857684
+ },
+ "result": [
+  {
+   "type": "EditTextPreference",
+   "key": "userToken",
+   "title": "User Token",
+   "summary": "If you are a paying user, enter your user token to authenticate.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": null,
+   "dialogMessage": "Copy your token from the Mangamo app by going to My Manga > Profile icon (top right) > About and tapping on the \"User\" string at the bottom.\n\nThen replace the auto-generated token you see below with your personal token.",
+   "text": null
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "hideCoinManga",
+   "title": "Hide Coin Manga",
+   "summary": "Hide manga that require coins.\n\nFor technical reasons, manga where a subscription only gives access to some chapters are not considered coin manga, even if coins are required to access all chapters.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [
+    "Hide in Popular/Latest",
+    "Hide in Search",
+    "Hide Coin Chapters"
+   ],
+   "entryValues": [
+    "inBrowse",
+    "inSearch",
+    "chapters"
+   ]
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "onlyShowExclusives",
+   "title": "Only Show Exclusives",
+   "summary": "Only show Mangamo-exclusive manga.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [
+    "In Popular/Latest",
+    "In Search"
+   ],
+   "entryValues": [
+    "inBrowse",
+    "inSearch"
+   ]
+  }
+ ],
+ "recordedAt": 1796608191346
+}

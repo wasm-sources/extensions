@@ -1,0 +1,52 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 5211324870873630158
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "artistInTitlePref",
+   "title": "Artist name in manga title",
+   "summary": "Current: %s\n\nChanging this preference will not automatically apply to manga in Library and History, so refresh all DeviantArt manga and/or clear database in Settings > Advanced after doing so.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "ALWAYS",
+   "default": "ALWAYS",
+   "entries": [
+    "Never",
+    "Always",
+    "Only in \"All\" galleries"
+   ],
+   "entryValues": [
+    "NEVER",
+    "ALWAYS",
+    "ONLY_ALL_GALLERIES"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "includeArtIdAsChapterNamePref",
+   "title": "Include Art ID in art titles and chapter names (avoids duplicate download names)",
+   "summary": "Title only",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "catalog_search_query_pref",
+   "title": "Show Popular with:",
+   "summary": "search query of: ",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1796617559052
+}

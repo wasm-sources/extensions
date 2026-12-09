@@ -1,0 +1,25 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.athreascans",
+    "name": "Athrea Scans",
+    "lang": "en",
+    "versionCode": 5,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 427734044452073936,
+      "name": "Athrea Scans",
+      "lang": "en",
+      "baseUrl": "https://athreascans.com",
+      "rateLimit": {
+        "requests": 2,
+        "seconds": 1
+      },
+      "chapterListSelector": "#chapterlist li:has(.eph-num a[href]):not(:has([data-athlc-amount]))",
+      "quirks": [
+        "athreaPublishingStatus"
+      ]
+    }
+  ]
+}

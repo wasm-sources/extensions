@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leer Big Ass - Milftoon Capítulo 2 en Español | DoujinHentai</title>
+    <meta name="description" content="Lee Big Ass - Milftoon Capítulo 2 online gratis en español. Cap 2">
+    <link rel="canonical" href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-/2">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://doujinhentai.net/favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .manga-image {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+            image-rendering: high-quality;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .reader-container {
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .navigation-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .navigation-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            z-index: 1000;
+        }
+
+        /* Título desktop - visible por defecto */
+        .desktop-manga-title {
+            display: block;
+        }
+
+        /* Línea amarilla mobile - oculta por defecto */
+        .mobile-progress-line {
+            display: none;
+            background: #1a1a1a;
+            height: 4px;
+            width: 100%;
+        }
+
+        .mobile-progress-line .progress-fill {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            height: 100%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Título mobile - oculto por defecto */
+        .mobile-manga-title {
+            display: none;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        .mobile-manga-title h1 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0 0 5px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .mobile-manga-title p {
+            font-size: 13px;
+            color: #E5E7EB;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            z-index: 1000;
+            border-top: 1px solid #333;
+        }
+
+        .page-indicator {
+            background: #333;
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .page-progress {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .chapter-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .chapter-item {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .chapter-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .chapter-item.active {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modo lectura vertical */
+        .vertical-mode {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vertical-mode .manga-image {
+            width: 100% !important;
+            max-width: 1000px !important;
+            height: auto !important;
+            margin-bottom: 20px !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            object-fit: contain !important;
+            image-rendering: high-quality !important;
+            image-rendering: -webkit-optimize-contrast !important;
+        }
+
+        /* Force vertical mode container to be visible */
+        .vertical-mode #vertical-pages-container {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            width: 100% !important;
+            padding: 20px 20px 0 20px !important;
+            text-align: center !important;
+        }
+
+        /* Hide side navigation buttons in vertical mode */
+        .vertical-mode .navigation-btn,
+        #vertical-mode-container .navigation-btn {
+            display: none !important;
+        }
+
+        .vertical-mode #vertical-pages-container .manga-image {
+            width: auto !important;
+            height: auto !important;
+            max-width: 1000px !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            margin: 0 auto 20px auto !important;
+            text-align: center !important;
+            object-fit: contain !important;
+            image-rendering: high-quality !important;
+            image-rendering: -webkit-optimize-contrast !important;
+        }
+
+        /* Fullscreen mode */
+        .fullscreen-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Allow vertical scrolling in fullscreen vertical mode */
+        .fullscreen-mode.vertical-mode {
+            align-items: flex-start !important;
+            justify-content: center !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+
+        /* Center vertical pages container in fullscreen */
+        .fullscreen-mode.vertical-mode #vertical-pages-container {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            margin: 0 auto !important;
+            padding: 20px !important;
+        }
+
+        /* Center images in fullscreen vertical mode */
+        .fullscreen-mode.vertical-mode #vertical-pages-container .manga-image {
+            width: auto !important;
+            height: auto !important;
+            max-width: 95vw !important;
+            max-height: 95vh !important;
+            display: block !important;
+            margin: 0 auto 20px auto !important;
+            text-align: center !important;
+            object-fit: contain !important;
+            image-rendering: high-quality !important;
+            image-rendering: -webkit-optimize-contrast !important;
+        }
+
+        .fullscreen-mode .manga-image {
+            width: 100%;
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            image-rendering: high-quality;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .fullscreen-btn {
+            background: rgba(255, 215, 0, 0.9);
+            color: #000;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10000;
+            width: 35px;
+            height: 35px;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(255, 215, 0, 1);
+            transform: scale(1.1);
+        }
+
+        /* Fullscreen navigation */
+        .fullscreen-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            border: 1px solid #FFD700;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+
+        .fullscreen-nav:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .fullscreen-nav.prev {
+            left: 20px;
+        }
+
+        .fullscreen-nav.next {
+            right: 20px;
+        }
+
+        .fullscreen-mode-selector {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 6px 10px;
+            border-radius: 15px;
+            border: 1px solid #FFD700;
+            z-index: 10000;
+        }
+
+        .fullscreen-mode-btn {
+            background: transparent;
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            padding: 4px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 10px;
+            margin: 0 2px;
+            transition: all 0.3s ease;
+        }
+
+        .fullscreen-mode-btn.active {
+            background: #FFD700;
+            color: #000;
+        }
+
+        .mode-selector {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: flex;
+            gap: 6px;
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            border: 1px solid #FFD700;
+            box-shadow: 0 2px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .mode-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            padding: 6px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .mode-btn.active {
+            background: #FFD700;
+            color: #000;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Force vertical button to be visible */
+        #vertical-mode {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        /* Chapter navigation for vertical mode */
+        #vertical-chapter-nav {
+            display: none;
+        }
+
+        /* Loading placeholder for vertical mode images */
+        .image-loading {
+            width: 100%;
+            max-width: 1000px;
+            height: 600px;
+            background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s ease-in-out infinite;
+            border-radius: 8px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .loading-spinner {
+            border: 4px solid #333;
+            border-top: 4px solid #FFD700;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #FFD700;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Action controls */
+        .action-controls {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10000;
+        }
+
+        .action-btn {
+            background: rgba(255, 215, 0, 0.9);
+            color: #000;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 215, 0, 1);
+            transform: translateX(-5px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+        }
+
+        .action-btn i {
+            font-size: 16px;
+        }
+
+        .action-btn.report-btn {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+        }
+
+        .action-btn.report-btn:hover {
+            background: rgba(239, 68, 68, 1);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #9CA3AF;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FFD700;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 10px;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .rating-stars i {
+            color: #444;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .rating-stars i.active,
+        .rating-stars i:hover {
+            color: #FFD700;
+            transform: scale(1.15);
+        }
+
+        .rating-stars i:active {
+            transform: scale(0.95);
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            /* Ocultar título del header en mobile */
+            .desktop-manga-title {
+                display: none !important;
+            }
+
+            /* Mostrar línea amarilla en mobile */
+            .mobile-progress-line {
+                display: block !important;
+            }
+
+            /* Mostrar título mobile debajo de línea amarilla */
+            .mobile-manga-title {
+                display: block !important;
+            }
+
+            /* Ocultar indicador de página en mobile */
+            .page-indicator {
+                display: none !important;
+            }
+
+            /* Header más alto en mobile */
+            .header {
+                padding: 20px 20px !important;
+            }
+
+            .navigation-btn {
+                padding: 12px 16px;
+                font-size: 16px;
+            }
+
+            .prev-btn {
+                left: 10px;
+            }
+
+            .next-btn {
+                right: 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .mode-selector {
+                top: 10px;
+                padding: 8px;
+            }
+
+            .mode-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+
+            .action-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .action-btn {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99999;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(26, 26, 26, 0.98);
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            min-width: 300px;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-color: #10b981;
+        }
+
+        .toast.error {
+            border-color: #ef4444;
+        }
+
+        .toast.info {
+            border-color: #FFD700;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon {
+            color: #10b981;
+        }
+
+        .toast.error .toast-icon {
+            color: #ef4444;
+        }
+
+        .toast.info .toast-icon {
+            color: #FFD700;
+        }
+
+        .toast-content {
+            flex: 1;
+            color: white;
+        }
+
+        .toast-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+
+        .toast-close {
+            background: transparent;
+            border: none;
+            color: #9CA3AF;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast-close:hover {
+            color: white;
+        }
+
+        /* Loading spinner for buttons */
+        .btn-loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Form validation feedback */
+        .form-control.error {
+            border-color: #ef4444 !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .form-error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- Mode Selector -->
+    <div class="mode-selector">
+        <button class="mode-btn active" onclick="setReadingMode('single')" id="single-mode">
+            <i class="fas fa-image"></i> Una
+        </button>
+        <button class="mode-btn" onclick="setReadingMode('vertical')" id="vertical-mode">
+            <i class="fas fa-list"></i> Vertical
+        </button>
+        <button class="mode-btn" onclick="toggleFullscreen()" id="fullscreen-btn">
+            <i class="fas fa-expand"></i> Pantalla
+        </button>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="action-controls">
+        <button class="action-btn" onclick="openRatingModal()" title="Calificar manga">
+            <i class="fas fa-star"></i>
+            <span>Calificar</span>
+        </button>
+        <button class="action-btn report-btn" onclick="openReportModal()" title="Reportar problema">
+            <i class="fas fa-flag"></i>
+            <span>Reportar</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleSidebar()" class="text-white hover:text-blue-400 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <!-- Título desktop - se oculta en mobile -->
+                <div class="desktop-manga-title">
+                    <h1 class="text-lg font-bold">Big Ass - Milftoon</h1>
+                    <p class="text-sm text-gray-400">Capítulo 2: Cap 2</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://doujinhentai.net" class="text-white hover:text-blue-400 transition-colors">
+                    <i class="fas fa-home text-xl"></i>
+                </a>
+                <a href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-"
+                    class="text-white hover:text-blue-400 transition-colors">
+                    <i class="fas fa-book text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="reader-container" id="reader-container">
+                    <!-- Línea amarilla (solo mobile) -->
+            <div class="mobile-progress-line">
+                <div class="progress-fill" style="width: 6.25%"></div>
+            </div>
+
+            <!-- Título mobile (debajo de línea amarilla, encima de imagen) -->
+            <div class="mobile-manga-title">
+                <h1>Big Ass - Milftoon</h1>
+                <p>Cap. 2: Cap 2</p>
+            </div>
+
+            <!-- Single Page Mode -->
+            <div class="single-page-mode" id="single-page-mode">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-6">
+                        <div class="page-indicator w-full mb-4">
+                            <div class="page-progress"
+                                style="width: 6.25%">
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-400">Página 1 de 16</p>
+                    </div>
+
+                                            <img class="manga-image"
+                            src="https://s4.zx89.site/uploads/manga/big-ass-milftoon-/chapters/2/01.jpg"
+                            alt="Big Ass - Milftoon: Capítulo 2 - Página 1"
+                            loading="lazy"
+                            width="800" height="auto"
+                            onerror="this.src='https://doujinhentai.net/images/default.jpg'">
+                                    </div>
+            </div>
+
+            <!-- Vertical Reading Mode -->
+            <div class="vertical-mode" id="vertical-mode-container" style="display: none;">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-6">
+                        <div class="page-indicator w-full mb-4">
+                            <div class="page-progress" style="width: 100%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="vertical-pages-container">
+                        <!-- Las páginas se cargarán aquí dinámicamente -->
+                    </div>
+
+                    <!-- Botones de navegación de capítulos para modo vertical -->
+                    <div id="vertical-chapter-nav" class="mt-8 mb-8 flex justify-center gap-4">
+                                                    <a href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-/1"
+                                class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg transition-colors inline-flex items-center">
+                                <i class="fas fa-arrow-left mr-2"></i>Capítulo Anterior
+                            </a>
+                                                                    </div>
+                </div>
+            </div>
+            </div>
+
+    <!-- Navigation Buttons -->
+                        <button class="navigation-btn prev-btn" onclick="prevPage()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        
+                    <button class="navigation-btn next-btn" onclick="nextPage()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+    <!-- Footer -->
+    <div class="footer">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                                    <a href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-/1"
+                        class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>Capítulo Anterior
+                    </a>
+                            </div>
+
+            <div class="flex items-center space-x-4">
+                            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold">Capítulos</h2>
+                <button onclick="closeSidebar()" class="text-white hover:text-red-400 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="chapter-list">
+                                    <a href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-/2"
+                        class="block chapter-item active">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Capítulo 2</span>
+                            <span class="text-sm text-gray-400">Cap 2</span>
+                        </div>
+                    </a>
+                                    <a href="https://doujinhentai.net/manga-hentai/big-ass-milftoon-/1"
+                        class="block chapter-item ">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">Capítulo 1</span>
+                            <span class="text-sm text-gray-400">Cap 1</span>
+                        </div>
+                    </a>
+                            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Calificación -->
+    <div class="modal" id="ratingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Calificar Big Ass - Milftoon</h3>
+                <button class="modal-close" onclick="closeRatingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="ratingForm" onsubmit="submitRating(event)">
+                    <div class="form-group">
+                        <label class="form-label">Tu calificación</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="ratingValue" name="rating" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comentario (opcional)</label>
+                        <textarea class="form-control" name="comment" rows="4" placeholder="Comparte tu opinión sobre este manga..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Calificación
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reporte -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Reportar Problema</h3>
+                <button class="modal-close" onclick="closeReportModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm" onsubmit="submitReport(event)">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de problema</label>
+                        <select class="form-control" name="type" required>
+                            <option value="">Selecciona un tipo...</option>
+                            <option value="missing_pages">Páginas faltantes</option>
+                            <option value="broken_images">Imágenes rotas</option>
+                            <option value="wrong_order">Páginas en orden incorrecto</option>
+                            <option value="poor_quality">Mala calidad de imagen</option>
+                            <option value="wrong_chapter">Capítulo incorrecto</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción del problema</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Describe el problema en detalle..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Página afectada (opcional)</label>
+                        <input type="number" class="form-control" name="page" min="1" max="16" placeholder="Número de página">
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-flag"></i> Enviar Reporte
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        window.currentReadingMode = 'single';
+        window.isFullscreen = false;
+        window.selectedRating = 0;
+
+        // Toast Notification System - Global scope
+        window.showToast = function(title, message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: '<i class="fas fa-check-circle"></i>',
+                error: '<i class="fas fa-exclamation-circle"></i>',
+                info: '<i class="fas fa-info-circle"></i>'
+            };
+
+            toast.innerHTML = `
+                ${icons[type] ? `<div class="toast-icon">${icons[type]}</div>` : ''}
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    ${message ? `<div class="toast-message">${message}</div>` : ''}
+                </div>
+                <button class="toast-close" onclick="window.removeToast(this.parentElement)">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Auto remove
+            if (duration > 0) {
+                setTimeout(() => window.removeToast(toast), duration);
+            }
+
+            return toast;
+        }
+
+        window.removeToast = function(toast) {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.parentElement.removeChild(toast);
+                }
+            }, 400);
+        }
+
+        // Button loading state - Global scope
+        window.setButtonLoading = function(button, loading) {
+            if (loading) {
+                button.classList.add('btn-loading');
+                button.disabled = true;
+                button.dataset.originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            } else {
+                button.classList.remove('btn-loading');
+                button.disabled = false;
+                if (button.dataset.originalText) {
+                    button.innerHTML = button.dataset.originalText;
+                }
+            }
+        }
+
+        // Reading mode functions - Global scope
+        window.setReadingMode = function(mode) {
+            window.currentReadingMode = mode;
+
+            // Save reading mode to localStorage
+            localStorage.setItem('readerMode', mode);
+
+            // Update button states
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(mode + '-mode').classList.add('active');
+
+            // Show/hide appropriate content
+            const singleMode = document.getElementById('single-page-mode');
+            const verticalMode = document.getElementById('vertical-mode-container');
+            const footer = document.querySelector('.footer');
+            const verticalChapterNav = document.getElementById('vertical-chapter-nav');
+
+            if (mode === 'single') {
+                singleMode.style.display = 'block';
+                verticalMode.style.display = 'none';
+                // Show navigation buttons in single mode
+                if (footer) footer.style.display = 'flex';
+                if (verticalChapterNav) verticalChapterNav.style.display = 'none';
+
+                // Show navigation buttons directly with JavaScript
+                const navigationBtns = document.querySelectorAll('.navigation-btn');
+                navigationBtns.forEach(btn => {
+                    btn.style.display = 'block';
+                    btn.style.visibility = 'visible';
+                    btn.style.opacity = '1';
+                });
+
+                // Remove vertical-mode class from fullscreen container if in fullscreen
+                const readerContainer = document.querySelector('.reader-container');
+                if (readerContainer && readerContainer.classList.contains('fullscreen-mode')) {
+                    readerContainer.classList.remove('vertical-mode');
+                }
+            } else if (mode === 'vertical') {
+                singleMode.style.display = 'none';
+                verticalMode.style.display = 'block';
+                // Hide footer but show vertical chapter navigation
+                if (footer) footer.style.display = 'none';
+                if (verticalChapterNav) verticalChapterNav.style.display = 'flex';
+
+                // Hide navigation buttons directly with JavaScript
+                const navigationBtns = document.querySelectorAll('.navigation-btn');
+                navigationBtns.forEach(btn => {
+                    btn.style.display = 'none';
+                    btn.style.visibility = 'hidden';
+                    btn.style.opacity = '0';
+                });
+
+                // Add vertical-mode class to fullscreen container if in fullscreen
+                const readerContainer = document.querySelector('.reader-container');
+                if (readerContainer && readerContainer.classList.contains('fullscreen-mode')) {
+                    readerContainer.classList.add('vertical-mode');
+                }
+
+                // Automatically load all pages when switching to vertical mode
+                loadVerticalPages();
+            }
+        }
+
+        window.toggleFullscreen = function() {
+            if (!window.isFullscreen) {
+                enterFullscreen();
+            } else {
+                exitFullscreen();
+            }
+        }
+
+        function enterFullscreen() {
+            // Ocultar header y footer - solución simple
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.display = 'none';
+            }
+
+            const footer = document.querySelector('.footer');
+            if (footer) {
+                footer.style.display = 'none';
+            }
+
+            // Ocultar también cualquier elemento de navegación superior
+            const navElements = document.querySelectorAll('nav, .navbar, .navigation');
+            navElements.forEach(nav => {
+                nav.style.display = 'none';
+            });
+
+            window.isFullscreen = true;
+
+            // Update button
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i> Pantalla';
+        }
+
+        function exitFullscreen() {
+            // Mostrar header y footer nuevamente - solución simple
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.display = '';
+            }
+
+            const footer = document.querySelector('.footer');
+            if (footer) {
+                footer.style.display = '';
+            }
+
+            // Mostrar también cualquier elemento de navegación superior
+            const navElements = document.querySelectorAll('nav, .navbar, .navigation');
+            navElements.forEach(nav => {
+                nav.style.display = '';
+            });
+
+            window.isFullscreen = false;
+
+            // Update button
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i> Pantalla';
+        }
+
+        // Modal functions - Global scope
+        window.openRatingModal = function() {
+            document.getElementById('ratingModal').classList.add('active');
+        }
+
+        window.closeRatingModal = function() {
+            document.getElementById('ratingModal').classList.remove('active');
+            window.resetRatingForm();
+        }
+
+        window.openReportModal = function() {
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        window.closeReportModal = function() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.getElementById('reportForm').reset();
+        }
+
+        // Rating stars functionality
+        window.initializeRatingStars = function() {
+            const stars = document.querySelectorAll('#ratingStars i');
+
+            stars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    window.selectedRating = parseInt(this.getAttribute('data-rating'));
+                    document.getElementById('ratingValue').value = window.selectedRating;
+                    window.updateStars(window.selectedRating);
+                });
+
+                star.addEventListener('mouseenter', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    window.updateStars(rating);
+                });
+            });
+
+            document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+                window.updateStars(window.selectedRating);
+            });
+        }
+
+        window.updateStars = function(rating) {
+            const stars = document.querySelectorAll('#ratingStars i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas', 'active');
+                } else {
+                    star.classList.remove('fas', 'active');
+                    star.classList.add('far');
+                }
+            });
+        }
+
+        window.resetRatingForm = function() {
+            window.selectedRating = 0;
+            window.updateStars(0);
+            document.getElementById('ratingForm').reset();
+        }
+
+        // Submit rating
+        window.submitRating = async function(event) {
+            event.preventDefault();
+
+            if (window.selectedRating === 0) {
+                window.showToast('Calificación requerida', 'Por favor selecciona una calificación de estrellas', 'error');
+                const stars = document.getElementById('ratingStars');
+                stars.style.animation = 'shake 0.4s ease';
+                setTimeout(() => stars.style.animation = '', 400);
+                return;
+            }
+
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            window.setButtonLoading(submitBtn, true);
+
+            const formData = new FormData(event.target);
+            const data = {
+                rating: window.selectedRating,
+                comment: formData.get('comment'),
+                manga_id: 481
+            };
+
+            try {
+                const response = await fetch('/api/ratings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': 'G5GycQIx6DUTOWtDJ8QNXF3RCrfzut8KyWnoe5g8'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    window.showToast('¡Gracias!', result.message, 'success');
+                    window.closeRatingModal();
+                } else {
+                    window.showToast('Error', result.message || 'Error al enviar la calificación', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                window.showToast('Error de conexión', 'Hubo un error al enviar tu calificación. Por favor intenta de nuevo.', 'error');
+            } finally {
+                window.setButtonLoading(submitBtn, false);
+            }
+        }
+
+        // Submit report
+        window.submitReport = async function(event) {
+            event.preventDefault();
+
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const formData = new FormData(event.target);
+
+            // Validación básica
+            if (!formData.get('type')) {
+                window.showToast('Campo requerido', 'Por favor selecciona el tipo de problema', 'error');
+                return;
+            }
+
+            if (!formData.get('description') || formData.get('description').trim().length < 10) {
+                window.showToast('Descripción muy corta', 'Por favor proporciona una descripción más detallada (mínimo 10 caracteres)', 'error');
+                const textarea = event.target.querySelector('textarea[name="description"]');
+                textarea.classList.add('error');
+                setTimeout(() => textarea.classList.remove('error'), 400);
+                return;
+            }
+
+            window.setButtonLoading(submitBtn, true);
+
+            const data = {
+                chapter_id: 664,
+                type: formData.get('type'),
+                description: formData.get('description'),
+                page: formData.get('page') || null,
+                manga_id: 481
+            };
+
+            try {
+                const response = await fetch('/api/reports', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': 'G5GycQIx6DUTOWtDJ8QNXF3RCrfzut8KyWnoe5g8'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    window.showToast('Reporte enviado', result.message, 'success', 5000);
+                    window.closeReportModal();
+                } else {
+                    window.showToast('Error', result.message || 'Error al enviar el reporte', 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                window.showToast('Error de conexión', 'Hubo un error al enviar tu reporte. Por favor intenta de nuevo.', 'error');
+            } finally {
+                window.setButtonLoading(submitBtn, false);
+            }
+        }
+
+
+        // Load all pages for vertical mode
+        async function loadVerticalPages() {
+            const container = document.getElementById('vertical-pages-container');
+
+            try {
+                // Get current chapter info
+                const currentPage = 1;
+                const totalPages = 16;
+                const mangaSlug = 'big-ass-milftoon-';
+                const chapterSlug = '2';
+
+                // Clear container
+                container.innerHTML = '';
+
+                // Create images using URLs from backend
+                const pageUrls = {"1":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/01.jpg","2":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/02.jpg","3":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/03.jpg","4":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/04.jpg","5":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/05.jpg","6":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/06.jpg","7":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/07.jpg","8":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/08.jpg","9":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/09.jpg","10":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/10.jpg","11":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/11.jpg","12":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/12.jpg","13":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/13.jpg","14":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/14.jpg","15":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/15.jpg","16":"https:\/\/s4.zx89.site\/uploads\/manga\/big-ass-milftoon-\/chapters\/2\/16.jpg"};
+
+                // Debug: mostrar URLs generadas
+                console.log('Total pages:', totalPages);
+                console.log('Page URLs:', pageUrls);
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const fullUrl = pageUrls[i] || 'https://doujinhentai.net/uploads/no-image.png';
+                    console.log(`Page ${i} URL:`, fullUrl);
+
+                    // Create page container
+                    const pageDiv = document.createElement('div');
+                    pageDiv.style.marginBottom = '20px';
+                    pageDiv.style.textAlign = 'center';
+                    pageDiv.setAttribute('data-page', i);
+
+                    // Create loading placeholder
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'image-loading';
+                    loadingDiv.innerHTML = `
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Cargando página ${i}...</div>
+                    `;
+
+                    // Create page number
+                    const pageNumber = document.createElement('p');
+                    pageNumber.textContent = `Página ${i}`;
+                    pageNumber.style.textAlign = 'center';
+                    pageNumber.style.color = '#9CA3AF';
+                    pageNumber.style.fontSize = '14px';
+                    pageNumber.style.fontWeight = 'bold';
+                    pageNumber.style.marginTop = '10px';
+
+                    // Add loading and page number to container
+                    pageDiv.appendChild(loadingDiv);
+                    pageDiv.appendChild(pageNumber);
+                    container.appendChild(pageDiv);
+
+                    // Create image element (hidden initially)
+                    const img = document.createElement('img');
+                    img.alt = `Big Ass - Milftoon: Capítulo 2 - Página ${i}`;
+                    img.style.display = 'none';
+
+                    // Check if in fullscreen mode to apply different styles
+                    const isFullscreen = document.querySelector('.reader-container').classList.contains(
+                        'fullscreen-mode');
+                    const maxWidth = isFullscreen ? '95vw' : '1000px';
+                    const maxHeight = isFullscreen ? '95vh' : 'auto';
+
+                    img.setAttribute('style', `
+                        width: auto !important;
+                        height: auto !important;
+                        max-width: ${maxWidth} !important;
+                        max-height: ${maxHeight} !important;
+                        display: none !important;
+                        margin: 0 auto 20px auto !important;
+                        border-radius: 8px !important;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+                        background: #1a1a1a !important;
+                        visibility: visible !important;
+                        opacity: 0 !important;
+                        position: relative !important;
+                        z-index: 1 !important;
+                        text-align: center !important;
+                        object-fit: contain !important;
+                        image-rendering: high-quality !important;
+                        image-rendering: -webkit-optimize-contrast !important;
+                        transition: opacity 0.3s ease !important;
+                    `);
+
+                    // Handle successful image load
+                    img.onload = function() {
+                        // Remove loading placeholder
+                        if (loadingDiv.parentNode) {
+                            loadingDiv.remove();
+                        }
+                        // Show image with fade-in effect
+                        this.style.display = 'block';
+                        this.style.opacity = '1';
+                        this.style.height = 'auto';
+                        this.style.width = '100%';
+                    };
+
+                    // Handle image error
+                    img.onerror = function() {
+                        // Remove loading and show error
+                        if (loadingDiv.parentNode) {
+                            loadingDiv.innerHTML = `
+                                <i class="fas fa-exclamation-triangle text-4xl text-red-500"></i>
+                                <div class="loading-text" style="color: #ef4444;">Error al cargar</div>
+                            `;
+                            loadingDiv.style.background = '#2a2a2a';
+                            loadingDiv.style.animation = 'none';
+                        }
+                        pageNumber.textContent = `Página ${i} - No disponible`;
+                        pageNumber.style.color = '#ef4444';
+                    };
+
+                    // Add image to page container
+                    pageDiv.insertBefore(img, pageNumber);
+
+                    // Start loading the image
+                    img.src = fullUrl;
+                }
+
+                // Update page indicator to show all pages loaded
+                const pageIndicators = document.querySelectorAll('.page-progress');
+                pageIndicators.forEach(indicator => {
+                    indicator.style.width = '100%';
+                });
+
+                // Update page text
+                const pageText = document.querySelector('.vertical-mode .page-indicator + p');
+                if (pageText) {
+                    pageText.textContent = `Modo Vertical - ${totalPages} páginas`;
+                }
+
+            } catch (error) {
+                console.error('Error loading vertical pages:', error);
+                container.innerHTML =
+                    '<div class="text-center py-8 text-red-400"><i class="fas fa-exclamation-triangle text-2xl mb-2"></i><p>Error cargando las páginas</p></div>';
+            }
+        }
+
+        // Navigation functions - Global scope
+        window.nextPage = function() {
+            // If in fullscreen, stay in fullscreen
+            const isCurrentlyFullscreen = window.isFullscreen;
+
+            // Store fullscreen state in sessionStorage
+            if (isCurrentlyFullscreen) {
+                sessionStorage.setItem('readerFullscreen', 'true');
+            }
+
+                                                                        window.location.href =
+                            'https://doujinhentai.net/manga-hentai/big-ass-milftoon-/2/2';
+                                                        }
+
+        window.prevPage = function() {
+            // If in fullscreen, stay in fullscreen
+            const isCurrentlyFullscreen = window.isFullscreen;
+
+            // Store fullscreen state in sessionStorage
+            if (isCurrentlyFullscreen) {
+                sessionStorage.setItem('readerFullscreen', 'true');
+            }
+
+                                                                        window.location.href =
+                            'https://doujinhentai.net/manga-hentai/big-ass-milftoon-/1/14';
+                                                        }
+
+        // Sidebar functions - Global scope
+        window.toggleSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        window.closeSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch (e.code) {
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    window.prevPage();
+                    break;
+                case 'ArrowRight':
+                    e.preventDefault();
+                    window.nextPage();
+                    break;
+                case 'Escape':
+                    e.preventDefault();
+                    if (window.isFullscreen) {
+                        window.toggleFullscreen();
+                    } else {
+                        window.closeSidebar();
+                    }
+                    break;
+                case 'KeyF':
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        window.toggleFullscreen();
+                    }
+                    break;
+                case 'Digit1':
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        window.setReadingMode('single');
+                    }
+                    break;
+                case 'Digit2':
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        window.setReadingMode('vertical');
+                    }
+                    break;
+            }
+        });
+
+        // Touch/swipe navigation for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!startX || !startY) return;
+
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+
+            const deltaX = endX - startX;
+            const deltaY = endY - startY;
+
+            // Only process horizontal swipes
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    window.prevPage(); // Swipe right = previous page
+                } else {
+                    window.nextPage(); // Swipe left = next page
+                }
+            }
+
+            startX = 0;
+            startY = 0;
+        });
+
+        // Initialize reader on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Restore reading mode from localStorage or default to 'single'
+            const savedMode = localStorage.getItem('readerMode') || 'single';
+            window.setReadingMode(savedMode);
+
+            // Initialize rating stars
+            window.initializeRatingStars();
+
+            // Restore fullscreen if it was active
+            if (sessionStorage.getItem('readerFullscreen') === 'true') {
+                setTimeout(() => {
+                    window.toggleFullscreen();
+                    sessionStorage.removeItem('readerFullscreen');
+                }, 100);
+            }
+
+            // Close modals on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const ratingModal = document.getElementById('ratingModal');
+                    const reportModal = document.getElementById('reportModal');
+                    if (ratingModal.classList.contains('active')) {
+                        window.closeRatingModal();
+                    }
+                    if (reportModal.classList.contains('active')) {
+                        window.closeReportModal();
+                    }
+                }
+            });
+        });
+    </script>
+    <style>
+    .rhx-caja{container-type:inline-size;--rhx:#0891b2}
+    .rhx-card,.rhx-com{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none!important}
+    .rhx-card{background:linear-gradient(135deg,#0b0f14,#14212b);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .rhx-com{background:#0e2a2c;border:1px solid rgba(63,214,214,.35);color:#e6edf3}
+    .rhx-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--rhx);color:#fff;font-weight:900;font-size:20px}
+    .rhx-ico img{width:100%;height:100%;object-fit:cover}
+    .rhx-txt{flex:1;min-width:0}
+    .rhx-txt b{display:block;font-size:17px;color:#fff;margin-bottom:2px}
+    .rhx-txt span{color:#c9d0d8}
+    .rhx-logo{flex:none;font-weight:900;font-size:18px;letter-spacing:-.5px;color:#fff}.rhx-logo i{font-style:normal;color:#3fd6d6}
+    .rhx-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--rhx);color:#fff!important;font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none!important}
+    .rhx-btn:hover{filter:brightness(1.1)}
+    @container (max-width:520px){.rhx-card,.rhx-com{flex-wrap:wrap}.rhx-btn{width:100%}.rhx-logo{display:none}.rhx-txt{flex-basis:calc(100% - 70px)}.rhx-com .rhx-txt{flex-basis:100%}}
+    .rhx-x{display:none}
+    .rhx-barras{--rhx:#0891b2}
+    .rhx-barra{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#0b0f14;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.45);font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .rhx-barra .rhx-ico{width:44px;height:44px;border-radius:11px;font-size:16px}
+    .rhx-barra .rhx-txt b{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rhx-barra .rhx-txt small{color:#9aa5b1;font-size:12px}
+    .rhx-barra--com{background:#0e2a2c;border-top:2px solid #3fd6d6}
+    .rhx-cerrar{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+    @media (min-width:901px){.rhx-barra--app{display:none}}
+    @media (max-width:900px){.rhx-barras--con-app .rhx-barra--com{display:none}}
+    .rhx-x:checked ~ .rhx-barras{display:none}
+    body:has(.rhx-barras){padding-bottom:76px}
+    body:has(.rhx-x:checked){padding-bottom:0}
+</style>
+<input type="checkbox" id="rhx-x" class="rhx-x" aria-hidden="true" tabindex="-1">
+<div class="rhx-barras rhx-barras--con-app" role="complementary">
+            <div class="rhx-barra rhx-barra--app">
+            <span class="rhx-ico"><img src="https://hentaird.tv/upload/app/icono-vhentai.png" alt="" width="44" height="44"></span>
+            <span class="rhx-txt"><b>VHentai: la app de hentai para Android</b><small>Gratis</small></span>
+            <a class="rhx-btn" href="https://vhentai.net/descargar?src=dh_barra" rel="nofollow noopener" target="_blank">Descargar la app</a>
+            <label for="rhx-x" class="rhx-cerrar" aria-label="Cerrar">×</label>
+        </div>
+        <div class="rhx-barra rhx-barra--com">
+        <span class="rhx-txt"><b>Unite a la comunidad HentaiRD</b><small>Traducí doujins, comentá y hacé amigos</small></span>
+        <a class="rhx-btn" href="https://comunidad.hentaird.tv/s/doujinhentainet/?ref=doujinhentai" target="_blank" rel="noopener">Entrar gratis</a>
+        <label for="rhx-x" class="rhx-cerrar" aria-label="Cerrar">×</label>
+    </div>
+</div>
+    <script async src="https://vhentai.net/red.js?s=dh&v=1.2.0"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"82185b8d9cad4620926ec0f62604d0e1","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

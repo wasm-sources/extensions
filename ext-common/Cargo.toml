@@ -1,0 +1,14 @@
+[package]
+name = "ext-common"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+suwayomi-source-api = { git = "https://github.com/koma-reader/koma-server", branch = "main", version = "0.1.0" }
+
+[lints]
+workspace = true

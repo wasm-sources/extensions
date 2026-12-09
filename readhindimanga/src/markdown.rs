@@ -1,0 +1,198 @@
+pub fn escape_markdown(text: &str) -> String {
+    escape_markdown_backticks(&escape_markdown_syntax(text))
+}
+
+fn escape_markdown_syntax(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for (index, line) in text.split('\n').enumerate() {
+        if index > 0 {
+            out.push('\n');
+        }
+        let trimmed = line.trim_start_matches([' ', '\t']);
+        let mut escaped = String::with_capacity(trimmed.len());
+        for character in trimmed.chars() {
+            if matches!(character, '\\' | '*' | '_' | '[' | ']' | '<') {
+                escaped.push('\\');
+            }
+            escaped.push(character);
+        }
+        out.push_str(&escape_markdown_block_line(&escaped));
+    }
+    out
+}
+
+fn escape_markdown_block_line(line: &str) -> String {
+    if line.is_empty() {
+        return String::new();
+    }
+    let bytes = line.as_bytes();
+    if bytes[0] == b'>' {
+        return format!("\\{line}");
+    }
+    if bytes[0] == b'#' {
+        let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
+        if (1..=6).contains(&hashes)
+            && bytes
+                .get(hashes)
+                .is_none_or(|_| line[hashes..].starts_with(char::is_whitespace))
+        {
+            return format!("\\{line}");
+        }
+    }
+    if matches!(bytes[0], b'-' | b'+')
+        && bytes
+            .get(1)
+            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    {
+        return format!("\\{line}");
+    }
+    if line.starts_with("~~~") {
+        return format!("\\{line}");
+    }
+    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+        && bytes
+            .iter()
+            .all(|&byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
+    {
+        return format!("\\{line}");
+    }
+    let digits = bytes
+        .iter()
+        .take_while(|&&byte| byte.is_ascii_digit())
+        .count();
+    if (1..=9).contains(&digits)
+        && matches!(bytes.get(digits), Some(b'.' | b')'))
+        && bytes
+            .get(digits + 1)
+            .is_none_or(|_| line[digits + 1..].starts_with(char::is_whitespace))
+    {
+        return format!("{}\\{}", &line[..digits], &line[digits..]);
+    }
+    line.to_owned()
+}
+
+fn escape_markdown_backticks(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(position) = rest.find('`') {
+        out.push_str(&rest[..position]);
+        rest = &rest[position + 1..];
+        if rest.contains('`') {
+            out.push('\\');
+        }
+        out.push('`');
+    }
+    out.push_str(rest);
+    out
+}
+
+pub struct Sections {
+    sections: Vec<String>,
+    last_is_inline: bool,
+}
+
+impl Sections {
+    pub fn new() -> Self {
+        Self {
+            sections: Vec::new(),
+            last_is_inline: false,
+        }
+    }
+
+    pub fn add(&mut self, section: Option<&str>) {
+        let Some(section) = section.filter(|section| !section.trim().is_empty()) else {
+            return;
+        };
+        self.sections.push(section.to_owned());
+        self.last_is_inline = false;
+    }
+
+    fn add_inline(&mut self, text: &str) {
+        if text.trim().is_empty() {
+            return;
+        }
+        if self.last_is_inline {
+            if let Some(last) = self.sections.last_mut() {
+                last.push_str(" · ");
+                last.push_str(text);
+            }
+        } else {
+            self.sections.push(text.to_owned());
+        }
+        self.last_is_inline = true;
+    }
+
+    pub fn info(&mut self, facts: &[Option<String>]) {
+        let joined = facts
+            .iter()
+            .flatten()
+            .filter(|fact| !fact.trim().is_empty())
+            .map(|fact| escape_markdown(fact.trim()))
+            .collect::<Vec<_>>()
+            .join(" · ");
+        self.add_inline(&joined);
+    }
+
+    pub fn alt_titles(&mut self, titles: &[String]) {
+        let mut distinct: Vec<&str> = Vec::new();
+        for title in titles {
+            let trimmed = title.trim();
+            if trimmed.is_empty() || distinct.contains(&trimmed) {
+                continue;
+            }
+            distinct.push(trimmed);
+        }
+        if distinct.is_empty() {
+            return;
+        }
+        let lines: Vec<String> = distinct
+            .iter()
+            .map(|title| format!("- {}", escape_markdown(title)))
+            .collect();
+        self.add(Some(&format!(
+            "**Alternative Names:**\n{}",
+            lines.join("\n")
+        )));
+    }
+
+    pub fn build(self) -> Option<String> {
+        let joined = self.sections.join("\n\n");
+        (!joined.is_empty()).then_some(joined)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn escapes_markdown_syntax() {
+        assert_eq!(escape_markdown("plain text"), "plain text");
+        assert_eq!(escape_markdown("*bold*"), r"\*bold\*");
+        assert_eq!(escape_markdown("# heading"), r"\# heading");
+        assert_eq!(escape_markdown("    indented"), "indented");
+        assert_eq!(escape_markdown("1. list"), r"1\. list");
+        assert_eq!(escape_markdown("- item"), r"\- item");
+        assert_eq!(escape_markdown("a `b` c"), "a \\`b` c");
+    }
+
+    #[test]
+    fn joins_sections_with_blank_lines() {
+        let mut sections = Sections::new();
+        sections.add(Some("synopsis"));
+        sections.info(&[Some("2020".to_owned()), Some("Manhwa".to_owned())]);
+        sections.alt_titles(&["A".to_owned(), "B".to_owned(), "A".to_owned()]);
+        assert_eq!(
+            sections.build().as_deref(),
+            Some("synopsis\n\n2020 · Manhwa\n\n**Alternative Names:**\n- A\n- B")
+        );
+    }
+
+    #[test]
+    fn skips_blank_sections() {
+        let mut sections = Sections::new();
+        sections.add(Some("   "));
+        sections.info(&[None, Some(String::new())]);
+        assert_eq!(sections.build(), None);
+    }
+}

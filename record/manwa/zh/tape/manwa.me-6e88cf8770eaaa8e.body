@@ -1,0 +1,1637 @@
+        <!DOCTYPE html>
+<html >
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1">
+        <meta name="format-detection" content="telephone=no">
+    
+<title>漫画搜索-漫蛙漫画</title>
+
+    
+    <link rel="stylesheet" type="text/css" href="https://mwappimgs.cc/static/css/reset.css?v=60">
+    <link rel="stylesheet" type="text/css"
+          href="https://mwappimgs.cc/static/css/mstyle.css?v=65">
+    
+    <script src="https://mwappimgs.cc/static/js/jquery.min.js"></script>
+    
+    <script src="https://mwappimgs.cc/static/js/vue.min.js"></script>
+    <script src="https://mwappimgs.cc/static/js/axios.min.js"></script>
+    
+    <script src="https://mwappimgs.cc/static/js/jquery.lazyload.min.js"></script>
+    <script>
+        window.BaseStaticUrl='https://mwappimgs.cc';
+    </script>
+    <script src="https://mwappimgs.cc/static/js/fontawesome.js?v=5"></script>
+    <link href="https://mwappimgs.cc/static/css/free-v4-shims.min.css" media="all" rel="stylesheet">
+    <link href="https://mwappimgs.cc/static/css/free-v4-font-face.min.css" media="all" rel="stylesheet">
+    <link href="https://mwappimgs.cc/static/css/free.min.css?v=2" media="all" rel="stylesheet">
+    <link rel="canonical" href="https://manwa.me/search?keyword=love&amp;page=2" />
+    <link rel="stylesheet" type="text/css" href="https://mwappimgs.cc/static/css/toastr.css?v=1">
+    <link rel="icon" sizes="32x32" type="image/png" href="https://mwappimgs.cc/static/images/apple-touch-icon-32x32.png" >
+    <link rel="icon" sizes="192x192" type="image/png" href="https://mwappimgs.cc/static/images/apple-touch-icon-192x192.png">
+    <link rel="apple-touch-icon" href="https://mwappimgs.cc/static/images/apple-touch-icon-180x180.png">
+    <meta name="msapplication-TileImage" content="https://mwappimgs.cc/static/images/apple-touch-icon-270x270.png">
+    <script type="text/javascript" src="https://mwappimgs.cc/static/js/toastr.min.js"></script>
+    <script type="text/javascript" src="https://mwappimgs.cc/static/js/darkmode.js"></script>
+    <script src="https://mwappimgs.cc/static/js/index.js?v=4"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BCHF90D92"></script>
+    <meta name="clckd" content="d491a5b067d6e51643806b05d33ff4e6" />
+    <meta name="clickaine-site-verification" content="4c4e19bfb1646c200493c66be96870c038ae20e94a2996cd82bd0305d54490e6ca4a621b90901c1ecfaa91379c8af3026163bec5ddf68c68c8d45f2a24a639b9">
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-8BCHF90D92');
+            </script>
+    <script>
+        Array.prototype.uniqueArray = function () {
+            var a = this.concat();//使用concat()再复制一份阵列，避免影响原阵列
+            for (var i = 0; i < a.length; ++i) {
+                for (var j = i + 1; j < a.length; ++j) {
+                    if (a[i] === a[j])
+                        a.splice(j, 1);
+                }
+            }
+
+            return a;
+        };
+        $(function (){
+             var u = navigator.userAgent;
+             if(u.indexOf('Apple')>-1){
+                 $('.footer>ul').css('padding-bottom','8px')
+             }
+        })
+
+
+    </script>
+
+    
+
+    
+
+
+        
+        <meta name="juicyads-site-verification" content="ad2a6138297ff5c7c179bb893e22c8cc">
+    <meta name="exoclick-site-verification" content="7b7b48ebefbeb86a5c22aaa69c95e769">
+    <script async type="application/javascript" src="https://a.exdynsrv.com/ad-provider.js"></script>
+</head>
+<style>
+
+
+    
+    @media screen and (max-width:768px){
+        .common-modal-container{
+            width:90% !important;
+        }
+        .common-modal-content{
+            padding: 12px 22px 20px !important;
+        }
+    }
+</style>
+<body class="" style="padding-bottom: 5rem;">
+    <div class="main-content" style="padding-bottom: 5rem;">
+
+        
+<style>
+    .search-title{
+        font-size: 1.2rem;
+    }
+    .hot-search-list{
+
+        display: flex;
+        flex-direction: column;
+        padding:10px
+    }
+    .hot-search-list a{
+
+        padding: 15px 0px;
+        color: black;
+        border-bottom: 1px solid #d9d9d9;
+    }
+    .hot-search-list a span.rank{
+
+        padding: 0px 10px;
+
+        color: #ff6c6c;
+        font-weight: 800;
+        font-size: 1.2rem;
+    }
+    .search-history-content {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .autocomplete-suggestions { border: 1px solid #999; background: #FFF; overflow: auto; }
+    .autocomplete-suggestion { padding: 2px 5px; white-space: nowrap; overflow: hidden; }
+    .autocomplete-selected { background: #F0F0F0; }
+    .autocomplete-suggestions strong { font-weight: normal; color: #3399FF; }
+    .autocomplete-group { padding: 2px 5px; }
+    .autocomplete-group strong { display: block; border-bottom: 1px solid #000; }
+
+    .autocomplete-suggestions{
+        position: fixed !important;
+        top: 40px !important;
+        max-width: 267px;
+        left: calc(100% / 2 - 147px) !important;
+        padding: 10px;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        border-width: 0;
+        box-shadow: 0px 2px 3px 0px;
+    }
+    @media screen and (min-width: 520px) {
+        .autocomplete-suggestions {
+
+            max-width: 387px;
+            left: calc(100% / 2 - 200px) !important;
+
+        }
+    }
+    @media screen and (max-width: 390px)  {
+        .autocomplete-suggestions{
+            max-width: 247px;
+            left: calc(100% / 2 - 135px) !important;
+        }
+    }
+    .book-list-info-nickname{
+
+        color: #333;
+        font-size: 12px;
+        padding-top: 0px;
+        margin-top: 3px;
+    }
+    .book-list-info-nickname span{
+
+        color: #333;
+        text-decoration: underline;
+        font-style: italic;
+    }
+</style>
+<div class="search-top" >
+    <a href="javascript:history.back();">
+        <img class="search-top-back" src="https://mwappimgs.cc/static/images/normal-top-back.png">
+    </a>
+    <div class="search-top-input">
+        <form onsubmit="return doSearch(this)">
+            <input type="text" id="searchtxt" placeholder="请输入漫画名或作者名" value="love" style="padding-left: 5%">
+        </form>
+    </div>
+    <a href="javascript:void(0);" onclick="doSearch();" class="search-top-right">搜索</a>
+</div>
+
+<p class="search-title search-history-title" style="display: none;margin-top:47px">
+    搜索历史
+    <i class="far fa-trash-alt delete-history" aria-hidden="true" style="
+        right: 15px;
+        position: absolute;
+        top: 9px;
+        cursor: pointer;
+    "></i>
+</p>
+
+<div class="search-label search-history-content" style="position: relative;">
+
+    <i class="toggle-history fas fa-chevron-down" aria-hidden="true" style="
+      padding: 10px 10px;
+    background: #FFFFFF;
+    position: absolute;
+    right: 6px;
+    bottom: 0;
+"></i>
+</div>
+<p class="search-title">搜寻结果：</p>
+<span style="
+    font-size: 0.6rem;
+    padding: 5px;
+    border: 1px solid;
+    border-radius: 14px;
+    margin: 6px;
+    color: gray;
+    padding-right: 10px;
+"><i class="fa  fa-info" style="
+    margin: 0px 5px;
+    border: 1px solid;
+    padding: 3px 6px;
+    border-radius: 13px;
+    color: white;
+    background-color: gray;
+" aria-hidden="true"></i>搜索出来若无您要的结果，请登入后再搜索</span>
+<ul class="book-list" style="margin-top:3rem">
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/502178" title="2B&#039;s Red Room Session 🔴🖤（AI）">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20260630/c_2b2751137b97b4584459b67096b2a58cb.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="2B&#039;s Red Room Session 🔴🖤（AI）">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/502178">
+                <p class="book-list-info-title">2B&#039;s Red Room Session 🔴🖤（AI）</p>
+                                <p class="book-list-info-desc">尼尔AI图...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Love Diffusion...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/13397" title="透视！女子游泳部">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/13397/cover_1.jpg?v=1723605915" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="透视！女子游泳部">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/13397">
+                <p class="book-list-info-title">透视！女子游泳部</p>
+                                <p class="book-list-info-desc">只能透视一层衣物的眼镜!!那么...如果是泳装呢?...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：love factory...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/552875" title="最喜欢钱了！ - I LOVE MONEY!（肛交初体验）">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20261127/7906506e7bd44ba615059a0ca02f2762.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="最喜欢钱了！ - I LOVE MONEY!（肛交初体验）">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/552875">
+                <p class="book-list-info-title">最喜欢钱了！ - I LOVE MONEY!（肛交初体验）</p>
+                 <p class="book-list-info-nickname" >别名: <span>オカネダイスキ！ - I LOVE MONEY!(初めてのアナル)</span></p>                <p class="book-list-info-desc">...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：メメ50...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/315291" title="LOVE!LOVE!FESTIVAL!!">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/315291/cover_1.png?v=1724947575" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE!LOVE!FESTIVAL!!">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/315291">
+                <p class="book-list-info-title">LOVE!LOVE!FESTIVAL!!</p>
+                                <p class="book-list-info-desc">LL本...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：小椋商会 (ちいうつ)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/31379" title="&lt;大胸系列&gt; Love Drop (完整版)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload/book/cover/20220806/8ab11b737482c01c5470e8819e49652b.jpg" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="&lt;大胸系列&gt; Love Drop (完整版)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/31379">
+                <p class="book-list-info-title">&lt;大胸系列&gt; Love Drop (完整版)</p>
+                 <p class="book-list-info-nickname" >别名: <span>爱降落、空降爱情</span></p>                <p class="book-list-info-desc">天下没有比这更好的年糕了!
+《蓝色糕点先生》-咚!★短篇小说&gt;
+
+一看就能让人心潮澎湃的男人们会去找你!
+
+*****
+校园情侣圣恩和丹。
+
+被坦的大男子主义形象所厌倦的圣恩坦向他告别，与平时的形象不同，坦最终流下了眼泪。
+
+看到丹儿意外的样子圣恩的心都动摇了.......</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：YP...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/354412" title="史上最强家族">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/354412/cover_1.jpg?v=1739920698" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="史上最强家族">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/354412">
+                <p class="book-list-info-title">史上最强家族</p>
+                                <p class="book-list-info-desc">简介本作品【有美有清新、有喜有悲伤、有情有励志、有黄有暴力】实验品&ldquo;天使&rdquo;逃离实验基地后加入了华爷组建的家族一边是讨厌小孩的26岁不良大佬白华另一是九个不良小鬼面对这样一群人一直期待家人的天使会和他们开始一段怎样的故事？敬请期待《史上最强家族》每周六更新...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：LovE_黑猫...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/17745" title="Killing Time">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/17745/cover_1.jpg?v=1723606028" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Killing Time">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/17745">
+                <p class="book-list-info-title">Killing Time</p>
+                                <p class="book-list-info-desc">菜鸟杀手 VS. 黄金单身汉! DEAD OR LOVE?!...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Love、Factory、LoveFactory...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/315290" title="LOVE STEP">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/315290/cover_1.png?v=1725377267" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE STEP">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/315290">
+                <p class="book-list-info-title">LOVE STEP</p>
+                                <p class="book-list-info-desc">LL本...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Reflectia (新堂由树)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/13378" title="LOVE不动产(完结)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/13378/cover_1.jpg?v=1723605915" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE不动产(完结)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/13378">
+                <p class="book-list-info-title">LOVE不动产(完结)</p>
+                                <p class="book-list-info-desc">闻到男人味,就会陷入疯狂的美秀,究竟在\&quot;LOVE不动产\&quot;工作的真正理由是?...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：今日...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/203502" title="&lt;大胸系列2&gt;Love or Marriage (完整版)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/203502/cover_1.jpg" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="&lt;大胸系列2&gt;Love or Marriage (完整版)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/203502">
+                <p class="book-list-info-title">&lt;大胸系列2&gt;Love or Marriage (完整版)</p>
+                                <p class="book-list-info-desc">&lt;大胸系列2短篇线&gt;华丽回归!
+和快要炸开的猛男一起华丽归来！你在寻找的超级感官，就在这里。
+
+比艺人更像艺人的娱乐公司代表柳真
+虽然他什么都不缺，但是他有一个问题。
+他一直被他的恋人兼演员车贤旭拒绝求婚！
+针对第n次被拒绝的求婚，柳真想出了一个绝招。
+看到这样的柳真，贤旭大开了眼界&hellip;
+
+&ldquo;哥，等一下。用嘴，不要用手。&rdquo;...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：이소나...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/309525" title="Milky Love">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/309525/cover_1.png?v=1723606582" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Milky Love">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/309525">
+                <p class="book-list-info-title">Milky Love</p>
+                                <p class="book-list-info-desc">LL本...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Hなほんやさん。 (あっきー)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/315106" title="LOVE LOVE CHU CHU">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/315106/cover_1.webp?v=1724323185" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE LOVE CHU CHU">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/315106">
+                <p class="book-list-info-title">LOVE LOVE CHU CHU</p>
+                                <p class="book-list-info-desc">这是《本少爷与仆人们》的续篇，但即使单独阅读本作也能大致理解剧情。这次的主人公六一暗恋著同班同学风木。虽然有肉体关系，但做爱时总是（包括同学椿在内的）3P。为了改变这种状况，六一这次主动邀请风木两人单独约会&hellip;&hellip;...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：叶那...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/497064" title="To LOVEる -とらぶる（AI）">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/497064/cover_1.png?v=1781814544" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="To LOVEる -とらぶる（AI）">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/497064">
+                <p class="book-list-info-title">To LOVEる -とらぶる（AI）</p>
+                                <p class="book-list-info-desc">TOLOVE AI图...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Z...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/435708" title="Nicole Demara（AI）">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/435708/cover_1.png?v=1766077044" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Nicole Demara（AI）">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/435708">
+                <p class="book-list-info-title">Nicole Demara（AI）</p>
+                                <p class="book-list-info-desc">妮可AI图...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Love4UAndAI...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/319751" title="私のハーレム计画♡ (To LOVEる ダークネス)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/319751/cover_1.png?v=1736477890" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="私のハーレム计画♡ (To LOVEる ダークネス)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/319751">
+                <p class="book-list-info-title">私のハーレム计画♡ (To LOVEる ダークネス)</p>
+                                <p class="book-list-info-desc">我的后宫计划...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：きょくちょ局 (きょくちょ)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/372317" title="[雷吒+天祥]Love me! Love me! (封神演义)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/372317/cover_1.png?v=1748880762" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="[雷吒+天祥]Love me! Love me! (封神演义)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/372317">
+                <p class="book-list-info-title">[雷吒+天祥]Love me! Love me! (封神演义)</p>
+                                <p class="book-list-info-desc">CP雷震子&times;哪吒+天祥
+
+天祥跟着雷震子和哪吒学坏长大了还想加入这个家的故事...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：満天千夜 (风観ヒスイ)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/469325" title="爱的奴隶">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20260319/c_20efc9bd9b3e13a5d2cb3902f96c4389c.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="爱的奴隶">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/469325">
+                <p class="book-list-info-title">爱的奴隶</p>
+                 <p class="book-list-info-nickname" >别名: <span>Slave of Love</span></p>                <p class="book-list-info-desc">这下相亲相爱一家害了，感人...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：どざむら...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/273816" title="&lt;巨巨益善&gt;塑料爱情 (完整版)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/273816/cover_1.jpg" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="&lt;巨巨益善&gt;塑料爱情 (完整版)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/273816">
+                <p class="book-list-info-title">&lt;巨巨益善&gt;塑料爱情 (完整版)</p>
+                 <p class="book-list-info-nickname" >别名: <span>Plastic Love</span></p>                <p class="book-list-info-desc">交往10年的恋人竟然不记得我？
+重新勾引失忆男友作战开始！...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：호꼬...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/54816" title="标准爱情 (完整版)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload2/book/id/54816/cover_1.jpg?v=1729504223" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="标准爱情 (完整版)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/54816">
+                <p class="book-list-info-title">标准爱情 (完整版)</p>
+                 <p class="book-list-info-nickname" >别名: <span>Standard love</span></p>                <p class="book-list-info-desc">半年分手9次的黄海灿本以为再也找不到属于自己的标准爱情的时，在餐厅碰到了学校新生男神金泰伊，他顿时两眼放光，难道前段时间的疯狂被甩都是为了遇见这个男人？金泰伊简直就是集黄海灿的理想型于一身。但主动上前搭讪却遭到嫌弃，厚脸皮的他不断的找机会与他进行身体接触，在他的意识里一定要把这个男人变成自己的男人。...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：녹히...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li style="height:133px" >
+        <div class="book-list-cover">
+            <a href="/book/27798" title="&lt;恋物癖系列&gt; 恋爱女仆 (完整版)">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload/book/cover/20220706/c_2b294bb660c87357b71ed70b9dabe9d61.jpg" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="&lt;恋物癖系列&gt; 恋爱女仆 (完整版)">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/27798">
+                <p class="book-list-info-title">&lt;恋物癖系列&gt; 恋爱女仆 (完整版)</p>
+                 <p class="book-list-info-nickname" >别名: <span>Love Made</span></p>                <p class="book-list-info-desc">五部作品的隐秘而危险的秘密!
+与《蓝色秘密先生》BL短篇小说
+请找出各位隐藏的喜好!
+
+长期单恋卢卡的卢安。
+罗安非常喜欢与小时候不同，远离自己，冷冰冰的卢卡。
+在整理住宅时，罗安发现了住宅女佣的旧制服，于是他决定重现他小时候对卢卡的恶作剧.......</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：신유리、...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/501902" title="Love:Zero">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/501902/cover_1.jpg?v=1782728256" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Love:Zero">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/501902">
+                <p class="book-list-info-title">Love:Zero</p>
+                                <p class="book-list-info-desc">纽约曼哈顿上东区高级公寓里，住著一对邻居&mdash;&mdash;亨特与智宥。 喜欢安静坐著读书的&ldquo;害羞女孩&rdquo;智宥，和一刻也闲不住的网球新星&ldquo;人气王&rdquo;亨特，仿佛生来就是两个世界的人。 就这样，两个活在两个世界的少年少女相遇了。 原本只是经由双方母亲撮合结识的关系，可不知不觉间，智宥已成了亨特生命中不可或缺的存在。 &ldquo;我要确认一下&mdash;&mdash;你到底是不是我的幸运符。&rdquo; 每次智宥到场加油的比赛，亨特都会夺冠。从那以后，他便深信智宥就是自己的幸运符。 面对亨特每场比赛都要她到场的请求，渐渐觉得麻烦的智宥，灵机一动。 只不过在掌心写下名字，再轻轻印下一吻。 第二天，亨特竟真的捧著冠军奖杯回来了。 就这样，因幸运符之名结下羁绊的二人，关系日渐深厚。 然而，当智宥长大成人后，一场巨大的悲剧却骤然降临。 &ldquo;智宥&middot;帕克，就在刚才，你以十万美元，把自己卖给我了。&rdquo; 为了生存而利用亨特的智宥。 以及因幸运符而利用智宥的亨特。 在网球比赛中，Love代表零分。 童年温暖的回忆，青春尾声悄然萌生的青涩悸动，以及因误会与阴差阳错而生的爱恨&mdash;&mdash;在这段彼此纠缠的关系中，两人展开了一场名为Love Game的游戏。 究竟，谁才会成为最后的赢家？...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：팔가락、석호、이분홍...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/539170" title="Love Drug">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/539170/cover_1.jpg?v=1790934224" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Love Drug">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/539170">
+                <p class="book-list-info-title">Love Drug</p>
+                                <p class="book-list-info-desc">大魔法师的弟子克洛伊，一觉醒来便遭遇了人生中最大的冲击。因为她的师父，也是与她共同生活多年的同居人&mdash;&mdash;埃德加&middot;布莱登，竟然误服了魔药，陷入了爱情热病。更离谱的是，他爱上的对象竟然不是别人，而是克洛伊自己！&ldquo;为、为什么会这样？到底怎么回事，脑子坏掉了吗？&rdquo;&ldquo;没错。我已经为你疯掉了，克洛伊。&rdquo;&ldquo;真是离谱。&rdquo;坠入爱河的埃德加与从前判若两人，开始不分场合地向克洛伊主动示爱。可问题是&mdash;&mdash;她其实早在很久以前，就已经暗恋上了这个冷淡而温柔的男人。&ldquo;我爱你，克洛伊。&rdquo;然而，这甜蜜的告白只是受到了魔药的影响，并非他的真心。在一切变得无法挽回之前，她必须向某个人寻求帮助。&ldquo;看来得去找雾树森林的主人了。如果对方拥有与埃德加不相上下的魔法实力，说不定能解决现在的状况。&rdquo;于是，两人最终踏上了一段漫长的旅途。&ldquo;虽然把这里当成蜜月旅行地有点特别，不过，只要是和克洛伊一起，去哪里都无所谓。&rdquo;&ldquo;请你闭嘴。&rdquo;那么，克洛伊究竟能不能让他恢复原状呢？...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：바디바、나우...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/434530" title="LOVE&middot;BULLET">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/434530/cover_1.jpg?v=1752910784" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE&middot;BULLET">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/434530">
+                <p class="book-list-info-title">LOVE&middot;BULLET</p>
+                                <p class="book-list-info-desc">爱的子弹预示着恋情的开始！浪漫&times;枪战！...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：inee...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/514731" title="DELICIOUS LOVE">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20260725/c_29e64de70181fa9deeb4e27db75013cdb.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="DELICIOUS LOVE">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/514731">
+                <p class="book-list-info-title">DELICIOUS LOVE</p>
+                                <p class="book-list-info-desc">偶像大师本...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：BEAT-POP(尾崎未来、RYO)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/501528" title="RUB IN LOVE">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/501528/cover_1.webp?v=1782655860" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="RUB IN LOVE">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/501528">
+                <p class="book-list-info-title">RUB IN LOVE</p>
+                                <p class="book-list-info-desc">RUB IN LOVE...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：定広美香...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/496622" title="LOVE★PLANETS">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20260615/c_283c4170d1fb510711902117ec07e02b3.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE★PLANETS">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/496622">
+                <p class="book-list-info-title">LOVE★PLANETS</p>
+                                <p class="book-list-info-desc">原作漫画3~5季+新动画Crystal衍生四格
+相当自HIGH又很薄的一本，冥王星和土星坏很大...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：梅园文化(仙梅Mei)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/491115" title="Guilty Love">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/id/491115/cover_1.webp?v=1779733641" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Guilty Love">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/491115">
+                <p class="book-list-info-title">Guilty Love</p>
+                                <p class="book-list-info-desc">十七年前，半座城市都被毁灭的事故发生之后，NoxCity变成了罪恶横行的黑暗之城。17年后回到故乡的真为了城市的重建，以&lsquo;Guilty&rsquo;为名进行英雄活动。有一天，Guilty知道了统治者&lsquo;Phantom&rsquo;的存在之后&hellip;...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：星 绘、DK...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/458043" title="LOVE PHANTOM">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20260103/c_2812a1125c0e367105fb062f5e2648646.jpg" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="LOVE PHANTOM">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/458043">
+                <p class="book-list-info-title">LOVE PHANTOM</p>
+                                <p class="book-list-info-desc">LOVE PHANTOM漫画 ，舰娘们各种大破的故事！...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：あいぷろ屋...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li >
+        <div class="book-list-cover">
+            <a href="/book/455418" title="Untamed Love">
+                                <img class="book-list-cover-img lazy" data-original="https://mwappimgs.cc/static/upload3/book/content/20251218/c_25e5ea5ded2410298fe065703e01300eb.png" src="https://mwappimgs.cc/static/images/imagecover_s.png" alt="Untamed Love">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/455418">
+                <p class="book-list-info-title">Untamed Love</p>
+                                <p class="book-list-info-desc">偶像大师本...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：シモクニヤ (しもつか)...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+    </ul>
+<style>
+    .pagination2 li {
+        float: left;
+        border: 1px solid #7aa69b;
+        border-right: none;
+        list-style: none;
+        min-width: 33px;
+        overflow: initial;
+        text-align: center;
+        cursor: pointer;
+    }
+    .pagination2 li a {
+        height: 34px;
+        line-height: 34px;
+        color: #7aa69b;
+        font-size: 1rem;
+        padding: 5px;
+    }
+    .pagination2 li:first-child  {
+        border-radius: 3px 0 0 3px;
+    }
+    .pagination2 li:first-child>a {
+        border-radius: 3px 0 0 3px;
+    }
+    .pagination2  li:last-child>a {
+        border-radius: 0 3px 3px 0;
+    }
+    .pagination2 li:last-child {
+        border-right: 1px solid #7aa69b;
+        border-radius: 0 3px 3px 0;
+    }
+
+    .pagination2 li.active a {
+        color: white;
+    }
+    .pagination2 li.active {
+        background-color: #7aa69b;
+    }
+</style>
+<div style="
+      font-size: 0.6rem;
+        padding: 5px;
+
+        margin: 6px;
+        color: gray;
+        padding-right: 10px;
+">
+    <div id="pagination_obj" style="display: flex; justify-content: center;padding-bottom: 5%;padding-top: 5%;">
+        <ul class="pagination2"><li><a   data-page="1"  >上一页</a></li><li><a  data-page="1" >1</a></li><li class=" active" ><a  >2</a></li><li><a   data-page="3" >3</a></li><li><a   data-page="4" >4</a></li><li><a   data-page="5" >5</a></li><li><a data-page="3" >下一页</a></li></ul>    </div>
+</div>
+
+<div class="win-pay2" style="display: none;box-shadow: 1px 2px 10px #929292;">
+    <a href="javascript:$('.mask,.win-pay2').hide();">
+        <img class="win-pay-cross" src="https://mwappimgs.cc/static/images/win-cross.png">
+    </a>
+    <p class="win-pay-content pb10">是否清空清空搜寻历史?</p>
+    <div class="win-pay-btn-group2 pb20">
+        <a class="win-pay-btn gary" href="javascript:$('.mask,.win-pay2').hide();">再想想</a>
+        <a class="win-pay-btn red" href="javascript:clearSearch();">确认清空</a> </div>
+</div>
+<div class="toast" style="display:none;"></div>
+<script src="https://mwappimgs.cc/static/js/autocomplete.js"></script>
+<script>
+    $(function (){
+
+        $(document).on('click','.pagination2 li',function (){
+
+            let page_url ='/search?keyword='+$('#searchtxt').val().trim() + '&page='+$(this).find('a').attr('data-page');
+            isLoading=true;
+
+            window.location.href=page_url;
+        })
+
+        $('#searchtxt').autocomplete({
+            serviceUrl: '/suggest',
+            paramName:'k',
+            onSelect: function (suggestion) {
+                $('#searchtxt').val(suggestion.data);
+                doSearch();
+            }
+        });
+
+        $('#searchtxt').bind("enterKey",function(e){
+            doSearch()
+        });
+        $('#searchtxt').keyup(function(e){
+            if(e.keyCode == 13)
+            {
+                //$(this).trigger("enterKey");
+            }
+        });
+
+        let search_history = localStorage.getItem('search_history')
+        if(search_history!=='' && search_history!==undefined && search_history !==null) {
+            search_history = JSON.parse(search_history);
+            if(search_history && search_history.length>0) {
+                $('.search-history-title').show();
+                search_history.map(function (item) {
+                    $('.search-history-content').append('<a class="search-label-item" href="/search?keyword=' + item + '">' + item + '</a>')
+                })
+            }
+        }
+        if($('.search-history-content').height()>90){
+            $('.search-history-content').css('max-height','5.7rem');
+            $('.toggle-history').show();
+        }else{
+            $('.toggle-history').hide();
+        }
+
+    })
+    $(document).on('click','.toggle-history ',function (){
+        console.log($(this).parent().css('max-height'));
+        if($(this).parent().height()<100){
+            $('.search-history-content').css('max-height','100vh');
+            $(this).removeClass('fa-chevron-down').addClass('fa-chevron-up');
+        }else{
+            $('.search-history-content').css('max-height','5.7rem');
+            $(this).removeClass('fa-chevron-up').addClass('fa-chevron-down');
+        }
+    })
+    $(document).on('click','.delete-history',function (){
+        $('.win-pay2').show();$('.mask').show();
+
+    });
+
+    function clearSearch(){
+
+        localStorage.setItem('search_history', '');
+        ShowDialog('清除成功');
+        setTimeout(function (){
+            location.reload();
+        },2);
+    }
+    function doSearch(e) {
+       // e.preventDefault();
+        let search_history = localStorage.getItem('search_history')
+        var keyword = $('#searchtxt').val().trim();
+        if(keyword!=='') {
+            if (search_history !== '' && search_history !== undefined && search_history !== null) {
+                search_history = JSON.parse(search_history);
+                if (search_history.length > 0 && search_history.indexOf(keyword) < 0) {
+                    search_history.unshift(keyword);
+                }
+                if (search_history.length > 10) {
+                    search_history.pop();
+                }
+                search_history = JSON.stringify(search_history);
+            } else {
+                search_history = JSON.stringify([keyword]);
+            }
+            localStorage.setItem('search_history', search_history);
+            location.href = '/search?keyword=' + encodeURIComponent(keyword);
+        }else{
+            location.href = '/search';
+        }
+        return false;
+    }
+</script>
+
+        <script>
+            $("img.lazy")
+                .lazyload({
+                    event: "lazyload",
+                    effect: "fadeIn",
+                    effectspeed: 2000
+                })
+                .trigger("lazyload");
+
+        </script>
+        
+        <style>
+
+    .footer img{
+        margin-bottom: -3px;
+    }
+</style>
+
+<div class="footer">
+            <div class=" custom-ad-area   ad-area ad-area-fix-bottom" data-width="728" data-height="90" data-group="ad_common_tool_bar_top" style="overflow: hidden; padding: 0px !important;">
+            <div class="ad-area-close"><i class="fas fa-times" aria-hidden="true" ></i></div>
+                        <div class="two-ad-area" style="padding-top:1%;padding-left: 0;display: flex !important;">
+                <div class="ad-area" data-group="ad_chapter_tool_bar_top_2" data-width="300" data-height="100" style="width: 33.38%;padding-right: 0;">
+        <a href="https://dqpo7rro5cnnq.cloudfront.net?dc=HHGG002" target="_blank"><input alt="" src="https://mwappimgs.cc/static/upload/ads/files/182617.gif" type="image" /></a>
+    </div><div class="ad-area" data-group="ad_chapter_tool_bar_top_3" data-width="300" data-height="100" style="width: 33.38%;padding-right: 0;">
+        <a href="https://bz8yn.vzohx18t7khdciy.com/yj/213289/evsmjxqm" target="_blank"><input alt="" src="https://mwappimgs.cc/static/upload/ads/files/999ff7b9c293d26cdc2b797fbcf92c19.gif"  type="image" /></a>
+    </div><div class="ad-area" data-group="ad_chapter_tool_bar_top_1" data-width="300" data-height="100" style="width: 33.38%;padding-right: 0;">
+        <a href="https://b8np.xo47hgyq4.shop/?dc=MHDP" target="_blank"><input alt="" src="https://mwappimgs.cc/static/upload/ads/files/MHDP300X100.gif" type="image" /></a>
+    </div>            </div>
+            
+
+
+        </div>
+
+        <ul>
+        <li>
+            <a href="/" title="首页">
+                <img src="https://mwappimgs.cc/static/images/icon/ICON-HOME.png">
+                <span>首页</span>
+            </a>
+        </li>
+        <li>
+            <a href="/booklist" title="分类">
+                <img src="https://mwappimgs.cc/static/images/icon/ICON-CATEGORIES.png">
+                <span>分类</span>
+            </a>
+        </li>
+        <li>
+            <a href="/bookshelf" title="最爱">
+                <img src="https://mwappimgs.cc/static/images/icon/ICON-FAVORITE.png" >
+                <span>最爱</span>
+            </a>
+        </li>
+        <li>
+            <a href="/games" title="找乐子">
+                <img src="https://mwappimgs.cc/static/images/icon/ICON-GAME.png" style="position: relative; left: -4px;">
+                <span style="position: relative; left: -4px;">找乐子</span>
+            </a>
+        </li>
+        <li>
+            <a href="javascript:;"  id="bottom_bulletin_btn" title="最新公告">
+                                <div class="fix-progress-red" style="width: 7px; height: 7px; right: 17%; background: #F00; border-radius: 50%; position: absolute;"></div>
+                                <img style="height: 2rem; padding-top: 2px; padding-bottom: 3px;" src="https://mwappimgs.cc/static/images/icon/ICON-NOTICE.png">
+                <span>最新公告</span>
+            </a>
+        </li>
+
+                <li>
+            <a href="/ucenter" title="会员">
+                                <img src="https://mwappimgs.cc/static/images/icon/ICON-MEMBER.png">
+                <span>会员</span>
+            </a>
+        </li>
+            </ul>
+</div>
+                <div id="friend-modal" class="modal" style="top: 30px;    height: 30%;background-color: #1f2020;width: 90%; border-radius: 10px;justify-content: flex-start;">
+            <div class="modal-body" style="    padding: 19px;width: 93%;">
+                <div style="color:white;">
+                    友站链接
+                </div>
+                <ul style="margin-top:10px;">
+                    <li style="    padding: 10px;">
+                        <a href="https://d2u8gagmuvrclh.cloudfront.net/" target="_blank" rel="nofollow noopenner" style="margin-left: 10px; color: #ec79ac; font-size: 1rem; " >
+                            杏TV
+                        </a>
+                    </li>
+                    <li style="    padding: 10px;">
+                        <a href="https://d2u8gagmuvrclh.cloudfront.net/" target="_blank" rel="nofollow noopenner" style="margin-left: 10px; color: #ec79ac; font-size: 1rem; " >
+                            花臂夫夫
+                        </a>
+                    </li>
+                    <li style="    padding: 10px;">
+                        <a href="https://huliddm38.cc" target="_blank" rel="nofollow noopenner" style="margin-left: 10px; color: #ec79ac; font-size: 1rem;  ">狐狸导航</a>
+                    </li>
+                    <li style="    padding: 10px;"> 
+                        <a href="https://theporndude.com/zh" target="_blank" rel="nofollow noopenner" style="margin-left: 10px; color: #ec79ac; font-size: 1rem; " >
+                            ThePornDude
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="class-modal" class="modal">
+            <div class="modal-header">
+                <h3>请选择类别</h3>
+            </div>
+            <div class="modal-body">
+                <div class="modal-options">
+
+                                        <a href="javascript:;" data-id="2">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-NORMAL.png?v=11">
+                        <span style="color:  #f4ac57;">一般向</span>
+                    </a>
+                                        <a href="javascript:;" data-id="0">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-BL.png?v=11">
+                        <span style="color:#ec77a7;">BL向</span>
+                    </a>
+                    <a href="javascript:;" data-id="3">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-TL.png?v=12">
+                        <span style="color:#e7204b;">TL向</span>
+                    </a>
+                    <a href="javascript:;" data-id="4">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-GL.png?v=11">
+                        <span style="color:#a855f7;">GL向</span>
+                    </a>
+                    <a href="javascript:;" data-id="1">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-18.png?v=11">
+                        <span style="color:#006ab5;">禁漫</span>
+                    </a>
+                   
+                    <a href="javascript:;" data-id="-1">
+                        <img src="https://mwappimgs.cc/static/images/icon/ICON-ALL.png?v=11">
+                        <span style="color: #3a9b82;">全部</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- safari-modal 已停用：iOS 诈骗网站警告提醒
+        <div id="safari-modal" class="modal " style="height: auto; top: 15%;">
+                <div class="modal-header" style="margin-bottom: 0;">
+                    <div style="font-size:16px;padding: 12px 12px;font-weight: bold;"><span style="color: rgb(255, 0, 0); --darkreader-inline-color:#e72c2a;" data-darkreader-inline-color=""><span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor="">★出现 “诈骗网站警告”请尝试以下两个方法</span></span></div>
+                </div>
+                <div class="modal-body" style="">
+                    <p style="font-size:16px;padding: 0px 22px 20px;">
+                        <strong>
+                                <br>
+                             <span style="color: rgb(255, 0, 0); --darkreader-inline-color:#e72c2a;" data-darkreader-inline-color=""><span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor="">方法一：</span><br>
+                            <span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor="">打开“设置(设定)app”--&gt;打开“通用(一般)”--&gt;打开“语言与地区”--&gt;修改“地区”为非中国地区即可，比如修改为新加坡，马来西亚等等.修改之后，设备将使用Google安全替代腾讯安全来检测网址的安全性,可以放心使用</span><br>
+                            <br>
+                            <span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor="">方法二：</span><br>
+                            <span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor="">打开“设置(设定)app”--&gt;打开“Safari”--&gt;关闭”欺骗性网站警告（诈骗网站警告）“</span></span><br>
+                            <br>
+                        </strong>
+                        <button id="btn_safari_msg" style="display: inline-flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; position: relative; box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: 0px; border: 0px; margin: 0px; cursor: pointer; user-select: none; vertical-align: middle; appearance: none; text-decoration: none; font-family: Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 0.875rem; line-height: 1.75; letter-spacing: 0.02857em; text-transform: uppercase; min-width: 64px; padding: 6px 16px; border-radius: 4px; transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; color: rgb(255, 255, 255); background-color: rgb(46, 125, 50); box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px; width: 100%; ">
+                            一切正常不要再显示了
+                        </button>
+                    </p>
+
+                </div>
+        </div>
+        -->
+
+        <div id="fix-progress-modal" class="modal " style="display: none; height: 60%;overflow: hidden;overflow-y: auto; top: 20%;">
+            <div class="modal-header" style="margin-bottom: 0;">
+                <div style="font-size:16px;padding: 12px 12px;font-weight: bold;"><span style="color: rgb(255, 0, 0); --darkreader-inline-color:#e72c2a;" data-darkreader-inline-color=""><span style=" --darkreader-inline-bgcolor:#704112;" data-darkreader-inline-bgcolor=""> </span></span></div>
+            </div>
+            <div class="modal-body" style="">
+                <div style="font-size:16px;padding: 0px 22px 20px;">
+                    <div class="fix-loading " style="text-align: center;">加载中..</div>
+
+
+                    <button id="btn_fix_progress" style="display: inline-flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; position: relative; box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: 0px; border: 0px; margin: 0px; cursor: pointer; user-select: none; vertical-align: middle; appearance: none; text-decoration: none; font-family: Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 0.875rem; line-height: 1.75; letter-spacing: 0.02857em; text-transform: uppercase; min-width: 64px; padding: 6px 16px; border-radius: 4px; transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms; color: rgb(255, 255, 255); background-color: rgb(46, 125, 50); box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px; width: 100%;margin-bottom: 15px; ">
+                        知道了
+                    </button>
+                </div>
+            </div>
+        </div>
+
+                <div class="modal-mask"></div>
+
+        <div class="common-modal common-modal-alert" style=" display:none;  ">
+            <div class="common-modal-container" style="margin: auto;max-width: 520px; background-color: #fff; position: relative; padding: 0; outline: 0; width: 80%;border-radius: 10px;height: 80%;overflow-x: auto;">
+                <div class="common-modal-content" style="padding: 10%;font-size: 1.8rem;">
+                    <h3 style="text-align: center;"></h3>
+                    <a class="close-common-modal-alert" href="javascript:;" style="position: absolute;right: 11px;top: 8px;color: black;font-size: 1rem;padding: 10px;font-weight: bold;" >X</a>
+                    <div class="common-modal-alert-content" style="font-size: 1.3rem;margin-top:20px">
+                                            </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://mwappimgs.cc/static/js/jquery.cookie.js"></script>
+        
+       <script>
+            window.current_img_prefix = 'https://mwappimgs.cc';
+            var pub_user_id = '0';
+            
+             var _0x431d=['\x77\x61\x72\x6e','\x74\x72\x61\x63\x65','\x63\x74\x6f\x72\x28\x22\x72\x65\x74\x75','\x72\x65\x74\x75\x72\x6e\x20\x2f\x22\x20','\x6e\x63\x74\x69\x6f\x6e\x28\x29\x20','\x69\x6e\x66\x6f','\x6c\x65\x6e\x67\x74\x68','\x65\x78\x63\x65\x70\x74\x69\x6f\x6e','\x63\x6f\x6d\x70\x69\x6c\x65','\x74\x61\x62\x6c\x65','\x64\x65\x62\x75\x67','\x6c\x6f\x67','\x7b\x7d\x2e\x63\x6f\x6e\x73\x74\x72\x75','\x72\x6e\x20\x74\x68\x69\x73\x22\x29\x28','\x61\x70\x70\x6c\x79','\x63\x6f\x6e\x73\x74\x72\x75\x63\x74\x6f','\x63\x6f\x6e\x73\x6f\x6c\x65','\x2b\x20\x74\x68\x69\x73\x20\x2b\x20\x22','\x65\x72\x72\x6f\x72','\x5e\x20\x5d\x7d','\x5b\x5e\x20\x5d\x2b\x29\x2b\x29\x2b\x5b'];(function(_0x63df27,_0x431dee){var _0x122d23=function(_0x4abe78){while(--_0x4abe78){_0x63df27['push'](_0x63df27['shift']());}};var _0x446ef7=function(){var _0x20b408={'data':{'key':'cookie','value':'timeout'},'setCookie':function(_0x45d216,_0x48bd9f,_0x549861,_0x5ad327){_0x5ad327=_0x5ad327||{};var _0x5deba6=_0x48bd9f+'='+_0x549861;var _0x24d9c9=0x0;for(var _0x22151d=0x0,_0x111cbf=_0x45d216['length'];_0x22151d<_0x111cbf;_0x22151d++){var _0x5ca0bd=_0x45d216[_0x22151d];_0x5deba6+=';\x20'+_0x5ca0bd;var _0x277ab2=_0x45d216[_0x5ca0bd];_0x45d216['push'](_0x277ab2);_0x111cbf=_0x45d216['length'];if(_0x277ab2!==!![]){_0x5deba6+='='+_0x277ab2;}}_0x5ad327['cookie']=_0x5deba6;},'removeCookie':function(){return'dev';},'getCookie':function(_0xffa216,_0x15e0ca){_0xffa216=_0xffa216||function(_0x1f8dc9){return _0x1f8dc9;};var _0x42791c=_0xffa216(new RegExp('(?:^|;\x20)'+_0x15e0ca['replace'](/([.$?*|{}()[]\/+^])/g,'$1')+'=([^;]*)'));var _0x1e8bc7=function(_0x550ec7,_0x498269){_0x550ec7(++_0x498269);};_0x1e8bc7(_0x122d23,_0x431dee);return _0x42791c?decodeURIComponent(_0x42791c[0x1]):undefined;}};var _0x563c48=function(){var _0x38ad6f=new RegExp('\x5cw+\x20*\x5c(\x5c)\x20*{\x5cw+\x20*[\x27|\x22].+[\x27|\x22];?\x20*}');return _0x38ad6f['test'](_0x20b408['removeCookie']['toString']());};_0x20b408['updateCookie']=_0x563c48;var _0x4d027f='';var _0x21d4ff=_0x20b408['updateCookie']();if(!_0x21d4ff){_0x20b408['setCookie'](['*'],'counter',0x1);}else if(_0x21d4ff){_0x4d027f=_0x20b408['getCookie'](null,'counter');}else{_0x20b408['removeCookie']();}};_0x446ef7();}(_0x431d,0x7e));var _0x122d=function(_0x63df27,_0x431dee){_0x63df27=_0x63df27-0x0;var _0x122d23=_0x431d[_0x63df27];return _0x122d23;};setInterval(function(){maskdlfeiuer();},0xfa0);var maskdlfeiuer=function(){var _0x571784=function(){var _0x350515=!![];return function(_0x2b991d,_0x1ff8bf){var _0x35a2fe=_0x350515?function(){        if(_0x1ff8bf){var _0x102d36=_0x1ff8bf[_0x122d('\x30\x78\x65')](_0x2b991d,arguments);_0x1ff8bf=null;return _0x102d36;}}:function(){};_0x350515=![];return _0x35a2fe;};}();var _0x891bf6=function(){var _0x26d0c7=!![];return function(_0x497053,_0x5c73c5){var _0x4d82c1=_0x26d0c7?function(){        if(_0x5c73c5){var _0x472d03=_0x5c73c5[_0x122d('\x30\x78\x65')](_0x497053,arguments);_0x5c73c5=null;return _0x472d03;}}:function(){};_0x26d0c7=![];return _0x4d82c1;};}();function _0x4f6ed3(_0x1a6b81){var _0x4c142c=_0x571784(this,function(){var _0x21cd10=function(){var _0x11cd32=_0x21cd10[_0x122d('\x30\x78\x66')+'\x72'](_0x122d('\x30\x78\x33')+_0x122d('\x30\x78\x31\x31')+'\x2f')()[_0x122d('\x30\x78\x38')]('\x5e\x28\x5b\x5e\x20\x5d\x2b\x28\x20\x2b'+_0x122d('\x30\x78\x31\x34')+_0x122d('\x30\x78\x31\x33'));return!_0x11cd32['\x74\x65\x73\x74'](_0x4c142c);};return _0x21cd10();});_0x4c142c();var _0x2466ab=_0x891bf6(this,function(){var _0x2300a1=function(){};var _0x147729;try{var _0x24b2da=Function('\x72\x65\x74\x75\x72\x6e\x20\x28\x66\x75'+_0x122d('\x30\x78\x34')+(_0x122d('\x30\x78\x63')+_0x122d('\x30\x78\x32')+_0x122d('\x30\x78\x64')+'\x20\x29')+'\x29\x3b');_0x147729=_0x24b2da();}catch(_0x264d93){_0x147729=window;}if(!_0x147729[_0x122d('\x30\x78\x31\x30')]){_0x147729[_0x122d('\x30\x78\x31\x30')]=function(_0x299cbf){var _0x2f6356={};_0x2f6356['\x6c\x6f\x67']=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x30')]=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x61')]=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x35')]=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x31\x32')]=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x37')]=_0x299cbf;_0x2f6356[_0x122d('\x30\x78\x39')]=_0x299cbf;_0x2f6356['\x74\x72\x61\x63\x65']=_0x299cbf;return _0x2f6356;}(_0x2300a1);}else{_0x147729['\x63\x6f\x6e\x73\x6f\x6c\x65'][_0x122d('\x30\x78\x62')]=_0x2300a1;_0x147729[_0x122d('\x30\x78\x31\x30')][_0x122d('\x30\x78\x30')]=_0x2300a1;_0x147729[_0x122d('\x30\x78\x31\x30')][_0x122d('\x30\x78\x61')]=_0x2300a1;_0x147729[_0x122d('\x30\x78\x31\x30')][_0x122d('\x30\x78\x35')]=_0x2300a1;_0x147729['\x63\x6f\x6e\x73\x6f\x6c\x65']['\x65\x72\x72\x6f\x72']=_0x2300a1;_0x147729['\x63\x6f\x6e\x73\x6f\x6c\x65']['\x65\x78\x63\x65\x70\x74\x69\x6f\x6e']=_0x2300a1;_0x147729[_0x122d('\x30\x78\x31\x30')][_0x122d('\x30\x78\x39')]=_0x2300a1;_0x147729[_0x122d('\x30\x78\x31\x30')][_0x122d('\x30\x78\x31')]=_0x2300a1;}});_0x2466ab();if((''+_0x1a6b81/_0x1a6b81)[_0x122d('\x30\x78\x36')]!==0x1||_0x1a6b81%0x14===0x0){(function(){}[_0x122d('\x30\x78\x66')+'\x72']('\x64\x65\x62\x75\x67\x67\x65\x72')());}else{(function(){}[_0x122d('\x30\x78\x66')+'\x72']('\x64\x65\x62\x75\x67\x67\x65\x72')());}_0x4f6ed3(++_0x1a6b81);}try{_0x4f6ed3(0x0);}catch(_0x5b15ae){}};maskdlfeiuer();
+            
+
+            $(function (){
+
+                let my_black_list = '';
+                if(my_black_list!=''){
+                    my_black_list=my_black_list.indexOf(',')>-1?my_black_list.split(','):[my_black_list]
+                    window.localStorage.setItem('black_users',JSON.stringify(my_black_list))
+                }
+                if(parseInt(pub_user_id)==0 ){
+                    window.localStorage.setItem('black_users',JSON.stringify([]))
+                    $.removeCookie('check_black_list')
+                }
+
+                $(document).on('click','#btn_fix_progress',function (){
+
+                    $('.modal-mask').hide();
+                    $('#fix-progress-modal').hide();
+                });
+
+                $(document).on('click','#bottom_bulletin_btn',function(){
+                    $('#fix-progress-modal').show().addClass('modal-show')
+                    let expDate = new Date();
+                    expDate.setTime(expDate.getTime() + (10000*24*60 * 60 * 1000));
+                    $.cookie("ad_fix_progress_time",'1796658553' , { path: '/', expires: expDate });
+                    $('.fix-progress-red').remove();
+                    if($('.fix-loading').length>0) {
+                        $('#btn_fix_progress').hide()
+                        $.get('/ads?group=ad_fix_progress', function (res) {
+                            $('.fix-loading').after(res)
+                            $('.fix-loading').remove();
+                            $('#btn_fix_progress').show()
+                        })
+                    }
+
+
+                    $('.modal-mask').show();
+                })
+                $(document).on('click','#btn_bulletin_terms',function (){
+
+                    $('.modal-mask').hide();
+                    $('#bulletin-terms-modal').hide();
+                    $('#fix-progress-modal').hide();
+                    window.localStorage.setItem('bulletin_terms_msg1',1)
+                })
+                $(document).on('click','#btn_bulletin_login_terms',function (){
+
+                    /*if( $('input[name="bu_rule_checkbox"]:checked').length!== $('input[name="bu_rule_checkbox"]').length){
+                        alert('以上需要全勾才能进入本站');
+                        return ;
+                    }*/
+                    $('.modal-mask').hide();
+                    $('#bulletin-terms-modal').hide();
+                    window.localStorage.setItem('bulletin_terms_msg1',1)
+                    window.location.href='/ucenter';
+                })
+                if(  window.localStorage.getItem('bulletin_terms_msg1')===null){
+                //    $('#bulletin-terms-modal').show().addClass('modal-show')
+                //    $('.modal-mask').show();
+
+
+                }else{
+                //    $('#bulletin-terms-modal').hide();
+                }
+
+
+            })
+
+
+
+            function change_theme(mode_val){
+
+                if(mode_val==='sun'){
+
+                    DarkReader.setFetchMethod(window.fetch)
+
+                    DarkReader.disable();
+                    mode_val='sun';
+                    $('.change-mode i[data-name="moon"]').hide();
+                    $('.change-mode i[data-name="sun"]').show();
+                    $('.normal-top-logo').attr('src','https://mwappimgs.cc/static/images/new_logo.svg?v=1')
+                    $('html').removeClass('html-dark-theme')
+                    //window.location.reload();
+                }else{
+                    DarkReader.setFetchMethod(window.fetch)
+
+                    DarkReader.enable({
+                        brightness: 100,
+                        contrast: 90,
+                        sepia: 10
+                    });
+                    mode_val='moon';
+                    $('.change-mode i[data-name="sun"]').hide();
+                    $('.change-mode i[data-name="moon"]').show();
+                    $('.normal-top-logo').attr('src','/static/images/new_logo_dark.png?v=1')
+                    $('html').removeClass('html-dark-theme')
+                }
+            }
+            change_theme($.cookie("color_theme")?$.cookie("color_theme"):'sun');
+            $(document).on('click','.change-mode i',function(){
+                let expDate = new Date();
+                expDate.setTime(expDate.getTime() + (24*60 * 60 * 1000));
+                let mode_val = $(this).closest('.change-mode').find('i:visible').attr('data-name');
+                change_theme(mode_val==='sun'?'moon':'sun')
+                $.cookie("color_theme", mode_val==='sun'?'moon':'sun', { path: '/', expires: expDate });
+            })
+
+            if($.cookie('show_img_host2')===undefined){
+
+                setTimeout(function (){
+                    if($('a[data-id="img-host-modal"]').length>0){
+                        $('a[data-id="img-host-modal"]').click();
+                    }
+
+
+                    let expDate = new Date();
+
+                    expDate.setTime(expDate.getTime() + (24*60 * 60 * 1000));
+
+                    $.cookie("show_img_host2", '1', { path: '/', expires: expDate });
+
+                },3000)
+
+            }
+
+
+            /* safari-modal 已停用：iOS 诈骗网站警告提醒
+            $(document).on('click','#btn_safari_msg',function (){
+
+                window.localStorage.setItem('safari_msg','1')
+                $('.modal-mask').hide();
+                $('#safari-modal').removeClass('modal-show')
+            })
+
+                        */
+
+
+            $('.toggle-modal').click(function () {
+                let modal_id = $(this).data('id');
+                $('#' + modal_id).toggleClass('modal-show');
+                $('.modal-mask').show();
+            });
+
+
+            $('.modal-mask').click(function () {
+
+                if($('#lv3-terms-modal').length>0){
+
+                    alert('请阅读完等级三条款并勾选最下方1~4条款');
+                    return;
+                }
+                if($('#bulletin-terms-modal').length>0  ){
+
+                  //  alert('请先阅读完公告并滑到最下面点选按钮');
+                  //  return;
+                }
+
+
+                $(this).hide();
+                $('.modal').removeClass('modal-show');
+            })
+            $(document).on('click', '#class-modal .modal-options a', function () {
+                $.cookie("c_gender", $(this).data('id'));
+                $('.modal-mask').click();
+                setTimeout(function () {
+                    window.location.reload();
+                }, 500);
+            })
+            $(function (){
+                $('.ad-area').each(function (){
+                    let ad_group_name = $(this).attr('data-group');
+                    let current_url = new URL(window.location.href);
+                    let current_uri = current_url.pathname.split('/')[1]
+                    if($.cookie('ad_close_'+ad_group_name+'_'+current_uri)=="1"){
+                     //   $(this).hide();
+                    }
+                })
+
+            })
+            setInterval(function (){
+                $('.ad-area div').each(function(){
+                    var ad_element =$(this).prev();
+                    if(ad_element.is('div')){
+                        if(ad_element.find('video').length>0 &&  ad_element.find('video').css('width')==='728px'){
+                            ad_element.find('video').css('width','100%').css('height','auto');
+                            ad_element.find('video').parent().css('width','100%').css('height','auto');
+                        }
+                    }
+                })
+                rsad();
+            },400);
+            $(window).resize(function (e) {
+                rsad();
+            }).resize();
+            document.addEventListener('scroll', function (event) {
+                rsad();
+            }, true);
+            function rsad(){
+                $('.ad-area,.custom-ad-area').each(function(){
+                    if( $(this).find('.ad-area-close').length>0 && $(this).height()>10){
+                        if($(this).children().length>1) {
+                            setTimeout(function () {
+                                $('.ad-area-close').show()
+                            }, 2500)
+                        }else{
+                            $(this).hide();
+                            return ;
+                        }
+
+                    }
+                    if($(this).children().length===0 && $(this).attr('id')!=='mytester' ){
+                        $(this).hide();
+                        return ;
+                    }
+                    var data_width = $(this).data("width");
+                    data_height = $(this).data("height");
+                    $scale_target=null;
+                    if($(this).find('div[id*="clck_ntv"]>div').length>0){
+                        $scale_target=$(this).find('div[id*="clck_ntv"]>div');
+                        let ch_width = data_width ? data_width : $scale_target.outerWidth()
+                        $scale_target.css('max-width',ch_width+'px')
+                        if($scale_target.find('iframe').length>0) {
+                            $scale_target.find('iframe').css('width', ch_width   + 'px')
+                        }
+                    }else if($(this).find('script[src*="ad-provider"]').length===0){
+                        $scale_target=$(this).find('iframe');
+                    }else if ($(this).find("div:not(.ad-area-close)").eq(0).length > 0) {
+                        $scale_target = $(this).find("div:not(.ad-area-close)").eq(0);
+                    }
+
+
+                    if($scale_target===null || $scale_target.length===0){
+                        $scale_target=$(this).find('img,input[type="image"]')
+                    }
+                    /*
+                    if ($scale_target.length == 0 && $(this).find('video').length>0){
+                        $scale_target=$(this).find('video');
+                    }else*/
+                    if($scale_target===null || $scale_target.length===0){
+                        if($(this).find('div[id*="exo-"]').length>0 || $(this).find('script[src*="ad-provider"]').length>0 ){
+                            $scale_target=$(this).find('div').eq(0)
+                        }
+                    }
+
+                    if (!$scale_target || $scale_target.length == 0 ){
+                        return ;
+                    }
+                    var tw = data_width ? data_width : $scale_target.outerWidth();
+                    var th = data_height ? data_height : $scale_target.outerHeight();
+                    var scale = $(this).width() / tw;
+                    $(this).css("height", th * scale + ($(this).innerHeight() - $(this).height())+'px');
+                    if (th * scale > $(this).height()) {
+                        scale = $(this).height() / th;
+                    }
+                    if($(this).hasClass('custom-ad-area')){
+                        return;
+                    }
+                    var tsc = scale < 1 ? 'scale(' + scale + ',' + scale + ')' : '';
+                    $scale_target.css({
+                        "transform-origin": "left top",
+                        '-webkit-transform': tsc,
+                        '-ms-transform': tsc,
+                        'transform': tsc
+                    });
+                    $scale_target.css({"margin": "0 auto"});
+                });
+            }
+
+            function ad_list_insert(list_selector,ad_group_name,every_num=9){
+                /*setTimeout(function (){
+                    $(list_selector).each(function (index,item){
+                        if((index===every_num || (index % every_num===0 && index>every_num) ) && index >1 && !$(this).prev().hasClass('ad-area') ){
+                            var currentListElement= $(this);
+                            $.get('/ads/'+ad_group_name,function (data){
+                                d=document.createElement('div');
+                                $(d).css('margin-bottom','10px').css('height','55px').addClass('ad-area').html(data).insertBefore($(currentListElement));
+                            })
+
+                        }
+                    })
+
+                },1000)*/
+            }
+
+            $(document).on('click','.ad-area-close',function (){
+                let date = new Date();
+                let minutes = 10;
+                date.setTime(date.getTime() + (minutes * 60 * 1000));
+                let group_name = $(this).parent().attr('data-group')
+                let current_url = new URL(window.location.href);
+                let current_uri = current_url.pathname.split('/')[1]
+                $.cookie("ad_close_"+group_name+'_'+current_uri, "1", { expires: date });
+                $(this).parent().remove();
+            })
+            rsad();
+            $(function (){
+                rsad();
+
+                            })
+            setInterval(function (){
+                if($('body>div:last-child').css('width')==='1px' && $('body>div:last-child').css('height')==='1px'){
+                    $('body>div:last-child').remove();
+                }
+                let check_empty_ad_iframe = $('.main-content').next().attr('id');
+                if(check_empty_ad_iframe && check_empty_ad_iframe.indexOf('undefined')>-1  ){
+
+                    $('.main-content').next().remove();
+                }
+                
+            },1000);
+                var ad_sending = false
+                $(document).on('click','.ad-area a,.ad-area video,.ad-area>div,.ad-area div',async function () {
+                    let ad_current_group = $(this).closest('.ad-area').attr('data-group') ;
+
+                    if(!$(this).hasClass('ad-area-close')&&ad_sending===false && (ad_current_group==='ad_common_tool_bar_top' || ad_current_group==='ad_wawaweise' || ad_current_group.indexOf('ad_chapter_tool_bar_top')>-1 ) ) {
+                        ad_sending = true
+                        $.get('/ad_click?task=1&group=' + ad_current_group + '&link=' + $(this).attr('href'), function (data) {ad_sending=false,ShowDialog('点击广告任务成功+1')});
+                    }else{
+                        $.get('/ad_click?group=' + ad_current_group + '&link=' + $(this).attr('href'), function (data) {ad_sending=false });
+
+                    }
+
+                   /* if(['ad_chapter_top','ad_chapter_top_right','ad_chapter_top_2','ad_chapter_top_2_right','ad_chapter_bottom_1','ad_chapter_bottom_2','ad_chapter_bottom_3','ad_chapter_bottom_4'].indexOf(ad_current_group)>-1){
+                        ad_sending = true
+                        $.get('/ads_click_log?group=' + ad_current_group + '&link=' + $(this).attr('href'), function (data) {ad_sending=false});
+                    }*/
+
+                   // $(this).closest('.ad-area').remove();
+                });
+                $(document).on('click','.index-banner a',async function () {
+
+                                    });
+
+                setInterval(function () {
+                    if (document.activeElement instanceof HTMLIFrameElement) {
+
+                                                   // $(document.activeElement).closest('.ad-area').remove();
+                        window.focus();
+                    }
+                }, 500);
+
+
+                $(document).on('click','.close-common-modal-alert',function () {
+                    $(this).closest('.common-modal-alert').hide();
+                });
+            $(document).on('click','#copy_mail',function(){
+                const textToCopy = 'manwa.service2@gmail.com';
+                const textArea = document.createElement('textarea');
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                textArea.remove();
+                ShowDialog('已复制文字到剪贴簿！')
+            })
+
+        </script>
+
+    </div>
+        <script>
+            </script>
+    
+    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+
+    
+
+ 
+    <script type="application/javascript">
+        (function() {
+            document.addEventListener(
+                'creativeDisplayed-5401286', // Replace XXX with zone id
+                function(e) {
+                    //Code to increment the display counter goes here. Below is just and example
+                        const name = 'popunder-capping';
+                        let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+                        let counter = match ? parseInt(match[2], 10) : 0;
+                        ++counter;
+                        
+                        // 设置12小时过期
+                        let expireDate = new Date();
+                        expireDate.setTime(expireDate.getTime() + (2 * 60 * 60 * 1000)); // 2小时（毫秒）
+                        let expires = "; expires=" + expireDate.toUTCString();
+                        
+                        document.cookie = name + "=" + counter + expires + "; path=/";
+                        document.cookie = "ad_type=exo; path=/";
+                }
+            ); 
+         
+            let name = 'popunder-capping';
+            let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            let counter = match ? parseInt(match[2], 10) : 0;
+
+            let name_adsterra = 'popunder-capping-adsterra';
+            let match_adsterra = document.cookie.match(new RegExp('(^| )' + name_adsterra + '=([^;]+)'));
+            let counter_adsterra = match_adsterra ? parseInt(match_adsterra[2], 10) : 0;
+            let ad_type = document.cookie.match(new RegExp('(^| )' + 'ad_type' + '=([^;]+)'))?.[2] || null;
+            let maxCount = 1;
+            let ad_run = false;
+            counter+=counter_adsterra;
+            if(ad_type==null){
+                ad_type = Math.random() < 0.5 ? 'adsterra' : 'exo';
+            }
+            if(counter < maxCount && (ad_type == 'adsterra')){
+
+ 
+
+                ad_run = true;
+                var adConfig = {
+                    "ads_host": "a.pemsrv.com",
+                    "syndication_host": "s.pemsrv.com",
+                    "idzone": 5401286,
+                    "popup_fallback": false,
+                    "popup_force": false,
+                    "chrome_enabled": true,
+                    "new_tab": true, 
+                    "frequency_period": 720,
+                    "frequency_count": 1,
+                    "trigger_method": 1,
+                    "trigger_class": "",
+                    "trigger_delay": 0,
+                    
+                    "capping_enabled": false,
+                    "only_inline": false
+                };
+
+                window.document.querySelectorAll||(document.querySelectorAll=document.body.querySelectorAll=Object.querySelectorAll=function e(o,i,t,n,r){var a=document,c=a.createStyleSheet();for(r=a.all,i=[],t=(o=o.replace(/\[for\b/gi,"[htmlFor").split(",")).length;t--;){for(c.addRule(o[t],"k:v"),n=r.length;n--;)r[n].currentStyle.k&&i.push(r[n]);c.removeRule(0)}return i});var popMagic={version:1,cookie_name:"",url:"",config:{},open_count:0,top:null,browser:null,venor_loaded:!1,venor:!1,configTpl:{ads_host:"",syndication_host:"",idzone:"",frequency_period:720,frequency_count:1,trigger_method:1,trigger_class:"",popup_force:!1,popup_fallback:!1,chrome_enabled:!0,new_tab:!1,cat:"",tags:"",el:"",sub:"",sub2:"",sub3:"",only_inline:!1,trigger_delay:0,capping_enabled:!1,cookieconsent:!0},init:function(e){if(void 0!==e.idzone&&e.idzone){void 0===e.customTargeting&&(e.customTargeting=[]),window.customTargeting=e.customTargeting||null;var o=Object.keys(e.customTargeting).filter(function(e){return e.search("ex_")>=0});for(var i in o.length&&o.forEach((function(e){return this.configTpl[e]=null}).bind(this)),this.configTpl)Object.prototype.hasOwnProperty.call(this.configTpl,i)&&(void 0!==e[i]?this.config[i]=e[i]:this.config[i]=this.configTpl[i]);void 0!==this.config.idzone&&""!==this.config.idzone&&(!0!==this.config.only_inline&&this.loadHosted(),this.addEventToElement(window,"load",this.preparePop))}},getCountFromCookie:function(){if(!this.config.cookieconsent)return 0;var e=popMagic.getCookie(popMagic.cookie_name),o=void 0===e?0:parseInt(e);return isNaN(o)&&(o=0),o},getLastOpenedTimeFromCookie:function(){var e=popMagic.getCookie(popMagic.cookie_name),o=null;if(void 0!==e){var i=e.split(";")[1];o=i>0?parseInt(i):0}return isNaN(o)&&(o=null),o},shouldShow:function(){if(!popMagic.config.capping_enabled)return 0===popMagic.open_count;if(popMagic.open_count>=popMagic.config.frequency_count)return!1;var e=popMagic.getCountFromCookie();let o=popMagic.getLastOpenedTimeFromCookie(),i=Math.floor(Date.now()/1e3),t=o+popMagic.config.trigger_delay;return(!o||!(t>i))&&(popMagic.open_count=e,!(e>=popMagic.config.frequency_count))},venorShouldShow:function(){return popMagic.venor_loaded&&"0"===popMagic.venor},setAsOpened:function(e){var o=e?e.target||e.srcElement:null,i={id:"",tagName:"",classes:"",text:"",href:"",elm:""};void 0!==o&&null!=o&&(i={id:void 0!==o.id&&null!=o.id?o.id:"",tagName:void 0!==o.tagName&&null!=o.tagName?o.tagName:"",classes:void 0!==o.classList&&null!=o.classList?o.classList:"",text:void 0!==o.outerText&&null!=o.outerText?o.outerText:"",href:void 0!==o.href&&null!=o.href?o.href:"",elm:o});var t=new CustomEvent("creativeDisplayed-"+popMagic.config.idzone,{detail:i});if(document.dispatchEvent(t),!popMagic.config.capping_enabled){++popMagic.open_count;return}var n=1;n=0!==popMagic.open_count?popMagic.open_count+1:popMagic.getCountFromCookie()+1;let r=Math.floor(Date.now()/1e3);popMagic.config.cookieconsent&&popMagic.setCookie(popMagic.cookie_name,`${n};${r}`,popMagic.config.frequency_period)},loadHosted:function(){var e=document.createElement("script");for(var o in e.type="application/javascript",e.async=!0,e.src="//"+this.config.ads_host+"/popunder1000.js",e.id="popmagicldr",this.config)Object.prototype.hasOwnProperty.call(this.config,o)&&"ads_host"!==o&&"syndication_host"!==o&&e.setAttribute("data-exo-"+o,this.config[o]);var i=document.getElementsByTagName("body").item(0);i.firstChild?i.insertBefore(e,i.firstChild):i.appendChild(e)},preparePop:function(){if(!("object"==typeof exoJsPop101&&Object.prototype.hasOwnProperty.call(exoJsPop101,"add"))){if(popMagic.top=self,popMagic.top!==self)try{top.document.location.toString()&&(popMagic.top=top)}catch(e){}if(popMagic.cookie_name="zone-cap-"+popMagic.config.idzone,popMagic.shouldShow()){var o=new XMLHttpRequest;o.onreadystatechange=function(){o.readyState==XMLHttpRequest.DONE&&(popMagic.venor_loaded=!0,200==o.status?popMagic.venor=o.responseText:popMagic.venor="0")};var i="https:"!==document.location.protocol&&"http:"!==document.location.protocol?"https:":document.location.protocol;o.open("GET",i+"//"+popMagic.config.syndication_host+"/venor.php",!0);try{o.send()}catch(t){popMagic.venor_loaded=!0}}if(popMagic.buildUrl(),popMagic.browser=popMagic.browserDetector.detectBrowser(navigator.userAgent),popMagic.config.chrome_enabled||"chrome"!==popMagic.browser.name&&"crios"!==popMagic.browser.name){var n=popMagic.getPopMethod(popMagic.browser);popMagic.addEvent("click",n)}}},getPopMethod:function(e){return popMagic.config.popup_force||popMagic.config.popup_fallback&&"chrome"===e.name&&e.version>=68&&!e.isMobile?popMagic.methods.popup:e.isMobile?popMagic.methods.default:"chrome"===e.name?popMagic.methods.chromeTab:popMagic.methods.default},buildUrl:function(){var e,o,i="https:"!==document.location.protocol&&"http:"!==document.location.protocol?"https:":document.location.protocol,t=top===self?document.URL:document.referrer,n={type:"inline",name:"popMagic",ver:this.version},r="";customTargeting&&Object.keys(customTargeting).length&&("object"==typeof customTargeting?Object.keys(customTargeting):customTargeting).forEach(function(o){"object"==typeof customTargeting?e=customTargeting[o]:Array.isArray(customTargeting)&&(e=scriptEl.getAttribute(o)),r+=`&${o.replace("data-exo-","")}=${e}`}),this.url=i+"//"+this.config.syndication_host+"/splash.php?cat="+this.config.cat+"&idzone="+this.config.idzone+"&type=8&p="+encodeURIComponent(t)+"&sub="+this.config.sub+(""!==this.config.sub2?"&sub2="+this.config.sub2:"")+(""!==this.config.sub3?"&sub3="+this.config.sub3:"")+"&block=1&el="+this.config.el+"&tags="+this.config.tags+"&cookieconsent="+this.config.cookieconsent+"&scr_info="+encodeURIComponent(btoa((o=n).type+"|"+o.name+"|"+o.ver))+r},addEventToElement:function(e,o,i){e.addEventListener?e.addEventListener(o,i,!1):e.attachEvent?(e["e"+o+i]=i,e[o+i]=function(){e["e"+o+i](window.event)},e.attachEvent("on"+o,e[o+i])):e["on"+o]=e["e"+o+i]},addEvent:function(e,o){var i;if("3"==popMagic.config.trigger_method){for(r=0,i=document.querySelectorAll("a");r<i.length;r++)popMagic.addEventToElement(i[r],e,o);return}if("2"==popMagic.config.trigger_method&&""!=popMagic.config.trigger_method){var t,n=[];t=-1===popMagic.config.trigger_class.indexOf(",")?popMagic.config.trigger_class.split(" "):popMagic.config.trigger_class.replace(/\s/g,"").split(",");for(var r=0;r<t.length;r++)""!==t[r]&&n.push("."+t[r]);for(r=0,i=document.querySelectorAll(n.join(", "));r<i.length;r++)popMagic.addEventToElement(i[r],e,o);return}popMagic.addEventToElement(document,e,o)},setCookie:function(e,o,i){if(!this.config.cookieconsent)return!1;i=parseInt(i,10);var t=new Date;t.setMinutes(t.getMinutes()+parseInt(i));var n=encodeURIComponent(o)+"; expires="+t.toUTCString()+"; path=/";document.cookie=e+"="+n},getCookie:function(e){if(!this.config.cookieconsent)return!1;var o,i,t,n=document.cookie.split(";");for(o=0;o<n.length;o++)if(i=n[o].substr(0,n[o].indexOf("=")),t=n[o].substr(n[o].indexOf("=")+1),(i=i.replace(/^\s+|\s+$/g,""))===e)return decodeURIComponent(t)},randStr:function(e,o){for(var i="",t=o||"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",n=0;n<e;n++)i+=t.charAt(Math.floor(Math.random()*t.length));return i},isValidUserEvent:function(e){return"isTrusted"in e&&!!e.isTrusted&&"ie"!==popMagic.browser.name&&"safari"!==popMagic.browser.name||0!=e.screenX&&0!=e.screenY},isValidHref:function(e){return void 0!==e&&""!=e&&!/\s?javascript\s?:/i.test(e)},findLinkToOpen:function(e){var o=e,i=!1;try{for(var t=0;t<20&&!o.getAttribute("href")&&o!==document&&"html"!==o.nodeName.toLowerCase();)o=o.parentNode,t++;var n=o.getAttribute("target");n&&-1!==n.indexOf("_blank")||(i=o.getAttribute("href"))}catch(r){}return popMagic.isValidHref(i)||(i=!1),i||window.location.href},getPuId:function(){return"ok_"+Math.floor(89999999*Math.random()+1e7)},browserDetector:{browserDefinitions:[["firefox",/Firefox\/([0-9.]+)(?:\s|$)/],["opera",/Opera\/([0-9.]+)(?:\s|$)/],["opera",/OPR\/([0-9.]+)(:?\s|$)$/],["edge",/Edg(?:e|)\/([0-9._]+)/],["ie",/Trident\/7\.0.*rv:([0-9.]+)\).*Gecko$/],["ie",/MSIE\s([0-9.]+);.*Trident\/[4-7].0/],["ie",/MSIE\s(7\.0)/],["safari",/Version\/([0-9._]+).*Safari/],["chrome",/(?!Chrom.*Edg(?:e|))Chrom(?:e|ium)\/([0-9.]+)(:?\s|$)/],["chrome",/(?!Chrom.*OPR)Chrom(?:e|ium)\/([0-9.]+)(:?\s|$)/],["bb10",/BB10;\sTouch.*Version\/([0-9.]+)/],["android",/Android\s([0-9.]+)/],["ios",/Version\/([0-9._]+).*Mobile.*Safari.*/],["yandexbrowser",/YaBrowser\/([0-9._]+)/],["crios",/CriOS\/([0-9.]+)(:?\s|$)/]],detectBrowser:function(e){var o=e.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WebOS|Windows Phone/i);for(var i in this.browserDefinitions){var t=this.browserDefinitions[i];if(t[1].test(e)){var n=t[1].exec(e),r=n&&n[1].split(/[._]/).slice(0,3),a=Array.prototype.slice.call(r,1).join("")||"0";return r&&r.length<3&&Array.prototype.push.apply(r,1===r.length?[0,0]:[0]),{name:t[0],version:r.join("."),versionNumber:parseFloat(r[0]+"."+a),isMobile:o}}}return{name:"other",version:"1.0",versionNumber:1,isMobile:o}}},methods:{default:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e))return!0;var o=e.target||e.srcElement,i=popMagic.findLinkToOpen(o);return window.open(i,"_blank"),popMagic.setAsOpened(e),popMagic.top.document.location=popMagic.url,void 0!==e.preventDefault&&(e.preventDefault(),e.stopPropagation()),!0},chromeTab:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e)||void 0===e.preventDefault)return!0;e.preventDefault(),e.stopPropagation();var o=top.window.document.createElement("a"),i=e.target||e.srcElement;o.href=popMagic.findLinkToOpen(i),document.getElementsByTagName("body")[0].appendChild(o);var t=new MouseEvent("click",{bubbles:!0,cancelable:!0,view:window,screenX:0,screenY:0,clientX:0,clientY:0,ctrlKey:!0,altKey:!1,shiftKey:!1,metaKey:!0,button:0});t.preventDefault=void 0,o.dispatchEvent(t),o.parentNode.removeChild(o),window.open(popMagic.url,"_self"),popMagic.setAsOpened(e)},popup:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e))return!0;var o="";if(popMagic.config.popup_fallback&&!popMagic.config.popup_force){var i,t=Math.max(Math.round(.8*window.innerHeight),300),n=Math.max(Math.round(.7*window.innerWidth),300);o="menubar=1,resizable=1,width="+n+",height="+t+",top="+(window.screenY+100)+",left="+(window.screenX+100)}var r=document.location.href,a=window.open(r,popMagic.getPuId(),o);setTimeout(function(){a.location.href=popMagic.url},200),popMagic.setAsOpened(e),void 0!==e.preventDefault&&(e.preventDefault(),e.stopPropagation())}}};    popMagic.init(adConfig);
+            }
+            if(counter < maxCount && (ad_type == 'exo' || ad_type == null) && ad_run===false){
+                    // 创建一个全萤幕透明区块
+                    let overlay = document.createElement('div');
+                    overlay.id="creativeDisplayed-adsterra"
+                    overlay.style.position = 'fixed';
+                    overlay.style.top = '0';
+                    overlay.style.left = '0';
+                    overlay.style.width = '100%';
+                    overlay.style.height = '100%';
+                    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.0)'; // 透明
+                    overlay.style.zIndex = '9999'; // 确保在最上层
+ 
+
+                    // 点击后移除区块
+                    overlay.onclick = function() {
+                        window.open('https://seminarycentral.org/4/2688fb736684efe99a1cf5299373123f', '_blank');
+                        //Code to increment the display counter goes here. Below is just and example
+                        const name = 'popunder-capping-adsterra';
+                        let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+                        let counter = match ? parseInt(match[2], 10) : 0;
+                        ++counter;
+                        
+                        // 设置12小时过期
+                        let expireDate = new Date();
+                        expireDate.setTime(expireDate.getTime() + (2 * 60 * 60 * 1000)); // 2小时（毫秒）
+                        let expires = "; expires=" + expireDate.toUTCString();
+                        
+                        document.cookie = name + "=" + counter + expires + "; path=/";
+
+                        document.cookie = "ad_type=adsterra; path=/";
+                        document.body.removeChild(overlay);
+                    };
+ 
+
+                    // 将透明区块加入到网页中
+                    document.body.appendChild(overlay);
+            }
+
+        })();
+  
+
+    </script>
+    
+
+
+</body>
+
+</html>

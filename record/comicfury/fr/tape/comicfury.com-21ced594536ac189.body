@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		
+		<meta charset="utf-8">
+	  	<meta name="description" content="Comic Fury is a free, easy-to-use, advertisement free host for your webcomic(s). You can put up your own comics and get a website dedicated to them. " />
+		<meta name="keywords" content="webcomic hosting,webcomic host,webcomic hosts,free webcomic hosts,free webcomic host,free webcomic hosting,comic hosting,free comic hosting,webcomics" />
+        <meta name="robots" content="noai, noimageai">
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+        
+        
+		
+  		<title>Archive | Infanterie 0010 | Comic Fury - Comic Fury Webcomic Hosting</title>
+		<link rel="stylesheet" type="text/css" href="/css/cfcss.min.css?71" />
+  		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer.min.css?4" />
+  		
+            <link rel="stylesheet" type="text/css" href="/css/page/min/darkmode.min.css?43" />
+      		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer-dark.min.css?1" />
+        
+        <script language="javascript" type="text/javascript" src="/scripts/vendor/intersectionobserver-polyfill.min.js"></script>
+        <script language="javascript" type="text/javascript" src="/scripts/misc-polyfills.js"></script>
+        
+            <link rel="alternate" type="application/rss+xml" title="Infanterie 0010 | Comic Fury" href="/read/infanterie-0010/rss" />
+        
+        <script type="text/javascript" src="/scripts/vendor/es6-promise.min.js"></script>
+        <script type="text/javascript" src="/scripts/vendor/fetch.min.js"></script>
+        <script type="text/javascript" src="/scripts/min/comicfury.min.js?19"></script>
+        <script type="text/javascript" src="/scripts/comicfury-constants.js.php?2"></script>
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <style id="script-only-style">.script-only { display:none !important; }</style>
+        <script type="text/javascript">
+            comicfury.TOKEN = 1625552509;
+            comicfury.darkMode = true;
+            comicfury.loggedIn = false;
+            (function() {
+                var style = document.getElementById('script-only-style');
+                style.parentNode.removeChild(style);
+            }).call();
+        </script>
+	</head>
+	<body>
+		
+		<div id="wrapper">
+            <header>
+			    <div id="header">
+    				<div id="bnanner-wrap"><a href="/index.php" id="bnanner"><img src="/images/cftransp2.png" alt="Comic Fury webcomic hosting" class="bnannerimg" /></a></div>
+				    <div id="searchbar">
+					    <form method="get" action="/search.php"><div>
+						    <div id="topsearchwrap">
+                                <input type="hidden" name="vr" value="1" />
+                                <input type="text" name="combinedquery" value="" id="topsearch" placeholder="Search for Webcomics" />
+						        <input type="submit" id="topsearchsubmit" value="" />
+                            </div>
+					    </div></form>
+				    </div>
+                    <nav>
+				        <ul id="menu1">
+                            
+					        <li class="main-button"><a href="/index.php">Main</a></li>
+					        <li>
+                                <a href="/notifications.php">
+					                
+                                    <b>My Updates</b>
+                                </a>
+                            </li>
+					        <li><a href="/forum/index.php"><b>Forum</b></a></li>
+					        <li><a href="/contact.php">Contact us</a></li>
+					        <li><a href="/search.php">Browse</a></li>
+				        </ul>
+                    </nav>
+			    </div>
+			    <div id="menubar">
+                    <nav>
+				        <ul id="menu2">
+					        
+					        <li><a href="/register.php"><b>Register</b></a></li>
+					        <li class="big-menu-only"><a href="/moreinfo.php">More info</a></li>
+					        <li><a href="/login.php">Log in</a></li>
+					        
+				        </ul>
+                    </nav>
+
+				    <nav id="loginbox" class="loginbox loginbox-guest">
+					    
+
+					    
+                            You are not logged in.
+                            <span class="login-register-right">
+                                <a href="/login.php">Log in</a>
+                                <a href="/register.php">Register</a>
+                            </span>
+                        
+				    </nav>
+				    <div class="clear"></div>
+
+			    </div>
+            </header>
+			<div id="content">
+				<div id="infinitescroll-pagecontent">
+
+
+
+
+
+
+<style id="sticky-sidebar-style">
+@media (min-width:1350px) {
+    @supports (position: sticky) {
+        .webcomic-sidebar {
+            position:sticky;
+            margin-left:calc(-230px - 10px); /*the 10px are from #infinitescroll-pagecontent's padding-left*/
+        }
+
+        .webcomic-sidebar {
+            height:100vh;
+        }
+
+        #scroll-content {
+             /*could also float the sidebar instead, but the clears in comments mess with it, and I don't want to float the scroll content*/
+            margin-top:-100vh;
+        }
+
+
+        header {
+            padding-left:0;
+        }
+    }
+}
+</style>
+
+<noscript>
+    <style>
+
+        .final-next-page-link-container {
+            display:block;
+        }
+
+        .webcomic-title-content-inner {
+            display:none;
+        }
+
+        .bottom-nav-wrap, .top-nav-buffer, .top-nav-wrap, .right-sidebar {
+            display:none;
+        }
+        .comic-meta {
+            display:none;
+        }
+
+        .preloaded-chunk div:first-of-type .comic-meta {
+            display:block;
+        }
+        .sidebar-webcomic-meta {
+            justify-content:center;
+        }
+
+        /*TODO media query to make this work on small screens too*/
+        @media (min-width:950px) {
+
+            body, html {
+                background-color:#cdd7e3;
+            }
+
+            .is--comic-content,
+            .is--comic-comments,
+            .final-next-page-link-container,
+            .webcomic-title-content-inner,
+            .webcomic-title-subtext
+            {
+                    background-color: #e8e8e8;
+            }
+
+            
+                body, html {
+                    background-color: #37404c;
+                }
+
+                .is--comic-content,
+                .is--comic-comments,
+                .final-next-page-link-container,
+                .webcomic-title-content-inner,
+                .webcomic-title-subtext
+                {
+                    background-color:#34333b;
+                }
+
+            
+
+            .comic-meta {
+                float:left;
+                display:inline-block;
+                width:220px;
+                padding-top:20px;
+                padding-right: 10px;
+                position:sticky;
+                top:0;
+                left:0;
+            }
+
+            .is--comic-comments .clear {
+                /*this is to fix a firefox bug, where the position sticky will inconsistently increase comment size while scrolling, etc (and then it randomly pops back)*/
+                display:none;
+                clear:none;
+
+            }
+
+            .is--comment-box {
+                min-height:65px; /*because i had to get rid of the clear because of a FF bug with position:sticky, stretching out comments and then randomly unstretching them again*/
+            }
+
+            .is--comment-avatar img,.is--comment-avatar {
+                max-height:50px;
+                max-width:50px;
+                width:auto !important;
+                height:auto !important;
+            }
+
+            .is--comic-comments {
+                max-width:none !important; /*since we want the background to be consistent*/
+
+            }
+
+
+            
+
+            #scroll-content {
+                
+                
+                background-color: #e8e8e8;
+                    
+                        background-color:#34333b;
+                    
+                
+                border-bottom:0;
+                min-height:100vh;
+            }
+
+            .comic-chunk {
+                border-bottom:0;
+            }
+
+            
+                #scroll-content {
+                    margin-left:240px;
+                }
+                .webcomic-sidebar {
+                    display:flex;
+                    flex-direction:column;
+
+                    position:sticky;
+                    top:0;
+                    bottom:0;
+                    left:0;
+                    width:230px;
+                    box-sizing:border-box;
+                    padding:10px;
+                }
+
+                /*the following rules are copied verbatim from the sticky sidebar css block*/
+                .webcomic-sidebar {
+                    position:sticky;
+                    margin-left:calc(-230px - 10px); /*the 10px are from #infinitescroll-pagecontent's padding-left*/
+                }
+
+                .webcomic-sidebar {
+                    height:100vh;
+                }
+
+                #scroll-content {
+                     /*could also float the sidebar instead, but the clears in comments mess with it, and I don't want to float the scroll content*/
+                    margin-top:-100vh;
+                }
+
+
+                header {
+                    padding-left:0;
+                }
+            
+            .webcomic-title-content-inner {
+                display:block;
+            }
+
+            header {
+                position:relative;
+                z-index:11112; /*to have the shadow be above the sidebar*/
+            }
+
+            .is--comic-content, .is--comic-comments {
+                padding-left:15px;
+                padding-right:15px;
+            }
+
+            .is--title {
+                font-size:1.2rem;
+            }
+
+            .sidebar-webcomic-meta {
+                justify-content:left;
+            }
+            .preloaded-chunk {
+                margin-top:-25px; /*this is to undo the padding-top on the is--comic-content above for the first comic*/
+            }
+
+        }
+
+        #scroll-content {
+            max-width:1340px;
+        }
+
+        .is--anchor {
+            position:static;
+            top:auto;
+        }
+
+        header {
+            display:block;
+            padding-left:0;
+        }
+
+        #infinitescroll-pagecontent {
+            padding-left:10px;
+            padding-right:10px;
+        }
+
+        
+
+        .is--comic-content {
+            padding-top:30px;
+        }
+
+
+    </style>
+</noscript>
+
+<div style="display:none;">
+    <img src="/images/icons/star-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-green.svg" width=0 height=0 />
+    <img src="/images/icons/savebookmark-green.svg" width=0 height=0 />
+    <img src="/images/icons/first-gray.svg" width=0 height=0 />
+    <img src="/images/icons/last-gray.svg" width=0 height=0 />
+
+    <div id="share-prototype">
+        <div class="share-link">
+            <a href="#" class="facebook-link">
+                <span class="share-logo"><img src="/images/share/facebook.png" height="45"></span>
+                Share on Facebook
+            </a>
+        </div>
+        <div class="share-link">
+            <a href="#" class="twitter-link">
+                <span class="share-logo"><img src="/images/share/twitter.svg" height="45"></span>
+                Share on Twitter
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- SIDEBAR -->
+
+<div class="webcomic-sidebar ">
+    <div class="sidebar-top">
+        <div class="sidebar-webcomic-meta">
+            
+                <div class="sidebar-avatar-container"><img src="/comicavatars/180/44105_1600268084.png" class="webcomic-avatar"></div>
+            
+            <div class="sidebar-webcomic-title">
+                <a href="/comicprofile.php?url=infanterie-0010">
+                    Infanterie 0010
+                </a>
+            </div>
+            
+        </div>
+
+        
+            <div class="sidebar-labelled-icon centered-sidebar-icon sidebar-subscribe">
+                <a href="/comic.php?action=addsubscription&amp;url=infanterie-0010" class="webcomic-subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                    <span class="webcomic-nav-subscribe-label" data-success-label="Subscribed!" data-active-label="Subscribe">
+                        
+                            Subscribe
+                        
+                        
+                    </span>
+                </a>
+                <a href="/read/infanterie-0010/rss">
+                    <img src="/images/icons/rss-white.svg" title="RSS Feed" height=30>
+                </a>
+            </div>
+        
+
+        <div class="sidebar-comicnav">
+            <div class="sidebar-comicnav-arrows">
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/infanterie-0010/comics/first" class="comic-nav-first-link" title="First Comic">
+                        <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/infanterie-0010/archive" class="comic-nav-archive-link" title="Archive">
+                        <img src="/images/icons/archive-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/infanterie-0010/comics/last" class="comic-nav-last-link" title="Last Comic">
+                        <img src="/images/icons/last-white.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+                    </a>
+                </div>
+            </div>
+
+            
+        </div>
+
+        <div class="sidebar-comic-meta">
+            <div class="comic-nav-page-title" id="sidebar-page-title">Archive</div>
+            
+        </div>
+
+
+        
+
+    </div>
+    <div class="sidebar-bottom">
+
+        
+            <div class="sidebar-labelled-icon">
+                <a href="https://infanterie-0010.thecomicseries.com/archive/" class="website-view-link" target="_blank" rel="noopener noreferrer">
+                    <img src="/images/icons/web-white.svg" height=30>
+                    Website View
+                </a>
+            </div>
+        
+
+        <div class="sidebar-labelled-icon">
+            <a href="/read/infanterie-0010/loadplace" class="comic-nav-loadplace-link">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+                Load Place
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- RIGHT SIDEBAR  -->
+
+
+
+
+<!-- TOP NAV -->
+
+<div id="top-nav-sentinel"></div>
+<div class="top-nav-buffer script-only">Tap Screen to Show Menus</div>
+<div class="top-nav-wrap script-only">
+    <div class="webcomic-top-nav-bar" id="webcomic-top-nav-bar">
+        <div class="top-nav-cf-link">
+            <a href="/comicprofile.php?url=infanterie-0010" title="Comic Fury">
+                <img src="/images/gator-60-white.png" height=30>
+            </a>
+        </div>
+        <div class="top-nav-icon">
+            <a href="/read/infanterie-0010/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+        <div class="top-nav-title">
+            <div>Infanterie 0010</div>
+            
+        </div>
+        
+            <div class="top-nav-icon">
+                <a href="/comic.php?action=addsubscription&amp;url=infanterie-0010" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+        <div class="top-nav-icon top-nav-icon-more">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- BOTTOM NAV -->
+
+
+<div class="bottom-nav-wrap">
+    <div class="comic-nav-bar script-only" id="comic-nav-bar">
+
+        <div id="bn-more" class="comic-nav-icon comic-nav-unified-only">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-archive" class="comic-nav-icon comic-nav-unified-only">
+            <a href="/read/infanterie-0010/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+
+        
+            <div id="bn-subscribe" class="comic-nav-icon comic-nav-unified-only" >
+                <a href="/comic.php?action=addsubscription&amp;url=infanterie-0010" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer1"></div>
+
+        <div id="bn-first" class="comic-nav-icon">
+            <a href="/read/infanterie-0010/comics/first" class="comic-nav-first-link" title="First Comic">
+                <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-last" class="comic-nav-icon">
+            <a href="/read/infanterie-0010/comics/last" class="comic-nav-last-link" title="Last Comic">
+                <img src="/images/icons/last-white.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-loadplace" class="comic-nav-icon">
+            <a href="/read/infanterie-0010/loadplace" class="comic-nav-loadplace-link" title="Load Place">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+            </a>
+        </div>
+        <div class="comic-nav-page-title bottom-nav-page-title-alone" id="bottom-nav-page-title">Archive</div>
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer2"></div>
+        
+    </div>
+</div>
+
+
+<!-- MORE MENU -->
+
+<div class="more-menu" id="more-menu">
+
+    
+
+    
+        
+
+        <div class="more-link more-small-medium-only">
+            <a href="/read/infanterie-0010/rss" class="more-stay-on-right-click">
+                <div class="more-icon"><img src="/images/icons/rss-white.svg" title="RSS Feed" height=30 class="more-stay-on-right-click"></div>
+                RSS Feed
+            </a>
+        </div>
+    
+
+    
+
+
+    
+        <div class="more-link more-small-medium-only">
+            <a href="https://infanterie-0010.thecomicseries.com/archive/" class="website-view-link more-stay-on-right-click" target="_blank" rel="noopener noreferrer">
+                <div class="more-icon"><img src="/images/icons/web-white.svg" height=30 class="more-stay-on-right-click"></div>
+                Website View
+            </a>
+        </div>
+    
+
+    <div class="more-link more-small-medium-only">
+        <a href="https://infanterie-0010.thecomicseries.com/archive/"  class="webcomic-nav-top more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/icons/top-white.svg" height=30 class="more-stay-on-right-click"></div>
+            Go to Top
+        </a>
+    </div>
+
+    <div class="more-link more-medium-only">
+        <a href="/comicprofile.php?url=infanterie-0010" title="Comic Fury" class="more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/gator-60-white.png" title="Comic Fury" height=30 class="more-stay-on-right-click"></div> Comic Fury
+        </a>
+    </div>
+</div>
+
+
+<script>
+    var thisWebcomic = {
+        'webcomicid' : 44105,
+        'title' : "Infanterie 0010",
+        'url' : "infanterie-0010",
+        'fullUrl' : "https:\/\/infanterie-0010.thecomicseries.com",
+        'subscribed' : false,
+        'bookmark' : false,
+    };
+</script>
+
+<script language="javascript" type="text/javascript" src="/scripts/min/comicfury-webcomic-viewer-basis.min.js?1"></script>
+
+
+
+<div id="scroll-content" class="onsitereader-misc-page">
+
+    
+
+
+    <h2 class="webcomic-title-content-inner webcomic-title-no-subtext">Archive - Infanterie 0010</h2>
+
+    
+        <a href="/read/infanterie-0010/archive/chapter/0"><div class="archive-chapter">
+            Unchaptered
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47544"><div class="archive-chapter">
+            Hors-série
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46423"><div class="archive-chapter">
+            Partie 1 : Les cours
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46424"><div class="archive-chapter">
+            Partie 2 : Le pouf
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46425"><div class="archive-chapter">
+            Partie 3 : Wainwright
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46426"><div class="archive-chapter">
+            Partie 4 : Le temps des vacances
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46467"><div class="archive-chapter">
+            Partie 5 : Si près d&#039;être déployé
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46469"><div class="archive-chapter">
+            Partie 6 : Tim Horton
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46470"><div class="archive-chapter">
+            Partie 7 : L&#039;officier, l&#039;adjudant et la troupe
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46471"><div class="archive-chapter">
+            Partie 8 : Rafale blanche
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46472"><div class="archive-chapter">
+            Partie 9 : Le passé pouf d&#039;un caporal
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46473"><div class="archive-chapter">
+            Partie 10 : Un peu de garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46474"><div class="archive-chapter">
+            Partie 11 : Je me souviens
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46475"><div class="archive-chapter">
+            Chapitre 12 : Do the Harlem shake
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46546"><div class="archive-chapter">
+            Partie 13 : Dance sous la pluie
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46549"><div class="archive-chapter">
+            Partie 14 : La garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46600"><div class="archive-chapter">
+            Partie 15 : La vie civile
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46601"><div class="archive-chapter">
+            Partie 16 : Un bel hiver
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46602"><div class="archive-chapter">
+            Partie 17 : Un peu de garnison, un peu d&#039;ennuie
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46603"><div class="archive-chapter">
+            Partie 18 : Manoeuvres
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46605"><div class="archive-chapter">
+            Partie 19 : La guarde en rouge
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46647"><div class="archive-chapter">
+            Partie 20 : Des patates, des patates pis encore des patates
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46777"><div class="archive-chapter">
+            Partie 21 : Le temps des Fêtes
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46779"><div class="archive-chapter">
+            Partie 22  : On joue au hockey
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46780"><div class="archive-chapter">
+            Partie 23 : Rafale blanche 2
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46781"><div class="archive-chapter">
+            Partie 24 : Un peu de vie
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46782"><div class="archive-chapter">
+            Partie 25 : CBRN
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46783"><div class="archive-chapter">
+            Partie 26 : &quot;Corporal for life&quot;
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46784"><div class="archive-chapter">
+            Partie 27 : L&#039;hiver vient
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46785"><div class="archive-chapter">
+            Partie 28 : Rafale blanche 3
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46880"><div class="archive-chapter">
+            Partie 29 : on s&#039;amuse en garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46881"><div class="archive-chapter">
+            Partie 30 : Une armée, une équipe, une vision
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46953"><div class="archive-chapter">
+            Partie 31 : Il faut garder la forme
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46955"><div class="archive-chapter">
+            Partie 32 : Les 400 coups
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/46956"><div class="archive-chapter">
+            Partie 33 : Gagetown
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47232"><div class="archive-chapter">
+            Partie 34 : Les Réservistes
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47255"><div class="archive-chapter">
+            Partie 35 : Les caporaux Vaillancourt, Lacogne et Mazout
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47256"><div class="archive-chapter">
+            Partie 36 : Le corps médicale
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47257"><div class="archive-chapter">
+            Partie 37 : Les grades
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47289"><div class="archive-chapter">
+            Partie 38 : Retour à Wainwright
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47290"><div class="archive-chapter">
+            Partie 39 : Le CF
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47310"><div class="archive-chapter">
+            Partie 40 : Rafale blanche 4
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47311"><div class="archive-chapter">
+            Partie 41 : Entre garnison et famille
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47312"><div class="archive-chapter">
+            Partie 42 : Moi-même
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47723"><div class="archive-chapter">
+            Partie 43 : Entre vie de famille et garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47724"><div class="archive-chapter">
+            Partie 44 : Le camp Vimy
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47725"><div class="archive-chapter">
+            Partie 45 : Gagetown
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47775"><div class="archive-chapter">
+            Partie 46 : Fin de l&#039;année
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47873"><div class="archive-chapter">
+            Partie 47 : Rafale blanche 2019
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47874"><div class="archive-chapter">
+            Partie 48 : Entre garnison et un truc à boir
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47875"><div class="archive-chapter">
+            Partie 49 : Les grades et la carrières
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47876"><div class="archive-chapter">
+            Partie 50 : La vie au bataillon
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/47901"><div class="archive-chapter">
+            Partie 51 : Gagetown
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/48935"><div class="archive-chapter">
+            Partie 52 : Rafale blanche 2020
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/49550"><div class="archive-chapter">
+            Partie 53 : en confinement
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/51471"><div class="archive-chapter">
+            Partie 54 : retour au travail
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/52523"><div class="archive-chapter">
+            Partie 55 : Le grenier
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/54500"><div class="archive-chapter">
+            Partie 56 : le Temps des Fêtes
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/55346"><div class="archive-chapter">
+            Partie 57 : les rumeurs
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/55943"><div class="archive-chapter">
+            Partie 58 : Rafale blanche 2021
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/57147"><div class="archive-chapter">
+            Partie 59 : Le vaccination et parachutisme.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/58078"><div class="archive-chapter">
+            Partie 60 : BMOQ-A
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/60934"><div class="archive-chapter">
+            Partie 61 : Juste avant les Fêtes.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/61242"><div class="archive-chapter">
+            Bienvenue en 2022
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/62771"><div class="archive-chapter">
+            Partie 63 : Remaniement de bataillon
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/64364"><div class="archive-chapter">
+            Partie 64 : Les guerriers de fin de semaine
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/65821"><div class="archive-chapter">
+            Partie 65 : La nouvelle équipe
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/66996"><div class="archive-chapter">
+            Partie 66 : Les champ de tir
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/67644"><div class="archive-chapter">
+            Partie 67 : Fin de l&#039;année et les vacances
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/68467"><div class="archive-chapter">
+            Partie 68 : Rafale blanche 2023
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/69672"><div class="archive-chapter">
+            Partie 69 : Entre l&#039;armée et la maison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/71602"><div class="archive-chapter">
+            Partie 70 : Quelques manoeuvres et préparations.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/71961"><div class="archive-chapter">
+            Partie 71 : Le temps d&#039;une fin de semaine
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/73102"><div class="archive-chapter">
+            Partie 72 : Enfin les vacances !!
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/73757"><div class="archive-chapter">
+            Partie 73 : Wainwright à: apreil pareil mais différent
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/76393"><div class="archive-chapter">
+            Partie 74 : Connaitre son binôme
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/77388"><div class="archive-chapter">
+            Partie 75 : Rafale blanche
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/78691"><div class="archive-chapter">
+            Partie 76 : Retour en garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/80068"><div class="archive-chapter">
+            Partie 77 : Parental, vie civil et garnsion
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/81771"><div class="archive-chapter">
+            Partie 78 : l&#039;été c&#039;est pour les Réservistes.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/84113"><div class="archive-chapter">
+            Entre garnison et vie civile.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/85793"><div class="archive-chapter">
+            PP1 d&#039;Infanterie
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/87619"><div class="archive-chapter">
+            Les Vacances des Fêtes et la famille
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/88821"><div class="archive-chapter">
+            Partie 82 : Rafale blanche. C&#039;est toujours Rafale blanche.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/90452"><div class="archive-chapter">
+            Partie 83 : la fin de semaine
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/92706"><div class="archive-chapter">
+            Partie 84 : On se lève le matin pour la garnison
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/94899"><div class="archive-chapter">
+            Partie 85 : FORCE test
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/96434"><div class="archive-chapter">
+            Partie 86 : Les vacances
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/97878"><div class="archive-chapter">
+            Partie 87 : Sous la pluie de Gagetwon
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/103293"><div class="archive-chapter">
+            Partie 88 : On se prépare à partir
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/105334"><div class="archive-chapter">
+            Partie 89 : Le temps d&#039;une fin de semaine.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/106686"><div class="archive-chapter">
+            Partie 90 : Welcome to the suck
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/108472"><div class="archive-chapter">
+            Partie 91 : Une mission dans le néant.
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/109659"><div class="archive-chapter">
+            Partie 92 : Manque de logistique
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/112048"><div class="archive-chapter">
+            Partie 93 : Lettonie
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/115661"><div class="archive-chapter">
+            La tanière du Loup 1
+        </div></a>
+    
+        <a href="/read/infanterie-0010/archive/chapter/122007"><div class="archive-chapter">
+            La tanière du Loup 2
+        </div></a>
+    
+
+</div>
+
+                    <div class="bottom-nav-buffer script-only"></div>
+
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

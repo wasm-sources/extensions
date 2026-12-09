@@ -1,0 +1,134 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 3580576879040377475
+ },
+ "result": [
+  {
+   "type": "Header",
+   "name": "Note: You will need to be logged into E621 via WebView to see certain posts (e.g., 'No Image')"
+  },
+  {
+   "type": "Select",
+   "name": "Search Mode",
+   "values": [
+    "Pools",
+    "Tags"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Pool Search Options",
+   "filters": [
+    {
+     "type": "Header",
+     "name": "(Pools Search Mode only)"
+    },
+    {
+     "type": "Text",
+     "name": "Description contains",
+     "default": ""
+    },
+    {
+     "type": "Select",
+     "name": "Order by",
+     "values": [
+      "Recently Updated",
+      "Most Posts",
+      "Name (A-Z)",
+      "Newest First"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Select",
+     "name": "Category",
+     "values": [
+      "Any",
+      "Series",
+      "Collection"
+     ],
+     "default": 1
+    },
+    {
+     "type": "CheckBox",
+     "name": "Active pools only",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Tag Search Options",
+   "filters": [
+    {
+     "type": "Header",
+     "name": "(Tags Search Mode only)"
+    },
+    {
+     "type": "Select",
+     "name": "Order by",
+     "values": [
+      "Default",
+      "Newest",
+      "Oldest",
+      "Score",
+      "Hot",
+      "Favorites",
+      "Random"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Select",
+     "name": "Filter Date by",
+     "values": [
+      "All Time",
+      "Day",
+      "Week",
+      "Month",
+      "Year"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Text",
+     "name": "Space Separated Tags",
+     "default": ""
+    },
+    {
+     "type": "Header",
+     "name": "e.g.,  `anthro  -mammal  order:random  date:month  score:>100`"
+    },
+    {
+     "type": "Header",
+     "name": "Negative tags may not filter everything"
+    },
+    {
+     "type": "CheckBox",
+     "name": "Search tags by first pages",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Search tags by end pages",
+     "default": false
+    },
+    {
+     "type": "Header",
+     "name": "Warning: will filter out pools that don't use the `first_page` or `end_page` tags."
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796617898325
+}

@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg?v=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
+    <link rel="preload" as="image" href="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_0.jpg" fetchpriority="high">
+<style>
+    .tt-chapter-heading, .tt-reader-steps { position: relative; }
+    .tt-chapter-heading { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+    .tt-chapter-heading > .blue-title { flex: 1 1 auto; min-width: 0; margin: 0; }
+    .tt-reader-steps { display: grid; grid-template-columns: auto minmax(0, max-content) auto; justify-content: center; align-items: center; gap: 6px; margin: 8px auto 12px; max-width: 100%; }
+    .tt-jump-disclosure { min-width: 0; margin: 0; }
+    .tt-jump-trigger, .tt-reader-steps > .tt-step { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; gap: 7px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; text-decoration: none; font: inherit; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+    .tt-jump-trigger { max-width: 100%; list-style: none; font-weight: 600; }
+    .tt-jump-trigger::-webkit-details-marker { display: none; }
+    .tt-jump-trigger > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .tt-chapter-heading .tt-jump-trigger { padding: 0 7px; font-size: 14px; color: var(--link-color,#337ab7); }
+    .tt-jump-caret { width: 7px; height: 7px; margin: -3px 1px 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); flex: none; }
+    .tt-reader-steps .tt-jump-trigger { border-color: #b5c2cd; }
+    .tt-reader-steps > a.tt-step { color: var(--link-color,#337ab7); font-weight: 600; }
+    .tt-reader-steps > .tt-step-end { cursor: default; font-size: .9em; }
+    .tt-jump-trigger:hover, .tt-reader-steps > a.tt-step:hover { background: rgba(110,140,168,.13); color: inherit; text-decoration: none; }
+    .tt-jump-trigger:focus-visible, .tt-step:focus-visible, .tt-jump-dialog :focus-visible { outline: 2px solid #3784ba; outline-offset: -2px; }
+    .tt-jump-native { position: absolute; top: 100%; right: 0; z-index: 12; width: min(300px,100%); padding: 12px; border: 1px solid #b5c2cd; border-radius: 7px; background: #fff; color: #212f3f; box-shadow: 0 5px 20px rgba(25,40,58,.15); text-align: left; }
+    .tt-jump-native label, .tt-jump-native select { display: block; width: 100%; }
+    .tt-jump-native select, .tt-jump-native button { min-height: 44px; padding: 5px 10px; margin-top: 5px; }
+    dialog.tt-jump-dialog:not([open]) { display: none; }
+    dialog.tt-jump-dialog[open] { --jump-line: #d6dfe5; --jump-accent: #24638e; --jump-active: #edf5fa; position: fixed; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; margin: auto; width: min(376px,calc(100% - 28px)); max-width: 100%; height: fit-content; max-height: 78vh; max-height: 78dvh; padding: 0; overflow: hidden; border: 1px solid var(--jump-line); border-radius: 12px; background: #fff; color: #283746; text-align: left; box-shadow: 0 12px 40px rgb(0 0 0 / 22%); }
+    .tt-jump-dialog::backdrop { background: rgb(14 24 34 / 48%); }
+    html:has(.tt-jump-dialog[open]) { overflow: hidden; }
+    .tt-jump-head { display: flex; align-items: center; justify-content: space-between; padding: 5px 6px 1px 16px; }
+    .tt-jump-dialog .tt-jump-head h2 { margin: 0; padding: 0; font: inherit; font-weight: 700; font-size: 18px; color: inherit; }
+    .tt-jump-head button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 25px; line-height: 1; }
+    .tt-jump-dialog input { box-sizing: border-box; flex: none; height: 44px; margin: 0 14px 8px; padding: 0 11px; border: 1px solid var(--jump-line); border-radius: 6px; background: transparent; color: inherit; font-size: 16px; }
+    .tt-jump-dialog input::placeholder { color: #506575; opacity: 1; }
+    .tt-jump-results { min-height: 0; max-height: 325px; margin: 0; padding: 0 6px 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+    .tt-jump-results li { margin: 0; padding: 0; }
+    .tt-jump-results a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 5px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .tt-jump-results a:hover, .tt-jump-results a[aria-current="page"] { background: var(--jump-active); color: var(--jump-accent); }
+    .tt-jump-results small { color: inherit; white-space: nowrap; }
+    .tt-jump-dialog .tt-jump-status { margin: 3px 16px 18px; color: inherit; }
+    html:has(#dark-mode-css[href*="dark"]) .tt-jump-dialog[open], html:has(#dark-mode-css[href*="dark"]) .tt-jump-native { --jump-line: #53606d; --jump-accent: #a4d9fa; --jump-active: #293f50; background: #21272e; color: #ecf0f3; color-scheme: dark; }
+    html:has(#dark-mode-css[href*="dark"]) :is(.tt-chapter-heading .tt-jump-trigger,.tt-reader-steps > a.tt-step) { color: #a4d9fa; }
+    html:has(#dark-mode-css[href*="dark"]) .tt-jump-dialog input::placeholder { color: #b9c6d1; }
+    @media (max-width: 600px) {
+        dialog.tt-jump-dialog[open] { inset: auto 0 0; width: 100%; max-height: 68vh; max-height: 68dvh; margin: 0; padding-bottom: env(safe-area-inset-bottom,0px); border-radius: 13px 13px 0 0; }
+        .tt-reader-steps { gap: 4px; }
+        .tt-reader-steps > .tt-step, .tt-reader-steps .tt-jump-trigger { padding-inline: 8px; }
+    }
+</style>
+<style>
+    .footer-tools-bar #turn-light {
+        background: transparent; border: 0; padding: 0; color: inherit; cursor: pointer;
+    }
+    .tt-chapter-tools .auto-scroll-container {
+        display: flex; justify-content: center; align-items: center; gap: 4px; min-height: 48px;
+    }
+    .tt-chapter-tools .tt-tool {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; margin: 0; color: inherit;
+    }
+    .tt-chapter-tools .tt-tool[aria-disabled="true"] { opacity: .55; }
+    .tt-chapter-tools .tt-tool:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+</style>
+<style>
+    .navbar-header .tt-inner-logo { display: block; float: left; width: 120px; margin: 0; line-height: 44px; text-indent: -9999px; background: url('/logo.jpeg') left center / contain no-repeat; }
+    .navbar-fixed-top .tt-inner-logo { width: 125px; }
+    .navbar-header button.search-icon { border: 0; padding: 0; }
+    .navbar-header .tt-genre-menu { min-width: 300px; padding: 8px; background: var(--dark-bg-2, #fff); }
+    .navbar-header .tt-genre-menu > li { min-width: 0; }
+    .navbar-header .tt-genre-menu > li > a { display: block; padding: 8px 10px; margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; white-space: normal; color: var(--dark-default-color, #334155); }
+    .navbar-header .tt-genre-menu > li > a:hover, .navbar-header .tt-genre-menu > li > a:focus { color: var(--dark-default-color, #23527c); background: var(--dark-bg-3, #eef4f9); }
+    .navbar-header .tt-genre-menu .tt-genre-all { grid-column: 1 / -1; border-top: 1px solid var(--dark-bg-3, #dce4eb); }
+    .navbar-header .tt-genre-menu .tt-genre-all > a { font-weight: 700; }
+    .navbar-header .open > .tt-genre-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tt-mobile-menu-search { display: flex; gap: 6px; margin: 10px 0 4px; }
+    .tt-mobile-menu-search input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #8795a1; border-radius: 6px; color: inherit; background: var(--dark-bg-2, #fff); }
+    .tt-mobile-menu-search button { border: 0; border-radius: 6px; padding: 8px 14px; background: #337ab7; color: #fff; }
+    @media (max-width: 767px) {
+        .navbar-header .tt-genre-caption { padding: 7px 10px 3px; font-weight: 700; color: var(--dark-default-color, #334155); }
+        .navbar-header .tt-genre-menu { position: static; float: none; min-width: 0; width: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 2px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+        .navbar-header .tt-genre-menu > li > a { padding-top: 10px; padding-bottom: 10px; }
+        .navbar-header .tt-genre-menu .tt-genre-all { border: 0; }
+    }
+</style>
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/bootstrap3_4.min.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/style_theme.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/animate.min.css">
+    <link id="dark-mode-css" rel="stylesheet" href="">
+    <style type="text/css">
+        :root {
+            --theme-color: #337ab7;
+            --theme-opacity-color: rgba(249, 120, 146, 0);
+            --blur-0-1-color: #337ab7;
+            --blur-0-2-color: #337ab7;
+            --blur-1-color: #337ab7;
+            --blur-2-color: #337ab7;
+            --blur-3-color: #fff;
+            --link-color: #337ab7;
+        }
+
+        .aesthetic-light {
+            background-image: var(--wpr-bg-939d9c24-e8ce-40a9-8a77-24303544972e);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .ambient-eff {
+            background-image: var(--wpr-bg-2dc2a6ff-683c-4ce8-802f-251fd2814aa8);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .firefly {
+            background-image: var(--wpr-bg-a9d32e2f-87ed-45a7-9aa6-8539b2002106);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .glitter-stars {
+            background-image: var(--wpr-bg-b25c5302-3f4e-4b1f-a109-d5437b347cf2);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .flying-stars {
+            background-image: var(--wpr-bg-9770c6ad-0e4c-44ad-999b-dd57face6e8a);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .light-ball {
+            background-image: var(--wpr-bg-7c6631c8-ee51-49dd-9e5b-aae8f1a6a669);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .falling-stars {
+            background-image: var(--wpr-bg-38689c7e-6b81-4ebf-b636-b9d99976e9f9);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .red-circle {
+            background-image: var(--wpr-bg-97426ecc-6267-481a-b1bf-68522e97a077);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .lasers-light {
+            background-image: var(--wpr-bg-77e21c67-1c38-4925-b00e-672b844a68c1);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-circle {
+            background-image: var(--wpr-bg-1dad380d-edbd-400b-931f-718cef0e14bc);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-line {
+            background-image: var(--wpr-bg-62719848-3402-4dfc-bd5e-7931f8b6b5a8);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .rainbow-background {
+            background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-animation: rainbow 18s ease infinite;
+            animation: rainbow 18s ease infinite;
+        }
+
+        @-webkit-keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+        
+        .search-icon span, .login-icon span{
+        	color: white;
+        }
+    </style>
+    <style>h1.logo{--wpr-bg-ae426506-d218-489e-b4bf-a5371b3173d7: url('/logo.jpeg');width: 120px}</style>
+    <style id="wpr-lazyload-bg-exclusion">
+        /*.carousel-block {*/
+        /*    --wpr-bg-535b27ad-ab37-4d44-9789-9d0da9a59672: url('/assets/images/pink-luxury.jpg');*/
+        /*}*/
+    </style>
+    <title>Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen</title>
+<meta name="description" content="Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen">
+<meta name="keywords" content="Kế Hoạch Trao Đổi Mẹ, Kế Hoạch Trao Đổi Mẹ tiếng việt, đọc truyện Kế Hoạch Trao Đổi Mẹ, truyện Kế Hoạch Trao Đổi Mẹ, truyện Kế Hoạch Trao Đổi Mẹ chap 83">
+<meta property="article:published_time" content="2026-12-07 13:20:44">
+<link rel="canonical" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83">
+<meta property="og:title" content="Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen">
+<meta property="og:description" content="Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TeleTruyen">
+<meta property="og:url" content="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83">
+<meta property="og:image" content="https://teletruyen.com/storage/thumbnails/ke-hoach-trao-doi-me.jpg">
+
+<meta name="twitter:title" content="Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen">
+<meta name="twitter:description" content="Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen","description":"Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen","url":"https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83"}</script>
+<meta name="robots" content="index,follow" />
+<meta name="revisit-after" content="1 days" />
+<meta name="ROBOTS" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+<meta name="BingBOT" content="index,follow" />
+<meta name="yahooBOT" content="index,follow" />
+<meta name="slurp" content="index,follow" />
+<meta name="msnbot" content="index,follow" />
+    <style>
+    #view-chapter img.lazy {
+        --wpr-bg-7923feae-3351-4938-b662-c2d807b712e5: url(/assets/images/loading.gif);
+    }
+    .select-chapter .btn-snazzy, .select-chapter .tt-chapter-boundary {
+        display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+    }
+    .tt-chapter-boundary {
+        padding: 0 12px; border: 1px solid currentColor; border-radius: 6px; vertical-align: middle;
+    }
+    #view-chapter img.tt-image-failed {
+        display: block !important; width: 1px !important; height: 1px !important;
+        min-height: 0 !important; margin: 0 auto !important; opacity: 0;
+    }
+    .tt-image-notice {
+        width: calc(100% - 24px); max-width: 650px; margin: 8px auto; padding: 12px;
+        text-align: center; border: 1px solid currentColor; border-radius: 6px;
+    }
+    #view-chapter .tt-image-notice p { margin: 0; }
+    .tt-image-notice button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; margin: 2px; padding: 0 10px; color: inherit;
+        background: transparent; border: 1px solid currentColor; border-radius: 4px;
+    }
+</style>
+    <script>
+        var urlSearch = 'https://teletruyen.com/apiSearch';
+        var csrf_token = 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb';
+        var urlRegister = 'https://teletruyen.com/auth-register';
+        var urlLogin = 'https://teletruyen.com/auth-login';
+    </script>
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/site-fanpage-link-v1.css">
+</head>
+
+<body>
+        <header class="navbar navbar-inverse index-navbar-shadow">
+    <div class="container header-container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#tt-primary-menu" aria-controls="tt-primary-menu" aria-expanded="false"> <span class="sr-only">Menu chính</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            <a class="logo-link" href="/">
+                                    <h1 class="logo">TeleTruyen</h1>
+                            </a>
+            <div class="navbar-right navbar-icons">
+                <div class="search-container">
+                    <button type="button" class="search-icon" aria-label="Tìm kiếm truyện" aria-controls="tt-quick-search" aria-expanded="false"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></button>
+		            <form id="tt-quick-search" class="navbar-form search-form hidden" action="https://teletruyen.com/tim-kiem-nang-cao" method="get" role="search" aria-label="Tìm truyện nhanh">
+				        <div class="form-group search-wrapper">
+                        <input type="text" name="keyword" value="" placeholder="Tìm kiếm truyện..." class="search-txt" aria-label="Tên truyện" autocomplete="off">
+                        <button type="button" class="search-btn turn-search-off" aria-label="Đóng tìm kiếm"><i class="glyphicon glyphicon-remove" aria-hidden="true"></i></button>
+                            <input type="submit" style="display: none">
+                            <div id="search-result" class="">
+                                <ul class="most-views text-left"></ul>
+                            </div>
+				        </div>
+				    </form>
+				</div>
+                <div class="noti-mobile login-icon">
+                                        <span class="glyphicon glyphicon-log-in log-in-btn" data-toggle="modal" data-target="#info-modal" title="Đăng nhập"></span>
+                                    </div>
+            </div>
+            <div class="clearfix visible-xs"></div>
+            <nav id="tt-primary-menu" class="navbar-right navbar-collapse collapse" aria-label="Menu chính">
+                <div class="visible-xs-block">
+                    <form class="tt-mobile-menu-search" action="https://teletruyen.com/tim-kiem-nang-cao" method="get" role="search" aria-label="Tìm truyện trong menu">
+                        <label for="tt-mobile-keyword" class="sr-only">Tên truyện</label>
+                        <input id="tt-mobile-keyword" type="search" name="keyword" value="" placeholder="Tìm kiếm truyện" autocomplete="off">
+                        <button type="submit">Tìm</button>
+                    </form>
+                </div>
+                <ul class="nav navbar-nav">
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom  menu-item-home menu-item-4115"><a href="/"><span class="glyphicon glyphicon-home"></span> Trang Chủ</a></li>
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home dropdown">
+                        <a href="https://teletruyen.com/the-loai" class="dropdown-toggle hidden-xs" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-list" aria-hidden="true"></span> Thể loại</a>
+                        <span class="visible-xs-block tt-genre-caption">Thể loại được đọc nhiều</span>
+                                                <ul class="dropdown-menu tt-genre-menu" aria-label="Thể loại được đọc nhiều">
+                                                            <li><a href="https://teletruyen.com/the-loai/manhwa">Manhwa</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/18">18+</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/adult">Adult</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/ngon-tinh">Ngôn Tình</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/hien-dai">Hiện Đại</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/smut">Smut</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/romance">Romance</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/drama">Drama</a></li>
+                                                        <li class="tt-genre-all"><a href="https://teletruyen.com/the-loai">Tất cả thể loại <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item menu-item-type-post_type menu-item-object-page ">
+                        <a href="https://teletruyen.com/tim-kiem-nang-cao">Danh Sách Truyện</a>
+                    </li>
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home"><a href="https://teletruyen.com/random">Ngẫu nhiên</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('tt-quick-search');
+        const opener = document.querySelector('[aria-controls="tt-quick-search"]');
+        const closer = form.querySelector('.turn-search-off');
+        opener.addEventListener('click', () => {
+            opener.setAttribute('aria-expanded', 'true');
+            form.querySelector('input[name="keyword"]').focus();
+        });
+        closer.addEventListener('click', () => {
+            opener.setAttribute('aria-expanded', 'false');
+            opener.focus();
+        });
+        form.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closer.click();
+            }
+        });
+    });
+</script>
+
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-xs" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Đăng Nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form name="loginform" id="loginform"><p class="login-username">
+				<label for="user_login">Địa chỉ email</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" placeholder="Email">
+			</p><p class="login-password">
+				<label for="user_pass">Mật khẩu</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" placeholder="Mật khẩu">
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever"> Tự động đăng nhập</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Đăng nhập">
+			</p></form>            </div>
+            <div class="modal-footer">
+                <p class="help-block text-left"><a href="https://teletruyen.com/dang-ky">Bạn chưa có tài khoản?</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+    <section class="container">
+    <a id="tt-reader-tools-skip" class="sr-only sr-only-focusable" href="#tt-page-tools">Đến thanh điều khiển đọc truyện</a>
+    <div class="breadcrumb-scroller-container">
+        <ul class="breadcrumb dragscroll breadcrumb-scroller" itemscope="" itemtype="http://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" href="https://teletruyen.com">
+                    <i class="glyphicon glyphicon-home"></i> <span itemprop="name">Trang Chủ</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" href="https://teletruyen.com/tim-kiem-nang-cao">
+                    <span itemprop="name">Truyện Tranh</span>
+                </a>
+                <meta itemprop="position" content="2">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" id="post-category-link" href="https://teletruyen.com/ke-hoach-trao-doi-me" data-img="https://teletruyen.com/storage/thumbnails/ke-hoach-trao-doi-me.jpg">
+                    <span itemprop="name">Kế Hoạch Trao Đổi Mẹ</span>
+                </a>
+                <meta itemprop="position" content="3">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem" class="active">
+                <a itemprop="item" id="post-link" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83">
+                    <span itemprop="name">Chap 83</span>
+                </a>
+                <meta itemprop="position" content="4">
+            </li>
+        </ul>
+    </div>
+    <div class="none-box m-b-30">
+        <h2 class="info-title single-title text-center text-capitalize">Kế Hoạch Trao Đổi Mẹ - Chap 83</h2>
+        <p class="date-desc text-center">
+            <i class="glyphicon glyphicon-time"></i> Đăng lúc 13:32 25/09/2026 <span class="hidden-xs">·</span>
+            <br class="visible-xs">
+            <span title="Cập nhật khi có bình luận mới hoặc sau mỗi 3 giờ"><i class="fas fa-eye"></i> 2M</span> · <a href="#comments"><span class="glyphicon glyphicon-comment"></span> 2</a>
+        </p>
+        <nav class="tt-reader-steps" aria-label="Điều hướng chương">
+                        <a class="tt-step" id="prev-link" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-82" aria-label="Chương trước">← Trước</a>
+                        <details class="tt-jump-disclosure" id="tt-chapter-picker">
+    <summary class="tt-jump-trigger"  aria-label="Chọn chương khác, đang đọc Chương 83" >
+                <span>Chương 83</span><i class="tt-jump-caret" aria-hidden="true"></i>    </summary>
+    <form class="tt-jump-native" method="get" action="https://teletruyen.com/ke-hoach-trao-doi-me"
+          data-chapter-url="/ke-hoach-trao-doi-me/__CHAPTER__">
+        <label>Chọn chương
+            <select name="den_chuong" required>
+                <option value="">Chọn chương…</option>
+                                                    <option value="chuong-83" data-name="83" selected>Chương 83</option>
+                                    <option value="chuong-82" data-name="82" >Chương 82</option>
+                                    <option value="chuong-81" data-name="81" >Chương 81</option>
+                                    <option value="chuong-80" data-name="80" >Chương 80</option>
+                                    <option value="chuong-79" data-name="79" >Chương 79</option>
+                                    <option value="chuong-78" data-name="78" >Chương 78</option>
+                                    <option value="chuong-77" data-name="77" >Chương 77</option>
+                                    <option value="chuong-76" data-name="76" >Chương 76</option>
+                                    <option value="chuong-75" data-name="75" >Chương 75</option>
+                                    <option value="chuong-74" data-name="74" >Chương 74</option>
+                                    <option value="chuong-73" data-name="73" >Chương 73</option>
+                                    <option value="chuong-72" data-name="72" >Chương 72</option>
+                                    <option value="chuong-71" data-name="71" >Chương 71</option>
+                                    <option value="chuong-70" data-name="70" >Chương 70</option>
+                                    <option value="chuong-69" data-name="69" >Chương 69</option>
+                                    <option value="chuong-68" data-name="68" >Chương 68</option>
+                                    <option value="chuong-67" data-name="67" >Chương 67</option>
+                                    <option value="chuong-66" data-name="66" >Chương 66</option>
+                                    <option value="chuong-65" data-name="65" >Chương 65</option>
+                                    <option value="chuong-64" data-name="64" >Chương 64</option>
+                                    <option value="chuong-63" data-name="63" >Chương 63</option>
+                                    <option value="chuong-62" data-name="62" >Chương 62</option>
+                                    <option value="chuong-61" data-name="61" >Chương 61</option>
+                                    <option value="chuong-60" data-name="60" >Chương 60</option>
+                                    <option value="chuong-59" data-name="59" >Chương 59</option>
+                                    <option value="chuong-58" data-name="58" >Chương 58</option>
+                                    <option value="chuong-57" data-name="57" >Chương 57</option>
+                                    <option value="chuong-56" data-name="56" >Chương 56</option>
+                                    <option value="chuong-55" data-name="55" >Chương 55</option>
+                                    <option value="chuong-54" data-name="54" >Chương 54</option>
+                                    <option value="chuong-53" data-name="53" >Chương 53</option>
+                                    <option value="chuong-52" data-name="52" >Chương 52</option>
+                                    <option value="chuong-51" data-name="51" >Chương 51</option>
+                                    <option value="chuong-50" data-name="50" >Chương 50</option>
+                                    <option value="chuong-49" data-name="49" >Chương 49</option>
+                                    <option value="chuong-48" data-name="48" >Chương 48</option>
+                                    <option value="chuong-47" data-name="47" >Chương 47</option>
+                                    <option value="chuong-46" data-name="46" >Chương 46</option>
+                                    <option value="chuong-45" data-name="45" >Chương 45</option>
+                                    <option value="chuong-44" data-name="44" >Chương 44</option>
+                                    <option value="chuong-43" data-name="43" >Chương 43</option>
+                                    <option value="chuong-42" data-name="42" >Chương 42</option>
+                                    <option value="chuong-41" data-name="41" >Chương 41</option>
+                                    <option value="chuong-40" data-name="40" >Chương 40</option>
+                                    <option value="chuong-39" data-name="39" >Chương 39</option>
+                                    <option value="chuong-38" data-name="38" >Chương 38</option>
+                                    <option value="chuong-37" data-name="37" >Chương 37</option>
+                                    <option value="chuong-36" data-name="36" >Chương 36</option>
+                                    <option value="chuong-35" data-name="35" >Chương 35</option>
+                                    <option value="chuong-34" data-name="34" >Chương 34</option>
+                                    <option value="chuong-33" data-name="33" >Chương 33</option>
+                                    <option value="chuong-32" data-name="32" >Chương 32</option>
+                                    <option value="chuong-31" data-name="31" >Chương 31</option>
+                                    <option value="chuong-30" data-name="30" >Chương 30</option>
+                                    <option value="chuong-29" data-name="29" >Chương 29</option>
+                                    <option value="chuong-28" data-name="28" >Chương 28</option>
+                                    <option value="chuong-27" data-name="27" >Chương 27</option>
+                                    <option value="chuong-26" data-name="26" >Chương 26</option>
+                                    <option value="chuong-25" data-name="25" >Chương 25</option>
+                                    <option value="chuong-24" data-name="24" >Chương 24</option>
+                                    <option value="chuong-23" data-name="23" >Chương 23</option>
+                                    <option value="chuong-22" data-name="22" >Chương 22</option>
+                                    <option value="chuong-21" data-name="21" >Chương 21</option>
+                                    <option value="chuong-20" data-name="20" >Chương 20</option>
+                                    <option value="chuong-19" data-name="19" >Chương 19</option>
+                                    <option value="chuong-18.5" data-name="18.5" >Chương 18.5</option>
+                                    <option value="chuong-18" data-name="18" >Chương 18</option>
+                                    <option value="chuong-17.5" data-name="17.5" >Chương 17.5</option>
+                                    <option value="chuong-17" data-name="17" >Chương 17</option>
+                                    <option value="chuong-16" data-name="16" >Chương 16</option>
+                                    <option value="chuong-15" data-name="15" >Chương 15</option>
+                                    <option value="chuong-14" data-name="14" >Chương 14</option>
+                                    <option value="chuong-13" data-name="13" >Chương 13</option>
+                                    <option value="chuong-12" data-name="12" >Chương 12</option>
+                                    <option value="chuong-11" data-name="11" >Chương 11</option>
+                                    <option value="chuong-10" data-name="10" >Chương 10</option>
+                                    <option value="chuong-9" data-name="9" >Chương 9</option>
+                                    <option value="chuong-8" data-name="8" >Chương 8</option>
+                                    <option value="chuong-7" data-name="7" >Chương 7</option>
+                                    <option value="chuong-6" data-name="6" >Chương 6</option>
+                                    <option value="chuong-5" data-name="5" >Chương 5</option>
+                                    <option value="chuong-4" data-name="4" >Chương 4</option>
+                                    <option value="chuong-3" data-name="3" >Chương 3</option>
+                                    <option value="chuong-2" data-name="2" >Chương 2</option>
+                                    <option value="chuong-1" data-name="1" >Chương 1</option>
+                            </select>
+        </label>
+        <button type="submit">Mở chương</button>
+    </form>
+</details>
+<dialog id="tt-jump-dialog" class="tt-jump-dialog" aria-labelledby="tt-jump-title">
+    <div class="tt-jump-head">
+        <h2 id="tt-jump-title" tabindex="-1">Chọn chương</h2>
+        <button type="button" aria-label="Đóng bộ chọn chương">×</button>
+    </div>
+    <input type="search" placeholder="Số hoặc tên chương" aria-label="Tìm theo số hoặc tên chương" autocomplete="off">
+    <ul class="tt-jump-results" aria-label="Các chương"></ul>
+    <p class="tt-jump-status" role="status" hidden>Không tìm thấy chương.</p>
+</dialog>
+<script>
+(() => {
+    const details = document.getElementById('tt-chapter-picker');
+    const dialog = document.getElementById('tt-jump-dialog');
+    if (typeof dialog.showModal !== 'function') return;
+
+    const primary = details.querySelector('summary');
+    const form = details.querySelector('form');
+    const search = dialog.querySelector('input');
+    const list = dialog.querySelector('ul');
+    const status = dialog.querySelector('[role="status"]');
+    const heading = dialog.querySelector('h2');
+    const normalize = value => value.trim().toLocaleLowerCase('vi').normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/^(?:chuong|chap)\s+/u, '').replace(/(\d),(\d)/g, '$1.$2');
+    const options = Array.from(form.elements.den_chuong.options).filter(option => option.value).map(option => ({
+        key: normalize(option.dataset.name), label: option.text, current: option.defaultSelected,
+        url: form.dataset.chapterUrl.replace('__CHAPTER__', encodeURIComponent(option.value))
+    }));
+    let opener;
+    let matches;
+
+    function render() {
+        const query = normalize(search.value);
+        const exact = [], other = [];
+        for (const option of options) {
+            if (query && option.key === query) exact.push(option);
+            else if (option.key.includes(query)) other.push(option);
+        }
+        matches = exact.concat(other);
+        const batch = document.createDocumentFragment();
+        for (const option of matches) {
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = option.url;
+            link.textContent = option.label;
+            if (option.current) {
+                link.setAttribute('aria-current', 'page');
+                const current = document.createElement('small');
+                current.textContent = 'Đang đọc';
+                link.append(current);
+            }
+            li.append(link);
+            batch.append(li);
+        }
+        list.replaceChildren(batch);
+        list.scrollTop = 0;
+        status.hidden = matches.length > 0;
+    }
+
+    function show(trigger) {
+        opener = trigger;
+        search.value = '';
+        render();
+        dialog.showModal();
+        trigger.setAttribute('aria-expanded', 'true');
+        // Leave the list visible on touch screens until the reader asks to type.
+        if (window.matchMedia('(pointer: coarse)').matches) heading.focus({preventScroll: true});
+        else search.focus({preventScroll: true});
+        list.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    }
+    function wire(trigger) {
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-controls', dialog.id);
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            show(trigger);
+        });
+    }
+    wire(primary);
+    function wireBottom() {
+        const extra = document.querySelector('.tt-jump-extra');
+        if (extra) wire(extra);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireBottom, {once:true});
+    else wireBottom();
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !event.isComposing) {
+            event.preventDefault();
+            event.stopPropagation();
+            dialog.close();
+        }
+    });
+    dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        opener?.setAttribute('aria-expanded','false');
+        opener?.focus({preventScroll:true});
+    });
+    search.addEventListener('input', render);
+    search.addEventListener('keydown', event => {
+        if (event.isComposing) return;
+        if (event.key === 'ArrowDown' && matches.length) {
+            event.preventDefault();
+            list.querySelector('a').focus();
+        } else if (event.key === 'Enter' && matches.length) {
+            event.preventDefault();
+            const query = normalize(search.value);
+            if (matches.length === 1 || (query && matches[0].key === query && matches[1]?.key !== query)) {
+                window.location.assign(matches[0].url);
+            } else list.querySelector('a').focus();
+        }
+    });
+})();
+</script>
+                        <span class="tt-step tt-step-end" aria-label="Chương mới nhất">Mới nhất</span>
+                    </nav>
+        <div class="margin-bottom-15px">
+            <div class="bs-callout bs-callout-danger info">
+                Bấm vào <span class="glyphicon glyphicon-arrow-left"></span> / <span class="glyphicon glyphicon-arrow-right"></span> để chuyển chương. <span class="hidden-xs hidden-sm hidden-md">Hoặc sử dụng phím <kbd>←</kbd> <kbd>→</kbd> để di chuyển qua lại giữa các chương.</span> <span class="hidden-xs">Bấm vào <i class="fas fa-sun"></i>/<i class="fas fa-moon"></i> để đổi sáng/tối.</span> Nếu không xem được truyện, vui lòng để lại <a href="#comments">bình luận</a> cho chúng mình biết nhé!
+            </div>
+            <div id="report-error" class="text-center">
+                <button type="button" class="v-btn bg-email m-t-b-0 alertError"><i class="fas fa-bug" aria-hidden="true"></i> Báo lỗi chương</button>
+                <span class="tt-chapter-report-status" role="status"></span>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="none-shadow">
+	<style>
+	.view-chapter p {
+    margin-bottom: 16px;
+    line-height: inherit;
+    font-size: inherit;
+}
+		.view-chapter p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+    max-width: 100%;
+}
+	</style>
+    <div id="view-chapter" class="view-chapter" data-chapter-id="71252"
+         data-report-url="https://teletruyen.com/api/chapter/reportChapter">
+                                <img id="reader-page-1" data-reader-page="1"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 1" width="900" height="900"
+                              src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_0.jpg" loading="eager" fetchpriority="high"
+                     >
+                <img id="reader-page-2" data-reader-page="2"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 2" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_1.jpg" class="lazy"
+                     >
+                <img id="reader-page-3" data-reader-page="3"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 3" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_2.jpg" class="lazy"
+                     >
+                <img id="reader-page-4" data-reader-page="4"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 4" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_3.jpg" class="lazy"
+                     >
+                <img id="reader-page-5" data-reader-page="5"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 5" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_4.jpg" class="lazy"
+                     >
+                <img id="reader-page-6" data-reader-page="6"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 6" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_5.jpg" class="lazy"
+                     >
+                <img id="reader-page-7" data-reader-page="7"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 7" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_6.jpg" class="lazy"
+                     >
+                <img id="reader-page-8" data-reader-page="8"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 8" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_7.jpg" class="lazy"
+                     >
+                <img id="reader-page-9" data-reader-page="9"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 9" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_8.jpg" class="lazy"
+                     >
+                <img id="reader-page-10" data-reader-page="10"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 10" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_9.jpg" class="lazy"
+                     >
+                <img id="reader-page-11" data-reader-page="11"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 11" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_10.jpg" class="lazy"
+                     >
+                <img id="reader-page-12" data-reader-page="12"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 12" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_11.jpg" class="lazy"
+                     >
+                <img id="reader-page-13" data-reader-page="13"
+             alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 13" width="900" height="900"
+                              data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_12.jpg" class="lazy"
+                     >
+                    </div>
+</div>
+<template id="tt-image-notice-template">
+    <div class="tt-image-notice">
+        <p class="tt-image-status" role="status"></p>
+        <button type="button" class="tt-image-retry">Thử tải lại</button>
+        <button type="button" class="tt-image-report">Báo lỗi ảnh</button>
+        <p class="tt-report-status" role="status"></p>
+    </div>
+</template>
+<section class="container">
+    <div class="text-center post-credit">
+        <div class="post-credit-background" style="background-image: url(&quot;https://teletruyen.com/storage/thumbnails/ke-hoach-trao-doi-me.jpg&quot;);"></div>
+        <div class="post-credit-content">
+            <p>Truyện tranh:</p>
+            <h3 class="credit-title">
+                <a href="https://teletruyen.com/ke-hoach-trao-doi-me">Kế Hoạch Trao Đổi Mẹ</a> - Chap 83
+            </h3>
+            <p>Điểm: 10.0000<sub>/10</sub> · 1 đánh giá</p>
+            <hr>
+            <p>Để lại bình luận để ủng hộ TeleTruyen nhé, cám ơn các bạn! <span class="glyphicon glyphicon-heart"></span></p>
+        </div>
+    </div>
+    <div class="margin-top-15px">
+        <div class="none-box m-b-30">
+            <nav class="tt-reader-steps" aria-label="Điều hướng cuối chương">
+                                <a class="tt-step" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-82" aria-label="Chương trước">← Trước</a>
+                                <a class="tt-jump-trigger tt-jump-extra" href="https://teletruyen.com/ke-hoach-trao-doi-me#danh-sach-chuong"
+       aria-label="Chọn chương khác, đang đọc Chương 83"><span>Chương 83</span><i class="tt-jump-caret" aria-hidden="true"></i></a>
+                                <span class="tt-step tt-step-end" aria-label="Chương mới nhất">Mới nhất</span>
+                            </nav>
+            <div class="text-center select-chapter margin-bottom-15px">
+                <span class="text-line">Đăng lên</span>
+                <div class="socials-share">
+                    <a class="bg-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83" target="_blank" rel="noopener"><span class="fab fa-facebook-f"></span> Chia sẻ</a>
+                    <a id="copy-url" class="bg-email" href="javascript:void(0);" title="Sao chép URL"><span class="glyphicon glyphicon-link"></span> <span class="hidden-xs">URL</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="margin-bottom-15px"></div>
+    </div>
+    <style>
+    .title-name{
+        background-size: auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-position: center;
+    }
+</style>
+<div class="none-box m-b-30">
+    <h3 class="blue-title">Bình luận</h3>
+    <div class="widget">
+        <div id="comments" class="comments-area">
+            <div id="respond" class="comment-respond">
+                <h3 id="reply-title" class="comment-reply-title">Để lại một bình luận </h3>
+                                <p class="must-log-in">Bạn phải đăng nhập để đăng bình luận.</p>
+                            </div>
+            <hr class="m-b-40">
+            <h4 class="comments-title">Có 2 bình luận<span class="pull-right sort-cmt"><i class="glyphicon glyphicon-sort"></i> Mới</span></h4>
+            <span class="title-line"></span>
+            <ol class="comment-list">
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/user.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl1-badge">1</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/1.gif)">Sozo no kami</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 1</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    12/11/2026 19:09
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    Hay
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/user.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl1-badge">1</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/1.gif)">Jerrythai</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 1</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    30/06/2026 10:07
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    Có thấy gì đâu
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                            </ol>
+            <div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+    <style>
+.tt-site-footer {
+    --tt-footer-blue: var(--theme-color, #337ab7);
+    --tt-footer-link: var(--dark-default-color, var(--tt-footer-blue));
+    --tt-footer-emphasis: var(--dark-default-color, #23527c);
+    --tt-footer-line: var(--dark-bg-3, #dce4eb);
+    margin-top: 28px;
+    border-top: 1px solid var(--tt-footer-line);
+    background-color: var(--dark-bg-2, var(--blur-3-color, #fff));
+    color: var(--dark-default-color, var(--default-color, #525666));
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+    .tt-site-footer {
+        --tt-footer-link: color-mix(in srgb, var(--tt-footer-blue) 35%, var(--dark-default-color, var(--tt-footer-blue)));
+    }
+}
+
+.tt-site-footer .tt-footer-inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1230px;
+    margin: 0 auto;
+    padding-right: 28px;
+    padding-left: 28px;
+}
+
+.tt-site-footer .tt-footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr) minmax(0, .55fr);
+    gap: 48px;
+    padding-top: 28px;
+    padding-bottom: 26px;
+}
+
+.tt-site-footer a {
+    color: var(--tt-footer-link);
+    text-decoration: none;
+}
+
+.tt-site-footer a:hover,
+.tt-site-footer a:focus-visible {
+    color: var(--tt-footer-emphasis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tt-site-footer a:focus-visible {
+    outline: 2px solid var(--tt-footer-link);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.tt-site-footer a.tt-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    color: var(--tt-footer-link);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.tt-site-footer .tt-footer-spark {
+    font-size: .66em;
+}
+
+.tt-site-footer .tt-footer-description {
+    max-width: 48ch;
+    margin: 14px 0 0;
+    color: inherit;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer .tt-footer-heading {
+    margin: 1px 0 10px;
+    padding-left: 9px;
+    border-left: 3px solid var(--tt-footer-link);
+    color: var(--tt-footer-emphasis);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+.tt-site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tt-site-footer .tt-footer-directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+}
+
+.tt-site-footer .tt-footer-directory a,
+.tt-site-footer .tt-footer-policy a:not([data-fanpage-link]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer a.tt-footer-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 6px 13px 6px 7px;
+    border-radius: 12px;
+    background-color: var(--dark-bg-color, #edf4fa);
+    color: var(--tt-footer-emphasis);
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer a.tt-footer-contact:hover,
+.tt-site-footer a.tt-footer-contact:focus-visible {
+    background-color: var(--dark-bg-3, #deecf7);
+}
+
+.tt-site-footer .tt-footer-contact-icon {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background-color: var(--tt-footer-blue);
+    color: #fff;
+    font-size: 14px;
+}
+
+.tt-site-footer .tt-footer-contact-copy {
+    display: grid;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.tt-site-footer .tt-footer-contact-copy small {
+    color: var(--dark-default-color, var(--default-color, #525666));
+    font-size: 11px;
+}
+
+.tt-site-footer .tt-footer-contact-copy strong {
+    font-size: 13px;
+}
+
+.tt-site-footer .tt-footer-bar {
+    border-top: 1px solid var(--tt-footer-line);
+    background-color: var(--dark-bg-color, var(--blur-3-color, #fff));
+}
+
+.tt-site-footer .tt-footer-bar-inner,
+.tt-site-footer .tt-footer-policy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tt-site-footer .tt-footer-bar-inner {
+    justify-content: space-between;
+    gap: 6px 26px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 13px;
+}
+
+.tt-site-footer .tt-footer-copyright {
+    margin: 0;
+}
+
+.tt-site-footer .tt-footer-policy {
+    gap: 0 16px;
+}
+
+@media (max-width: 900px) {
+    .tt-site-footer .tt-footer-main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px 36px;
+    }
+
+    .tt-site-footer .tt-footer-intro {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .tt-site-footer .tt-footer-inner {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .tt-site-footer .tt-footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 21px;
+        padding-top: 23px;
+        padding-bottom: 23px;
+    }
+
+    .tt-site-footer .tt-footer-description {
+        margin-top: 8px;
+    }
+
+    .tt-site-footer .tt-footer-directory a,
+    .tt-site-footer .tt-footer-policy a:not([data-fanpage-link]) {
+        min-height: 36px;
+    }
+
+    .tt-site-footer .tt-footer-bar-inner {
+        display: grid;
+        gap: 4px;
+        padding-top: 14px;
+        padding-bottom: 16px;
+    }
+}
+</style>
+<footer class="tt-site-footer" aria-label="Chân trang">
+    <div class="tt-footer-inner tt-footer-main">
+        <div class="tt-footer-intro">
+            <a class="tt-footer-brand" href="https://teletruyen.com">
+                <span class="tt-footer-spark" aria-hidden="true">✦</span>
+                <span>TeleTruyen</span>
+            </a>
+            <p class="tt-footer-description">Đọc truyện tranh tiếng Việt trên TeleTruyen. Khám phá bộ truyện mới, theo dõi những chương vừa cập nhật và quay lại đọc tiếp bộ truyện bạn yêu thích.</p>
+        </div>
+        <nav aria-labelledby="tt-footer-directory-heading">
+            <h2 class="tt-footer-heading" id="tt-footer-directory-heading">Danh mục</h2>
+            <ul class="tt-footer-directory">
+                                    <li><a href="/">Trang chủ</a></li>
+                                    <li><a href="/danh-sach/truyen-moi-cap-nhat">Mới cập nhật</a></li>
+                                    <li><a href="/danh-sach/truyen-tranh-moi">Truyện mới</a></li>
+                                    <li><a href="/#day-charts">Bảng xếp hạng</a></li>
+                                    <li><a href="/tim-kiem-nang-cao">Danh sách truyện</a></li>
+                                    <li><a href="/random">Truyện ngẫu nhiên</a></li>
+                            </ul>
+        </nav>
+        <div>
+            <h2 class="tt-footer-heading">Liên hệ</h2>
+                    </div>
+    </div>
+    <div class="tt-footer-bar">
+        <div class="tt-footer-inner tt-footer-bar-inner">
+            <p class="tt-footer-copyright">© 2026 TeleTruyen</p>
+            <nav aria-label="Thông tin và chính sách">
+                <ul class="tt-footer-policy">
+                                            <li><a href="https://teletruyen.com/thong-tin/gioi-thieu">Giới thiệu</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/dieu-khoan">Điều khoản</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/chinh-sach-bao-mat">Bảo mật</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/dmca">DMCA</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/lien-he">Liên hệ</a></li>
+                                        <li><a class="site-fanpage-link"
+   data-fanpage-link href="https://www.facebook.com/profile.php?id=61596706397012">
+    <span class="site-fanpage-link__icon" aria-hidden="true">f</span>
+    <span class="site-fanpage-link__label">Facebook</span>
+</a>
+</li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+                    <!-- managed-footer-links -->
+                <div style="display:none" class="col-md-3">
+                            <a href="https://keoworldcup2026.tv">kèo bóng đá</a>
+                            <a href="https://adidas-fifa.com">soi kèo bóng đá</a>
+                            <a href="https://zhi.in.net/">go88</a>
+                            <a href="https://tylebongda.biz">tỷ lệ bóng đá</a>
+                            <a href="https://sunwin.spot/">https://sunwin.spot/</a>
+                            <a href="https://xocdia38.com/">https://xocdia38.com/</a>
+                            <a href="https://go88w.com">go88</a>
+                            <a href="https://sunwin22.com">SUNWIN</a>
+                            <a href="https://tinsoikeo1.com">keonhacai5</a>
+                            <a href="https://u888vip.org/">u888vip</a>
+                            <a href="https://nowgoal.ing/">nowgoal</a>
+                            <a href="https://experts-univers.com/">truc tiep bong da xoilac</a>
+                            <a href="https://www.mobilehci09.org/">ดูบอล</a>
+                            <a href="https://kqbd39.com/">https://kqbd39.com/</a>
+                            <a href="https://alahlyg.sa.com/">https://alahlyg.sa.com/</a>
+                            <a href="https://sunwinmobile.com/">sunwinmobile</a>
+                            <a href="https://hitclub247.jp.net/">hitclub</a>
+                            <a href="https://nettruyenbb.com/">nettruyen</a>
+                            <a href="https://nowgoal.wales/">nowgoal</a>
+                            <a href="https://tylekeo24h.club/">kèo nhà cái</a>
+                            <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
+                            <a href="https://kqbd24h.site/">kqbd</a>
+                            <a href="https://b52clubs.golf/">B52 club</a>
+                            <a href="https://go88me.net">GO88</a>
+                            <a href="https://xoso66io.com/">https://xoso66io.com/</a>
+                            <a href="https://xoso66c.com/">xoso66c.com</a>
+                            <a href="https://xoso66.courses/">https://xoso66.courses/</a>
+                            <a href="https://qh88alf.com/">https://qh88alf.com/</a>
+                            <a href="https://sunwinf.jp.net/">sunwin</a>
+                            <a href="https://hello88.com.vc/">HELLO88</a>
+                            <a href="https://xocdia88.com.vc">xocdia88</a>
+                            <a href="https://8kbet.mov">8kbet</a>
+                            <a href="https://fb68.com.vc">fb68</a>
+                            <a href="https://sunwin69.net/">sunwinmobile</a>
+                            <a href="https://phimmoic.cc">phimmoi</a>
+                            <a href="https://ketquabongda.kim/">kqbd</a>
+                            <a href="https://ok365.ru.com/">ok365</a>
+                            <a href="https://tt88casino.bet/">TT88</a>
+                            <a href="https://hello88tv.com/">hello88</a>
+                            <a href="https://allianzi.co.uk/">hello88</a>
+                            <a href="https://888new.football/">888new</a>
+                            <a href="https://888bb.ing/">888B</a>
+                            <a href="https://good8898.com/">good88</a>
+                            <a href="https://uu88.bz/">uu88</a>
+                            <a href="https://23winlv.com/">23win</a>
+                            <a href="https://78win.soccer/">78win</a>
+                            <a href="https://358winvn.win/">358win</a>
+                            <a href="https://motchillwe.org/">motchill</a>
+                            <a href="https://cakhiatvc.io/">Cakhia</a>
+                            <a href="https://cakhiatvc.live/">CakhiaTV</a>
+                            <a href="https://gavangtv.chat/">GavangTV</a>
+                            <a href="https://sutbongtv.channel/">SutbongTV</a>
+                    </div>
+    </footer>
+    <div id="tt-page-tools" role="navigation" aria-label="Thanh điều khiển trang" class="footer-tools-bar text-center hidden  tt-chapter-tools ">
+        <div class="container">
+            <div class="auto-scroll-container">
+                <a class="tt-tool" href="https://teletruyen.com" aria-label="Về trang chủ" title="Về trang chủ"><span class="glyphicon glyphicon-home" aria-hidden="true"></span></a>
+                <span class="divide-bar"></span>
+                                <a class="tt-tool" href="https://teletruyen.com/ke-hoach-trao-doi-me" aria-label="Danh sách chương truyện" title="Danh sách chương truyện"><span class="glyphicon glyphicon-level-up" aria-hidden="true"></span></a>
+                <span class="divide-bar"></span>
+                                                        <a class="tt-tool" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-82" aria-label="Chương trước" title="Chương trước"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></a>
+                                                            <span class="tt-tool" role="link" aria-disabled="true" aria-label="Đang ở chương mới nhất" title="Đang ở chương mới nhất"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></span>
+                                        <span class="divide-bar"></span>
+                                                <button type="button" id="turn-light" class="tt-tool fas fa-lightbulb" aria-label="Chế độ tối" aria-pressed="false" title="Chuyển sang sáng/tối"></button>
+            </div>
+        </div>
+    </div>
+    <div id="go-to-top" class="back-to-top" style="display: none;"><span class="glyphicon glyphicon-chevron-up" title="Trở lên trên"></span></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.min.js" integrity="sha512-VMl48m6saA54JWGUPVnSqp9gDFdJ1XPIKHAI+SP05D93n+Ma5T8osuxhTnxNvFfc5zVF+bWbxmCCj4EbsWUVyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+        });
+    </script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" id="jquery-js"></script>
+    <script src="https://teletruyen.com/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script>
+        $('#loginform').submit(function(e){
+            e.preventDefault();
+            var email = $('#user_login').val();
+            var password = $('#user_pass').val();
+            $.ajax({
+                url: "https://teletruyen.com/auth-login",
+                type: "POST",
+                data: {
+                    email: email,
+                    password: password,
+                    _token: "iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb"
+                },
+                success: function(data){
+                    if(data.status == 'success'){
+                        window.location.href = "/";
+                    }else{
+                        alert(data.message);
+                    }
+                }
+            });
+        });
+        $('.navbar-user-avatar').click(function(){
+            $('.user-info-container').toggleClass('hidden');
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const toolbar = document.querySelector('.footer-tools-bar');
+            if (!toolbar) return;
+            let previousY = window.scrollY;
+            window.addEventListener('scroll', function () {
+                const y = window.scrollY;
+                if (!toolbar.querySelector(':focus-visible')) {
+                    toolbar.classList.toggle('hidden', !(y > 50 && y < previousY));
+                }
+                previousY = y;
+            }, {passive: true});
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const button = document.getElementById('turn-light');
+            const stylesheet = document.getElementById('dark-mode-css');
+            if (!button || !stylesheet) return;
+            const icon = button.querySelector('.fas') || button;
+            let dark = false;
+            try { dark = localStorage.getItem('theme') === 'dark'; } catch {}
+            function applyTheme() {
+                if (dark) stylesheet.href = '/assets/css/dark-v1.1.3.min.css';
+                else stylesheet.removeAttribute('href');
+                icon.classList.toggle('fa-moon', dark);
+                icon.classList.toggle('fa-lightbulb', !dark);
+                button.setAttribute('aria-pressed', String(dark));
+            }
+            applyTheme();
+            button.addEventListener('click', function () {
+                dark = !dark;
+                applyTheme();
+                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+            });
+        });
+    </script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const o=document.getElementById("go-to-top");window.addEventListener("scroll",(function(){window.scrollY>100?o.style.display="block":o.style.display="none"})),o.addEventListener("click",(function(){window.scrollTo({top:0,behavior:"smooth"})}))}));</script>
+    <script>let debounceTimer;$(".search-icon").click((function(){$(".search-form").toggleClass("hidden"),$(".navbar-nav").toggleClass("hidden"),$(".noti-mobile").toggleClass("hidden"),$(window).width()<768&&($(".search-form").toggleClass("right-search"),$(".logo-link").toggleClass("hidden")),$(this).toggleClass("hidden")})),$(".turn-search-off").click((function(){$(".search-form").toggleClass("hidden"),$(".navbar-nav").toggleClass("hidden"),$(".noti-mobile").toggleClass("hidden"),$(".search-icon").toggleClass("hidden"),$(window).width()<768&&($(".search-form").toggleClass("right-search"),$(".logo-link").toggleClass("hidden"))})),$(".search-txt").keyup((function(){const e=$(this).val();clearTimeout(debounceTimer),debounceTimer=setTimeout((function(){e.length>0?($("#search-result").addClass("search-result"),$.ajax({url:urlSearch,type:"POST",data:{keyword:e,_token:csrf_token},success:function(e){$("#search-result ul").html(e)}})):($("#search-result ul").html(""),$("#search-result").removeClass("search-result"))}),300)}));</script>
+    <script src="https://teletruyen.com/assets/js/tt-reading-v2.js" defer
+    data-guest="1"
+    data-user-id=""
+    data-comic-id="439"
+    data-title="Kế Hoạch Trao Đổi Mẹ"
+    data-chapter="83"
+    data-path="/ke-hoach-trao-doi-me/chuong-83"></script>
+<script>
+    var id_item = '439';
+    var chapter_id = '71252';
+    var table = "comic";
+</script>
+<script type="text/javascript" src="/assets/js/tinymce.min.js"></script>
+<script type="text/javascript" src="/assets/js/comment.min.js"></script>
+<script>
+    (() => {
+        const reader = document.getElementById('view-chapter');
+        const template = document.getElementById('tt-image-notice-template');
+        const notices = new WeakMap();
+        const reported = new Set();
+        const skip = document.getElementById('tt-reader-tools-skip');
+        skip.addEventListener('click', event => {
+            const tools = document.getElementById('tt-page-tools');
+            if (!tools) return;
+            event.preventDefault();
+            tools.classList.remove('hidden');
+            tools.querySelector('a').focus({ preventScroll: true });
+        });
+
+        function showFailure(image) {
+            const page = image.dataset.readerPage;
+            const source = image.dataset.src || image.getAttribute('src');
+            let notice = notices.get(image);
+            if (!notice) {
+                notice = template.content.firstElementChild.cloneNode(true);
+                const report = notice.querySelector('.tt-image-report');
+                const message = notice.querySelector('.tt-report-status');
+                report.textContent = 'Báo lỗi ảnh ' + page;
+                report.disabled = reported.has(page);
+                if (report.disabled) message.textContent = 'Đã báo lỗi ảnh ' + page + '.';
+                report.addEventListener('click', async () => {
+                    if (report.disabled) return;
+                    report.disabled = true;
+                    message.textContent = 'Đang gửi báo lỗi…';
+                    try {
+                        const response = await fetch(reader.dataset.reportUrl, {
+                            method: 'POST', credentials: 'same-origin',
+                            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+                            body: new URLSearchParams({ id: reader.dataset.chapterId, page: page })
+                        });
+                        if (!response.ok) throw new Error('Report rejected');
+                        await response.json();
+                        reported.add(page);
+                        message.textContent = 'Đã báo lỗi ảnh ' + page + '.';
+                    } catch {
+                        report.disabled = false;
+                        message.textContent = 'Chưa gửi được báo lỗi. Bạn có thể thử lại.';
+                    }
+                });
+                notice.querySelector('.tt-image-retry').addEventListener('click', function () {
+                    if (!source || this.disabled) return;
+                    this.disabled = true;
+                    notice.querySelector('.tt-image-status').textContent = 'Đang tải lại ảnh ' + page + '…';
+                    image.removeAttribute('src');
+                    image.src = source;
+                });
+                image.after(notice);
+                notices.set(image, notice);
+            }
+            image.classList.add('tt-image-failed');
+            image.setAttribute('aria-hidden', 'true');
+            notice.querySelector('.tt-image-status').textContent = 'Không tải được ảnh trang ' + page + '.';
+            notice.querySelector('.tt-image-retry').disabled = !source;
+        }
+
+        reader.addEventListener('error', event => {
+            if (event.target.matches('img[data-reader-page]')) showFailure(event.target);
+        }, true);
+        reader.addEventListener('load', event => {
+            const image = event.target;
+            const notice = notices.get(image);
+            if (!notice || !image.naturalWidth) return;
+            image.classList.remove('tt-image-failed', 'error');
+            if (image.classList.contains('lazy')) image.classList.add('loaded');
+            image.removeAttribute('aria-hidden');
+            notice.remove();
+            notices.delete(image);
+        }, true);
+        reader.querySelectorAll('img[data-reader-page]').forEach(image => {
+            const src = image.getAttribute('src');
+            if ((!src && !image.dataset.src) || (src && image.complete && !image.naturalWidth)) {
+                showFailure(image);
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            if (event.defaultPrevented || event.repeat || event.isComposing ||
+                event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const target = event.target;
+            if (target instanceof Element && (target.isContentEditable ||
+                target.closest('input, textarea, select, button, a, summary, [role="textbox"], [role="combobox"], [role="listbox"], [role="dialog"]'))) return;
+            if (document.querySelector('.modal.in, dialog[open]') || !window.getSelection()?.isCollapsed) return;
+            const link = document.getElementById(event.key === 'ArrowLeft' ? 'prev-link' : 'next-link');
+            if (link) {
+                event.preventDefault();
+                link.click();
+            }
+        });
+    })();
+</script>
+<script>
+    $(document).ready(function() {
+                $('#copy-url').click(function() {
+            var $temp = $("<input>");
+            $("body").append($temp);
+            $temp.val(window.location.href).select();
+            document.execCommand("copy");
+            $temp.remove();
+            alert("Đã sao chép liên kết");
+        });
+        $('.btn-follow').click(function() {
+            $.ajax({
+                url: 'https://teletruyen.com/follow',
+                type: 'POST',
+                data: {
+                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    id: '439',
+                    type: 'comic'
+                },
+                success: function(response) {
+                    alert(response.message);
+                },
+                error: function() {
+                    alert("Lỗi");
+                }
+            });
+        });
+        $('.btn-change-server').click(function() {
+            var id = $(this).data('id');
+            var btn = $(this);
+            $.ajax({
+                url: 'https://teletruyen.com/changeServer',
+                type: 'POST',
+                data: {
+                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    id: id,
+                },
+                success: function(response) {
+                    $('.btn-change-server').addClass('btn-primary').removeClass('btn-success');
+                    btn.addClass('btn-success').removeClass('btn-primary');
+                    $('.reading-detail').empty();
+                    response.images.forEach(function(item) {
+                        $('.reading-detail').append(`<div class="page-chapter"><img alt="Truyện tranh online" src="${item.link}"></div>`);
+                    });
+                },
+                error: function() {
+                    alert("Lỗi");
+                }
+            });
+        });
+        $(".alertError").click((function () {
+            const buttons = $('.alertError').prop('disabled', true);
+            const status = $(this).siblings('.tt-chapter-report-status');
+            status.text('Đang gửi báo lỗi…');
+            $.ajax({
+                url: "https://teletruyen.com/api/chapter/reportChapter",
+                type: 'POST',
+                data: {
+                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    id: chapter_id,
+                },
+                success: function () {
+                    $('.tt-chapter-report-status').text('Đã báo lỗi chương.');
+                },
+                error: function () {
+                    buttons.prop('disabled', false);
+                    status.text('Chưa gửi được báo lỗi. Bạn có thể thử lại.');
+                }
+            })
+        }));
+
+
+    });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"60b0af7ceeed4dc0a3ce26b297968595","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

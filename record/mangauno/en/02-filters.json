@@ -1,0 +1,75 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 4237239660432093896
+ },
+ "result": [
+  {
+   "type": "CheckBox",
+   "name": "Include adult (18+)",
+   "default": false
+  },
+  {
+   "type": "Select",
+   "name": "Type",
+   "values": [
+    "All",
+    "Manga",
+    "Manhwa",
+    "Manhua",
+    "Webtoon"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Status",
+   "values": [
+    "All",
+    "Ongoing",
+    "Completed",
+    "Hiatus",
+    "Cancelled"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Sort",
+   "values": [
+    "Popularity",
+    "Score",
+    "Latest chapter",
+    "A–Z",
+    "Newest added",
+    "Oldest added"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Year (1900-2026)",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "Min",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "Max",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796586545255
+}

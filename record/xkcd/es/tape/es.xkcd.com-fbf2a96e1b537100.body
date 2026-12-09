@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>xkcd en español - Quince Años</title>
+    <link rel="alternate" type="application/rss+xml" title="xkcd en español rss" href="https://es.xkcd.com/rss.xml">
+    <link rel="icon" href="https://es.xkcd.com/theme/img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="https://es.xkcd.com/theme/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="https://es.xkcd.com/theme/css/general.css" media="screen" title="Default">
+    <!--[if IE]>
+      <link rel="stylesheet" type="text/css" href="https://es.xkcd.com/theme/css/ieonly.css" media="screen" title="Default" />
+    <![endif]-->
+    <style type="text/css">
+      #custom { padding: 0px; margin: 0px; font-size: 12px; }
+      #custom a { font-size: 12px; }
+      #custom a:hover { font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="topContainer">
+            <div id="topLeft" class="dialog">
+                <div class="hd"><div class="c"></div></div>
+                <div class="bd">
+                    <div class="c">
+                        <div class="s">
+                            <div id="custom">
+                                Esto es una traducción al español no oficial del webcómic <a href="https://www.xkcd.com/">xkcd</a> de <a href="https://en.wikipedia.org/wiki/Randall_Munroe">Randall Munroe</a>.
+                            </div>
+                            <ul>
+                                <li><a href="https://es.xkcd.com/archive/">Archivo</a></li>
+                                <li><a href="https://xkcd.com">xkcd original</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ft"><div class="c"></div></div>
+            </div>
+            <div id="topRight" class="dialog">
+                <div class="hd"><div class="c"></div></div>
+                <div class="bd">
+                    <div class="c">
+                        <div class="s">
+                            <div id="topRightContainer">
+                                <div id="logo">
+                                    <a href="https://es.xkcd.com/">
+                                        <h1>xkcd en español</h1>
+                                    </a>
+                                    <h2 style="font-size: 16px;">Un webcómic sobre romance, sarcasmo, mates y lenguaje.</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ft"><div class="c"></div></div>
+            </div>
+        </div>
+        <div id="contentContainer">
+            <div id="middleContent" class="dialog">
+                <div class="hd"><div class="c"></div></div>
+                <div class="bd">
+                    <div class="c">
+                        <div class="s">
+        <h1>Quince Años</h1>
+
+        <ul class="comicNav">
+    <li><a href="https://es.xkcd.com/strips/pong/">|&lt;</a></li>
+        <li><a href="https://es.xkcd.com/strips/rebufo/" accesskey="a">&lt;&nbsp;Anterior</a></li>
+    <li><a href="#" id="random-comic-button-quince-años">&lt; Aleatorio &gt;</a></li>         <li><a href="#" class="disabled">Siguiente&nbsp;&gt;</a></li>
+    <li><a href="https://es.xkcd.com/">&gt;|</a></li>
+</ul>
+ <script>
+    // Function to handle random redirection
+    function goToRandomComic(event) {
+        event.preventDefault();
+        if (typeof allComicUrls !== 'undefined' && allComicUrls.length > 0) {
+            const randomIndex = Math.floor(Math.random() * allComicUrls.length);
+            const randomUrl = allComicUrls[randomIndex];
+            // Avoid redirecting to the current page if it's randomly selected
+            if (randomUrl !== window.location.pathname) {
+                 window.location.href = randomUrl;
+            } else {
+                // Optional: Try again if it picked the current page, or just do nothing
+                console.log("Randomly selected the current page. Trying again might be needed.");
+                // You could call the function again, but beware of potential infinite loops
+                // if there's only one comic. A simple approach is to just not redirect.
+            }
+        } else {
+            console.error("Comic URL list (allComicUrls) is not available.");
+            alert("No se pudo encontrar la lista de tiras para la selección aleatoria.");
+        }
+    }
+
+    // Add event listeners to all random buttons on the page
+    // Use querySelectorAll in case the macro is used multiple times (e.g., top and bottom nav)
+    document.querySelectorAll('[id^="random-comic-button-"]').forEach(button => {
+        // Check if listener already attached to prevent duplicates if script block somehow repeats
+        if (!button.dataset.listenerAttached) {
+             button.addEventListener('click', goToRandomComic);
+             button.dataset.listenerAttached = 'true'; // Mark as attached
+        }
+    });
+</script>
+ 
+        <div id="comic">
+  <img alt="Quince Años" title=""¿Quieres sentirte viejo?" "Sí."" class="strip" src="https://es.xkcd.com/images/quince-años.png">
+</div>
+ 
+        <ul class="comicNav">
+    <li><a href="https://es.xkcd.com/strips/pong/">|&lt;</a></li>
+        <li><a href="https://es.xkcd.com/strips/rebufo/" accesskey="a">&lt;&nbsp;Anterior</a></li>
+    <li><a href="#" id="random-comic-button-quince-años">&lt; Aleatorio &gt;</a></li>         <li><a href="#" class="disabled">Siguiente&nbsp;&gt;</a></li>
+    <li><a href="https://es.xkcd.com/">&gt;|</a></li>
+</ul>
+ <script>
+    // Function to handle random redirection
+    function goToRandomComic(event) {
+        event.preventDefault();
+        if (typeof allComicUrls !== 'undefined' && allComicUrls.length > 0) {
+            const randomIndex = Math.floor(Math.random() * allComicUrls.length);
+            const randomUrl = allComicUrls[randomIndex];
+            // Avoid redirecting to the current page if it's randomly selected
+            if (randomUrl !== window.location.pathname) {
+                 window.location.href = randomUrl;
+            } else {
+                // Optional: Try again if it picked the current page, or just do nothing
+                console.log("Randomly selected the current page. Trying again might be needed.");
+                // You could call the function again, but beware of potential infinite loops
+                // if there's only one comic. A simple approach is to just not redirect.
+            }
+        } else {
+            console.error("Comic URL list (allComicUrls) is not available.");
+            alert("No se pudo encontrar la lista de tiras para la selección aleatoria.");
+        }
+    }
+
+    // Add event listeners to all random buttons on the page
+    // Use querySelectorAll in case the macro is used multiple times (e.g., top and bottom nav)
+    document.querySelectorAll('[id^="random-comic-button-"]').forEach(button => {
+        // Check if listener already attached to prevent duplicates if script block somehow repeats
+        if (!button.dataset.listenerAttached) {
+             button.addEventListener('click', goToRandomComic);
+             button.dataset.listenerAttached = 'true'; // Mark as attached
+        }
+    });
+</script>
+ 
+        <h3>Enlace a la tira original: <a href="https://xkcd.com/3172/">https://xkcd.com/3172/</a></h3>
+<h3>Enlace permanente a esta tira: <a href="https://es.xkcd.com/strips/quince-años/">https://es.xkcd.com/strips/quince-años/</a></h3>
+<h3>URL de la imagen: <a href="https://es.xkcd.com/images/quince-años.png">https://es.xkcd.com/images/quince-años.png</a></h3>
+ 
+        <div style="margin-top: 20px">
+        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ft"><div class="c"></div></div>
+            </div>
+            <div id="middleFooter" class="dialog">
+                <div class="hd"><div class="c"></div></div>
+                <div class="bd">
+                    <div class="c">
+                        <div class="s">
+                            <table style="border: 0; width: 100%;">
+                                <tr>
+                                    <td>
+                                        <a href="https://es.xkcd.com/rss.xml">
+                                            <img src="https://es.xkcd.com/theme/img/feed-icon.png" alt="Atom Feed"/>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <div id="licenseText">
+                                            <a rel="license" href="https://creativecommons.org/licenses/by-nc/2.5/">
+                                                <img alt="Creative Commons Attribution-NonCommercial 2.5" src="https://es.xkcd.com/theme/licenses/somerights20___.png">
+                                            </a>
+                                            <br>This work is licensed under a
+                                            <a href="https://creativecommons.org/licenses/by-nc/2.5/">Creative Commons Attribution-NonCommercial 2.5</a> license.
+                                        </div>
+                                        <br/>
+                                        Contacto: <a href="https://gabi.is">Gabriel Rodríguez Alberich</a>
+                                    </td>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="ft"><div class="c"></div></div>
+            </div>
+        </div>
+    </div>
+  <script src="https://es.xkcd.com/theme/js/urls.js"></script>
+</body>
+</html>

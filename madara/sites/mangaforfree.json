@@ -1,0 +1,58 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.all.mangaforfree",
+    "name": "MangaForFree.net",
+    "lang": "all",
+    "versionCode": 64,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 7450882931813509619,
+      "name": "MangaForFree.net",
+      "lang": "en",
+      "baseUrl": "https://mangaforfree.net",
+      "chapterMode": "adminAjax",
+      "rateLimit": {
+        "permits": 1,
+        "seconds": 1,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "rateLimited"
+      ],
+      "chapterListSelector": "li.wp-manga-chapter:not(:contains(Raw))"
+    },
+    {
+      "id": 2115363546279045008,
+      "name": "MangaForFree.net",
+      "lang": "ko",
+      "baseUrl": "https://mangaforfree.net",
+      "chapterMode": "adminAjax",
+      "rateLimit": {
+        "permits": 1,
+        "seconds": 1,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "rateLimited"
+      ],
+      "chapterListSelector": "li.wp-manga-chapter:contains(Raw)"
+    },
+    {
+      "id": 3147518065805706,
+      "name": "MangaForFree.net",
+      "lang": "all",
+      "baseUrl": "https://mangaforfree.net",
+      "chapterMode": "adminAjax",
+      "rateLimit": {
+        "permits": 1,
+        "seconds": 1,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "rateLimited"
+      ]
+    }
+  ]
+}

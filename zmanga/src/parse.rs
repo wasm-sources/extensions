@@ -1,0 +1,422 @@
+use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use scraper::{ElementRef, Html};
+use serde_json::Map;
+use url::Url;
+
+use crate::date::parse_date;
+use crate::html::{
+    abs_url, elements_abs_url, elements_attr, elements_text, jsoup_text, own_text, parse_selector,
+    resolve_url, strip_domain,
+};
+use crate::sites::{Quirk, Site};
+
+pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let item_sel = parse_selector("div.flexbox2-item")?;
+    let link_sel = parse_selector("div.flexbox2-content a")?;
+    let title_sel = parse_selector("div.flexbox2-title > span")?;
+    let img_sel = parse_selector("img")?;
+    let next_sel = parse_selector("div.pagination .next")?;
+    let mut mangas = Vec::new();
+    for item in doc.select(&item_sel) {
+        let heading = item
+            .select(&title_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+        mangas.push(SManga {
+            url: strip_domain(&elements_abs_url(base, item.select(&link_sel), "href")),
+            title: Some(jsoup_text(heading)),
+            thumbnail_url: Some(elements_abs_url(base, item.select(&img_sel), "src")),
+            ..SManga::default()
+        });
+    }
+    Ok(MangasPage {
+        mangas,
+        has_next_page: doc.select(&next_sel).next().is_some(),
+    })
+}
+
+pub fn parse_ranker_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let link_sel = parse_selector("div.popular div.flexbox-item > a")?;
+    let title_sel = parse_selector(".flexbox-title")?;
+    let img_sel = parse_selector("img")?;
+    let mut mangas = Vec::new();
+    for link in doc.select(&link_sel) {
+        let heading = link
+            .select(&title_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing popular manga title".to_owned()))?;
+        mangas.push(SManga {
+            url: strip_domain(&abs_url(base, link, "href")),
+            title: Some(jsoup_text(heading)),
+            thumbnail_url: link
+                .select(&img_sel)
+                .next()
+                .and_then(|img| ranker_cover(base, img)),
+            ..SManga::default()
+        });
+    }
+    Ok(MangasPage {
+        mangas,
+        has_next_page: false,
+    })
+}
+
+pub fn parse_ranker_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let item_sel = parse_selector("div.flexbox4-item")?;
+    let link_sel = parse_selector(".flexbox4-side .title a")?;
+    let img_sel = parse_selector(".flexbox4-thumb img")?;
+    let next_sel = parse_selector("div.pagination .next")?;
+    let mut mangas = Vec::new();
+    for item in doc.select(&item_sel) {
+        let link = item
+            .select(&link_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing latest manga link".to_owned()))?;
+        mangas.push(SManga {
+            url: strip_domain(&abs_url(base, link, "href")),
+            title: Some(jsoup_text(link)),
+            thumbnail_url: item
+                .select(&img_sel)
+                .next()
+                .and_then(|img| ranker_cover(base, img)),
+            ..SManga::default()
+        });
+    }
+    Ok(MangasPage {
+        mangas,
+        has_next_page: doc.select(&next_sel).next().is_some(),
+    })
+}
+
+pub fn parse_ranker_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let item_sel = parse_selector("div.flexbox2-item")?;
+    let link_sel = parse_selector("div.flexbox2-content a")?;
+    let title_sel = parse_selector("div.flexbox2-title > span")?;
+    let img_sel = parse_selector("img")?;
+    let next_sel = parse_selector("div.pagination .next")?;
+    let mut mangas = Vec::new();
+    for item in doc.select(&item_sel) {
+        let link = item
+            .select(&link_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing search manga link".to_owned()))?;
+        let heading = item
+            .select(&title_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing search manga title".to_owned()))?;
+        mangas.push(SManga {
+            url: strip_domain(&abs_url(base, link, "href")),
+            title: Some(jsoup_text(heading)),
+            thumbnail_url: item
+                .select(&img_sel)
+                .next()
+                .and_then(|img| ranker_cover(base, img)),
+            ..SManga::default()
+        });
+    }
+    Ok(MangasPage {
+        mangas,
+        has_next_page: doc.select(&next_sel).next().is_some(),
+    })
+}
+
+pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+    let thumb_sel = parse_selector("div.series-thumb img")?;
+    let thumb_url = elements_attr(doc.select(&thumb_sel), "data-lazy-src")
+        .filter(|value| !value.trim().is_empty())
+        .map_or_else(
+            || elements_abs_url(base, doc.select(&thumb_sel), "src"),
+            str::to_owned,
+        );
+    let author = info_list_spans(doc, "author")?;
+    let artist = info_list_spans(doc, "artist")?;
+    let status_sel = parse_selector(".series-infoz .status")?;
+    let status = parse_status(doc.select(&status_sel).next().map(own_text).as_deref());
+    let synops_sel = parse_selector("div.series-synops")?;
+    let mut description = elements_text(doc.select(&synops_sel));
+    let genre_sel = parse_selector("div.series-genres a")?;
+    let mut genre = doc
+        .select(&genre_sel)
+        .map(jsoup_text)
+        .collect::<Vec<_>>()
+        .join(", ");
+    let type_sel = parse_selector("div.block span.type")?;
+    if let Some(series_type) = doc.select(&type_sel).next().map(own_text)
+        && !series_type.is_empty()
+        && series_type != "-"
+        && !genre.to_lowercase().contains(&series_type.to_lowercase())
+    {
+        if genre.is_empty() {
+            genre = series_type;
+        } else {
+            genre = format!("{genre}, {series_type}");
+        }
+    }
+    let alt_sel = parse_selector(".series-title span")?;
+    if let Some(alt_name) = doc.select(&alt_sel).next().map(own_text)
+        && !alt_name.is_empty()
+    {
+        if description.is_empty() {
+            description = format!("Alternative Name: {alt_name}");
+        } else {
+            description = format!("{description}\n\nAlternative Name: {alt_name}");
+        }
+    }
+    Ok(SManga {
+        url: String::new(),
+        title: None,
+        artist: Some(artist),
+        author: Some(author),
+        description: Some(description),
+        genre: Some(genre),
+        status,
+        thumbnail_url: Some(thumb_url),
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::new(),
+    })
+}
+
+fn info_list_spans(doc: &Html, needle_lower: &str) -> Result<String, SourceError> {
+    let li_sel = parse_selector(".series-infolist li")?;
+    let span_sel = parse_selector("span")?;
+    let mut parts = Vec::new();
+    for li in doc.select(&li_sel) {
+        if jsoup_text(li).to_lowercase().contains(needle_lower) {
+            for span in li.select(&span_sel) {
+                let text = jsoup_text(span);
+                if !text.is_empty() {
+                    parts.push(text);
+                }
+            }
+        }
+    }
+    Ok(parts.join(" "))
+}
+
+fn parse_status(status: Option<&str>) -> i32 {
+    let Some(lower) = status.map(str::to_lowercase) else {
+        return 0;
+    };
+    if lower.contains("ongoing") {
+        1
+    } else if lower.contains("completed") {
+        2
+    } else {
+        0
+    }
+}
+
+pub fn parse_chapters(doc: &Html, base: &Url, config: &Site) -> Result<Vec<SChapter>, SourceError> {
+    let chapter_sel = parse_selector("ul.series-chapterlist div.flexch-infoz a")?;
+    let span_sel = parse_selector("span")?;
+    let date_sel = parse_selector("span.date")?;
+    let thai = config.has_quirk(Quirk::ThaiMonths);
+    let mut chapters = Vec::new();
+    for el in doc.select(&chapter_sel) {
+        let name_el = el
+            .select(&span_sel)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing chapter name span".to_owned()))?;
+        let date_text = elements_text(el.select(&date_sel));
+        chapters.push(SChapter {
+            url: strip_domain(&abs_url(base, el, "href")),
+            name: own_text(name_el),
+            date_upload: parse_date(&date_text, &config.date_format, &config.date_locale, thai),
+            ..SChapter::default()
+        });
+    }
+    Ok(chapters)
+}
+
+pub fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, SourceError> {
+    if config.has_quirk(Quirk::DataSrcPages) {
+        let sel = parse_selector("div.reader-area img[data-src]")?;
+        return Ok(doc
+            .select(&sel)
+            .enumerate()
+            .map(|(index, img)| Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: Some(abs_url(base, img, "data-src")),
+            })
+            .collect());
+    }
+    if config.has_quirk(Quirk::CanvasPages) {
+        let sel = parse_selector(".reader-area-main img, .reader-area-main canvas")?;
+        return Ok(doc
+            .select(&sel)
+            .enumerate()
+            .map(|(index, el)| {
+                let attr = if el.value().name() == "canvas" {
+                    "data-url"
+                } else {
+                    "src"
+                };
+                Page {
+                    index: i32::try_from(index).unwrap_or(i32::MAX),
+                    url: String::new(),
+                    image_url: Some(abs_url(base, el, attr)),
+                }
+            })
+            .collect());
+    }
+    let sel = parse_selector("div.reader-area img")?;
+    let mut pages = Vec::new();
+    for img in doc.select(&sel) {
+        if has_noscript_ancestor(img) {
+            continue;
+        }
+        let raw = img
+            .attr("data-lazy-src")
+            .filter(|value| !value.trim().is_empty())
+            .or_else(|| img.attr("src"))
+            .unwrap_or("");
+        let cleaned = raw.replace('\\', "");
+        let resolved = resolve_url(base, &cleaned);
+        pages.push(Page {
+            index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
+            url: String::new(),
+            image_url: Some(resolved),
+        });
+    }
+    Ok(pages)
+}
+
+fn has_noscript_ancestor(el: ElementRef<'_>) -> bool {
+    el.ancestors()
+        .filter_map(ElementRef::wrap)
+        .any(|ancestor| ancestor.value().name() == "noscript")
+}
+
+pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+    let sel = parse_selector("div.custom-checkbox input[name=\"genre[]\"]")?;
+    let mut genres = Vec::new();
+    for input in doc.select(&sel) {
+        let id = input.attr("value").unwrap_or("").to_owned();
+        let name = input
+            .next_siblings()
+            .find_map(ElementRef::wrap)
+            .map_or_else(|| input.attr("id").unwrap_or("").to_owned(), jsoup_text);
+        genres.push((id, name));
+    }
+    Ok(genres)
+}
+
+pub fn ranker_cover(base: &Url, img: ElementRef<'_>) -> Option<String> {
+    let src = abs_url(base, img, "src");
+    if src.ends_with("/no-image.jpg") {
+        return None;
+    }
+    let unwrapped = strip_photon_prefix(&src);
+    let before_query = unwrapped.split('?').next().unwrap_or(&unwrapped);
+    Some(before_query.to_owned())
+}
+
+fn strip_photon_prefix(url: &str) -> String {
+    let rest = url
+        .strip_prefix("https://")
+        .or_else(|| url.strip_prefix("http://"));
+    if let Some(after_scheme) = rest
+        && let Some(after_i) = after_scheme.strip_prefix('i')
+        && let Some(first) = after_i.as_bytes().first()
+        && first.is_ascii_digit()
+        && let Some(tail) = after_i.get(1..).and_then(|s| s.strip_prefix(".wp.com/"))
+    {
+        return format!("https://{tail}");
+    }
+    url.to_owned()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sites;
+
+    #[test]
+    fn skips_noscript_images_and_strips_backslashes_in_pages() -> Result<(), SourceError> {
+        let doc = Html::parse_document(
+            r#"
+            <div class="reader-area">
+              <noscript><img src="https://cdn.example/skip.jpg"></noscript>
+              <img data-lazy-src="https:\/\/cdn.example\/1.jpg" src="https://cdn.example/placeholder.gif">
+              <img src="/img/2.jpg">
+            </div>
+            "#,
+        );
+        let base = Url::parse("https://www.maid.my.id/ch-1/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let site = sites::site("maidmanga").unwrap();
+        let pages = parse_pages(&doc, &base, &site)?;
+        assert_eq!(pages.len(), 2);
+        assert_eq!(
+            pages[0].image_url.as_deref(),
+            Some("https://cdn.example/1.jpg")
+        );
+        assert_eq!(
+            pages[1].image_url.as_deref(),
+            Some("https://www.maid.my.id/img/2.jpg")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn parses_canvas_and_data_src_page_quirks() -> Result<(), SourceError> {
+        let base = Url::parse("https://www.oremanga.net/ch-1/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let ore_doc = Html::parse_document(
+            r#"<div class="reader-area-main"><img src="/a.jpg"><canvas data-url="/b.jpg"></canvas></div>"#,
+        );
+        let ore_pages = parse_pages(&ore_doc, &base, &sites::site("oremanga").unwrap())?;
+        assert_eq!(ore_pages.len(), 2);
+        assert_eq!(
+            ore_pages[0].image_url.as_deref(),
+            Some("https://www.oremanga.net/a.jpg")
+        );
+        assert_eq!(
+            ore_pages[1].image_url.as_deref(),
+            Some("https://www.oremanga.net/b.jpg")
+        );
+
+        let poi_doc = Html::parse_document(
+            r#"<div class="reader-area"><img src="/ignore.jpg"><img data-src="/c.jpg"></div>"#,
+        );
+        let poi_base = Url::parse("https://mangapoi.io/ch-1/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let poi_pages = parse_pages(&poi_doc, &poi_base, &sites::site("mangapoi").unwrap())?;
+        assert_eq!(poi_pages.len(), 1);
+        assert_eq!(
+            poi_pages[0].image_url.as_deref(),
+            Some("https://mangapoi.io/c.jpg")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn cleans_ranker_photon_covers_and_placeholders() -> Result<(), SourceError> {
+        let base = Url::parse("https://www.ranker-manga.com/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let doc = Html::parse_document(
+            r#"
+            <img id="a" src="https://i0.wp.com/www.ranker-manga.com/wp-content/uploads/a.jpg?resize=225,310">
+            <img id="b" src="/wp-content/themes/x/no-image.jpg">
+            "#,
+        );
+        let sel_a = parse_selector("#a")?;
+        let sel_b = parse_selector("#b")?;
+        let img_a = doc
+            .select(&sel_a)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing a".to_owned()))?;
+        let img_b = doc
+            .select(&sel_b)
+            .next()
+            .ok_or_else(|| SourceError::Other("missing b".to_owned()))?;
+        assert_eq!(
+            ranker_cover(&base, img_a).as_deref(),
+            Some("https://www.ranker-manga.com/wp-content/uploads/a.jpg")
+        );
+        assert_eq!(ranker_cover(&base, img_b), None);
+        Ok(())
+    }
+}

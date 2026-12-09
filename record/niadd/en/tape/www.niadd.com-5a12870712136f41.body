@@ -1,0 +1,1621 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <TITLE>Search result love - Niadd</TITLE>
+    <META content="Search result love, NiAdd - Upload your manga / novel on Niadd" name=Keywords>
+    <META content="Search result love Read Free Manga Online, Search result love Manga, Search result love english Manga, NiAdd - Upload your manga / novel on Niadd" name=Description>
+    <meta content='width=device-width,  initial-scale=1.0' name='viewport'>
+    <meta name="apple-mobile-web-app-title" content="niadd.com">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+    <meta name="format-detection" content="telephone=no, email=no"/>
+    <meta name="msapplication-tap-highlight" content="no" />
+    <link type="text/css" href="/files/css/style.css?v=178" rel="stylesheet"/><!--字体文件样式-->
+    <link type="text/css" href="/files/dist/css/nav.css?v=178" rel="stylesheet"/>
+    <!--[if lt IE 10]><link type="text/css" rel="stylesheet" href="/files/css/ie.css"/><![endif]-->
+    <script type="text/javascript" src="/files/js/jquery.min.js"></script>
+    <script type="application/javascript">
+        var cookie_pre = 'niadd_';
+        var NOTIFY_MSG = "We have updated 'Upload Chapter' related functions.";
+    </script>
+    <script type="text/javascript" src="/files/js/controller.js?v=178"></script>
+    <script type="text/javascript" src="/files/dist/js/common/common.js?v=178"></script>
+    <script type="text/javascript" src="/files/dist/js/module/func.js?v=178"></script>
+    <script type="application/javascript" src="/files/js/index1.js?v=178"></script>
+    <meta name="mnd-ver" content="dwkcmc6abmurrsixwp6tka" />
+    <meta name="clckd" content="5a7264f9012e6036b566b68ba1fcc677" />
+    <meta property="og:site_name" content="Manga Reviews">
+    <meta property="og:title" content="Search Result Love">
+    <meta property="og:description" content="NiAdd - Upload your manga / novel on Niadd">
+        <meta property="og:image" content="https://www.niadd.com/files/images/icon.png">
+        <meta property="fb:site_name" content="Manga Reviews">
+    <meta property="fb:title" content="Search Result Love">
+    <meta property="fb:description" content="NiAdd - Upload your manga / novel on Niadd">
+        <meta property="fb:image" content="https://www.niadd.com/files/images/icon.png">
+        <link type="image/x-icon" href="https://www.niadd.com/files/images/favicon.ico?v=178" rel="Shortcut Icon">
+    <link rel="apple-touch-icon-precomposed" href="https://www.niadd.com/files/images/touch-icon-iphone.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://www.niadd.com/files/images/touch-icon-ipad.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://www.niadd.com/files/images/touch-icon-iphone4.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://www.niadd.com/files/images/touch-icon-ipad2.png?v=178">
+    <link rel="manga" href="https://www.niadd.com/files/images/icon.png?v=178">
+    <script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-messaging.js"></script>
+    <script>
+        var lang_code='en';
+    </script>
+    <script src="/files/js/message.js?v=178"></script>
+    <script type="text/javascript">
+        // 获取cookie值
+        function f(name) {
+            var arg = name + "=";
+            var alen = arg.length;
+            var clen = document.cookie.length;
+            var i = 0;
+            while (i < clen) {
+                var j = i + alen;
+                if (document.cookie.substring(i, j) == arg) {
+                    return getCookieVal(j);
+                }
+                i = document.cookie.indexOf(" ", i) + 1;
+                if (i == 0)
+                    break;
+            }
+            return null;
+        }
+        var user_id = +f("niadd_"+"userid");
+        var user_isvip = f("niadd_"+"isvip") == 'null' ? false : parseInt(f("niadd_"+"isvip")) == 1;
+        var user_cover = f("niadd_"+"cover");
+    </script><link href="/files/dist/css/adv_search/res_book.css?v=178" type="text/css" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="nav-bar">
+    <div class="nav-bar-content">
+        <div class="menu-slide-out-trigger nav-bar-menu-btn"><span class="ifont-menu"></span></div>
+        <a href="/" title="Niadd.com"><div class="nav-logo"></div></a>
+        <!--导航-->
+        <div class="header-menu">
+            <div class="menu-select upload-btn">
+                <a href="https://www.niadd.com/create_manga.html"><div class="nav-upload-btn" title="Upload manga">Upload manga</div></a>
+            </div>
+            <!--移动端的个人中心入口-->
+            <div class="menu-select account-entry toggle-downbox-trigger" toggle_target_name="menu_account">
+                <script>
+                    if(USERINFO.user_id > 0){
+                        if(USERINFO.is_vip > 0){
+                            document.writeln("<div class='nav-title'><a href='https://www.niadd.com/account.html'><div class='nav-user-img'><img src='"+USERINFO.cover+"' onerror=\"this.src='/files/images/avatar.jpg'\"/></div></a>Account<span class='has-list-mark ifont-list-down'></span></div>");
+                        } else {
+                            document.writeln("<div class='nav-title'><a href='https://www.niadd.com/account.html'><div class='nav-user-img vip'><img src='"+USERINFO.cover+"' onerror=\"this.src='/files/images/avatar.jpg'\"/></div></a>Account<span class='has-list-mark ifont-list-down'></span></div>");
+                        }
+                    } else {
+                        document.writeln("<a href='https://www.niadd.com/login.html'><div class='nav-title login-entry'><div class='nav-user-img'><img src='/files/images/user.png' onerror=\"this.src='/files/images/avatar.jpg'\"/></div>Sign In</div></a>");
+
+                    }
+                </script>
+                <div class="nav-item-list" toggle_name="menu_account">
+                    <a href="https://www.niadd.com/account/bookshelf.html">  <div class="nav-subitem">Bookshelf</div></a>
+                    <a href="https://www.niadd.com/account/history.html">  <div class="nav-subitem">History</div></a>
+                    <a href="https://www.niadd.com/logout.html">  <div class="nav-subitem">Sign Out</div></a>
+                </div>
+            </div>
+            <div class="menu-select">
+                <a href="/list/New-Update/" title="Latest Releases"><div class="nav-title ">Latest Releases</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/list/Hot-Manga/" title="Popular Manga"><div class="nav-title ">Popular Manga</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="https://www.niadd.com/category/" title="Manga Directory"><div class="nav-title ">Manga Directory</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/category/original/" title="Original"><div class="nav-title ">Original</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/update/" title="Today Updated"><div class="nav-title ">Today</div></a>
+            </div>
+            <!--语言项-->
+            <div class="menu-select lang-list toggle-downbox-trigger" toggle_target_name="menu_list_lang">
+                <div class="nav-title">English<span class="has-list-mark ifont-list-down"></span></div>
+                <div class="nav-item-list" toggle_name="menu_list_lang">
+                    <a href="https://www.niadd.com/"><div class="nav-subitem  active "><div class="nav-lang-pic" lang="en"></div>English</div></a>
+                    <a href="https://es.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="es"></div>Español</div></a>
+                    <a href="https://it.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="it"></div>lingua italiana</div></a>
+                    <a href="https://ru.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="ru"></div>Русский язык</div></a>
+                    <a href="https://br.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="br"></div>Português</div></a>
+                    <a href="https://de.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="de"></div>Deutsch</div></a>
+                    <a href="https://fr.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="fr"></div>Français</div></a>
+                </div>
+            </div>
+        </div>
+        <!--导航右侧部分-->
+        <table class="nav-side-menu">
+            <tr>
+                <td>
+                    <div class="nav-side-item toggle-trigger nav-side-item-search" toggle_target_name="nav_search" title="Advanced Search">
+                        <div class="ifont-search"></div>
+                    </div>
+                </td>
+                <script>
+                    if(USERINFO.user_id > 0){
+                        document.write('<td><div class="nav-side-item" title="Account"><a href="/account.html" title=""><div class="nav-user-img">');
+                        document.write("<img src=\""+user_cover+"\" onerror=\"this.src='/files/images/avatar.jpg'\"/>\n");
+                        document.write('</div></a><div class="ifont-list-down toggle-downbox-trigger nav-user-icon" toggle_target_name="nav-user-list"></div></div></td>');
+                    } else {
+                        document.writeln('<td> <a href="/login.html" title="Sign In"> <div class="nav-side-item for-mobile-none" title="Sign In"> <div class="" to_do="login">Sign In</div></div></a></td>');
+                    }
+                </script>
+                <td>
+                    <div class="nav-side-item lang-list" title="Switch Language">
+                        <div class="toggle-downbox-trigger" toggle_target_name="nav-lang-list" to_do="switch-lang" lang="en"></div>
+                    </div>
+                </td>
+                <td>
+                    <a href="https://www.niadd.com/create_manga.html" class="upload-btn"><div class="nav-side-item nav-upload-btn" title="Upload manga">Upload manga</div></a>
+                </td>
+            </tr>
+        </table>
+
+        <!--导航右侧部分展开-->
+        <!--用户入口-->
+        <ul class="nav-user-list" toggle_name="nav-user-list">
+            <a href="/account.html" title="English"><li class="nav-user-item active">Account</li></a>
+            <a href="/account/history.html">  <li class="nav-user-item">History</li></a>
+            <a href="/account/bookshelf.html">  <li class="nav-user-item">Bookshelf</li></a>
+            <a href="https://www.niadd.com/logout.html">  <li class="nav-user-item">Sign Out</li></a>
+        </ul>
+        <!--语言项-->
+        <ul class="nav-lang-list" toggle_name="nav-lang-list">
+            <a href="https://www.niadd.com/"><li class="nav-lang-item  active "><div class="nav-lang-pic" lang="en"></div>English</li></a>
+            <a href="https://es.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="es"></div>Español</li></a>
+            <a href="https://it.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="it"></div>lingua italiana</li></a>
+            <a href="https://ru.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="ru"></div>Русский язык</li></a>
+            <a href="https://br.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="br"></div>Português</li></a>
+            <a href="https://de.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="de"></div>Deutsch</li></a>
+            <a href="https://fr.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="fr"></div>Français</li></a>
+        </ul>
+    </div>
+</div>
+<!--快捷搜索-->
+<div class="nav-search-bar" toggle_name="nav_search">
+    <!--搜索框 导航条专属-->
+<div class="nav-search-bar-shadow toggle-trigger" toggle_target_name="nav_search" toggle_name="nav_search"></div>
+<div class="search-bar font-zero">
+    <div class="search-bar-inner">
+        <!--搜索框-->
+        <div class="search-box">
+            <form action="/search/" method="get">
+                <div class="search-type pointer-cursor option-trigger dbclick-no-select" option_target_name="search_nav_form"><span class="search-type-name option-selected" option_selected_name="search_nav_form"></span><span class="ifont-list-down"></span></div>
+                <div class="search-type-list option-list" option_name="search_nav_form">
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="1" option_key="Manga" option_group_name="search_nav_form"  selected >Manga</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="2" option_key="Article" option_group_name="search_nav_form" >Article</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="3" option_key="Post" option_group_name="search_nav_form" >Post</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="4" option_key="Club" option_group_name="search_nav_form" >Club</div>
+                    <input type="hidden" option_input="search_nav_form" name="search_type"/>
+                </div>
+                <div class="search-input">
+                    <input type="text" name="name" class="query" autocomplete="off" value="love" placeholder="Search...">
+
+                    <!--实时搜索候选项-->
+                    <div class="search-res-intime">
+                        <!--候选项 占位-->
+                    </div>
+                </div>
+                <button type="submit" class="search-btn pointer-cursor"><span class="ifont-search"></span></button>
+            </form>
+        </div>
+
+        <!--高级搜索按钮-->
+        <a href="https://www.niadd.com/search/?type=high" title="Advanced Search"><div class="adv-search-open-btn pointer-cursor hover-underline">Advanced Search >></div></a>
+    </div>
+</div></div><!--过滤选项-->
+<div class="search-bar font-zero">
+    <div class="search-bar-inner">
+        <!--搜索框-->
+        <div class="search-box">
+            <form action="/search/" method="get">
+                <div class="search-type pointer-cursor option-trigger dbclick-no-select" option_target_name="search_form"><span class="search-type-name option-selected" option_selected_name="search_form"></span><span class="ifont-list-down"></span></div>
+                <div class="search-type-list option-list" option_name="search_form">
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="1" option_key="Manga" option_group_name="search_form"  selected >Manga</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="2" option_key="Article" option_group_name="search_form" >Article</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="3" option_key="Post" option_group_name="search_form" >Post</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="4" option_key="Club" option_group_name="search_form" >Club</div>
+                    <input type="hidden" option_input="search_form" name="search_type"/>
+                </div>
+                <div class="search-input"><input type="text" name="name" class="query" autocomplete="off"  value="love" placeholder="Search..."></div>
+                <!--实时搜索候选项-->
+                <div class="search-res-intime">
+                    <!--候选项 占位-->
+                </div>
+                <button type="submit" class="search-btn pointer-cursor"><span class="ifont-search"></span></button>
+            </form>
+        </div>
+
+        <!--高级搜索按钮-->
+        <a href="https://www.niadd.com/search/?type=high" title="Advanced Search"><div class="adv-search-open-btn pointer-cursor hover-underline">Advanced Search >></div></a>
+    </div>
+</div><!--搜索结果-->
+<div class="main-content font-zero">
+    <!--没有结果-->
+        <div class="main-content">
+        <div class="manga-list clearfix">
+                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="YAHARI ORE NO SEISHUN RABUKOME WA MACHIGATTE IRU. - MOUGENROKU" href="https://www.niadd.com/manga/YAHARI_ORE_NO_SEISHUN_RABUKOME_WA_MACHIGATTE_IRU_MOUGENROKU.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/26/201610192202028914.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="YAHARI ORE NO SEISHUN RABUKOME WA MACHIGATTE IRU. - MOUGENROKU"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="YAHARI ORE NO SEISHUN RABUKOME WA MACHIGATTE IRU. - MOUGENROKU" href="https://www.niadd.com/manga/YAHARI_ORE_NO_SEISHUN_RABUKOME_WA_MACHIGATTE_IRU_MOUGENROKU.html"><div class="manga-name">YAHARI ORE NO SEISHUN RABUKOME WA MACHIGATTE IRU. - MOUGENROKU</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">5.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="YAHARI ORE NO SEISHUN RABUKOME WA MACHIGATTE IRU. - MOUGENROKU" href="https://www.niadd.com/manga/YAHARI_ORE_NO_SEISHUN_RABUKOME_WA_MACHIGATTE_IRU_MOUGENROKU.html">From AnimeNewsNetwork:
+Watari's (author) romantic comedy revolves around an antisocial high school student named Hachiman Hikigaya with a distorted view on life and no friends or girlfriend. When he see his classmates talking excitedly about living their adolescent lives, he mutters, &quot;They're a bunch of liars.&quot; When he is asked about his future dreams, he responds, &quot;Not working.&quot; A teacher gets Hachiman to join the volunteer &quot;service club,&quot; which happens to have the school's prettiest girl, Yukino Yukinoshita.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapter 99" href="https://www.niadd.com/chapter/Chapter-99/10706200.html"><div class="manga-latest-chp">Chapter 99</div></a>
+                    <div class="manga-latest-time">Sep 26, 2024</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="KOI TO ARASHI TO HANADOKEI - HEAT NO KUNI NO ALICE - WONDERFUL TWIN WORLD" href="https://www.niadd.com/manga/KOI_TO_ARASHI_TO_HANADOKEI_HEAT_NO_KUNI_NO_ALICE_WONDERFUL_TWIN_WORLD.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/39/201610192202156127.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="KOI TO ARASHI TO HANADOKEI - HEAT NO KUNI NO ALICE - WONDERFUL TWIN WORLD"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="KOI TO ARASHI TO HANADOKEI - HEAT NO KUNI NO ALICE - WONDERFUL TWIN WORLD" href="https://www.niadd.com/manga/KOI_TO_ARASHI_TO_HANADOKEI_HEAT_NO_KUNI_NO_ALICE_WONDERFUL_TWIN_WORLD.html"><div class="manga-name">KOI TO ARASHI TO HANADOKEI - HEAT NO KUNI NO ALICE - WONDERFUL TWIN WORLD</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="KOI TO ARASHI TO HANADOKEI - HEAT NO KUNI NO ALICE - WONDERFUL TWIN WORLD" href="https://www.niadd.com/manga/KOI_TO_ARASHI_TO_HANADOKEI_HEAT_NO_KUNI_NO_ALICE_WONDERFUL_TWIN_WORLD.html">A sequel/spinoff of the Alice in the Country of Hearts manga. 
+
+It’s happy ever after for Julius and Alice who are now lovers. But married life with the morose, antisocial workaholic Clockmaker is not without its problems. Now a “crazy storm” that is said to change everyone it touches is about to arrive. What further adventures are in store for Alice Liddell in this strange Wonderland?</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="ch.079" href="https://www.niadd.com/chapter/ch-079/1279619.html"><div class="manga-latest-chp">ch.079</div></a>
+                    <div class="manga-latest-time">Apr 01, 2020</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Fantasy.html" title="Fantasy">
+                                <div class="manga-cate-item-name">Fantasy</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="ZETTAI KAREN CHILDREN" href="https://www.niadd.com/manga/ZETTAI_KAREN_CHILDREN.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/11/201610192202511115.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="ZETTAI KAREN CHILDREN"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="ZETTAI KAREN CHILDREN" href="https://www.niadd.com/manga/ZETTAI_KAREN_CHILDREN.html"><div class="manga-name">ZETTAI KAREN CHILDREN</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="ZETTAI KAREN CHILDREN" href="https://www.niadd.com/manga/ZETTAI_KAREN_CHILDREN.html">It's the 21st century, and the number of ESPers continues to increase. They are active in the military, diplomacy, politics, and in other places. They hold the key for global competition. A country that controls ESP can control the world! However individuals who posses higher than Level 4 are less than 3% of the population. There are only three Level 7 people who have government contracts. These three are Kaoru, Aoi, and Shiho, ten-year old girls, who work for B.A.B.E.L. With the guidance of Kouichi, a twenty-year old genius, they catch criminals and evil ESPers.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 547" href="https://www.niadd.com/chapter/Chapters-547/12566451.html"><div class="manga-latest-chp">Chapters 547</div></a>
+                    <div class="manga-latest-time">Dec 02, 2026</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Action.html" title="Action">
+                                <div class="manga-cate-item-name">Action</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="LOVE RUSH! (YAMAMOTO RYOHEI)" href="https://www.niadd.com/manga/LOVE_RUSH_YAMAMOTO_RYOHEI.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/10/201610202110343996.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="LOVE RUSH! (YAMAMOTO RYOHEI)"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="LOVE RUSH! (YAMAMOTO RYOHEI)" href="https://www.niadd.com/manga/LOVE_RUSH_YAMAMOTO_RYOHEI.html"><div class="manga-name">LOVE RUSH! (YAMAMOTO RYOHEI)</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="LOVE RUSH! (YAMAMOTO RYOHEI)" href="https://www.niadd.com/manga/LOVE_RUSH_YAMAMOTO_RYOHEI.html">Hakuba Reiji was born with a rare condition that makes him look incredibly attractive to all the girls around him. And as he's turning 18, he discovers to his shock that this is not limited to human girls, as the Cupid princess Kokoro Roko Rokoko also falls for his charms.
+
+The only girl who's seemingly imune to them is the one he actually has a crush on: his childhood friend Shizuku.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Vol.2 Chapter 9.5:" href="https://www.niadd.com/chapter/Vol-2-Chapter-9-5/1064020.html"><div class="manga-latest-chp">Vol.2 Chapter 9.5:</div></a>
+                    <div class="manga-latest-time">Jan 28, 2020</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Shounen.html" title="Shounen">
+                                <div class="manga-cate-item-name">Shounen</div>
+                            </a>
+                        </div>
+                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="LOVE KNIFE" href="https://www.niadd.com/manga/LOVE_KNIFE.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201611/52/201611020741409591.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="LOVE KNIFE"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="LOVE KNIFE" href="https://www.niadd.com/manga/LOVE_KNIFE.html"><div class="manga-name">LOVE KNIFE</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="LOVE KNIFE" href="https://www.niadd.com/manga/LOVE_KNIFE.html">From Awakened Memories &amp; Fate
+
+1-3) Love Knife
+Afraid of being alienated, Asahi doesn’t say what she really thinks. Sou, who is always true to himself, has Asahi’s admiration. She is about to go to a love hotel with her boyfriend that she doesn’t even like, Youhei, and gets saved by Sou… The admiration for Sou starts turning into love. Even if she turns everyone around her into an enemy, she chooses Sou but…!?
+
+4) Antique Girl
+
+5) Teatime Is At Midnight</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 3" href="https://www.niadd.com/chapter/Chapters-3/180374.html"><div class="manga-latest-chp">Chapters 3</div></a>
+                    <div class="manga-latest-time">Nov 02, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="GOONG" href="https://www.niadd.com/manga/GOONG.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/28/201610230958524215.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="GOONG"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="GOONG" href="https://www.niadd.com/manga/GOONG.html"><div class="manga-name">GOONG</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="GOONG" href="https://www.niadd.com/manga/GOONG.html">From Yen Press:
+Monarchy ended long ago in Korea, but there are still other countries with Kings, Queens, princes and princesses. What if Korea had continued monarchism? What if all the beautiful palaces which are now only historical relics were actually filled with people? What if the glamorous royal family still maintained the palace customs? Welcome to a world where Korea still has the royal family living their lives! 
+
+But for Chae-Kyung, a high-school girl, this is a tragedy, since she has to marry the prince who turns out to be a total jerk!  Because of a promise between their grandfathers, Chae-Kyung must marry Shin, the crown prince of Korea.  Though they each have their reasons for agreeing to marry, they find themselves falling deeply in love, even as others attempt to drive them apart.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Vol.28 Chapter 184.5" href="https://www.niadd.com/chapter/Vol-28-Chapter-184-5/6309504.html"><div class="manga-latest-chp">Vol.28 Chapter 184.5</div></a>
+                    <div class="manga-latest-time">Jan 02, 2022</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="KURONEKO RENAI KUMIKYOKU" href="https://www.niadd.com/manga/KURONEKO_RENAI_KUMIKYOKU.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/30/201610260556467318.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="KURONEKO RENAI KUMIKYOKU"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="KURONEKO RENAI KUMIKYOKU" href="https://www.niadd.com/manga/KURONEKO_RENAI_KUMIKYOKU.html"><div class="manga-name">KURONEKO RENAI KUMIKYOKU</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="KURONEKO RENAI KUMIKYOKU" href="https://www.niadd.com/manga/KURONEKO_RENAI_KUMIKYOKU.html">There's a witch that makes your wildest dreams come true. She can make any wish of yours come true, in exchange for something precious. These are the stories about five different wishes.
+
+Includes the stories:
+
+• Kuroneko Renai Kumikyoku
+Have you heard of the world where a witch and her black cat live happily together? It's a paradise where nothing bad happens and no one gets sad. But then, the witch dies and the cat is left alone. Somehow, she [the cat] appears to become human. What is the fate of the black cat who searches for her witch in the human world?
+
+• Kioku no Mori (Forest of Memories)
+
+• Manatsu no Gin no Yume (Misdummer's Silver Dream)
+
+• Koori no Netsudo (The Ice's Temperature)
+
+• Tokiiro Meikyuu (Labyrinth of Time and Color)</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 5" href="https://www.niadd.com/chapter/Chapters-5/105382.html"><div class="manga-latest-chp">Chapters 5</div></a>
+                    <div class="manga-latest-time">Oct 26, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Fantasy.html" title="Fantasy">
+                                <div class="manga-cate-item-name">Fantasy</div>
+                            </a>
+                        </div>
+                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="LOVE LIVE! DJ - YOSHIMARU TAWAWA CHALLENGE!" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_YOSHIMARU_TAWAWA_CHALLENGE.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/4/201610192240044068.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="LOVE LIVE! DJ - YOSHIMARU TAWAWA CHALLENGE!"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="LOVE LIVE! DJ - YOSHIMARU TAWAWA CHALLENGE!" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_YOSHIMARU_TAWAWA_CHALLENGE.html"><div class="manga-name">LOVE LIVE! DJ - YOSHIMARU TAWAWA CHALLENGE!</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="LOVE LIVE! DJ - YOSHIMARU TAWAWA CHALLENGE!" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_YOSHIMARU_TAWAWA_CHALLENGE.html">Pairing: Hanamaru x Yoshiko</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 1" href="https://www.niadd.com/chapter/Chapters-1/32975.html"><div class="manga-latest-chp">Chapters 1</div></a>
+                    <div class="manga-latest-time">Oct 19, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="MY LOVE TIGER" href="https://www.niadd.com/manga/MY_LOVE_TIGER.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/7/201610200015033115.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="MY LOVE TIGER"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="MY LOVE TIGER" href="https://www.niadd.com/manga/MY_LOVE_TIGER.html"><div class="manga-name">MY LOVE TIGER</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="MY LOVE TIGER" href="https://www.niadd.com/manga/MY_LOVE_TIGER.html">Sung Hoon was a normal High School student, but one day he finds himself with a tiger that Hwangun didn't marry, and is told that the world will end if he doesn't marry that tiger. The story begins with the cute smile of the tiger girl.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Ch.344" href="https://www.niadd.com/chapter/Ch-344/11355193.html"><div class="manga-latest-chp">Ch.344</div></a>
+                    <div class="manga-latest-time">Jul 01, 2025</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Fantasy.html" title="Fantasy">
+                                <div class="manga-cate-item-name">Fantasy</div>
+                            </a>
+                        </div>
+                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="REFRAIN LOVE" href="https://www.niadd.com/manga/REFRAIN_LOVE.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/50/201610200039143735.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="REFRAIN LOVE"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="REFRAIN LOVE" href="https://www.niadd.com/manga/REFRAIN_LOVE.html"><div class="manga-name">REFRAIN LOVE</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">5.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="REFRAIN LOVE" href="https://www.niadd.com/manga/REFRAIN_LOVE.html">For Park Ki-Yoong, someone who’s reached the peak of his sex drive, having an orgasm was the best joy of his life. After serving his compulsory military service, for two years, he is now about to be discharged from his duty, and into the civilian world. As the saying goes, patience will persevere, Park Ki-Yoong desperately aims to enjoy the free night with the girl he loves, whom awaits outside….! But, what’s this dream? Whenever he has an orgasm, the time rewinds! Will he ever be able to shift himself away from the time rift?!</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 48" href="https://www.niadd.com/chapter/Chapters-48/314247.html"><div class="manga-latest-chp">Chapters 48</div></a>
+                    <div class="manga-latest-time">Apr 11, 2017</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Webtoons.html" title="Webtoons">
+                                <div class="manga-cate-item-name">Webtoons</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="RENAI PARADOX" href="https://www.niadd.com/manga/RENAI_PARADOX.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/50/201610200140026833.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="RENAI PARADOX"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="RENAI PARADOX" href="https://www.niadd.com/manga/RENAI_PARADOX.html"><div class="manga-name">RENAI PARADOX</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">5.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="RENAI PARADOX" href="https://www.niadd.com/manga/RENAI_PARADOX.html">Collection of two works:
+
+• Renai Paradox
+Masaki Yotsuya has finally accomplished his goal of being the assistant of the famous designer Yasuyo Kanda! But what he doesn't know is that Kanda-san is also an infamous womanizer who's managed to bed every female assistant he’s ever gotten within no more than an hour! And he also refuses to acknowledge Yotsuha as his assistant! But Yotsuya refuses to give up without a fight!
+
+• Egaki Oroshi Manga</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Vol.2 Chapter 11.5" href="https://www.niadd.com/chapter/Vol-2-Chapter-11-5/6688851.html"><div class="manga-latest-chp">Vol.2 Chapter 11.5</div></a>
+                    <div class="manga-latest-time">Feb 07, 2022</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                            </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="TRUE LOVE (SUGIYAMA MIWAKO)" href="https://www.niadd.com/manga/TRUE_LOVE_SUGIYAMA_MIWAKO.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/14/201610200205021053.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="TRUE LOVE (SUGIYAMA MIWAKO)"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="TRUE LOVE (SUGIYAMA MIWAKO)" href="https://www.niadd.com/manga/TRUE_LOVE_SUGIYAMA_MIWAKO.html"><div class="manga-name">TRUE LOVE (SUGIYAMA MIWAKO)</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="TRUE LOVE (SUGIYAMA MIWAKO)" href="https://www.niadd.com/manga/TRUE_LOVE_SUGIYAMA_MIWAKO.html">From Chibi Manga and Phoenix Serenade Scans:
+
+Ai just loves her big brother, Yuzuru! He's so kind, so reliable and so cool! He always protects Ai from trouble and when she cries, he cheers her up! He's the perfect big brother. But, bad things happen soon. Her parents divorce and she and her brother are separated! Now, after 9 years, one day, Ai, now 14 years old, finds a tall boy in front of her school! Who is this boy-?</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 37" href="https://www.niadd.com/chapter/Chapters-37/346859.html"><div class="manga-latest-chp">Chapters 37</div></a>
+                    <div class="manga-latest-time">Aug 10, 2017</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="LOVE LIVE! DJ - KOTATSU SECOND YEARS" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_KOTATSU_SECOND_YEARS.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/63/201610200225034648.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="LOVE LIVE! DJ - KOTATSU SECOND YEARS"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="LOVE LIVE! DJ - KOTATSU SECOND YEARS" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_KOTATSU_SECOND_YEARS.html"><div class="manga-name">LOVE LIVE! DJ - KOTATSU SECOND YEARS</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="LOVE LIVE! DJ - KOTATSU SECOND YEARS" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_KOTATSU_SECOND_YEARS.html">Pairing: Honoka x Kotori x Umi</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 1" href="https://www.niadd.com/chapter/Chapters-1/36693.html"><div class="manga-latest-chp">Chapters 1</div></a>
+                    <div class="manga-latest-time">Oct 20, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                            </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="KIZUDARAKE NO AIRABUYUU" href="https://www.niadd.com/manga/KIZUDARAKE_NO_AIRABUYUU.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/60/201610200450041485.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="KIZUDARAKE NO AIRABUYUU"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="KIZUDARAKE NO AIRABUYUU" href="https://www.niadd.com/manga/KIZUDARAKE_NO_AIRABUYUU.html"><div class="manga-name">KIZUDARAKE NO AIRABUYUU</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="KIZUDARAKE NO AIRABUYUU" href="https://www.niadd.com/manga/KIZUDARAKE_NO_AIRABUYUU.html">Follows some of the rougher, odder, and even taboo relationships known to the yaoi genre. 
+
+1) Cause I love every bit of you..
+Youkou is a heartthrob who is reputed to have quite the technique in the bedroom. His friend, Yukio, well aware of his reputation, begins to worry when Youkou starts coming home with cuts and bruises.
+
+2) Driving School Romance
+Ishimoto discovers he and his driver's ed. instructor share the same passion for action-hero figurines. While bonding over their miniature, plastic heroes, the two get hopelessly drunk, and Ishimoto finds himself butt-naked in his instructor's bed the next morning.
+
+3) A Delusional Couple's Romance. 
+In an odd tale of forbidden love, Fumi is quite taken with the handsome man his brother has become while studying abroad, perhaps even a little too taken. Conflicted by desires to both embrace and push each other away, these siblings struggle to regain a normal, brotherly bond in the face a tempting, tabooed path.
+
+4) Love full of scars. 
+
+5) Avortex of Love.
+
+The stories in Love Full of Scars tell of both the physical and emotional marks that tough love can leave on a person.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="ch.006" href="https://www.niadd.com/chapter/ch-006/2439164.html"><div class="manga-latest-chp">ch.006</div></a>
+                    <div class="manga-latest-time">Nov 02, 2020</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="KAGUYA-SAMA WA KOKURASETAI - TENSAI-TACHI NO RENAI ZUNOUSEN" href="https://www.niadd.com/manga/KAGUYA_SAMA_WA_KOKURASETAI_TENSAI_TACHI_NO_RENAI_ZUNOUSEN.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/40/201610200632081567.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="KAGUYA-SAMA WA KOKURASETAI - TENSAI-TACHI NO RENAI ZUNOUSEN"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="KAGUYA-SAMA WA KOKURASETAI - TENSAI-TACHI NO RENAI ZUNOUSEN" href="https://www.niadd.com/manga/KAGUYA_SAMA_WA_KOKURASETAI_TENSAI_TACHI_NO_RENAI_ZUNOUSEN.html"><div class="manga-name">KAGUYA-SAMA WA KOKURASETAI - TENSAI-TACHI NO RENAI ZUNOUSEN</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">5.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="KAGUYA-SAMA WA KOKURASETAI - TENSAI-TACHI NO RENAI ZUNOUSEN" href="https://www.niadd.com/manga/KAGUYA_SAMA_WA_KOKURASETAI_TENSAI_TACHI_NO_RENAI_ZUNOUSEN.html">Kaguya Shinomiya and Miyuki Shirogane are the members of the incredibly prestigious Shuchi'in Academy's student council, asserting their positions as geniuses among geniuses. All the time they spend together has caused the two of them to develop feelings for each other, but their pride will not allow them to be the one to confess and become the submissive one in the relationship! Love is war, and their battle to make the other confess begins now!</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen 281.1" href="https://www.niadd.com/chapter/Kaguya-sama-wa-Kokurasetai-Tensai-tachi-no-Renai-Zunousen-281-1/8513518.html"><div class="manga-latest-chp">Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen 281.1</div></a>
+                    <div class="manga-latest-time">Dec 22, 2022</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Comedy.html" title="Comedy">
+                                <div class="manga-cate-item-name">Comedy</div>
+                            </a>
+                        </div>
+                                                                                                <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="PENGUIN LOVES MEV" href="https://www.niadd.com/manga/PENGUIN_LOVES_MEV.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/32/201610200657366995.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="PENGUIN LOVES MEV"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="PENGUIN LOVES MEV" href="https://www.niadd.com/manga/PENGUIN_LOVES_MEV.html"><div class="manga-name">PENGUIN LOVES MEV</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="PENGUIN LOVES MEV" href="https://www.niadd.com/manga/PENGUIN_LOVES_MEV.html">The English male Mev and the Korean female penguin who had met through an online messenger are enjoying their successful marriage in England for three years, after a lovely honeymoon in Korea. The story of these two, who overcome whatever cultural obstacles they may face with love and affection, are sure to put a smile on anyone’s face.
+
+Original Webcomic</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="ch.341" href="https://www.niadd.com/chapter/ch-341/359872.html"><div class="manga-latest-chp">ch.341</div></a>
+                    <div class="manga-latest-time">Sep 21, 2017</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Webtoons.html" title="Webtoons">
+                                <div class="manga-cate-item-name">Webtoons</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="SHINSOUBAN CLOVER NO KUNI NO ALICE VISUAL FANBOOK" href="https://www.niadd.com/manga/SHINSOUBAN_CLOVER_NO_KUNI_NO_ALICE_VISUAL_FANBOOK.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/48/201610200825207147.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="SHINSOUBAN CLOVER NO KUNI NO ALICE VISUAL FANBOOK"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="SHINSOUBAN CLOVER NO KUNI NO ALICE VISUAL FANBOOK" href="https://www.niadd.com/manga/SHINSOUBAN_CLOVER_NO_KUNI_NO_ALICE_VISUAL_FANBOOK.html"><div class="manga-name">SHINSOUBAN CLOVER NO KUNI NO ALICE VISUAL FANBOOK</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="SHINSOUBAN CLOVER NO KUNI NO ALICE VISUAL FANBOOK" href="https://www.niadd.com/manga/SHINSOUBAN_CLOVER_NO_KUNI_NO_ALICE_VISUAL_FANBOOK.html">Oneshot set after Gray's good end in otome game Clover no Kuni no Alice.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 1" href="https://www.niadd.com/chapter/Chapters-1/41032.html"><div class="manga-latest-chp">Chapters 1</div></a>
+                    <div class="manga-latest-time">Oct 20, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Fantasy.html" title="Fantasy">
+                                <div class="manga-cate-item-name">Fantasy</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="NEW GAME! DJ - YASASHII AOBA-CHAN GA SUKI...!?" href="https://www.niadd.com/manga/NEW_GAME_DJ_YASASHII_AOBA_CHAN_GA_SUKI.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/40/201610200827203223.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="NEW GAME! DJ - YASASHII AOBA-CHAN GA SUKI...!?"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="NEW GAME! DJ - YASASHII AOBA-CHAN GA SUKI...!?" href="https://www.niadd.com/manga/NEW_GAME_DJ_YASASHII_AOBA_CHAN_GA_SUKI.html"><div class="manga-name">NEW GAME! DJ - YASASHII AOBA-CHAN GA SUKI...!?</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="NEW GAME! DJ - YASASHII AOBA-CHAN GA SUKI...!?" href="https://www.niadd.com/manga/NEW_GAME_DJ_YASASHII_AOBA_CHAN_GA_SUKI.html">Pairing: Aoba x Hifumi</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 68" href="https://www.niadd.com/chapter/Chapters-68/375343.html"><div class="manga-latest-chp">Chapters 68</div></a>
+                    <div class="manga-latest-time">Nov 30, 2017</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                            </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="LOVE LIVE! DJ - AMA YADORI NO JIKAN" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_AMA_YADORI_NO_JIKAN.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/23/201610200918159230.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="LOVE LIVE! DJ - AMA YADORI NO JIKAN"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="LOVE LIVE! DJ - AMA YADORI NO JIKAN" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_AMA_YADORI_NO_JIKAN.html"><div class="manga-name">LOVE LIVE! DJ - AMA YADORI NO JIKAN</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">4.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="LOVE LIVE! DJ - AMA YADORI NO JIKAN" href="https://www.niadd.com/manga/LOVE_LIVE_DJ_AMA_YADORI_NO_JIKAN.html">Pairing: Eri x Umi</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 1" href="https://www.niadd.com/chapter/Chapters-1/41648.html"><div class="manga-latest-chp">Chapters 1</div></a>
+                    <div class="manga-latest-time">Oct 20, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                            </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                        <div class="manga-item">
+    <table class="manga-content">
+        <tr>
+            <td class="manga-part">
+                <a title="THE POWER OF LOVE: I MISS YOU" href="https://www.niadd.com/manga/THE_POWER_OF_LOVE_I_MISS_YOU.html">
+                    <div class="manga-img">
+                        <img src="https://img3.yx247.com/files/img/logo/201610/34/201610200928027324.jpg" onerror="this.src='/files/images/def_logo.svg'" alt="THE POWER OF LOVE: I MISS YOU"/>
+                    </div>
+                </a>
+            </td>
+            <td class="manga-part">
+                <div class="manga-part-inner-info">
+                    <a class="hover-underline" title="THE POWER OF LOVE: I MISS YOU" href="https://www.niadd.com/manga/THE_POWER_OF_LOVE_I_MISS_YOU.html"><div class="manga-name">THE POWER OF LOVE: I MISS YOU</div></a>
+                    <!--2019.07.22 当前版本暂时移除 星星-->
+                    <div style="display: none !important;" class="manga-star-box">
+                        <span class="manga-score">3.0</span>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 100%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                                <div class="manga-rate-star">
+                            <span class="ifont-star"></span>
+                            <span class="ifont-star-solid" style="width: 0%;"></span>
+                        </div>
+                                            </div>
+                    <!--简介-->
+                    <div class="manga-intro"><a class="hover-underline" title="THE POWER OF LOVE: I MISS YOU" href="https://www.niadd.com/manga/THE_POWER_OF_LOVE_I_MISS_YOU.html">In &quot;The Power of Love: I Miss You,&quot; by Obara Ayako, a couple has trouble finding time to spend together because one of them is working overtime.</a></div>
+                    <!--最新章节-->
+                    <a class="hover-underline" title="Chapters 1" href="https://www.niadd.com/chapter/Chapters-1/41740.html"><div class="manga-latest-chp">Chapters 1</div></a>
+                    <div class="manga-latest-time">Oct 20, 2016</div>
+                    <!--类型 2019.07.22 暂不增加-->
+                    <div style="display:none;" class="manga-cate">
+                                                                        <div class="manga-cate-item">
+                            <a class="hover-underline" href="/category/Drama.html" title="Drama">
+                                <div class="manga-cate-item-name">Drama</div>
+                            </a>
+                        </div>
+                                                                    </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>                    </div>
+    </div>
+        <div class="res-pager-box">
+        <div class="page-navone">
+    <div class="page-nav">
+                <a class="prev" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=1.html"><span class="pager-prev">&lt;&lt;Prev</span></a>
+                                <a class="page-number" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=1.html"><span class="pager-num">1</span></a>
+                                <a class="select" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=2.html"><span class="pager-num">2</span></a>
+                                <a class="page-number" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=3.html"><span class="pager-num">3</span></a>
+                                <a class="page-number" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=4.html"><span class="pager-num">4</span></a>
+                                <a class="page-number" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=5.html"><span class="pager-num">5</span></a>
+                                <a class="page-number" href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=6.html"><span class="pager-num">6</span></a>
+                                <a href="https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page=3.html" class="next"><span class="pager-next">Next&gt;&gt;</span></a>
+                        <div class="page-all-num">All 264</div>
+        <input class="page-go-input " name="page-go-input" type="text" style="width: 43px;" onkeyup="this.value=this.value.replace(/[^\d]/g,'');">
+        <div class="page-go pointer-cursor">Go</div>
+            </div>
+</div>
+<script>
+    $(".page-go").on("click", function () {
+        var to_page = $(this).siblings("[name='page-go-input']").val(),
+            all_pages = "264";
+        if(to_page > 0 && to_page <= +all_pages){
+            location.href = "https://www.niadd.com/search/?search_type=1&name_sel=&name=love&author_sel=&author=&artist_sel=&artist=&category_id=&out_category_id=&completed_series=&page="+to_page+".html"
+        }
+    });
+</script>
+    </div>
+</div>
+<div style="display: none !important; font-size: 0 !important;">
+    <span msg_lang="we_have_sent_password" value="We have sent a new password to your registered Email successfully! Please check your Email, Or send again after 60 seconds!"></span>
+    <span msg_lang="submit_suc" value=""></span>
+    <span msg_lang="submit_fail" value=""></span>
+    <span msg_lang="pic_max_size" value="Picture's max size ">Picture's max size </span>
+    <span msg_lang="Success" value="Success">Success</span>
+    <span msg_lang="Warn" value="Warn">Warn</span>
+    <span msg_lang="Fail_mild" value="Oops! Something wrong~">Oops! Something wrong~</span>
+    <span msg_lang="transmit_suc" value="Transmit successfully">Transmit successfully</span>
+    <span msg_lang="report" value="report">report</span>
+    <span msg_lang="Transmit" value="Transmit">Transmit</span>
+    <span msg_lang="show_more" value="Show More">Show More</span>
+    <span msg_lang="default_last" value=""></span>
+    <span msg_lang="Article" value=""></span>
+    <span msg_lang="Help" value="Help">Help</span>
+    <span msg_lang="posts" value=""></span>
+    <span msg_lang="followed" value="Followed">Followed</span>
+    <span msg_lang="Are_you_sure_delete" value="Are you sure to delete?">Are you sure to delete?</span>
+    <span msg_lang="cancel" value="Cancel">Cancel</span>
+    <span msg_lang="report_error" value="Report">Report</span>
+    <span msg_lang="no_more_comments" value="No more comments">No more comments</span>
+    <span msg_lang="Leave_reply" value="Leave reply">Leave reply</span>
+    <span msg_lang="Expression" value=""></span>
+    <span msg_lang="Add_picture" value="+ Add picture">+ Add picture</span>
+    <span msg_lang="img_type_support" value="Only .JPG .JPEG .PNG .GIF">Only .JPG .JPEG .PNG .GIF</span>
+    <span msg_lang="img_min_size" value="Image larger than 300*300px">Image larger than 300*300px</span>
+    <span msg_lang="delete_success" value="Delete successfully!">Delete successfully!</span>
+    <span msg_lang="remove_suc" value="Remove successfully!">Remove successfully!</span>
+    <span msg_lang="no_result" value=""></span>
+    <span msg_lang="Copy_Link" value="Copy Link">Copy Link</span>
+    <span msg_lang="Original" value="Original">Original</span>
+    <span msg_lang="No_more_ellipsis" value="No more data ...">No more data ...</span>
+    <span msg_lang="Rate_not_right" value="Rate isn't right">Rate isn't right</span>
+    <span msg_lang="Size_not_right" value="Size isn't right">Size isn't right</span>
+    <span msg_lang="Banner_size_not_right" value="Please upload 1000*600px banner image">Please upload 1000*600px banner image</span>
+    <span msg_lang="we_have_sent_password" value="We have sent a new password to your registered Email successfully! Please check your Email, Or send again after 60 seconds!">We have sent a new password to your registered Email successfully! Please check your Email, Or send again after 60 seconds!</span>
+    <span msg_lang="like" value="Like"></span>
+    <span msg_lang="liked" value="Liked"></span>
+    <span msg_lang="delete" value="Delete"></span>
+    <span msg_lang="thump_up" value="Thump up"></span>
+    <span msg_lang="reply" value="Reply"></span>
+    <span msg_lang="emoji" value="Emoji"></span>
+    <span msg_lang="Close" value="Close"></span>
+    <span msg_lang="comment" value="Comment"></span>
+    <span msg_lang="say_something" value="Say Something..."></span>
+    <span msg_lang="uploaded_filed" value="Filed to upload"></span>
+    <span msg_lang="click_reupload" value="Click to upload again"></span>
+    <span msg_lang="url_format_unvalid" value="The format of url is not valid, check and try again please"></span>
+    <span msg_lang="must_youtube" value="The URL must be like this: https://youtu.be/xxx or , https://www.youtube.com/watch?v=xxx or , https://www.youtube.com/embed/xxx"></span>
+    <span msg_lang="follow" value="Follow"></span>
+    <span msg_lang="Unfollow" value="Following"></span>
+    <span msg_lang="following" value="Following"></span>
+    <span msg_lang="follow_him_her" value="Follow him(her)"></span>
+    <span msg_lang="cancel_follow" value="Following"></span>
+    <span msg_lang="delete_sure" value="Are you sure to delete?">Are you sure to delete?</span>
+    <span msg_lang="Content_cant_empty" value="Content can't be empty">Content can't be empty</span>
+    <span msg_lang="title_cant_empty" value="Title can't be empty">Title can't be empty</span>
+    <span msg_lang="Are_you_sure_delete" value="Are you sure to delete?">Are you sure to delete?</span>
+    <span msg_lang="sure_to_cancel_publish" value="Are you sure to cancel publishing it?">Are you sure to cancel publishing it?</span>
+    <span msg_lang="cancel_publish" value="Your manga won\'t show to anyone after canceling publishing. Are you sure to cancel publishing? ">Your manga won\'t show to anyone after canceling publishing. Are you sure to cancel publishing? </span>
+    <span msg_lang="cancel_cup" value=""></span>
+    <span msg_lang="publish_cup" value="Publish">Publish</span>
+    <span msg_lang="name_has_exist" value="* Manga name has existed.">* Manga name has existed.</span>
+    <span msg_lang="delete_suc" value="Delete successfully!">Delete successfully!</span>
+    <span msg_lang="clear_suc" value=""></span>
+    <span msg_lang="at_least_one_picture" value="At least one picture">At least one picture</span>
+    <span msg_lang="no_clubs" value="Your haven't followed any club">Your haven't followed any club</span>
+    <span msg_lang="follow_club" value="Follow Club">Follow Club</span>
+    <span msg_lang="name_cant_empty" value="* Manga name can't be empty.">* Manga name can't be empty.</span>
+    <span msg_lang="name_has_exist" value="* Manga name has existed.">* Manga name has existed.</span>
+    <span msg_lang="manga_cover_required" value="Manga cover is required">Manga cover is required</span>
+    <span msg_lang="something_wrong" value="something wrong">something wrong</span>
+    <span msg_lang="modify_suc" value="Modify successfully">Modify successfully</span>
+    <span msg_lang="old_pwd_wrong" value="Old password is wrong">Old password is wrong</span>
+    <span msg_lang="profile_wrong" value="The size or type of profile is not right">The size or type of profile is not right</span>
+    <span msg_lang="site_url" value="https://www.niadd.com">https://www.niadd.com</span>
+    <span msg_lang="Follower" value="Follower">Follower</span>
+    <span msg_lang="remove" value="Remove">Remove</span>
+    <span msg_lang="no_blacksheet" value="The blacklist is empty">The blacklist is empty</span>
+    <span msg_lang="like_my_comment_dot" value="like my comment:">like my comment:</span>
+    <span msg_lang="post" value="Post">Post</span>
+    <span msg_lang="no_follower" value="You haven't follow anybody yet">You haven't follow anybody yet</span>
+    <span msg_lang="no_following" value="You have no follower yet">You have no follower yet</span>
+    <span msg_lang="you_no_message" value="You've no message.">You've no message.</span>
+    <span msg_lang="scroll_more" value="Scroll to load more">Scroll to load more</span>
+    <span msg_lang="No_more_ellipsis" value="No more data ...">No more data ...</span>
+    <span msg_lang="comments" value="Comments">Comments</span>
+    <span msg_lang="favourite" value="Favourite">Favourite</span>
+    <span msg_lang="Loading" value="Loading ...">Loading ...</span>
+    <span msg_lang="delete_failed" value="Fail to delete">Fail to delete</span>
+    <span msg_lang="modify_failed" value="Fail to modify">Fail to modify</span>
+    <span msg_lang="post_failed" value="Fail to post">Fail to post</span>
+</div><script type="text/javascript" src="/files/js/tooltip.js?v=178"></script>
+<script type="text/javascript">
+    $(function() {
+        var paras = $('.slides li');
+        var rand = Math.floor(Math.random() * paras.length);
+        //alert(rand);
+        paras.eq(rand).addClass('mobile-none');
+        paras.eq(rand-1).addClass('mobile-none');
+    });
+</script>
+<div class="footer">
+    <table>
+        <tr>
+            <!--产品图标-->
+            <td class="footer-col-item font-zero">
+                <div class="footer-col-title">Our App products</div>
+                <a href="https://www.mangadogs.com/download.html" title="Manga Dogs">
+                    <div class="footer-app-box first mangadog">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">MangaDog</div>
+                    </div>
+                </a>
+                <a href="https://club.niadd.com/download.html" title="Anime Club">
+                    <div class="footer-app-box animeclub">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">AnimeClub</div>
+                    </div>
+                </a>
+                <a href="https://i247.yx247.com/download.html" title="i247">
+                    <div class="footer-app-box last i247">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">i247</div>
+                    </div>
+                </a>
+            </td>
+
+            <!--类似站点-->
+            <td class="footer-col-item font-zero">
+                <div class="footer-col-title">Affiliates</div>
+                <a href="https://www.novelcool.com" title=">Novel Cool"><div class="footer-site-name">Novel Cool</div></a>
+                <a href="https://www.mangadogs.com" title="Manga Dogs"><div class="footer-site-name">Manga Dogs</div></a>
+                <a href="https://www.mangatag.com" title="Manga Tag"><div class="footer-site-name">Manga Tag</div></a>
+            </td>
+
+            <!--Niadd 快捷入口-->
+            <td class="footer-col-item font-zero niadd-quick">
+                <div class="footer-col-title">Niadd</div>
+                <table>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://www.niadd.com/list/New-Update.html" title="Latest Releases"><div class="footer-site-name">Latest Releases</div></a></td>
+                        <td><a href="https://www.niadd.com/update.html" title="Today Updated"><div class="footer-site-name">Today Updated</div></a></td>
+                    </tr>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://www.niadd.com/list/New-Manga/" title="New Manga"><div class="footer-site-name">New Manga</div></a></td>
+                        <td><a href="https://www.niadd.com/category/original.html" title="Original manga"><div class="footer-site-name">Original manga</div></a></td>
+                    </tr>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://www.niadd.com/policies.html" title="Privacy Policy"><div class="footer-site-name">Privacy Policy</div></a></td>
+                        <td><a href="/cdn-cgi/l/email-protection#e2918790948b8187a28f838c8583868d8591cc818d8f" title="Contact Us"><div class="footer-site-name">Contact Us</div></a></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="copyright">&copy;2019 Niadd.com</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript" src="/files/js/protocalCookie.js?v=178"></script>
+<script type="text/javascript" src="/files/js/base.js?v=178"></script>
+<script type="text/javascript" src="/files/js/yh_tj.js?v=178"></script>
+
+<div style="display: none;">
+    <script type="text/javascript">var switchTo5x=true;</script>
+    <script type="text/javascript" src="https://ws.sharethis.com/button/buttons.js"></script>
+    <script  type="text/javascript">stLight.options({publisher: "dbd1ef7e-d444-4b76-aa49-094a3762bfd8", doNotHash: false, doNotCopy: false, hashAddressBar: false});</script>
+</div>
+
+<!--悬浮下载框-->
+<!--manga dog-->
+<!--manga dog 悬浮下载框-->
+<a href="https://www.mangadogs.com/download.html" title="Manga Dogs Read 100k+ manga online">
+    <div class="sus-download-app-box">
+        <div class="sus-download-app-info">
+            <table>
+                <tr>
+                    <td><div class="sus-download-app-img"><img src="/files/images/brand/Mangadogs.png" onerror="this.src='/files/images/def_logo.svg'"/></div></td>
+                    <td>
+                        <div class="sus-download-app-name">Manga Dogs</div>
+                        <div class="sus-download-app-intro">Read 100k+ manga online</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="sus-download-app-btn mangadog">Download</div>
+    </div>
+</a>
+<script data-cfasync="false" src="https://adflycode.com/code/ljzkphvxfgzt.js?v=1.0"></script>
+<!--返回顶部按钮-->
+<div class="backtop-trigger"><span class="ifont-top"></span></div>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4HLFVGBS1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S4HLFVGBS1');
+</script><script src="/files/dist/js/module/adv_search.js?v=178" type="text/javascript"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"afa3eabc00c5478da389d22b026f6209","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

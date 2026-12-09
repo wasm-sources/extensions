@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QL6YSDRWEV"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-QL6YSDRWEV');
+	</script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="UTF-8">
+	<meta name="description" content="h漫分享小站">
+	<meta name="keywords" content="h漫,嗶咔,18h,紳士,成人漫畫,H圖,H本子,j圖, pica">
+	<meta name="juicyads-site-verification" content="92d1559a83b75fab2761a7256444d42d"><!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+	<meta name="Trafficstars" content="86195">
+	<meta name="95a281dba6bf112f69068dcdcd0cbf6b184a7f69" content="95a281dba6bf112f69068dcdcd0cbf6b184a7f69" />
+	<meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>JComic</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="/view/css/bootstrap.min.css?aa" rel="stylesheet">
+	<!-- Custom CSS: You can use this stylesheet to override any Bootstrap styles and/or apply your own styles -->
+    <link href="/view/css/custom.css?20220214" rel="stylesheet">
+	<!--<link rel="preload" href="/view/fonts/glyphicons-halflings-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">-->
+
+	
+	<script src="/view/jquery.js"></script>
+	<script src="/view/jquery.lazyload.js"></script>
+	<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script>
+	<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-87476157-1', 'auto');
+	 
+	ga('send', 'pageview');	  
+	  
+	  
+	$(function() {
+		$("img.lazy").lazyload({
+			threshold : 5000
+		});
+	});
+	
+	/*
+	var mq = window.matchMedia("(min-width: 800px)");
+	//var mq2 = window.matchMedia("(max-width: 799px)");
+
+	 mq.addListener(WidthChange);
+	 //mq2.addListener(WidthChange);
+	// media query event handler
+	$( document ).ready(function() {
+	if (matchMedia) {
+	  WidthChange(mq);
+	}
+	});
+	*/
+
+	// media query change
+	/*
+	function WidthChange(mq) {
+	  if (mq.matches) {
+		$( ".adbannerD" ).css({'display':'block'});
+		$( ".adbannerM" ).css({'display':'none'});
+		
+		console.log("desktop");
+
+	  } else {
+		$( ".adbannerM" ).css({'display':'block'});
+		$( ".adbannerD" ).css({'display':'none'});
+		
+		console.log("mobile");
+	  }
+
+	}
+	*/
+	function search(){
+	var search = document.getElementById('search').value;
+	if (search)
+		window.location = '/search/'+search;
+	}
+	function setCookie(cname, cvalue, exdays) {
+	  const d = new Date();
+	  d.setTime(d.getTime() + (exdays*24*60*60*1000));
+	  let expires = "expires="+ d.toUTCString();
+	  document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+	}
+	function getCookie(cname) {
+	  let name = cname + "=";
+	  let decodedCookie = decodeURIComponent(document.cookie);
+	  let ca = decodedCookie.split(';');
+	  for(let i = 0; i <ca.length; i++) {
+		let c = ca[i];
+		while (c.charAt(0) == ' ') {
+		  c = c.substring(1);
+		}
+		if (c.indexOf(name) == 0) {
+		  return c.substring(name.length, c.length);
+		}
+	  }
+	  return "";
+	}
+	</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Set up the Intersection Observer
+    // rootMargin "800px" means: "Start decoding and downloading when the image is 800 pixels away from the screen"
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                let img = entry.target;
+                let lockedStr = img.getAttribute('data-locked');
+                
+                if (lockedStr) {
+                    try {
+                        // 1. Strip the junk prefix
+                        let cleanStr = lockedStr.replace("JCOMIC_TRAPS_", "");
+                        
+                        // 2. Reverse back to Base64
+                        let unreversed = cleanStr.split('').reverse().join('');
+                        
+                        // 3. Decode and load the image
+                        img.src = atob(unreversed);
+                        
+                        // Clean up
+                        img.removeAttribute('data-locked');
+                    } catch (error) {
+                        console.error("Failed to unlock image.");
+                    }
+                }
+                
+                // Stop observing the image once it has been triggered
+                observer.unobserve(img);
+            }
+        });
+    }, { rootMargin: "800px 0px 800px 0px" });
+
+    // Find all protected images and attach the observer
+    const images = document.querySelectorAll('.jcomic-img');
+    images.forEach(img => {
+        imageObserver.observe(img);
+    });
+});
+</script>
+</head>
+ <!-- Navigation -->
+    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">   
+	
+        <div class="container">
+            <!-- Logo and responsive toggle -->
+            <div class="navbar-header">
+                
+                <a class="navbar-brand d-none" href="/">
+                	<span class="glyphicon glyphicon-fire"></span> 
+                	JComic
+                </a>
+				<div class="form-inline navbar-right" style="display:flex">
+					<input class="form-control" type="search" id="search" name="search" placeholder="Search" aria-label="Search">
+					<button class="btn btn-outline-success my-2 my-sm-0" id="search-btn" onclick="search();">Search</button>
+				  </div>
+				  
+            </div>
+			
+            <!-- Navbar links -->
+			
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        
+                    </li>
+                </ul>
+				
+            </div>
+			
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+
+
+
+<body>
+
+    <!-- Content -->
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="row">
+            <div class="col-sm-12 col-xm-12 col-centered adbannerD" style="padding-top:5px">
+			<!-- JuicyAds v3.0 -->
+			<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script><ins id="563554" data-width="300" data-height="112"></ins>
+			<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':563554});</script>
+			
+		<!--JuicyAds END-->
+		</div>
+		                <h1 style="display:none">全彩</h1>
+				 <nav aria-label="breadcrumb">
+				  <ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="/">主頁</a></li>
+					<li class="breadcrumb-item active" aria-current="page">全彩</li>
+				  </ol>
+				</nav>
+				 <!--<a href="#" onclick="location.reload();"><small>刷新</small></a>-->
+            
+        </div>
+		<div class="col-lg-12">
+                <ul class="pagination"><li class="active"><a href="/cat/全彩/1">1</a></li><li><a href="/cat/全彩/2">2</a></li><li><a href="/cat/全彩/3">3</a></li><li><a href="/cat/全彩/4">4</a></li><li class="disabled"><span>...</span></li><li><a href="/cat/全彩/1047">1047</a></li><li><a href="/cat/全彩/2"> &raquo;</a></li></ul>			</div>
+<script>
+document.title = document.title+" - "+$("h1").text();
+
+</script>
+        <!-- /.row -->
+  <!-- Projects Row -->
+  <div>
+<div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Patreon] ArseyAI（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/69ecf7245456e716785d26fa/1/01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/69ecf7245456e716785d26fa/1/01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=cb99599586062b057a277caae41f2eac29b05ff8f5f4baf895195f70bcb64d52';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Patreon] ArseyAI（AI） (319)</p>		<p class='comic-author'>作者:</p><a href="/author/ArseyAI"><button type="button" class="btn btn-primary">ArseyAI<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>69ecf7245456e716785d26fa</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-06 11:38</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Patreon] Anh Dang（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/696a532f974a0c72a89c7843/1/18363_3035103736.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/696a532f974a0c72a89c7843/1/18363_3035103736.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=e3f7433b5c1d41052cd6d36b1e83a13c400dc0493b700d0070eb86c38b4161c1';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Patreon] Anh Dang（AI） (10540)</p>		<p class='comic-author'>作者:</p><a href="/author/Anh Dang"><button type="button" class="btn btn-primary">Anh Dang<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>696a532f974a0c72a89c7843</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-06 11:36</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Artist] AIMisaka（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/69ce99b4a4b633720847724d/1/001_01995_1752469588_masterpiecebest_quality_anime_coloring_anime_screencap_1.4_aged_up_1.4_mature_female_.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/69ce99b4a4b633720847724d/1/001_01995_1752469588_masterpiecebest_quality_anime_coloring_anime_screencap_1.4_aged_up_1.4_mature_female_.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=5b08c6ec0e9012ceadf8d8bfb378dc56126f7f584e1cad79cd50c31542769a11';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Artist] AIMisaka（AI） (4311)</p>		<p class='comic-author'>作者:</p><a href="/author/AIMisaka"><button type="button" class="btn btn-primary">AIMisaka<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>69ce99b4a4b633720847724d</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-06 11:33</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/勇者きゅんの冒険(砂漠の王女さまと女官たち編) [中国翻译]" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/6b15746c229b550ced5ce81f/1/01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b15746c229b550ced5ce81f/1/01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=227090255e531838cd633151e7009d4f7252c7c685ecbc4255da660c25211b1a';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>勇者きゅんの冒険(砂漠の王女さまと女官たち編) [中国翻译] (37)</p>		<p class='comic-author'>作者:</p><a href="/author/はとほる"><button type="button" class="btn btn-primary">はとほる<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b15746c229b550ced5ce81f</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 18:38</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/TOP1女销售经理的堕落" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/68cae92ebf10ae53a504eb41/1/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/68cae92ebf10ae53a504eb41/1/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=70ee90d5d4edfdc21242b37719e90c4c66e8f5fcb03ae1ea43c7c0cf970c0877';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>TOP1女销售经理的堕落 (1460)</p>		<p class='comic-author'>作者:</p><a href="/author/DsXeris"><button type="button" class="btn btn-primary">DsXeris<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>68cae92ebf10ae53a504eb41</span></p><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/NTR"><button type="button" class="btn btn-primary">NTR<span class="badge badge-light"></span></button></a><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 13:47</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/卡芙卡爆炒知更鸟（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="eager" src="https://img.jcomic.net/6ade1f3aefba6575f5a60610/1/1511946760.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6ade1f3aefba6575f5a60610/1/1511946760.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=064fc0580d8c1eb24736c169a21d982ed467d549e3dec5b829109c46833bd8a6';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>卡芙卡爆炒知更鸟（AI） (140)</p>		<p class='comic-author'>作者:</p><a href="/author/曼波~曼波~"><button type="button" class="btn btn-primary">曼波~曼波~<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6ade1f3aefba6575f5a60610</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a><a href="/cat/扶他樂園"><button type="button" class="btn btn-primary">扶他樂園<span class="badge badge-light"></span></button></a><a href="/cat/NTR"><button type="button" class="btn btn-primary">NTR<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 12:21</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/水着ヒナタ" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b157194229b5588d75ce79e/1/1_0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b157194229b5588d75ce79e/1/1_0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=7cafe86b5b68963b7bdfb457e37fa06341419911fb2c20f05256fa9145d4fb1c';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>水着ヒナタ (7)</p>		<p class='comic-author'>作者:</p><a href="/author/有栖川琴音"><button type="button" class="btn btn-primary">有栖川琴音<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b157194229b5588d75ce79e</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 12:13</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/つぐももフルカラーコミック つぐもも蜜" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b157171229b550f5e5ce796/1/cover_000.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b157171229b550f5e5ce796/1/cover_000.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=4c094c55bfe7700a4c2c66d9317f31bae1bc9b0a6e185bb372ee2473326eeb3f';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>つぐももフルカラーコミック つぐもも蜜 (168)</p>		<p class='comic-author'>作者:</p><a href="/author/浜田よしかづ"><button type="button" class="btn btn-primary">浜田よしかづ<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b157171229b550f5e5ce796</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/單行本"><button type="button" class="btn btn-primary">單行本<span class="badge badge-light"></span></button></a><a href="/cat/生肉"><button type="button" class="btn btn-primary">生肉<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 12:05</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Patreon] Revi AI（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/69c16f14913dc77cb119b47f/1/Mao (1).jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/69c16f14913dc77cb119b47f/1/Mao%20%281%29.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=2c6296fd915537a02f39ed8fd5b25c549453b3cfdab8950741f5e55d7ec02284';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Patreon] Revi AI（AI） (3328)</p>		<p class='comic-author'>作者:</p><a href="/author/Revi AI"><button type="button" class="btn btn-primary">Revi AI<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>69c16f14913dc77cb119b47f</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:50</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/千夏亀頭舐めフェラ" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b1430df5060414444deacac/1/t_01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b1430df5060414444deacac/1/t_01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=e6799d680644a26017726f1575c532f40fec8d028c7f7574331537ddf80a282e';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>千夏亀頭舐めフェラ (5)</p>		<p class='comic-author'>作者:</p><a href="/author/NG1"><button type="button" class="btn btn-primary">NG1<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b1430df5060414444deacac</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:47</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Patreon] NankoAI （AI）part.4" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b118875bc9d8655cfe53014/1/Aya 001.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b118875bc9d8655cfe53014/1/Aya%20001.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=0c7a60162b34bdc910285a837c5d72a00a3946b3f4bd2711781852074854cd84';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Patreon] NankoAI （AI）part.4 (534)</p>		<p class='comic-author'>作者:</p><a href="/author/NankoAI"><button type="button" class="btn btn-primary">NankoAI<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b118875bc9d8655cfe53014</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:46</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Artist] Miyu（AI）Part.4" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6ac3d3cfd358a82073dc43ee/1/001 - Bonus Set Extras.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6ac3d3cfd358a82073dc43ee/1/001%20-%20Bonus%20Set%20Extras.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=790f4b5d6fef99a8f5f9e862969e8aad156866e5cefaca41c14cbf3fa50f7408';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Artist] Miyu（AI）Part.4 (6378)</p>		<p class='comic-author'>作者:</p><a href="/author/Miyu"><button type="button" class="btn btn-primary">Miyu<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6ac3d3cfd358a82073dc43ee</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:43</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Pixiv] Misoya (25058255) part.5（AI）" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b05baf1c0f1ae20d0482a3b/1/001_11.6_1_1_0003.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b05baf1c0f1ae20d0482a3b/1/001_11.6_1_1_0003.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=f255901cf3c84c73c6449929befe7e5c2db2e8852e14cbabc4ac2d3795b72b8f';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Pixiv] Misoya (25058255) part.5（AI） (2021)</p>		<p class='comic-author'>作者:</p><a href="/author/Misoya"><button type="button" class="btn btn-primary">Misoya<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b05baf1c0f1ae20d0482a3b</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:39</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Pixiv] ロリ天敵 弐号機 (118031481)" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6abbdd3fbd67673a44847456/1/0001_143445605_p0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6abbdd3fbd67673a44847456/1/0001_143445605_p0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=ebe87f28cae1699b0a40e2a757a2a7b2097cba7c48eab25754433cc105dfb28f';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Pixiv] ロリ天敵 弐号機 (118031481) (1710)</p>		<p class='comic-author'>作者:</p><a href="/author/ロリ天敵 弐号機"><button type="button" class="btn btn-primary">ロリ天敵 弐号機<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6abbdd3fbd67673a44847456</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:22</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/Please kill me" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b1430b15060413874deaca8/1/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b1430b15060413874deaca8/1/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=308b34b03dfb3e40945d1be2d2677520bf51d98f76861b0d7bcd85763eac98ab';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>Please kill me (303)</p>		<p class='comic-author'>作者:</p><a href="/author/녹해"><button type="button" class="btn btn-primary">녹해<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b1430b15060413874deaca8</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a><a href="/cat/純愛"><button type="button" class="btn btn-primary">純愛<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:11</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/【阿比】根本没有这样的史莱姆（蓝色星原：旅谣）[中国语][无修正]" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b142f51506041df06deac88/1/0封面.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b142f51506041df06deac88/1/0%E5%B0%81%E9%9D%A2.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=bda233a2625d0ce7a2a7ba25414099416ad26df3c7fa8e4157572f5547ffb0ca';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>【阿比】根本没有这样的史莱姆（蓝色星原：旅谣）[中国语][无修正] (25)</p>		<p class='comic-author'>作者:</p><a href="/author/鹿铃"><button type="button" class="btn btn-primary">鹿铃<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b142f51506041df06deac88</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 11:06</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/重生士兵的雌性征服日志|A异世界重生之后宫养成记" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6ac1197b933e661424a97803/5/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6ac1197b933e661424a97803/5/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=ce1c462f2a4be3f06a23e935cd1e55de8fe5d01f9e09aeeb7b974ff80fbd905a';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>重生士兵的雌性征服日志/异世界重生之后宫养成记 (7946)</p>		<p class='comic-author'>作者:</p><a href="/author/ReNyang＆Usagi"><button type="button" class="btn btn-primary">ReNyang＆Usagi<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6ac1197b933e661424a97803</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/後宮閃光"><button type="button" class="btn btn-primary">後宮閃光<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 10:34</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/别吵了，先睡再说" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6adf69d37a7b5e5f26b8e51b/1/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6adf69d37a7b5e5f26b8e51b/1/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=02410d77bab44f1c0abc6bdae2febc6bbefdc89a0545234b0501b32438602af6';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>别吵了，先睡再说 (4017)</p>		<p class='comic-author'>作者:</p><a href="/author/김국"><button type="button" class="btn btn-primary">김국<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6adf69d37a7b5e5f26b8e51b</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/百合花園"><button type="button" class="btn btn-primary">百合花園<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 10:29</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/醉后关系" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6ade202eefba6575f5a6066c/1/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6ade202eefba6575f5a6066c/1/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=a1af92d269b2baf7084859248eabbacb528d1b11c86084d6f55330ec5f81c694';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>醉后关系 (967)</p>		<p class='comic-author'>作者:</p><a href="/author/조상덕"><button type="button" class="btn btn-primary">조상덕<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6ade202eefba6575f5a6066c</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/百合花園"><button type="button" class="btn btn-primary">百合花園<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 10:25</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/飞机杯女神连线中" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6837ffb2a5420e3b6c80dc1c/1/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6837ffb2a5420e3b6c80dc1c/1/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=9cdc998f6342a104d9f3bd25c1be0cb6ebbe1e2c653ec6bf2bc12d2f53046545';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>飞机杯女神连线中 (4981)</p>		<p class='comic-author'>作者:</p><a href="/author/一日三尻，不倒翁，灰背隼"><button type="button" class="btn btn-primary">一日三尻，不倒翁，灰背隼<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6837ffb2a5420e3b6c80dc1c</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/後宮閃光"><button type="button" class="btn btn-primary">後宮閃光<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 10:19</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/欲海交锋|AMoby Dick" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/680e8c9bcbb136686094f46e/27/0.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/680e8c9bcbb136686094f46e/27/0.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=82818bda15b3c3aa6a6c928fac0fad17096ebf2b09d3bfe18891b3b13e9f4094';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>欲海交锋/Moby Dick (7395)</p>		<p class='comic-author'>作者:</p><a href="/author/洋世"><button type="button" class="btn btn-primary">洋世<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>680e8c9bcbb136686094f46e</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/後宮閃光"><button type="button" class="btn btn-primary">後宮閃光<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 10:17</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/[AI生成]翁法罗斯做爱纪 卷四：将春宵织成黄金" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b142cfa5060410370deac51/1/将春宵织成黄金_001.png" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b142cfa5060410370deac51/1/%E5%B0%86%E6%98%A5%E5%AE%B5%E7%BB%87%E6%88%90%E9%BB%84%E9%87%91_001.png?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=ae68628ffb891831d9de82887581590449da01b252faba4aba44b61026875248';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[AI生成]翁法罗斯做爱纪 卷四：将春宵织成黄金 (54)</p>		<p class='comic-author'>作者:</p><a href="/author/小明"><button type="button" class="btn btn-primary">小明<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b142cfa5060410370deac51</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/純愛"><button type="button" class="btn btn-primary">純愛<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-05 05:28</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/显而易见" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b142c81506041f16ddeac3d/1/1.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b142c81506041f16ddeac3d/1/1.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=cd96ecaf568ba2bb8ef5edfe542b87703169a5e5fd7c5b358186541371af67da';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>显而易见 (15)</p>		<p class='comic-author'>作者:</p><a href="/author/てぺん"><button type="button" class="btn btn-primary">てぺん<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b142c81506041f16ddeac3d</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/耽美花園"><button type="button" class="btn btn-primary">耽美花園<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 14:23</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/野獸的王國|A野兽的乐章" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6a1331f35f7050605190fa06/1/01_01_nwsc_1_1.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6a1331f35f7050605190fa06/1/01_01_nwsc_1_1.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=ff502c28dd62a8a6b7ac373e78cc5e5984271cf4ed8b130e3f7fe88f48301f83';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>野獸的王國/野兽的乐章 (1552)</p>		<p class='comic-author'>作者:</p><a href="/author/Sujisu,barleyshake"><button type="button" class="btn btn-primary">Sujisu,barleyshake<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6a1331f35f7050605190fa06</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a><a href="/cat/非人類"><button type="button" class="btn btn-primary">非人類<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 13:09</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/校園成人禮" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/690cf92f21bff2579b27d810/1/01_01_xgjb_1_1.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/690cf92f21bff2579b27d810/1/01_01_xgjb_1_1.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=b00e35c80224c202d4f82c8ba669050a72d3aa43f74875b02986aaae71236fb7';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>校園成人禮 (2605)</p>		<p class='comic-author'>作者:</p><a href="/author/韻達,索拉,加班慢郎中"><button type="button" class="btn btn-primary">韻達,索拉,加班慢郎中<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>690cf92f21bff2579b27d810</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 13:06</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/調教開關：第一|P二季" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/63976354524be444308cf0cd/1/01_01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/63976354524be444308cf0cd/1/01_01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=db3c745742fe4b2333240ce2a6e506c287a2c936d2eb25771f0f00ab9195d4cc';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>調教開關：第一+二季 (3062)</p>		<p class='comic-author'>作者:</p><a href="/author/外殼,KMH,LM-jelly"><button type="button" class="btn btn-primary">外殼,KMH,LM-jelly<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>63976354524be444308cf0cd</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/長篇"><button type="button" class="btn btn-primary">長篇<span class="badge badge-light"></span></button></a><a href="/cat/WEBTOON"><button type="button" class="btn btn-primary">WEBTOON<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 13:01</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/浪漫半神阿格莱雅是否会在雌杀巨根与腥臭浓精灌溉下重塑审美、沦为上贡身心将黑爹健硕肉体视为至高美学艺术的媚黑♠️婊子呢[AI Generated]" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b142b3350604153b9deac14/1/00_标题_有码.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b142b3350604153b9deac14/1/00_%E6%A0%87%E9%A2%98_%E6%9C%89%E7%A0%81.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=8741e0d72d0c6f8e18aff7294585da4f3e856b6802114e20512615ddf9928f27';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>浪漫半神阿格莱雅是否会在雌杀巨根与腥臭浓精灌溉下重塑审美、沦为上贡身心将黑爹健硕肉体视为至高美学艺术的媚黑♠️婊子呢[AI Generated] (19)</p>		<p class='comic-author'>作者:</p><a href="/author/染尘烟——DUSK"><button type="button" class="btn btn-primary">染尘烟——DUSK<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b142b3350604153b9deac14</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 11:16</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/史莱姆恶作剧（原神）[中国语][无修正]" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b13e0b55060410a2fdeac0d/1/01封面.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b13e0b55060410a2fdeac0d/1/01%E5%B0%81%E9%9D%A2.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=eab211543e7ab709473ef90a94994bef2199ab1451e34aa8e86ee9cf8de155b5';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>史莱姆恶作剧（原神）[中国语][无修正] (44)</p>		<p class='comic-author'>作者:</p><a href="/author/鹿铃"><button type="button" class="btn btn-primary">鹿铃<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b13e0b55060410a2fdeac0d</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/非人類"><button type="button" class="btn btn-primary">非人類<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-04 10:48</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/eps/[Patreon] Jinnnn (AI)" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6942c79867dddb388acee1cb/1/Fate T. Harlaown (1).jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6942c79867dddb388acee1cb/1/Fate%20T.%20Harlaown%20%281%29.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=3b4904c022288f98677c23ef6d9a673cb34d79e43939c835e99776be57433057';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>[Patreon] Jinnnn (AI) (399)</p>		<p class='comic-author'>作者:</p><a href="/author/Jinnnn"><button type="button" class="btn btn-primary">Jinnnn<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6942c79867dddb388acee1cb</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/CG雜圖"><button type="button" class="btn btn-primary">CG雜圖<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-03 12:36</p>	</div>	</a></div><div class="row col-lg-4 col-md-6 col-xs-12">	<a target="_blank" href="/page/櫻井桃華と汚いおっさん" >	<div class="col-xs-6 col-md-12 list-item"><img class="img-responsive comic-thumb" loading="lazy" src="https://img.jcomic.net/6b12d9648b538c61c819faae/1/01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/6b12d9648b538c61c819faae/1/01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061754Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=8eea23322cbeb5274917c3ed435a29b3f1206106d8aa88208e213306006a7b28';" alt="">	</div>	<div class="col-xs-6 col-md-12 list-content">		<p class='comic-title'>櫻井桃華と汚いおっさん (10)</p>		<p class='comic-author'>作者:</p><a href="/author/うるしうろろ"><button type="button" class="btn btn-primary">うるしうろろ<span class="badge badge-light"></span></button></a>		<p class='comic-category'>分類: <span style='color:white'>6b12d9648b538c61c819faae</span></p><a href="/cat/全彩"><button type="button" class="btn btn-primary">全彩<span class="badge badge-light"></span></button></a><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><a href="/cat/同人"><button type="button" class="btn btn-primary">同人<span class="badge badge-light"></span></button></a><a href="/cat/生肉"><button type="button" class="btn btn-primary">生肉<span class="badge badge-light"></span></button></a>		<p class='comic-date'>最後更新: 2026-12-03 12:17</p>	</div>	</a></div> </div>
+        <!-- /.row -->
+
+
+
+        <!-- Projects Row -->
+		<!--
+        <div class="row">
+            <div class="col-md-6 portfolio-item">
+                <a href="#">
+                    <img class="img-responsive" src="http://lorempixel.com/700/400/nature/5" alt="">
+                </a>
+                <h3>
+                    <a href="#">Project Title</a>
+                </h3>
+                <p>Upon yielding, kind sea subdue very seed sixth them lesser one lesser there earth days were multiply so sixth gathering fifth that man fowl made.</p>
+            </div>
+            <div class="col-md-6 portfolio-item">
+                <a href="#">
+                    <img class="img-responsive" src="http://lorempixel.com/700/400/nature/6" alt="">
+                </a>
+                <h3>
+                    <a href="#">Project Title</a>
+                </h3>
+                <p>Upon yielding, kind sea subdue very seed sixth them lesser one lesser there earth days were multiply so sixth gathering fifth that man fowl made.</p>
+            </div>
+        </div>
+		-->
+        <!-- Pagination -->
+	</div>
+    <!-- /.container -->
+        <div class="col-lg-12">
+                <ul class="pagination"><li class="active"><a href="/cat/全彩/1">1</a></li><li><a href="/cat/全彩/2">2</a></li><li><a href="/cat/全彩/3">3</a></li><li><a href="/cat/全彩/4">4</a></li><li class="disabled"><span>...</span></li><li><a href="/cat/全彩/1047">1047</a></li><li><a href="/cat/全彩/2"> &raquo;</a></li></ul>			</div>
+		
+        <!-- /.row -->
+	
+	
+	<footer>
+	
+		<div class="footer-blurb">
+			<div class="container">
+			<!--
+				<div class="row">
+					<div class="col-sm-4 footer-blurb-item">
+						<img class="img-circle" src="http://lorempixel.com/100/100/people/3" alt="" width="100" height="100">
+						<h3>My Stuff</h3>
+						<p>Upon yielding, kind sea subdue very seed sixth them lesser one lesser there earth days were multiply so sixth gathering fifth that man fowl made.</p>
+						<p><a class="btn btn-primary" href="#">More Stuff</a></p>
+					</div>
+					<div class="col-sm-4 footer-blurb-item">
+						<img class="img-circle" src="http://lorempixel.com/100/100/people/1" alt="" width="100" height="100">
+						<h3>Your Stuff</h3>
+						<p>Upon yielding, kind sea subdue very seed sixth them lesser one lesser there earth days were multiply so sixth gathering fifth that man fowl made.</p>
+						<p><a class="btn btn-primary" href="#">More Stuff</a></p>
+					</div>
+					<div class="col-sm-4 footer-blurb-item">
+						<img class="img-circle" src="http://lorempixel.com/100/100/people/2" alt="" width="100" height="100">
+						<h3>Our Stuff</h3>
+						<p>Upon yielding, kind sea subdue very seed sixth them lesser one lesser there earth days were multiply so sixth gathering fifth that man fowl made.</p>
+						<p><a class="btn btn-primary" href="#">More Stuff</a></p>
+					</div>
+
+				</div>
+				-->
+			</div>
+        </div>
+        
+        <div class="copyright">
+        	<div class="container">
+        		<p>Copyright &copy; JComic.net 2017</p>
+        	</div>
+        </div>
+	</footer>
+
+	
+    <!-- jQuery
+    <script src="js/jquery-1.11.3.min.js"></script>
+ -->
+    <!-- Bootstrap Core JavaScript -->
+    <script src="/view/js/bootstrap.min.js"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"127f9ba9c7e9426db5b5cdf8c544659c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

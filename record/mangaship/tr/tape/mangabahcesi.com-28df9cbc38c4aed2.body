@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="tr-TR">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Pragma" content="cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/Content/theme/js/theme-settings.js?v=20261022-1"></script>
+    <link href="/Content/theme/css/theme-palettes.css?v=20261129-menu" rel="stylesheet" />
+    <link href="/Content/theme/css/social-polish.css?v=20261104" rel="stylesheet" />
+    <link href="/Content/theme/css/theme-settings.css?v=20261022-1" rel="stylesheet" />
+        <title>Pop&#252;ler T&#252;rk&#231;e Mangalar, T&#252;rk&#231;e Manga Oku</title>
+    <meta name="author" content="techsoftware360.com" />
+    <meta name="publisher" content="techsoftware360.com" />
+    <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://mangabahcesi.com/Tr/PopulerMangalar" />
+            <meta name="description" content="Birbirinden harika manga ser&#252;venlerini Manga Bah&#231;esi ile keşfet! Eğlenceli, bol aksiyonlu, komedili ve daha bir&#231;ok t&#252;rk&#231;e manga seni bekliyor." />
+                <link href="/Content/theme/assets/bootstrap/bootstrap.min.css" rel="stylesheet" />
+                    <link href="/Content/theme/css/site-core.css?v=20261129-menu-2" rel="stylesheet" />
+    <link href="/Content/theme/css/series-card-rating.css?v=20261130-2" rel="stylesheet" />
+
+        <link href='https://fonts.googleapis.com/css?family=Roboto:100,200,300,400,500,600,700,900' rel='stylesheet' type='text/css' />
+
+    <link rel="icon" href="/Content/Upload/Ayarlar/favicon.ico" sizes="32x32" />
+    <link rel="shortcut icon" href="/Content/Upload/Ayarlar/favicon.ico" />
+    <link rel="apple-touch-icon" href="/Content/Upload/Ayarlar/favicon.ico" />
+
+
+    <script src="/Content/theme/js/site-navigation.js?v=20261020-4" defer></script>
+    <style>
+        .header-search .header-search__form { display:flex; align-items:stretch; gap:8px; width:100%; }
+        .header-search .header-search__type { flex:0 0 104px; min-width:0; }
+        .header-search .header-search__type .form-group { margin:0; }
+        .header-search .header-search__query { position:relative; flex:1; min-width:0; }
+        .header-search .header-search__select,
+        .header-search .header-search__query .form-control { display:block; width:100%; height:46px; margin:0; border:1px solid var(--mb-c-385246,#385246); border-radius:8px; background:#101e25; color:var(--mb-c-e8f7ed,#e8f7ed); font:400 14px/1.4 Roboto,sans-serif; box-sizing:border-box; }
+        .header-search .header-search__select { padding:0 10px; cursor:pointer; }
+        .header-search .header-search__query .form-control { padding:0 50px 0 12px; }
+        .header-search .header-search__query .form-control::placeholder { color:var(--mb-c-acbbb4,#acbbb4); opacity:1; }
+        .header-search .header-search__query .searchbtn { display:flex; align-items:center; justify-content:center; position:absolute; top:1px; right:1px; width:44px; height:44px; margin:0; padding:0; border:0; border-radius:0 7px 7px 0; background:transparent; color:var(--mb-c-a0efb7,#a0efb7); }
+        .header-search .header-search__query .searchbtn:hover { background:var(--mb-c-254637,#254637); color:#fff; }
+        .header-search .header-search__select:focus,
+        .header-search .header-search__query:focus-within .form-control { outline:none; box-shadow:none; border-color:var(--mb-c-a0efb7,#a0efb7); }
+        .header-search .header-search__query .searchbtn:focus-visible { outline:none; box-shadow:none; background:var(--mb-c-254637,#254637); }
+        .home-promotion { background:var(--mb-c-142c24,#142c24); border-bottom:1px solid var(--mb-c-315b43,#315b43); color:var(--mb-c-e8f7ed,#e8f7ed); }
+        .home-promotion[hidden] { display:none; }
+        .home-promotion__inner { display:flex; align-items:center; gap:16px; padding-top:12px; padding-bottom:12px; }
+        .home-promotion__inner:before, .home-promotion__inner:after { display:none; }
+        .home-promotion__content { flex:1; min-width:0; overflow-wrap:anywhere; }
+        .home-promotion__title { display:block; color:var(--mb-c-a0efb7,#a0efb7); margin-bottom:3px; }
+        .home-promotion__message { font-size:14px; line-height:1.5; }
+        .home-promotion__message p { margin:0; }
+        .home-promotion__message img { max-width:100%; height:auto; }
+        .home-promotion__message a { color:var(--mb-c-a0efb7,#a0efb7); text-decoration:underline; }
+        .home-promotion__link { flex-shrink:0; color:var(--mb-c-a0efb7,#a0efb7); text-decoration:underline; }
+        .home-promotion__close { flex-shrink:0; width:44px; height:44px; border:1px solid var(--mb-c-51715e,#51715e); border-radius:8px; background:transparent; color:#fff; font-size:24px; }
+        .home-promotion--compact .home-promotion__inner { padding-top:4px; padding-bottom:4px; }
+        .home-promotion__compact { display:flex; align-items:center; gap:12px; flex:1; min-width:0; min-height:44px; }
+        .home-promotion__compact > strong { flex:0 1 auto; max-width:35%; font-size:13px; color:var(--mb-c-a0efb7,#a0efb7); }
+        .cd-popup-container button.cd-popup-close { border:0; background:transparent; color:inherit; cursor:pointer; }
+        @media (max-width:600px) {
+            .home-promotion__inner { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:8px; }
+            .home-promotion__content { grid-column:1; grid-row:1; }
+            .home-promotion__close { grid-column:2; grid-row:1; align-self:start; }
+            .home-promotion__link { grid-column:1; grid-row:2; }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S71KLM5ML4" defer></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-S71KLM5ML4');
+    </script>
+
+    
+
+        <script src="/Content/java/jquery-1.10.2.js" defer></script>
+
+        <meta property="og:image" content="https://mangabahcesi.com/Content/Upload/Ayarlar/manga-logo.jpg" />
+        <meta name="twitter:image" content="https://mangabahcesi.com/Content/Upload/Ayarlar/manga-logo.jpg" />
+
+    <meta property="og:title" content="Pop&#252;ler T&#252;rk&#231;e Mangalar, T&#252;rk&#231;e Manga Oku Manga Bah&#231;esi" />
+    <meta property="og:url" content="https://mangabahcesi.com/Tr/PopulerMangalar" />
+
+    <meta name="twitter:title" content="Pop&#252;ler T&#252;rk&#231;e Mangalar, T&#252;rk&#231;e Manga Oku Manga Bah&#231;esi" />
+    <meta name="twitter:description" content="Birbirinden harika manga ser&#252;venlerini Manga Bah&#231;esi ile keşfet! Eğlenceli, bol aksiyonlu, komedili ve daha bir&#231;ok t&#252;rk&#231;e manga seni bekliyor." />
+    <meta name="twitter:url" content="https://mangabahcesi.com/Tr/PopulerMangalar" />
+
+
+    <script defer>
+        function getTokenValue() {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${'mangaToken'}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+        }
+    </script>
+    <meta name="ppcnt" content="UG5mRklvU1ErbEd2SHBUSmxlTnJmdz09" />
+
+    <link rel="stylesheet" href="/Content/theme/css/post-submit-guard.css?v=20261110-1" />
+</head>
+<body class="">
+    <div class="main page-template">
+        <header class="header-section">
+            <div class="top-header" id="panelcontrol">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 top-account sm-width sm-width-50" style="margin-top:0;">
+                            <div class="top-accounts">
+                                <ul class="site-account-links" aria-label="Hesap bağlantıları">
+                                        <li style="float:left;"><a href="/Member/Login?ReturnUrl=/Tr/PopulerMangalar"><span class="fa fa-lock"></span>Giriş Yap</a></li>
+                                        <li style="float:left;"><a href="/Member/UyeOl"><span class="fa fa-user"></span>Üye Ol</a></li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 header-logos sm-width">
+                            <div class="header-logo"><a href="/"><img style="max-height:80px;max-width:100%;height:auto;width:213.213px;" src="/Content/Upload/Ayarlar/manga-logo.jpg" class="logo" alt="Manga Bah&#231;esi" width="589" height="221" /></a></div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 header-search-area sm-width">
+                            <div class="header-search categorie-search-box">
+                                <form action="/Tr/Search" method="get" class="contact-form header-search__form" role="search" aria-label="Seri arama">
+                                    <div class="header-search__type">
+                                        <div class="form-group">
+                                            <label class="sr-only" for="site-search-type">Arama türü</label>
+                                                <select class="header-search__select" name="tur" id="site-search-type">
+                                                    <option value="Manga">Manga</option>
+                                                    <option value="Anime">Anime</option>
+                                                </select>
+                                        </div>
+                                    </div>
+                                    <div class="header-search__query">
+                                        <label class="sr-only" for="site-search-query">Manga veya anime adı</label>
+                                        <input name="kelime" id="site-search-query" class="form-control" type="text" placeholder="Seri ara..." />
+                                        <button type="submit" class="searchbtn" aria-label="Ara"><span class="fa fa-search" aria-hidden="true"></span></button>
+                                        
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="site-mobile-bar">
+                <button type="button" id="site-menu-toggle" aria-label="Menüyü aç" aria-controls="site-menu" aria-expanded="false"><i class="fa fa-bars" aria-hidden="true"></i></button>
+            </div>
+            <div class="site-menu-backdrop" id="site-menu-backdrop" hidden></div>
+            <nav class="site-menu" id="site-menu" aria-label="Ana menü">
+                <div class="site-menu__header">
+                <a class="site-menu__top" href="/" aria-label="Manga Bahçesi anasayfa">
+                    <img class="site-menu__emblem" src="/Content/Upload/Ayarlar/app-logo-light-menu.png" width="32" height="32" decoding="async" alt="" aria-hidden="true" />
+                    <span class="site-menu__brand"><strong>Manga Bahçesi</strong><small>Hikâyelerin buluşma noktası</small></span>
+                </a>
+                    <button type="button" id="site-menu-pin" aria-label="Menüyü sabitle" title="Menüyü sabitle" aria-pressed="false"><i class="fa fa-thumb-tack" aria-hidden="true"></i></button>
+                    <button type="button" id="site-menu-close" aria-label="Menüyü kapat" title="Menüyü kapat"><i class="fa fa-times" aria-hidden="true"></i></button>
+                </div>
+                <div class="site-menu__links">
+                    <p class="site-menu__label">Keşfet</p>
+                    <a class="site-menu__link" href="/"><i class="fa fa-home" aria-hidden="true"></i><span class="site-menu__text">Anasayfa</span></a>
+                    <details class="site-menu__group">
+                        <summary><i class="fa fa-book" aria-hidden="true"></i><span class="site-menu__text">Mangalar</span></summary>
+                        <div>
+                            <a class="site-menu__link" href="/Tr/Mangalar">Manga Listesi</a>
+                            <a class="site-menu__link" href="/Tr/YeniMangalar">Yeni Mangalar</a>
+                            <a class="site-menu__link" href="/Tr/PopulerMangalar">Popüler Mangalar</a>
+                        </div>
+                    </details>
+                    <details class="site-menu__group">
+                        <summary><i class="fa fa-play-circle" aria-hidden="true"></i><span class="site-menu__text">Anime TV</span></summary>
+                        <div>
+                            <a class="site-menu__link" href="/Tr/Animeler">Anime Listesi</a>
+                            <a class="site-menu__link" href="/Tr/YeniAnimeler">Yeni Animeler</a>
+                            <a class="site-menu__link" href="/Tr/PopulerAnimeler">Popüler Animeler</a>
+                        </div>
+                    </details>
+                    <p class="site-menu__label">Topluluk</p>
+                    <a class="site-menu__link" href="/Tr/Ekibimiz"><i class="fa fa-user" aria-hidden="true"></i><span class="site-menu__text">Ekip</span></a>
+                    <a class="site-menu__link site-menu__link--featured site-menu__link--chat" href="/Tr/SohbetOdasi" rel="nofollow"><i class="fa fa-comments" aria-hidden="true"></i><span class="site-menu__text">Canlı Sohbet</span></a>
+                    <a class="site-menu__link" href="https://bloowser.techsoftware360.com/" target="_blank" rel="noopener"><i class="fa fa-pencil" aria-hidden="true"></i><span class="site-menu__text">Blog</span></a>
+                    <details class="site-menu__group">
+                        <summary><i class="fa fa-users" aria-hidden="true"></i><span class="site-menu__text">Başvurular</span></summary>
+                        <div>
+                            <a class="site-menu__link" href="/Tr/EditorBasvuru">Editör Başvurusu</a>
+                            <a class="site-menu__link" href="/Tr/CevirmenBasvuru">Çevirmen Başvurusu</a>
+                            <a class="site-menu__link" href="/Tr/UploaderBasvuru">Uploader Başvurusu</a>
+                            <a class="site-menu__link" href="/Tr/CeviriGrubuBasvuru">Çeviri Grubu Başvurusu</a>
+                        </div>
+                    </details>
+                    <a class="site-menu__link" href="/Tr/Iletisim"><i class="fa fa-envelope-o" aria-hidden="true"></i><span class="site-menu__text">İletişim</span></a>
+                    <details class="site-menu__group">
+                        <summary><i class="fa fa-file-text-o" aria-hidden="true"></i><span class="site-menu__text">Kullanım ve Gizlilik</span></summary>
+                        <div>
+                            <a class="site-menu__link" href="/Tr/UygulamaKullanimSartlari">Uygulama Şartları</a>
+                            <a class="site-menu__link" href="/Tr/WebKullanimSartlari">Web Şartları</a>
+                            <a class="site-menu__link" href="/Tr/UcretliHizmetler">Ücretli Hizmetler ve İade</a>
+                            <a class="site-menu__link" href="/Tr/WebGizlilikVeCerezler">Web Gizlilik ve Çerezler</a>
+                            <a class="site-menu__link" href="/Tr/GizlilikPolitikasi">Uygulama Gizliliği</a>
+                        </div>
+                    </details>
+                    <details class="site-menu__group site-social-links">
+                        <summary><i class="fa fa-share-alt" aria-hidden="true"></i><span class="site-menu__text">Bizi Takip Et</span></summary>
+                        <div>
+                            <ul class="site-social-links__list">
+                                <li>
+                                    <a class="site-menu__link" href="https://discord.gg/xTcZSv2nNn" aria-label="Discord topluluğumuz" rel="nofollow noopener noreferrer" target="_blank">
+                                        <svg width="20" height="24" viewBox="0 0 245 240" fill="#fff" xmlns="http://www.w3.org/2000/svg" class="ikon-svg">
+                                        <path d="M104.4 103.9c-5.7 0-10.2 5-10.2 11.1 0 6.1 4.6 11.1 10.2 11.1 5.7 0 10.2-5 10.2-11.1.1-6.1-4.5-11.1-10.2-11.1zm36.2 0c-5.7 0-10.2 5-10.2 11.1 0 6.1 4.6 11.1 10.2 11.1 5.7 0 10.2-5 10.2-11.1 0-6.1-4.5-11.1-10.2-11.1z" />
+                                        <path d="M189.5 20h-134C24.8 20 10 34.8 10 53.5v134C10 206.2 24.8 221 43.5 221h113.1l-5.3-18.5 12.8 11.9 12.1 11.2 21.4 19V53.5c0-18.7-14.8-33.5-33.5-33.5zm-38.8 135s-3.6-4.3-6.6-8c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.5-14.5 4.3-9.6 1.8-18.4 1.3-26-0.1-5.7-1.1-10.6-2.6-14.7-4.3-2.3-0.9-4.8-2-7.3-3.4-0.3-0.2-0.6-0.3-0.9-0.5-0.2-0.1-0.3-0.2-0.5-0.3-2.1-1.2-3.2-2-3.2-2s4.8 8 17.5 11.8c-3 3.7-6.7 8.2-6.7 8.2-22.2-0.7-30.6-15.3-30.6-15.3 0-32.5 14.5-58.9 14.5-58.9 14.5-10.9 28.3-10.6 28.3-10.6l1 1.2C85.9 71 78 76.4 78 76.4s2.3-1.2 6.1-2.9c11.1-4.9 19.9-6.2 23.5-6.5 0.6-0.1 1.1-0.1 1.7-0.1 6-0.3 12.8-0.4 19.9 0.6 9.4 1.1 19.5 3.9 29.7 9.6 0 0-7.5-6.8-23.3-11.3l1.4-1.6s13.8-0.3 28.3 10.6c0 0 14.5 26.4 14.5 58.9 0 0-8.5 14.6-30.7 15.3z" />
+                                        </svg>
+                                        <span class="site-menu__text">Discord</span>
+                                    </a>
+                                </li>
+                                                                    <li>
+                                        <a class="site-menu__link" href="https://www.facebook.com/mangabahcesi" aria-label="Facebook sayfamız" rel="nofollow noopener noreferrer" target="_blank">
+                                            <i class="fa fa-facebook" aria-hidden="true"></i>
+                                            <span class="site-menu__text">Facebook</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="site-menu__link" href="https://www.tiktok.com/@mangabahcesi" aria-label="TikTok hesabımız" rel="nofollow noopener noreferrer" target="_blank">
+                                            <svg width="20" height="24" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" class="ikon-svg">
+                                            <path d="M12.44 2h3.11c.27 1.76 1.55 3.03 3.31 3.31v3.11c-1.41-.03-2.72-.44-3.78-1.16v6.59c0 3.73-2.7 6.92-6.58 7.13A7.14 7.14 0 0 1 1.67 13.7c.21-3.88 3.4-6.58 7.13-6.58h.67v3.28h-.67a3.34 3.34 0 0 0-3.34 3.34c0 1.9 1.44 3.47 3.34 3.34a3.34 3.34 0 0 0 3.14-3.34V2z" />
+                                            </svg>
+                                            <span class="site-menu__text">TikTok</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="site-menu__link" href="https://www.youtube.com/channel/UC6ffZ8flbPUetkUof1JOOfw" aria-label="YouTube kanalımız" rel="nofollow noopener noreferrer" target="_blank">
+                                            <i class="fa fa-youtube" aria-hidden="true"></i>
+                                            <span class="site-menu__text">YouTube</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a class="site-menu__link" href="https://www.instagram.com/mangabahcesi" aria-label="Instagram hesabımız" rel="nofollow noopener noreferrer" target="_blank">
+                                            <i class="fa fa-instagram" aria-hidden="true"></i>
+                                            <span class="site-menu__text">Instagram</span>
+                                        </a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </details>
+                    <p class="site-menu__label">Sana özel</p>
+                    <details class="site-menu__group" id="theme-settings">
+    <summary><i class="fa fa-cog" aria-hidden="true"></i><span class="site-menu__text">Tema Ayarları</span></summary>
+    <div class="theme-settings__choices" role="group" aria-label="Tema rengi">
+        <p class="theme-settings__hint">Rengini seç. Tercihin bu tarayıcıda hatırlanır.</p>
+        <button type="button" class="theme-settings__choice" data-mb-theme-choice="green" aria-pressed="true"><span class="theme-settings__dot theme-settings__dot--green" aria-hidden="true"></span><span>Yeşil · Varsayılan</span><span class="theme-settings__check" aria-hidden="true">✓</span></button>
+        <button type="button" class="theme-settings__choice" data-mb-theme-choice="red" aria-pressed="false"><span class="theme-settings__dot theme-settings__dot--red" aria-hidden="true"></span><span>Kırmızı</span><span class="theme-settings__check" aria-hidden="true">✓</span></button>
+        <button type="button" class="theme-settings__choice" data-mb-theme-choice="blue" aria-pressed="false"><span class="theme-settings__dot theme-settings__dot--blue" aria-hidden="true"></span><span>Mavi</span><span class="theme-settings__check" aria-hidden="true">✓</span></button>
+        <button type="button" class="theme-settings__choice" data-mb-theme-choice="navy" aria-pressed="false"><span class="theme-settings__dot theme-settings__dot--navy" aria-hidden="true"></span><span>Koyu Mavi</span><span class="theme-settings__check" aria-hidden="true">✓</span></button>
+        <button type="button" class="theme-settings__choice" data-mb-theme-choice="yellow" aria-pressed="false"><span class="theme-settings__dot theme-settings__dot--yellow" aria-hidden="true"></span><span>Sarı</span><span class="theme-settings__check" aria-hidden="true">✓</span></button>
+        <p class="theme-settings__status" id="theme-settings-status" role="status" aria-live="polite" aria-atomic="true">Seçili tema: Yeşil</p>
+    </div>
+</details>
+
+                    <a class="site-menu__link site-menu__link--featured site-menu__link--app" href="/Tr/App" rel="nofollow"><i class="fa fa-android" aria-hidden="true"></i><span class="site-menu__text">Android Uygulaması</span></a>
+                </div>
+                <div class="site-menu__bottom">Manga, webtoon ve anime bir arada.</div>
+            </nav>
+            
+        </header>
+        <div id="devtool-status">
+            <script>
+                document.addEventListener('contextmenu', event => event.preventDefault());
+                document.addEventListener('dragstart', function (event) {
+                    if (event.target && event.target.tagName === 'IMG') {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                });
+            </script>
+
+<link rel="stylesheet" href="/Content/theme/css/series-cards.css?v=20261023-1" />
+<link rel="stylesheet" href="/Content/theme/css/manga-search.css" />
+<script src="/Content/theme/js/series-cards.js?v=20261115-2" defer></script>
+<div class="breadcrumbs">
+    <div class="container">
+        <ul class="breadcrumb">
+            <li><a href="/Tr/Anasayfa">Anasayfa</a></li>
+            <li>Popüler Mangalar</li>
+        </ul>
+    </div>
+</div>
+<div class="inner-page" role="main" aria-labelledby="catalog-title">
+    <div class="container" style="margin-top:50px;">
+        <header class="catalog-heading">
+            <h1 id="catalog-title">Popüler Mangalar</h1>
+        </header>
+        <div class="row catalog-layout">
+            <aside class="catalog-filters col-lg-3 col-md-3">
+
+<link href="/Content/theme/css/catalog-search.css?v=20261022-2" rel="stylesheet" />
+<section class="catalog-search" aria-labelledby="manga-filter-heading">
+    <header class="catalog-search__heading">
+        <span class="catalog-search__icon"><i class="fa fa-sliders" aria-hidden="true"></i></span>
+        <div><h2 id="manga-filter-heading">Detaylı arama</h2><p>Sıradaki hikâyeni keşfet.</p></div>
+    </header>
+    <form action="/Tr/Search" method="get">
+        <input type="hidden" name="tur" value="Manga" />
+        <div class="catalog-search__field">
+            <label for="manga-filter-name">Manga adı</label>
+            <div class="catalog-search__input"><i class="fa fa-search" aria-hidden="true"></i><input id="manga-filter-name" type="search" name="kelime" placeholder="Seri adıyla ara..." /></div>
+        </div>
+        <details class="catalog-search__categories">
+            <summary><span>Kategoriler</span><span class="catalog-search__count">T&#252;m&#252;</span><i class="fa fa-angle-down" aria-hidden="true"></i></summary>
+            <div class="catalog-search__choices">
+                <label class="sr-only" for="manga-filter-category-query">Kategori bul</label>
+                <input id="manga-filter-category-query" class="catalog-search__category-query" type="search" placeholder="Kategori bul..." autocomplete="off" />
+                <p class="catalog-search__hint">Seçtiğin tüm kategorileri içeren seriler listelenir.</p>
+                <div class="catalog-search__options">
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="20" />
+                            <span>Aksiyon</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="68" />
+                            <span>Animeli Manga</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="42" />
+                            <span>Bilim Kurgu</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="21" />
+                            <span>B&#252;y&#252;</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="22" />
+                            <span>Doğa&#252;st&#252; G&#252;&#231;ler</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="60" />
+                            <span>Doujinshi</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="23" />
+                            <span>D&#246;v&#252;ş Sanatları</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="44" />
+                            <span>Drama</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="49" />
+                            <span>Ecchi</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="26" />
+                            <span>Fantastik</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="27" />
+                            <span>Gerilim</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="63" />
+                            <span>Gizem</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="52" />
+                            <span>Harem</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="66" />
+                            <span>Hayattan Kesitler</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="47" />
+                            <span>Isekai</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="65" />
+                            <span>Josei</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="28" />
+                            <span>Komedi</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="45" />
+                            <span>Korku</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="29" />
+                            <span>Macera</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="67" />
+                            <span>Ofis</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="55" />
+                            <span>Okul</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="59" />
+                            <span>Oneshot</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="30" />
+                            <span>Oyun</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="33" />
+                            <span>Polisiye</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="24" />
+                            <span>Psikolojik</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="43" />
+                            <span>Romantizm</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="46" />
+                            <span>Spor</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="41" />
+                            <span>Tarihsel</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="62" />
+                            <span>Trajedi</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="64" />
+                            <span>T&#252;rk Yapımı</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="61" />
+                            <span>Uzay</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="58" />
+                            <span>Vampir</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="50" />
+                            <span>Webtoon</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="54" />
+                            <span>Yaoi</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="48" />
+                            <span>Yetişkin</span>
+                        </label>
+                        <label class="catalog-search__option">
+                            <input type="checkbox" name="kategori" value="53" />
+                            <span>Yuri</span>
+                        </label>
+                </div>
+                <p class="catalog-search__no-category" hidden>Eşleşen kategori yok.</p>
+            </div>
+        </details>
+            <div class="catalog-search__field">
+                <label for="manga-filter-type">Seri tipi</label>
+                <select id="manga-filter-type" name="mangaTuru">
+                    <option value="">Tümü</option>
+                        <option value="1">Manga</option>
+                        <option value="2">Webtoon</option>
+                        <option value="3">Manhwa</option>
+                        <option value="4">Manhua</option>
+                        <option value="5">Amat&#246;r</option>
+                </select>
+            </div>
+        <div class="catalog-search__field">
+            <label for="manga-filter-status">Seri durumu</label>
+            <select id="manga-filter-status" name="durum">
+                <option value="">Tümü</option>
+                <option value="1">Devam ediyor</option>
+                <option value="0">Tamamlandı</option>
+            </select>
+        </div>
+        <div class="catalog-search__actions">
+            <button type="submit"><i class="fa fa-search" aria-hidden="true"></i>Serileri bul</button>
+            <a href="/Tr/Mangalar">Filtreleri temizle</a>
+        </div>
+    </form>
+</section>
+<script src="/Content/theme/js/catalog-search.js?v=20261020-1" defer></script>
+
+
+            </aside>
+            <div class="catalog-results col-lg-9 col-md-9">
+                <div class="row">
+                    <div class="products">
+                        <div class="products product-list series-card-grid series-card-grid--wide">
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/boruto-naruto-next-generations/" aria-label="Boruto: İki Mavi Girdap serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/Urunler/boruto-naruto-next-generations/boruto-naruto-next-generations.gif?cv=638813906809752317-526403" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Boruto: İki Mavi Girdap kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Babasının ilgisini &#231;ekebilmek i&#231;in sınavda hile yapıp yakalanan Boruto, sınav esnasında gelen davetsiz misafirlerin babasını ka&#231;ırmasıyla kurtarma takımına katılır ve i&#231;inde yeni bir g&#252;&#231;…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Boruto: İki Mavi Girdap</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2018</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/secret-love/" aria-label="Gizli Aşk serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/85dfbcf28d7bfd95481b41e3141ba8a6/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/85dfbcf28d7bfd95481b41e3141ba8a6/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/85dfbcf28d7bfd95481b41e3141ba8a6/480.jpg 480w, /Content/Upload/Urunler/secret-love/secret-love.jpg?cv=638815068006016764-136325 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Gizli Aşk kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Sınıf arkadaşına aşık olan bir kızın hikayesi.</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Gizli Aşk</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2019</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/the-thorn-that-pierces-me/" aria-label="Bana Batan Diken serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/e2e9cac105f91b29d0c02a1cf2371d0a/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/e2e9cac105f91b29d0c02a1cf2371d0a/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/e2e9cac105f91b29d0c02a1cf2371d0a/480.jpg 480w, /Content/Upload/Urunler/the-thorn-that-pierces-me/the-thorn-that-pierces-me.jpg?cv=638815456335137235-122850 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Bana Batan Diken kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">BİRDEN BİRE D&#220;Ş&#220;LEN YABANCI BİR YER. YABANCI BİR DİL, MANNOCK DENİLEN ZOMBİLER, D&#220;ZENSİZ BİR DURUM. TEKRARLANAN UMUTSUZLUK İ&#199;İNDE UMUT BİLE KAYBOLMUŞKEN ORTAYA &#199;IKAN BİR ADAM. &quot;BİR…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Bana Batan Diken</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2021</span>                 
+<span class="series-card-rating" title="5,0 / 5 &#183; 1 oy" aria-label="5,0 / 5 &#183; 1 oy"><span aria-hidden="true">★</span><strong>5,0</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/beatrice/" aria-label="Beatrice serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/1348b0ce849542974ae8fafb0587de12/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/1348b0ce849542974ae8fafb0587de12/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/1348b0ce849542974ae8fafb0587de12/480.jpg 480w, /Content/Upload/Urunler/beatrice/beatrice.jpg?cv=638813840525455927-148306 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Beatrice kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Elpasa Krallığı, İmparatorluğun en b&#252;y&#252;k kahramanının bı&#231;ağının &#246;n&#252;ne d&#252;şerken, hayatta kalmak i&#231;in, Prenses Beatrice, bir k&#246;le olan &#39;Chloe&#39; kimliğini &#252;stlendi. Ama sonra aynı kahramanın…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Beatrice</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2019</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/bon-appetit/" aria-label="Afiyet Olsun serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/3ad5ce92909f09d5e75641c4671292c1/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/3ad5ce92909f09d5e75641c4671292c1/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/3ad5ce92909f09d5e75641c4671292c1/480.jpg 480w, /Content/Upload/OptimizedCovers/v2/3ad5ce92909f09d5e75641c4671292c1/600.jpg 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Afiyet Olsun kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">&quot;yemek yiyerek &#246;lseydim &#231;ok g&#252;zel olurdu!&quot; Luana yakın bir zamanda fethedilecek olan bir krallıktaki terk edilmiş prensesin bedenine girdi. Ve &#246;l&#252;m&#252; romanda kararlaştırıldığı i&#231;in canı ne…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Afiyet Olsun</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2022</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/my-inlaws-are-obsessed-with-me/" aria-label="Kayınlarım Bana Takık serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/43936ff4d342a12a9c0d3fadef64c956/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/43936ff4d342a12a9c0d3fadef64c956/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/43936ff4d342a12a9c0d3fadef64c956/480.jpg 480w, /Content/Upload/OptimizedCovers/v2/43936ff4d342a12a9c0d3fadef64c956/600.jpg 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Kayınlarım Bana Takık kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Pereshati Jahardt, annesinin &#246;l&#252;m&#252;nden sonra yeniden evlenen bir kontun kızıdır. Babası &#246;l&#252;nce t&#252;m servetini ona bıraktı. Ardından, Pereshati&#39;nin a&#231;g&#246;zl&#252; &#252;vey annesi ve &#252;vey kız kardeşi,…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Kayınlarım Bana Takık</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2021</span>                 
+<span class="series-card-rating" title="5,0 / 5 &#183; 4 oy" aria-label="5,0 / 5 &#183; 4 oy"><span aria-hidden="true">★</span><strong>5,0</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/sister-i-am-the-queen-in-this-life/" aria-label="Abla, Ben Bu Hayatta Krali&#231;eyim serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/5726eda9cfec18e6618b936043adaec8/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/5726eda9cfec18e6618b936043adaec8/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/5726eda9cfec18e6618b936043adaec8/480.jpg 480w, /Content/Upload/OptimizedCovers/v2/5726eda9cfec18e6618b936043adaec8/600.jpg 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Abla, Ben Bu Hayatta Krali&#231;eyim kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Nişanlısı, kardeşi ve ailesi. Ariadne 14 yıl geriye gider, herkesin onu bir kenara attığı g&#252;ne. &quot;Kahretsin! Şu an seni mahkemeye vermeye &#231;alışıyorum!&quot; Ge&#231;mişte &#231;ok farklı davranan…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Abla, Ben Bu Hayatta Krali&#231;eyim</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2022</span>                 
+<span class="series-card-rating" title="5,0 / 5 &#183; 1 oy" aria-label="5,0 / 5 &#183; 1 oy"><span aria-hidden="true">★</span><strong>5,0</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/blue-lock/" aria-label="Blue Lock serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/9530a2df65c6e6c79fbaa1665eff4f65/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/9530a2df65c6e6c79fbaa1665eff4f65/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/9530a2df65c6e6c79fbaa1665eff4f65/480.jpg 480w, /Content/Upload/OptimizedCovers/v2/9530a2df65c6e6c79fbaa1665eff4f65/600.jpg 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Blue Lock kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Hikaye, Japonya&#39;nın 2018 FIFA D&#252;nya Kupası&#39;ndan elenmesiyle başlıyor, Japon Futbol Birliği 2022 D&#252;nya Kupası&#39;na antrenman i&#231;in liseli oyuncuları izleyecek bir program başlatma kararı…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Blue Lock</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2018</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/my-dear-vampire-lord/" aria-label="My Dear Vampire Lord serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/11624cd79815f8409b57a6d5ae33bd63/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/11624cd79815f8409b57a6d5ae33bd63/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/11624cd79815f8409b57a6d5ae33bd63/480.jpg 480w, /Content/Upload/Urunler/my-dear-vampire-lord/my-dear-vampire-lord.jpg?cv=638814787258250902-61569 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="My Dear Vampire Lord kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Kana susamış Vampir Prens Lester, Sara Mo adında bir insanı vampirler diyarına ka&#231;ırır...</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">My Dear Vampire Lord</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2019</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/prince-charming-daddy-desended-from-heaven/" aria-label="Prince Charming Daddy Desended From Heaven serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/Urunler/prince-charming-daddy-desended-from-heaven/prince-charming-daddy-desended-from-heaven.jpg?cv=638814996840575370-30498" srcset="/Content/Upload/OptimizedCovers/v2/de2a5257fffc4420e17f2e5c38dd7e2a/240.jpg 240w, /Content/Upload/Urunler/prince-charming-daddy-desended-from-heaven/prince-charming-daddy-desended-from-heaven.jpg?cv=638814996840575370-30498 300w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="Prince Charming Daddy Desended From Heaven kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">K&#252;&#231;&#252;k bir &#231;ocuğun babasını bulma, anne ve babasını bir araya getirmeye &#231;alışması etrafında d&#246;nen bir olay kurgusu.</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">Prince Charming Daddy Desended From Heaven</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2019</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/la-dolce-vita-di-adelaide/" aria-label="La Dolce Vita Di Adelaide serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/Urunler/4da59ee1-3eb3-4044-8879-7da89019c802la-dolce-vita-di-adelaide.jpg?cv=638813713870301560-29191" srcset="/Content/Upload/OptimizedCovers/v2/df2283111a2c46b1a5c0c42d0e6123ce/240.jpg 240w, /Content/Upload/Urunler/4da59ee1-3eb3-4044-8879-7da89019c802la-dolce-vita-di-adelaide.jpg?cv=638813713870301560-29191 300w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="La Dolce Vita Di Adelaide kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Yeniden mi doğdum? Eski hayatımda daha yeni mezun olmuş bir tasarımcıydım sonra bir g&#252;n kaza ge&#231;irdim. Adelaide, bu benim yeni ismim. Yeni hayatım olduk&#231;a sıkıcı fakat bir g&#252;n boyutlar…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Tamamlandı</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">La Dolce Vita Di Adelaide</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2017</span>                 
+<span class="series-card-rating" title="Hen&#252;z oy verilmedi" aria-label="Hen&#252;z oy verilmedi"><span aria-hidden="true">★</span><strong>—</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+<div class="col-lg-4 col-md-4 col-sm-6 col-xs-6 series-card-column">
+    <article class="series-card" data-history-id="">
+        <a class="series-card__link" href="/Tr/Manga/wee/" aria-label="WEE!!! serisinin ayrıntılarını gör">
+            <div class="series-card__poster">
+                <div class="series-card__placeholder" aria-hidden="true"><span>MB</span><small>Manga Bahçesi</small></div>
+                    <img class="series-card__image" src="/Content/Upload/OptimizedCovers/v2/5d09d1c027a716de992d5dd3027dddf7/480.jpg" srcset="/Content/Upload/OptimizedCovers/v2/5d09d1c027a716de992d5dd3027dddf7/240.jpg 240w, /Content/Upload/OptimizedCovers/v2/5d09d1c027a716de992d5dd3027dddf7/480.jpg 480w, /Content/Upload/OptimizedCovers/v2/5d09d1c027a716de992d5dd3027dddf7/600.jpg 600w" sizes="(max-width:767px) 45vw, (max-width:1199px) 30vw, 260px" alt="WEE!!! kapak görseli" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
+                <div class="series-card__overlay" aria-hidden="true">
+                    <span class="series-card__eyebrow">Manga oku</span>
+                    <span class="series-card__summary">Okulu ve arkadaşlarınla ​​takılmayı &#246;zlediğinde Amu&#39;nun g&#252;nl&#252;k okul hayatını takip edebilirsin! Tuhaf ve aptalca şeyler yapan arkadaşlarıyla birlikte mutluluk, h&#252;z&#252;n ve aşk dolu bir lise…</span>
+                    <span class="series-card__overlay-meta">
+                         <span>Devam ediyor</span>                     </span>
+                </div>
+            </div>
+            <div class="series-card__caption">
+                <h3 class="series-card__title">WEE!!!</h3>
+                <p class="series-card__caption-meta">
+                    <span>Manga</span>
+ <span>2021</span>                 
+<span class="series-card-rating" title="5,0 / 5 &#183; 40 oy" aria-label="5,0 / 5 &#183; 40 oy"><span aria-hidden="true">★</span><strong>5,0</strong><small>/ 5</small></span>
+
+                </p>
+            </div>
+        </a>
+                    </article>
+</div>
+                        </div>
+                    </div>
+                    <div class="product-filter">
+                        <div class="product-filter-inner">
+                            <div class="col-lg-12 col-md-12 pro-pagination sm-width">
+                                <div class="product-filter-list">
+                                    <div class="pagination-wrapper">
+                                        <nav aria-label="navigations">
+                                            <ul class="pagination">
+                                                    <li class="page-item"><a class="page-link pagefirst" href="javascript:void(0)"><i class="fa fa-angle-left"></i></a></li>
+                                                                                                        <li class="page-item  active"><a class="page-link" href="?page=1">1</a></li>
+                                                        <li class="page-item "><a class="page-link" href="?page=2">2</a></li>
+                                                        <li class="page-item "><a class="page-link" href="?page=3">3</a></li>
+                                                        <li class="page-item "><a class="page-link" href="?page=4">4</a></li>
+                                                        <li class="page-item "><a class="page-link" href="?page=5">5</a></li>
+                                                                                                    <li class="page-item"><a class="page-link lastpage" href="?page=2"><i class="fa fa-angle-right"></i></a></li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+        <footer class="footer-section" style="background-color:#182028;">
+            <div class="copyright">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 sm-width">
+                            <div class="footer-menu">
+                                <ul>
+                                    <li><a href="/Tr/Mangalar">Manga Oku</a></li>
+                                    <li><a href="/Tr/Animeler">Anime İzle</a></li>
+                                    <li><a href="https://bloowser.techsoftware360.com/" target="_blank">Blog</a></li>
+                                    <li><a href="/Tr/Iletisim">İletişim</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 sm-width">
+                            <div class="copyright-text">
+                                <p>
+                                    ©
+                                    
+                                    2026 Manga Bahçesi. Tüm hakları saklıdır.
+                                    <a href="https://techsoftware360.com/" target="_blank">Techsoftware360</a> tarafından geliştirildi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        
+        <button type="button" class="to-top" id="back-top" aria-label="Sayfanın başına dön" style="border:0;padding:0;"><i class="fa fa-angle-up" aria-hidden="true"></i></button>
+    </div>
+
+        <script src="/Content/theme/assets/bootstrap/bootstrap.min.js" defer></script>
+        <script src="/Content/theme/js/content-main.js?v=20261020-1" defer></script>
+            <link href="/Content/Popup/POPUP.css?v=20261022-2" rel="stylesheet" />
+        <link href="/Content/Popup/POPUP1.css?v=20261022-2" rel="stylesheet" />
+        <link href="/Content/Popup/POPUP-lg.css?v=20261022-2" rel="stylesheet" />
+            <link href="/Content/SuccessPopup.css?v=20261022-2" rel="stylesheet" />
+    <div class="cd-popup" role="alert">
+        <div class="cd-popup-container">
+            <p>
+                Devam etmek için giriş yapmanız ya da üye olmanız gerekmektedir.
+            </p>
+            <ul class="cd-buttons">
+                <li><a href="/Member/Login?ReturnUrl=/Tr/PopulerMangalar">Giriş Yap</a></li>
+                <li><a href="/Member/UyeOl">Üye Ol</a></li>
+            </ul>
+            <button type="button" class="cd-popup-close img-replace">Kapat</button>
+        </div>
+    </div>
+    <div class="ac-popup" role="alert">
+        <div class="ac-popup-container">
+            <div>
+                <i class="ac-popup-close fa fa-times" style="text-align:right;margin-left:-10px;margin-top:5px;font-size:20px;cursor:pointer;"></i>
+            </div>
+            <p>
+                <h4 style="margin-top:-30px;">Yalnızca uygulama ile devam edebilirsiniz.</h4>
+            </p>
+            <a href="/Tr/App" rel="nofollow" style="width:100%;">
+
+                <img src="/Content/img/download-app.png" alt="Ücretsiz Manga Oku" loading="lazy" decoding="async" width="412" height="146" style="margin-top:-70px;width:70%;height:auto;margin-bottom:20px;" />
+            </a>
+        </div>
+    </div>
+    <script src="/Content/Popup/popup.js" defer></script>
+    <script src="/Content/Popup/popup1.js" defer></script>
+        <script src="/Content/Popup/popup-lg.js" defer></script>
+            <div class="popup popup--icon -success js_success-popup  ">
+            <div class="popup__background"></div>
+            <div class="popup__content">
+                <h3 class="popup__content__title"><strong>Başarılı</strong></h3>
+                <p></p>
+                <p><button class="button button--success" data-for="js_success-popup">Tamam</button></p>
+            </div>
+        </div>
+        <div class="popup popup--icon -error js_error-popup ">
+            <div class="popup__background"></div>
+            <div class="popup__content">
+                <h3 class="popup__content__title"><strong>Hata</strong></h3>
+                <p></p>
+                <p><button class="button button--error" data-for="js_error-popup">Tamam</button></p>
+            </div>
+        </div>
+        <div class="popup popup--icon -question js_question-popup ">
+            <div class="popup__background"></div>
+            <div class="popup__content">
+                <h3 class="popup__content__title"><strong>Bilgilendirme</strong></h3>
+                <p></p>
+                <p><button class="button button--warning" data-for="js_question-popup">Tamam</button></p>
+            </div>
+        </div>
+            <script src="/Content/SuccessPopup.js"></script>
+
+        <script src="/Content/theme/pages-script.js?v=20261019-2" defer></script>
+    
+    <script src="/Content/vendor/disable-devtool/disable-devtool-0.3.9.min.js" integrity="sha384-dQ5Exreh52MrWfMtoOELWn7B1ts7RZuDfu8GULQ31ZF+omECBEEG5kvRlhUCXvBO" defer></script>
+    <script src="/Content/theme/devtools-guard.js?v=20261129-1" defer></script>
+
+    
+
+    
+
+    
+    <style>
+        #catslide > .fake-col-wrapper {
+            display: none;
+        }
+    </style>
+
+
+        <script src="/Content/theme/js/post-submit-guard.js?v=20261110-1"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"341d9b2d09274c7a9349f67b8b7808e2","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65eef05c8ae3e1d',t:'MTc5NjU5ODMwOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65eef05c8ae3e1d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

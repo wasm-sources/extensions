@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.fr.sushiscan",
+    "name": "Sushi-Scan",
+    "lang": "fr",
+    "versionCode": 21,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 6516188872647980679,
+      "name": "Sushi-Scan",
+      "lang": "fr",
+      "baseUrl": "https://sushiscan.net",
+      "mangaUrlDirectory": "/catalogue",
+      "datePattern": "d MMMM yyyy",
+      "altNamePrefix": "Nom alternatif : ",
+      "seriesAuthorSelector": ".infotable tr:contains(Auteur) td:last-child",
+      "seriesStatusSelector": ".infotable tr:contains(Statut) td:last-child",
+      "rateLimit": {
+        "requests": 2,
+        "seconds": 1
+      },
+      "quirks": [
+        "sushiSearch"
+      ]
+    }
+  ]
+}

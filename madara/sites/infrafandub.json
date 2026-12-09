@@ -1,0 +1,39 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.es.infrafandub",
+    "name": "InfraFandub",
+    "lang": "es",
+    "versionCode": 66,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 5594696691862732725,
+      "name": "InfraFandub",
+      "lang": "es",
+      "baseUrl": "https://infrafandub.com",
+      "chapterMode": "mangaAjax",
+      "supportsPostId": false,
+      "supportsLatest": false,
+      "archiveUrlSelector": "div.title a",
+      "mangaDetailsSelectorTitle": "h1.series-title",
+      "mangaDetailsSelectorAuthor": "div.series-details div.detail-item:contains(Autor) span.detail-value",
+      "mangaDetailsSelectorArtist": "div.series-details div.detail-item:contains(Artista) span.detail-value",
+      "mangaDetailsSelectorStatus": "div.series-details div.detail-item:contains(Estado) span.detail-value",
+      "mangaDetailsSelectorDescription": "div.summary-text",
+      "mangaDetailsSelectorThumbnail": "aside.sidebar img.series-cover",
+      "mangaDetailsSelectorGenre": "div.genres a.genre-tag",
+      "archiveSelector": "div.manga-item",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "chapterDateLocale": "es",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "all"
+      },
+      "quirks": [
+        "rateLimited"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.es.bloomscans",
+    "name": "Bloom Scans",
+    "lang": "es",
+    "versionCode": 6,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 2598725055968738551,
+      "name": "Bloom Scans",
+      "lang": "es",
+      "baseUrl": "https://bloomscans.com",
+      "mangaUrlDirectory": "/series",
+      "quirks": [
+        "pagedTextSearch",
+        "refreshReaderImageTokens",
+        "exactSpanishStatus"
+      ],
+      "seriesTitleSelector": ".lrs-title",
+      "seriesThumbnailSelector": "img.lrs-cover",
+      "seriesDescriptionSelector": ".lrs-syn-wrap",
+      "seriesStatusSelector": ".lrs-infotable tr:contains(Status) td:last-child",
+      "seriesGenreSelector": ".lrs-genre",
+      "chapterListSelector": "#lrs-native-chapterlist li"
+    }
+  ]
+}

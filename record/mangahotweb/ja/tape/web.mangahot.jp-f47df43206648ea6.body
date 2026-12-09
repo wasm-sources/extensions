@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <meta name="robots" content="noarchive" />
+
+ <meta name="viewport" content="width=device-width">
+
+
+ <link rel="stylesheet" href="/css/common.css.php" media="screen">
+ <script type="text/javascript" src="/js/jquery-3.6.0.min.js"></script>
+
+ 
+
+<style type="text/css" media="screen">
+/* ヘッダ：検索窓 */
+.common-header .search_icon {
+	text-align: right;
+	vertical-align: middle;
+	padding-right:10px;
+}
+.common-header .search_icon img {
+	width:20%;
+	max-width: 30px;
+}
+@media screen and (max-width: 767px) {
+	.common-header .search_icon img {
+		max-width: 23px;
+		margin-top:12px;
+	}
+}
+
+.common-header .search_box {
+	display: none;
+	background-color: initial;
+	margin: 0;
+	padding: 2px 10px 0px 5px;
+	vertical-align: top;
+}
+
+.common-header .search {
+	width:100%;
+	/*margin-top: 10px;*/
+	position:relative;
+}
+.common-header .search-input-box {
+	height:34px;
+	width: 100%;
+	padding: 0 30px;
+	border: solid 1px #D5D4D5;
+	border-radius:3px 0 0 3px;
+}
+.common-header .search-button{
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/icon-search-gray.png') no-repeat 0 0;
+	background-position: center;
+	background-size:25px auto;
+	position:absolute;
+	top:2px;
+	left:2px;
+	cursor : pointer;
+}
+.common-header .search-close-button {
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/close.png') no-repeat 0 0;
+	background-position: center;
+	background-size:16px auto;
+	position:absolute;
+	top:2px;
+	right:2px;
+	cursor : pointer;
+}
+</style>
+<script type="text/javascript">
+$(function() {
+	$('.common-header .search_icon').on('click', function() {
+		var h = $('.common-header .parent').height();
+		$('.common-header .parent').height(h);
+		$('.common-header-logo').css('display', 'none');
+		$('.common-header .search_icon').css('display', 'none');
+		$('.common-header .search_box').css('display', 'table-cell');
+		$('.common-header .search-input-box').focus();
+	});
+	$('.common-header .search-close-button').on('click', function() {
+		$('.common-header .search_box').css('display', 'none');
+		$('.common-header-logo').css('display', 'table-cell');
+		$('.common-header .search_icon').css('display', 'table-cell');
+	});
+});
+</script>
+
+
+<link rel="apple-touch-icon" href="/img/common/web_icon.png">
+
+<title>恋愛 のマンガ一覧｜マンガほっとWEB</title>
+
+<meta property="fb:app_id" content="1668188140098602" />
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="恋愛 のマンガ一覧｜マンガほっとWEB"/>
+<meta property="og:description" content="" />
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mangahot_jp">
+<meta name="twitter:title" content="恋愛 のマンガ一覧｜マンガほっとWEB">
+<meta name="twitter:description" content="">
+<meta property="og:url" content="http://web.mangahot.jp/" />
+<meta name="twitter:url" content="http://web.mangahot.jp/" />	
+
+
+</head>
+
+
+<body>
+
+<header class="common-header">
+	<div class="parent">
+		<div class="child common-header-logo">
+			<a href="/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'logo','value': '1'});"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a>
+		</div>
+		<div class="child search_icon">
+			<a href="javascript:void(0);"><img src="/img/common/search_icon_white.png" alt="マンガほっと 検索"></a>
+		</div>
+		<div class="child100 search_box">
+			<form action="/search/" method="get">
+				<div class="search">
+					<input type="text" name="keyword" class="search-input-box" value="" placeholder="作品名、作家名で検索" maxlength="50" required="required">
+					<input class="search-button" type="submit" value="">
+					<div class="search-close-button"></div>
+				</div>
+			</form>
+		</div>
+	</div><!-- .parent -->
+	<div class="menu-link">
+
+
+		
+		<a href="/login.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'login','value': '1'});">ログイン</a>
+		<a href="/ranking/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'ranking','value': '1'});">ランキング</a>
+		<a href="/zenon/list.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'zenon','value': '1'});">ゼノン</a>
+
+
+
+	</div>
+</header>
+
+<style type="text/css" media="screen">
+
+/*----------------------------------------------*/
+.content {
+	width:  100%;
+}
+.box {
+	margin-bottom: 0;
+}
+
+.content .title {
+	background-color: #FCE7E6;
+	font-weight: bold;
+	font-size: 110%;
+	color: #000;
+	padding: 15px;
+	text-align: left;
+}
+
+
+/* --------------*/
+/*    ジャンル     */
+/* --------------*/
+.list_box1 {
+	padding: 10px;
+}
+.genre {
+	/*display: none;*/
+}
+.genre .work_name {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top:10px;
+}
+
+
+/* -------------*/
+/*  リストタイプ1   */
+/* -------------*/
+.list_box1 {
+	background-color: #fff;
+	padding:10px;
+}
+.list_box1 a {
+	color: #000;
+}
+
+.list_box1 .parent {
+	#border-top: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .end {
+	border-bottom: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .child30,
+.list_box1 .child35 {
+	vertical-align: top;
+	padding-top:0px;
+}
+.list_box1 .child30 img,
+.list_box1 .child35 img {
+	width: 100%;
+	padding:4px 0;
+}
+.list_box1 .child70,
+.list_box1 .child65 {
+	padding: 5px 0px 5px 10px;
+	vertical-align: top;
+}
+.list_box1 .work_name {
+	font-weight: bold;
+	font-size: 100%;
+	font-size:16px;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.list_box1 .catchphrase {
+	font-size: 13px;
+	line-height:120%;
+	margin-top:5px;
+}
+.list_box1 .author {
+	margin-top: 5px;
+	font-size: 85%;
+
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ellipsis {
+	position: relative;
+	/*
+	height: 28px;
+	line-height: 14px;
+	*/
+	height: 24px;
+	line-height: 12px;
+	overflow: hidden;
+}
+
+.ellipsis:before, .ellipsis:after {
+	position: absolute;
+	background: #fff;
+}
+
+.ellipsis:before {
+	content: "…";
+	bottom: 0;
+	right: 11px;
+}
+
+.ellipsis:after {
+	content: "";
+	width: 100%;
+	height: 100%;
+}
+
+/* for webkit */
+.ellipsis2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+</style>
+
+<div class="content">
+	<div class="title">
+		恋愛のマンガ一覧
+	</div>
+		<div class="list_box1 box genre">			<a href="/works/detail.php?work_code=z_R0235" class="parent">
+				<div class="child30">
+					<img src="/app_img/475/banner_medium_1749450901.4416.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #fff; margin-top:-8px;"></div>
+					<div class="work_name">マリッジシンデレラ 拾われた花嫁は一途な副社長に溺愛される</div>
+					<div class="catchphrase ellipsis2">その場しのぎの結婚が、真の愛に変わりゆく——。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0186" class="parent">
+				<div class="child30">
+					<img src="/app_img/337/banner_medium_1759291019.6092.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">オタクに優しいギャルはいない!?</div>
+					<div class="catchphrase ellipsis2">どっちの「好き」と一緒にいたい!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0100" class="parent">
+				<div class="child30">
+					<img src="/app_img/62/banner_medium_1730422300.6822.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">モブ子の恋</div>
+					<div class="catchphrase ellipsis2">脇役同士のささやかな恋物語――。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0218" class="parent">
+				<div class="child30">
+					<img src="/app_img/423/banner_medium_1718952790.6319.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">いきなり婚 目が覚めたらイケメン上司の妻だった!?</div>
+					<div class="catchphrase ellipsis2">地味OLとイケメン上司の0日婚！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0012" class="parent">
+				<div class="child30">
+					<img src="/app_img/377/banner_medium_1687745772.2287.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">フィルター越しのカノジョ 無修正版</div>
+					<div class="catchphrase ellipsis2">クラスメイトが裏垢女子!? ちょっぴりえっちな学園ラブコメ♡</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0254" class="parent">
+				<div class="child30">
+					<img src="/app_img/494/banner_medium_1754271658.1686.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">聖印の乙女〜元薬学研究員だった侯爵令嬢は婚約辞退してハイヒーラーを目指します～</div>
+					<div class="catchphrase ellipsis2">元薬学研究員の私が、最強ヒーラーに!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0017" class="parent">
+				<div class="child30">
+					<img src="/app_img/450/banner_medium_1721973567.4681.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">俺たちつき合ってないから</div>
+					<div class="catchphrase ellipsis2">女の価値は“彼氏の年収”で決まる。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0026" class="parent">
+				<div class="child30">
+					<img src="/app_img/300/banner_medium_1635834615.252.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">推しが部下になりました</div>
+					<div class="catchphrase ellipsis2">引退した“推し“が弊社に降臨!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0005" class="parent">
+				<div class="child30">
+					<img src="/app_img/192/banner_medium_1721705850.6185.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">俺たちつき合ってないから 無修正版</div>
+					<div class="catchphrase ellipsis2">女の価値は“彼氏の年収”で決まる。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0198" class="parent">
+				<div class="child30">
+					<img src="/app_img/376/banner_medium_1687744849.3503.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">フィルター越しのカノジョ</div>
+					<div class="catchphrase ellipsis2">クラスメイトが裏垢女子!? ちょっぴりえっちな学園ラブコメ♡</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0016" class="parent">
+				<div class="child30">
+					<img src="/app_img/253/banner_medium_1704968733.9909.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ガチ恋粘着獣 ～ネット配信者の彼女になりたくて～</div>
+					<div class="catchphrase ellipsis2">正気になったら、不幸になる…。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0015" class="parent">
+				<div class="child30">
+					<img src="/app_img/279/banner_medium_1652188406.5226.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">恋の呪いは愛で解け</div>
+					<div class="catchphrase ellipsis2">“できない”同士の秘密の社内恋愛</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0042" class="parent">
+				<div class="child30">
+					<img src="/app_img/43/banner_medium_1558335545.9717.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">のぼさんとカノジョ？</div>
+					<div class="catchphrase ellipsis2">のぼさんと幽霊カノジョによる同棲生活♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0257" class="parent">
+				<div class="child30">
+					<img src="/app_img/490/banner_medium_1756963699.0552.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">平成ナマイキアイドル様がずっと憑いてる</div>
+					<div class="catchphrase ellipsis2">平成アイドル×令和OLのホラーラブコメ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0247" class="parent">
+				<div class="child30">
+					<img src="/app_img/481/banner_medium_1746583941.8095.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">妖精戦士アミュレージュのサポーターになりまして</div>
+					<div class="catchphrase ellipsis2">君の応援（サポート）で、私たちは強くなる！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0242" class="parent">
+				<div class="child30">
+					<img src="/app_img/477/banner_medium_1749450987.148.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ハイスペ婚にもほどがある 13人の偉人たちとの恋愛リアリティーショー</div>
+					<div class="catchphrase ellipsis2">偉人たちとの大恋愛バトル!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0241" class="parent">
+				<div class="child30">
+					<img src="/app_img/471/banner_medium_1751519046.9657.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">狼少年真神くん</div>
+					<div class="catchphrase ellipsis2">彼の愛情表現は、赤面するほど直球（ストレート）。　</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=e_R0031" class="parent">
+				<div class="child30">
+					<img src="/app_img/469/banner_medium_1729732222.0974.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">Secret Girl through the Filter English version</div>
+					<div class="catchphrase ellipsis2">My classmate runs a thirst trap account!? A naughty school romcom ♥</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0213" class="parent">
+				<div class="child30">
+					<img src="/app_img/403/banner_medium_1689640275.1504.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">喫茶店にギャルがいる</div>
+					<div class="catchphrase ellipsis2">ギャルと、チルする、カフェ時間</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0024" class="parent">
+				<div class="child30">
+					<img src="/app_img/297/banner_medium_1617598031.7968.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">コワモテ後輩が一日一回好きって言ってくる</div>
+					<div class="catchphrase ellipsis2">「好き」って、すごい。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0022" class="parent">
+				<div class="child30">
+					<img src="/app_img/289/banner_medium_1684832334.8369.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">顔に泥を塗る</div>
+					<div class="catchphrase ellipsis2">25歳、メイク初心者。彼氏の言葉ばかり気にしてる。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0021" class="parent">
+				<div class="child30">
+					<img src="/app_img/299/banner_medium_1623836219.5615.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">背徳シンデレラ</div>
+					<div class="catchphrase ellipsis2">夫のモラハラ、セックスレス。彼女の救いは、禁断の愛。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0016" class="parent">
+				<div class="child30">
+					<img src="/app_img/439/banner_medium_1716171760.4856.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">モブ子の恋 胸キュンエピソードセレクション</div>
+					<div class="catchphrase ellipsis2">連載100話を記念して名場面をダイジェストで特別公開！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0182" class="parent">
+				<div class="child30">
+					<img src="/app_img/340/banner_medium_1651137843.2149.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">スモーキングメイドロマンス</div>
+					<div class="catchphrase ellipsis2">人気No.1の猫耳メイドさん、実は愛煙家</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0027" class="parent">
+				<div class="child30">
+					<img src="/app_img/365/banner_medium_1657506196.9758.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">恋する契約結婚</div>
+					<div class="catchphrase ellipsis2">この恋は、「見栄」と「保身」から始まる――。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0216" class="parent">
+				<div class="child30">
+					<img src="/app_img/426/banner_medium_1708306124.4676.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">3分用心棒ヨコちゃん</div>
+					<div class="catchphrase ellipsis2">この純情、3分間限定!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0008" class="parent">
+				<div class="child30">
+					<img src="/app_img/52/banner_medium_1520904538.8609.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">いぶり暮らし</div>
+					<div class="catchphrase ellipsis2">燻製グルメ漫画☆</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0224" class="parent">
+				<div class="child30">
+					<img src="/app_img/425/banner_medium_1705538497.3519.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">青と恋のアトリビュート</div>
+					<div class="catchphrase ellipsis2">僕の好きな人は、僕の●が分からない。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0223" class="parent">
+				<div class="child30">
+					<img src="/app_img/424/banner_medium_1704418092.2105.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">この終末に恋をした</div>
+					<div class="catchphrase ellipsis2">地球滅亡から始まる超特急ラブコメ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0031" class="parent">
+				<div class="child30">
+					<img src="/app_img/119/banner_medium_1511952175.6699.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">そうは言うけど あかりさんちの実験婚</div>
+					<div class="catchphrase ellipsis2">「結婚してみました」</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0066" class="parent">
+				<div class="child30">
+					<img src="/app_img/12/banner_medium_1538097057.2996.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">私の彼は仕事ができない</div>
+					<div class="catchphrase ellipsis2">お仕事×ラブストーリー!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0133" class="parent">
+				<div class="child30">
+					<img src="/app_img/168/banner_medium_1539058543.0329.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">尾かしら付き。</div>
+					<div class="catchphrase ellipsis2">「しっぽ」を巡る、奇跡の日々─。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0022" class="parent">
+				<div class="child30">
+					<img src="/app_img/122/banner_medium_1547519376.2579.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">離婚同居 2nd Season</div>
+					<div class="catchphrase ellipsis2">究極のラブ＆ホームコメディ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0067" class="parent">
+				<div class="child30">
+					<img src="/app_img/148/banner_medium_1523513550.7127.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">人魚の王子さま</div>
+					<div class="catchphrase ellipsis2">美しい人魚(♀)は人間の男(♂)になりました。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0061" class="parent">
+				<div class="child30">
+					<img src="/app_img/82/banner_medium_1544600831.0617.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">金平糖の花嫁</div>
+					<div class="catchphrase ellipsis2">金平糖工場の跡取りは女子高生!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0102" class="parent">
+				<div class="child30">
+					<img src="/app_img/56/banner_medium_1555051303.0691.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">パンと僕のモモちゃん</div>
+					<div class="catchphrase ellipsis2">パンは美味しい。甥っ子はかわいい。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0021" class="parent">
+				<div class="child30">
+					<img src="/app_img/95/banner_medium_1537429876.1691.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">離婚同居</div>
+					<div class="catchphrase ellipsis2">TVドラマ化のスウィートホームコメディ!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0201" class="parent">
+				<div class="child30">
+					<img src="/app_img/385/banner_medium_1667790039.6734.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">バーチャル男子に恋してる</div>
+					<div class="catchphrase ellipsis2">推しの非実在(バーチャル)系男子が、実在していたら──。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0007" class="parent">
+				<div class="child30">
+					<img src="/app_img/356/banner_medium_1652773420.6125.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">女王様がいっぱい</div>
+					<div class="catchphrase ellipsis2">仕事もプライベートも「エロ」がテーマの大人のラブコメ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0108" class="parent">
+				<div class="child30">
+					<img src="/app_img/354/banner_medium_1652773065.1065.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">おむじょ！</div>
+					<div class="catchphrase ellipsis2">ボーイ・ミーツ・おむつ女子♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0077" class="parent">
+				<div class="child30">
+					<img src="/app_img/37/banner_medium_1564546329.2673.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">鳴沢くんはおいしい顔に恋してる</div>
+					<div class="catchphrase ellipsis2">不機嫌男子×美女の異色料理コメディ♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0056" class="parent">
+				<div class="child30">
+					<img src="/app_img/24/banner_medium_1515663388.9009.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">俺と○○○すれば売れる</div>
+					<div class="catchphrase ellipsis2">ほぼ実話の日本一ゲスい漫画家マンガ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0047" class="parent">
+				<div class="child30">
+					<img src="/app_img/158/banner_medium_1528335906.8426.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">花むすび</div>
+					<div class="catchphrase ellipsis2">“普通“に憧れるふたりのある秘密とは―</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0174" class="parent">
+				<div class="child30">
+					<img src="/app_img/320/banner_medium_1633481850.6924.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">喰う寝るふたり 住むふたり 続</div>
+					<div class="catchphrase ellipsis2">夫婦になったふたりに会える。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0142" class="parent">
+				<div class="child30">
+					<img src="/app_img/311/banner_medium_1627272997.5038.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">バス走る</div>
+					<div class="catchphrase ellipsis2">淡くて透明な純愛オムニバス</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0025" class="parent">
+				<div class="child30">
+					<img src="/app_img/298/banner_medium_1698136303.455.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">私と夫と夫の彼氏</div>
+					<div class="catchphrase ellipsis2">夫の浮気相手は男性でした。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0020" class="parent">
+				<div class="child30">
+					<img src="/app_img/112/banner_medium_1510553471.7462.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">恋しかりける</div>
+					<div class="catchphrase ellipsis2">きっともう、元の三人には戻れない。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0003" class="parent">
+				<div class="child30">
+					<img src="/app_img/190/banner_medium_1545982050.1.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">咲けよ花咲け！</div>
+					<div class="catchphrase ellipsis2">この恋は、“腐”治の病??</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0014" class="parent">
+				<div class="child30">
+					<img src="/app_img/256/banner_medium_1585556416.3052.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">恋い恋いつづり 文豪からの恋手紙</div>
+					<div class="catchphrase ellipsis2">文豪も恋をすれば恰好良くなんていられない。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0011" class="parent">
+				<div class="child30">
+					<img src="/app_img/234/banner_medium_1598495221.7445.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">星屑セレナーデ 星の瞳のシルエット another story</div>
+					<div class="catchphrase ellipsis2">『星の瞳のシルエット』20年後の物語―。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0036" class="parent">
+				<div class="child30">
+					<img src="/app_img/178/banner_medium_1540447583.1627.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">Unな彼女</div>
+					<div class="catchphrase ellipsis2">大好きな彼女が好きなのは、女装した俺!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0017" class="parent">
+				<div class="child30">
+					<img src="/app_img/71/banner_medium_1498798877.8255.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">喰う寝るふたり 住むふたり</div>
+					<div class="catchphrase ellipsis2">恋愛ザッピングストーリー!!</div>
+				</div>
+			</a>
+	</div><!-- .list_box1 -->
+</div><!-- .content -->
+
+<footer class="common-footer">
+	<div><a href="/"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a></div>
+	
+	<div class="link">
+		<a href="/ranking/">ランキング</a>
+		<a href="/zenon/list.php">月刊コミックゼノン</a><br>
+		<a href="/contract/">利用規約</a>
+		<a href="/contract/privacy.php">プライバシーポリシー</a><br>
+		<a href="/inquiry/">お問い合わせ</a>
+		<a href="/faq/">よくあるご質問</a>
+		<a href="/environment/">推奨環境</a><br>
+		<a href="/contract/transaction.php">特定商取引法に基づく表示</a>
+		<a href="/contract/fund_settlement.php">資金決済法に基づく表示</a><br>
+
+
+
+		<div style="height:5px;"></div>
+		<a href="https://mangahot.jp/koreyomo/" target="_blank">コレヨモ</a>
+		<a href="https://mangahot.jp/new_page.php?hash=Dfi44tZtqT" target="_blank">LINEスタンプ</a>
+		<a href="https://twitter.com/mangahot_jp" target="_blank">Twitter</a>
+		<div style="height:30px;"></div>
+		
+		<div class="copyright">
+			©Coamix Inc.<br>
+			©Imagineer Co., Ltd.
+		</div>
+	</div>
+</footer>
+</body>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9YVB992D8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X9YVB992D8');
+</script>
+
+
+</html>

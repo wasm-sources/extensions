@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html class="fixed-auto" lang="zh-cn">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="Content-Language" content="zh-CN" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="renderer" content="webkit" />
+    <title>love的搜索结果-爱看漫</title>
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="applicable-device" content="mobile" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <script>top.location != location && (top.location = location.href), function(i, e) {function t() {var e = o.getBoundingClientRect().width;540 < e / s && (e = 540 * s);var t = e / 10;o.style.fontSize = t + "px", m.rem = i.rem = t}var a, n = i.document, o = n.documentElement, r = n.querySelector('meta[name="viewport"]'), l = n.querySelector('meta[name="flexible"]'), s = 0, d = 0, m = e.flexible || (e.flexible = {});if (r) {console.warn("将根据已有的meta标签来设置缩放比例");var c = r.getAttribute("content").match(/initial\-scale=([\d\.]+)/);c && (d = parseFloat(c[1]), s = parseInt(1 / d))} else if (l) {var p = l.getAttribute("content");if (p) {var u = p.match(/initial\-dpr=([\d\.]+)/), f = p.match(/maximum\-dpr=([\d\.]+)/);u && (s = parseFloat(u[1]), d = parseFloat((1 / s).toFixed(2))), f && (s = parseFloat(f[1]), d = parseFloat((1 / s).toFixed(2)))}}if (!s && !d) {var h = (i.navigator.appVersion.match(/android/gi), i.navigator.appVersion.match(/iphone/gi)), v = i.devicePixelRatio;d = 1 / (s = h ? 3 <= v && (!s || 3 <= s) ? 3 : 2 <= v && (!s || 2 <= s) ? 2 : 1 : 1)}if (o.setAttribute("data-dpr", s), !r) if ((r = n.createElement("meta")).setAttribute("name", "viewport"), r.setAttribute("content", "initial-scale=" + d + ", maximum-scale=" + d + ", minimum-scale=" + d + ", user-scalable=no"), o.firstElementChild) o.firstElementChild.appendChild(r); else {var b = n.createElement("div");b.appendChild(r), n.write(b.innerHTML)}i.addEventListener("resize", function() {clearTimeout(a), a = setTimeout(t, 300)}, !1), i.addEventListener("pageshow", function(e) {e.persisted && (clearTimeout(a), a = setTimeout(t, 300))}, !1), "complete" === n.readyState ? n.body.style.fontSize = 12 * s + "px": n.addEventListener("DOMContentLoaded", function() {n.body.style.fontSize = 12 * s + "px"}, !1), t(), m.dpr = i.dpr = s, m.refreshRem = t, m.rem2px = function(e) {var t = parseFloat(e) * this.rem;return "string" == typeof e && e.match(/rem$/) && (t += "px"), t}, m.px2rem = function(e) {var t = parseFloat(e) / this.rem;return "string" == typeof e && e.match(/px$/) && (t += "rem"), t}} (window, window.lib || (window.lib = {})), window.shareConf = null</script>
+<link href="/static/shipman_m/css/vendor.css?v=1680982218" rel="stylesheet" />
+<script>var KIMICMS={islogin:'0',uid:'0'};</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7330b86b8f6577b8ae1ae8fd49c144ab";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<meta name="clckd" content="3519b2d7dff990a27a03631bff9e0c6c" />
+
+<!---->
+<!--<script type='text/javascript' src='//outrepublicanshelf.com/6f/96/17/6f961789dae9e5c134e4a71bf7e964f0.js'></script>-->
+<!---->
+<!-- css-guard-v1 样式加载自检：CSS 没生效时自动重试，重试失败则提示用户换线路。必须内联，外链文件会跟 CSS 一起挂掉。 -->
+<script>(function () {
+'use strict';
+if (window.__cssGuardRan) return;
+window.__cssGuardRan = 1;
+var MAX_RETRY = 2;          // 重试次数。失败率只有 0.0x%，重试一次基本就成
+var CHECK_DELAY = 1200;     // 首次检查的延迟，给 CSS 一点加载时间
+var SWITCH_KEY = '_ln_try'; // 记在 sessionStorage，防止在几个域名之间来回跳
+var retried = 0;
+var barShown = false;
+function linkOk(link) {
+var sh;
+try { sh = link.sheet; } catch (e) { return true; }
+if (!sh) return false;
+try {
+return !!(sh.cssRules && sh.cssRules.length);
+} catch (e) {
+return true;
+}
+}
+function ownLinks() {
+var links = document.querySelectorAll('link[rel~="stylesheet"]');
+var out = [];
+for (var i = 0; i < links.length; i++) {
+var href = links[i].getAttribute('href') || '';
+if (!href || href.charAt(0) === '#' || href.indexOf('data:') === 0) continue;
+out.push(links[i]);
+}
+return out;
+}
+function findBroken() {
+var all = ownLinks();
+var bad = [];
+for (var i = 0; i < all.length; i++) {
+if (!linkOk(all[i])) bad.push(all[i]);
+}
+return { all: all, bad: bad };
+}
+function reload(bad, done) {
+var left = bad.length;
+if (!left) return done();
+for (var i = 0; i < bad.length; i++) {
+(function (old) {
+var el = document.createElement('link');
+el.rel = 'stylesheet';
+var base = (old.getAttribute('href') || '').split('?')[0];
+el.href = base + '?_r=' + Date.now() + '-' + Math.floor(Math.random() * 1e4);
+el.onload = el.onerror = function () { if (--left === 0) done(); };
+(document.head || document.documentElement).appendChild(el);
+})(bad[i]);
+}
+setTimeout(function () { if (left > 0) { left = 0; done(); } }, 8000);
+}
+function el(tag, css, text) {
+var e = document.createElement(tag);
+if (css) e.setAttribute('style', css);
+if (text) e.textContent = text;
+return e;
+}
+function showBar() {
+if (barShown) return;
+barShown = true;
+var bar = el('div',
+'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#222;color:#fff;' +
+'font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
+'padding:12px 14px;box-shadow:0 -2px 12px rgba(0,0,0,.3)');
+bar.appendChild(el('div', 'margin-bottom:8px', '页面样式没有加载成功，显示会比较乱。'));
+bar.appendChild(el('div', 'margin-bottom:10px;font-size:12px;color:#bbb',
+'这不是账号问题，多为网络中断。重新加载通常就能恢复。'));
+var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+var btnCss = 'flex:1 1 auto;min-width:110px;border:0;border-radius:999px;padding:9px 14px;' +
+'font-size:14px;font-weight:600';
+var b1 = el('button', btnCss + ';background:#ff5f8f;color:#fff', '重新加载');
+b1.type = 'button';
+b1.onclick = function () { location.reload(); };
+var b3 = el('button', btnCss + ';background:transparent;color:#999;flex:0 0 auto;min-width:56px', '忽略');
+b3.type = 'button';
+b3.onclick = function () { if (bar.parentNode) bar.parentNode.removeChild(bar); };
+row.appendChild(b1);
+row.appendChild(b3);
+bar.appendChild(row);
+(document.body || document.documentElement).appendChild(bar);
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var n = 0;
+for (var i = 0; i < list.length; i++) if (list[i] && list[i] !== here) n++;
+if (!n) return;
+var b2 = el('button', btnCss + ';background:#444;color:#fff', '换条线路');
+b2.type = 'button';
+b2.onclick = function () { switchLine(b2); };
+row.insertBefore(b2, b3);
+});
+}
+function xhrJson(url, ms, cb) {
+var x = new XMLHttpRequest();
+var done = false;
+x.open('GET', url, true);
+x.timeout = ms;
+x.onreadystatechange = function () {
+if (x.readyState !== 4 || done) return;
+done = true;
+if (x.status < 200 || x.status >= 300) return cb(null);
+try { cb(JSON.parse(x.responseText)); } catch (e) { cb(null); }
+};
+x.ontimeout = x.onerror = function () { if (!done) { done = true; cb(null); } };
+try { x.send(); } catch (e) { cb(null); }
+}
+function switchLine(btn) {
+btn.disabled = true;
+btn.textContent = '正在找可用线路…';
+var tried = [];
+try { tried = JSON.parse(sessionStorage.getItem(SWITCH_KEY) || '[]'); } catch (e) { tried = []; }
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var cand = [];
+for (var i = 0; i < list.length; i++) {
+var o = list[i];
+if (!o || o === here) continue;
+if (tried.indexOf(o) >= 0) continue;   // 试过的不再试，防止来回跳
+cand.push(o);
+}
+if (!cand.length) {
+btn.disabled = false;
+btn.textContent = '没有可用线路';
+return;
+}
+probe(cand, 0);
+function probe(arr, i) {
+if (i >= arr.length || i >= 6) {   // 最多探 6 个，别让用户等太久
+btn.disabled = false;
+btn.textContent = '线路都不通，请稍后重试';
+return;
+}
+var target = arr[i];
+btn.textContent = '正在检测线路 ' + (i + 1) + '/' + Math.min(arr.length, 6) + '…';
+xhrJson(target + '/api/app/index/ping', 6000, function (r) {
+if (!r || r.code !== 0) return probe(arr, i + 1);
+tried.push(target);
+try { sessionStorage.setItem(SWITCH_KEY, JSON.stringify(tried)); } catch (e) {}
+location.href = target + location.pathname + location.search;
+});
+}
+});
+}
+function run() {
+var r = findBroken();
+if (!r.bad.length) return;
+if (retried < MAX_RETRY) {
+retried++;
+reload(r.bad, function () { setTimeout(run, 400); });
+return;
+}
+if (r.bad.length >= r.all.length) showBar();
+}
+function boot() { setTimeout(run, CHECK_DELAY); }
+if (document.readyState === 'complete' || document.readyState === 'interactive') boot();
+else document.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('load', function () { setTimeout(run, 600); });
+})();</script>
+<style id="mk-anti-fouo">/* MHKAMI_ANTI_FOUO_V1 */html.mk-booting{background:#f2eee7}html.mk-booting.mk-pg-reader{background:#0c0b0a}html.mk-booting.mk-booting.mk-booting.mk-booting body,html.mk-booting.mk-booting.mk-booting.mk-booting body *{visibility:hidden!important}</style><script>(function(){var r=document.documentElement;r.classList.add("mk-skin");r.classList.add("mk-booting");var u=function(){r.classList.remove("mk-booting");};window.__mkReveal=u;setTimeout(u,5000);window.addEventListener("pageshow",u);})();</script><meta name="mk-site" content="爱看漫" /><meta name="mk-recent" content="/historylist.html" /><link rel="stylesheet" href="/static/mhkami-ink/skin.css?v=1796290225" /><script defer src="/static/mhkami-ink/skin.js?v=1796434888"></script><meta name="theme-color" content="#14120F" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="爱看漫" />
+<script id="mk-pwa-early-resume">(function(){try{var w=window,d=document,n=navigator,u=n.userAgent||"";if(/(?:MhkamiVipApp|ManComicApp|FavComicApp|ManLaiApp)\//i.test(u))return;var mm=w.matchMedia;var st=(mm&&(mm("(display-mode: standalone)").matches||mm("(display-mode: fullscreen)").matches||mm("(display-mode: window-controls-overlay)").matches))||n.standalone===true;var mu=Boolean(mm&&mm("(display-mode: minimal-ui)").matches);var ref=d.referrer||"";var aRef=ref.indexOf("android-app://")===0;var p=location.pathname||"/",q=location.search||"";var hasSrc=q.indexOf("source=pwa")>=0&&/(?:^|[?&])source=pwa(?:&|$)/.test(q);var isHw=/HuaweiBrowser|OpenHarmony|ArkWeb/i.test(u)||(/HarmonyOS/i.test(u)&&!/Android/i.test(u));function gc(k){try{var cs=(d.cookie||"").split(";");for(var j=0;j<cs.length;j++){var pt=cs[j].replace(/^\s+/,"");if(pt.indexOf(k+"=")===0)return decodeURIComponent(pt.slice(k.length+1));}}catch(e){}return "";}function sc(k,v,sec){try{var ck=k+"="+encodeURIComponent(String(v))+"; path=/; max-age="+String(sec)+"; SameSite=Lax";if(location.protocol==="https:")ck+="; Secure";d.cookie=ck;}catch(e){}}if(st||mu||aRef||hasSrc){try{w.localStorage.setItem("mk_pwa_installed_v1","1");}catch(e){}try{w.sessionStorage.setItem("mk_pwa_session_active_v1","1");}catch(e){}sc("mk_pwa_inst_v1","1",31536000);}if(p!=="/"&&p!=="/index.php")return;if(/[?&]pwa_guide=/.test(q))return;var sameOrig=Boolean(ref&&ref.indexOf(location.origin)===0);var eligible=st||mu||aRef||hasSrc||(isHw&&!sameOrig);if(!eligible)return;try{var navs=performance.getEntriesByType&&performance.getEntriesByType("navigation");if(navs&&navs.length){if(navs[0].type==="back_forward")return;if(navs[0].type==="reload"&&w.sessionStorage.getItem("mk_pwa_home_seen_v1")==="1")return;}}catch(e){}if(sameOrig&&!hasSrc){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var hi=0;try{hi=Math.max(Number(w.sessionStorage.getItem("mk_pwa_home_intent_v1")||"0"),Number(gc("mk_pwa_hi_v1")||"0"));}catch(e){}if(hi&&Date.now()-hi<15000){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var s=null;try{var raw=w.localStorage.getItem("mk_pwa_resume_v1");if(raw)s=JSON.parse(raw);}catch(e){s=null;}if(!s||typeof s.url!=="string"){try{var craw=gc("mk_pwa_snap_v1");if(craw){var c=JSON.parse(craw);if(c&&typeof c.u==="string"){s={v:c.v||1,url:c.u,kind:c.k==="r"?"reader":"page",title:c.t||"",subtitle:c.s||"",imgIndex:c.i||0,imgOffsetRatio:c.r||0,scrollY:c.y||0,ts:c.ts||0,dismissedAt:c.d||0};try{w.localStorage.setItem("mk_pwa_resume_v1",JSON.stringify(s));}catch(e2){}}}}catch(e){s=null;}}if(!s||typeof s.url!=="string"||s.url.charAt(0)!=="/"||s.url.indexOf("//")===0||s.url==="/"||s.url==="/index.php"){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var sp=s.url.split(/[?#]/)[0];var ban=["/user/login","/user/reg","/user/forget","/user/logout","/user/buy","/user/pay","/user/wallet","/user/edit","/user/epay","/login","/register","/logout","/pay","/epay","/recharge","/order","/app","/api","/admin","/pwa-offline"];for(var i=0;i<ban.length;i++){if(sp===ban[i]||sp.indexOf(ban[i]+"/")===0)return;}var age=Date.now()-Number(s.ts||0);if(isNaN(age)||age<0)return;if(age<=86400000){try{var lr=w.sessionStorage.getItem("mk_pwa_resume_loop_v1");if(lr){var lp=JSON.parse(lr);if(lp&&lp.url===s.url&&Date.now()-Number(lp.ts||0)<15000){w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");return;}}w.sessionStorage.setItem("mk_pwa_resume_loop_v1",JSON.stringify({url:s.url,ts:Date.now()}));w.sessionStorage.setItem("mk_pwa_resume_handoff_v1",JSON.stringify({url:s.url,imgIndex:s.imgIndex||0,imgOffsetRatio:s.imgOffsetRatio||0,scrollY:s.scrollY||0,ts:Date.now()}));}catch(e){}location.replace(s.url);return;}try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}if(age<=2592000000&&!s.dismissedAt){w.__MK_PWA_PENDING_BANNER__=s;}}catch(e){}})();</script>
+<link rel="manifest" href="/manifest.webmanifest?v=1795870237" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/mhkami-ink/pwa/apple-touch-icon.png?v=1795585482" /><script>window.KIMICMS=window.KIMICMS||{};window.KIMICMS.isvip='0';(function(){var m=document.querySelector('meta[name="viewport"]');if(m){var c=m.getAttribute('content')||'';if(c.indexOf('viewport-fit=cover')<0)m.setAttribute('content',c+', viewport-fit=cover');}})();</script>
+<link rel="stylesheet" href="/static/mhkami-ink/pwa.css?v=1796213456" /><script defer src="/static/mhkami-ink/pwa.js?v=1796251703"></script></head>
+<body>
+<div class="view-port">
+    <header class="view-header">
+        <div class="header-wrap header-wrap-fixed">
+            <div class="header-left"><div class="header-icon js_go_back"><i class="ift-back"></i></div></div>
+            <div class="header-center"><h1 class="header-title">love</h1></div>
+        </div>
+    </header>
+    <section class="view-body sort-container">
+        <div class="wrapper" id="js_wrapper">
+            <ul class="comic-sort col3" id="js_comicSortList">
+                                <li class="item comic-item">
+                    <a href="/book/69977/" title="Love:Zero~,Love:Zero~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovezero/1782700876.JPG.328x422.jpg" alt="Love:Zero~,Love:Zero~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovezero/1782700876.JPG.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第35话</span></div>
+                        <p class="title">Love:Zero~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72604/" title="突发LOVE情况报告~,突发LOVE情况报告~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/tfloveqkbg/1796199983.png.328x422.jpg" alt="突发LOVE情况报告~,突发LOVE情况报告~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/tfloveqkbg/1796199983.png.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第1话</span></div>
+                        <p class="title">突发LOVE情况报告~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72587/" title="Link! Like! Lovelive! 卡牌插画集~,Link! Like! Lovelive! 卡牌插画集~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/linklikelovelivekapaichahuaji/1796061227.jpg.328x422.jpg" alt="Link! Like! Lovelive! 卡牌插画集~,Link! Like! Lovelive! 卡牌插画集~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/linklikelovelivekapaichahuaji/1796061227.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">105期</span></div>
+                        <p class="title">Link! Like! Lovelive! 卡牌插画集~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/9087/" title="strategic lovers~,strategic lovers~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/strategiclovers/6d36d9f8-6aff-11eb-b92c-00163e0ca5bd.jpg" alt="strategic lovers~,strategic lovers~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/strategiclovers/6d36d9f8-6aff-11eb-b92c-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第07卷</span></div>
+                        <p class="title">strategic lovers~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72534/" title="爱情咒语~,爱情咒语~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovespell/1795685387.jpg.328x422.jpg" alt="爱情咒语~,爱情咒语~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovespell/1795685387.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">全一话</span></div>
+                        <p class="title">爱情咒语~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72488/" title="観感みかん风吕~,観感みかん风吕~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/kankanmikanburo/1795598775.jpg.328x422.jpg" alt="観感みかん风吕~,観感みかん风吕~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/kankanmikanburo/1795598775.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">全一话</span></div>
+                        <p class="title">観感みかん风吕~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72487/" title="Love or Sex?~,Love or Sex?~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/LoveorSex/1795591973.jpg.328x422.jpg" alt="Love or Sex?~,Love or Sex?~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/LoveorSex/1795591973.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第70话</span></div>
+                        <p class="title">Love or Sex?~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/71544/" title="Love Drug~,Love Drug~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/LoveDrug/1790257120.jpg.328x422.jpg" alt="Love Drug~,Love Drug~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/LoveDrug/1790257120.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第9话</span></div>
+                        <p class="title">Love Drug~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72381/" title="自我统合lovely liar~,自我统合lovely liar~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/ziwotonghelovelyliar/1795027325.jpg.328x422.jpg" alt="自我统合lovely liar~,自我统合lovely liar~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/ziwotonghelovelyliar/1795027325.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">自我统合lovely liar~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72347/" title="(C100) Love or Death~,(C100) Love or Death~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/loveordeath/1794943541.jpg.328x422.jpg" alt="(C100) Love or Death~,(C100) Love or Death~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/loveordeath/1794943541.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">画集</span></div>
+                        <p class="title">(C100) Love or Death~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72322/" title="夜曲～闪烁之夜、混纺永恒～~,夜曲～闪烁之夜、混纺永恒～~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/yequshanshuozhiyehunfangyongheng/1794855452.jpg.328x422.jpg" alt="夜曲～闪烁之夜、混纺永恒～~,夜曲～闪烁之夜、混纺永恒～~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/yequshanshuozhiyehunfangyongheng/1794855452.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">夜曲～闪烁之夜、混纺永恒～~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/57517/" title="3XLOVE~,3XLOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/3xlove/1715410808.jpg.328x422.jpg" alt="3XLOVE~,3XLOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/3xlove/1715410808.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第58话</span></div>
+                        <p class="title">3XLOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/72077/" title="I believe in a thing called love~,I believe in a thing called love~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/ibelieveinathingcalledlove/1793211120.jpg.328x422.jpg" alt="I believe in a thing called love~,I believe in a thing called love~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/ibelieveinathingcalledlove/1793211120.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">I believe in a thing called love~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52880/" title="不可抗力的I LOVE YOU~,不可抗力的I LOVE YOU~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/bukekanlideloveyou/1700135200.jpg.328x422.jpg" alt="不可抗力的I LOVE YOU~,不可抗力的I LOVE YOU~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/bukekanlideloveyou/1700135200.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">真人电影化</span></div>
+                        <p class="title">不可抗力的I LOVE YOU~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/71766/" title="LOVE STAGE~,LOVE STAGE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovestage/1791426820.jpeg.328x422.jpg" alt="LOVE STAGE~,LOVE STAGE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovestage/1791426820.jpeg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第7话</span></div>
+                        <p class="title">LOVE STAGE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61805/" title="Link ! Like ! LoveLive!~,Link ! Like ! LoveLive!~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/linklinklovelive/1738688805.jpg.328x422.jpg" alt="Link ! Like ! LoveLive!~,Link ! Like ! LoveLive!~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/linklinklovelive/1738688805.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第06话</span></div>
+                        <p class="title">Link ! Like ! LoveLive!~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/56610/" title="T.T Lovers。-乒乓恋人~,T.T Lovers。-乒乓恋人~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/pingpangqingren/1712079044.jpg.328x422.jpg" alt="T.T Lovers。-乒乓恋人~,T.T Lovers。-乒乓恋人~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/pingpangqingren/1712079044.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第20.2话</span></div>
+                        <p class="title">T.T Lovers。-乒乓恋人~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52326/" title="LOVE·BULLET~,LOVE·BULLET~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovebullet/1696872340.jpg.328x422.jpg" alt="LOVE·BULLET~,LOVE·BULLET~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovebullet/1696872340.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第16话</span></div>
+                        <p class="title">LOVE·BULLET~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/14375/" title="HOLIDAY LOVE~,HOLIDAY LOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/holidaylove/cover.jpg" alt="HOLIDAY LOVE~,HOLIDAY LOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/holidaylove/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第101话</span></div>
+                        <p class="title">HOLIDAY LOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/69451/" title="LOVE部位~,LOVE部位~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovebuwei/1780083498.jpg.328x422.jpg" alt="LOVE部位~,LOVE部位~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovebuwei/1780083498.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第07话</span></div>
+                        <p class="title">LOVE部位~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/70510/" title="lovelive电影版 第二章 随性考察四格~,lovelive电影版 第二章 随性考察四格~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivedianyinbandierzhang/1785347455.jpg.328x422.jpg" alt="lovelive电影版 第二章 随性考察四格~,lovelive电影版 第二章 随性考察四格~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivedianyinbandierzhang/1785347455.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">lovelive电影版 第二章 随性考察四格~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/69995/" title="爱死 －Love Death－ 爱蔵版~,爱死 －Love Death－ 爱蔵版~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/aisiLoveDeathaicangban/1782760649.jpg.328x422.jpg" alt="爱死 －Love Death－ 爱蔵版~,爱死 －Love Death－ 爱蔵版~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/aisiLoveDeathaicangban/1782760649.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">机翻全一卷</span></div>
+                        <p class="title">爱死 －Love Death－ 爱蔵版~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/70017/" title="微热 My LOVE~,微热 My LOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/weiremylove/1782844151.jpg.328x422.jpg" alt="微热 My LOVE~,微热 My LOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/weiremylove/1782844151.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">机翻18卷</span></div>
+                        <p class="title">微热 My LOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/69891/" title="宫下朝香的Glad to MEET you ＆ love you~,宫下朝香的Glad to MEET you ＆ love you~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gxzxdgladtomeetyouloveyou/1782418164.jpg.328x422.jpg" alt="宫下朝香的Glad to MEET you ＆ love you~,宫下朝香的Glad to MEET you ＆ love you~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/gxzxdgladtomeetyouloveyou/1782418164.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">宫下朝香的Glad to MEET you ＆ love you~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/69188/" title="Would you love a monster man?~,Would you love a monster man?~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/wouldyouloveamonsterman/1778854327.png.328x422.jpg" alt="Would you love a monster man?~,Would you love a monster man?~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/wouldyouloveamonsterman/1778854327.png.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">Would you love a monster man?~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/7527/" title="黑色五叶草~,黑色五叶草~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/heisewuyecao/37aee221-c91d-11e8-88a0-024352452ce0.jpg" alt="黑色五叶草~,黑色五叶草~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/heisewuyecao/37aee221-c91d-11e8-88a0-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">最终话</span></div>
+                        <p class="title">黑色五叶草~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/11343/" title="iN LOVE♪~,iN LOVE♪~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/inlove/3c809820-800e-11eb-a9cf-00163e0ca5bd.jpg" alt="iN LOVE♪~,iN LOVE♪~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/inlove/3c809820-800e-11eb-a9cf-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第20话</span></div>
+                        <p class="title">iN LOVE♪~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/68711/" title="HALOVER【天狱吻痕】~,HALOVER【天狱吻痕】~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/halovertianyuwenhen/1776320257.jpg.328x422.jpg" alt="HALOVER【天狱吻痕】~,HALOVER【天狱吻痕】~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/halovertianyuwenhen/1776320257.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">HALOVER【天狱吻痕】~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/67981/" title="Loveca迷你故事~,Loveca迷你故事~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovecaminigushi/1772557211.jpg.328x422.jpg" alt="Loveca迷你故事~,Loveca迷你故事~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovecaminigushi/1772557211.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">高坂穗乃果</span></div>
+                        <p class="title">Loveca迷你故事~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52908/" title="LoveLive! flowers* -莲之空女学院学园偶像俱乐部-~,LoveLive! flowers* -莲之空女学院学园偶像俱乐部-~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivelianzhikong/1700222177.jpg.328x422.jpg" alt="LoveLive! flowers* -莲之空女学院学园偶像俱乐部-~,LoveLive! flowers* -莲之空女学院学园偶像俱乐部-~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivelianzhikong/1700222177.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第15话</span></div>
+                        <p class="title">LoveLive! flowers* -莲之空女学院学园偶像俱乐部-~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/68344/" title="Link! Like! Love Live! THIRD FAN BOOK~,Link! Like! Love Live! THIRD FAN BOOK~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/linklikelovelivethirdfanbook/1772987778.jpg.328x422.jpg" alt="Link! Like! Love Live! THIRD FAN BOOK~,Link! Like! Love Live! THIRD FAN BOOK~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/linklikelovelivethirdfanbook/1772987778.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">全一卷</span></div>
+                        <p class="title">Link! Like! Love Live! THIRD FAN BOOK~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/50395/" title="靠神级天赋无限成长,靠神级天赋无限成长漫画">
+                        <div class="thumbnail"><img class="img" src="https://pppic.greenkosovo.com/manwa/cover/c_2e49dab2b5c2244bcb9994a12adc7b13b.jpg" alt="靠神级天赋无限成长,靠神级天赋无限成长漫画" style="background: url('https://pppic.greenkosovo.com/manwa/cover/c_2e49dab2b5c2244bcb9994a12adc7b13b.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第172话</span></div>
+                        <p class="title">靠神级天赋无限成长</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/49606/" title="I Love You炎上~,I Love You炎上~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/iloveyouyanshang/1683570199.jpg.328x422.jpg" alt="I Love You炎上~,I Love You炎上~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/iloveyouyanshang/1683570199.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第04话</span></div>
+                        <p class="title">I Love You炎上~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/67343/" title="Lovely line~,Lovely line~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelyline/1767364650.jpg.328x422.jpg" alt="Lovely line~,Lovely line~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelyline/1767364650.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">Lovely line~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/64289/" title="Ready Shoot\, For Love~,Ready Shoot\, For Love~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/readyshootforlove/1751415766.jpg.328x422.jpg" alt="Ready Shoot\, For Love~,Ready Shoot\, For Love~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/readyshootforlove/1751415766.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第42话</span></div>
+                        <p class="title">Ready Shoot\, For Love~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/65979/" title="你不知道的那句I love you49,你不知道的那句I love you49漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/443812c_242d303d4c43a028f3f3127eb8b0983e0.jpg" alt="你不知道的那句I love you49,你不知道的那句I love you49漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/443812c_242d303d4c43a028f3f3127eb8b0983e0.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">你不知道的那句I love you49</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/65847/" title="你不知道的那句I love you49~,你不知道的那句I love you49~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/nibuzhidenajuiloveyou/1758015118.jpg.328x422.jpg" alt="你不知道的那句I love you49~,你不知道的那句I love you49~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/nibuzhidenajuiloveyou/1758015118.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">暂无章节</span></div>
+                        <p class="title">你不知道的那句I love you49~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/60159/" title="ZERO LOVER~,ZERO LOVER~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/zerolover/1731230248.jpg.328x422.jpg" alt="ZERO LOVER~,ZERO LOVER~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/zerolover/1731230248.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第06话</span></div>
+                        <p class="title">ZERO LOVER~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/63839/" title="Love Live! Days 系列杂志~,Love Live! Days 系列杂志~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivedays/1749148516.jpg.328x422.jpg" alt="Love Live! Days 系列杂志~,Love Live! Days 系列杂志~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivedays/1749148516.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">综合Vol.10</span></div>
+                        <p class="title">Love Live! Days 系列杂志~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/64821/" title="笨拙的I Love you~,笨拙的I Love you~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/benzhuoideiloveyou/1753272795.jpg.328x422.jpg" alt="笨拙的I Love you~,笨拙的I Love you~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/benzhuoideiloveyou/1753272795.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">暂无章节</span></div>
+                        <p class="title">笨拙的I Love you~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/64686/" title="Ready Shoot\, For Love,Ready Shoot\, For Love漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/413342cover_1.jpg" alt="Ready Shoot\, For Love,Ready Shoot\, For Love漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/413342cover_1.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第8话</span></div>
+                        <p class="title">Ready Shoot\, For Love</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/64410/" title="PRAY LOVE,PRAY LOVE漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/417824c_2ac559f9ff382bacdf7238025becc9851.jpg" alt="PRAY LOVE,PRAY LOVE漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/BL/manwa/cover/417824c_2ac559f9ff382bacdf7238025becc9851.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">全一卷</span></div>
+                        <p class="title">PRAY LOVE</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/64321/" title="PRAY LOVE~,PRAY LOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/praylove/1751654268.jpg.328x422.jpg" alt="PRAY LOVE~,PRAY LOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/praylove/1751654268.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">暂无章节</span></div>
+                        <p class="title">PRAY LOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/43372/" title="Bring the Love,Bring the Love漫画">
+                        <div class="thumbnail"><img class="img" src="https://pppic.greenkosovo.com/man8/coverbtl.jpg" alt="Bring the Love,Bring the Love漫画" style="background: url('https://pppic.greenkosovo.com/man8/coverbtl.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第108话</span></div>
+                        <p class="title">Bring the Love</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/63992/" title="Endless Love～初心～~,Endless Love～初心～~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/endlesslovechuxin/1750771071.jpg.328x422.jpg" alt="Endless Love～初心～~,Endless Love～初心～~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/endlesslovechuxin/1750771071.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">Endless Love～初心～~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/63912/" title="bring the love~,bring the love~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/bringthelove/1749778371.webp.328x422.jpg" alt="bring the love~,bring the love~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/bringthelove/1749778371.webp.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">暂无章节</span></div>
+                        <p class="title">bring the love~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/56280/" title="靠神级天赋无限成长~,靠神级天赋无限成长~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/kaoshenjitianfuwuxianchengzhang/1710480734.jpg.328x422.jpg" alt="靠神级天赋无限成长~,靠神级天赋无限成长~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/kaoshenjitianfuwuxianchengzhang/1710480734.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第134话</span></div>
+                        <p class="title">靠神级天赋无限成长~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/8691/" title="保安官艾凡思的谎言~,保安官艾凡思的谎言~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/baoanguanaifansidehuangyan/cover.jpg" alt="保安官艾凡思的谎言~,保安官艾凡思的谎言~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/baoanguanaifansidehuangyan/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第236话</span></div>
+                        <p class="title">保安官艾凡思的谎言~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61154/" title="偶像大师百万现场：Blooming Clover encore~,偶像大师百万现场：Blooming Clover encore~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/bloomingcloverencore/1735623396.jpg.328x422.jpg" alt="偶像大师百万现场：Blooming Clover encore~,偶像大师百万现场：Blooming Clover encore~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/bloomingcloverencore/1735623396.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第10話</span></div>
+                        <p class="title">偶像大师百万现场：Blooming Clover encore~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/14107/" title="THE IDOLM@STER MILLION LIVE! Blooming Clover~,THE IDOLM@STER MILLION LIVE! Blooming Clover~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/theidolmstermillionlivebloomingclover/cover.jpg" alt="THE IDOLM@STER MILLION LIVE! Blooming Clover~,THE IDOLM@STER MILLION LIVE! Blooming Clover~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/theidolmstermillionlivebloomingclover/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第67话</span></div>
+                        <p class="title">THE IDOLM@STER MILLION LIVE! Blooming Clover~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62892/" title="I LOVE HER～我爱她～~,I LOVE HER～我爱她～~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/iloveherwoaita/1744104471.jpg.328x422.jpg" alt="I LOVE HER～我爱她～~,I LOVE HER～我爱她～~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/iloveherwoaita/1744104471.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第04卷</span></div>
+                        <p class="title">I LOVE HER～我爱她～~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62728/" title="BALACLOVER~,BALACLOVER~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/balaclover/1743135064.jpg.328x422.jpg" alt="BALACLOVER~,BALACLOVER~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/balaclover/1743135064.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">BALACLOVER~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/42101/" title="Lovelive!虹咲学园学园偶像同好会 悸动饭盒~,Lovelive!虹咲学园学园偶像同好会 悸动饭盒~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivehongxiaoxueyuanxueyuanouxiangtonghaohuijid/1654188194.jpg.328x422.jpg" alt="Lovelive!虹咲学园学园偶像同好会 悸动饭盒~,Lovelive!虹咲学园学园偶像同好会 悸动饭盒~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivehongxiaoxueyuanxueyuanouxiangtonghaohuijid/1654188194.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第08話</span></div>
+                        <p class="title">Lovelive!虹咲学园学园偶像同好会 悸动饭盒~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/46996/" title="倒错绝顶危情lovers~,倒错绝顶危情lovers~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/daocuojuedingweiqinlovers/1672668435.jpg.328x422.jpg" alt="倒错绝顶危情lovers~,倒错绝顶危情lovers~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/daocuojuedingweiqinlovers/1672668435.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">番外</span></div>
+                        <p class="title">倒错绝顶危情lovers~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62174/" title="少女与战车-lovelove大作战~,少女与战车-lovelove大作战~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shaonvyuzhanchelovelovedazuozhan/1650971830.jpg.328x422.jpg" alt="少女与战车-lovelove大作战~,少女与战车-lovelove大作战~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/shaonvyuzhanchelovelovedazuozhan/1650971830.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">动画化</span></div>
+                        <p class="title">少女与战车-lovelove大作战~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/8900/" title="杀爱~,杀爱~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shaai/cover.jpg" alt="杀爱~,杀爱~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/shaai/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇23 兔女郎俱乐部</span></div>
+                        <p class="title">杀爱~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62150/" title="I Love Need You!!~,I Love Need You!!~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/iloveneedyou/1740753900.jpg.328x422.jpg" alt="I Love Need You!!~,I Love Need You!!~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/iloveneedyou/1740753900.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">I Love Need You!!~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62058/" title="Antilovers · Mind battle~,Antilovers · Mind battle~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/antiloversmindbattle/1739894788.jpg.328x422.jpg" alt="Antilovers · Mind battle~,Antilovers · Mind battle~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/antiloversmindbattle/1739894788.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第01話</span></div>
+                        <p class="title">Antilovers · Mind battle~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62022/" title="I love doll~,I love doll~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/llovedoll/1739561113.jpg.328x422.jpg" alt="I love doll~,I love doll~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/llovedoll/1739561113.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">I love doll~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/62017/" title="ASPHERICAL LOVE~,ASPHERICAL LOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/asphericallove/1739561899.jpg.328x422.jpg" alt="ASPHERICAL LOVE~,ASPHERICAL LOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/asphericallove/1739561899.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">ASPHERICAL LOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61921/" title="公主恋人Eternal Love For My Lady~,公主恋人Eternal Love For My Lady~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gongzhulianrenel/1739126027.jpg.328x422.jpg" alt="公主恋人Eternal Love For My Lady~,公主恋人Eternal Love For My Lady~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/gongzhulianrenel/1739126027.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第07話</span></div>
+                        <p class="title">公主恋人Eternal Love For My Lady~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/60782/" title="-Real Love! -~,-Real Love! -~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/reallove/1733741279.jpg.328x422.jpg" alt="-Real Love! -~,-Real Love! -~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/reallove/1733741279.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第02話</span></div>
+                        <p class="title">-Real Love! -~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/12743/" title="LoveLive~,LoveLive~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelive/cover.jpg" alt="LoveLive~,LoveLive~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelive/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第05卷</span></div>
+                        <p class="title">LoveLive~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61482/" title="TV动画《更衣人偶坠入爱河》原画集~,TV动画《更衣人偶坠入爱河》原画集~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/tvdhgyrozrahyhj/1736876036.jpg.328x422.jpg" alt="TV动画《更衣人偶坠入爱河》原画集~,TV动画《更衣人偶坠入爱河》原画集~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/tvdhgyrozrahyhj/1736876036.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">画集</span></div>
+                        <p class="title">TV动画《更衣人偶坠入爱河》原画集~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61169/" title="INTERNET·LOVE！~,INTERNET·LOVE！~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/internetlove/1735738198.jpg.328x422.jpg" alt="INTERNET·LOVE！~,INTERNET·LOVE！~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/internetlove/1735738198.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">加笔</span></div>
+                        <p class="title">INTERNET·LOVE！~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/61016/" title="(C104) platinum (オリジナル)~,(C104) platinum (オリジナル)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/cyilinsiptatinum/1734696570.jpg.328x422.jpg" alt="(C104) platinum (オリジナル)~,(C104) platinum (オリジナル)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/cyilinsiptatinum/1734696570.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C104) platinum (オリジナル)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/60876/" title="进化系LOVERS~,进化系LOVERS~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/jinhuaxilovers/1734083932.jpg.328x422.jpg" alt="进化系LOVERS~,进化系LOVERS~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/jinhuaxilovers/1734083932.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第03卷</span></div>
+                        <p class="title">进化系LOVERS~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/60192/" title="The reason for love~,The reason for love~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/thereasjfrlvoe/1731058028.jpg.328x422.jpg" alt="The reason for love~,The reason for love~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/thereasjfrlvoe/1731058028.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">The reason for love~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/60014/" title="恋爱FLOPS~,恋爱FLOPS~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lianaiflops/1730653813.jpg.328x422.jpg" alt="恋爱FLOPS~,恋爱FLOPS~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lianaiflops/1730653813.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第03卷</span></div>
+                        <p class="title">恋爱FLOPS~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/59914/" title="ROMANTIC LOVE PUNCH!!~,ROMANTIC LOVE PUNCH!!~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/romanticlovepunch/1729614812.jpg.328x422.jpg" alt="ROMANTIC LOVE PUNCH!!~,ROMANTIC LOVE PUNCH!!~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/romanticlovepunch/1729614812.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">ROMANTIC LOVE PUNCH!!~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/59620/" title="(C104)GATO CLASS LOVE~,(C104)GATO CLASS LOVE~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gatoclasslove/1728466283.jpg.328x422.jpg" alt="(C104)GATO CLASS LOVE~,(C104)GATO CLASS LOVE~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/gatoclasslove/1728466283.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C104)GATO CLASS LOVE~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/59517/" title="(C104) [rurudot (rurudo)] LOVEIT (オリジナル)~,(C104) [rurudot (rurudo)] LOVEIT (オリジナル)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/loveit104/1728128006.jpg.328x422.jpg" alt="(C104) [rurudot (rurudo)] LOVEIT (オリジナル)~,(C104) [rurudot (rurudo)] LOVEIT (オリジナル)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/loveit104/1728128006.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C104) [rurudot (rurudo)] LOVEIT (オリジナル)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/59400/" title="(C104) [Amaki (あまき)] GSI LOVE vol.1 (原神)~,(C104) [Amaki (あまき)] GSI LOVE vol.1 (原神)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gsilovevol1/1727463697.jpg.328x422.jpg" alt="(C104) [Amaki (あまき)] GSI LOVE vol.1 (原神)~,(C104) [Amaki (あまき)] GSI LOVE vol.1 (原神)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/gsilovevol1/1727463697.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C104) [Amaki (あまき)] GSI LOVE vol.1 (原神)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/58319/" title="Stray·Pink·Lovedoll~,Stray·Pink·Lovedoll~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/straypinklovedoll/1720635767.jpg.328x422.jpg" alt="Stray·Pink·Lovedoll~,Stray·Pink·Lovedoll~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/straypinklovedoll/1720635767.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第02話</span></div>
+                        <p class="title">Stray·Pink·Lovedoll~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/14149/" title="LOVE SO LIFE～温馨的爱～~,LOVE SO LIFE～温馨的爱～~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovesolife/cover.jpg" alt="LOVE SO LIFE～温馨的爱～~,LOVE SO LIFE～温馨的爱～~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovesolife/cover.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">番外</span></div>
+                        <p class="title">LOVE SO LIFE～温馨的爱～~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/13603/" title="YURI LOVE SLAVE～放学後的二人世界~,YURI LOVE SLAVE～放学後的二人世界~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/yuriloveslavefangxuehoudeerrenshijie/8f5f45f2-3b74-11eb-a591-00163e0ca5bd.jpg" alt="YURI LOVE SLAVE～放学後的二人世界~,YURI LOVE SLAVE～放学後的二人世界~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/yuriloveslavefangxuehoudeerrenshijie/8f5f45f2-3b74-11eb-a591-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第3卷</span></div>
+                        <p class="title">YURI LOVE SLAVE～放学後的二人世界~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/58328/" title="恋愿成真LoveSick~,恋愿成真LoveSick~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lianyuanchengzhenlovesick/1651020714.jpg.328x422.jpg" alt="恋愿成真LoveSick~,恋愿成真LoveSick~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lianyuanchengzhenlovesick/1651020714.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第10话</span></div>
+                        <p class="title">恋愿成真LoveSick~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/11470/" title="茶堡darkness~,茶堡darkness~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/chabaodarkness/dfe5d8ea-6e8b-11e9-8592-00163e0ca5bd.jpg" alt="茶堡darkness~,茶堡darkness~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/chabaodarkness/dfe5d8ea-6e8b-11e9-8592-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">出包Queens总选举</span></div>
+                        <p class="title">茶堡darkness~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/57132/" title="是爱·死爱~,是爱·死爱~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shiaisiai/1713889321.jpg.328x422.jpg" alt="是爱·死爱~,是爱·死爱~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/shiaisiai/1713889321.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第08话</span></div>
+                        <p class="title">是爱·死爱~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/12310/" title="虹四LoveLive！虹咲学园偶像同好会官方四格漫画~,虹四LoveLive！虹咲学园偶像同好会官方四格漫画~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/hongsillhongxiaoxueyuanouxiangtonghaohuiguanfangsi/cd6f0c3c-12fa-11e9-8826-00163e0ca5bd.jpg" alt="虹四LoveLive！虹咲学园偶像同好会官方四格漫画~,虹四LoveLive！虹咲学园偶像同好会官方四格漫画~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/hongsillhongxiaoxueyuanouxiangtonghaohuiguanfangsi/cd6f0c3c-12fa-11e9-8826-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">台场乐队</span></div>
+                        <p class="title">虹四LoveLive！虹咲学园偶像同好会官方四格漫画~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/42078/" title="步梦和雪菜的又一个故事~,步梦和雪菜的又一个故事~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/bumenghexuecaideyouyigegushi/1654096969.jpg.328x422.jpg" alt="步梦和雪菜的又一个故事~,步梦和雪菜的又一个故事~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/bumenghexuecaideyouyigegushi/1654096969.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">步雪相合伞</span></div>
+                        <p class="title">步梦和雪菜的又一个故事~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/56256/" title="虹四LoveLive！虹咲学园偶像同好会官方四格漫画,虹四LoveLive！虹咲学园偶像同好会官方四格漫画漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/mspic/covers/eb0d50555a42d247a386fc17bc28d9b9.webp" alt="虹四LoveLive！虹咲学园偶像同好会官方四格漫画,虹四LoveLive！虹咲学园偶像同好会官方四格漫画漫画" style="background: url('https://tuer.justpic01pt.com:666/mspic/covers/eb0d50555a42d247a386fc17bc28d9b9.webp') center center / cover no-repeat; opacity: 1;"><span class="chapter">台场乐队</span></div>
+                        <p class="title">虹四LoveLive！虹咲学园偶像同好会官方四格漫画</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/56547/" title="(C103) [小鸟の食事 (ぷぅ)] LOVE BAZOOKA (キラッとプリ☆チャン)~,(C103) [小鸟の食事 (ぷぅ)] LOVE BAZOOKA (キラッとプリ☆チャン)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovebazooka/1711541097.jpg.328x422.jpg" alt="(C103) [小鸟の食事 (ぷぅ)] LOVE BAZOOKA (キラッとプリ☆チャン)~,(C103) [小鸟の食事 (ぷぅ)] LOVE BAZOOKA (キラッとプリ☆チャン)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovebazooka/1711541097.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">畫集</span></div>
+                        <p class="title">(C103) [小鸟の食事 (ぷぅ)] LOVE BAZOOKA (キラッとプリ☆チャン)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/56527/" title="(C103) [cottontail (なのはなこひな)] Love sick ! (バーチャルYouTuber)~,(C103) [cottontail (なのはなこひな)] Love sick ! (バーチャルYouTuber)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovesickc103/1711547771.jpg.328x422.jpg" alt="(C103) [cottontail (なのはなこひな)] Love sick ! (バーチャルYouTuber)~,(C103) [cottontail (なのはなこひな)] Love sick ! (バーチャルYouTuber)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovesickc103/1711547771.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C103) [cottontail (なのはなこひな)] Love sick ! (バーチャルYouTuber)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/15349/" title="LoveR~,LoveR~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lover/4eb5b022-2622-11e9-83c0-00163e0ca5bd.jpg" alt="LoveR~,LoveR~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lover/4eb5b022-2622-11e9-83c0-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第02卷</span></div>
+                        <p class="title">LoveR~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/54293/" title="Cant Help Fall in Love~,Cant Help Fall in Love~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/canthelpfallinlove/1705783716.jpg.328x422.jpg" alt="Cant Help Fall in Love~,Cant Help Fall in Love~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/canthelpfallinlove/1705783716.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第04話</span></div>
+                        <p class="title">Cant Help Fall in Love~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/53804/" title="电车男 从网络出发的LOVE STORY~,电车男 从网络出发的LOVE STORY~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/dianchenancongwangluochufadelovestory/1704743689.jpg.328x422.jpg" alt="电车男 从网络出发的LOVE STORY~,电车男 从网络出发的LOVE STORY~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/dianchenancongwangluochufadelovestory/1704743689.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第03卷</span></div>
+                        <p class="title">电车男 从网络出发的LOVE STORY~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/7523/" title="命运恋人Destiny Lovers~,命运恋人Destiny Lovers~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/mingyunlianrendestinylovers/54806b7e-9d98-11eb-a57a-024352452ce0.jpg" alt="命运恋人Destiny Lovers~,命运恋人Destiny Lovers~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/mingyunlianrendestinylovers/54806b7e-9d98-11eb-a57a-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第159话</span></div>
+                        <p class="title">命运恋人Destiny Lovers~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/53421/" title="(C102)佩洛之爱~,(C102)佩洛之爱~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/peiluozhiai/1703702245.jpg.328x422.jpg" alt="(C102)佩洛之爱~,(C102)佩洛之爱~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/peiluozhiai/1703702245.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C102)佩洛之爱~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/47731/" title="love house~,love house~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovehouse/1675264534.JPG.328x422.jpg" alt="love house~,love house~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovehouse/1675264534.JPG.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第27话</span></div>
+                        <p class="title">love house~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/8734/" title="Lovers High~我配对到了闺蜜的男友~~,Lovers High~我配对到了闺蜜的男友~~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovershighwopeiduidaoleguimidenanyou/3111c226-479b-11eb-9e3f-00163e0ca5bd.jpg" alt="Lovers High~我配对到了闺蜜的男友~~,Lovers High~我配对到了闺蜜的男友~~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovershighwopeiduidaoleguimidenanyou/3111c226-479b-11eb-9e3f-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">番外02</span></div>
+                        <p class="title">Lovers High~我配对到了闺蜜的男友~~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/12995/" title="LoveLive性转本合集~,LoveLive性转本合集~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivexinzhuanbenheji/0c6189a4-fb68-11ea-8bf0-00163e0ca5bd.jpg" alt="LoveLive性转本合集~,LoveLive性转本合集~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovelivexinzhuanbenheji/0c6189a4-fb68-11ea-8bf0-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">μ'sxJoh μ's Anthology(18)</span></div>
+                        <p class="title">LoveLive性转本合集~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52020/" title="光之美少女同人 LOVELY BAD~,光之美少女同人 LOVELY BAD~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/guangzhimeishaonvtongren/1695198187.jpg.328x422.jpg" alt="光之美少女同人 LOVELY BAD~,光之美少女同人 LOVELY BAD~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/guangzhimeishaonvtongren/1695198187.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">光之美少女同人 LOVELY BAD~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52016/" title="(C102) [ふわふわパレット (HIRO)] きせかえLiella! (ラブライブ! スーパースター!!)~,(C102) [ふわふわパレット (HIRO)] きせかえLiella! (ラブライブ! スーパースター!!)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/kisekaeliella/1695200131.jpg.328x422.jpg" alt="(C102) [ふわふわパレット (HIRO)] きせかえLiella! (ラブライブ! スーパースター!!)~,(C102) [ふわふわパレット (HIRO)] きせかえLiella! (ラブライブ! スーパースター!!)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/kisekaeliella/1695200131.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C102) [ふわふわパレット (HIRO)] きせかえLiella! (ラブライブ! スーパースター!!)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/52011/" title="(C102) [irenlovel (iren)] ユニバース (オリジナル)~,(C102) [irenlovel (iren)] ユニバース (オリジナル)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/yunibasu/1695205059.jpg.328x422.jpg" alt="(C102) [irenlovel (iren)] ユニバース (オリジナル)~,(C102) [irenlovel (iren)] ユニバース (オリジナル)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/yunibasu/1695205059.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">畫集</span></div>
+                        <p class="title">(C102) [irenlovel (iren)] ユニバース (オリジナル)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/51838/" title="LOVE教程~,LOVE教程~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lovejc/1694266134.jpg.328x422.jpg" alt="LOVE教程~,LOVE教程~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lovejc/1694266134.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第14卷</span></div>
+                        <p class="title">LOVE教程~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/51837/" title="爱与诚~,爱与诚~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/aiyuc/1651012774.jpg.328x422.jpg" alt="爱与诚~,爱与诚~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/aiyuc/1651012774.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第10卷</span></div>
+                        <p class="title">爱与诚~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/51494/" title="CLOVER三叶草~,CLOVER三叶草~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/cloversanyecao/1692722124.jpg.328x422.jpg" alt="CLOVER三叶草~,CLOVER三叶草~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/cloversanyecao/1692722124.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第4卷</span></div>
+                        <p class="title">CLOVER三叶草~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/51461/" title="(C102) [virophilia (织日ちひろ)] 欲动パラドックス (ラブライブ! 莲ノ空女学院スクールアイドルクラブ)~,(C102) [virophilia (织日ちひろ)] 欲动パラドックス (ラブライブ! 莲ノ空女学院スクールアイドルクラブ)~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/yokudouparadokkusu/1692473389.jpg.328x422.jpg" alt="(C102) [virophilia (织日ちひろ)] 欲动パラドックス (ラブライブ! 莲ノ空女学院スクールアイドルクラブ)~,(C102) [virophilia (织日ちひろ)] 欲动パラドックス (ラブライブ! 莲ノ空女学院スクールアイドルクラブ)~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/yokudouparadokkusu/1692473389.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">短篇</span></div>
+                        <p class="title">(C102) [virophilia (织日ちひろ)] 欲动パラドックス (ラブライブ! 莲ノ空女学院スクールアイドルクラブ)~</p>
+                    </a>
+                </li>
+                                <li class="item comic-item">
+                    <a href="/book/7926/" title="GUNXCLOVER~,GUNXCLOVER~漫画">
+                        <div class="thumbnail"><img class="img" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gunxclover/795e435e-7330-11eb-8fb8-024352452ce0.jpg" alt="GUNXCLOVER~,GUNXCLOVER~漫画" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/gunxclover/795e435e-7330-11eb-8fb8-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;"><span class="chapter">第60话试看</span></div>
+                        <p class="title">GUNXCLOVER~</p>
+                    </a>
+                </li>
+                            </ul>
+        </div>
+    </section>
+</div>
+<script src="/static/system/jquery.min.js?v=1795516241"></script>
+<script src="/static/shipman_m/js/base.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+                <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>漫画搜索-我爱漫画</title>
+
+    <link rel="stylesheet" type="text/css" href="/static/css/reset.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/mstyle.css">
+    
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/index.js"></script>
+<script>
+var _czc = _czc || [];
+(function () {
+	var um = document.createElement("script");
+	um.src = "https://v1.cnzz.com/z.js?id=1281365233&async=1";
+	var s = document.getElementsByTagName("script")[0];
+	s.parentNode.insertBefore(um, s);
+})();
+</script>
+
+
+</head>
+
+<body class="bg-gray" style="padding-top: 0px; zoom: 1;">
+
+<div class="search-top">
+    <a href="javascript:history.back();">
+        <img class="search-top-back" src="/static/images/search-top-back.png">
+    </a>
+    <div class="search-top-input">
+        <input type="text" id="searchtxt" placeholder="请输入漫画名或作者名">
+    </div>
+    <a href="javascript:void(0);" onclick="doSearch();" class="search-top-right">搜索</a>
+</div>
+
+<p class="search-title">热门搜索</p>
+
+<div class="search-label">
+    </div>
+
+<ul class="book-list">
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh3909" title="非凡X战警v1">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="非凡X战警v1">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh3909">
+                <p class="book-list-info-title">非凡X战警v1</p>
+                <p class="book-list-info-desc">非凡X战警v1漫画 ，X-Men自1963开始出版，从老牌的《Uncanny X-Men》，以至后来...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：Marvel,Comics</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh8569" title="LoveLive！Sunshine！！">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LoveLive！Sunshine！！">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh8569">
+                <p class="book-list-info-title">LoveLive！Sunshine！！</p>
+                <p class="book-list-info-desc">LoveLive！Sunshine！！漫画 ，Love Live新企划！ LoveLive!Suns...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：公野樱子,おだまさる</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh10316" title="LoveLive">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LoveLive">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh10316">
+                <p class="book-list-info-title">LoveLive</p>
+                <p class="book-list-info-desc">LoveLive漫画 ，《LOVE LIVE！》讲述了一家位于东京都千代田区的传统学校&ldquo;音之木坂学院...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：鸨田アルミ</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh2366" title="Love is Love">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="Love is Love">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh2366">
+                <p class="book-list-info-title">Love is Love</p>
+                <p class="book-list-info-desc">Love is Love漫画 ，一本DC和IDW联合出版，作者来自世界各地各个领域（图3短漫的编剧是...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：DC,Comics,IDW</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh9953" title="少女与战车-lovelove大作战">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="少女与战车-lovelove大作战">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh9953">
+                <p class="book-list-info-title">少女与战车-lovelove大作战</p>
+                <p class="book-list-info-desc">少女与战车-lovelove大作战漫画 ，GuP新開的漫畫連載，由弐尉マルコ創作&hellip;...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：弐尉マルコ</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh287" title="虹四LoveLive！虹咲学园偶像同好会官方四格漫画">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="虹四LoveLive！虹咲学园偶像同好会官方四格漫画">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh287">
+                <p class="book-list-info-title">虹四LoveLive！虹咲学园偶像同好会官方四格漫画</p>
+                <p class="book-list-info-desc">虹四LoveLive！虹咲学园偶像同好会官方四格漫画漫画 ，2018年12月18日开始连载的Love...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：ミヤコヒト</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh1931" title="lovelive佐久老师作品集">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="lovelive佐久老师作品集">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh1931">
+                <p class="book-list-info-title">lovelive佐久老师作品集</p>
+                <p class="book-list-info-desc">lovelive佐久老师作品集漫画 ，佐久うさこ在pixiv上更新的萌系短漫，大多以lovelive...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：佐久うさこ</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh6565" title="LoveLive! All Stars 电击Online分室四格漫画">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LoveLive! All Stars 电击Online分室四格漫画">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh6565">
+                <p class="book-list-info-title">LoveLive! All Stars 电击Online分室四格漫画</p>
+                <p class="book-list-info-desc">LoveLive! All Stars 电击Online分室四格漫画漫画 ，由「LoveLive! ...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：ミヤコヒト</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh6750" title="LoveLive!Sunshine!!School Idol Diary～千歌&middot;梨子&middot;曜篇～">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LoveLive!Sunshine!!School Idol Diary～千歌&middot;梨子&middot;曜篇～">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh6750">
+                <p class="book-list-info-title">LoveLive!Sunshine!!School Idol Diary～千歌&middot;梨子&middot;曜篇～</p>
+                <p class="book-list-info-desc">LoveLive!Sunshine!!School Idol Diary～千歌&middot;梨子&middot;曜篇～漫画 ，...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：公野樱子,おだまさる</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh7953" title="LoveLive! Sunshine!!花丸的四格漫画">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LoveLive! Sunshine!!花丸的四格漫画">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh7953">
+                <p class="book-list-info-title">LoveLive! Sunshine!!花丸的四格漫画</p>
+                <p class="book-list-info-desc">LoveLive! Sunshine!!花丸的四格漫画漫画 ，LoveLive！Sunshine！！...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：公野樱子,竹之内トシオ</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh6315" title="THE IDOLM@STER MILLION LIVE! Blooming Clover">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="THE IDOLM@STER MILLION LIVE! Blooming Clover">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh6315">
+                <p class="book-list-info-title">THE IDOLM@STER MILLION LIVE! Blooming Clover</p>
+                <p class="book-list-info-desc">THE IDOLM@STER MILLION LIVE! Blooming Clover漫画 ，14...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：稻山觉也</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh1097" title="super lovers">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="super lovers">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh1097">
+                <p class="book-list-info-title">super lovers</p>
+                <p class="book-list-info-desc">super lovers 详细介绍 super lovers漫画 ， 爱操心的长男、超美型双胞胎、野...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：阿部美幸</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh2642" title="love">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="love">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh2642">
+                <p class="book-list-info-title">love</p>
+                <p class="book-list-info-desc">love漫画 ，Magnetic Press出品的love系列漫画...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：magnetic,Press</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh4690" title="Lover's Right">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="Lover's Right">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh4690">
+                <p class="book-list-info-title">Lover's Right</p>
+                <p class="book-list-info-desc">Lover's Right 详细介绍 Lover's Right 漫画 ，用魅魔的能力来捕获爱人...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：オリジナル</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh6671" title="overlord公式设定集">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="overlord公式设定集">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh6671">
+                <p class="book-list-info-title">overlord公式设定集</p>
+                <p class="book-list-info-desc">overlord公式设定集漫画 ，overlord设定集...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：KADOKAWA</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh7198" title="(C95)Cupid lovers">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="(C95)Cupid lovers">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh7198">
+                <p class="book-list-info-title">(C95)Cupid lovers</p>
+                <p class="book-list-info-desc">(C95)Cupid lovers漫画 ，[DOGYEAR, croix crown (Kujou ...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：九条だんぼ,三村ざじゃ</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh8382" title="Overlord不死者之OH！">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="Overlord不死者之OH！">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh8382">
+                <p class="book-list-info-title">Overlord不死者之OH！</p>
+                <p class="book-list-info-desc">Overlord不死者之OH！漫画 ，《OVERLORD》四格番外，主要描写纳萨力克地下大坟墓愉快的...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：じゅうあみ,丸山くがね</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh9869" title="LEGAL LOVE">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LEGAL LOVE">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh9869">
+                <p class="book-list-info-title">LEGAL LOVE</p>
+                <p class="book-list-info-desc">LEGAL LOVE 详细介绍 LEGAL LOVE漫画 ，被起诉婚外情的OL*恋爱否定主义的律师，...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：安竹子(安タケコ)</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh10000" title="LOVE SO LIFE～温馨的爱～">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="LOVE SO LIFE～温馨的爱～">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh10000">
+                <p class="book-list-info-title">LOVE SO LIFE～温馨的爱～</p>
+                <p class="book-list-info-desc">LOVE SO LIFE～温馨的爱～ 详细介绍 LOVE SO LIFE～温馨的爱～漫画 ，因为年幼...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：河内枫</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font active'>已完结</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/book/mh41" title="lovelivesunshineめざし老师作品集">
+                                <img class="book-list-cover-img lazy" data-original="https://img.woimh.com/zwfm.jpg" src="https://img.woimh.com/zwfm.jpg" alt="lovelivesunshineめざし老师作品集">
+                            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/book/mh41">
+                <p class="book-list-info-title">lovelivesunshineめざし老师作品集</p>
+                <p class="book-list-info-desc">lovelivesunshineめざし老师作品集漫画 ，由晓晨汉化组汉化，已经得到老师授权。めざし老...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：めざし</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+    </ul>
+<script>
+    function doSearch() {
+        var keyword = $('#searchtxt').val();
+        location.href = '/search?keyword=' + keyword;
+    }
+</script>
+
+<script src="/static/js/jquery.lazyload.min.js"></script>
+<script>
+    $("img.lazy")
+        .lazyload({
+            event: "lazyload",
+            effect: "fadeIn",
+            effectspeed: 2000
+        })
+        .trigger("lazyload");
+</script>
+
+</body>
+
+</html>

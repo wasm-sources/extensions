@@ -1,0 +1,72 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8764527828239838961
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Artist",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Year of Released",
+   "default": ""
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Canceled",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "On Hold",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Upcoming",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Order By",
+   "values": [
+    "Relevance",
+    "Latest",
+    "A-Z",
+    "Trending",
+    "Most views",
+    "New",
+    "Bookmarks"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796498651407
+}

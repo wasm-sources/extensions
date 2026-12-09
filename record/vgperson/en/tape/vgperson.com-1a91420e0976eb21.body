@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>The Festive Monster's Cheerful Failure - vgperson's Manga Viewer</title>
+		<meta name="description" content="A manga by Manbo-Dead-Behind-the-House-P, translated by vgperson, about monsters starting a band.">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, user-scalable=yes">
+		<style>
+			* { cursor: auto; }
+			a { cursor: pointer; }
+			a img { cursor: pointer; }
+			img.linkimg { cursor: pointer; }
+			
+			body
+			{
+				font-family: Arial;
+				background-color: rgb(6, 6, 8);
+				color: white;
+				text-align: center;
+				font-size: 16px;
+				line-height: 22px;
+			}
+			
+			p, .centerbox, h2
+			{
+				margin-top: 19px;
+				margin-bottom: 19px;
+			}
+			h4
+			{
+				margin-top: 19px;
+				margin-bottom: 0px;
+				font-weight: normal;
+				font-style: italic;
+			}
+			p:first-child, h2:first-child { margin-top: 0; }
+			p:last-child, h2:last-child { margin-bottom: 0; }
+			.nospace { margin-bottom: 0; padding-bottom: 0; }
+			.nospace + p, h4 + p { margin-top: 0; } /* nospace means that whatever's after should also not have that margin above it */
+			
+			.title { font-size: 24px; line-height: 32px; }
+			.complete { color: rgb(221, 221, 221); }
+			
+			button
+			{
+				background: none;
+				border: none;
+				padding: 0px;
+				font-family: inherit;
+				font-size: inherit;
+				font-style: inherit;
+				font-weight: inherit;
+				line-height: inherit;
+			}
+			button[onClick]:not(#pagegoto button)
+			{
+				text-decoration: underline;
+				cursor: pointer;
+			}
+			
+			.selected
+			{
+				color: white;
+				font-weight: bold;
+			}
+			
+			#pageandside
+			{
+				display: flex;
+				justify-content: center;
+				align-items: baseline;
+			}
+			
+			.sidebar
+			{
+				width: 32px;
+				min-height: 100px;
+				cursor: default;
+			}
+			
+			.sidebar.usable
+			{
+				background-color: rgb(51, 51, 51);
+				cursor: pointer;
+			}
+			
+			#leftside { margin-right: 4px; }
+			#rightside { margin-left: 4px; }
+			
+			img
+			{
+				width: auto;
+				height: auto;
+				max-width: 100%;
+				max-height: 100%;
+				user-select: none;
+			}
+			
+			.centerbox p
+			{
+				font-size: 15px;
+				line-height: 20px;
+				display: inline-block;
+				letter-spacing: 3.5px;
+				font-weight: bold;
+			}
+			.centerbox button:not([onClick]) { color: rgb(88, 88, 88); }
+			
+			a:link, a:visited, a:active, button[onClick] { color: white; }
+			a:hover, button[onClick]:hover { text-shadow: 0px 0px 4px white; }
+			
+			#pagegoto { user-select: none; }
+			
+			#pagegoto button
+			{
+				margin-left: 4px;
+				margin-right: 4px;
+			}
+			#pagegoto button[onClick] { cursor: pointer; }
+			
+			.chaptertable
+			{
+				display: flex;
+				justify-content: center;
+				align-items: baseline;
+			}
+			
+			.chaptertable td:first-child:not(:last-child) { padding-right: 16px; }
+			.chaptertable td:nth-child(2)
+			{
+				text-align: left;
+				color: rgb(221, 221, 221);
+			}
+		</style>
+		<script>
+			page = 1;
+			scrollToTop = 1;
+			pageDir = 1;
+			connectToNextChapter = 1;
+			
+			function onLoad()
+			{
+				setSidebarHeight();
+				updateSideBarsVisible();
+			}
+			
+			function nextPage()
+			{
+				
+			}
+			
+			function prevPage()
+			{
+				
+			}
+			
+			function getPageSrc()
+			{
+				
+			}
+			
+			function pageGoto(p, via)
+			{
+				page = p;
+				document.getElementById("page").src = getPageSrc(page);
+				
+				updateSideBarsVisible();
+				
+				updatePageList();
+				if (scrollToTop == 1 || (scrollToTop == 2 && via == "next"))
+					window.scrollTo({ top: 0 });
+			}
+			
+			function updateSideBarsVisible()
+			{
+				nextBar = document.getElementById(pageDir == 1? "rightside" : "leftside");
+				prevBar = document.getElementById(pageDir == 1? "leftside" : "rightside");
+				
+				if (page > 1)
+				{
+					if (!prevBar.classList.contains("usable"))
+						prevBar.classList.add("usable");
+				}
+				else
+				{
+					if (prevBar.classList.contains("usable"))
+						prevBar.classList.remove("usable");
+				}
+				
+				if (connectToNextChapter == 0)
+				{
+					if (page < 0 - 1)
+					{
+						if (!nextBar.classList.contains("usable"))
+							nextBar.classList.add("usable");
+					}
+					else
+					{
+						if (nextBar.classList.contains("usable"))
+							nextBar.classList.remove("usable");
+					}
+				}
+				else
+				{
+					if (!nextBar.classList.contains("usable"))
+						nextBar.classList.add("usable");
+				}
+			}
+			
+			function updatePageList()
+			{
+				newlist = "";
+				for (i = 1; i < 0; i++)
+				{
+					if (newlist != "")
+						newlist += " ";
+					if (i == page)
+						newlist += "<button>" + i + "</button>";
+					else
+						newlist += "<button onClick=\"pageGoto(" + i + ")\">" + i + "</button>";
+				}
+				document.getElementById("pagegoto").innerHTML = newlist;
+			}
+			
+			function setSidebarHeight()
+			{
+				var barHeight = document.getElementById("pageandside").clientHeight * .5;
+				var sidebars = document.getElementsByClassName("sidebar");
+				for (var i = 0; i < sidebars.length; i++)
+					sidebars[i].style.height = barHeight + "px";
+			}
+			
+			window.addEventListener("resize", setSidebarHeight);
+			
+			document.onkeydown = checkKey;
+			function checkKey(e)
+			{
+				e = e || window.event;
+				if (e.keyCode == "39") // Right
+				{
+					if (pageDir == 1)
+						nextPage();
+					else
+						prevPage();
+				}
+				else if (e.keyCode == "37") // Left
+				{
+					if (pageDir == 1)
+						prevPage();
+					else
+						nextPage();
+				}
+			}
+			
+			function resetForm()
+			{
+				document.postform.mangascroll.value = 1;
+				document.postform.mangapagedir.value = 1;
+				document.postform.manganextchap.value = 1;
+			}
+			
+			function toggleScroll(s)
+			{
+				resetForm();
+				document.postform.mangascroll.value = s;
+				document.postform.submit();
+			}
+			
+			function togglePageDir(s)
+			{
+				resetForm();
+				document.postform.mangapagedir.value = s;
+				document.postform.submit();
+			}
+			
+			function toggleNextChap(s)
+			{
+				resetForm();
+				document.postform.manganextchap.value = s;
+				document.postform.submit();
+			}
+		</script>
+		<script src="/analytics.js"></script>
+	</head>
+	<body onLoad="onLoad()">
+		<div class="content">
+			
+			<h2 class="title nospace">The Festive Monster's Cheerful Failure</h2>
+			<p class="complete">(Complete)</p>
+			
+			<p>Written by the brother-sister unit Manbo-Dead-Behind-the-House-P (You Takahashi and Tsukasa Ryuuguu).<br>
+			It tells the story of a human in a class of monsters who's invited to form a band, and all the bizarre days that ensue.<br>
+			The issues were readable on Gangan Online each month, but no longer.</p>
+			
+			<table class="chaptertable">
+				<tr><td><a href="?m=1&c=1">Chapter 1</a></td> <td>The Modern Classmate Nose What's Good</td></tr>
+				<tr><td><a href="?m=1&c=2">Chapter 2</a></td> <td>Release a Dog in a Music Shop, And It Strikes a Pose</td></tr>
+				<tr><td><a href="?m=1&c=3">Chapter 3</a></td> <td>The View From Underground</td></tr>
+				<tr><td><a href="?m=1&c=4">Chapter 4</a></td> <td>Burst, My Puberty-Weakened Heart!</td></tr>
+				<tr><td><a href="?m=1&c=5">Chapter 5</a></td> <td>Sunflower Power! (Literally)</td></tr>
+				<tr><td><a href="?m=1&c=6">Chapter 6</a></td> <td>Outta There Before You're Medium-Rare</td></tr>
+				<tr><td><a href="?m=1&c=7">Chapter 7</a></td> <td>What I Can Do For You</td></tr>
+				<tr><td><a href="?m=1&c=8">Chapter 8</a></td> <td>A Class of Personality, Fun, and Death Over Minor Things</td></tr>
+				<tr><td><a href="?m=1&c=9">Chapter 9</a></td> <td>The Newbie Plays Othello Alone</td></tr>
+				<tr><td><a href="?m=1&c=10">Chapter 10</a></td> <td>He Paid the Cerberus 8000 Yen Afterward</td></tr>
+				<tr><td><a href="?m=1&c=11">Chapter 11</a></td> <td>Speak of Love and Money, I Only Want Peace</td></tr>
+				<tr><td><a href="?m=1&c=12">Chapter 12</a></td> <td>Names and Natures Do Sorta Agree</td></tr>
+				<tr><td><a href="?m=1&c=13">Chapter 13</a></td> <td>Dark Lord Dahrk and the Holy Sword Godsaber</td></tr>
+				<tr><td><a href="?m=1&c=14">Chapter 14</a></td> <td>As If One Creature</td></tr>
+				<tr><td><a href="?m=1&c=15">Chapter 15</a></td> <td>Charge Against False Charges</td></tr>
+				<tr><td><a href="?m=1&c=16">Chapter 16</a></td> <td>Student Council's Roaring Crab Sticks</td></tr>
+				<tr><td><a href="?m=1&c=17">Chapter 17</a></td> <td>Everyone (Except the Most Willing One), Combine Powers!</td></tr>
+				<tr><td><a href="?m=1&c=18">Chapter 18</a></td> <td>Handle Your Money, Composure, and Digestive Tract</td></tr>
+				<tr><td><a href="?m=1&c=19">Chapter 19</a></td> <td>Every Rose Has a Bug On It Or Something</td></tr>
+				<tr><td><a href="?m=1&c=20">Chapter 20</a></td> <td>Don't Wanna Wind Up Somewhere Too Serious</td></tr>
+				<tr><td><a href="?m=1&c=21">Chapter 21</a></td> <td>Try to Compose, End Up Showing Your Butt</td></tr>
+				<tr><td><a href="?m=1&c=22">Chapter 22</a></td> <td>Roaring Tones and Howling Fingers, Battle of the Guitarists</td></tr>
+				<tr><td><a href="?m=1&c=23">Chapter 23</a></td> <td>Not Particularly Testing Any Courage</td></tr>
+				<tr><td><a href="?m=1&c=24">Chapter 24</a></td> <td>Both Bands and Pasta Are Still Tangled When Sold</td></tr>
+				<tr><td><a href="?m=1&c=25">Chapter 25</a></td> <td>A First Adventure</td></tr>
+				<tr><td><a href="?m=1&c=26">Chapter 26</a></td> <td>Tengu in the Treetops</td></tr>
+				<tr><td><a href="?m=1&c=27">Chapter 27</a></td> <td>Love Causes Serious Lightheartedness</td></tr>
+				<tr><td><a href="?m=1&c=28">Chapter 28</a></td> <td>We Won't Stop the Wailing</td></tr>
+				<tr><td><a href="?m=1&c=29">Chapter 29</a></td> <td>There's Someone On the Cosmic Level in Every School</td></tr>
+				<tr><td><a href="?m=1&c=30">Chapter 30</a></td> <td>There's a Lynch-Pin in the Upper Drawer</td></tr>
+				<tr><td><a href="?m=1&c=31">Chapter 31</a></td> <td>The Festival of Dancing Wind 1</td></tr>
+				<tr><td><a href="?m=1&c=32">Chapter 32</a></td> <td>The Festival of Dancing Wind 2</td></tr>
+				<tr><td><a href="?m=1&c=33">Chapter 33</a></td> <td>The Festival of Dancing Wind 3</td></tr>
+				<tr><td><a href="?m=1&c=34">Chapter 34</a></td> <td>The Festival of Dancing Wind 4</td></tr>
+				<tr><td><a href="?m=1&c=35">Chapter 35</a></td> <td>The Festive Monster's Cheerful Failure</td></tr>
+			</table>
+			
+			<p><a href="./mangaviewer.php">Back to Manga List</a></p>
+			
+			<h4>- Viewer Settings -</h4>
+			<p><button class="selected">Always Scroll to Top On Page Turn</button> / <button onClick="toggleScroll(2)">Scroll Only On Next-Page Turn</button> / <button onClick="toggleScroll(0)">Don't Scroll</button><br>
+			<button class="selected">Turn Pages Rightward</button> / <button onClick="togglePageDir(0)">Turn Pages Leftward</button><br>
+			<button class="selected">Go to Next Chapter After Last Page</button> / <button onClick="toggleNextChap(0)">Don't Go to Next Chapter</button></p>
+			
+		</div>
+		
+		<form name="postform" method="post">
+			<input type="hidden" name="mangascroll" value="1">
+			<input type="hidden" name="mangapagedir" value="1">
+			<input type="hidden" name="manganextchap" value="1">
+		</form>
+	</body>
+</html>

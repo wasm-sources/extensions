@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		
+		<meta charset="utf-8">
+	  	<meta name="description" content="Comic Fury is a free, easy-to-use, advertisement free host for your webcomic(s). You can put up your own comics and get a website dedicated to them. " />
+		<meta name="keywords" content="webcomic hosting,webcomic host,webcomic hosts,free webcomic hosts,free webcomic host,free webcomic hosting,comic hosting,free comic hosting,webcomics" />
+        <meta name="robots" content="noai, noimageai">
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+        
+        
+		
+  		<title>#18.5 | Los Cinco Reinos | Comic Fury - Comic Fury Webcomic Hosting</title>
+		<link rel="stylesheet" type="text/css" href="/css/cfcss.min.css?71" />
+  		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer.min.css?4" />
+  		
+            <link rel="stylesheet" type="text/css" href="/css/page/min/darkmode.min.css?43" />
+      		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer-dark.min.css?1" />
+        
+        <script language="javascript" type="text/javascript" src="/scripts/vendor/intersectionobserver-polyfill.min.js"></script>
+        <script language="javascript" type="text/javascript" src="/scripts/misc-polyfills.js"></script>
+        
+            <link rel="alternate" type="application/rss+xml" title="Los Cinco Reinos | Comic Fury" href="/read/loscincoreinos/rss" />
+        
+        <script type="text/javascript" src="/scripts/vendor/es6-promise.min.js"></script>
+        <script type="text/javascript" src="/scripts/vendor/fetch.min.js"></script>
+        <script type="text/javascript" src="/scripts/min/comicfury.min.js?19"></script>
+        <script type="text/javascript" src="/scripts/comicfury-constants.js.php?2"></script>
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <style id="script-only-style">.script-only { display:none !important; }</style>
+        <script type="text/javascript">
+            comicfury.TOKEN = 988181374;
+            comicfury.darkMode = true;
+            comicfury.loggedIn = false;
+            (function() {
+                var style = document.getElementById('script-only-style');
+                style.parentNode.removeChild(style);
+            }).call();
+        </script>
+	</head>
+	<body>
+		
+		<div id="wrapper">
+            <header>
+			    <div id="header">
+    				<div id="bnanner-wrap"><a href="/index.php" id="bnanner"><img src="/images/cftransp2.png" alt="Comic Fury webcomic hosting" class="bnannerimg" /></a></div>
+				    <div id="searchbar">
+					    <form method="get" action="/search.php"><div>
+						    <div id="topsearchwrap">
+                                <input type="hidden" name="vr" value="1" />
+                                <input type="text" name="combinedquery" value="" id="topsearch" placeholder="Search for Webcomics" />
+						        <input type="submit" id="topsearchsubmit" value="" />
+                            </div>
+					    </div></form>
+				    </div>
+                    <nav>
+				        <ul id="menu1">
+                            
+					        <li class="main-button"><a href="/index.php">Main</a></li>
+					        <li>
+                                <a href="/notifications.php">
+					                
+                                    <b>My Updates</b>
+                                </a>
+                            </li>
+					        <li><a href="/forum/index.php"><b>Forum</b></a></li>
+					        <li><a href="/contact.php">Contact us</a></li>
+					        <li><a href="/search.php">Browse</a></li>
+				        </ul>
+                    </nav>
+			    </div>
+			    <div id="menubar">
+                    <nav>
+				        <ul id="menu2">
+					        
+					        <li><a href="/register.php"><b>Register</b></a></li>
+					        <li class="big-menu-only"><a href="/moreinfo.php">More info</a></li>
+					        <li><a href="/login.php">Log in</a></li>
+					        
+				        </ul>
+                    </nav>
+
+				    <nav id="loginbox" class="loginbox loginbox-guest">
+					    
+
+					    
+                            You are not logged in.
+                            <span class="login-register-right">
+                                <a href="/login.php">Log in</a>
+                                <a href="/register.php">Register</a>
+                            </span>
+                        
+				    </nav>
+				    <div class="clear"></div>
+
+			    </div>
+            </header>
+			<div id="content">
+				<div id="infinitescroll-pagecontent">
+
+
+
+
+
+
+<style id="sticky-sidebar-style">
+@media (min-width:1350px) {
+    @supports (position: sticky) {
+        .webcomic-sidebar {
+            position:sticky;
+            margin-left:calc(-230px - 10px); /*the 10px are from #infinitescroll-pagecontent's padding-left*/
+        }
+
+        .webcomic-sidebar {
+            height:100vh;
+        }
+
+        #scroll-content {
+             /*could also float the sidebar instead, but the clears in comments mess with it, and I don't want to float the scroll content*/
+            margin-top:-100vh;
+        }
+
+
+        header {
+            padding-left:0;
+        }
+    }
+}
+</style>
+
+<noscript>
+    <style>
+
+        .final-next-page-link-container {
+            display:block;
+        }
+
+        .webcomic-title-content-inner {
+            display:none;
+        }
+
+        .bottom-nav-wrap, .top-nav-buffer, .top-nav-wrap, .right-sidebar {
+            display:none;
+        }
+        .comic-meta {
+            display:none;
+        }
+
+        .preloaded-chunk div:first-of-type .comic-meta {
+            display:block;
+        }
+        .sidebar-webcomic-meta {
+            justify-content:center;
+        }
+
+        /*TODO media query to make this work on small screens too*/
+        @media (min-width:950px) {
+
+            body, html {
+                background-color:#cdd7e3;
+            }
+
+            .is--comic-content,
+            .is--comic-comments,
+            .final-next-page-link-container,
+            .webcomic-title-content-inner,
+            .webcomic-title-subtext
+            {
+                    background-color: #e8e8e8;
+            }
+
+            
+                body, html {
+                    background-color: #37404c;
+                }
+
+                .is--comic-content,
+                .is--comic-comments,
+                .final-next-page-link-container,
+                .webcomic-title-content-inner,
+                .webcomic-title-subtext
+                {
+                    background-color:#34333b;
+                }
+
+            
+
+            .comic-meta {
+                float:left;
+                display:inline-block;
+                width:220px;
+                padding-top:20px;
+                padding-right: 10px;
+                position:sticky;
+                top:0;
+                left:0;
+            }
+
+            .is--comic-comments .clear {
+                /*this is to fix a firefox bug, where the position sticky will inconsistently increase comment size while scrolling, etc (and then it randomly pops back)*/
+                display:none;
+                clear:none;
+
+            }
+
+            .is--comment-box {
+                min-height:65px; /*because i had to get rid of the clear because of a FF bug with position:sticky, stretching out comments and then randomly unstretching them again*/
+            }
+
+            .is--comment-avatar img,.is--comment-avatar {
+                max-height:50px;
+                max-width:50px;
+                width:auto !important;
+                height:auto !important;
+            }
+
+            .is--comic-comments {
+                max-width:none !important; /*since we want the background to be consistent*/
+
+            }
+
+
+            
+                .is--comic-page,
+                .final-next-page-link-container,
+                .webcomic-title-content-inner,
+                .webcomic-title-subtext
+                {
+                    margin-left:230px;
+                    margin-bottom:0;
+                    max-width:1100px;
+                }
+            
+
+            #scroll-content {
+                background-color: transparent;
+                
+                border-bottom:0;
+                min-height:100vh;
+            }
+
+            .comic-chunk {
+                border-bottom:0;
+            }
+
+            
+            .webcomic-title-content-inner {
+                display:block;
+            }
+
+            header {
+                position:relative;
+                z-index:11112; /*to have the shadow be above the sidebar*/
+            }
+
+            .is--comic-content, .is--comic-comments {
+                padding-left:15px;
+                padding-right:15px;
+            }
+
+            .is--title {
+                font-size:1.2rem;
+            }
+
+            .sidebar-webcomic-meta {
+                justify-content:left;
+            }
+            .preloaded-chunk {
+                margin-top:-25px; /*this is to undo the padding-top on the is--comic-content above for the first comic*/
+            }
+
+        }
+
+        #scroll-content {
+            max-width:1340px;
+        }
+
+        .is--anchor {
+            position:static;
+            top:auto;
+        }
+
+        header {
+            display:block;
+            padding-left:0;
+        }
+
+        #infinitescroll-pagecontent {
+            padding-left:10px;
+            padding-right:10px;
+        }
+
+        
+            #scroll-content {
+                margin-top:0;
+            }
+        
+
+        .is--comic-content {
+            padding-top:30px;
+        }
+
+
+    </style>
+</noscript>
+
+<div style="display:none;">
+    <img src="/images/icons/star-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-green.svg" width=0 height=0 />
+    <img src="/images/icons/savebookmark-green.svg" width=0 height=0 />
+    <img src="/images/icons/first-gray.svg" width=0 height=0 />
+    <img src="/images/icons/last-gray.svg" width=0 height=0 />
+
+    <div id="share-prototype">
+        <div class="share-link">
+            <a href="#" class="facebook-link">
+                <span class="share-logo"><img src="/images/share/facebook.png" height="45"></span>
+                Share on Facebook
+            </a>
+        </div>
+        <div class="share-link">
+            <a href="#" class="twitter-link">
+                <span class="share-logo"><img src="/images/share/twitter.svg" height="45"></span>
+                Share on Twitter
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- SIDEBAR -->
+
+<div class="webcomic-sidebar script-only">
+    <div class="sidebar-top">
+        <div class="sidebar-webcomic-meta">
+            
+                <div class="sidebar-avatar-container"><img src="/comicavatars/260/53452_1015478983.png" class="webcomic-avatar"></div>
+            
+            <div class="sidebar-webcomic-title">
+                <a href="/comicprofile.php?url=loscincoreinos">
+                    Los Cinco Reinos
+                </a>
+            </div>
+            
+        </div>
+
+        
+            <div class="sidebar-labelled-icon centered-sidebar-icon sidebar-subscribe">
+                <a href="/comic.php?action=addsubscription&amp;url=loscincoreinos" class="webcomic-subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                    <span class="webcomic-nav-subscribe-label" data-success-label="Subscribed!" data-active-label="Subscribe">
+                        
+                            Subscribe
+                        
+                        
+                    </span>
+                </a>
+                <a href="/read/loscincoreinos/rss">
+                    <img src="/images/icons/rss-white.svg" title="RSS Feed" height=30>
+                </a>
+            </div>
+        
+
+        <div class="sidebar-comicnav">
+            <div class="sidebar-comicnav-arrows">
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/loscincoreinos/comics/first" class="comic-nav-first-link" title="First Comic">
+                        <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+                    <div class="sidebar-comicnav-icon">
+                        <a href="#" class="comic-nav-prev-link" title="Previous Comic">
+                            <img src="/images/icons/prev-white.svg" class="nav-icon--prev" data-inactive-src="/images/icons/prev-gray.svg" data-active-src="/images/icons/prev-white.svg" height=30>
+                        </a>
+                    </div>
+                
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/loscincoreinos/archive" class="comic-nav-archive-link" title="Archive">
+                        <img src="/images/icons/archive-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+                    <div class="sidebar-comicnav-icon">
+                        <a href="#" class="comic-nav-next-link" title="Next Comic">
+                            <img src="/images/icons/next-gray.svg" class="nav-icon--next" data-inactive-src="/images/icons/next-gray.svg" data-active-src="/images/icons/next-white.svg" height=30>
+                        </a>
+                    </div>
+                
+
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/loscincoreinos/comics/last" class="comic-nav-last-link" title="Last Comic">
+                        <img src="/images/icons/last-gray.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-arrow-note">or use arrow keys</div>
+        </div>
+
+        <div class="sidebar-comic-meta">
+            <div class="comic-nav-page-title" id="sidebar-page-title">#18.5</div>
+            <div class="sidebar-chapter">in <a href="/read/loscincoreinos/archive/chapter/79405" class="comic-chapter-elem">Capítulo #7 Las Pruebas Lupinas</a></div>
+        </div>
+
+
+        
+            <div class="sidebar-labelled-icon centered-sidebar-icon">
+                <a href="#" class="comic-nav-saveplace-link">
+                    <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                    Save Place
+                </a>
+            </div>
+        
+
+    </div>
+    <div class="sidebar-bottom">
+
+        
+            <div class="sidebar-labelled-icon">
+                <a href="https://loscincoreinos.thecomicseries.com/" class="website-view-link" target="_blank" rel="noopener noreferrer">
+                    <img src="/images/icons/web-white.svg" height=30>
+                    Website View
+                </a>
+            </div>
+        
+
+        <div class="sidebar-labelled-icon">
+            <a href="/read/loscincoreinos/loadplace" class="comic-nav-loadplace-link">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+                Load Place
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- RIGHT SIDEBAR  -->
+
+    <div class="right-sidebar">
+
+        <div class="comic-nav-icon">
+            <a href="#" class="webcomic-nav-top" title="Go to Top">
+                <img src="/images/icons/top-white.svg" height=30>
+            </a>
+        </div>
+
+        <div class="comic-nav-icon">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+    </div>
+
+
+
+
+<!-- TOP NAV -->
+
+<div id="top-nav-sentinel"></div>
+<div class="top-nav-buffer script-only">Tap Screen to Show Menus</div>
+<div class="top-nav-wrap script-only">
+    <div class="webcomic-top-nav-bar" id="webcomic-top-nav-bar">
+        <div class="top-nav-cf-link">
+            <a href="/comicprofile.php?url=loscincoreinos" title="Comic Fury">
+                <img src="/images/gator-60-white.png" height=30>
+            </a>
+        </div>
+        <div class="top-nav-icon">
+            <a href="/read/loscincoreinos/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+        <div class="top-nav-title">
+            <div>Los Cinco Reinos</div>
+            <div class="comic-chapter-elem">Capítulo #7 Las Pruebas Lupinas</div>
+        </div>
+        
+            <div class="top-nav-icon">
+                <a href="/comic.php?action=addsubscription&amp;url=loscincoreinos" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+        <div class="top-nav-icon top-nav-icon-more">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- BOTTOM NAV -->
+
+
+<div class="bottom-nav-wrap">
+    <div class="comic-nav-bar script-only" id="comic-nav-bar">
+
+        <div id="bn-more" class="comic-nav-icon comic-nav-unified-only">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-archive" class="comic-nav-icon comic-nav-unified-only">
+            <a href="/read/loscincoreinos/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+
+        
+            <div id="bn-subscribe" class="comic-nav-icon comic-nav-unified-only" >
+                <a href="/comic.php?action=addsubscription&amp;url=loscincoreinos" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer1"></div>
+
+        <div id="bn-first" class="comic-nav-icon">
+            <a href="/read/loscincoreinos/comics/first" class="comic-nav-first-link" title="First Comic">
+                <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-last" class="comic-nav-icon">
+            <a href="/read/loscincoreinos/comics/last" class="comic-nav-last-link" title="Last Comic">
+                <img src="/images/icons/last-white.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-loadplace" class="comic-nav-icon">
+            <a href="/read/loscincoreinos/loadplace" class="comic-nav-loadplace-link" title="Load Place">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+            </a>
+        </div>
+        <div class="comic-nav-page-title " id="bottom-nav-page-title">#18.5</div>
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer2"></div>
+        
+            <div id="bn-saveplace" class="comic-nav-icon">
+                <a href="#" class="comic-nav-saveplace-link" title="Save Place">
+                    <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                </a>
+            </div>
+            <div id="bn-previous" class="comic-nav-icon">
+                <a href="#" class="comic-nav-prev-link" title="Previous Comic">
+                    <img src="/images/icons/prev-white.svg" class="nav-icon--prev" data-inactive-src="/images/icons/prev-gray.svg" data-active-src="/images/icons/prev-white.svg" height=30>
+                </a>
+            </div>
+            <div id="bn-next" class="comic-nav-icon">
+                <a href="#" class="comic-nav-next-link" title="Next Comic">
+                    <img src="/images/icons/next-gray.svg" class="nav-icon--next" data-inactive-src="/images/icons/next-gray.svg" data-active-src="/images/icons/next-white.svg" height=30>
+                </a>
+            </div>
+        
+    </div>
+</div>
+
+
+<!-- MORE MENU -->
+
+<div class="more-menu" id="more-menu">
+
+    
+
+    
+        
+            <div class="more-link">
+                <a href="#" class="more-stay-on-right-click webcomic-nav-share">
+                    <div class="more-icon"><img src="/images/icons/share-white.svg" height=30 class="more-stay-on-right-click"></div>
+                    Share
+                </a>
+            </div>
+        
+
+        <div class="more-link more-small-medium-only">
+            <a href="/read/loscincoreinos/rss" class="more-stay-on-right-click">
+                <div class="more-icon"><img src="/images/icons/rss-white.svg" title="RSS Feed" height=30 class="more-stay-on-right-click"></div>
+                RSS Feed
+            </a>
+        </div>
+    
+
+    
+        <div class="more-link">
+            <a href="#" class="more-stay-on-right-click webcomic-nav-toggle-infinite">
+                <div class="more-icon">
+                    <img
+                        src="/images/icons/infinite-off-white.svg"
+                        data-off-src="/images/icons/infinite-off-white.svg"
+                        data-on-src="/images/icons/infinite-on-white.svg"
+                        title="Toggle Infinite Mode" height=30 class="more-stay-on-right-click nav-icon--toggleinfinite">
+                </div>
+                <span class="webcomic-nav-toggleinfinite-label more-stay-on-right-click" data-off-label="Disable Infinite Mode" data-on-label="Enable Infinite Mode">
+                    Disable Infinite Mode
+                </span>
+            </a>
+        </div>
+    
+
+
+    
+        <div class="more-link more-small-medium-only">
+            <a href="https://loscincoreinos.thecomicseries.com/" class="website-view-link more-stay-on-right-click" target="_blank" rel="noopener noreferrer">
+                <div class="more-icon"><img src="/images/icons/web-white.svg" height=30 class="more-stay-on-right-click"></div>
+                Website View
+            </a>
+        </div>
+    
+
+    <div class="more-link more-small-medium-only">
+        <a href="https://loscincoreinos.thecomicseries.com/"  class="webcomic-nav-top more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/icons/top-white.svg" height=30 class="more-stay-on-right-click"></div>
+            Go to Top
+        </a>
+    </div>
+
+    <div class="more-link more-medium-only">
+        <a href="/comicprofile.php?url=loscincoreinos" title="Comic Fury" class="more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/gator-60-white.png" title="Comic Fury" height=30 class="more-stay-on-right-click"></div> Comic Fury
+        </a>
+    </div>
+</div>
+
+
+<script>
+    var thisWebcomic = {
+        'webcomicid' : 53452,
+        'title' : "Los Cinco Reinos",
+        'url' : "loscincoreinos",
+        'fullUrl' : "https:\/\/loscincoreinos.thecomicseries.com",
+        'subscribed' : false,
+        'bookmark' : false,
+    };
+</script>
+
+<script language="javascript" type="text/javascript" src="/scripts/min/comicfury-webcomic-viewer-basis.min.js?1"></script>
+
+
+
+
+
+<!-- CONTENT START -->
+
+<div id="scroll-content">
+
+    
+
+
+
+    <h2 class="webcomic-title-content-inner">Los Cinco Reinos</h2>
+    <div class="webcomic-title-subtext">Starting from Comic #165: #18.5</div>
+
+    <div class="comic-chunk preloaded-chunk" id="preloaded-chunk">
+        
+    <div>
+        <noscript>
+            <div class="comic-meta">
+
+                <div class="sidebar-webcomic-meta">
+                    
+                        <div class="sidebar-avatar-container"><img src="/comicavatars/260/53452_1015478983.png" class="webcomic-avatar"></div>
+                    
+                    <div class="sidebar-webcomic-title"><a href="/comicprofile.php?url=loscincoreinos">Los Cinco Reinos</a></div>
+                    
+                </div>
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon sidebar-subscribe">
+                    <a href="/comic.php?action=addsubscription&amp;url=loscincoreinos"  class="webcomic-subscribe">
+                        <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                        
+                            Subscribe
+                        
+                        
+                    </a>
+                    <a href="/read/loscincoreinos/rss">
+                        <img src="/images/icons/rss-white.svg" title="RSS Feed" height=30>
+                    </a>
+                </div>
+
+                <div class="sidebar-comicnav">
+                    <div class="sidebar-comicnav-arrows">
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/loscincoreinos/comics/first" class="comic-nav-first-link">
+                                <img class="nav-icon--first"  src="/images/icons/first-white.svg" height=30>
+                            </a>
+                        </div>
+
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/loscincoreinos/comics/2043207" class="comic-nav-prev-link">
+                                <img class="nav-icon--prev"  src="/images/icons/prev-white.svg" height=30>
+                            </a>
+                        </div>
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/loscincoreinos/archive" class="comic-nav-archive-link">
+                                <img src="/images/icons/archive-white.svg" height=30>
+                            </a>
+                        </div>
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="" class="comic-nav-next-link">
+                                <img class="nav-icon--next" src="/images/icons/next-gray.svg"  height=30>
+                            </a>
+                        </div>
+
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/loscincoreinos/comics/last" class="comic-nav-last-link">
+                                <img class="nav-icon--last" src="/images/icons/last-gray.svg"  height=30>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="sidebar-comic-meta">
+                    <div class="comic-nav-page-title" id="sidebar-page-title">#18.5</div>
+                    <div class="sidebar-chapter">in <a href="/read/loscincoreinos/archive/chapter/79405">Capítulo #7 Las Pruebas Lupinas</a></div>
+                </div>
+
+
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="/read/loscincoreinos/saveplace/2043208" class="comic-nav-saveplace-link">
+                        <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                        Save Place
+                    </a>
+                </div>
+
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="https://loscincoreinos.thecomicseries.com/comics/pl/2043208/">
+                        <img src="/images/icons/web-white.svg" height=30>
+                        Website View
+                    </a>
+                </div>
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="/read/loscincoreinos/loadplace" class="comic-nav-loadplace-link">
+                        <img class="nav-icon--loadbookmark" src="/images/icons/loadbookmark-gray.svg"  height=30>
+                        Load Place
+                    </a>
+                </div>
+
+                <div class="sidebar-noscript-seperator"></div>
+
+            </div>
+        </noscript>
+        <div class="is--anchor" id="pl-2043208"></div>
+        <div class="is--comic-page" id="comic-2043208" data-comicid="2043208" data-prev-comicid="2043207" data-next-comicid="-1" data-chapter-id="79405" data-chapter-name="Capítulo #7 Las Pruebas Lupinas" data-website-view-url="https://loscincoreinos.thecomicseries.com/comics/pl/2043208/">
+            <div class="is--comic-content">
+
+                <div class="is--title" style="max-width:800px; min-width:300px;">#18.5</div>
+
+                
+
+                <div class="is--image-segments">
+                    
+                        <div class="is--image-segment" style="max-width:800px;" title=""><div style="position:relative; height:0; padding-top:calc(1200 / 800 * 100%);"><img src="https://img.comicfury.com/comics/331/53452a1712679227b87405f1698578330.png" width="800" height="1200" style="position:absolute; top:0; left:0; max-width:100%; height:auto; width:auto;" loading="lazy" /></div></div>
+                    
+
+                    
+                </div>
+
+            </div>
+            <div class="is--comic-comments" style="max-width:800px; min-width:300px;" id="comic-comments-2043208">
+                
+                    <div class="is--author-notes">
+                        
+
+	                        <div class="is--comment-box" id="comment-3563383">
+
+
+                                
+
+                                <div class="is--comment-box-top">
+                                    <span class="is--comment-box-metadata">
+
+                                        <img src="/images/pen.gif" width="16" height="16" alt="" />
+
+                                        
+                                            <a href="/profile.php?username=NAF" class="is--comment-author">NAF</a>,
+                                        
+                                        
+
+                                        <span class="is--comment-time">9th Apr 2024</span>
+                                    </span>
+
+                                    
+                                </div>
+
+
+                                
+
+                                <div class="is--comment-content">
+                                    Ups<br />
+<br />
+Se debería haber subido con la otra
+                                </div>
+
+
+                                <div class="is--comment-options">
+
+                                </div>
+
+                                <div class="clear"></div>
+
+
+                            </div>
+                        
+                    </div>
+                
+                
+                
+                    <form class="is--inline-comment-form script-only" onsubmit="comicfury.onsiteViewer.commentSubmitHandler(event);" data-comicid="2043208">
+                        <div class="is--comment-form-left">
+                            <textarea name="comment" class="is--comment-textarea-f"></textarea>
+                            <textarea name="message" class="is--comment-textarea-f"></textarea>
+                            <textarea name="avct" placeholder="Leave a Comment!" class="is--comment-textarea"></textarea>
+
+                            
+                        </div>
+
+                        <input type="submit" class="is--comment-button" value="Post Comment!" />
+                    </form>
+                
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+
+
+    </div>
+
+    
+        <div class="is--feed-end">
+    <div class="is--feed-end-notice">
+        You've reached the end of what's uploaded so far!
+        
+            Why not subscribe to be alerted of future updates?
+        
+    </div>
+
+    <div class="is--feed-end-links">
+        
+            <div class="is--feed-end-icon">
+                <a href="/comic.php?action=addsubscription&amp;url=loscincoreinos" class="webcomic-subscribe" onclick="comicfury.onsiteViewer.subscribeHandler(event);">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                    <span class="webcomic-nav-subscribe-label" data-success-label="Subscribed!" data-active-label="Subscribe">
+                        
+                            Subscribe
+                        
+                        
+                    </span>
+                </a>
+            </div>
+        
+
+        <div class="is--feed-end-icon">
+            <a href="/read/loscincoreinos/comics/first" class="comic-nav-first-link">
+                <img src="/images/icons/first-white.svg" height=30>
+                Start reading from the beginning
+            </a>
+        </div>
+
+        
+            
+                <div class="is--feed-end-icon">
+                    <a href="/read/loscincoreinos/chapter/79405">
+                        <img src="/images/icons/prev-chapter-white.svg" height=30>
+                        Go to Start of Chapter
+                    </a>
+                </div>
+            
+        
+
+        <div class="is--feed-end-icon">
+            <a href="/index.php">
+                <img src="/images/gator-60-white.png" height=30>
+                Back to Comic Fury
+            </a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+
+    <div id="scroll-tombstone-top"></div>
+    <div id="between-tombstones"></div>
+    <div id="scroll-tombstone-bottom"></div>
+</div>
+
+<div class="sentinel sentinel-bottom" id="sentinel-bottom"></div>
+
+
+
+<script>
+    var tplData = {
+        'lastComicId' : 2043208,
+        'hasMoreComics' : false,
+        'pageTitle' : "Los Cinco Reinos | Comic Fury",
+        'infiniteModeDisabled' : false,
+        'webRoot' : "\/",
+    };
+</script>
+
+
+<script language="javascript" type="text/javascript" src="/scripts/min/comicfury-webcomic-viewer.min.js?2"></script>
+
+                    <div class="bottom-nav-buffer script-only"></div>
+
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

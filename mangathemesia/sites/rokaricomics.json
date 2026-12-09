@@ -1,0 +1,24 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.rokaricomics",
+    "name": "RokariComics",
+    "lang": "en",
+    "versionCode": 7,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 830150807344972132,
+      "name": "RokariComics",
+      "lang": "en",
+      "baseUrl": "https://rokaricomics.com",
+      "quirks": [
+        "variableSlug",
+        "homepageBrowseSections",
+        "rootQuerySearch",
+        "omitAuthorYearFilters"
+      ],
+      "chapterListSelector": "#chapterlist li:has(div.chbox):has(div.eph-num):has(a[href]):not(:has(.text-gold))"
+    }
+  ]
+}

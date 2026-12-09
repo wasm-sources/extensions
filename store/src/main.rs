@@ -1,0 +1,288 @@
+use std::path::{Path, PathBuf};
+
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
+use ed25519_dalek::{Signer, SigningKey};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+
+const ENGINE: u32 = 1;
+const LIB: &str = "1.6";
+
+type Result<T> = std::result::Result<T, String>;
+
+fn fail(error: impl std::fmt::Display) -> String {
+    error.to_string()
+}
+
+fn read_json(path: &Path) -> Result<Value> {
+    let text =
+        std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    serde_json::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))
+}
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .fold(String::new(), |mut out, byte| {
+            use std::fmt::Write as _;
+            let _ = write!(out, "{byte:02x}");
+            out
+        })
+}
+
+fn warning(code: i64) -> &'static str {
+    match code {
+        1 => "MIXED",
+        2 => "NSFW",
+        _ => "SAFE",
+    }
+}
+
+struct Paths {
+    rust: PathBuf,
+    wasm: PathBuf,
+    out: PathBuf,
+    base_url: String,
+}
+
+fn publish_wasm(paths: &Paths, krate: &str) -> Result<(String, String)> {
+    let bytes = std::fs::read(paths.wasm.join(format!("{krate}.wasm")))
+        .map_err(|error| format!("{krate}.wasm: {error}"))?;
+    let digest = sha256_hex(&bytes);
+    let dir = paths.out.join("wasm");
+    std::fs::create_dir_all(&dir).map_err(fail)?;
+    std::fs::write(dir.join(format!("{digest}.wasm")), bytes).map_err(fail)?;
+    Ok((format!("wasm/{digest}.wasm"), digest))
+}
+
+fn icon_url(paths: &Paths, pkg: &str) -> Result<String> {
+    let mut parts = pkg.rsplit('.');
+    let (Some(dir), Some(lang)) = (parts.next(), parts.next()) else {
+        return Err(format!("bad package name {pkg}"));
+    };
+    let icon = paths
+        .rust
+        .join("../src")
+        .join(lang)
+        .join(dir)
+        .join("res/mipmap-xxxhdpi/ic_launcher.png");
+    let target = paths.out.join("icon");
+    std::fs::create_dir_all(&target).map_err(fail)?;
+    if icon.is_file() {
+        std::fs::copy(&icon, target.join(format!("{pkg}.png"))).map_err(fail)?;
+    }
+    Ok(format!("{}/icon/{pkg}.png", paths.base_url))
+}
+
+fn entry(
+    paths: &Paths,
+    package: &Value,
+    sites: &Value,
+    wasm: &(String, String),
+    descriptor: Option<&Value>,
+) -> Result<Value> {
+    let pkg = package["pkg"].as_str().ok_or("package.pkg missing")?;
+    let code = package["versionCode"]
+        .as_i64()
+        .ok_or("package.versionCode missing")?;
+    let sources: Vec<Value> = sites
+        .as_array()
+        .ok_or("sites missing")?
+        .iter()
+        .map(|site| json!({"id": site["id"], "name": site["name"], "language": site["lang"], "homeUrl": site["baseUrl"]}))
+        .collect();
+    let mut entry = json!({
+        "name": package["name"],
+        "packageName": pkg,
+        "extensionLib": LIB,
+        "versionCode": code,
+        "versionName": format!("{LIB}.{code}"),
+        "contentWarning": warning(package["contentWarning"].as_i64().unwrap_or(0)),
+        "resources": {"apkUrl": "", "iconUrl": icon_url(paths, pkg)?},
+        "sources": sources,
+        "wasm": wasm.0,
+        "sha256": wasm.1,
+        "engine": ENGINE,
+    });
+    if let Some(descriptor) = descriptor {
+        entry["descriptor"] = descriptor.clone();
+    }
+    Ok(entry)
+}
+
+fn crate_entries(paths: &Paths, krate: &Path) -> Result<Vec<Value>> {
+    let name = krate
+        .file_name()
+        .map_or_default(|name| name.to_string_lossy().into_owned());
+    let has_wasm = krate.join("src/wasm.rs").is_file();
+    let standalone = krate.join("extension.json");
+    let sites = krate.join("sites");
+    if !has_wasm || !(standalone.is_file() || sites.is_dir()) {
+        return Ok(Vec::new());
+    }
+    let wasm = publish_wasm(paths, &name)?;
+    if standalone.is_file() {
+        let file = read_json(&standalone)?;
+        return Ok(vec![entry(
+            paths,
+            &file["package"],
+            &file["sources"],
+            &wasm,
+            None,
+        )?]);
+    }
+    let mut files: Vec<PathBuf> = std::fs::read_dir(&sites)
+        .map_err(fail)?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .collect();
+    files.sort();
+    files
+        .iter()
+        .map(|path| {
+            let descriptor = read_json(path)?;
+            entry(
+                paths,
+                &descriptor["package"],
+                &descriptor["sites"],
+                &wasm,
+                Some(&descriptor),
+            )
+        })
+        .collect()
+}
+
+fn signing_key() -> Result<SigningKey> {
+    let seed = std::env::var("STORE_SIGNING_KEY")
+        .map_err(|_| "STORE_SIGNING_KEY is not set (base64 of a 32-byte Ed25519 seed)")?;
+    let bytes: [u8; 32] = STANDARD
+        .decode(seed.trim())
+        .ok()
+        .and_then(|raw| raw.try_into().ok())
+        .ok_or("STORE_SIGNING_KEY is not base64 of 32 bytes")?;
+    Ok(SigningKey::from_bytes(&bytes))
+}
+
+fn build_index(paths: &Paths, key: &SigningKey, sequence: u64) -> Result<Vec<u8>> {
+    let mut crates: Vec<PathBuf> = std::fs::read_dir(&paths.rust)
+        .map_err(fail)?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_dir())
+        .collect();
+    crates.sort();
+    let mut extensions = Vec::new();
+    for krate in crates {
+        extensions.extend(crate_entries(paths, &krate)?);
+    }
+    let index = json!({
+        "name": "Suwayomi Rust extensions",
+        "badgeLabel": "RS",
+        "signingKey": STANDARD.encode(key.verifying_key().as_bytes()),
+        "contact": {"website": paths.base_url},
+        "sequence": sequence,
+        "extensionList": {"extensions": extensions},
+    });
+    let mut bytes = serde_json::to_vec_pretty(&index).map_err(fail)?;
+    bytes.push(b'\n');
+    Ok(bytes)
+}
+
+fn run(args: &[String]) -> Result<usize> {
+    let [wasm, out, base_url] = args else {
+        return Err("usage: store <wasm-dir> <out-dir> <base-url>".to_owned());
+    };
+    let paths = Paths {
+        rust: PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(".."),
+        wasm: PathBuf::from(wasm),
+        out: PathBuf::from(out),
+        base_url: base_url.trim_end_matches('/').to_owned(),
+    };
+    let key = signing_key()?;
+    let sequence = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(fail)?
+        .as_secs();
+    let bytes = build_index(&paths, &key, sequence)?;
+    std::fs::write(paths.out.join("index.json"), &bytes).map_err(fail)?;
+    let signature = STANDARD.encode(key.sign(&bytes).to_bytes());
+    std::fs::write(paths.out.join("index.json.sig"), signature).map_err(fail)?;
+    let index: Value = serde_json::from_slice(&bytes).map_err(fail)?;
+    Ok(index["extensionList"]["extensions"]
+        .as_array()
+        .map_or(0, Vec::len))
+}
+
+fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match run(&args) {
+        Ok(count) => {
+            println!("signed index.json with {count} extensions");
+            std::process::ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use ed25519_dalek::{Signature, Verifier};
+
+    use super::*;
+
+    #[test]
+    fn index_keeps_64_bit_ids_and_verifies() {
+        let out = std::env::temp_dir().join(format!("store-test-{}", std::process::id()));
+        std::fs::create_dir_all(&out).unwrap();
+        let wasm = out.join("in");
+        std::fs::create_dir_all(&wasm).unwrap();
+        std::fs::write(wasm.join("yiimanga.wasm"), b"engine").unwrap();
+        let rust = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+        for krate in std::fs::read_dir(&rust).unwrap().flatten() {
+            let name = krate.file_name().to_string_lossy().into_owned();
+            if name != "yiimanga" && krate.path().join("src/wasm.rs").is_file() {
+                std::fs::write(wasm.join(format!("{name}.wasm")), name).unwrap();
+            }
+        }
+        let paths = Paths {
+            rust,
+            wasm,
+            out: out.clone(),
+            base_url: "https://example.org/store".to_owned(),
+        };
+        let key = SigningKey::from_bytes(&[5; 32]);
+        let bytes = build_index(&paths, &key, 42).unwrap();
+        let signature = Signature::from_bytes(&key.sign(&bytes).to_bytes());
+        key.verifying_key().verify(&bytes, &signature).unwrap();
+        let text = String::from_utf8(bytes).unwrap();
+        assert!(
+            text.contains("562792527363909585"),
+            "manhwaddict id lost precision"
+        );
+        let index: Value = serde_json::from_str(&text).unwrap();
+        let entries = index["extensionList"]["extensions"].as_array().unwrap();
+        let manhwaddict = entries
+            .iter()
+            .find(|e| e["packageName"] == "eu.kanade.tachiyomi.extension.en.manhwaddict")
+            .unwrap();
+        assert_eq!(
+            manhwaddict["descriptor"]["sites"][0]["id"],
+            json!(562_792_527_363_909_585_i64)
+        );
+        assert_eq!(manhwaddict["sha256"], sha256_hex(b"engine"));
+        assert!(
+            out.join(format!("wasm/{}.wasm", sha256_hex(b"engine")))
+                .is_file()
+        );
+        assert!(entries.iter().any(|e| e["packageName"]
+            == "eu.kanade.tachiyomi.extension.en.comix"
+            && e.get("descriptor").is_none()));
+        let mut pkgs: Vec<_> = entries.iter().map(|e| &e["packageName"]).collect();
+        pkgs.sort_by_key(ToString::to_string);
+        pkgs.dedup();
+        assert_eq!(pkgs.len(), entries.len(), "duplicate package");
+        std::fs::remove_dir_all(&out).unwrap();
+    }
+}

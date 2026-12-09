@@ -1,0 +1,184 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1686869715645322994
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Сортировать по",
+   "values": [
+    "Обновлениям",
+    "Лайкам",
+    "Новизне",
+    "Просмотрам",
+    "Алфавиту"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Тип тайтла",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Манга",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манхва",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манхуа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Комикс",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Рукопись",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Статус тайтла",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Онгоинг",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Завершено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Перерыв",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Отменено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Неизвестно",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Заброшено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Анонсировано",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Статус перевода",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Онгоинг",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Завершено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Перерыв",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Отменено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Неизвестно",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Заброшено",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Анонсировано",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Возрастное ограничение",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "3+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "6+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "12+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "16+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "18+",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Год",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "От (Минимум: 1990)",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "До (Максимум: 2100)",
+     "default": ""
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796587864772
+}

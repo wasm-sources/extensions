@@ -1,0 +1,406 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+       <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>访问页面不存在_在线漫画</title>
+    <meta content="原创国漫,日本漫画,港台漫画,韩国漫画,欧美漫画,好漫画,为看漫画的人而生。热门漫画：火影忍者、海贼王1201、死神、一拳超人、古惑仔88、山海逆战等" name="Description" />
+	<meta content="漫画,在线漫画,漫画大全" name="keywords" />
+	<meta content="极速漫画:好漫画,为看漫画的人而生、1kkk.com" name="Author" />
+    <!--[if lt IE 9]>
+            <script src="https://css122us.cdndm5.com/v202609180933/blue/js/html5shiv.min.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/blue/css/style.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/blue/css/userinfo-vendor.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/blue/css/dm5_style.css" />
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/blue/css/account.css" />
+    <link rel="shortcut icon" href="https://css122us.cdndm5.com/v202609180933/blue/images/1kkk.ico" />
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/vendor.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/search.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/login.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/scripts.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/jquery.cookie.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/comics-dm5v3.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/blue/js/comm.js"></script>
+    <script type="text/javascript">
+        var isVip = false;    </script>
+</head>
+<body class="white">
+    <!-- 页面头部 -->
+    <header  class="header container-fluid ">
+        <div class="container">
+            <!-- 左侧logo -->
+            <a href="/">
+                <img class="header-logo" src="https://css122us.cdndm5.com/v202609180933/blue/images/header-logo.png" />
+            </a>
+            <!-- 左侧菜单标题 -->
+            <ul class="header-title">
+                <li><a href="/" >首页</a></li>
+                <li><a href="/manhua-new/" >更新</a></li>
+                <li><a href="/manhua-rank/" >排行</a></li>
+                <li><a href="/manhua-jp/"  >日漫</a></li>
+                <li><a href="/manhua-list/" ><i class="icon icon-cat" style="font-size:19px;vertical-align: sub;"></i></a></li>
+            </ul>
+            <!-- 搜索栏 -->
+            <div class="header-search">
+            </div>
+            <!-- 右侧菜单选项 -->
+            <ul class="header-bar" style="margin-left: 50px;">
+                <li class="vip">
+                    <a href="/vipindex/" >
+                        <div class="header-vip"></div>
+                        <p>VIP</p>
+                    </a>
+                </li>
+                <li class="hover">
+                    <a href="/comichistory/" data-isload="0" onmouseover="getreadhistorys(this)"target="_blank">
+                        <i class="icon icon-clock"></i>
+                        <p>历史</p>
+                    </a>
+                    <div class="hover-list">
+                        <div class="block">
+                            <p class="title">我看过的<a href="javascript:removereads(0);">清除记录</a></p>
+                            <p class="login-title">登录后可同步云端阅读历史<a href="/login/" class="red">点击登录</a></p>
+                            <ul>
+                            </ul>
+                            <a href="/comichistory/" class="bottom">全部历史(0)</a>
+                        </div>
+                        <div class="block">
+                            <img src="https://css122us.cdndm5.com/v202609180933/blue/images/readhistory-empty.png" />
+                        </div>
+                    </div>
+                </li>
+                <li class="hover">
+                    <a href="/bookmarker/" data-isload="0" target="_blank">
+                        <i class="icon icon-fav"></i>
+                        <p>收藏</p>
+                        <span class="red-sign"></span>
+                    </a>
+                </li>
+                <li class="download">
+                    <a href="/download/">
+                        <i class="icon icon-down"></i>
+                        <p>下载APP</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick="$('#lb-win').show();$('body').css('overflow', 'hidden');">
+                        <img src="https://css122us.cdndm5.com/v202609180933/blue/images/top-lb.png" style="width: 18px;" />
+                        <p>礼包</p>
+                    </a>
+                </li>
+            </ul>
+            <!-- 登录头像 -->
+            <div class="header_login hover">
+                <a href="javascript:void(0);" class="js_header_login_btn">
+                <img data-isload="0" class="header-avatar" src="https://css122us.cdndm5.com/blue/images/mrtx.gif" ></a>
+            </div>
+        </div>
+    </header>
+    <div style="position: fixed;height: 100%;width: 100%;left: 0;top: 0;background-color: rgba(0,0,0,0.5);z-index:9999999999;display: none;" id="lb-win">
+        <div class="lb-win-con" style="position:absolute;width: 100%;height: 100%;top: 0;left: 0;">
+            <img src="https://css122us.cdndm5.com/v202609180933/blue/images/1kkk_gift1.png" style="position: absolute;width: 100%;bottom: 0;left: 0;" onerror="$('#lb-win').hide();$('body').css('overflow', 'auto');" />
+            <a href="javascript:void(0);" onclick="$('#lb-win').hide();$('body').css('overflow', 'auto');"><img src="https://css122us.cdndm5.com/v202609180933/blue/images/top-lb-cross-pc.png" style="position: absolute;width: 3%;bottom: 0;right: 8.4%;margin-bottom: 36.2%;" /></a>
+        </div>
+    </div>
+    <script type="text/javascript">
+        function resizeLbWin(w, h){            if(window.innerHeight/window.innerWidth<h/w){                $('.lb-win-con').css('width', w*window.innerHeight/h + 'px');                $('.lb-win-con').css('left', (window.innerWidth-w*window.innerHeight/h)/2 + 'px');            }            else{                $('.lb-win-con').css('width', '100%');                $('.lb-win-con').css('left', '0px');            }        }        resizeLbWin(1440, 600);        $(window).resize(function(){            resizeLbWin(1440, 600);        });    </script>
+    <div class="new-search-banner">
+        <div class="container">
+            <div class="new-search-input-form">
+                <input id="txtKeywords" type="search" placeholder="山海逆战" data-default="山海逆战" value="" autocomplete="off" />
+                <a id="btnSearch" class="new-search-input-form-btn-1" href="/search?title=山海逆战&language=1" target="_search" title="搜索">搜索</a>
+                <a id="btnSoman" class="new-search-input-form-btn-2" href="https://www.hisoman.com/search.html?keyword=山海逆战" target="soman"><img src="https://css122us.cdndm5.com/v202609180933/blue/images/soman.png" class="new-search-btn-logo" title="全网搜" />全网搜</a>
+                <div class="new-search-list" style="display:none;">
+                </div>
+            </div>
+            <p class="new-search-font">搜漫引擎提供全网搜索服务</p>
+        </div>
+    </div>
+<main class="container overflow-Show clearfix">
+    <div class="box404">
+        <img src="https://css122us.cdndm5.com/v202609180933/blue/images/404.png" alt="">
+        <p class="text-center tip-text">
+            很抱歉，您访问的页面穿越了<br>
+            我们这在努力找回...        </p>
+        <p class="">
+            <a class="pull-left" href="/">转到我们的主页</a>
+            <a class="pull-right" href="/help-0/">向我们报告错误</a>
+        </p>
+    </div>
+    <section class="box container pb40 overflow-Show js_update_mh_list">
+        <header class="box-header">
+            <h1><span class='small'>近期用户喜欢的漫画</span></h1>
+        </header>
+        <div class="box-body">
+            <ul class="mh-list col7">
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua33991/"                           style="background-image: url(https://mhfm5us.cdndm5.com/34/33991/20230623092826_180x240_24.jpg)">
+ <span class="tag mh-tag">限时优惠</span>                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua33991/" title="山海逆战">山海逆战</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>完结</span><a href="/ch1022-1419280/" title="山海逆战 第1022回" target="_blank">1419280 山海有盡·聚散有時（下）</a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua432/"                           style="background-image: url(https://mhfm5us.cdndm5.com/1/432/20190719155618_180x240_21.jpeg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua432/" title="海贼王">海贼王</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-5"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>最新</span><a href="/ch1201-1864408/" title="海贼王 第1201话" target="_blank">1864408 试看版</a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua46666/"                           style="background-image: url(https://mhfm3us.cdndm5.com/47/46666/20181207102417_180x240_25.jpg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua46666/" title="转生贤者的异世界生活~取得副职业并成为世界最强">转生贤者的异世界生活~取得副职业并成为世界最强</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>最新</span><a href="/ch102-1856618/" title="转生贤者的异世界生活~取得副职业并成为世界最强 第102话" target="_blank">1856618 试看</a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua64648/"                           style="background-image: url(https://mhfm3us.cdndm5.com/65/64648/20201126095917_180x240_25.jpg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua64648/" title="坂本 DAYS">坂本 DAYS</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>完结</span><a href="/ch284-1861257/" title="坂本 DAYS 第284话" target="_blank">1861257 </a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua41957/"                           style="background-image: url(https://mhfm1us.cdndm5.com/42/41957/20190701151032_180x240_19.jpg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua41957/" title="咒术回战">咒术回战</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>完结</span><a href="/ch271-1564694/" title="咒术回战 第271话" target="_blank">1564694 </a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua63613/"                           style="background-image: url(https://mhfm1us.cdndm5.com/64/63613/20260809113938_180x240_25.jpg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua63613/" title="地狱模式～喜欢速通游戏的玩家在废设定异世界无双">地狱模式～喜欢速通游戏的玩家在废设定异世界无双</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>最新</span><a href="/ch106-1861353/" title="地狱模式～喜欢速通游戏的玩家在废设定异世界无双 第106话" target="_blank">1861353 </a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="mh-item">
+                        <a class="mh-cover" href="/manhua47061/"                           style="background-image: url(https://mhfm6us.cdndm5.com/48/47061/20200628234751_180x240_21.jpg)">
+                        </a>
+                        <div class="mh-item-detali">
+                            <h2 class="title">
+                                <a href="/manhua47061/" title="想要成为影之实力者">想要成为影之实力者</a>
+                            </h2>
+                            <p class="zl">
+                                <span>评分:</span><span class="mh-star-line star-4"></span>
+                            </p>
+                            <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                <span>最新</span><a href="/ch85-1847335/" title="想要成为影之实力者 第85话" target="_blank">1847335 </a>
+                            </p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <footer></footer>
+    </section>
+</main>
+<ul class="index-right-float bottom">
+    <!--<li><a href="javascript:void(0);" class="index-side-code"><img class="index-float-code" src="https://css122us.cdndm5.com/v202609180933/blue/images/manhua_pc_code_1.png"></a></li>-->
+    <li><a href="javascript:void(0);" class="index-side-code" onclick="$('.index-float-code').removeClass('show');"><div class="index-float-code show" style="width: 130px;height: auto;"><img src="https://css122us.cdndm5.com/v202609180933/blue/images/manhua_1kkk_code_2.png" style="width: 100%;"><p style="font-size: 12px;margin-top: 5px;color: #989898;">扫码下载APP</p><p style="color: #F73B3B;font-size: 12px;margin-top: 3px;">领取7天VIP(限时)</p></div></a></li>
+    <li><a href="http://i.manben.com" target="_blank">上传<br>漫画</a></li>
+    <li><a href="javascript:slide();" class="index-right-float-top"></a></li>
+</ul>
+<section class="modal-wrap" style="display: none;background-color:rgba(0,0,0,.75)">
+    <div class="modal">
+        <div class="modal-body login-modal" style="width:460px;padding:20px 30px;">
+            <span class="close"><i class="icon icon-close"></i></span>
+            <h1>登录</h1>
+            <div class="account-login-form">
+                <div class="form-wrap">
+                    <p class="tip color-main"></p>
+                    <p><input name="txt_name" type="text" autocomplete="off" value="" placeholder="您的手机号／邮箱／用户名" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p style="margin-bottom:15px;"><input name="txt_password" type="password" autocomplete="off" value="" placeholder="密码" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p class="verify">
+                        <div style="width:400px;padding:0;overflow:hidden;margin-bottom:10px;font-size:14px;display:block;">
+                            <div style="color:#555;height:16px;line-height:16px;margin:0 1px 8px;position:relative">
+                                <label style="font-size:14px;opacity:1;position:absolute;transform:translate(0px, 0px);transition:all 0.25s ease-out 0s;vertical-align:baseline">请点击下方图片，旋转至正确方向</label>
+                                <a class="rotate-refresh" style="background-position: 0% -76px;cursor:pointer;position:absolute;right:0;top:0;color:#1a66b3;text-decoration:none">换一组</a>
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: 0px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -76px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -152px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -228px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                        </div>
+                        <input type="hidden" name="txt_code"  />
+                    </p>
+                    <p style="font-size:12px;color:#2e2d2d;margin-top:15px;">登录即代表您同意<a href="/serviceprotocol/" target="_blank" style="color:#2c58ff;">用户协议</a>和<a href="/yhxz-ysxy/" target="_blank" style="color:#2c58ff;">隐私政策</a></p>
+                    <p>
+                        <button id="btnLogin" class="button">立即登录</button>
+                    </p>
+                    <p class="options">
+                        <label><input name="remember" type="checkbox" value="1">自动登录</label>
+                        <span class="find-pwd"><a href="/back/">忘记密码？</a></span>
+                        <span class="tabs-link pull-right"><a class="" href="/register/" target="_blank">去注册</a></span>
+                    </p>
+                </div>
+                <dl class="three" style="display:none">
+                    <dt>其他账号登录</dt>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-facebook.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-vk.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-ok.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-instagram.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-twitter.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/blue/images/account-icon-rss.png" alt=""></span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer container-fluid">
+    <section class="container">
+        <div class="footer-left">
+            <p class="footer-logo">
+                <a href="/">
+                    <img src="https://css122us.cdndm5.com/v202609180933/blue/images/logo-big.png" alt="">
+                </a>
+            </p>
+            <p class="link">
+                <span><a href="/about/" target="_blank">关于我们</a></span>
+                <span><a href="/help/" target="_blank">建议与投诉</a></span>
+                <span><a href="/mianze/" target="_blank">版权声明</a></span>
+            </p>
+            <p>
+                Copyright (C) 2010-2022 www.1kkk.com 极速漫画  All rights reserved            </p>
+            <p>
+            </p>
+        </div>
+        <div class="footer-rigth">
+            <ul class="qrcode-list">
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/blue/images/down-qrcode-2.png" alt="">
+                    <span>手机APP</span>
+                </li>
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/blue/images/weibo.png" alt="">
+                    <span>新浪微博</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+</footer>
+<div class="alertTop_1" style="display: none;"><p id="alertTop_1"></p></div>
+<div style="display:none">
+    <!--1kkk-->
+<script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src =('https:' == document.location.protocol ? 'https://' : 'http://') + "w.cnzz.com/c.php?id=30046992";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();//1277928721
+    </script><script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "//hm.baidu.com/hm.js?6af026a39d2db2af4afc3c7ab99931bd";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QW5EWMYDB8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QW5EWMYDB8');
+</script><script type="text/javascript"> 
+(function () {
+    var ga = document.createElement('script');
+    ga.type = 'text/javascript';
+    ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://')+"w.cnzz.com/c.php?id=1278515270";
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+    })();//1277928813
+        </script><script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "//hm.baidu.com/hm.js?38d52992016a5d6805574bb33ba7718b";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script><script type="text/javascript">
+var doubtfuluid=0;
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src ='https://css122us.cdndm5.com/v202609180933/blue/js/u-fp.min.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script></div>
+<script src="https://css122us.cdndm5.com/v202609180933/blue/js/mangatip.js"></script>
+</body>
+</html>

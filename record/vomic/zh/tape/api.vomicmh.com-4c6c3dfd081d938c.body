@@ -1,0 +1,316 @@
+{
+    "message": "SQLSTATE[22007]: Invalid datetime format: 1292 Truncated incorrect INTEGER value: '/zzzz-missing' (SQL: update `pics_cartoon` set `view_num` = `view_num` + 1, `pics_cartoon`.`updated_at` = 2026-12-07 10:19:16 where `id` = /zzzz-missing)",
+    "exception": "Illuminate\\Database\\QueryException",
+    "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+    "line": 760,
+    "trace": [
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+            "line": 720,
+            "function": "runQueryCallback",
+            "class": "Illuminate\\Database\\Connection",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+            "line": 558,
+            "function": "run",
+            "class": "Illuminate\\Database\\Connection",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
+            "line": 510,
+            "function": "affectingStatement",
+            "class": "Illuminate\\Database\\Connection",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php",
+            "line": 3356,
+            "function": "update",
+            "class": "Illuminate\\Database\\Connection",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php",
+            "line": 3487,
+            "function": "update",
+            "class": "Illuminate\\Database\\Query\\Builder",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php",
+            "line": 3463,
+            "function": "incrementEach",
+            "class": "Illuminate\\Database\\Query\\Builder",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php",
+            "line": 1076,
+            "function": "increment",
+            "class": "Illuminate\\Database\\Query\\Builder",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/app/Http/Controllers/Pics/Client/CartoonController.php",
+            "line": 919,
+            "function": "increment",
+            "class": "Illuminate\\Database\\Eloquent\\Builder",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Controller.php",
+            "line": 54,
+            "function": "getCartoonInfoV1",
+            "class": "App\\Http\\Controllers\\Pics\\Client\\CartoonController",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
+            "line": 43,
+            "function": "callAction",
+            "class": "Illuminate\\Routing\\Controller",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Tracing/Routing/TracingControllerDispatcherTracing.php",
+            "line": 21,
+            "function": "dispatch",
+            "class": "Illuminate\\Routing\\ControllerDispatcher",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Tracing/Routing/TracingRoutingDispatcher.php",
+            "line": 18,
+            "function": "Sentry\\Laravel\\Tracing\\Routing\\{closure}",
+            "class": "Sentry\\Laravel\\Tracing\\Routing\\TracingControllerDispatcherTracing",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Tracing/Routing/TracingControllerDispatcherTracing.php",
+            "line": 20,
+            "function": "wrapRouteDispatch",
+            "class": "Sentry\\Laravel\\Tracing\\Routing\\TracingRoutingDispatcher",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
+            "line": 259,
+            "function": "dispatch",
+            "class": "Sentry\\Laravel\\Tracing\\Routing\\TracingControllerDispatcherTracing",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
+            "line": 205,
+            "function": "runController",
+            "class": "Illuminate\\Routing\\Route",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 798,
+            "function": "run",
+            "class": "Illuminate\\Routing\\Route",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 141,
+            "function": "Illuminate\\Routing\\{closure}",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/app/Http/Middleware/PicsSign.php",
+            "line": 34,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\PicsSign",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 116,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 797,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 776,
+            "function": "runRouteWithinStack",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 740,
+            "function": "runRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 729,
+            "function": "dispatchToRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 190,
+            "function": "dispatch",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 141,
+            "function": "Illuminate\\Foundation\\Http\\{closure}",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Http/FlushEventsMiddleware.php",
+            "line": 13,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Sentry\\Laravel\\Http\\FlushEventsMiddleware",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Http/SetRequestIpMiddleware.php",
+            "line": 45,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Sentry\\Laravel\\Http\\SetRequestIpMiddleware",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Http/SetRequestMiddleware.php",
+            "line": 31,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Sentry\\Laravel\\Http\\SetRequestMiddleware",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ValidatePostSize.php",
+            "line": 27,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\ValidatePostSize",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+            "line": 86,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+            "line": 39,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/sentry/sentry-laravel/src/Sentry/Laravel/Tracing/Middleware.php",
+            "line": 79,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "Sentry\\Laravel\\Tracing\\Middleware",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 116,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 165,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 134,
+            "function": "sendRequestThroughRouter",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/public/index.php",
+            "line": 54,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        }
+    ]
+}

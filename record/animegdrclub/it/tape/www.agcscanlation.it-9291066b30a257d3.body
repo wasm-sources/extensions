@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" href="../favicon.ico" />
+<link href="../fonts.css" rel="stylesheet"> 
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Absolute Duo - 22</title>
+<link href="stile2.css" rel="stylesheet" type="text/css">
+
+<script src="js/jquery-2.1.4.min.js"></script>
+<script src="js/jquery-doubleTap.js"></script>
+
+<script>
+
+jQuery(document).ready(function() { 
+
+alert("Da oggi aprendo il menù potrai cambiare tipo di paginazione in lista!");
+
+$("div").bind('dragstart', function(event) {event.preventDefault(); });
+widthw = $(window).width();
+heightw = $(window).height();
+maxwidth = widthw - 4;
+maxheight = heightw - 133;
+jQuery('.corrente').css('max-width', maxwidth);
+jQuery('.corrente').css('max-height', maxheight);
+
+//prendo il numero della pagina e del capitolo per creare i link
+numpag = jQuery('.numpag').text();
+numcap = jQuery('.numcap').text();
+maxpag = jQuery('.maxpag').text();
+nomemanga = jQuery('#nomemanga').attr('class');
+nomemangacompleto = jQuery('#nomemanga').text().replace(' ', '_ ' );
+parseInt(numpag);
+parseInt(numcap);
+
+if (numpag == 1) 
+$(".indietro").css('visibility', "hidden" );
+if (numpag >= maxpag)
+$(".avanti").css('visibility', "hidden" );
+
+
+//parliamo di resize (dispositivi mobili)
+//doppio tap per avanzare
+$(".indi").doubleTap(function() { 
+if( numpag > 1 ) {
+
+        $( ".indietro" ).trigger( "click" );
+		return false; }
+} );
+
+$(".avan").doubleTap(function() { 
+if( numpag < maxpag ) {
+
+        $( ".avanti" ).trigger( "click" );
+		return false; }
+if( numpag == maxpag ) {
+
+        $( ".avanticap" )[0].click();
+		return false; }
+});
+
+//mandiamo avanti ed indietro le pagine
+
+jQuery('.avanti').click(function() {
+	
+	widthimg = $('.corrente').width();
+
+	
+//alzare la pagina
+if ( jQuery(".corrente").css('height') != '700px' ) {$('html, body').animate({scrollTop: $('body').offset().top}, 400); };
+
+	numpag++;
+	if (numpag == 1) 
+	$(".indietro").css('visibility', "hidden" );
+	else $(".indietro").css('visibility', "visible" );
+	if (numpag >= maxpag)
+	$(".avanti").css('visibility', "hidden" );
+	else $(".avanti").css('visibility', "visible" );
+                    $(".corrente").attr("src", '../' + nomemanga + '/cap.' + numcap + '/' + numpag + '.jpg');
+
+$( ".numpag" ).text(numpag);
+$('[name=pagine]').val( '' );
+				});
+
+jQuery('.indietro').click(function() {
+
+//alzare la pagina
+if ( jQuery(".corrente").css('height') > '700px' ) { $('html, body').animate({scrollTop: $('body').offset().top}, 400); };
+
+	numpag = numpag - 1
+	if (numpag == 1) 
+	$(".indietro").css('visibility', "hidden" );
+	else $(".indietro").css('visibility', "visible" );;
+	if (numpag >= maxpag)
+	$(".avanti").css('visibility', "hidden" );
+	else $(".avanti").css('visibility', "visible" );;
+                    	$(".corrente").attr("src", '../' + nomemanga + '/cap.' + numcap + '/' + numpag + '.jpg'); 
+						$( ".numpag" ).text(numpag);
+				});
+				
+$( ".corrente" ).load(function() {
+$('[name=pagine]').val( '' );
+});
+
+//tastini
+$(document).keydown(function(e) {
+    if(e.which == 39 && numpag < maxpag ) {
+		e.preventDefault(); // prevent the default action (scroll / move caret)
+        $( ".avanti" ).trigger( "click" );
+		return false;
+    }
+if( e.which == 39 && numpag == maxpag ) {
+e.preventDefault(); // prevent the default action (scroll / move caret)
+        $( ".avanticap" )[0].click();
+		return false; }
+});
+
+$(document).keydown(function(e) {
+    if(e.which == 37 && numpag >1) {
+		e.preventDefault(); // prevent the default action (scroll / move caret)
+        $( ".indietro" ).trigger( "click" );
+		return false;
+    }
+});
+
+// Capitoli
+jQuery('#capitoli').change(function() {
+	$numero = $( "#capitoli" ).val();
+	var url = "http://www.agcscanlation.it/mob/reader.php?nome=" + nomemanga + "&numcap=" + $numero + "&nomecompleto=" + nomemangacompleto;    
+	$(location).attr('href',url);
+	});
+
+});
+</script>
+
+<!- mobile menu -->
+
+<script type="text/javascript">
+   jQuery(function(){
+                     jQuery('.navbar-toogle').click(function(){
+                                                               jQuery('nav.main-menu').slideToggle();
+                                                              })
+   });
+</script>
+</head>
+
+<body>
+<header>
+<div class="header-container">
+      <img src="imgs/menu.png" class="navbar-toogle" />
+      <div class="downloadmob">
+<form class="form" action="http://www.agcscanlation.it/reader.php?nome=absolute&numcap=22&nomecompleto=Absolute Duo" method="post" >
+         <input type="hidden" name="download" value="download">
+      <input class="invia2down" type="submit" value=""><div class="titolo">
+<span class="absolute" id="nomemanga" >Absolute Duo</span> cap.<span class="numcap">22</span> - pag. <span class="numpag">1</span>/<span class="maxpag">35</span></div>
+</form>
+      </div>
+   </div>
+   <nav class="main-menu">
+      <ul class="menu">
+  	<li><a href="readerr.php?nome=absolute&numcap=22&nomecompleto=Absolute Duo" >Vai alla versione Lista</a></li>
+  	<li><a href="../reader.php?nome=absolute&numcap=22&nomecompleto=Absolute Duo&mobile=off" >Torna alla versione Desktop</a></li>
+  	<li><a href="../index.php">Home</a></li>
+  	<li><a href="../serie.php">Serie</a></li>
+  	<li><a href="../newsletter.php">Newsletter</a></li>
+  	<li class="staff"><a href="https://animegdrclub.forumfree.it/?t=79036614">Cercasi Staff!</a></li>
+  	<li><a href="http://animegdrclub.forumfree.it/">Forum</a></li>
+  	<li><a href="../dona.php">Dona</a></li>
+      </ul>
+   </nav>
+</header>
+<div class="container">
+<div class="doppioclick indi"></div>
+<div class="doppioclick avan"></div>
+    <img class="corrente" src="../absolute/cap.22/1.jpg" />
+
+</div>
+<div class="prefooter">
+<div class="formo">
+<form class="form" action="http://www.agcscanlation.it/reader.php?nome=absolute&numcap=22&nomecompleto=Absolute Duo" method="post" >
+	<select name="capitoli" id="capitoli" >
+		<option value="0">Seleziona un altro capitolo</option>
+<option value=0 >Capitolo 0</option><option value=1 >Capitolo 1</option><option value=2 >Capitolo 2</option><option value=3 >Capitolo 3</option><option value=4 >Capitolo 4</option><option value=5 >Capitolo 5</option><option value=6 >Capitolo 6</option><option value=7 >Capitolo 7</option><option value=8 >Capitolo 8</option><option value=9 >Capitolo 9</option><option value=10 >Capitolo 10</option><option value=11 >Capitolo 11</option><option value=12 >Capitolo 12</option><option value=13 >Capitolo 13</option><option value=14 >Capitolo 14</option><option value=15 >Capitolo 15</option><option value=16 >Capitolo 16</option><option value=17 >Capitolo 17</option><option value=18 >Capitolo 18</option><option value=19 >Capitolo 19</option><option value=20 >Capitolo 20</option><option value=21 >Capitolo 21</option><option value=22 >Capitolo 22</option>      </select>
+    </form>
+</div>
+<div class="frecce">
+<a class='indietrocap' href='http://www.agcscanlation.it/mob/reader.php?nome=absolute&numcap=21&nomecompleto=Absolute Duo'></a>     	<div class="indietro"></div>
+        	<div class="avanti"></div>
+<div class='placeholdercapavanti'></div> 
+    </div>
+</div>
+<footer>
+Leggi il nostro <a href="disclaimer.php">Disclaimer</a>
+</footer>
+</body>
+</html>

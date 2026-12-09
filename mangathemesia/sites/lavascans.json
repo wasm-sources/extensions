@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ar.lavascans",
+    "name": "Lava Scans",
+    "lang": "ar",
+    "versionCode": 3,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 3209001028102012989,
+      "name": "Lava Scans",
+      "lang": "ar",
+      "baseUrl": "https://lavascans.com",
+      "datePattern": "yyyy/MM/dd",
+      "seriesDetailsSelector": "div.lh-container",
+      "seriesTitleSelector": ".lh-title",
+      "seriesDescriptionSelector": "#manga-story",
+      "seriesGenreSelector": ".lh-genres a",
+      "seriesStatusSelector": ".status-badge-lux",
+      "seriesThumbnailSelector": ".lh-poster img",
+      "searchMangaSelector": ".listupd .manga-card-v",
+      "chapterListSelector": "#chapters-list-container .ch-item",
+      "quirks": [
+        "titleFromCard",
+        "lavaChapterFields",
+        "lavaPaidChapters",
+        "variableSlug"
+      ]
+    }
+  ]
+}

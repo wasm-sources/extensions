@@ -1,0 +1,1813 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+       <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>漫画大全_漫画_动漫屋</title>
+    <meta content="火影忍者,海贼王,死神,一拳超人,古惑仔,山海逆战等众多精品日本漫画,原创国漫,港台漫画,韩国漫画,欧美漫画,好漫画,为看漫画的人而生。" name="Description" />
+	<meta content="漫画,漫画大全,在线漫画" name="keywords" />
+	<meta content="动漫屋:好漫画,为看漫画的人而生、dm5.com" name="Author" />
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/style.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/userinfo-vendor.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/dm5_style.css" />
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/account.css" />
+    <link rel="shortcut icon" href="https://css122us.cdndm5.com/v202609180933/dm5/images/dm5.ico" />
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/vendor.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/search.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/login.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/scripts.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/jquery.cookie.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/comics-dm5v3.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/comm.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/newyb.js"></script>
+    <script type="text/javascript" src="https://css122us.cdndm5.com/v202609180933/dm5/js/ad-common.min.js"></script>
+    <script type="text/javascript">
+        var isVip = false;        var isSupportPhoneRegister = false;    </script>
+</head>
+<body class="white">
+    <!-- 页面头部 -->
+    <header  class="header container-fluid ">
+        <div class="container">
+            <!-- 左侧logo -->
+            <a href="/">
+                <img class="header-logo" src="https://css122us.cdndm5.com/v202609180933/dm5/images/header-logo.png" />
+            </a>
+            <!-- 左侧菜单标题 -->
+            <ul class="header-title">
+                <li><a href="/" >首页</a></li>
+                <li><a href="/manhua-new/" >更新</a></li>
+                <li><a href="/manhua-rank/" >排行</a></li>
+                <li><a href="/manhua-jp/"  >日漫</a></li>
+                <li><a href="/manhua-list/" class="active"><i class="icon icon-cat" style="font-size:19px;vertical-align: sub;"></i></a></li>
+            </ul>
+            <!-- 搜索栏 -->
+            <div class="header-search">
+                <!--<input id="txtKeywords" type="text" placeholder="山海逆战" data-default="山海逆战" >
+                <div class="header-search-list" style="display: none">
+                </div>
+                <a id="btnSearch" href="javascript:newsearch();">搜索</a>-->
+            </div>
+            <!-- 右侧菜单选项 -->
+            <ul class="header-bar" style="margin-left: 50px;">
+                <li class="vip">
+                    <a href="/vipindex/" >
+                        <div class="header-vip"></div>
+                        <p>VIP</p>
+                    </a>
+                </li>
+                <li class="hover">
+                    <a href="/comichistory/" data-isload="0" onmouseover="getreadhistorys(this)"target="_blank">
+                        <i class="icon icon-clock"></i>
+                        <p>历史</p>
+                    </a>
+                    <div class="hover-list">
+                        <div class="block">
+                            <p class="title">我看过的<a href="javascript:removereads(0);">清除记录</a></p>
+                            <p class="login-title">登录后可同步云端阅读历史<a href="/login/" class="red">点击登录</a></p>
+                            <ul>
+                            </ul>
+                            <a href="/comichistory/" class="bottom">全部历史(0)</a>
+                        </div>
+                        <div class="block">
+                            <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/readhistory-empty.png" />
+                        </div>
+                    </div>
+                </li>
+                <li class="hover">
+                    <a href="/bookmarker/" data-isload="0" target="_blank">
+                        <i class="icon icon-fav"></i>
+                        <p>收藏</p>
+                        <span class="red-sign"></span>
+                    </a>
+                </li>
+                <li class="download">
+                    <a href="/download/">
+                        <i class="icon icon-down"></i>
+                        <p>下载APP</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick="$('#lb-win').show().trigger('show:change');$('body').css('overflow', 'hidden');">
+                        <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/top-lb.png" style="width: 18px;" />
+                        <p>礼包</p>
+                    </a>
+                </li>
+            </ul>
+            <!-- 登录头像 -->
+            <div class="header_login hover">
+                <a href="javascript:void(0);" class="js_header_login_btn">
+                <img data-isload="0" class="header-avatar" src="https://css122us.cdndm5.com/dm5/images/mrtx.gif" ></a>
+            </div>
+        </div>
+    </header>
+    <div style="position: fixed;height: 100%;width: 100%;left: 0;top: 0;background-color: rgba(0,0,0,0.5);z-index:9999999999;display: none;" id="lb-win">
+        <div class="lb-win-con" style="position:absolute;width: 100%;height: 100%;top: 0;left: 0;">
+            <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/dm5_gift.png" style="position: absolute;width: 100%;bottom: 0;left: 0;" onerror="$('#lb-win').hide();$('body').css('overflow', 'auto');" />
+            <a href="javascript:void(0);" onclick="$('#lb-win').hide();$('body').css('overflow', 'auto');"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/top-lb-cross-pc.png" style="position: absolute;width: 3%;bottom: 0;right: 8.4%;margin-bottom: 36.2%;" /></a>
+        </div>
+    </div>
+    <script type="text/javascript">
+        function resizeLbWin(w, h){            if(window.innerHeight/window.innerWidth<h/w){                $('.lb-win-con').css('width', w*window.innerHeight/h + 'px');                $('.lb-win-con').css('left', (window.innerWidth-w*window.innerHeight/h)/2 + 'px');            }            else{                $('.lb-win-con').css('width', '100%');                $('.lb-win-con').css('left', '0px');            }        }        resizeLbWin(1440, 600);        $(window).resize(function(){            resizeLbWin(1440, 600);        });    </script>
+    <div class="new-search-banner">
+        <div class="container">
+            <div class="new-search-input-form">
+                <input id="txtKeywords" type="search" placeholder="山海逆战" data-default="山海逆战" value="" autocomplete="off" />
+                <a id="btnSearch" class="new-search-input-form-btn-1" href="/search?title=山海逆战&language=1" target="_search" title="搜索">搜索</a>
+                <a id="btnSoman" class="new-search-input-form-btn-2" href="https://www.hisoman.com/search.html?keyword=山海逆战" target="soman"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/soman.png" class="new-search-btn-logo" title="全网搜" />全网搜</a>
+                <div class="new-search-list" style="display:none;">
+                </div>
+            </div>
+            <p class="new-search-font">搜漫引擎提供全网搜索服务</p>
+        </div>
+    </div>
+<section class="container-fluid bg-gray">
+    <div class="container">
+        <figure class="cat-filter">
+            <dl id="tags" class="cat-list">
+                <dt>题  材:</dt>
+                <dd><a class="active" href="/manhua-list/" reg-field="cat" ref-val="0">全部</a></dd>
+                <dd><a   data-id="31" href="/manhua-rexue/" reg-field="cat" ref-val="1">热血</a></dd>
+                <dd><a   data-id="26" href="/manhua-aiqing/" reg-field="cat" ref-val="1">恋爱</a></dd>
+                <dd><a   data-id="1" href="/manhua-xiaoyuan/" reg-field="cat" ref-val="1">校园</a></dd>
+                <dd><a   data-id="2" href="/manhua-maoxian/" reg-field="cat" ref-val="1">冒险</a></dd>
+                <dd><a   data-id="8" href="/manhua-hougong/" reg-field="cat" ref-val="1">后宫</a></dd>
+                <dd><a   data-id="25" href="/manhua-kehuan/" reg-field="cat" ref-val="1">科幻</a></dd>
+                <dd><a   data-id="12" href="/manhua-zhanzheng/" reg-field="cat" ref-val="1">战争</a></dd>
+                <dd><a   data-id="17" href="/manhua-xuanyi/" reg-field="cat" ref-val="1">悬疑</a></dd>
+                <dd><a   data-id="33" href="/manhua-zhentan/" reg-field="cat" ref-val="1">推理</a></dd>
+                <dd><a   data-id="37" href="/manhua-gaoxiao/" reg-field="cat" ref-val="1">搞笑</a></dd>
+                <dd><a   data-id="14" href="/manhua-qihuan/" reg-field="cat" ref-val="1">奇幻</a></dd>
+                <dd><a   data-id="15" href="/manhua-mofa/" reg-field="cat" ref-val="1">魔法</a></dd>
+                <dd><a   data-id="20" href="/manhua-dongfangshengui/" reg-field="cat" ref-val="1">神鬼</a></dd>
+                <dd><a   data-id="4" href="/manhua-lishi/" reg-field="cat" ref-val="1">历史</a></dd>
+                <dd><a   data-id="30" href="/manhua-tongren/" reg-field="cat" ref-val="1">同人</a></dd>
+                <dd><a   data-id="34" href="/manhua-jingji/" reg-field="cat" ref-val="1">运动</a></dd>
+                <dd><a   data-id="36" href="/manhua-jiecao/" reg-field="cat" ref-val="1">绅士</a></dd>
+                <dd><a   data-id="40" href="/manhua-jizhan/" reg-field="cat" ref-val="1">机甲</a></dd>
+            </dl>
+            <div class="field-wrap">
+                <dl id="areas" class="field-list">
+                    <dt>地  区:</dt>
+                    <dd><a class="active" href="/manhua-list/" reg-field="field1" ref-val="0">全部</a></dd>
+                    <dd><a  href="/manhua-hktw/"  data-id="35" reg-field="field1" ref-val="1">港台</a></dd>
+                    <dd><a  href="/manhua-jpkr/"  data-id="36" reg-field="field1" ref-val="1">日韩</a></dd>
+                    <dd><a  href="/manhua-china/"  data-id="37" reg-field="field1" ref-val="1">大陆</a></dd>
+                    <dd><a  href="/manhua-euus/"  data-id="52" reg-field="field1" ref-val="1">欧美</a></dd>
+                </dl>
+                <dl id="status" class="field-list">
+                    <dt>进 度:</dt>
+                    <dd><a class="active" href="/manhua-list/" reg-field="field1" ref-val="1">全部</a></dd>
+                    <dd><a  href="/manhua-list-st1/" data-id="1" reg-field="field1" ref-val="1">连载</a></dd>
+                    <dd><a  href="/manhua-list-st2/" data-id="2" reg-field="field1" ref-val="1">完结</a></dd>
+                </dl>
+                <dl id="usergroup" class="field-list">
+                    <dt>受 众:</dt>
+                    <dd><a class="active" href="/manhua-list/" reg-field="field1" ref-val="1">全部</a></dd>
+                    <dd><a  href="/manhua-shaonan/" data-id="1" reg-field="field1" ref-val="1">少年向</a></dd>
+                    <dd><a  href="/manhua-shaonv/" data-id="2" reg-field="field1" ref-val="1">少女向</a></dd>
+                    <dd><a  href="/manhua-qingnian/" data-id="3" reg-field="field1" ref-val="1">青年向</a></dd>
+                </dl>
+                <dl id="pays" class="field-list">
+                    <dt>收 费:</dt>
+                    <dd><a class="active" href="/manhua-list/" reg-field="field1" ref-val="1">全部</a></dd>
+                    <dd><a  href="/manhua-list-pay0/" data-id="0" reg-field="field1" ref-val="1">免费</a></dd>
+                    <dd><a  href="/manhua-list-pay1/" data-id="1" reg-field="field1" ref-val="1">付费</a></dd>
+                    <dd><a  href="/manhua-list-pay2/" data-id="2" reg-field="field1" ref-val="1">VIP免费</a></dd>
+                </dl>
+                <dl id="indexname" class="field-list">
+                    <dt>字 母:</dt>
+                    <dd><a class="active" href="/manhua-list/" reg-field="field1" ref-val="1">全部</a></dd>
+                        <dd><a  href="/manhua-a/" data-id="A" reg-field="field1" ref-val="1">A</a></dd>
+                        <dd><a  href="/manhua-b/" data-id="B" reg-field="field1" ref-val="1">B</a></dd>
+                        <dd><a  href="/manhua-c/" data-id="C" reg-field="field1" ref-val="1">C</a></dd>
+                        <dd><a  href="/manhua-d/" data-id="D" reg-field="field1" ref-val="1">D</a></dd>
+                        <dd><a  href="/manhua-e/" data-id="E" reg-field="field1" ref-val="1">E</a></dd>
+                        <dd><a  href="/manhua-f/" data-id="F" reg-field="field1" ref-val="1">F</a></dd>
+                        <dd><a  href="/manhua-g/" data-id="G" reg-field="field1" ref-val="1">G</a></dd>
+                        <dd><a  href="/manhua-h/" data-id="H" reg-field="field1" ref-val="1">H</a></dd>
+                        <dd><a  href="/manhua-i/" data-id="I" reg-field="field1" ref-val="1">I</a></dd>
+                        <dd><a  href="/manhua-j/" data-id="J" reg-field="field1" ref-val="1">J</a></dd>
+                        <dd><a  href="/manhua-k/" data-id="K" reg-field="field1" ref-val="1">K</a></dd>
+                        <dd><a  href="/manhua-l/" data-id="L" reg-field="field1" ref-val="1">L</a></dd>
+                        <dd><a  href="/manhua-m/" data-id="M" reg-field="field1" ref-val="1">M</a></dd>
+                        <dd><a  href="/manhua-n/" data-id="N" reg-field="field1" ref-val="1">N</a></dd>
+                        <dd><a  href="/manhua-o/" data-id="O" reg-field="field1" ref-val="1">O</a></dd>
+                        <dd><a  href="/manhua-p/" data-id="P" reg-field="field1" ref-val="1">P</a></dd>
+                        <dd><a  href="/manhua-q/" data-id="Q" reg-field="field1" ref-val="1">Q</a></dd>
+                        <dd><a  href="/manhua-r/" data-id="R" reg-field="field1" ref-val="1">R</a></dd>
+                        <dd><a  href="/manhua-s/" data-id="S" reg-field="field1" ref-val="1">S</a></dd>
+                        <dd><a  href="/manhua-t/" data-id="T" reg-field="field1" ref-val="1">T</a></dd>
+                        <dd><a  href="/manhua-u/" data-id="U" reg-field="field1" ref-val="1">U</a></dd>
+                        <dd><a  href="/manhua-v/" data-id="V" reg-field="field1" ref-val="1">V</a></dd>
+                        <dd><a  href="/manhua-w/" data-id="W" reg-field="field1" ref-val="1">W</a></dd>
+                        <dd><a  href="/manhua-x/" data-id="X" reg-field="field1" ref-val="1">X</a></dd>
+                        <dd><a  href="/manhua-y/" data-id="Y" reg-field="field1" ref-val="1">Y</a></dd>
+                        <dd><a  href="/manhua-z/" data-id="Z" reg-field="field1" ref-val="1">Z</a></dd>
+                        <dd><a  href="/manhua-0-9/" data-id="0-9" reg-field="field1" ref-val="1">0-9</a></dd>
+                </dl>
+            </div>
+            <span class="footer-btn">
+                <span>收起选项</span><i class="icon icon-arrow-up"></i>
+            </span>
+        </figure>
+    </div>
+</section>
+<section class="box container pb40 overflow-Show" style="min-height:400px;">
+    <header class="box-header">
+        <dl class="box-head-sort pull-left">
+            <dt>排序:</dt>
+            <dd style="cursor: pointer;" onclick="yqdm.changesort(this,2);">更新时间<i class="icon icon-d-caret"></i></dd>
+            <dd style="cursor: pointer;color: #fd113a;" onclick="yqdm.changesort(this,10);">热门人气<i class="icon icon-d-caret"></i></dd>
+            <dd style="cursor: pointer;" onclick="yqdm.changesort(this,18);">新品上架<i class="icon icon-d-caret"></i></dd>
+        </dl>
+        <div class="page-pagination pull-right">
+            <ul>
+                <li><a href="/manhua-list/" data-index="1" class="active">1</a></li>
+                <li><a href="/manhua-list-p2/" data-index="2" >2</a></li>
+                <li><a href="/manhua-list-p3/" data-index="3" >3</a></li>
+                <li><a href="/manhua-list-p4/" data-index="4" >4</a></li>
+                <li><a href="/manhua-list-p5/" data-index="5" >5</a></li>
+                <li><a href="/manhua-list-p6/" data-index="6" >6</a></li>
+                <li><a href="/manhua-list-p7/" data-index="7" >7</a></li>
+                <li><a href="/manhua-list-p8/" data-index="8" >8</a></li>
+                <li><a href="/manhua-list-p9/" data-index="9" >9</a></li>
+                <li><a href="/manhua-list-p10/" data-index="10" >10</a></li>
+                <li><a href="/manhua-list-p2/" data-index="2"> > </a></li>
+            </ul>
+        </div>
+    </header>
+    <div class="box-body">
+        <div id="empty" style="width:100%; height: auto;text-align: center;margin-top:85px; display: none;">
+            <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/search-empty.png" />
+        </div>
+        <ul class="mh-list col7">
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/11/10684/20180919203310_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yiquanchaoren/" title="一拳超人" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">一拳超人</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-5"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863873/" title="重制版290" target="_blank">重制版290 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="10684" uk="manhua-yiquanchaoren" tc="https://mhfm1us.cdndm5.com/11/10684/20180912193016_480x369_63.jpg" ts="5"                         tt="主人公埼玉原本是一名整日奔波于求职的普通人。3年前的一天..." lu="m1863873" te="重制版290" tus="最新"                          tn="重制版290 " au="村田雄介-%e6%9d%91%e7%94%b0%e9%9b%84%e4%bb%8b,ONE-ONE," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/1/432/20190719155618_180x240_21.jpeg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-haizeiwang-onepiece/" title="海贼王" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">海贼王</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-5"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864408/" title="海贼王 第1201话" target="_blank">第1201话 试看版</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="432" uk="manhua-haizeiwang-onepiece" tc="https://mhfm2us.cdndm5.com/1/432/20180913185949_480x369_95.jpg" ts="5"                         tt="相传22年前，在一个童话般的世界里，曾经拥有一切的海贼王..." lu="m1864408" te="海贼王 第1201话" tus="最新"                          tn="第1201话 试看版" au="尾田荣一郎-%e5%b0%be%e7%94%b0%e8%8d%a3%e4%b8%80%e9%83%8e," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/82/81521/20221005114904_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-beizhuifangdezhuanshengchongqishiyongyouxizhishikaiwushuang/" title="被追放的转生重骑士用游戏知识开无双" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">被追放的转生重骑士用游戏知识开无双</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863336/" title="被追放的转生重骑士用游戏知识开无双 第188话" target="_blank">第188话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="81521" uk="manhua-beizhuifangdezhuanshengchongqishiyongyouxizhishikaiwushuang" tc="https://mhfm2us.cdndm5.com/82/81521/20221005114947_480x369_75.jpg" ts="4"                         tt="「一無是處……身為劍聖的兒子、居然還會抽到籤王！」 15歲..." lu="m1863336" te="被追放的转生重骑士用游戏知识开无双 第188话" tus="最新"                          tn="第188话 " au="猫子 武六甲理衣-%e7%8c%ab%e5%ad%90+%e6%ad%a6%e5%85%ad%e7%94%b2%e7%90%86%e8%a1%a3," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/19/18071/20180918161959_180x240_25.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-gywzshcwslmnjs/" title="关于我转生后成为史莱姆的那件事" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">关于我转生后成为史莱姆的那件事</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863076/" title="关于我转生后成为史莱姆的那件事 第148话" target="_blank">第148话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="18071" uk="manhua-gywzshcwslmnjs" tc="https://mhfm2us.cdndm5.com/19/18071/20180918162019_480x369_85.jpg" ts="4"                         tt="普通上班族三上悟（37，童贞）遇刺身亡。迎接他的，是转生..." lu="m1863076" te="关于我转生后成为史莱姆的那件事 第148话" tus="最新"                          tn="第148话 " au="川上泰树-%e5%b7%9d%e4%b8%8a%e6%b3%b0%e6%a0%91,伏濑-%e4%bc%8f%e6%bf%91," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/86/85227/20240313194401_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zaihunhuanghou/" title="再婚皇后" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">再婚皇后</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1861938/" title="外传7" target="_blank">外传7 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="85227" uk="manhua-zaihunhuanghou" tc="https://mhfm6us.cdndm5.com/86/85227/20240313194523_480x369_56.jpg" ts="4"                         tt="「我同意離婚，但是請同意我再婚。」——曾為東大帝國皇后..." lu="m1861938" te="外传7" tus="最新"                          tn="外传7 " au=" Alphatart SUMPUL-+Alphatart+SUMPUL," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/73/72048/20210919112914_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-wind-breaker/" title="WIND BREAKER" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">WIND BREAKER</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864456/" title="WIND BREAKER 第236话" target="_blank">第236话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="72048" uk="manhua-wind-breaker" tc="https://mhfm4us.cdndm5.com/73/72048/20210919112959_480x369_75.jpg" ts="4"                         tt="他们是最恶的不良军团，以及，镇上英雄。" lu="m1864456" te="WIND BREAKER 第236话" tus="最新"                          tn="第236话 " au="にいさとる-%e3%81%ab%e3%81%84%e3%81%95%e3%81%a8%e3%82%8b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/7/6746/20190222150526_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-wangzhetianxia/" title="王者天下" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">王者天下</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-5"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864123/" title="王者天下 第896话" target="_blank">第896话 决战之地</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="6746" uk="manhua-wangzhetianxia" tc="https://mhfm6us.cdndm5.com/7/6746/20190222150546_480x369_82.jpg" ts="5"                         tt="王者天下漫画 ，王者天下漫画是一部历史战争和励志热血漫画..." lu="m1864123" te="王者天下 第896话" tus="最新"                          tn="第896话 决战之地" au="原泰久-%e5%8e%9f%e6%b3%b0%e4%b9%85," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/62/61512/20220414102028_180x240_26.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-xianggelila-fulongtiya-shizuolierenxiangshenzuofaqitiaozhan/" title="香格里拉·弗陇提亚~屎作猎人向神作发起挑战~" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">香格里拉·弗陇提亚~屎作猎人向神作发起挑战~</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864333/" title="香格里拉·弗陇提亚~屎作猎人向神作发起挑战~ 第289话" target="_blank">第289话 试看</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="61512" uk="manhua-xianggelila-fulongtiya-shizuolierenxiangshenzuofaqitiaozhan" tc="https://mhfm6us.cdndm5.com/62/61512/20220414102100_480x369_77.jpg" ts="4"                         tt="BUG使人获得锻炼，延迟使人心胸变得宽广，换而言之，屎作能..." lu="m1864333" te="香格里拉·弗陇提亚~屎作猎人向神作发起挑战~ 第289话" tus="最新"                          tn="第289话 试看" au="不二凉介 硬梨菜-%e4%b8%8d%e4%ba%8c%e5%87%89%e4%bb%8b+%e7%a1%ac%e6%a2%a8%e8%8f%9c," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/40/39716/20180828092851_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zuizaogaodeliangrendekaishishi/" title="最糟糕的两人的开始是" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">最糟糕的两人的开始是</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-1"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m693069/" title="最糟糕的两人的开始是 第7话" target="_blank">第7话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="39716" uk="manhua-zuizaogaodeliangrendekaishishi" tc="https://mhfm5us.cdndm5.com/40/39716/20180828092927_480x369_54.jpg" ts="1"                         tt="转学来的新生与新班级的“援交”少年……两人糟糕的开始了..." lu="m693069" te="最糟糕的两人的开始是 第7话" tus="完结"                          tn="第7话 " au="よしのかや-%e3%82%88%e3%81%97%e3%81%ae%e3%81%8b%e3%82%84," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/49/48139/20190523002452_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhongmodenvwushen/" title="终末的女武神" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">终末的女武神</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863866/" title="终末的女武神 第128话" target="_blank">第128话 创造神的卢恩</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="48139" uk="manhua-zhongmodenvwushen" tc="https://mhfm7us.cdndm5.com/49/48139/20190523002547_480x369_85.jpg" ts="4"                         tt="神与人类的终极之战！" lu="m1863866" te="终末的女武神 第128话" tus="最新"                          tn="第128话 创造神的卢恩" au="梅村真也-%e6%a2%85%e6%9d%91%e7%9c%9f%e4%b9%9f,アジチカ-%e3%82%a2%e3%82%b8%e3%83%81%e3%82%ab," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm3us.cdndm5.com/65/64648/20201126095917_180x240_25.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-banben-days/" title="坂本 DAYS" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">坂本 DAYS</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1861257/" title="坂本 DAYS 第284话" target="_blank">第284话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="64648" uk="manhua-banben-days" tc="https://mhfm7us.cdndm5.com/65/64648/20201126095953_480x369_99.jpg" ts="4"                         tt="看似平平无奇的商店老板，实则是一个隐秘的退休最强杀手，..." lu="m1861257" te="坂本 DAYS 第284话" tus="完结"                          tn="第284话 " au="铃木祐斗-%e9%93%83%e6%9c%a8%e7%a5%90%e6%96%97," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/36/35720/20200210153908_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-rujiantongxuerumole/" title="入间同学入魔了" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">入间同学入魔了</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864887/" title="入间同学入魔了 第469话" target="_blank">第469话 试看版</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="35720" uk="manhua-rujiantongxuerumole" tc="https://mhfm4us.cdndm5.com/36/35720/20200210153936_480x369_79.jpg" ts="4"                         tt="无法拒绝任何拜托的老好人铃木入间，是个从1岁开始就踏入社..." lu="m1864887" te="入间同学入魔了 第469话" tus="最新"                          tn="第469话 试看版" au="西修 -%e8%a5%bf%e4%bf%ae+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/74/73225/20211106141801_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-huaxunlinran/" title="花薰凛然" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">花薰凛然</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864236/" title="花薰凛然 第208话" target="_blank">第208话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="73225" uk="manhua-huaxunlinran" tc="https://mhfm4us.cdndm5.com/74/73225/20211106141825_480x369_55.jpg" ts="4"                         tt="在某个地方，有两个相邻的高中。聚集了笨蛋的底层男子学校·..." lu="m1864236" te="花薰凛然 第208话" tus="最新"                          tn="第208话 " au="三香见サカ-%e4%b8%89%e9%a6%99%e8%a7%81%e3%82%b5%e3%82%ab," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/40/39169/20190709181221_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-qingzhiluwei/" title="青之芦苇" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">青之芦苇</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1828027/" title="青之芦苇 第410话" target="_blank">第410话 最终话</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="39169" uk="manhua-qingzhiluwei" tc="https://mhfm3us.cdndm5.com/40/39169/20181006181045_480x369_90.jpg" ts="4"                         tt="在爱媛上学的中学三年生青井苇人，在那纤弱的身体中隐藏着..." lu="m1828027" te="青之芦苇 第410话" tus="完结"                          tn="第410话 最终话" au="小林有吾 -%e5%b0%8f%e6%9e%97%e6%9c%89%e5%90%be+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/49/48160/20190220133641_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-kewangfuchoudezuiqiangyongzhe/" title="渴望复仇的最强勇者、以黑暗之力所向披靡" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">渴望复仇的最强勇者、以黑暗之力所向披靡</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864855/" title="渴望复仇的最强勇者、以黑暗之力所向披靡 第108话" target="_blank">第108话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="48160" uk="manhua-kewangfuchoudezuiqiangyongzhe" tc="https://mhfm6us.cdndm5.com/49/48160/20190220133704_480x369_94.jpg" ts="4"                         tt="以黑暗之力所向披靡漫画 ，拯救了世界的勇者 接下来所面临..." lu="m1864855" te="渴望复仇的最强勇者、以黑暗之力所向披靡 第108话" tus="最新"                          tn="第108话 " au="坂本あきら-%e5%9d%82%e6%9c%ac%e3%81%82%e3%81%8d%e3%82%89,斧名田マニマニ-%e6%96%a7%e5%90%8d%e7%94%b0%e3%83%9e%e3%83%8b%e3%83%9e%e3%83%8b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/78/77427/20261121085420_180x240_29.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-naodongxueshenghui/" title="脑洞学生会" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">脑洞学生会</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862435/" title="脑洞学生会 第192话" target="_blank">第192话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="77427" uk="manhua-naodongxueshenghui" tc="https://mhfm1us.cdndm5.com/78/77427/20261121085420_480x369_72.jpg" ts="4"                         tt="发生在学生会里的热闹校园喜剧！" lu="m1862435" te="脑洞学生会 第192话" tus="最新"                          tn="第192话 " au="むちきろ-%e3%82%80%e3%81%a1%e3%81%8d%e3%82%8d," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/65/64583/20250110173546_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yuzhezhiye/" title="愚者之夜" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">愚者之夜</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1796220/" title="動畫化" target="_blank">動畫化 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="64583" uk="manhua-yuzhezhiye" tc="https://mhfm5us.cdndm5.com/65/64583/20201121104323_480x369_79.jpg" ts="4"                         tt="这个世界百年前就被厚厚的云层笼罩失去了阳光。人们只能将..." lu="m1796220" te="動畫化" tus="最新"                          tn="動畫化 " au="安田佳澄-%e5%ae%89%e7%94%b0%e4%bd%b3%e6%be%84," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/85/84985/20261126001700_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-luanshiqianjinniya-lisidu/" title="乱世千金妮雅．利斯頓" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">乱世千金妮雅．利斯頓</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1865000/" title="乱世千金妮雅．利斯頓 第50话" target="_blank">第50话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="84985" uk="manhua-luanshiqianjinniya-lisidu" tc="https://mhfm1us.cdndm5.com/85/84985/20261126001700_480x369_81.jpg" ts="4"                         tt="轉生為病弱美少女的英雄，有如天使一般的亂世千金的最強無..." lu="m1865000" te="乱世千金妮雅．利斯頓 第50话" tus="最新"                          tn="第50话 " au="南野海風-%e5%8d%97%e9%87%8e%e6%b5%b7%e9%a2%a8,古代甲-%e5%8f%a4%e4%bb%a3%e7%94%b2," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/100/99232/20261016101216_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-jiechudemolijiangyi-gudingxianehaikuan/" title="借出的魔力将以【固定限额还款】?" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">借出的魔力将以【固定限额还款】?</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864827/" title="借出的魔力将以【固定限额还款】? 第30话" target="_blank">第30话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="99232" uk="manhua-jiechudemolijiangyi-gudingxianehaikuan" tc="https://mhfm4us.cdndm5.com/100/99232/20261016101216_480x369_60.jpg" ts="3"                         tt="描述主角雷特复仇的故事。雷特的特殊天赋是能够将自己的魔..." lu="m1864827" te="借出的魔力将以【固定限额还款】? 第30话" tus="最新"                          tn="第30话 " au="饭岛しんごう-%e9%a5%ad%e5%b2%9b%e3%81%97%e3%82%93%e3%81%94%e3%81%86," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/51/50721/20190920114355_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-blue-lock/" title="BLUE LOCK" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">BLUE LOCK</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862089/" title="BLUE LOCK 第368话" target="_blank">第368话 试看版</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="50721" uk="manhua-blue-lock" tc="https://mhfm9us.cdndm5.com/51/50721/20190920114430_480x369_64.jpg" ts="4"                         tt="在那瞬间，最热血的足球场上，突然云集——" lu="m1862089" te="BLUE LOCK 第368话" tus="最新"                          tn="第368话 试看版" au="金城宗幸-%e9%87%91%e5%9f%8e%e5%ae%97%e5%b9%b8,野村优介 -%e9%87%8e%e6%9d%91%e4%bc%98%e4%bb%8b+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/74/73438/20211117131745_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-dashedexinniang/" title="大蛇的新娘" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">大蛇的新娘</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1208577/" title="大蛇的新娘 第10话" target="_blank">第10话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="73438" uk="manhua-dashedexinniang" tc="https://mhfm1us.cdndm5.com/74/73438/20211117131813_480x369_86.jpg" ts="3"                         tt="局外人×孤独少女的恋爱故事。 有人说“白璧微瑕的女孩，正..." lu="m1208577" te="大蛇的新娘 第10话" tus="最新"                          tn="第10话 " au="フシアシクモ-%e3%83%95%e3%82%b7%e3%82%a2%e3%82%b7%e3%82%af%e3%83%a2," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/85/84367/20230802092428_180x240_25.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-beiyiquanbanzuidijiamaidiaodewo-shijishangshuzhizuiding/" title="被以全班最低价卖掉的我，实际上数值最顶" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">被以全班最低价卖掉的我，实际上数值最顶</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864530/" title="被以全班最低价卖掉的我，实际上数值最顶 第22话" target="_blank">第22话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="84367" uk="manhua-beiyiquanbanzuidijiamaidiaodewo-shijishangshuzhizuiding" tc="https://mhfm6us.cdndm5.com/85/84367/20230802092513_480x369_82.jpg" ts="3"                         tt="从「最低价」的奴隶开始，少年一步步成为英雄！ 最强的机器..." lu="m1864530" te="被以全班最低价卖掉的我，实际上数值最顶 第22话" tus="最新"                          tn="第22话 " au="RYOMA-RYOMA,カンブリア爆発太郎-%e3%82%ab%e3%83%b3%e3%83%96%e3%83%aa%e3%82%a2%e7%88%86%e7%99%ba%e5%a4%aa%e9%83%8e," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/42/41430/20180331143322_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhuanshengguizudeyishijiemaoxianlu/" title="转生贵族的异世界冒险录" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">转生贵族的异世界冒险录</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863929/" title="转生贵族的异世界冒险录 第83话" target="_blank">第83话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="41430" uk="manhua-zhuanshengguizudeyishijiemaoxianlu" tc="https://mhfm4us.cdndm5.com/42/41430/20180331143413_480x369_86.jpg" ts="4"                         tt="转生贵族的异世界冒险录漫画 ，为了从杀人魔手中保护少女而..." lu="m1863929" te="转生贵族的异世界冒险录 第83话" tus="最新"                          tn="第83话 " au="nini 夜州 -nini+%e5%a4%9c%e5%b7%9e+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/69/68059/20250109142122_180x240_24.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-lanxiang/" title="蓝箱" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">蓝箱</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1863676/" title="真人电影化" target="_blank">真人电影化 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="68059" uk="manhua-lanxiang" tc="https://mhfm5us.cdndm5.com/69/68059/20210410154932_480x369_61.jpg" ts="4"                         tt="女子篮球部的三年生与男子羽毛球部的二年生,只属于两个人的..." lu="m1863676" te="真人电影化" tus="完结"                          tn="真人电影化 " au="三浦糀-%e4%b8%89%e6%b5%a6%e7%b3%80," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/95/94369/20260117140613_180x240_18.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-shunconghuaiyun/" title="顺从怀孕" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">顺从怀孕</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1864525/" title="特别外传6" target="_blank">特别外传6 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="94369" uk="manhua-shunconghuaiyun" tc="https://mhfm6us.cdndm5.com/95/94369/20260117140613_480x369_65.jpg" ts="3"                         tt="欢迎观看漫画顺从怀孕" lu="m1864525" te="特别外传6" tus="完结"                          tn="特别外传6 " au="佚名-%e4%bd%9a%e5%90%8d," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm3us.cdndm5.com/48/47515/20190121094437_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-quanyuanaomiga/" title="拳愿奥米伽" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">拳愿奥米伽</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864400/" title="拳愿奥米伽 第380话" target="_blank">第380话 试看</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="47515" uk="manhua-quanyuanaomiga" tc="https://mhfm9us.cdndm5.com/48/47515/20190121094501_480x369_75.jpg" ts="4"                         tt="将企业之间的竞争，託付给雇用的斗技者进行单挑决胜……那..." lu="m1864400" te="拳愿奥米伽 第380话" tus="最新"                          tn="第380话 试看" au="サンドロビッチ·ヤバ子  だろめおん -%e3%82%b5%e3%83%b3%e3%83%89%e3%83%ad%e3%83%93%e3%83%83%e3%83%81%c2%b7%e3%83%a4%e3%83%90%e5%ad%90++%e3%81%a0%e3%82%8d%e3%82%81%e3%81%8a%e3%82%93+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/97/96348/20260525153429_180x240_12.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhishitijianeryi/" title="只是体检而已" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">只是体检而已</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864332/" title="圣诞特别篇01" target="_blank">圣诞特别篇01 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="96348" uk="manhua-zhishitijianeryi" tc="https://mhfm7us.cdndm5.com/97/96348/20260525153429_480x369_38.jpg" ts="3"                         tt="只是体检而已" lu="m1864332" te="圣诞特别篇01" tus="最新"                          tn="圣诞特别篇01 " au="Alice Crazy-Alice+Crazy," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/76/75707/20220218115202_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-feiyuanzhangui/" title="废渊战鬼" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">废渊战鬼</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863583/" title="废渊战鬼 第177话" target="_blank">第177话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="75707" uk="manhua-feiyuanzhangui" tc="https://mhfm7us.cdndm5.com/76/75707/20220218115445_480x369_86.jpg" ts="4"                         tt="一笔入魂，直击天灵，超绝怒涛的动作战斗大戏开幕！" lu="m1863583" te="废渊战鬼 第177话" tus="最新"                          tn="第177话 " au="里那圭-%e9%87%8c%e9%82%a3%e5%9c%ad," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/86/85170/20240226224729_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-bingzhichengbi/" title="冰之城壁" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">冰之城壁</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1861561/" title="冰之城壁 第6卷" target="_blank">第6卷 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="85170" uk="manhua-bingzhichengbi" tc="https://mhfm1us.cdndm5.com/86/85170/20240226224912_480x369_56.jpg" ts="4"                         tt="冰川小雪不擅長與人交往，在自己和別人之間築起了一道牆。 ..." lu="m1861561" te="冰之城壁 第6卷" tus="完结"                          tn="第6卷 " au="阿賀沢紅茶-%e9%98%bf%e8%b3%80%e6%b2%a2%e7%b4%85%e8%8c%b6," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/68/67879/20210403113521_180x240_15.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-tonghuabandenikaishilelianaimenggong/" title="童话般的你开始了恋爱猛攻" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">童话般的你开始了恋爱猛攻</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864777/" title="沙发（起床）" target="_blank">沙发（起床） </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="67879" uk="manhua-tonghuabandenikaishilelianaimenggong" tc="https://mhfm4us.cdndm5.com/68/67879/20210403113546_480x369_35.jpg" ts="4"                         tt="和武老师突如其来的新作！女主角看起来好像白圣女塞西莉亚..." lu="m1864777" te="沙发（起床）" tus="最新"                          tn="沙发（起床） " au="和武はざの-%e5%92%8c%e6%ad%a6%e3%81%af%e3%81%96%e3%81%ae," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/88/87110/20241120221656_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhuanshengweigushimuhouzhumou/" title="转生为故事幕后主谋" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">转生为故事幕后主谋</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864542/" title="转生为故事幕后主谋 第47话" target="_blank">第47话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="87110" uk="manhua-zhuanshengweigushimuhouzhumou" tc="https://mhfm4us.cdndm5.com/88/87110/20241120221737_480x369_82.jpg" ts="4"                         tt="有一款风靡全球的游戏叫「七英雄传说」 。 莲因为以世界最..." lu="m1864542" te="转生为故事幕后主谋 第47话" tus="最新"                          tn="第47话 " au="濑川はじめ 结城凉-%e6%bf%91%e5%b7%9d%e3%81%af%e3%81%98%e3%82%81+%e7%bb%93%e5%9f%8e%e5%87%89," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/38/37042/20170621084605_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yaowushaonvdenenan/" title="药屋少女的呢喃" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">药屋少女的呢喃</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863518/" title="药屋少女的呢喃 第90话" target="_blank">第90话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="37042" uk="manhua-yaowushaonvdenenan" tc="https://mhfm9us.cdndm5.com/38/37042/20170621084702_480x369_84.jpg" ts="4"                         tt="原药屋的少女猫猫的好奇心将动荡宫中——！？“成为”启发..." lu="m1863518" te="药屋少女的呢喃 第90话" tus="最新"                          tn="第90话 " au="ねこクラゲ/日向夏 -%e3%81%ad%e3%81%93%e3%82%af%e3%83%a9%e3%82%b2%2f%e6%97%a5%e5%90%91%e5%a4%8f+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/18/17481/20181226111012_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-heisewuyecao/" title="黑色五叶草" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">黑色五叶草</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1779800/" title="黑色五叶草 第392话" target="_blank">第392话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="17481" uk="manhua-heisewuyecao" tc="https://mhfm5us.cdndm5.com/18/17481/20181226111035_480x369_77.jpg" ts="4"                         tt="黑色五叶草漫画 ，曾经险些遭到魔神毁灭的世界，拯救它的是..." lu="m1779800" te="黑色五叶草 第392话" tus="完结"                          tn="第392话 " au="田畠裕基-%e7%94%b0%e7%95%a0%e8%a3%95%e5%9f%ba," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/85/84753/20231113133235_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-shenlechui/" title="神乐槌" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">神乐槌</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862578/" title="神乐槌 第141话" target="_blank">第141话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="84753" uk="manhua-shenlechui" tc="https://mhfm9us.cdndm5.com/85/84753/20231113132955_480x369_88.jpg" ts="4"                         tt="血沫横飞！用刀决战的动作大战！" lu="m1862578" te="神乐槌 第141话" tus="最新"                          tn="第141话 " au="外菌健-%e5%a4%96%e8%8f%8c%e5%81%a5," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/68/67946/20241021185636_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-chaoziranwuzhuangdangdadang/" title="超自然武裝噹哒噹" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">超自然武裝噹哒噹</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1860597/" title="超自然武裝噹哒噹 第254话" target="_blank">第254话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="67946" uk="manhua-chaoziranwuzhuangdangdadang" tc="https://mhfm5us.cdndm5.com/68/67946/20210409104412_480x369_37.jpg" ts="4"                         tt="一个不信UFO和外星人的女生，与一个不信幽灵的男生，三观重..." lu="m1860597" te="超自然武裝噹哒噹 第254话" tus="最新"                          tn="第254话 " au="龙幸伸-%e9%be%99%e5%b9%b8%e4%bc%b8," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/87/86498/20241028143433_180x240_25.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-monanyiqi/" title="魔男伊奇" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">魔男伊奇</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863066/" title="魔男伊奇 第108话" target="_blank">第108话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="86498" uk="manhua-monanyiqi" tc="https://mhfm8us.cdndm5.com/87/86498/20241028143507_480x369_85.jpg" ts="4"                         tt="遍及全世界向魔法发起挑战的猎人们，人们称其为「魔女」—..." lu="m1863066" te="魔男伊奇 第108话" tus="最新"                          tn="第108话 " au="宇佐崎しろ(宇佐崎白) 西修-%e5%ae%87%e4%bd%90%e5%b4%8e%e3%81%97%e3%82%8d(%e5%ae%87%e4%bd%90%e5%b4%8e%e7%99%bd)+%e8%a5%bf%e4%bf%ae," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/100/99668/20261104202238_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhanshenguilai/" title="战神归来" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">战神归来</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863907/" title="战神归来 第198话" target="_blank">第198话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="99668" uk="manhua-zhanshenguilai" tc="https://mhfm9us.cdndm5.com/100/99668/20261104202238_480x369_43.jpg" ts="3"                         tt="电玩游戏&lt;亚瑞纳&gt;初代最强玩家的战神！ 当时他潇洒删..." lu="m1863907" te="战神归来 第198话" tus="最新"                          tn="第198话 " au="to walk-to+walk,zuno-zuno,PumpkinBird-PumpkinBird,B-ram-B-ram," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/81/80780/20220906132317_180x240_18.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-youzhiyuan-wars/" title="幼稚园WARS" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">幼稚园WARS</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862350/" title="幼稚园WARS 第148话" target="_blank">第148话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="80780" uk="manhua-youzhiyuan-wars" tc="https://mhfm6us.cdndm5.com/81/80780/20220906132339_480x369_53.jpg" ts="4"                         tt="最强幼儿园老师的恋爱战斗！" lu="m1862350" te="幼稚园WARS 第148话" tus="最新"                          tn="第148话 " au="千叶侑生-%e5%8d%83%e5%8f%b6%e4%be%91%e7%94%9f," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/95/94291/20260113145818_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zaixiangxianongtianlijiandaodenvqishibeiwuhuishiwodelaopo/" title="在乡下农田里捡到的女骑士被误会是我的老婆" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">在乡下农田里捡到的女骑士被误会是我的老婆</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864539/" title="在乡下农田里捡到的女骑士被误会是我的老婆 第55话" target="_blank">第55话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="94291" uk="manhua-zaixiangxianongtianlijiandaodenvqishibeiwuhuishiwodelaopo" tc="https://mhfm7us.cdndm5.com/95/94291/20260113145818_480x369_52.jpg" ts="3"                         tt="在乡下小镇里自营农商的三田仁，某天早上发现一位女骑士倒..." lu="m1864539" te="在乡下农田里捡到的女骑士被误会是我的老婆 第55话" tus="最新"                          tn="第55话 " au="錬金王-%e9%8c%ac%e9%87%91%e7%8e%8b,音羽さおり-%e9%9f%b3%e7%be%bd%e3%81%95%e3%81%8a%e3%82%8a," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/34/33991/20230623092826_180x240_24.jpg)">
+ <span class="tag mh-tag">限时优惠</span>                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-shanhainizhan1/" title="山海逆战" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">山海逆战</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1419280/" title="山海逆战 第1022回" target="_blank">第1022回 山海有盡·聚散有時（下）</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="33991" uk="manhua-shanhainizhan1" tc="https://mhfm7us.cdndm5.com/34/33991/20230623093146_480x369_85.jpg" ts="4"                         tt="山海世界，人与异兽谁胜谁负！" lu="m1419280" te="山海逆战 第1022回" tus="完结"                          tn="第1022回 山海有盡·聚散有時（下）" au="邱福龙-%e9%82%b1%e7%a6%8f%e9%be%99,瑛麒动漫-%e7%91%9b%e9%ba%92%e5%8a%a8%e6%bc%ab," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/1/444/20181129142416_180x240_30.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-huoyingrenzhe-naruto/" title="火影忍者" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">火影忍者</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m249654/" title="火影忍者 外传：20" target="_blank">外传：20 满月照耀下的路</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="444" uk="manhua-huoyingrenzhe-naruto" tc="https://mhfm5us.cdndm5.com/1/444/20171027101017_480x369_108.jpg" ts="4"                         tt="从小身上封印着邪恶的九尾妖狐，无父无母的鸣人受尽了村人..." lu="m249654" te="火影忍者 外传：20" tus="完结"                          tn="外传：20 满月照耀下的路" au="岸本齐史-%e5%b2%b8%e6%9c%ac%e9%bd%90%e5%8f%b2," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm5us.cdndm5.com/40/39083/20181129213907_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yishijieyouxiannongjia/" title="异世界悠闲农家" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">异世界悠闲农家</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1865163/" title="异世界悠闲农家 第338话" target="_blank">第338话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="39083" uk="manhua-yishijieyouxiannongjia" tc="https://mhfm3us.cdndm5.com/40/39083/20181129213936_480x369_72.jpg" ts="4"                         tt="异世界悠闲农家漫画 ，和病魔斗争但最终死去的火乐，被神大..." lu="m1865163" te="异世界悠闲农家 第338话" tus="最新"                          tn="第338话 " au="剑康之-%e5%89%91%e5%ba%b7%e4%b9%8b,内藤骑之介 -%e5%86%85%e8%97%a4%e9%aa%91%e4%b9%8b%e4%bb%8b+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/84/83654/20230214191731_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yinghuochongzhihun/" title="萤火虫之婚" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">萤火虫之婚</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862439/" title="萤火虫之婚 第51话" target="_blank">第51话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="83654" uk="manhua-yinghuochongzhihun" tc="https://mhfm7us.cdndm5.com/84/83654/20230214191757_480x369_95.jpg" ts="4"                         tt="千金小姐与杀手...绝对没有交集的两个人间的契约结婚爱情喜..." lu="m1862439" te="萤火虫之婚 第51话" tus="最新"                          tn="第51话 " au="橘オレコ-%e6%a9%98%e3%82%aa%e3%83%ac%e3%82%b3," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/34/33771/20251023133237_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yaoshenji/" title="妖神记" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">妖神记</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864540/" title="妖神记 第540回" target="_blank">第540回 新妖灵（下）</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="33771" uk="manhua-yaoshenji" tc="https://mhfm3us.cdndm5.com/34/33771/20251023133237_480x369_83.jpg" ts="4"                         tt="妖灵世界，一切才刚开始" lu="m1864540" te="妖神记 第540回" tus="最新"                          tn="第540回 新妖灵（下）" au="踏雪动漫-%e8%b8%8f%e9%9b%aa%e5%8a%a8%e6%bc%ab," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/22/21821/20181129180705_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-buguoshizhizhushenmede/" title="不过是蜘蛛什么的" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">不过是蜘蛛什么的</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864366/" title="不过是蜘蛛什么的 第118话" target="_blank">第118话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="21821" uk="manhua-buguoshizhizhushenmede" tc="https://mhfm7us.cdndm5.com/22/21821/20181129180731_480x369_64.jpg" ts="4"                         tt="让一个女生转生成蜘蛛实在是一件有些残忍的事情，能够接受..." lu="m1864366" te="不过是蜘蛛什么的 第118话" tus="最新"                          tn="第118话 " au="かかし朝浩-%e3%81%8b%e3%81%8b%e3%81%97%e6%9c%9d%e6%b5%a9,马场翁 -%e9%a9%ac%e5%9c%ba%e7%bf%81+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/65/64032/20201030142517_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zheyangzijiukeyi/" title="这样子就可以" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">这样子就可以</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863285/" title="这样子就可以 第62.1话" target="_blank">第62.1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="64032" uk="manhua-zheyangzijiukeyi" tc="https://mhfm6us.cdndm5.com/65/64032/20201030142818_480x369_46.jpg" ts="4"                         tt="想做的时候、和想做的人、做想做的事。 这样子就可以 这种..." lu="m1863285" te="这样子就可以 第62.1话" tus="最新"                          tn="第62.1话 " au="双龙-%e5%8f%8c%e9%be%99," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/46/45381/20260430172841_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yishijieshushu/" title="异世界叔叔" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">异世界叔叔</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863678/" title="异世界叔叔 第82话" target="_blank">第82话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="45381" uk="manhua-yishijieshushu" tc="https://mhfm3us.cdndm5.com/46/45381/20260430172841_480x369_70.jpg" ts="4"                         tt="异世界叔叔漫画 ，遭遇车祸，穿越到异世界，在沉睡了17年后..." lu="m1863678" te="异世界叔叔 第82话" tus="最新"                          tn="第82话 " au="殆ど死んでいる -%e6%ae%86%e3%81%a9%e6%ad%bb%e3%82%93%e3%81%a7%e3%81%84%e3%82%8b+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm3us.cdndm5.com/62/61373/20200717102018_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-xilihutuyishichongsheng/" title="稀里糊涂异世重生" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">稀里糊涂异世重生</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1865097/" title="稀里糊涂异世重生 第32卷" target="_blank">第32卷 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="61373" uk="manhua-xilihutuyishichongsheng" tc="https://mhfm4us.cdndm5.com/62/61373/20200717102039_480x369_90.jpg" ts="3"                         tt="稀里糊涂异世重生" lu="m1865097" te="稀里糊涂异世重生 第32卷" tus="最新"                          tn="第32卷 " au="内内けやき あし-%e5%86%85%e5%86%85%e3%81%91%e3%82%84%e3%81%8d+%e3%81%82%e3%81%97," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/72/71900/20210915075122_180x240_24.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-conglurenkaishidetansuoyingxiongtan/" title="从路人开始的探索英雄谭" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">从路人开始的探索英雄谭</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863132/" title="从路人开始的探索英雄谭 第46话" target="_blank">第46话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="71900" uk="manhua-conglurenkaishidetansuoyingxiongtan" tc="https://mhfm4us.cdndm5.com/72/71900/20210915075149_480x369_68.jpg" ts="4"                         tt="作为贫弱状态的路人角色的高中生高木海斗，是在日本出现的..." lu="m1863132" te="从路人开始的探索英雄谭 第46话" tus="最新"                          tn="第46话 " au="てりてりお-%e3%81%a6%e3%82%8a%e3%81%a6%e3%82%8a%e3%81%8a," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/38/37519/20250716212730_180x240_17.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-nvpengyou-jiewoyixia/" title="女朋友、借我一下" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">女朋友、借我一下</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864207/" title="女朋友、借我一下 第451话" target="_blank">第451话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="37519" uk="manhua-nvpengyou-jiewoyixia" tc="https://mhfm6us.cdndm5.com/38/37519/20250716212730_480x369_49.jpg" ts="4"                         tt="女朋友、借我一下漫画 ，这是在只有一次的租借中，闪烁着的..." lu="m1864207" te="女朋友、借我一下 第451话" tus="最新"                          tn="第451话 " au="宫岛礼吏 -%e5%ae%ab%e5%b2%9b%e7%a4%bc%e5%90%8f+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/70/69645/20210614162914_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-nvyoudepengyou/" title="女友的朋友" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">女友的朋友</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1861663/" title="女友的朋友 第140话" target="_blank">第140话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="69645" uk="manhua-nvyoudepengyou" tc="https://mhfm3us.cdndm5.com/70/69645/20210614162940_480x369_63.jpg" ts="4"                         tt="我的初恋女友，她有一位不得了的“朋友”——
+背德的色色..." lu="m1861663" te="女友的朋友 第140话" tus="最新"                          tn="第140话 " au="じゅら-%e3%81%98%e3%82%85%e3%82%89," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/21/20734/20241225153646_180x240_26.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-the-new-gate/" title="The New Gate" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">The New Gate</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863060/" title="The New Gate 第106话" target="_blank">第106话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="20734" uk="manhua-the-new-gate" tc="https://mhfm4us.cdndm5.com/21/20734/20241225153646_480x369_72.jpg" ts="4"                         tt="thenewgate漫画 ，在几万人被卷入的在线死亡游戏游戏「THE ..." lu="m1863060" te="The New Gate 第106话" tus="最新"                          tn="第106话 " au="风波しのぎ-%e9%a3%8e%e6%b3%a2%e3%81%97%e3%81%ae%e3%81%8e,三轮ヨツユキ-%e4%b8%89%e8%bd%ae%e3%83%a8%e3%83%84%e3%83%a6%e3%82%ad," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/16/15221/20180623094843_180x240_21.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-grand-blue/" title="Grand Blue" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Grand Blue</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862567/" title="Grand Blue 第7卷" target="_blank">第7卷 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="15221" uk="manhua-grand-blue" tc="https://mhfm7us.cdndm5.com/16/15221/20180623094908_480x369_68.jpg" ts="4"                         tt="以上大学为契机寄宿在海边爷爷家的主人公·北原伊织，遇到了..." lu="m1862567" te="Grand Blue 第7卷" tus="最新"                          tn="第7卷 " au="井上坚二-%e4%ba%95%e4%b8%8a%e5%9d%9a%e4%ba%8c,吉冈公威 -%e5%90%89%e5%86%88%e5%85%ac%e5%a8%81+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm3us.cdndm5.com/86/85553/20260727195458_180x240_22.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-huitiandeaerbasi/" title="勇者再次启程" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">勇者再次启程</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863105/" title="勇者再次启程 第93话" target="_blank">第93话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="85553" uk="manhua-huitiandeaerbasi" tc="https://mhfm6us.cdndm5.com/86/85553/20260727195458_480x369_80.jpg" ts="4"                         tt="勇者阿尔巴斯打倒了魔王, 世界恢复了和平, 但他却没有来得..." lu="m1863105" te="勇者再次启程 第93话" tus="最新"                          tn="第93话 " au="牧彰久/箭坪幹-%e7%89%a7%e5%bd%b0%e4%b9%85%2f%e7%ae%ad%e5%9d%aa%e5%b9%b9," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/93/92839/20251106115533_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-moqizhizhudedizi/" title="魔器之主的弟子" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">魔器之主的弟子</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863486/" title="魔器之主的弟子 第84话" target="_blank">第84话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="92839" uk="manhua-moqizhizhudedizi" tc="https://mhfm5us.cdndm5.com/93/92839/20251106115533_480x369_75.jpg" ts="4"                         tt="幼时被魔术师所救的佣兵少年?加尔，接下了讨伐「窃取魔器的..." lu="m1863486" te="魔器之主的弟子 第84话" tus="最新"                          tn="第84话 " au="FLIPFLOPs-FLIPFLOPs," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/93/92819/20251105134404_180x240_18.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-errenbashi/" title="二人巴士" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">二人巴士</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864160/" title="二人巴士 第56话" target="_blank">第56话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="92819" uk="manhua-errenbashi" tc="https://mhfm4us.cdndm5.com/93/92819/20251105134404_480x369_63.jpg" ts="3"                         tt="春平生活在一个人口仅约三千人的偏僻乡镇，他每天与小学同..." lu="m1864160" te="二人巴士 第56话" tus="最新"                          tn="第56话 " au="丰林サカネ-%e4%b8%b0%e6%9e%97%e3%82%b5%e3%82%ab%e3%83%8d," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/39/38681/20220315084326_180x240_17.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zaiyishijiemigongkaihougong/" title="我的兽娘后宫开启之路" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">我的兽娘后宫开启之路</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862603/" title="我的兽娘后宫开启之路 第110话" target="_blank">第110话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="38681" uk="manhua-zaiyishijiemigongkaihougong" tc="https://mhfm2us.cdndm5.com/39/38681/20211118112053_480x369_59.jpg" ts="4"                         tt="「人生就是这样的东西――」。对这个世界感到绝望的少年发..." lu="m1862603" te="我的兽娘后宫开启之路 第110话" tus="最新"                          tn="第110话 " au="苏我捨耻-%e8%8b%8f%e6%88%91%e6%8d%a8%e8%80%bb,四季童子 -%e5%9b%9b%e5%ad%a3%e7%ab%a5%e5%ad%90+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm2us.cdndm5.com/98/97006/20260701143112_180x240_17.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhangfumingmingshishengqishi/" title="丈夫明明是圣骑士" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">丈夫明明是圣骑士</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862710/" title="丈夫明明是圣骑士 第42话" target="_blank">第42话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="97006" uk="manhua-zhangfumingmingshishengqishi" tc="https://mhfm8us.cdndm5.com/98/97006/20260701143112_480x369_40.jpg" ts="3"                         tt="丈夫明明是圣骑士" lu="m1862710" te="丈夫明明是圣骑士 第42话" tus="最新"                          tn="第42话 " au="JAGAE-JAGAE," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/66/65834/20210109112854_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-tianxiadiyiribenzuiqiangwushixuanbasai/" title="天下第一日本最强武士选拔赛" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">天下第一日本最强武士选拔赛</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1862943/" title="天下第一日本最强武士选拔赛 第67话" target="_blank">第67话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="65834" uk="manhua-tianxiadiyiribenzuiqiangwushixuanbasai" tc="https://mhfm3us.cdndm5.com/66/65834/20210109112914_480x369_77.jpg" ts="4"                         tt="天下第一日本最强武士选拔赛，激燃最强武士淘汰赛！赌上国..." lu="m1862943" te="天下第一日本最强武士选拔赛 第67话" tus="最新"                          tn="第67话 " au="中丸洋介-%e4%b8%ad%e4%b8%b8%e6%b4%8b%e4%bb%8b,あずま京太郎-%e3%81%82%e3%81%9a%e3%81%be%e4%ba%ac%e5%a4%aa%e9%83%8e," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm6us.cdndm5.com/87/86208/20241006203824_180x240_14.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-qingmeizhumaqingjie/" title="青梅竹马情结" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">青梅竹马情结</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1821761/" title="青梅竹马情结 第81话" target="_blank">第81话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="86208" uk="manhua-qingmeizhumaqingjie" tc="https://mhfm8us.cdndm5.com/87/86208/20241006203917_480x369_35.jpg" ts="3"                         tt="荷娜有个从在妈妈肚子裡就一起相处的青梅竹马旼澈，在他人..." lu="m1821761" te="青梅竹马情结 第81话" tus="最新"                          tn="第81话 " au="EUNHI-EUNHI," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/88/87850/20241225164402_180x240_11.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-wanwu3/" title="玩物" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">玩物</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1753506/" title="第二季3話" target="_blank">第二季3話 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="87850" uk="manhua-wanwu3" tc="https://mhfm1us.cdndm5.com/88/87850/20241225164423_480x369_30.jpg" ts="3"                         tt="贤道集团副会长李明俊因不良份子痛失爱女，为了报这场血恨..." lu="m1753506" te="第二季3話" tus="最新"                          tn="第二季3話 " au="Q-Boy-Q-Boy," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/78/77673/20220506211600_180x240_29.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-juexinglelajijinengzidongjineng-yi-gonghuiwajiaoderenmenbuzaiduiwoshuo-buxuyao-le/" title="觉醒了垃圾技能自动机能~咦、工会挖角的人们不再对我说「不需要」了" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">觉醒了垃圾技能自动机能~咦、工会挖角的人们不再对我说「不需要」了</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1861875/" title="觉醒了垃圾技能自动机能~咦、工会挖角的人们不再对我说「不需要」了 第87话" target="_blank">第87话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="77673" uk="manhua-juexinglelajijinengzidongjineng-yi-gonghuiwajiaoderenmenbuzaiduiwoshuo-buxuyao-le" tc="https://mhfm6us.cdndm5.com/78/77673/20220506211702_480x369_101.jpg" ts="4"                         tt="觉醒了最便利的技能" lu="m1861875" te="觉醒了垃圾技能自动机能~咦、工会挖角的人们不再对我说「不需要」了 第87话" tus="最新"                          tn="第87话 " au="中岛雾 LA军-%e4%b8%ad%e5%b2%9b%e9%9b%be+LA%e5%86%9b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/88/87087/20241119161933_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-buqiyandedashu-qishishiyingxiong-haowuzijuezhongyiranwudi-sihuzaizhinvdemigongzhibozhongbeibaoguangl/" title="不起眼的大叔。其实是英雄。~毫无自觉中已然无敌，似乎在侄女的迷宫直播中被曝光了~" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">不起眼的大叔。其实是英雄。~毫无自觉中已然无敌，似乎在侄女的迷宫直播中被曝光了~</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864362/" title="不起眼的大叔。其实是英雄。~毫无自觉中已然无敌，似乎在侄女的迷宫直播中被曝光了~ 第37话" target="_blank">第37话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="87087" uk="manhua-buqiyandedashu-qishishiyingxiong-haowuzijuezhongyiranwudi-sihuzaizhinvdemigongzhibozhongbeibaoguangl" tc="https://mhfm1us.cdndm5.com/88/87087/20241119162025_480x369_85.jpg" ts="4"                         tt="不起眼的大叔。其实是英雄。~毫无自觉中已然无敌，似乎在侄..." lu="m1864362" te="不起眼的大叔。其实是英雄。~毫无自觉中已然无敌，似乎在侄女的迷宫直播中被曝光了~ 第37话" tus="最新"                          tn="第37话 " au="三河ごーすと-%e4%b8%89%e6%b2%b3%e3%81%94%e3%83%bc%e3%81%99%e3%81%a8,今野ユウキ-%e4%bb%8a%e9%87%8e%e3%83%a6%e3%82%a6%e3%82%ad," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/94/93366/20251129120422_180x240_11.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-renwainaihunwangxilie/" title="人外耐婚王系列" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">人外耐婚王系列</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1863142/" title="人外耐婚王系列 第56话" target="_blank">第56话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="93366" uk="manhua-renwainaihunwangxilie" tc="https://mhfm8us.cdndm5.com/94/93366/20251129120422_480x369_33.jpg" ts="3"                         tt="画师イトコ推特连载的人类女子和人外男谈恋爱(?)的漫画系列..." lu="m1863142" te="人外耐婚王系列 第56话" tus="最新"                          tn="第56话 " au="イトコ-%e3%82%a4%e3%83%88%e3%82%b3," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm1us.cdndm5.com/42/41957/20190701151032_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zhoushuhuizhan/" title="咒术回战" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">咒术回战</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>完结</span><a href="/m1564694/" title="咒术回战 第271话" target="_blank">第271话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="41957" uk="manhua-zhoushuhuizhan" tc="https://mhfm3us.cdndm5.com/42/41957/20190701151124_480x369_55.jpg" ts="4"                         tt="漫画《咒术回战》是由新锐漫画家芥见下下所作的少年漫画作..." lu="m1564694" te="咒术回战 第271话" tus="完结"                          tn="第271话 " au="芥见下々 -%e8%8a%a5%e8%a7%81%e4%b8%8b%e3%80%85+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm8us.cdndm5.com/100/99970/20261120171518_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-qiujiangruyeshi/" title="秋江入夜时" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">秋江入夜时</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864046/" title="秋江入夜时 第35话" target="_blank">第35话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="99970" uk="manhua-qiujiangruyeshi" tc="https://mhfm3us.cdndm5.com/100/99970/20261120171518_480x369_49.jpg" ts="3"                         tt="身为一国之君的李禄患有衣带症，使他无法正常穿脱衣裳。 某..." lu="m1864046" te="秋江入夜时 第35话" tus="最新"                          tn="第35话 " au="YH-YH,NUHA-NUHA," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/100/99040/20261009111022_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-beifangzhudezuobifuyumoshushixiangshousuixinsuoyudedierrensheng/" title="被放逐的作弊赋予魔术师享受随心所欲的第二人生" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">被放逐的作弊赋予魔术师享受随心所欲的第二人生</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1861991/" title="被放逐的作弊赋予魔术师享受随心所欲的第二人生 第99话" target="_blank">第99话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="99040" uk="manhua-beifangzhudezuobifuyumoshushixiangshousuixinsuoyudedierrensheng" tc="https://mhfm8us.cdndm5.com/100/99040/20261009111022_480x369_52.jpg" ts="3"                         tt="使用魔力强化武器与防具的强化魔术师·雷恩，某天因为公会内..." lu="m1861991" te="被放逐的作弊赋予魔术师享受随心所欲的第二人生 第99话" tus="最新"                          tn="第99话 " au="六志麻あさ-%e5%85%ad%e5%bf%97%e9%ba%bb%e3%81%82%e3%81%95,業務用餅-%e6%a5%ad%e5%8b%99%e7%94%a8%e9%a4%85,kisui-kisui," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm7us.cdndm5.com/93/92880/20260324110748_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-huigongxuejiekepadanyouhenkeai/" title="灰宫学姐可怕但又很可爱" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">灰宫学姐可怕但又很可爱</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864237/" title="灰宫学姐可怕但又很可爱 第50话" target="_blank">第50话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="92880" uk="manhua-huigongxuejiekepadanyouhenkeai" tc="https://mhfm1us.cdndm5.com/93/92880/20260324110912_480x369_44.jpg" ts="3"                         tt="在我们高中的灰宫先辈，害怕害怕。也就是说，其强烈的外表..." lu="m1864237" te="灰宫学姐可怕但又很可爱 第50话" tus="最新"                          tn="第50话 " au="神山すむ-%e7%a5%9e%e5%b1%b1%e3%81%99%e3%82%80," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm4us.cdndm5.com/86/85894/20250901082842_180x240_27.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-yanimao/" title="雅尼猫" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">雅尼猫</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1864338/" title="雅尼猫 第429话" target="_blank">第429话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="85894" uk="manhua-yanimao" tc="https://mhfm4us.cdndm5.com/86/85894/20250901082842_480x369_76.jpg" ts="4"                         tt="事已至此，总之先来一根吧~" lu="m1864338" te="雅尼猫 第429话" tus="最新"                          tn="第429话 " au="にゃんにゃんファクトリー-%e3%81%ab%e3%82%83%e3%82%93%e3%81%ab%e3%82%83%e3%82%93%e3%83%95%e3%82%a1%e3%82%af%e3%83%88%e3%83%aa%e3%83%bc," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover"                       style="background-image: url(https://mhfm9us.cdndm5.com/75/74167/20211218103817_180x240_32.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-zaidixiachengchadianbeixinrendehuobanshadiao-quekaoenhui-moxianzhuaidan-huodele-lv-9999-dehuobanmen-/" title="在地下城差點被信任的伙伴殺掉，卻靠恩惠「無限轉蛋」獲得了Lv9999的伙伴們，於是向前隊友和世界復仇&對他們說「死好」!" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">在地下城差點被信任的伙伴殺掉，卻靠恩惠「無限轉蛋」獲得了Lv9999的伙伴們，於是向前隊友和世界復仇&對他們說「死好」!</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span>
+                            <span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="width: 181px;">
+                            <span>最新</span><a href="/m1859219/" title="在地下城差點被信任的伙伴殺掉，卻靠恩惠「無限轉蛋」獲得了Lv9999的伙伴們，於是向前隊友和世界復仇&對他們說「死好」! 第220话" target="_blank">第220话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="74167" uk="manhua-zaidixiachengchadianbeixinrendehuobanshadiao-quekaoenhui-moxianzhuaidan-huodele-lv-9999-dehuobanmen-" tc="https://mhfm4us.cdndm5.com/75/74167/20211218103913_480x369_116.jpg" ts="4"                         tt="在地下城差點被信任的伙伴殺掉，卻靠恩惠「無限轉蛋」獲得..." lu="m1859219" te="在地下城差點被信任的伙伴殺掉，卻靠恩惠「無限轉蛋」獲得了Lv9999的伙伴們，於是向前隊友和世界復仇&對他們說「死好」! 第220话" tus="最新"                          tn="第220话 " au="明镜シスイ 大前貴史-%e6%98%8e%e9%95%9c%e3%82%b7%e3%82%b9%e3%82%a4+%e5%a4%a7%e5%89%8d%e8%b2%b4%e5%8f%b2," lt="">
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <footer>
+        <div class="page-pagination pull-right mt20">
+            <ul>
+                <li><a href="/manhua-list/" data-index="1" class="active">1</a></li>
+                <li><a href="/manhua-list-p2/" data-index="2" >2</a></li>
+                <li><a href="/manhua-list-p3/" data-index="3" >3</a></li>
+                <li><a href="/manhua-list-p4/" data-index="4" >4</a></li>
+                <li><a href="/manhua-list-p5/" data-index="5" >5</a></li>
+                <li><a href="/manhua-list-p6/" data-index="6" >6</a></li>
+                <li><a href="/manhua-list-p7/" data-index="7" >7</a></li>
+                <li><a href="/manhua-list-p8/" data-index="8" >8</a></li>
+                <li><a href="/manhua-list-p9/" data-index="9" >9</a></li>
+                <li><a href="/manhua-list-p10/" data-index="10" >10</a></li>
+                <li><a href="/manhua-list-p2/" data-index="2"> > </a></li>
+            </ul>
+        </div>
+    </footer>
+</section>
+<script src="https://css122us.cdndm5.com/v202609180933/dm5/js/yqdmlist.js"></script>
+<script src="https://css122us.cdndm5.com/v202609180933/dm5/js/mh-class.js"></script>
+<script type="text/javascript">
+    $(function () {        yqdm.params.sort = 10;        yqdm.oldparams = $.extend({ action: yqdm.action }, yqdm.oldparams, yqdm.params);    });</script>
+<ul class="index-right-float bottom">
+    <!--<li><a href="javascript:void(0);" class="index-side-code"><img class="index-float-code" src="https://css122us.cdndm5.com/v202609180933/dm5/images/manhua_pc_code_1.png"></a></li>-->
+    <li><a href="javascript:void(0);" class="index-side-code" onclick="$('.index-float-code').removeClass('show');"><div class="index-float-code show" style="width: 130px;height: auto;"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/manhua_dm5_code_2.png" style="width: 100%;"><p style="font-size: 12px;margin-top: 5px;color: #989898;">扫码下载APP</p><p style="color: #F73B3B;font-size: 12px;margin-top: 3px;">领取7天VIP(限时)</p></div></a></li>
+    <li><a href="https://i.manben.com" target="_blank">上传<br>漫画</a></li>
+    <li><a href="javascript:slide();" class="index-right-float-top"></a></li>
+</ul>
+<section class="modal-wrap" style="display: none;background-color:rgba(0,0,0,.75)">
+    <div class="modal">
+        <div class="modal-body login-modal" style="width:460px;padding:20px 30px;">
+            <span class="close"><i class="icon icon-close"></i></span>
+            <h1>登录</h1>
+            <div class="account-login-form">
+                <div class="form-wrap">
+                    <p class="tip color-main"></p>
+                    <p><input name="txt_name" type="text" autocomplete="off" value="" placeholder="您的手机号／邮箱／用户名" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p style="margin-bottom:15px;"><input name="txt_password" type="password" autocomplete="off" value="" placeholder="密码" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p class="verify">
+                        <div style="width:400px;padding:0;overflow:hidden;margin-bottom:10px;font-size:14px;display:block;">
+                            <div style="color:#555;height:16px;line-height:16px;margin:0 1px 8px;position:relative">
+                                <label style="font-size:14px;opacity:1;position:absolute;transform:translate(0px, 0px);transition:all 0.25s ease-out 0s;vertical-align:baseline">请点击下方图片，旋转至正确方向</label>
+                                <a class="rotate-refresh" style="background-position: 0% -76px;cursor:pointer;position:absolute;right:0;top:0;color:#1a66b3;text-decoration:none">换一组</a>
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: 0px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -76px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -152px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -228px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                        </div>
+                        <input type="hidden" name="txt_code"  />
+                    </p>
+                    <p style="font-size:12px;color:#2e2d2d;margin-top:15px;">登录即代表您同意<a href="/serviceprotocol/" target="_blank" style="color:#2c58ff;">用户协议</a>和<a href="/yhxz-ysxy/" target="_blank" style="color:#2c58ff;">隐私政策</a></p>
+                    <p>
+                        <button id="btnLogin" class="button">立即登录</button>
+                    </p>
+                    <p class="options">
+                        <label><input name="remember" type="checkbox" value="1">自动登录</label>
+                        <span class="find-pwd"><a href="/back/">忘记密码？</a></span>
+                        <span class="tabs-link pull-right"><a class="" href="/register/" target="_blank">去注册</a></span>
+                    </p>
+                </div>
+                <dl class="three" style="display:none">
+                    <dt>其他账号登录</dt>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-facebook.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-vk.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-ok.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-instagram.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-twitter.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-rss.png" alt=""></span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer container-fluid">
+    <section class="container">
+        <div class="footer-left">
+            <p class="footer-logo">
+                <a href="/">
+                    <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/logo-big.png" alt="">
+                </a>
+            </p>
+            <p class="link">
+                <span><a href="/about/" target="_blank">关于我们</a></span>
+                <span><a href="/help/" target="_blank">建议与投诉</a></span>
+                <span><a href="/mianze/" target="_blank">版权声明</a></span>
+            </p>
+            <p>
+Copyright (C) 2005-2022 www.dm5.com 动漫屋  All rights reserved            </p>
+            <p>
+            </p>
+        </div>
+        <div class="footer-rigth">
+            <ul class="qrcode-list">
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/dm5/images/down-qrcode-2.png" alt="">
+                    <span>手机APP</span>
+                </li>
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/dm5/images/weibo.png" alt="">
+                    <span>新浪微博</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+</footer>
+<div class="alertTop_1" style="display: none;"><p id="alertTop_1"></p></div>
+<div style="display:none">
+    <script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = "//hm.baidu.com/hm.js?fa0ea664baca46780244c3019bbfa951";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+</script>
+<script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src =('https:' == document.location.protocol ? 'https://' : 'http://') + "w.cnzz.com/c.php?id=30089965";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();//1277928702
+    </script><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MP98J9MJ9J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MP98J9MJ9J');
+</script><script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://')+"w.cnzz.com/c.php?id=30090267";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();//1277928762
+    </script><script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "//hm.baidu.com/hm.js?6580fa76366dd7bfcf663327c0bcfbe2";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script><script type="text/javascript">
+var doubtfuluid=0;
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src ='https://css122us.cdndm5.com/v202609180933/dm5/js/u-fp.min.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script></div>
+<script src="https://css122us.cdndm5.com/v202609180933/dm5/js/mangatip.min.js"></script>
+<script type="text/javascript">
+    var isPhone = false;</script>
+<link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/qr-dialog.css">
+ <div id="sidebar-list"><script type="text/javascript">window.DM5_RECORD_AKEY='aspx_1_comiclist_aspx';</script><script type="text/javascript">window.DM5_AD_FREQUENCY_CONFIGS=window.DM5_AD_FREQUENCY_CONFIGS||[];window.DM5_AD_FREQUENCY_CONFIGS.push({cookie:'dm5_ad_frequency',day:'20261206',type:'ad',tag:'sidebar-list',adId:6357,locationId:356,showTimes:5,showTime:0,chapterCount:0});</script><script type="text/javascript">getjscallback('/wx20190904.js?cid=5023&v=20261204135254&a=17&p=0',null,'sidebar-list','0','356');</script><script type="text/javascript">var h = $("#sidebar-list").width()*NaN;$("#sidebar-list").css("height",h + "px");</script><script type="text/javascript">addtogroup(356,0, 6357, 'sidebar-list');</script></div>
+     <div id="read-popup-list"><script type="text/javascript">window.DM5_AD_FREQUENCY_CONFIGS=window.DM5_AD_FREQUENCY_CONFIGS||[];window.DM5_AD_FREQUENCY_CONFIGS.push({cookie:'dm5_ad_frequency',day:'20261206',type:'ad',tag:'read-popup-list',adId:6358,locationId:355,showTimes:5,showTime:5000,chapterCount:0});</script><script type="text/javascript">getjscallback('/wx20190904.js?cid=5024&v=20261204135254&a=17&p=0',null,'read-popup-list','0','355');</script><script type="text/javascript">var h = $("#read-popup-list").width()*NaN;$("#read-popup-list").css("height",h + "px");</script><script type="text/javascript">addtogroup(355,0, 6358, 'read-popup-list');</script></div>
+ <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/qr-dialog.min.js"></script>
+</body>
+</html>

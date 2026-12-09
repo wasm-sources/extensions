@@ -1,0 +1,87 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 5222101826721428426
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Yazar",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Çizer",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Yayın Yılı",
+   "default": ""
+  },
+  {
+   "type": "Group",
+   "name": "Durum",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Tamamlandı",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Devam Ediyor",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "İptal Edildi",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ara Verildi",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Yakında",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Sıralama",
+   "values": [
+    "İlgililik",
+    "En Son",
+    "A-Z",
+    "Puan",
+    "Trend",
+    "En Çok Görüntülenen",
+    "Yeni"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Yetişkin İçerik",
+   "values": [
+    "Tümü",
+    "Hiçbiri",
+    "Yalnızca"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796498905518
+}

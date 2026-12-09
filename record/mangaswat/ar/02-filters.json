@@ -1,0 +1,90 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 7657007209499352344
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "الترتيب حسب",
+   "values": [
+    "المتابعين",
+    "المشاهدات",
+    "التقييم",
+    "عدد الفصول",
+    "تاريخ الإضافة",
+    "الاسم"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "النوع",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "مانهوا كوري",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "مانها صيني",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "مانجا ياباني",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "ياباني ملون",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "كوميكس",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "ويبتون انجليزي",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "الحالة",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "مستمر",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "مكتمل",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "متوقف مؤقت",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "اضغط على 'إعادة تعيين' لتحميل الفلاتر"
+  }
+ ],
+ "recordedAt": 1796584279856
+}

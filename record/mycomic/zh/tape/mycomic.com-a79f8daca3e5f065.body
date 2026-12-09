@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <script>
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-NBDC4TBL');
+        </script>
+        <link rel="alternate" hreflang="zh-Hant" href="https://mycomic.com/comics/zzzz-missing" />
+        <link rel="alternate" hreflang="zh-Hans" href="https://mycomic.com/cn/comics/zzzz-missing" />
+        <link rel="alternate" hreflang="x-default" href="https://mycomic.com/comics/zzzz-missing" />
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+        <meta name="description" content="MYCOMIC 我的漫畫擁有海量中文化漫畫，每日為你即時更新日本漫畫，韓國漫畫，國產漫畫與歐美漫畫。" />
+        <meta name="keywords" content="MYCOMIC, 我的漫畫, 漫畫, 日本漫畫, 韓國漫畫, 國產漫畫, 歐美漫畫, 中文化漫畫, 中文化, 漢化組, 免費, 每日更新" />
+        <meta name="author" content="MYCOMIC - 我的漫畫">
+        <meta property="og:url" content="https://mycomic.com/comics/zzzz-missing" />
+        <meta property="og:site_name" content="MYCOMIC - 我的漫畫" />
+        <meta property="og:title" content="MYCOMIC - 我的漫畫" />
+        <meta property="og:description" content="MYCOMIC 我的漫畫擁有海量中文化漫畫，每日為你即時更新日本漫畫，韓國漫畫，國產漫畫與歐美漫畫。" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://biccam.com/img/logo-square.png" />
+        <meta name="twitter:image" content="https://biccam.com/img/logo-square.png" />
+        <meta name="twitter:image:alt" content="MYCOMIC - 我的漫畫" />
+        <meta name="twitter:title" content="MYCOMIC - 我的漫畫" />
+        <meta name="twitter:description" content="MYCOMIC 我的漫畫擁有海量中文化漫畫，每日為你即時更新日本漫畫，韓國漫畫，國產漫畫與歐美漫畫。" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@mycomiccom" />
+        <meta name="twitter:creator" content="@mycomiccom" />
+        <title>MYCOMIC - 我的漫畫</title>
+        <link rel="preconnect" href="https://biccam.com">
+        <link rel="preload" as="font" href="/fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin />
+        <link rel="preload" as="font" href="/fonts/inter-latin-500-normal.woff2" type="font/woff2" crossorigin />
+        <style>
+            @font-face {
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 400;
+                font-display: swap;
+                src: local(''),
+                    url('/fonts/inter-latin-400-normal.woff2') format('woff2'),
+                    url('/fonts/inter-latin-400-normal.woff') format('woff');
+            }
+
+            @font-face {
+                font-family: 'Inter';
+                font-style: normal;
+                font-weight: 500;
+                font-display: swap;
+                src: local(''),
+                url('/fonts/inter-latin-500-normal.woff2') format('woff2'),
+                url('/fonts/inter-latin-500-normal.woff') format('woff');
+            }
+        </style>
+        <link rel="icon" type="image/x-icon" href="https://biccam.com/img/favicon.png">
+        <link rel="preload" as="style" href="https://mycomic.com/build/assets/app-BpLSj630.css" /><link rel="modulepreload" href="https://mycomic.com/build/assets/app-5y23B7Sb.js" /><link rel="stylesheet" href="https://mycomic.com/build/assets/app-BpLSj630.css" data-navigate-track="reload" /><script type="module" src="https://mycomic.com/build/assets/app-5y23B7Sb.js" data-navigate-track="reload"></script>    </head>
+    <body
+        x-cloak
+        x-data="{
+            locale: 'zh',
+            cdnUrl: 'https://biccam.com',
+            maxComicId: 55355,
+            loginAction: null,
+            cdn(path) {
+                return this.cdnUrl + path;
+            },
+            isDesktop() {
+                return document.documentElement.clientWidth >= 1024;
+            },
+            prefixScenario(scenario) {
+                return (this.isDesktop() ? 'desktop' : 'mobile') + '-' + scenario;
+            },
+            comicUrl(comic) {
+                let url = 'https://mycomic.com/comics/:comic'.replace(':comic', comic.id);
+
+                if (comic.recommend_id) {
+                    url += `#${comic.recommend_id}`;
+                }
+
+                return this.appendRecommendId(url);
+            },
+            chapterUrl(chapter) {
+                if (! chapter.id) {
+                    chapter = { id: chapter };
+                }
+
+                let url = 'https://mycomic.com/chapters/:chapter'.replace(':chapter', chapter.id);
+
+                if (chapter.recommend_id) {
+                    url += `#${chapter.recommend_id}`;
+                }
+
+                return this.appendRecommendId(url);
+            },
+            appendRecommendId(url) {
+                return url + (window.recommendId ? `#${window.recommendId}` : '');
+            },
+            placeholders(count) {
+                let i, placeholders = [];
+
+                for (i = 0; i < count; i++) {
+                    placeholders.push([]);
+                }
+
+                return placeholders;
+            },
+            lozadObserve() {
+                window.lozad('.lozad', {
+                    rootMargin: '0px 0px 4000px 0px',
+                }).observe();
+            },
+            syncUserUuid(userUuid) {
+                if (userUuid) {
+                    window.userUuid = userUuid;
+
+                    Cookies.set('user_uuid', window.userUuid, { expires: 365 });
+                }
+            },
+            getRecommendations(scenario, count, comicId) {
+                const data = {
+                    scenario: scenario,
+                    cascadeCreate: true,
+                    returnProperties: true,
+                    includedProperties: [
+                        this.locale === 'zh' ? 'name' : 'name_cn',
+                        'recent_chapter_id',
+                        this.locale === 'zh' ? 'recent_chapter_title' : 'recent_chapter_title_cn',
+                        'recent_chapter_title_cn',
+                        'cover_image_path',
+                    ],
+                };
+
+                const transformResponse = response => response.recomms.map(item => {
+                    item.values.id = item.id;
+                    item.values.recommend_id = response.recommId;
+
+                    if (this.locale === 'cn') {
+                        item.values.name = item.values.name_cn;
+                        item.values.recent_chapter_title = item.values.recent_chapter_title_cn;
+                    }
+
+                    return item.values;
+                });
+
+                const ensureUserUuid = callback => {
+                    if (! window.userUuid) {
+                        return setTimeout(() => ensureUserUuid(callback), 50);
+                    }
+
+                    callback();
+                };
+
+                if (comicId) {
+                    return new Promise(resolve => {
+                        ensureUserUuid(() => {
+                            recombeeClient.send(new recombee.RecommendItemsToItem(comicId, window.userUuid, count, data)).then(response => {
+                                resolve(transformResponse(response));
+                            });
+                        });
+                    });
+                }
+
+                return new Promise(resolve => {
+                    ensureUserUuid(() => {
+                        recombeeClient.send(new recombee.RecommendItemsToUser(window.userUuid, count, data)).then(response => {
+                            resolve(transformResponse(response));
+                        });
+                    });
+                });
+            },
+        }"
+        x-init="$nextTick(() => {
+            lozadObserve();
+        });"
+        class="relative min-h-screen bg-slate-50 dark:bg-zinc-800 dark"
+    >
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBDC4TBL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <header class="[grid-area:header] z-10 min-h-14  fixed top-0 left-0 right-0 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700" data-flux-header>
+            <div class="mx-auto w-full h-full [:where(&)]:max-w-7xl px-6 lg:px-8 flex items-center">
+            <button type="button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg w-10 flex -ml-2.5 bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-400 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white     shrink-0 lg:hidden mr-2" data-flux-button="data-flux-button" x-data="" x-on:click="document.body.hasAttribute('data-show-stashed-sidebar') ? document.body.removeAttribute('data-show-stashed-sidebar') : document.body.setAttribute('data-show-stashed-sidebar', '')" data-flux-sidebar-toggle="data-flux-sidebar-toggle" aria-label="Toggle sidebar">
+        <svg class="shrink-0 [:where(&amp;)]:size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/>
+</svg>
+    </button>
+
+            <a href="https://mycomic.com" class="h-10 flex items-center mr-4 gap-2 dark:hidden" data-flux-brand>
+    <span class="text-xl text-zinc-900 dark:text-zinc-100 font-medium truncate font-sans"><span>MY</span><span class="text-red-600 dark:text-red-500">COMIC</span></span>
+</a>
+<a href="https://mycomic.com" class="h-10 flex items-center mr-4 gap-2 hidden dark:flex" data-flux-brand>
+    <span class="text-xl text-zinc-900 dark:text-zinc-100 font-medium truncate font-sans"><span>MY</span><span class="text-red-600 dark:text-red-500">COMIC</span></span>
+</a>
+
+            <nav class="flex items-center gap-1 py-3  -mb-px max-lg:hidden" data-flux-navbar>
+    <a href="https://mycomic.com/comics" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="ml-3 flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>漫畫資料庫</div>
+    </a>
+                                    <a href="https://mycomic.com/rank" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="ml-3 flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>漫畫排行</div>
+    </a>
+                                    <a href="https://mycomic.com/bookmarks" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="ml-3 flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>我的收藏</div>
+    </a>
+                                    <a href="https://mycomic.com/records" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="ml-3 flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>觀看記錄</div>
+    </a>
+                                <a href="1" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items" :href="comicUrl({ id: Math.floor(Math.random() * maxComicId) })">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="ml-3 flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>隨機漫畫</div>
+    </a>
+</nav>
+
+            <div class="flex-1" data-flux-spacer></div>
+
+            <nav class="flex items-center gap-1 py-3" data-flux-navbar>
+    <form action="https://mycomic.com/comics" method="get" class="hidden md:block">
+                    <div class="w-full relative block group/input" data-flux-input>
+                            <div class="z-10 pointer-events-none absolute top-0 bottom-0 flex items-center justify-center text-xs text-zinc-400/75 pl-3 left-0">
+                    <svg class="shrink-0 [:where(&amp;)]:size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"/>
+</svg>
+
+                        </div>
+            
+            <input
+                type="text"
+                
+                class="w-full border rounded-lg block disabled:shadow-none dark:shadow-none appearance-none text-sm py-1.5 h-8 leading-[1.125rem] pl-10 pr-3 bg-white dark:bg-white/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-sm border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5" placeholder="搜尋..."
+                 name="q"                                                                 data-flux-control
+                data-flux-group-target
+            >
+
+            
+            
+            
+            
+            
+                    </div>
+                </form>
+                <ui-tooltip position="bottom center"  data-flux-tooltip >
+    <button type="button" class="px-3 h-8 flex items-center rounded-lg relative !px-2.5 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white md:hidden" data-flux-navbar-items="data-flux-navbar-items" @click="document.body.hasAttribute('data-show-stashed-sidebar') ? document.body.removeAttribute('data-show-stashed-sidebar') : document.body.setAttribute('data-show-stashed-sidebar', ''); document.getElementById('sidebar-search').focus();" aria-label="搜尋">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M10.5 3.75a6.75 6.75 0 1 0 0 13.5 6.75 6.75 0 0 0 0-13.5ZM2.25 10.5a8.25 8.25 0 1 1 14.59 5.28l4.69 4.69a.75.75 0 1 1-1.06 1.06l-4.69-4.69A8.25 8.25 0 0 1 2.25 10.5Z" clip-rule="evenodd"/>
+</svg>
+
+        
+                    </div>
+    </button>
+
+            <div popover="manual" class="relative py-2 px-2.5 rounded-md text-xs text-white font-medium bg-zinc-800 dark:bg-zinc-700 dark:border dark:border-white/10 p-0 overflow-visible" data-flux-tooltip-content>
+    搜尋
+
+    </div>
+    </ui-tooltip>
+                <ui-tooltip position="bottom center"  data-flux-tooltip >
+    <button type="button" class="px-3 h-8 flex items-center rounded-lg relative !px-2.5 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white hidden md:flex" data-flux-navbar-items="data-flux-navbar-items" x-data="" @click.prevent="$store.darkMode.toggle()" aria-label="切換夜間模式">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd"/>
+</svg>
+
+        
+                    </div>
+    </button>
+
+            <div popover="manual" class="relative py-2 px-2.5 rounded-md text-xs text-white font-medium bg-zinc-800 dark:bg-zinc-700 dark:border dark:border-white/10 p-0 overflow-visible" data-flux-tooltip-content>
+    切換夜間模式
+
+    </div>
+    </ui-tooltip>
+                <ui-dropdown position="bottom end"  data-flux-dropdown>
+    <ui-tooltip position="bottom center"  data-flux-tooltip >
+    <button type="button" class="px-3 h-8 flex items-center rounded-lg relative  text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:after:absolute data-[current]:after:-bottom-3 data-[current]:after:inset-x-0 data-[current]:after:h-[2px] data-[current]:after:bg-zinc-800 data-[current]:after:dark:bg-white" data-flux-navbar-items="data-flux-navbar-items">
+        <div class=" flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content><img width="20" height="20" src="https://biccam.com/img/flags/zh.png" alt="繁體中文"></div>
+    </button>
+
+            <div popover="manual" class="relative py-2 px-2.5 rounded-md text-xs text-white font-medium bg-zinc-800 dark:bg-zinc-700 dark:border dark:border-white/10 p-0 overflow-visible" data-flux-tooltip-content>
+    切換語言
+
+    </div>
+    </ui-tooltip>
+                    <ui-menu
+    class="[:where(&amp;)]:min-w-48 p-[.3125rem] rounded-lg shadow-sm border border-zinc-200 dark:border-zinc-600 bg-white dark:bg-zinc-700 focus:outline-none"
+    popover="manual"
+    data-flux-menu
+>
+    <a href="https://mycomic.com/comics/zzzz-missing" data-current="data-current" class="flex items-center px-2 py-1.5 w-full focus:outline-none rounded-md text-left text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-[active]:bg-zinc-50 dark:text-white data-[active]:dark:bg-zinc-600 [&amp;_[data-flux-menu-item-icon]]:text-zinc-400 dark:[&amp;_[data-flux-menu-item-icon]]:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current" data-flux-menu-item="data-flux-menu-item">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <img width="14" height="14" src="https://biccam.com/img/flags/zh.png" alt="繁體中文" class="mr-2">
+                                繁體中文
+    </a>
+                                                    <a href="https://mycomic.com/cn/comics/zzzz-missing" class="flex items-center px-2 py-1.5 w-full focus:outline-none rounded-md text-left text-sm font-medium [&amp;[disabled]]:opacity-50 text-zinc-800 data-[active]:bg-zinc-50 dark:text-white data-[active]:dark:bg-zinc-600 [&amp;_[data-flux-menu-item-icon]]:text-zinc-400 dark:[&amp;_[data-flux-menu-item-icon]]:text-white/60 [&amp;[data-active]_[data-flux-menu-item-icon]]:text-current" data-flux-menu-item="data-flux-menu-item">
+        <div class="w-7 hidden [[data-flux-menu]:has(>[data-flux-menu-item-has-icon])_&]:block"></div>
+    
+    <img width="14" height="14" src="https://biccam.com/img/flags/cn.png" alt="简体中文" class="mr-2">
+                                简体中文
+    </a>
+</ui-menu>
+</ui-dropdown>
+</nav>
+        </div>
+    </header>
+
+        <div
+    class="z-10 fixed inset-0 bg-black/10 hidden [[data-show-stashed-sidebar]_&]:block lg:[[data-show-stashed-sidebar]_&]:hidden"
+    x-data x-on:click="document.body.removeAttribute('data-show-stashed-sidebar')"
+></div>
+
+<div class="[grid-area:sidebar] z-[1] flex flex-col gap-4 [:where(&amp;)]:w-64 p-4 max-lg:[&amp;[data-mobile-cloak]]:hidden [[data-show-stashed-sidebar]_&amp;]:!translate-x-0 lg:!translate-x-0 !z-20 data-[stashed]:!left-0 data-[stashed]:!fixed data-[stashed]:!top-0 data-[stashed]:!min-h-dvh data-[stashed]:!max-h-dvh max-h-dvh overflow-y-auto overscroll-contain lg:hidden bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-700" x-bind:data-stashed="! screenLg" x-resize.document="screenLg = window.innerWidth &gt;= 1024" x-init="$el.style.transform = &#039;translateX(-100%)&#039;; $el.removeAttribute(&#039;data-mobile-cloak&#039;); $el.classList.add(&#039;transition-transform&#039;)" x-bind:style="{ position: &#039;sticky&#039;, top: $el.offsetTop + &#039;px&#039;, &#039;max-height&#039;: &#039;calc(100dvh - &#039; + $el.offsetTop + &#039;px)&#039; }" x-data="{ screenLg: window.innerWidth >= 1024 }" data-mobile-cloak data-flux-sidebar>
+    <button type="button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg w-10 inline-flex  bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-400 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white     shrink-0 lg:hidden" data-flux-button="data-flux-button" x-data="" x-on:click="document.body.hasAttribute('data-show-stashed-sidebar') ? document.body.removeAttribute('data-show-stashed-sidebar') : document.body.setAttribute('data-show-stashed-sidebar', '')" data-flux-sidebar-toggle="data-flux-sidebar-toggle" aria-label="Toggle sidebar">
+        <svg class="shrink-0 [:where(&amp;)]:size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
+</svg>
+    </button>
+
+            <form action="https://mycomic.com/comics" method="get">
+                <div class="w-full relative block group/input" data-flux-input>
+                            <div class="z-10 pointer-events-none absolute top-0 bottom-0 flex items-center justify-center text-xs text-zinc-400/75 pl-3 left-0">
+                    <svg class="shrink-0 [:where(&amp;)]:size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"/>
+</svg>
+
+                        </div>
+            
+            <input
+                type="text"
+                
+                class="w-full border rounded-lg block disabled:shadow-none dark:shadow-none appearance-none text-sm py-1.5 h-8 leading-[1.125rem] pl-10 pr-3 bg-white dark:bg-white/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-sm border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5" placeholder="搜尋..." id="sidebar-search"
+                 name="q"                                                                 data-flux-control
+                data-flux-group-target
+            >
+
+            
+            
+            
+            
+            
+                    </div>
+            </form>
+
+            <nav class="flex flex-col overflow-visible min-h-auto" data-flux-navlist>
+    <a href="https://mycomic.com" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>主頁</div>
+    </a>
+                                    <a href="https://mycomic.com/comics" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>漫畫資料庫</div>
+    </a>
+                                    <a href="https://mycomic.com/rank" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>漫畫排行</div>
+    </a>
+                                    <a href="https://mycomic.com/bookmarks" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>我的收藏</div>
+    </a>
+                                    <a href="https://mycomic.com/records" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>觀看記錄</div>
+    </a>
+                                <a href="1" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item" :href="comicUrl({ id: Math.floor(Math.random() * maxComicId) })">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>隨機漫畫</div>
+    </a>
+</nav>
+
+            <div class="flex-1" data-flux-spacer></div>
+
+            <nav class="flex flex-col overflow-visible min-h-auto" data-flux-navlist>
+    <button type="button" class="h-10 lg:h-8 relative flex items-center gap-3 rounded-lg  py-0 text-left w-full px-3 my-px border-zinc-200 text-zinc-500 dark:text-white/80 hover:text-zinc-800 hover:dark:text-white hover:bg-zinc-100 hover:dark:bg-white/10 data-[current]:text-zinc-800 data-[current]:dark:text-zinc-100 data-[current]:bg-white data-[current]:dark:bg-white/10 data-[current]:border data-[current]:border-zinc-200 data-[current]:dark:border-white/10 data-[current]:shadow-sm" data-flux-navlist-item="data-flux-navlist-item" x-on:click.prevent="$store.darkMode.toggle()">
+        <div class="relative">
+            <svg class="shrink-0 [:where(&amp;)]:size-6 !size-4" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd"/>
+</svg>
+
+        
+                    </div>
+    
+            <div class="flex-1 text-sm font-medium leading-none whitespace-nowrap [[data-nav-footer]_&]:hidden [[data-nav-sidebar]_[data-nav-footer]_&]:block" data-content>切換夜間模式</div>
+    </button>
+</nav>
+</div>
+
+
+        <div class="[grid-area:main] p-6 lg:p-8 [[data-flux-container]_&amp;]:px-0 mx-auto w-full [:where(&amp;)]:max-w-7xl mt-14" data-flux-main>
+    <div class="grid place-content-center px-4">
+        <div class="text-center">
+            <h1 class="text-9xl font-black text-gray-200 dark:text-gray-700">404</h1>
+            <p class="text-2xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+                喔噢!
+            </p>
+            <p class="mt-4 text-gray-500 dark:text-gray-400">找不到頁面</p>
+            <a href="https://mycomic.com" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg px-4 inline-flex  bg-zinc-800 hover:bg-zinc-900 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-800  shadow-[inset_0px_1px_theme(colors.zinc.900),inset_0px_2px_theme(colors.white/.15)] dark:shadow-none [[data-flux-button-group]_&amp;]:border-r [:is([data-flux-button-group]&gt;&amp;:last-child,_[data-flux-button-group]_:last-child&gt;&amp;)]:border-r-0 [[data-flux-button-group]_&amp;]:border-black [[data-flux-button-group]_&amp;]:dark:border-zinc-900/25  mt-8" data-flux-button="data-flux-button" data-flux-group-target="data-flux-group-target">
+        返回主頁
+    </a>
+        </div>
+    </div>
+
+                            <footer>
+                    <div class="text-center py-16">
+                        <ui-tooltip position="top center"  data-flux-tooltip >
+    <button type="button" class="relative items-center font-medium justify-center gap-2 whitespace-nowrap disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none h-10 text-sm rounded-lg w-10 inline-flex  bg-transparent hover:bg-zinc-800/5 dark:hover:bg-white/15 text-zinc-400 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white" data-flux-button="data-flux-button" @click="window.scrollTo({ top: 0, behavior: 'smooth' });" aria-label="返回最頂">
+        <svg class="shrink-0 [:where(&amp;)]:size-5" data-flux-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-.75-4.75a.75.75 0 0 0 1.5 0V8.66l1.95 2.1a.75.75 0 1 0 1.1-1.02l-3.25-3.5a.75.75 0 0 0-1.1 0L6.2 9.74a.75.75 0 1 0 1.1 1.02l1.95-2.1v4.59Z" clip-rule="evenodd"/>
+</svg>
+    </button>
+
+            <div popover="manual" class="relative py-2 px-2.5 rounded-md text-xs text-white font-medium bg-zinc-800 dark:bg-zinc-700 dark:border dark:border-white/10 p-0 overflow-visible" data-flux-tooltip-content>
+    返回最頂
+
+    </div>
+    </ui-tooltip>
+                    </div>
+                    <div>
+                        <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                            <div>
+                                <div class="mb-4">
+                                    <a href="https://mycomic.com" class="h-10 flex items-center mr-4 gap-2 dark:hidden" data-flux-brand>
+    <span class="text-xl text-zinc-900 dark:text-zinc-100 font-medium truncate font-sans"><span>MY</span><span class="text-red-600 dark:text-red-500">COMIC</span></span>
+</a>
+<a href="https://mycomic.com" class="h-10 flex items-center mr-4 gap-2 hidden dark:flex" data-flux-brand>
+    <span class="text-xl text-zinc-900 dark:text-zinc-100 font-medium truncate font-sans"><span>MY</span><span class="text-red-600 dark:text-red-500">COMIC</span></span>
+</a>
+                                </div>
+                                <div class="text-sm text-zinc-500 dark:text-white/70 text-balance" data-flux-subheading>
+    MYCOMIC 我的漫畫擁有海量中文化漫畫，每日為你即時更新日本漫畫，韓國漫畫，國產漫畫與歐美漫畫。
+</div>
+                            </div>
+                            <div class="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
+                                <div class="md:grid md:grid-cols-2 md:gap-8">
+                                    <div>
+                                        <div class="font-medium text-zinc-800 dark:text-white text-base [&amp;:has(+[data-flux-subheading])]:mb-2 [[data-flux-subheading]+&amp;]:mt-2" data-flux-heading>排序</div>
+                                        <ul role="list" class="mt-6 space-y-4">
+                                            <li><a href="https://mycomic.com/comics" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">最新上架</a></li>
+                                            <li><a href="https://mycomic.com/comics?sort=-update" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">最近更新</a></li>
+                                            <li><a href="https://mycomic.com/comics?sort=-views" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">最高人氣</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-10 md:mt-0">
+                                        <div class="font-medium text-zinc-800 dark:text-white text-base [&amp;:has(+[data-flux-subheading])]:mb-2 [[data-flux-subheading]+&amp;]:mt-2" data-flux-heading>適合受眾</div>
+                                        <ul role="list" class="mt-6 space-y-4">
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Baudience%5D=shaonv" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">少女</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Baudience%5D=shaonian" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">少年</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Baudience%5D=qingnian" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">青年</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Baudience%5D=ertong" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">兒童</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Baudience%5D=tongyong" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">通用</a></li>
+                                                                                    </ul>
+                                    </div>
+                                </div>
+                                <div class="md:grid md:grid-cols-2 md:gap-8">
+                                    <div>
+                                        <div class="font-medium text-zinc-800 dark:text-white text-base [&amp;:has(+[data-flux-subheading])]:mb-2 [[data-flux-subheading]+&amp;]:mt-2" data-flux-heading>作品地區</div>
+                                        <ul role="list" class="mt-6 space-y-4">
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=japan" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">日本</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=hongkong" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">港台</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=europe" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">歐美</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=china" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">內地</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=korea" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">韓國</a></li>
+                                                                                            <li><a href="https://mycomic.com/comics?filter%5Bcountry%5D=other" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">其他</a></li>
+                                                                                    </ul>
+                                    </div>
+                                    <div class="mt-10 md:mt-0">
+                                        <div class="font-medium text-zinc-800 dark:text-white text-base [&amp;:has(+[data-flux-subheading])]:mb-2 [[data-flux-subheading]+&amp;]:mt-2" data-flux-heading>目前進度</div>
+                                        <ul role="list" class="mt-6 space-y-4">
+                                            <li><a href="https://mycomic.com/comics?filter%5Bend%5D=0" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">連載中</a></li>
+                                            <li><a href="https://mycomic.com/comics?filter%5Bend%5D=1" class="text-sm/6 hover:text-gray-700 dark:text-gray-400 hover:dark:text-white">已完結</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
+                            <p class="text-sm/6 text-gray-500">&copy; 2026 MYCOMIC - 我的漫畫</p>
+                        </div>
+                    </div>
+                </footer>
+</div>
+        
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2fbe19a36e2f402ba463973e12aa8072","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

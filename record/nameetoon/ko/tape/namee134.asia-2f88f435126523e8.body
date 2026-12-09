@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="renderer" content="webkit">
+	<meta name="keywords"  content="나미툰,무료웹툰,무료만화,웹툰미리보기,네이버웹툰,다음웹툰,웹툰사이트,레진코믹스,성인웹툰,포토툰,무료만화,만화,망가,인기웹툰,웹툰무료보기" />
+	<meta name="description" content="다양한 웹툰들을 나미툰에서 확인해보세요." />
+
+	<meta property="og:title" content="나미툰 무료웹툰" />
+	<meta property="og:site_name" content="나미툰 무료웹툰" />
+	<meta property="og:author" content="웹툰 미리보기,무료웹툰,성인웹툰" />
+	<meta property="og:description" content="나미툰 무료웹툰" />
+
+
+    <title>NameeToon 나미툰</title>
+    <link rel="shortcut icon" type="image/x-icon" href="Horizontal/favicon.ico">
+    <!-- google font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet" type="text/css" />
+    <link href="/public/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/public/assets/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="/public/assets/css/ionicons.css" rel="stylesheet" type="text/css">
+    <link href="/public/assets/css/simple-line-icons.css" rel="stylesheet" type="text/css">
+    <link href="/public/assets/css/jquery.mCustomScrollbar.css" rel="stylesheet">
+    <link href="/public/assets/css/style.css?v=1796572250" rel="stylesheet">
+    <link href="/public/assets/css/toon_style.css?v=1796572250" rel="stylesheet">
+    <link href="/public/assets/css/responsive.css?v=1796572250" rel="stylesheet">
+	<script type="text/javascript" src="/public/assets/js/jquery.min.js"></script>
+
+ 
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K6ZDH23G0M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K6ZDH23G0M');
+</script>
+
+</head>
+
+<body id='topb'>
+    <div class="wrapper" >
+    <!-- header -->
+        <header class="main-header">
+            <div class="container_header">
+                <div class="header_top p_w">
+               
+                    <div class="logo_box" style='max-height:70px;padding-left:5px'><img src='./public/assets/img/nlll.png' style='height:100%;cursor:pointer' onclick='location.href="https://namee139.asia"'></div>
+                    <div class="header_search">
+                        <form method="get" action="https://namee139.asia">
+                            <input type="text" name='search' value=""  class="fBold" id="searchInput" placeholder="키워드를 입력하세요">
+                            <button><i class="fa fa-search" aria-hidden="true"></i></button>
+                        </form>
+                    </div>
+                    <div class="m_menu_btn"><a href="#" onclick="show_hide_memu()"><img src="/public/assets/img/icon_menu.png"></a></div>
+                </div>
+
+            </div>
+            <div class="menu_header">
+                <div class="menu_header_box p_w">
+                    <div class="menu_box ">
+                        <ul>
+                            <li><a href="./index.php?wt_fin=연재중&w=0"><img src="/public/assets/img/menu_icon_1.png">연재</a></li>
+                            <li><a href="./index.php?cate=성인"><img src="/public/assets/img/menu_icon_2.png">성인</a></li>
+                            <li><a href="./index.php?wt_fin=완결&w=0"><img src="/public/assets/img/menu_icon_3.png">완결</a></li>
+                            <li><a href="./index.php?b=y"><img src="/public/assets/img/menu_icon_4.png">북마크</a></li>
+                            <li><a href="https://dadtv1.com/#/" target="_blank"><img src="/public/assets/img/menu_icon_5.png">드라마/예능</a></li> 
+                        </ul>
+                    </div>
+                    <!-- <div class="member_box">
+
+                        <div><button><i class="fa fa-user" aria-hidden="true"></i>로그인</button></div>
+                        <div><button><i class="fa fa-lock" aria-hidden="true"></i>회원가입</button></div>
+                    </div> -->
+                </div>
+
+            </div>
+
+		<div style="padding:10px;text-align:center;width:100%;background:#000;margin-top:10px">
+			<a href="https://t.me/NAMEETOON" style="font-size:12px;color:#fff;border:none;padding:0px;margin:0px;" target="_blank"><i class="fa fa-telegram" aria-hidden="true" style="color:#3da2f8;"></i> 광고문의 텔레그램 @NAMEETOON</a>
+		  </div>
+            
+<style>
+.nm_notice_header{
+    width:100%;
+    background:linear-gradient(90deg,#111,#1d1d1d,#111);
+    border-top:2px solid #ffee5e;
+    border-bottom:2px solid #ffee5e;
+    position:relative;
+    overflow:hidden;
+    z-index:999;
+}
+
+.nm_notice_header::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.18),
+        transparent
+    );
+    animation:nm_notice_shine 4s linear infinite;
+}
+
+@keyframes nm_notice_shine{
+    0%{
+        left:-120%;
+    }
+    100%{
+        left:140%;
+    }
+}
+
+.nm_notice_wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:12px 10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:2;
+}
+
+.nm_notice_item{
+    background:#222;
+    border:1px solid #ffee5e;
+    border-radius:40px;
+    padding:10px 18px;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.4;
+    transition:all .25s ease;
+    box-shadow:0 0 10px rgba(255,238,94,0.18);
+}
+
+.nm_notice_item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(255,238,94,0.5);
+}
+
+.nm_notice_item a{
+    color:#ffee5e;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.nm_notice_item a:hover{
+    text-decoration:underline;
+}
+
+.nm_notice_icon{
+    margin-right:6px;
+    animation:nm_notice_blink 1.4s infinite;
+}
+
+@keyframes nm_notice_blink{
+    0%{opacity:1;}
+    50%{opacity:.45;}
+    100%{opacity:1;}
+}
+
+@media screen and (max-width:768px){
+
+    .nm_notice_wrap{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .nm_notice_item{
+        width:94%;
+        text-align:center;
+        font-size:13px;
+        padding:10px 12px;
+    }
+
+}
+</style>
+
+<div class="nm_notice_header">
+    <div class="nm_notice_wrap">
+
+
+        <div class="nm_notice_item">
+            <span class="nm_notice_icon">📢</span>
+            텔레그램 공식채널 :
+            <a href="https://t.me/nameetoonlink" target="_blank">
+                @nameetoonlink
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+        </header>
+
+		<div id="" class="container_full" style='padding-top:10px' >
+			<style type="text/css">
+	.pd{
+		padding:0px
+	}
+</style>
+
+<!-- 작은배너 -->
+<div id="" class=" row" style='max-width:1140px;width:100%;text-align:center;margin:0px auto'>
+    
+
+
+<!-- 썬뱃  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://xn--mi3bz4k.com/" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/S 400x100.png" alt="banner.gif" width="100%" /></a>
+</div>
+    
+<!-- 열로우벳  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://xn--2o2bk3fo8jlsa.net/" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/Y-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 스포츠 중계  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="http://xn--9y2bn8f.com/" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/네오티비_400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+
+<!-- 주소하이  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://jusohigh1.com/" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/400x100ㅋㅋㅋㅋㅋㅋㅋ.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-14-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-11-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-9-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-19-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-13-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-17-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-18-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+<!-- 성인애니  -->  
+<div class="col-xl-4 col-6 pd">
+<a href="https://hearheart.org/?link=7&p_id=V4ylykM4iYuNn" target="_blank" rel="nofollow noreferrer noopener"><img src="https://namee139.asia/banner/hearheart-banner-8-400x100.gif" alt="banner.gif" width="100%" /></a>
+</div>
+
+
+
+
+<!-- 더카지노  -->
+<div class="col-md-12 pd">
+<a href="https://xn--o80b78abyyuhh71an0s.com/" target="_blank" ><img src="https://namee139.asia/banner/1200x150fffffff.gif" alt="banner.gif" width="100%"/></a>
+</div>
+
+
+<!-- MIB  -->
+<div class="col-md-12 pd">
+<a href="http://mib19.co.kr/la/?p_id=namee" target="_blank" ><img src="https://namee139.asia/banner/1200 150.gif" alt="banner.gif" width="100%"/></a>
+</div>   
+
+
+<!-- 스마트폰 케이스  -->
+<div class="col-md-12 pd">
+<a href="https://solo.to/bestsellersnew" target="_blank" ><img src="https://namee139.asia/banner/스마트폰_액세서리_광고배너_1200x150.png" alt="banner.gif" width="100%"/></a>
+</div>  
+    
+    
+<!-- Robert  -->
+<div class="col-md-12 pd">
+<a href="https://flushlinks.com/dh4ex8vov" target="_blank" ><img src="https://namee139.asia/banner/1200x150flush.gif" alt="banner.gif" width="100%"/></a>
+</div>    
+
+
+
+
+
+ 
+
+
+
+
+
+</div>		</div>
+
+
+    <!-- header_End -->
+<script>
+    var searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener('focus', function() {
+        // 입력란에 커서가 올라갔을 때 실행되는 코드
+        searchInput.placeholder = '키워드를 입력하세요';
+    });
+
+    searchInput.addEventListener('blur', function() {
+        // 입력란에서 커서가 빠져나갈 때 실행되는 코드
+        searchInput.placeholder = 'SEARCH'; // 원래의 플레이스홀더 텍스트로 변경
+    });
+
+    var menu_box = document.querySelector('.menu_box');
+    var show_hide_memu = function (){
+        if (menu_box.classList.contains('show_m_menu')) {
+            menu_box.classList.remove('show_m_menu');
+        } else {
+            menu_box.classList.add('show_m_menu');
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        var containerFull = document.querySelector('.container_full');
+        containerFull.addEventListener('click', function() {
+            if (menu_box.classList.contains('show_m_menu')) {
+                menu_box.classList.remove('show_m_menu');
+            }
+        });
+    });
+</script>
+
+    <!-- Content_right -->
+    <div class="container_full">
+        <style>
+        /* ==========================
+   상위 탭 (요일별 / 장르별)
+========================== */
+
+.type_category{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+
+    margin:25px auto 20px;
+    padding-bottom:12px;
+
+    border-bottom:1px solid #ececec;
+}
+
+.type_category .mod{
+    position:relative;
+}
+
+.type_category .mod a{
+    display:block;
+    text-decoration:none;
+
+    color:#777;
+    font-size:20px;
+    font-weight:700;
+
+    transition:.25s;
+}
+
+.type_category .mod:hover a{
+    color:#d60000;
+}
+
+.type_category .mod.active a{
+    color:#d60000;
+}
+
+/* 선택된 탭 밑줄 */
+.type_category .mod.active:after{
+    content:'';
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-15px;
+
+    width:70%;
+    height:4px;
+
+    background:#d60000;
+    border-radius:10px;
+}
+
+
+/* ==========================
+   하위 카테고리
+========================== */
+
+.day_category{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+
+    gap:10px;
+
+    margin:20px 0;
+}
+
+/* 기본 버튼 */
+.day_category button{
+    border:none;
+    outline:none;
+
+    padding:11px 18px;
+
+    background:#fff;
+    color:#d60000;
+
+    border:2px solid #d60000;
+
+    border-radius:30px;
+
+    font-size:14px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+/* 호버 */
+.day_category button:hover{
+    background:#d60000;
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 6px 16px rgba(214,0,0,.18);
+}
+
+/* 활성 */
+.day_category button.active{
+    background:#d60000;
+    color:#fff;
+
+    box-shadow:0 6px 16px rgba(214,0,0,.25);
+}
+
+/* UP 강조 */
+.week#8{
+    background:#fff2f2;
+    color:#ff2b2b;
+    border-color:#ff2b2b;
+}
+
+.week#8.active{
+    background:#ff2b2b;
+    color:#fff;
+}
+
+/* ==========================
+   모바일
+========================== */
+
+@media(max-width:768px){
+
+    .type_category{
+        gap:35px;
+        margin:15px auto;
+    }
+
+    .type_category .mod a{
+        font-size:17px;
+    }
+
+    .day_category{
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+
+        overflow-x:auto;
+
+        padding:0 10px 10px;
+
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .day_category::-webkit-scrollbar{
+        height:4px;
+    }
+
+    .day_category::-webkit-scrollbar-thumb{
+        background:#000;
+        border-radius:20px;
+    }
+
+    .day_category button{
+        flex-shrink:0;
+        white-space:nowrap;
+    }
+}
+        </style>
+        
+        <div id="" class=" row" style="max-width:1140px;width:100%;text-align:center;margin:0px auto">
+
+        <div class="type_category pc_w row">
+            <div class="mod active" id='c1'><a href="#" class="fBold" >요일별</a></div>
+            <div class=" mod " id='c2'><a href="#" class="fBold" >장르별</a></div>
+        </div>
+
+        <div class="day_category pc_w wec" style=''>
+            <button class="week active " id = '8' >UP</button>
+            <button class="week  " id = '1' >월</button>
+            <button class="week  " id = '2' >화</button>
+            <button class="week  " id = '3' >수</button>
+            <button class="week  " id = '4' >목</button>
+            <button class="week  " id = '5' >금</button>
+            <button class="week  " id = '6' >토</button>
+            <button class="week active " id = '0' >일</button>
+            <button class="week  " id = '7' >열흘</button>
+        </div>
+
+		<div class="day_category pc_w wtc" style='display:none'>
+            <button class="ct active " id = '전체'>전체</button>
+            <button class="ct  " id = '판타지'>판타지</button>
+            <button class="ct  " id = '액션'>액션</button>
+            <button class="ct  " id = '개그'>개그</button>
+            <button class="ct  " id = '미스터리' >미스터리</button>
+            <button class="ct  " id = '로맨스' >로맨스</button>
+            <button class="ct  " id = '드라마'>드라마</button>
+            <button class="ct  " id = '무협' >무협</button>
+            <button class="ct  " id = '스포츠' >스포츠</button>
+            <button class="ct  " id = '일상' >일상</button>
+            <button class="ct  " id = '학원' >학원</button>
+            <button class="ct  " id = '성인' >성인</button>
+            <button class="ct  " id = 'BL'>BL</button>
+            <button class="ct  " id = 'SF' >SF</button>
+            <button class="ct  " id = '시대극' >시대극</button>
+            <button class="ct  " id = '기타' >기타</button>
+        </div>
+
+        <style>
+        /* =====================================
+   웹툰 리스트
+===================================== */
+
+/* =====================================
+   웹툰 리스트
+===================================== */
+
+.content_list{
+    display:flex;
+    flex-wrap:wrap;
+    margin:0 -8px;
+}
+
+.list_item{
+    padding:8px;
+    margin-bottom:12px;
+}
+
+.item_box{
+    position:relative;
+    overflow:hidden;
+
+    background:#fff;
+
+    border-radius:14px;
+
+    border:1px solid #efefef;
+
+    transition:.25s;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.05);
+
+    height:100%;
+}
+
+.item_box:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(214,0,0,.12);
+
+    border-color:#ffd6d6;
+}
+
+/* ==========================
+   썸네일
+========================== */
+
+.item_box img{
+    width:100%;
+    aspect-ratio:16/9;  /* 가로형 와이드 */
+    object-fit:cover;
+    display:block;
+}
+
+/* ==========================
+   업데이트 배지
+========================== */
+
+.it_today{
+    position:absolute;
+    top:10px;
+    left:10px;
+
+    z-index:10;
+
+    padding:5px 10px;
+
+    border-radius:30px;
+
+    color:#fff !important;
+
+    font-size:11px;
+    font-weight:700;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   제목
+========================== */
+
+.item_title{
+    margin:0;
+
+    padding:12px 12px 6px;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:#222;
+
+    line-height:1.5;
+
+    text-align:left;
+
+    overflow:hidden;
+
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+
+    min-height:48px;
+}
+
+/* 제목안에 배지 제거 */
+.item_title .it_today{
+    position:static;
+}
+
+/* ==========================
+   내용
+========================== */
+
+.item_content{
+    padding:0 12px 12px;
+    text-align:left;
+}
+
+/* ==========================
+   장르
+========================== */
+
+.item_category{
+    margin-bottom:8px;
+}
+
+.item_category p{
+    display:inline-block;
+
+    margin:0;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    background:#fff1f1;
+
+    color:#d60000;
+
+    font-size:12px;
+    font-weight:700;
+    
+    
+    /* 말줄임표 추가 */
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================
+   회차 + 버튼
+========================== */
+
+.item_cnt{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.item_cnt p{
+    margin:0;
+
+    color:#666;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-align:left;
+}
+
+/* 새창 버튼 */
+
+.item_cnt button{
+    border:none;
+
+    background:#d60000;
+
+    color:#fff;
+
+    padding:6px 10px;
+
+    border-radius:8px;
+
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.item_cnt button:hover{
+    background:#b90000;
+}
+
+/* ==========================
+   삭제버튼
+========================== */
+
+.del{
+    position:absolute;
+
+    top:8px;
+    right:8px;
+
+    width:30px;
+    height:30px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(214,0,0,.9);
+
+    color:#fff;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    z-index:20;
+}
+
+/* ==========================
+   모바일
+========================== */
+
+@media(max-width:768px){
+
+    .content_list{
+        margin:0 -4px;
+    }
+
+    .list_item{
+        padding:4px;
+        margin-bottom:8px;
+    }
+
+    .item_title{
+        font-size:13px;
+        min-height:42px;
+        padding:10px 10px 5px;
+    }
+
+    .item_content{
+        padding:0 10px 10px;
+    }
+
+    .item_category p{
+        font-size:11px;
+    }
+
+    .item_cnt p{
+        font-size:12px;
+    }
+
+    .item_cnt button{
+        padding:5px 8px;
+        font-size:11px;
+    }
+
+    .it_today{
+        top:8px;
+        left:8px;
+        font-size:10px;
+        padding:4px 8px;
+    }
+}@media(max-width:768px){
+
+    .item_title{
+        display:block;
+
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+
+        -webkit-line-clamp:1 !important;
+        -webkit-box-orient:unset !important;
+
+        min-height:auto;
+    }
+}
+        </style>
+        <div class="toon_list pc_w">
+            <div class="row content_list">
+                                <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=4297" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20200108_193008_79026.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            별이삼샵                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 220화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=4417" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20200301_220643_84239.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            갓 오브 블랙필드                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>드라마,액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 342화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=4842" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20200401_032237_03647.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            나 홀로 버그로 꿀빠는 플레이어                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지,액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 202화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=5815" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20210315_103103_35867.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            슬프게도 이게 내 인생                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>개그/코미디,일상</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 332화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=8498" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20210815_104817_47267.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            경자 전성시대                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>개그</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 268화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=8862" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20211031_083307_72113.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            일타강사 백사부                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션,무협</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 163화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=9335" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20220220_082120_06501.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            장풍전                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지,액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 242화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=9411" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20220304_123935_91556.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            영웅, 회귀하다                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지,액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 176화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=9625" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20220430_230002_10678.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            검술명가 막내아들                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지,액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 218화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=10820" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20230114_230718_31194.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            천화서고 대공자                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션,무협</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 180화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=11420" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/20230429_224412_41947.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            0살부터 슈퍼스타                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>드라마</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 108화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=11544" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/1be01141d97874df1357523f41f50bcb8d9c96153ef44d746068bd655ba720ab_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            폰투스 : 극야2                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 112화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12079" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/b6a6c01c29a65a431777d3a8bcac9c6064aed01f648bb3f1ab5de69b37dc9af7_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            아카데미의 천재칼잡이                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 154화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12227" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/572854837eb19da6a52987066c92076789785bec89b8fd0ae4d14feefbdbc683_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            용사보다 너무 강해서 힘을 숨김                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 138화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12288" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/229290f029ba8778ce018d29582597776e9d62559ba8be98f99b5d3ac97b4e14_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            상사불상사                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 139화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12425" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/375b90119bd77f3b14b7c3cae8225c01d199b58215e5a7986b903519b5c2261a_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            언니는 여동생을 바르게 키워야 합니다                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스/판타지</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 169화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12509" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/82ea5f6d9e14ee4c08b2e5a060dd9394ff9942bf882e148aa022bb55417d3b15_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            점괘보는 공녀님                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스/판타지</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 176화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=12869" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/659eeb7c90e6589d16334dd70e977f96dd6041cf23d6d2262b1264ada79424a3_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            내가 버린 개에게 물렸을 때                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스/판타지</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 130화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13208" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/30c725a957088821c7445de2eaff78bcc26a8c815e0b532a3a2ccd479e2bd37f_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            환생좌                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지/액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 150화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13326" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/bb18528f17d9040cecfb9f7c1b3f10c993bf1ce1cff5f6f72b0202c762906482_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            무능력자 [네이버]                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 55화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13449" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/5aff78ce96910dc420f26e5106b1f236811691b61c32cf30c483eaf582b4bdf3_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            다시 태어난 베토벤                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>드라마/스토리</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 105화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13536" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/57dcd27d86459e6e452692611eb910fb15cbba7a3cbf64b807b590026265c0e0_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            천하제일 곤륜객잔                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>무협/액션</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 137화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13680" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/622d4ecd5454bc0114c7b9fef6cba2ffad91916caaf64e7a0030e76f16191e76_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            재벌의 품격                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>드라마</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 134화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13794" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/cfcb8ec08e97538e9eb52a9cd9d64cb2434d6b249373f3b06c08d46595759a16_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            상태창에서 시한부가 빗발친다                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스/판타지</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 106화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=13942" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/cfp0uebq7z2v5bicnxp3gp96powanu1ec1_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            천재 무림 트레이너                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지/개그</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 128화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=14436" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/tmxw6xd6ckipnajaoyprurgucvdz0scx2q_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            소년교도소                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>액션/드라마</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 117화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=15211" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/q4sahw4upz7dtk98lmvgx0zx53e5qagi9g_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            감정전이                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>로맨스</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 96화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=15611" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/ftnnxhjuityhmdjpeip1lgxmqysyorr7ai_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            말단 후궁의 딸로 태어났습니다                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지/로맨스</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 101화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=15652" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/kbv8xxkjt8qvedzf33nsva4cwyuxrpctqc_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            흉가에 들어가면 안되는 이유                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>공포/스릴러</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 98화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                 <div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" data-href="./list.php?i=15700" onclick="if(event.target.closest('.del')) return; location.href=this.dataset.href;">
+                    <div class="item_box">
+                                                <img src="./img/data/webtoon/wfczavtsk4te2dq6me3uzq8n8ir7guox2u_0.jpg" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:#c53939">
+                            오늘                        </span>
+
+                        <p class="item_title">
+                            아마도 무적불패                        </p>
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>판타지/개그</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> 89화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                             </div>
+        </div>
+    <style>
+    
+    
+/* ==========================
+   더보기 버튼
+========================== */
+
+.show_more{
+    display:block;
+
+    margin:25px auto 40px;
+
+    padding:12px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:#d60000;
+    background:#fff;
+
+    border:2px solid #d60000;
+
+    transition:.25s;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+/* hover */
+.show_more:hover{
+    background:#d60000;
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(214,0,0,.25);
+}
+
+/* 클릭 느낌 */
+.show_more:active{
+    transform:translateY(0);
+    box-shadow:0 4px 10px rgba(214,0,0,.15);
+}
+
+/* 모바일 */
+@media(max-width:768px){
+
+    .show_more{
+        width:90%;
+
+        font-size:14px;
+
+        padding:12px 0;
+    }
+}
+    </style>
+
+        <button class="fBold show_more">더보기</button>         
+        </div>
+
+    </div>
+
+
+<script type="text/javascript">
+<!--
+	//요일 작품별 마우스 오버
+	$('.mod').hover(function(){
+		if($(this).text() == '요일별'){
+			$(this).addClass('active');
+			$('#c2').removeClass('active');
+			$('.wtc').hide();
+			$('.wec').show();
+
+		}else if($(this).text() == '장르별'){
+			$(this).addClass('active');
+			$('#c1').removeClass('active');
+			$('.wec').hide();
+			$('.wtc').show();
+		}
+
+	})
+
+	$('.del').on('click',function(){
+		removeBookmark($(this).data('idx'));
+		location.href='./index.php?b=y';
+	})
+
+
+	//요일 링크
+	$(".week" ).on( "click",(e) =>{
+		location.href='./index.php?w='+e.target.id;
+	})
+
+	$(".ct" ).on( "click",(e) =>{
+		location.href='./index.php?cate='+e.target.id;
+	})
+
+	//더보기 ajax로 데이터 가져오기
+	var count = 30;
+
+	/* PHP→JS 안전 전달: json_encode 로 모든 특수문자 이스케이프 + encodeURIComponent 로 URL 안전 */
+	var qSearch = "";
+	var qCate   = "";
+	var qWtFin  = "연재중";
+	var qW      = 0;
+
+	$(".show_more" ).on( "click",() => {
+		var url = '';
+		if(qSearch !== ''){
+			url = "more.php?search=" + encodeURIComponent(qSearch) + "&c=" + count;
+		}else if(qCate !== ''){
+			url = "more.php?wt_fin=" + encodeURIComponent(qWtFin) + "&cate=" + encodeURIComponent(qCate) + "&c=" + count;
+		}else if(qW != 9 && qW !== ''){
+			url = "more.php?wt_fin=" + encodeURIComponent(qWtFin) + "&w=" + qW + "&c=" + count;
+		}
+		if(!url) return;
+
+		var request = $.ajax({
+			url: url,
+			method: "post",
+			data: {},
+			dataType: "html"
+		});
+
+		request.done(function( msg ) {
+
+			if(1916 < count){
+				alert('데이터가 없습니다');
+				return;
+			}
+
+
+			const obj = JSON.parse(msg);
+			html = ``;
+			for(key in obj) {
+
+				html += `<div class="col-xl-2 col-md-3 col-4 list_item sub_list_item" onclick="location.href='./list.php?i=${obj[key].wt_idx}'">
+                    <div class="item_box">
+                      
+                        
+                        <img src="./img/data/webtoon/${obj[key].wt_thumb}" loading="lazy" alt="">
+                        <span class="it_today" style="background-color:${obj[key].color}">
+                            ${obj[key].wt_last}
+                        </span>
+
+                        <p class="item_title">
+                            ${obj[key].wt_title}
+                        </p>
+                        
+                        
+                        <div class="item_content">
+                            <div class="item_category">
+                                <p>${obj[key].wt_genre}</p>
+
+                            </div>
+                            <div class="item_cnt">
+                                <p>
+
+                                    <font color="#818590" class="fMedium"> ${obj[key].wt_list_cnt}화</font>
+                                </p>
+                                <button>새창</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+
+
+			}
+
+			$('.content_list').append(html).show(200);
+			count += 30;
+
+		});
+
+		request.fail(function( jqXHR, textStatus ) {
+		  alert( "Request failed: ");
+		});
+
+
+	});
+
+
+//-->
+</script>
+
+
+    <!-- Content_right_End -->
+<div class='row aaa' style='padding-bottom:20px'>
+
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://xn--9y2bn8f.com/" target='_blank'><img src='./public/assets/img/빠링.jpg' style='width:100%;height:100%'></a>
+</div>
+
+
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://www.jusonara.org/" target='_blank'><img src='./public/assets/img/photo_2026-10-12_18-53-21.jpg' style='width:100%;height:100%'></a>
+</div>     
+    
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://www.xn--9l4b19kw4k.org/" target='_blank'><img src='./public/assets/img/주소핑2.gif' style='width:100%;height:100%'></a>
+</div>     
+    
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://www.juso9.com/" target='_blank'><img src='./public/assets/img/photo_2026-07-25_11-40-35.jpg' style='width:100%;height:100%'></a>
+</div>    
+    
+    
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://jusogo.one/" target='_blank'><img src='./public/assets/img/주소고.jpg' style='width:100%;height:100%'></a>
+</div>
+
+
+
+<div class="col-xl-2 col-md-3 col-6" style='padding:0px;'>
+<a href="https://jusomoa.app/ " target='_blank'><img src='./public/assets/img/photo_2026-11-11_20-30-40.jpg' style='width:100%;height:100%'></a>
+</div>
+
+     
+     
+     
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer_box p_w">
+        <div class="footer_menu">
+            <img src="/public/assets/img/bt_logo.png">
+            <div class="f_m">
+                <!--<ul>
+                    <li><img src="/public/assets/img/menu_icon_3.png">북마크</li>
+                    <li><img src="/public/assets/img/menu_icon_4.png">최근본웹툰</li>
+                    <li><img src="/public/assets/img/menu_icon_5.png">공지사항</li>
+                </ul>-->
+                <div class="footer_tel_box">
+                    <a href="https://t.me/NAMEETOON" target='_blank'><span>광고문의</span>
+                    <span>텔레그램 <font color="#68c8ff">@NAMEETOON</font></span></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div>
+                <p>Copyright (c) 나미툰.</p>
+                <p>All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+	 
+</footer>
+<style type="text/css">
+	#top_btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    line-height: 46px;
+    border: 2px solid #333;
+    color: #333;
+    text-align: center;
+    font-size: 15px;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.5);
+}
+</style>
+<a href="#topb" id="top_btn" style="bottom:70px;"><i class="fa fa-arrow-up" aria-hidden="true"></i></a>
+
+
+<!-- Footer_End -->
+</div>
+<script type="text/javascript" src="/public/assets/js/jquery.min.js"></script>
+<script type="text/javascript" src="/public/assets/js/bootstrap.min.js"></script>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2e6078da1fde43bc982885bac15d2681","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+

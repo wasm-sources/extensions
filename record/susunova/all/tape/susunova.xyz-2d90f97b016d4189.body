@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+            <link rel="icon" type="image/png" sizes="32x32" href="https://media.susunova.xyz/favicon/icon-32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://media.susunova.xyz/favicon/icon-16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="https://media.susunova.xyz/favicon/icon-180.png">
+        <link rel="manifest"
+            href="https://media.susunova.xyz/favicon/site.webmanifest">
+    
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="SpYFSSS0V1rb3cIZFwjPiMQlJnFg5zgJeJQlxV76">
+
+            <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    
+    <title>Manga / Comic — Susunova</title>
+
+    
+    <script>
+        (function() {
+            const s = localStorage.getItem('theme');
+            const d = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (s === 'dark' || (!s && d)) document.documentElement.classList.add('dark');
+        })();
+    </script>
+
+    
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+
+    <link rel="preload" as="style" href="https://susunova.xyz/build/assets/app-DWxwtOea.css" /><link rel="modulepreload" as="script" href="https://susunova.xyz/build/assets/app-DxGBXnwP.js" /><link rel="stylesheet" href="https://susunova.xyz/build/assets/app-DWxwtOea.css" /><script type="module" src="https://susunova.xyz/build/assets/app-DxGBXnwP.js"></script>    </head>
+
+<body class="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+
+    <header x-ref="header" x-data="navbarNotifications({
+    pollUrl: 'https://susunova.xyz/notifications/poll',
+    readUrl: 'https://susunova.xyz/notifications/__ID__/read',
+    initialUnread: 0
+})" x-init="init()"
+    class="fixed left-0 right-0 top-0 z-50 w-full border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
+
+    
+    <nav class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+        <a href="https://susunova.xyz"
+            class="flex items-center gap-2 text-xl font-bold text-brand-600 dark:text-brand-500">
+            <span aria-hidden="true">🌙</span>
+            <span class="hidden sm:inline">Susunova</span>
+        </a>
+
+        
+        <div class="hidden items-center gap-5 md:flex">
+                            <a href="https://susunova.xyz/manga" class="text-sm font-medium hover:text-brand-600">
+                    Manga
+                </a>
+                            <a href="https://susunova.xyz/anime" class="text-sm font-medium hover:text-brand-600">
+                    Anime
+                </a>
+                            <a href="https://susunova.xyz/novel" class="text-sm font-medium hover:text-brand-600">
+                    Novel
+                </a>
+            
+            <button type="button" x-on:click="$dispatch('donation-open')"
+                class="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 px-3.5 py-1.5 text-sm font-bold text-white shadow-md shadow-fuchsia-500/25 transition hover:scale-105 hover:shadow-lg hover:shadow-fuchsia-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2 motion-safe:animate-pulse motion-reduce:transform-none dark:ring-offset-gray-950"
+                aria-label="Buka informasi donasi dan komunitas">
+                <span class="relative flex h-2 w-2" aria-hidden="true">
+                    <span
+                        class="absolute inline-flex h-full w-full rounded-full bg-yellow-300 opacity-75 motion-safe:animate-ping"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-yellow-300"></span>
+                </span>
+                <span aria-hidden="true"
+                    class="transition-transform group-hover:-rotate-12 group-hover:scale-110">💝</span>
+                <span>Donasi</span>
+                <span
+                    class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:transition-none"
+                    aria-hidden="true"></span>
+            </button>
+        </div>
+
+        
+        <div x-data="{ cat: false }" class="relative hidden md:block">
+            <button type="button" @click="cat = !cat"
+                class="flex items-center gap-1 text-sm font-medium hover:text-brand-600">
+                Catalog
+                <span class="text-xs" :class="cat ? 'rotate-180' : ''">▾</span>
+            </button>
+            <div x-show="cat" x-cloak @click.outside="cat = false"
+                class="absolute left-0 z-50 mt-2 w-48 rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-800 dark:bg-gray-900">
+                                    <a href="https://susunova.xyz/catalog/manga"
+                        class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                        📚 Catalog Manga
+                    </a>
+                                    <a href="https://susunova.xyz/catalog/anime"
+                        class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                        🎬 Catalog Anime
+                    </a>
+                                    <a href="https://susunova.xyz/catalog/novel"
+                        class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                        📖 Catalog Novel
+                    </a>
+                            </div>
+        </div>
+
+        
+        <div x-data="{
+    open: false,
+    query: '',
+    results: [],
+    loading: false,
+    searched: false,
+    timer: null,
+
+    onInput() {
+        clearTimeout(this.timer);
+        this.searched = false;
+
+        if (this.query.trim().length < 2) {
+            this.results = [];
+            this.loading = false;
+            return;
+        }
+
+        this.loading = true;
+        this.timer = setTimeout(() => this.fetchResults(), 350);
+    },
+
+    fetchResults() {
+        fetch('/search/suggest?q=' + encodeURIComponent(this.query.trim()), {
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                this.results = data.results || [];
+                this.loading = false;
+                this.searched = true;
+            })
+            .catch(() => {
+                this.results = [];
+                this.loading = false;
+                this.searched = true;
+            });
+    },
+
+    openModal() {
+        this.open = true;
+        this.$nextTick(() => this.$refs.mobileInput?.focus());
+    },
+
+    closeModal() {
+        this.open = false;
+        this.query = '';
+        this.results = [];
+        this.searched = false;
+    }
+}" @keydown.escape.window="closeModal()" class="contents">
+
+    
+    <div class="relative ml-auto hidden max-w-xs flex-1 md:block" @click.outside="results = []; searched = false">
+        <input type="search" x-model="query" @input="onInput()" placeholder="Search titles..."
+            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-gray-700 dark:bg-gray-900">
+
+        
+        <div x-show="loading || results.length > 0 || searched" x-cloak
+            class="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-900">
+
+            <div x-show="loading" class="px-4 py-3 text-sm text-gray-500">Mencari...</div>
+
+            <template x-if="!loading && searched && results.length === 0">
+                <div class="px-4 py-3 text-sm text-gray-500">Konten yang dicari tidak ditemukan.</div>
+            </template>
+
+            <template x-for="item in results" :key="item.url">
+                <a :href="item.url"
+                    class="flex items-center gap-3 px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800">
+                    <img :src="item.cover" :alt="item.title" loading="lazy"
+                        class="h-14 w-10 shrink-0 rounded object-cover bg-gray-100 dark:bg-gray-800">
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold" x-text="item.title"></p>
+                        <p class="text-xs text-gray-400" x-text="item.type"></p>
+                    </div>
+                </a>
+            </template>
+        </div>
+    </div>
+
+    
+    <button type="button" @click="openModal()" aria-label="Buka pencarian"
+        class="rounded-lg p-2 hover:bg-gray-100 md:hidden dark:hover:bg-gray-800">
+        🔍
+    </button>
+
+    
+    <div x-show="open" x-cloak class="fixed inset-0 z-[90] md:hidden">
+        
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="closeModal()"></div>
+
+        
+        <div class="relative mx-auto mt-16 w-[92%] max-w-md rounded-2xl bg-white p-4 shadow-xl dark:bg-gray-900">
+            <div class="flex items-center gap-2">
+                <input type="search" x-ref="mobileInput" x-model="query" @input="onInput()" placeholder="Cari judul..."
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-gray-700 dark:bg-gray-950">
+                <button type="button" @click="closeModal()" aria-label="Tutup pencarian"
+                    class="shrink-0 rounded-lg px-2 py-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                    ✕
+                </button>
+            </div>
+
+            <div class="mt-3 max-h-[60vh] overflow-y-auto">
+                <div x-show="loading" class="px-1 py-3 text-sm text-gray-500">Mencari...</div>
+
+                <template x-if="!loading && searched && results.length === 0">
+                    <div class="px-1 py-3 text-sm text-gray-500">Konten yang dicari tidak ditemukan.</div>
+                </template>
+
+                <template x-for="item in results" :key="item.url">
+                    <a :href="item.url"
+                        class="flex items-center gap-3 rounded-lg px-1 py-2 hover:bg-gray-50 dark:hover:bg-gray-800">
+                        <img :src="item.cover" :alt="item.title" loading="lazy"
+                            class="h-16 w-11 shrink-0 rounded object-cover bg-gray-100 dark:bg-gray-800">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold" x-text="item.title"></p>
+                            <p class="text-xs text-gray-400" x-text="item.type"></p>
+                        </div>
+                    </a>
+                </template>
+            </div>
+        </div>
+    </div>
+</div>
+
+        
+        <div class="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+            
+            <button onclick="Theme.toggle()" type="button"
+                class="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Toggle theme">
+                <span class="dark:hidden">🌙</span>
+                <span class="hidden dark:inline">☀️</span>
+            </button>
+
+            
+            <button type="button" x-on:click="$dispatch('donation-open')"
+                class="group relative inline-flex items-center gap-1 overflow-hidden rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-fuchsia-500/25 transition hover:scale-105 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500 focus-visible:ring-offset-2 motion-reduce:transform-none md:hidden dark:ring-offset-gray-950"
+                aria-label="Buka informasi donasi dan komunitas">
+                <span class="relative flex h-2 w-2" aria-hidden="true">
+                    <span
+                        class="absolute inline-flex h-full w-full rounded-full bg-yellow-300 opacity-75 motion-safe:animate-ping"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-yellow-300"></span>
+                </span>
+                <span aria-hidden="true" class="motion-safe:animate-bounce">💝</span>
+                <span>Donasi</span>
+                <span
+                    class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:transition-none"
+                    aria-hidden="true"></span>
+            </button>
+
+                            <a href="https://susunova.xyz/login"
+                    class="hidden sm:inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+                    🔑 Login
+                </a>
+            
+            
+            <button type="button" @click="toggleDrawer()"
+                class="rounded-lg p-2 hover:bg-gray-100 md:hidden dark:hover:bg-gray-800" aria-label="Menu">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path x-show="!drawerOpen" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16" />
+                    <path x-show="drawerOpen" x-cloak stroke-linecap="round" stroke-linejoin="round"
+                        d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    
+    <div x-show="drawerOpen" x-cloak @click.outside="closeDrawer()"
+        class="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 px-4 py-4 md:hidden dark:border-gray-800">
+
+        
+        <div x-show="panel === 'main'" class="flex flex-col gap-1">
+                            <a href="https://susunova.xyz/manga"
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                    📚 Manga
+                </a>
+                            <a href="https://susunova.xyz/anime"
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                    🎬 Anime
+                </a>
+                            <a href="https://susunova.xyz/novel"
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                    📖 Novel
+                </a>
+            
+            <button type="button" @click="openPanel('catalog')"
+                class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                <span>🗂️ Catalog</span>
+                <span class="text-gray-400">›</span>
+            </button>
+
+                            <a href="https://susunova.xyz/login"
+                    class="block sm:hidden w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-brand-600 hover:bg-gray-100 dark:hover:bg-gray-800">
+                    🔑 Login
+                </a>
+                    </div>
+
+        
+        <div x-show="panel === 'catalog'" x-cloak class="flex flex-col gap-1">
+            <button type="button" @click="backToMain()"
+                class="mb-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800">
+                <span class="text-gray-400">‹</span>
+                <span>Catalog</span>
+            </button>
+
+                            <a href="https://susunova.xyz/catalog/manga"
+                    class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                    📚 Catalog Manga
+                </a>
+                            <a href="https://susunova.xyz/catalog/anime"
+                    class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                    🎬 Catalog Anime
+                </a>
+                            <a href="https://susunova.xyz/catalog/novel"
+                    class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">
+                    📖 Catalog Novel
+                </a>
+                    </div>
+
+        
+        <div x-show="panel === 'tools'" x-cloak class="flex flex-col gap-1">
+            <button type="button" @click="backToMain()"
+                class="mb-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-800">
+                <span class="text-gray-400">‹</span>
+                <span>Tools</span>
+            </button>
+
+                    </div>
+    </div>
+
+    
+    </header>
+
+<div x-data="{ open: false }" x-on:donation-open.window="open = true; document.body.classList.add('overflow-hidden')"
+    x-on:keydown.escape.window="if (open) { open = false; document.body.classList.remove('overflow-hidden') }"
+    x-show="open" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/60 p-4"
+    role="dialog" aria-modal="true" aria-labelledby="donation-modal-title"
+    x-on:click.self="open = false; document.body.classList.remove('overflow-hidden')">
+    <div x-show="open" x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="scale-95 opacity-0" x-transition:enter-end="scale-100 opacity-100"
+        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="scale-100 opacity-100"
+        x-transition:leave-end="scale-95 opacity-0"
+        class="relative my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-gray-900">
+
+        <button type="button" x-on:click="open = false; document.body.classList.remove('overflow-hidden')"
+            class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-lg text-white transition hover:bg-black/80"
+            aria-label="Tutup modal donasi">
+            &times;
+        </button>
+
+        <img src="https://i.imgur.com/YnWgOdJ.jpeg" alt="Informasi dukungan dan komunitas Susunova" loading="lazy"
+            referrerpolicy="no-referrer" class="max-h-72 w-full bg-gray-100 object-contain dark:bg-gray-950">
+
+        <div class="max-h-[55vh] overflow-y-auto p-5 sm:p-6">
+            <h2 id="donation-modal-title" class="text-xl font-bold text-gray-900 dark:text-gray-100">
+                Dukung Susunova &amp; Gabung Komunitas
+            </h2>
+
+            <p class="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                Bantu Susunova terus berkembang dan menghadirkan pengalaman membaca serta menikmati konten yang
+                lebih baik. Dukungan kamu sangat berarti untuk pengembangan platform. Kamu juga dapat bergabung ke
+                komunitas untuk mendapatkan informasi terbaru, berdiskusi, dan bertemu dengan anggota komunitas
+                lainnya.
+            </p>
+
+            <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                
+
+                <a href="https://bit.ly/SUNOV-09-24" target="_blank" rel="noopener noreferrer"
+                    class="rounded-lg bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand-700">
+                    Gabung &amp; Dukung Komunitas
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    <main class="flex-1" style="padding-top: var(--navbar-height, 4rem)">
+        <section class="mx-auto max-w-7xl px-4 py-8">
+        <div class="my-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                            <div x-data="adImpression(1, 'catalog_above_title', 'https://susunova.xyz/ads/impression')" x-init="init()"
+                    class="mx-auto w-full max-w-[728px] overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-800/50">
+                    <a href="https://susunova.xyz/ads/1/click?position=catalog_above_title" target="_blank"
+                        rel="noopener noreferrer sponsored" class="block w-full">
+                        <img src="https://media.susunova.xyz/ads/RQusTTUTSD0ekgzqmW1xTMqYkvqI70jEI5UoxF0p.gif" alt="Iklan" loading="lazy" width="728" height="90"
+                            class="block w-full object-contain" style="aspect-ratio: 728 / 90;">
+                    </a>
+                </div>
+                            <div x-data="adImpression(2, 'catalog_above_title', 'https://susunova.xyz/ads/impression')" x-init="init()"
+                    class="mx-auto w-full max-w-[728px] overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-800/50">
+                    <a href="https://susunova.xyz/ads/2/click?position=catalog_above_title" target="_blank"
+                        rel="noopener noreferrer sponsored" class="block w-full">
+                        <img src="https://media.susunova.xyz/ads/Y0RGxQSog7QroeA1wVWL7tIr98PGD2UW0a9qwFZB.gif" alt="Iklan" loading="lazy" width="728" height="90"
+                            class="block w-full object-contain" style="aspect-ratio: 728 / 90;">
+                    </a>
+                </div>
+                    </div>
+    
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-2xl font-bold">Manga / Comic</h1>
+
+            
+            <form action="https://susunova.xyz/catalog/manga" method="GET" class="w-full max-w-xs">
+                
+                                                                                                                                                                                                                                                        <input type="search" name="q" value=""
+                    placeholder="Search Manga / Comic..."
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 dark:border-gray-700 dark:bg-gray-900">
+            </form>
+        </div>
+
+        
+        <form action="https://susunova.xyz/catalog/manga" method="GET"
+            class="mb-6 rounded-xl border border-gray-200 p-4 dark:border-gray-800" x-data>
+            
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Genre</label>
+                    <select name="genre" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="">Semua</option>
+                                                    <option value="action" >Action
+                            </option>
+                                                    <option value="adult" >Adult
+                            </option>
+                                                    <option value="adventure" >Adventure
+                            </option>
+                                                    <option value="award-winning" >Award Winning
+                            </option>
+                                                    <option value="comedy" >Comedy
+                            </option>
+                                                    <option value="drama" >Drama
+                            </option>
+                                                    <option value="fantasy" >Fantasy
+                            </option>
+                                                    <option value="hentai" >Hentai
+                            </option>
+                                                    <option value="historical" >Historical
+                            </option>
+                                                    <option value="horror" >Horror
+                            </option>
+                                                    <option value="isekai" >Isekai
+                            </option>
+                                                    <option value="mature" >Mature
+                            </option>
+                                                    <option value="mystery" >Mystery
+                            </option>
+                                                    <option value="psychological" >Psychological
+                            </option>
+                                                    <option value="reincarnation" >Reincarnation
+                            </option>
+                                                    <option value="romance" >Romance
+                            </option>
+                                                    <option value="school-life" >School Life
+                            </option>
+                                                    <option value="sci-fi" >Sci-fi
+                            </option>
+                                                    <option value="shoujo" >Shoujo
+                            </option>
+                                                    <option value="shounen" >Shounen
+                            </option>
+                                                    <option value="shounen-ai" >Shounen Ai
+                            </option>
+                                                    <option value="slice-of-life" >Slice of Life
+                            </option>
+                                                    <option value="smut" >Smut
+                            </option>
+                                                    <option value="sports" >Sports
+                            </option>
+                                                    <option value="supernatural" >Supernatural
+                            </option>
+                                                    <option value="tragedy" >Tragedy
+                            </option>
+                                                    <option value="yaoi" >Yaoi
+                            </option>
+                                            </select>
+                </div>
+
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Criteria</label>
+                    <select name="criteria" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="">Semua</option>
+                                                    <option value="Manga" >Manga
+                            </option>
+                                                    <option value="Manhwa" >Manhwa
+                            </option>
+                                                    <option value="Manhua" >Manhua
+                            </option>
+                                                    <option value="Comic" >Comic
+                            </option>
+                                            </select>
+                </div>
+
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Language</label>
+                    <select name="language" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="">Semua</option>
+                                                    <option value="indonesia" >Indonesia
+                            </option>
+                                                    <option value="english" >English
+                            </option>
+                                                    <option value="japanese" >Japanese
+                            </option>
+                                                    <option value="korean" >Korean
+                            </option>
+                                                    <option value="chinese_simplified" >Chinese (Simplified)
+                            </option>
+                                                    <option value="chinese_traditional" >Chinese (Traditional)
+                            </option>
+                                            </select>
+                </div>
+
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Nation</label>
+                    <select name="nation" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="">Semua</option>
+                                                    <option value="japan" >Japan
+                            </option>
+                                                    <option value="korea" >Korea
+                            </option>
+                                                    <option value="indonesia" >Indonesia
+                            </option>
+                                                    <option value="western" >Western
+                            </option>
+                                                    <option value="china" >China
+                            </option>
+                                            </select>
+                </div>
+
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Status</label>
+                    <select name="status" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="">Semua</option>
+                        <option value="ongoing" >Ongoing</option>
+                        <option value="completed" >Completed</option>
+                        <option value="hiatus" >Hiatus</option>
+                    </select>
+                </div>
+
+                
+                <div>
+                    <label class="mb-1 block text-xs font-medium text-gray-500">Urutkan</label>
+                    <select name="sort" onchange="this.form.submit()"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900">
+                        <option value="latest" >Terbaru</option>
+                        <option value="popular" selected>Terpopuler</option>
+                                            </select>
+                </div>
+            </div>
+
+            
+            <div class="mt-3 flex items-center gap-2">
+                <button type="submit"
+                    class="rounded-lg bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-700">Terapkan</button>
+                            </div>
+        </form>
+
+        
+        <p class="mb-4 text-sm text-gray-500">112 hasil ditemukan</p>
+
+                    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                                    <a href="https://susunova.xyz/manga/after-buzzer-beater-manga-korean-ceet1"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/UnrT5zlyDXyE9mthxau2847MsLziqAQ3YXzjC8w3.jpg" alt="After Buzzer Beater"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            After Buzzer Beater
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 254</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/black-tide-manga-chinese-simplified-xobyb"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/voCKUsT5gltvxGEsP4GBXCddz0O6YBxIIsHKM24P.jpg" alt="Black Tide"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Chinese simplified">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 30 20" aria-hidden="true">
+                <rect width="30" height="20" fill="#de2910" />
+                <text x="4" y="8" fill="#ffde00" font-size="6">★</text>
+            </svg>
+        </span>
+                Chinese (Simplified)
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Black Tide
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 238</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/in-the-hall-of-the-mountain-king-manga-korean-o5lqg"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/f1uaCDDfvuDVtvqqRtwCrO8F6o835yuFhoGSc2f9.jpg" alt="In the Hall of the Mountain King"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            In the Hall of the Mountain King
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 229</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/sunny-side-up-manga-indonesia-foskz"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/uQoSiVU3ED1qSUno98cdZVzmkxOyftDY5m2BFFWC.webp" alt="Sunny Side Up!"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Sunny Side Up!
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 224</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/from-daybreak-unto-thee-manga-korean-5sxoy"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/A9yQBRdvR3b84UZ2L6tmqXbTlBGfbz9eHA7oww83.jpg" alt="From Daybreak Unto Thee"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-gegbowfu-pair">
+                        <path id="flag-gegbowfu-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-gegbowfu-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-gegbowfu-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            From Daybreak Unto Thee
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 212</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/bound-by-sin-manga-chinese-simplified-stbzz"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/MG3hEeRUbrsmiRvQUy0TOloKlN6hAe9lYk16fTt1.jpg" alt="Bound by Sin"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Chinese simplified">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 30 20" aria-hidden="true">
+                <rect width="30" height="20" fill="#de2910" />
+                <text x="4" y="8" fill="#ffde00" font-size="6">★</text>
+            </svg>
+        </span>
+                Chinese (Simplified)
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Bound by Sin
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 207</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/before-the-candlewick-burns-out-manga-chinese-simplified-0dazn"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/iADxLkWxS4k6KghbSXYYVpeZWexbnSvyWfaVuTed.jpg" alt="Before the Candlewick Burns Out"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Chinese simplified">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 30 20" aria-hidden="true">
+                <rect width="30" height="20" fill="#de2910" />
+                <text x="4" y="8" fill="#ffde00" font-size="6">★</text>
+            </svg>
+        </span>
+                Chinese (Simplified)
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Before the Candlewick Burns Out
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 203</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/dawning-light-manga-korean-kcckn"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/jLvvtoNSMSxdXca9gJPCtQvq6Ze3HRk96AjctKsY.jpg" alt="Dawning Light"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-eyfpgyz8-pair">
+                        <path id="flag-eyfpgyz8-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-eyfpgyz8-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-eyfpgyz8-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Dawning Light
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 201</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/blue-paradox-manga-korean-ersod"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/u6lMOU3o2gLLqFoKaKyAEE3dxmbGk1YfZ3k0cdkC.jpg" alt="Blue Paradox"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-w956g85e-pair">
+                        <path id="flag-w956g85e-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-w956g85e-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-w956g85e-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Blue Paradox
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 194</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/love-is-in-the-heir-manga-korean-eva8y"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/7GBD9GmifDRktQthtyutySPwARMTdzdvFhHVAwZf.jpg" alt="Love is in The Heir"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Love is in The Heir
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 186</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/nebula-manga-korean-rcwpw"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/1bQYTgwwJHVRmjn0kJUgSCJcsIOikXWGAb9kNsbh.jpg" alt="Nebula"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-nvvdiefk-pair">
+                        <path id="flag-nvvdiefk-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-nvvdiefk-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-nvvdiefk-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Nebula
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 180</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/gimme-some-love-manga-korean-layxo"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/ISFxiELoZq197UQ0jwmQM2tcbkSLrSnl9Z0yqTw1.jpg" alt="Gimme Some Love!"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-fqeaq3hk-pair">
+                        <path id="flag-fqeaq3hk-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-fqeaq3hk-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-fqeaq3hk-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Gimme Some Love!
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 180</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/you-are-my-world-bboong-manga-korean-rxzuz"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/37xyqTnVi8KJMYDZnPIN0BIoegwXjjs3ytHmMGy1.jpg" alt="You Are My World (Bboong)"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-ijvutojj-pair">
+                        <path id="flag-ijvutojj-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-ijvutojj-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-ijvutojj-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            You Are My World (Bboong)
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 165</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/scum-carnage-manga-korean-v1dss"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/ou6eHySW89ZSwqwhElE34cuW90HNPgjxzy91WJ9L.jpg" alt="Scum Carnage"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Scum Carnage
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 164</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/eighteens-bed-manga-korean-guewq"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/1caIxpZPh7KwXJ88SJPL0ggLvH4ntlDg2p1hLMZb.jpg" alt="Eighteen&#039;s Bed"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Eighteen&#039;s Bed
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 157</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/bad-apple-manga-korean-r0v9t"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/CO8kCQSfYpMmOwC4YJ4LUQZwOGuvFjniOnZxoVCa.jpg" alt="Bad Apple"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Bad Apple
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 148</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/lingerie-night-manga-korean-s6rzi"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/YlnJZG211Rz5Ne6mwbVStEEI8XnACMIuAf4oBD9J.jpg" alt="Lingerie Night"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Lingerie Night
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 138</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/hetero-yeonpeu-eseo-jeonaein-gwa-mannal-hwakryul-manga-korean-kjpa8"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/Z5lqgVZunIKHVO3QYX50YxCNtRpOmQVdpw1r1N9n.jpg" alt="The Probability Of Meeting Your Ex In Heterosexual Dating Program"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-cxradwhm-pair">
+                        <path id="flag-cxradwhm-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-cxradwhm-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-cxradwhm-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            The Probability Of Meeting Your Ex In Heterosexual Dating Program
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 138</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/the-circumstances-of-those-noble-brothers-manga-korean-lxbui"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/hTFyA16yvIjVQFBUgdB6EFmE2qqpx22f6bbqUBCQ.jpg" alt="The Circumstances of those Noble Brothers"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-lfabc1qw-pair">
+                        <path id="flag-lfabc1qw-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-lfabc1qw-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-lfabc1qw-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            The Circumstances of those Noble Brothers
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 127</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/happy-twogether-manga-korean-nlx4s"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/TCUNKaixXFndx3OknycTpkDR2KmNS05fcvAF3OSk.jpg" alt="Happy Twogether"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Happy Twogether
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 127</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/desire-me-if-you-can-manga-korean-q5ycf"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/A2infi3lMKwJidONZeD2X6ODWLOaOTw5zJ3a21qo.jpg" alt="Desire Me if You Can"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-hcv2nzar-pair">
+                        <path id="flag-hcv2nzar-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-hcv2nzar-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-hcv2nzar-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Desire Me if You Can
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 126</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/diary-of-being-chosen-by-a-stray-cat-manga-indonesia-9shpk"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/5WOn6INotCztRKLDM8nIHpMM3pKKC6icwOcTCYsN.jpg" alt="Diary of Being Chosen by a Stray Cat"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Indonesia">
+                <svg class="h-3.5 w-5 rounded-sm" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#e70011" />
+                <rect y="8" width="24" height="8" fill="#fff" />
+            </svg>
+        </span>
+                Indonesia
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Diary of Being Chosen by a Stray Cat
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 123</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/dishonorable-contract-bulmyeongye-gyeyak-manga-korean-m5tdu"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/H5U0TaGb8EBXmuF3yhpyGeYO3eKyV3LAksqY1lcf.jpg" alt="Dishonorable Contract (Bulmyeongye Gyeyak)"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-ghwbx8af-pair">
+                        <path id="flag-ghwbx8af-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-ghwbx8af-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-ghwbx8af-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Dishonorable Contract (Bulmyeongye Gyeyak)
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 121</span>
+        </div>
+    </div>
+</a>
+                                    <a href="https://susunova.xyz/manga/behind-the-stage-manga-korean-fnxph"
+    class="group block overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative aspect-[2/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                    <img src="/storage/covers/Dv2FYjKRCKXfDcqvCO9S9wr2rDpPZ5KhnUdJeiMU.jpg" alt="Behind the Stage"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+        
+        
+        <div class="absolute left-2 top-2 flex flex-col gap-1">
+            <span class="w-fit rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">
+                Manga / Comic
+            </span>
+            <span
+                class="flex w-fit items-center gap-1 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur">
+                <span class="inline-flex items-center" title="Korean">
+                
+            <svg class="h-3.5 w-5 rounded-sm ring-1 ring-gray-200 dark:ring-gray-700" viewBox="-36 -24 72 48"
+                aria-hidden="true">
+                <rect x="-36" y="-24" width="72" height="48" fill="#fff" />
+                <g transform="rotate(-56.3099325)">
+                    <g id="flag-cpdgtcnu-pair">
+                        <path id="flag-cpdgtcnu-bars" d="M-6-25H6M-6-22H6M-6-19H6" stroke="#000" stroke-width="2" />
+                        <use href="#flag-cpdgtcnu-bars" y="44" />
+                    </g>
+                    <path d="M0,17v10" stroke="#fff" stroke-width="1" />
+                    <circle r="12" fill="#cd2e3a" />
+                    <path d="M0-12A6,6 0 0 0 0,0A6,6 0 0 1 0,12A12,12 0 0 1 0-12Z" fill="#0047a0" />
+                </g>
+                <g transform="rotate(-123.6900675)">
+                    <use href="#flag-cpdgtcnu-pair" />
+                    <path d="M0-23.5v3M0,17v3.5M0,23.5v3" stroke="#fff" stroke-width="1" />
+                </g>
+            </svg>
+        </span>
+                Korean
+            </span>
+        </div>
+
+        
+            </div>
+
+    <div class="p-3">
+        <h3 class="line-clamp-1 text-sm font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-500">
+            Behind the Stage
+        </h3>
+        <div class="mt-1 flex items-center justify-between text-xs text-gray-500">
+                        <span>👁 120</span>
+        </div>
+    </div>
+</a>
+                            </div>
+
+            <div class="mt-8"><nav role="navigation" aria-label="Pagination Navigation">
+
+        <div class="flex gap-2 items-center justify-between sm:hidden">
+
+                            <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=1" rel="prev" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">
+                    &laquo; Previous
+                </a>
+            
+                            <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=3" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">
+                    Next &raquo;
+                </a>
+            
+        </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between">
+
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-600">
+                    Showing
+                                            <span class="font-medium">25</span>
+                        to
+                        <span class="font-medium">48</span>
+                                        of
+                    <span class="font-medium">112</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+
+                    
+                                            <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=1" rel="prev" class="inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="&amp;laquo; Previous">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=1" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 1">
+                                        1
+                                    </a>
+                                                                                                                                <span aria-current="page">
+                                        <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">2</span>
+                                    </span>
+                                                                                                                                <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=3" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 3">
+                                        3
+                                    </a>
+                                                                                                                                <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=4" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 4">
+                                        4
+                                    </a>
+                                                                                                                                <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=5" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 5">
+                                        5
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="https://susunova.xyz/catalog/manga?sort=popular&amp;page=3" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+</div>
+            </section>
+    </main>
+
+    <footer class="border-t border-gray-200 py-8 text-center text-sm text-gray-500 dark:border-gray-800">
+    <div class="mb-4 flex items-center justify-center gap-2">
+        <div id="histats_counter"></div>
+
+        <script type="text/javascript">
+            var _Hasync = _Hasync || [];
+            _Hasync.push(['Histats.start', '1,5051369,4,205,255,27,00010111']);
+            _Hasync.push(['Histats.fasi', '1']);
+            _Hasync.push(['Histats.track_hits', '']);
+            (function() {
+                var hs = document.createElement('script');
+                hs.type = 'text/javascript';
+                hs.async = true;
+                hs.src = '//s10.histats.com/js15_as.js';
+                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+            })();
+        </script>
+
+        <noscript>
+            <a href="/" target="_blank">
+                <img src="//sstatic1.histats.com/0.gif?5051369&101" alt="website statistics" border="0">
+            </a>
+        </noscript>
+    </div>
+
+    <p>&copy; 2026 Susunova — Manga · Anime · Novel Platform.</p>
+</footer>
+        <script>window.__CF$cv$params={r:'a65e6eba086d26da',t:'MTc5NjU5MzA1Mw==',u:'01a24d4a72287003a869299bb800e63a',ut:'Cj6QE_zWOWPwarSteqWlaqy-d5Wmwa_E54YyzCjvvk7G2K37Qr_JUt5ktNsDzn4TeLmzqZjp5KAi-clbj4aaS9KUfd2yYJsN0_4q0PYh08sdInS8Ntb1nSkz4F7iqXnTZsYVvAiAtWRVgayVg1WOPThFS2XghkNt5r8ny3aW9YEBsxRHLbGftd7APTjCPzBQog',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a65e6eba086d26da',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"553e9c89f3294b7d913a5c75a454660a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

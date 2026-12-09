@@ -1,0 +1,60 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.tr.aesirscans",
+    "name": "AesirScans",
+    "lang": "tr",
+    "versionCode": 19,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 4421049203208952015,
+      "name": "AesirScans",
+      "lang": "tr",
+      "baseUrl": "https://www.aesirscans.site",
+      "supportsLatest": false,
+      "mangaDetailsSelector": "article.hentry",
+      "mangaDetailsSelectorThumbnail": ".entry-content .separator img",
+      "mangaDetailsSelectorDescription": ".synopsis",
+      "mangaDetailsSelectorGenres": "h1.entry-title + div > span:first-child, a[rel=tag]",
+      "mangaDetailsSelectorStatus": "h1.entry-title + div > span:last-child",
+      "mangaDetailsSelectorAltName": ".infotable .fmed:has(b:matchesOwn(^Orijinal isim$)) span",
+      "mangaDetailsSelectorInfo": ".infotable .fmed",
+      "mangaDetailsSelectorInfoTitle": "b",
+      "mangaDetailsSelectorInfoDescription": "span",
+      "statusOnGoingList": [
+        "ongoing",
+        "en curso",
+        "en emisión",
+        "em lançamento",
+        "activo",
+        "ativo",
+        "lançando",
+        "مستمر",
+        "مستمرة",
+        "devam ediyor"
+      ],
+      "statusCompletedList": [
+        "completed",
+        "completo",
+        "finalizado",
+        "مكتمل",
+        "مكتملة",
+        "tamamlandı"
+      ],
+      "statusCancelledList": [
+        "cancelled",
+        "dropped",
+        "dropado",
+        "abandonado",
+        "cancelado",
+        "bırakıldı"
+      ],
+      "quirks": [
+        "aesirChapterLabel",
+        "aesirLinks",
+        "feedPages"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script>
+    (function () {
+        var d = document.documentElement, ok = ['narrow', 'standard', 'wide', 'ultra'], w = 'standard';
+        try { w = localStorage.getItem('cw_read_width') || 'standard'; } catch (e) {}
+        d.setAttribute('data-read-width', ok.indexOf(w) < 0 ? 'standard' : w);
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('[data-read-width]');
+            if (!b || b === d) return;
+            var v = b.getAttribute('data-read-width');
+            d.setAttribute('data-read-width', v);
+            try { localStorage.setItem('cw_read_width', v); } catch (e2) {}
+            document.querySelectorAll('button[data-read-width]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-read-width') === v ? 'true' : 'false'); });
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            var v = d.getAttribute('data-read-width');
+            document.querySelectorAll('button[data-read-width]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-read-width') === v ? 'true' : 'false'); });
+        });
+    })();
+    </script>
+    <meta name='robots' content='max-image-preview:large' />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#202225">
+    <meta name="msapplication-TileColor" content="#202225">
+    <meta name="color-scheme" content="dark light">
+    <meta name="generator" content="ComicWorld Enhanced SEO">
+    
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//platform.twitter.com">
+    
+            <link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics.webp" sizes="32x32">
+        <link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics.webp" sizes="192x192">
+                <link rel="apple-touch-icon" sizes="180x180" href="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/images/pwa/apple-touch-icon.png">
+        
+    <meta name="apple-mobile-web-app-title" content="Rinko Comics">
+    <meta name="application-name" content="Rinko Comics">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; Feed" href="https://rinkocomics.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; Comments Feed" href="https://rinkocomics.com/comments/feed/" />
+<link rel="manifest" href="https://rinkocomics.com/?cw_pwa=manifest">
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; The Count&#8217;s Secret Maid Comments Feed" href="https://rinkocomics.com/comic/the-counts-secret-maid/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://rinkocomics.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frinkocomics.com%2Fcomic%2Fthe-counts-secret-maid%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://rinkocomics.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frinkocomics.com%2Fcomic%2Fthe-counts-secret-maid%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='cw-fonts-css' href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&#038;display=swap' media='all' />
+<link rel='stylesheet' id='cw-ui-css' href='https://rinkocomics.com/wp-content/themes/ComicWorld/dist/output.css?ver=1795784734' media='all' />
+<link rel="https://api.w.org/" href="https://rinkocomics.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://rinkocomics.com/wp-json/wp/v2/comic/34" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://rinkocomics.com/xmlrpc.php?rsd" />
+
+<link rel='shortlink' href='https://rinkocomics.com/?p=34' />
+<style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url('https://rinkocomics.com/wp-content/themes/ComicWorld/fonts/Poppins-Medium.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    body {
+        font-family: 'Poppins', sans-serif;
+    }</style><style id='comicworld-ui-vars'>:root {--color-bg:#0f0f0f;--color-bg-hover:#1a1a1a;--color-bg-alt:#181818;--color-text:#f5f5f5;--color-muted:#747a85;--color-accent:#d05630;--color-accent-hover:#8d371d;--color-accent-hover-alt:#393939;--color-border:#242424;--color-info:#1565c0;--color-danger:#c62828;--color-success:#10b981;--color-secondary-text:#ffffff;--font-source:local;--font-variants:400,700;--google-font-url:;--local-font-file:Poppins-Medium.ttf;}@font-face {
+            font-family: 'Poppins';
+            src: url('https://rinkocomics.com/wp-content/themes/ComicWorld/fonts/Poppins') format('truetype');
+            font-display: swap;
+        }
+        body { font-family: 'Poppins', sans-serif; }</style><style id="cw-ea-css">.cw-ea-row{background:#2a2210!important;border-color:#6b5420!important;color:#ffd98a!important}.cw-ea-row:hover{background:#3a2e14!important}.cw-ea-time{font-variant-numeric:tabular-nums;font-weight:600;color:#f5c04a;white-space:nowrap}.cw-ea-free{background:#1f1f1f!important;border-color:transparent!important;color:#e5e5e5!important}.cw-ea-free .cw-ea-time,.cw-ea-free .cw-ea-sub{color:#6ee7a0!important}.cw-ea-free .cw-ea-bolt{display:none}.cw-ea-label{color:#ffd98a}.cw-ea-sub{color:#bfae80}.cw-ea-tag{position:absolute;top:8px;left:8px;z-index:1;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:#f5c04a;color:#1a1406;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1}.cw-ea-card{position:relative;background:linear-gradient(135deg,#3a2c0c 0%,#211a09 45%,#2b210b 100%)!important;border:1px solid #9a7426!important;box-shadow:0 0 0 1px rgba(245,192,74,.18),0 10px 34px -12px rgba(245,192,74,.45)}.cw-ea-card .chapter-item:not(.cw-ea-row){background:rgba(0,0,0,.35)!important}@media(max-width:639px){.cw-ea-card{padding:12px!important;border-radius:16px;margin:8px 0}}.cw-ea-box{border-color:#5c4818!important;background:#17140c!important}.cw-ea-gate{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.cw-ea-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:#f5c04a;color:#1a1406;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.cw-ea-big{font-size:38px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}.cw-ea-track{width:100%;height:6px;border-radius:999px;background:#2a2418;overflow:hidden}.cw-ea-track>span{display:block;height:100%;background:#f5c04a;border-radius:999px;transition:width 1s linear}.cw-ea-btn{background:#f5c04a!important;color:#1a1406!important;border-color:#f5c04a!important}.cw-ea-btn:hover{background:#ffd26a!important}.cw-ea-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;border:1px solid #5c4818;background:transparent;color:#ffd98a;font-weight:600;font-size:14px;cursor:pointer;width:100%}.cw-ea-ghost:hover{background:#2a2210}.peer:checked+.cw-ea-chip{border-color:#f5c04a!important;background:#2a2210!important;color:#ffd98a!important}.cw-ea-hours{width:56px;height:32px;border-radius:8px;border:1px solid #6b5420;background:#17140c;color:#fff;text-align:center;font-weight:600;font-size:14px}.cw-ea-ghost[aria-pressed=true]{background:#2a2210;color:#fff}.cw-nt-plain{border-color:#3a3a3a!important;color:#e5e5e5!important}.cw-nt-plain:hover{background:#1f1f1f!important}.cw-nt-row{padding:0 20px 20px}#cwEaNotifyBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:12px;border:1px solid #3a3a3a;background:transparent;color:#e5e5e5;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}#cwEaNotifyBtn:hover{background:#1f1f1f}#cwEaNotifyBtn.cw-ea-ghost{border-color:#5c4818;color:#ffd98a}#cwEaNotifyBtn.cw-ea-ghost:hover{background:#2a2210}#cwEaNotifyBtn[aria-pressed=true]{color:#6ee7a0;border-color:#1f4a33}</style><link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-192x192.webp" sizes="192x192" />
+<meta name="msapplication-TileImage" content="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-270x270.webp" />
+    <title>The Count&#8217;s Secret Maid - Read Online | Rinko Comics</title>
+    <meta name="description" content="For Paula, not a single day passed by without a reminder of her ugliness. But it was her hideous face that spared her from being sold to a brothel or dying…" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://rinkocomics.com/comic/the-counts-secret-maid/" />
+
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The Count&#8217;s Secret Maid - Read Online | Rinko Comics" />
+    <meta property="og:description" content="For Paula, not a single day passed by without a reminder of her ugliness. But it was her hideous face that spared her from being sold to a brothel or dying…" />
+    <meta property="og:url" content="https://rinkocomics.com/comic/the-counts-secret-maid/" />
+    <meta property="og:image" content="https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-802x1024.webp" />
+    <meta property="og:site_name" content="Rinko Comics" />
+        <meta property="og:image:alt" content="Cover image for The Count&#8217;s Secret Maid" />
+        
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Count&#8217;s Secret Maid - Read Online | Rinko Comics" />
+    <meta name="twitter:description" content="For Paula, not a single day passed by without a reminder of her ugliness. But it was her hideous face that spared her from being sold to a brothel or dying…" />
+    <meta name="twitter:image" content="https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-802x1024.webp" />
+    
+    <meta property="article:published_time" content="2025-10-25T17:41:05+03:00" />
+    <meta property="article:modified_time" content="2026-09-08T12:31:04+03:00" />
+    <meta property="article:author" content="Leo" />
+    
+    <script type='application/ld+json'>{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://rinkocomics.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Comics",
+            "item": "https://rinkocomics.com/comics/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "The Count&#8217;s Secret Maid",
+            "item": "https://rinkocomics.com/comic/the-counts-secret-maid/"
+        }
+    ]
+}</script>
+<script type='application/ld+json'>{
+    "@context": "https://schema.org",
+    "@type": "BookSeries",
+    "name": "The Count&#8217;s Secret Maid",
+    "author": {
+        "@type": "Person",
+        "name": "Leo"
+    },
+    "description": "For Paula, not a single day passed by without a reminder of her ugliness. But it was her hideous face that spared her from being sold to a brothel or dying tragically like her sisters. So when Paula&#8217;s father sells her off to work at an esteemed nobleman&#8217;s mansion, she realizes that peasant girls are [&hellip;]",
+    "image": "https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-802x1024.webp",
+    "url": "https://rinkocomics.com/comic/the-counts-secret-maid/",
+    "genre": "Comics",
+    "inLanguage": "en",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Rinko Comics",
+        "url": "https://rinkocomics.com/"
+    },
+    "datePublished": "2025-10-25T17:41:05+03:00",
+    "dateModified": "2026-09-08T12:31:04+03:00",
+    "hasPart": [
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 1",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-1/",
+            "position": "1",
+            "datePublished": "2025-11-06T19:56:55+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 2",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-2/",
+            "position": "2",
+            "datePublished": "2025-11-06T19:57:27+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 3",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-3/",
+            "position": "3",
+            "datePublished": "2025-11-06T19:57:55+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 4",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-4/",
+            "position": "4",
+            "datePublished": "2025-11-06T19:58:59+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 5",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-5/",
+            "position": "5",
+            "datePublished": "2025-11-06T20:04:14+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 6",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-6/",
+            "position": "6",
+            "datePublished": "2025-11-06T20:05:06+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 7",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-7/",
+            "position": "7",
+            "datePublished": "2025-11-06T20:06:45+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 8",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-8/",
+            "position": "8",
+            "datePublished": "2025-11-06T20:10:46+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 9",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-9/",
+            "position": "9",
+            "datePublished": "2025-11-06T20:11:49+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 10",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-10/",
+            "position": "10",
+            "datePublished": "2025-11-06T20:15:16+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 11",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-11/",
+            "position": "11",
+            "datePublished": "2025-11-06T20:24:54+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 12",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-12/",
+            "position": "12",
+            "datePublished": "2025-11-06T20:25:59+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 13",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-13/",
+            "position": "13",
+            "datePublished": "2025-11-06T20:31:37+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 14",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-14/",
+            "position": "14",
+            "datePublished": "2025-11-06T20:28:02+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 15",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-15/",
+            "position": "15",
+            "datePublished": "2025-11-06T20:32:57+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 16",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-16/",
+            "position": "16",
+            "datePublished": "2025-11-06T20:39:04+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 17",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-17/",
+            "position": "17",
+            "datePublished": "2025-11-06T20:45:05+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 18",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-18/",
+            "position": "18",
+            "datePublished": "2025-11-06T20:50:13+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 19",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-19/",
+            "position": "19",
+            "datePublished": "2025-11-06T20:52:28+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 20",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-20/",
+            "position": "20",
+            "datePublished": "2025-11-06T21:09:49+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 21",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-21/",
+            "position": "21",
+            "datePublished": "2025-11-06T21:10:47+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 22",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-22/",
+            "position": "22",
+            "datePublished": "2025-11-06T21:13:55+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 23",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-23/",
+            "position": "23",
+            "datePublished": "2025-11-06T21:17:46+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 24",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-24/",
+            "position": "24",
+            "datePublished": "2025-11-06T21:22:09+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 25",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-25/",
+            "position": "25",
+            "datePublished": "2025-11-08T21:42:24+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 26",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-26/",
+            "position": "26",
+            "datePublished": "2025-11-08T21:44:11+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 27",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-27/",
+            "position": "27",
+            "datePublished": "2025-11-08T21:44:54+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 28",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-28/",
+            "position": "28",
+            "datePublished": "2025-11-08T21:45:34+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 29",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-29/",
+            "position": "29",
+            "datePublished": "2025-11-08T21:46:12+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 30",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-30/",
+            "position": "30",
+            "datePublished": "2025-11-08T21:46:50+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 31",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-31/",
+            "position": "31",
+            "datePublished": "2025-11-08T22:56:45+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 32",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-32/",
+            "position": "32",
+            "datePublished": "2025-11-08T22:57:36+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 33",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-33/",
+            "position": "33",
+            "datePublished": "2025-11-08T22:59:14+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 34",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-34/",
+            "position": "34",
+            "datePublished": "2025-11-08T23:00:01+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 35",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-35/",
+            "position": "35",
+            "datePublished": "2025-11-08T23:00:51+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 36",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-36/",
+            "position": "36",
+            "datePublished": "2025-11-08T23:03:42+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 37",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-37/",
+            "position": "37",
+            "datePublished": "2025-11-08T23:04:34+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 38",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-38/",
+            "position": "38",
+            "datePublished": "2025-11-08T23:21:12+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 39",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-39/",
+            "position": "39",
+            "datePublished": "2025-11-08T23:21:47+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 40",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-40/",
+            "position": "40",
+            "datePublished": "2025-11-08T23:50:31+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 41",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-41/",
+            "position": "41",
+            "datePublished": "2025-11-08T23:51:52+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 42",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-42/",
+            "position": "42",
+            "datePublished": "2025-11-08T23:54:03+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 43",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-43/",
+            "position": "43",
+            "datePublished": "2025-11-08T23:54:41+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 44",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-44/",
+            "position": "44",
+            "datePublished": "2025-11-08T23:48:25+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 45",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-45/",
+            "position": "45",
+            "datePublished": "2025-11-08T23:48:56+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 46",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-46/",
+            "position": "46",
+            "datePublished": "2025-11-08T23:49:29+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 47",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-47/",
+            "position": "47",
+            "datePublished": "2025-11-08T23:33:34+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 48",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-48/",
+            "position": "48",
+            "datePublished": "2025-11-08T23:33:04+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 49",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-49/",
+            "position": "49",
+            "datePublished": "2025-11-08T23:22:29+03:00"
+        },
+        {
+            "@type": "Chapter",
+            "name": "The Count&#8217;s Secret Maid Chapter 50",
+            "url": "https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-50/",
+            "position": "50",
+            "datePublished": "2025-11-08T23:02:44+03:00"
+        }
+    ]
+}</script>
+</head>
+<body class="wp-singular comic-template-default single single-comic postid-34 wp-theme-ComicWorld ui-v2">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[300] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
+
+<header class="sticky top-0 z-40 border-b border-[#1f1f1f] bg-ink/95 backdrop-blur">
+    <div class="cw-page flex items-center gap-3 py-3 md:gap-6">
+        <a href="https://rinkocomics.com/" class="flex shrink-0 items-center gap-2.5">
+                            <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" width="34" height="34" class="size-[30px] object-contain md:size-[34px]">
+                        <span class="text-[19px] font-bold tracking-tight md:text-[21px]">Rinko</span>
+        </a>
+
+        <nav class="v2-nav hidden md:block" aria-label="Main">
+            <ul id="menu-header-menu" class="menu"><li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="/">Home</a></li>
+<li id="menu-item-12" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12"><a href="/comic">Comics</a></li>
+<li id="menu-item-9049" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9049"><a href="/novel">Novels</a></li>
+<li id="menu-item-1719" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1719"><a href="/shop">Shop</a></li>
+</ul>        </nav>
+
+        <div class="ml-auto flex items-center gap-2">
+            <button type="button" class="search-button flex h-11 items-center gap-2 rounded-xl border border-line bg-card-2 px-3 text-subtle md:w-64 lg:w-80" aria-label="Search">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>                <span class="hidden flex-1 text-left text-sm md:inline">Search comics and novels</span>
+                <kbd class="hidden lg:inline">Ctrl K</kbd>
+            </button>
+
+                            <a href="#" class="login-button hidden h-11 items-center rounded-xl px-4 text-sm font-semibold text-soft hover:bg-card-2 sm:flex">Log in</a>
+                <a href="#" class="signup-button btn-primary h-11 rounded-xl px-4 text-sm">Sign up</a>
+                    </div>
+    </div>
+</header>
+
+<dialog id="cwSearch" data-ajax="https://rinkocomics.com/wp-admin/admin-ajax.php" data-browse="https://rinkocomics.com/comic/"
+        aria-label="Search"
+        class="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-text backdrop:bg-black/70 md:mx-auto md:mt-[10vh] md:h-fit md:max-h-[76vh] md:w-[640px] md:rounded-panel md:border md:border-line-2 md:bg-[#141414]">
+    <div class="flex h-full flex-col md:max-h-[76vh]">
+        <form role="search" action="https://rinkocomics.com/comic/" method="get" class="flex items-center gap-2 border-b border-line px-4 py-3 md:px-5">
+            <label class="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border border-line-2 bg-card-2 px-3.5 focus-within:border-brand md:border-0 md:bg-transparent md:px-0">
+                <span class="text-subtle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <span class="sr-only">Search comics and novels</span>
+                <input type="search" name="q" id="cwSearchInput" autocomplete="off" enterkeyhint="search" placeholder="Search comics and novels"
+                       class="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-text outline-none placeholder:text-subtle">
+            </label>
+            <button type="button" data-close class="h-11 shrink-0 rounded-xl px-2.5 text-sm font-semibold text-brand-text md:hidden">Cancel</button>
+            <kbd class="hidden shrink-0 rounded-md border border-line-2 px-1.5 py-0.5 font-sans text-[11px] text-subtle md:block">Esc</kbd>
+        </form>
+
+        <div id="cwSearchBody" class="flex-1 overflow-y-auto px-2 py-3 md:px-3" aria-live="polite">
+            <div data-view="start" class="flex flex-col gap-5 px-2 py-1">
+                <div data-recent-box hidden class="flex flex-col gap-2.5">
+                    <div class="flex items-center">
+                        <h2 class="m-0 flex-1 text-xs font-semibold tracking-[0.6px] text-muted uppercase">Recent searches</h2>
+                        <button type="button" data-clear-recent class="text-xs font-semibold text-subtle hover:text-text">Clear</button>
+                    </div>
+                    <div data-recent class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                    <h2 class="m-0 text-xs font-semibold tracking-[0.6px] text-muted uppercase">Browse</h2>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://rinkocomics.com/comic/" class="flex h-14 items-center gap-3 rounded-card border border-line bg-card-2 px-4 text-sm font-semibold hover:border-line-2"><span class="text-brand-text"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>All comics</a>
+                        <a href="https://rinkocomics.com/novel/" class="flex h-14 items-center gap-3 rounded-card border border-line bg-card-2 px-4 text-sm font-semibold hover:border-line-2"><span class="text-brand-text"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>All novels</a>
+                    </div>
+                </div>
+            </div>
+            <div data-view="results" hidden class="flex flex-col gap-4"></div>
+            <p data-view="loading" hidden class="m-0 px-2 py-8 text-center text-sm text-muted">Searching…</p>
+            <div data-view="empty" hidden class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+                <span class="text-subtle"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <p class="m-0 text-[15px] font-semibold" data-empty-title></p>
+                <p class="m-0 text-sm text-muted">Check the spelling, or try the English or Korean title.</p>
+            </div>
+        </div>
+    </div>
+</dialog>
+<dialog id="cwAuth" aria-labelledby="cwAuthTitle"
+        class="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-text backdrop:bg-black/75 sm:m-auto sm:h-fit sm:max-h-[92vh] sm:w-[440px] sm:rounded-[24px] sm:border sm:border-line-2 sm:bg-card">
+    <div class="flex h-full flex-col overflow-y-auto">
+        <div class="flex items-center justify-between px-5 pt-5 sm:px-7 sm:pt-6">
+            <span class="flex items-center gap-2 text-lg font-bold">
+                <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" class="size-7 rounded-lg object-contain">                Rinko Comics            </span>
+            <button type="button" data-auth-close class="flex size-10 items-center justify-center rounded-xl text-muted hover:bg-card-2 hover:text-text" aria-label="Close">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="flex flex-1 flex-col px-5 pt-5 pb-7 sm:px-7">
+            <form data-view="login" class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 id="cwAuthTitle" class="m-0 text-[24px] font-bold tracking-tight">Welcome back</h2>
+                    <p class="m-0 text-sm text-muted" data-auth-reason>Log in to continue reading.</p>
+                </div>
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-[13px] font-semibold text-soft">Email or username</span>
+                    <input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                    <span class="flex items-center justify-between text-[13px] font-semibold text-soft">Password                        <button type="button" data-goto="forgot" class="text-[13px] font-semibold text-brand-text">Forgot password?</button>
+                    </span>
+                    <span class="relative">
+                        <input type="password" name="password" required autocomplete="current-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand pr-12">
+                        <button type="button" data-peek class="absolute top-0 right-0 flex size-12 items-center justify-center text-subtle hover:text-text" aria-label="Show password"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-2.5 text-sm text-soft">
+                    <input type="checkbox" name="remember" checked class="size-[18px] accent-brand">Keep me logged in                </label>
+                <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Log in</button>
+                                    <p class="m-0 text-center text-sm text-muted">New to Rinko? <button type="button" data-goto="signup" class="font-semibold text-brand-text">Create an account</button></p>
+                            </form>
+
+            <form data-view="signup" hidden class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 class="m-0 text-[24px] font-bold tracking-tight">Create your account</h2>
+                    <p class="m-0 text-sm text-muted">Follow series, get alerts for new chapters and comment.</p>
+                </div>
+                                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Username</span>
+                        <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}" autocomplete="username" autocapitalize="none" spellcheck="false" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                        <span class="text-xs text-subtle">3–30 characters: letters, numbers, dot, dash or underscore. Others see your display name, which you can change later.</span>
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Email</span>
+                        <input type="email" name="email" required autocomplete="email" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Password</span>
+                        <span class="relative">
+                            <input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand pr-12">
+                            <button type="button" data-peek class="absolute top-0 right-0 flex size-12 items-center justify-center text-subtle hover:text-text" aria-label="Show password"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="flex h-1.5 flex-1 gap-1" aria-hidden="true"><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span></span>
+                            <span data-strength class="w-[110px] text-right text-xs text-subtle">12+ characters</span>
+                        </span>
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Repeat password</span>
+                        <input type="password" name="password_confirm" required autocomplete="new-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                    </label>
+                    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                    <label class="flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-soft">
+                        <input type="checkbox" name="accept_terms" class="mt-0.5 size-[18px] shrink-0 accent-brand">
+                        <span>I agree to the <a href="https://rinkocomics.com/terms-of-service/" target="_blank" rel="noopener" class="font-semibold text-brand-text underline underline-offset-2">Terms of Service</a> and <a href="https://rinkocomics.com/privacy-policy/" target="_blank" rel="noopener" class="font-semibold text-brand-text underline underline-offset-2">Privacy Policy</a>.</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-soft">
+                        <input type="checkbox" name="send_notifications" checked class="mt-0.5 size-[18px] shrink-0 accent-brand">
+                        <span>Alert me about new chapters and replies (change anytime in your profile)</span>
+                    </label>
+                    <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                    <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Create account</button>
+                                <p class="m-0 text-center text-sm text-muted">Already have an account? <button type="button" data-goto="login" class="font-semibold text-brand-text">Log in</button></p>
+            </form>
+
+            <form data-view="forgot" hidden class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 class="m-0 text-[24px] font-bold tracking-tight">Reset your password</h2>
+                    <p class="m-0 text-sm text-muted">Enter your email or username and we will email you a link to choose a new password.</p>
+                </div>
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-[13px] font-semibold text-soft">Email or username</span>
+                    <input name="login_or_email" required autocomplete="email" autocapitalize="none" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                </label>
+                <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                <p data-done role="status" hidden class="m-0 rounded-xl border border-[#1f4a2e] bg-[#4ade80]/10 px-3.5 py-2.5 text-[13.5px] text-[#86efac]"></p>
+                <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Send reset link</button>
+                <p class="m-0 text-center text-sm text-muted"><button type="button" data-goto="login" class="font-semibold text-brand-text">Back to log in</button></p>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+<main id="main" class="pb-24 md:pb-0">
+<div class="cw-page pt-4 pb-6 md:pt-8">
+
+    
+    <div class="flex flex-wrap items-start gap-6 md:gap-10">
+
+        <aside class="flex w-full flex-col gap-4 md:sticky md:top-24 md:w-[300px] md:shrink-0 lg:w-[320px]">
+            <div class="flex gap-4 md:block">
+                <img width="802" height="1024" src="https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-802x1024.webp" class="h-[180px] w-[128px] shrink-0 rounded-[14px] bg-card object-cover md:aspect-[3/4] md:h-auto md:w-full md:rounded-panel wp-post-image" alt="The Count&#8217;s Secret Maid" fetchpriority="high" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-802x1024.webp 802w, https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-235x300.webp 235w, https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db-768x980.webp 768w, https://rinkocomics.com/wp-content/uploads/2025/10/0af549cc-f0cb-4c08-bfc0-eebe255266db.webp 1110w" sizes="(max-width: 802px) 100vw, 802px" />                <div class="flex min-w-0 flex-col gap-2 pt-0.5 md:hidden">
+                    <span class="text-[11px] font-semibold tracking-[0.6px] text-brand-text uppercase">Manhwa · Ongoing</span>
+                    <h1 class="m-0 text-[22px] leading-tight font-bold tracking-tight">The Count&#8217;s Secret Maid</h1>
+                    <div class="flex flex-col gap-1.5 text-[13px] text-muted">
+                                                <span class="flex items-center gap-1.5"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>118 chapters</span>
+                        <span>759.7K views</span>
+                    </div>
+                </div>
+            </div>
+
+                            <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-1/" class="btn-primary h-[52px] flex-col gap-0 leading-tight">
+                    <span class="text-[15px] font-semibold">Start reading</span>
+                    <span class="text-[11px] font-medium text-[#ffe1d4]">Chapter 1</span>
+                </a>
+            
+            <div class="flex gap-2.5">
+                <button type="button" id="bookmarkComicBtn" data-comic-id="34" aria-pressed="false"
+                        class="cw-bookmark login-button flex h-[46px] flex-1 items-center justify-center gap-2 rounded-full border text-sm font-semibold border-line-2 text-text hover:bg-card-2">
+                    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Add to library</span>
+                </button>
+                <button type="button" id="cwShareBtn" class="flex size-[46px] items-center justify-center rounded-full border border-line-2 hover:bg-card-2" aria-label="Share">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+                </button>
+                <button type="button" id="cwReportBtn" class="flex size-[46px] items-center justify-center rounded-full border border-line-2 hover:bg-card-2" aria-label="Report a problem">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 5 2 5H5"/></svg>
+                </button>
+            </div>
+
+            <dl class="m-0 hidden grid-cols-2 gap-2.5 md:grid">
+                                    <div class="rounded-card border border-[#222] bg-card px-3.5 py-3">
+                        <dt class="text-xs text-subtle">Status</dt>
+                        <dd class="m-0 mt-0.5 text-sm font-semibold">Ongoing</dd>
+                    </div>
+                                    <div class="rounded-card border border-[#222] bg-card px-3.5 py-3">
+                        <dt class="text-xs text-subtle">Type</dt>
+                        <dd class="m-0 mt-0.5 text-sm font-semibold">Manhwa</dd>
+                    </div>
+                                    <div class="rounded-card border border-[#222] bg-card px-3.5 py-3">
+                        <dt class="text-xs text-subtle">Chapters</dt>
+                        <dd class="m-0 mt-0.5 text-sm font-semibold">118</dd>
+                    </div>
+                                    <div class="rounded-card border border-[#222] bg-card px-3.5 py-3">
+                        <dt class="text-xs text-subtle">Views</dt>
+                        <dd class="m-0 mt-0.5 text-sm font-semibold">759.7K</dd>
+                    </div>
+                            </dl>
+
+                            <a href="https://rinkocomics.com/novel/the-counts-secret-maid/" class="flex items-center gap-3 rounded-card border border-[#4a2a1e] bg-gradient-to-r from-brand/20 to-brand/5 p-3 hover:from-brand/30">
+                    <img width="204" height="300" src="https://rinkocomics.com/wp-content/uploads/2026/04/3ead9f3c-58e0-4632-a478-2d08c6f12a1b-204x300.webp" class="h-[62px] w-[46px] shrink-0 rounded-lg object-cover wp-post-image" alt="" loading="lazy" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/04/3ead9f3c-58e0-4632-a478-2d08c6f12a1b-204x300.webp 204w, https://rinkocomics.com/wp-content/uploads/2026/04/3ead9f3c-58e0-4632-a478-2d08c6f12a1b.webp 580w" sizes="auto, (max-width: 204px) 100vw, 204px" />                    <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span class="text-[11px] font-semibold tracking-[0.6px] text-brand-text uppercase">Also a novel</span>
+                        <span class="text-sm font-semibold">Read ahead in the novel</span>
+                        <span class="text-xs text-[#c9a596]">164 chapters</span>                    </span>
+                    <span class="text-brand-text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+                </a>
+            
+                    </aside>
+
+        <div class="flex min-w-0 flex-1 basis-[560px] flex-col gap-6">
+            <div class="hidden flex-col gap-3 md:flex">
+                <nav aria-label="Breadcrumb" class="text-[13px] text-subtle">
+                    <a href="https://rinkocomics.com/" class="text-muted hover:text-text">Home</a>
+                    <span aria-hidden="true"> / </span>
+                    <a href="https://rinkocomics.com/comic/" class="text-muted hover:text-text">Comics</a>
+                    <span aria-hidden="true"> / </span><span class="text-soft">The Count&#8217;s Secret Maid</span>
+                </nav>
+                <h1 class="m-0 text-[40px] leading-[1.1] font-bold tracking-[-0.8px]">The Count&#8217;s Secret Maid</h1>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                            <a href="https://rinkocomics.com/comics_genres/drama/" class="chip hover:border-[#3a3a3a]">Drama</a>
+                                            <a href="https://rinkocomics.com/comics_genres/fantasy/" class="chip hover:border-[#3a3a3a]">Fantasy</a>
+                                            <a href="https://rinkocomics.com/comics_genres/romance/" class="chip hover:border-[#3a3a3a]">Romance</a>
+                                            <a href="https://rinkocomics.com/comics_genres/shoujo/" class="chip hover:border-[#3a3a3a]">Shoujo</a>
+                                    </div>
+            
+                            <section aria-labelledby="cw-syn" class="flex flex-col gap-2">
+                    <h2 id="cw-syn" class="m-0 text-base font-bold md:sr-only">Synopsis</h2>
+                    <div id="cwSynopsis" class="cw-prose line-clamp-4 text-sm leading-relaxed text-[#c9c9c9] md:line-clamp-none md:text-[15px] md:leading-7"><p>For Paula, not a single day passed by without a reminder of her ugliness. But it was her hideous face that spared her from being sold to a brothel or dying tragically like her sisters. So when Paula&#8217;s father sells her off to work at an esteemed nobleman&#8217;s mansion, she realizes that peasant girls are a disposable resource. However, she finds the young Count Bellunita tucked away in an annex, shamefully hidden from the curious eyes of the public. And as Paula struggles to appeal to her tyrannical master&#8217;s whims, she must also embrace her role as his secret maid.</p>
+</div>
+                    <button type="button" id="cwSynMore" class="self-start p-0 text-[13px] font-semibold text-brand-text md:hidden">Read more</button>
+                </section>
+            
+            
+                        <section class="flex flex-col gap-3" data-cw-tabs>
+                <div class="flex items-center gap-7 border-b border-line" role="tablist" aria-label="Series sections">
+                    <button type="button" role="tab" id="tab-chapters" aria-controls="chapters" aria-selected="true" data-tab="chapters"
+                            class="-mb-px border-b-2 border-brand pb-3 text-[15px] font-semibold text-text aria-[selected=false]:border-transparent aria-[selected=false]:font-medium aria-[selected=false]:text-muted aria-[selected=false]:hover:text-text">
+                        Chapters <span class="font-medium text-subtle">118</span>
+                    </button>
+                                            <button type="button" role="tab" id="tab-comments" aria-controls="comments" aria-selected="false" data-tab="comments"
+                                class="-mb-px border-b-2 border-brand pb-3 text-[15px] font-semibold text-text aria-[selected=false]:border-transparent aria-[selected=false]:font-medium aria-[selected=false]:text-muted aria-[selected=false]:hover:text-text">
+                            Comments <span class="font-medium text-subtle">59</span>
+                        </button>
+                                    </div>
+
+                <div id="chapters" role="tabpanel" aria-labelledby="tab-chapters" class="flex scroll-mt-24 flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <form method="get" action="https://rinkocomics.com/comic/the-counts-secret-maid/" class="flex h-11 flex-1 basis-[220px] items-center gap-2 rounded-xl border border-line bg-card-2 px-3 text-subtle sm:max-w-[320px]" role="search">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>                        <label class="sr-only" for="cwGo">Go to chapter number</label>
+                        <input id="cwGo" name="go" type="text" inputmode="decimal" placeholder="Go to chapter number" class="min-w-0 flex-1 border-0 bg-transparent text-sm text-text outline-none placeholder:text-subtle">
+                    </form>
+                    <a href="https://rinkocomics.com/comic/the-counts-secret-maid/?order=asc#chapters" class="ml-auto flex h-11 items-center gap-1.5 rounded-xl border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium text-soft hover:border-line-2">
+                        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+                        Newest first                    </a>
+                </div>
+
+                
+                                    <div id="cwChapters" class="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+                            <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-118/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 118                            </span>
+            <span class="text-xs text-subtle">Nov 30, 2026 · 1,054 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-117/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 117                            </span>
+            <span class="text-xs text-subtle">Nov 23, 2026 · 5,438 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-116/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 116                            </span>
+            <span class="text-xs text-subtle">Nov 16, 2026 · 7,728 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-115/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 115                            </span>
+            <span class="text-xs text-subtle">Nov 9, 2026 · 10,634 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-114/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 114                            </span>
+            <span class="text-xs text-subtle">Nov 3, 2026 · 11,713 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-113/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 113                            </span>
+            <span class="text-xs text-subtle">Oct 26, 2026 · 11,761 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-112/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 112                            </span>
+            <span class="text-xs text-subtle">Oct 19, 2026 · 12,722 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-111/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 111                            </span>
+            <span class="text-xs text-subtle">Oct 12, 2026 · 15,261 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-110/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 110                            </span>
+            <span class="text-xs text-subtle">Oct 5, 2026 · 16,231 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-109/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 109                            </span>
+            <span class="text-xs text-subtle">Sep 28, 2026 · 14,871 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-108/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 108                            </span>
+            <span class="text-xs text-subtle">Sep 21, 2026 · 15,316 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-107/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 107                            </span>
+            <span class="text-xs text-subtle">Sep 14, 2026 · 17,990 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-106/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 106                            </span>
+            <span class="text-xs text-subtle">Sep 7, 2026 · 17,440 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-105/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 105                            </span>
+            <span class="text-xs text-subtle">Aug 31, 2026 · 20,875 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-104/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 104                            </span>
+            <span class="text-xs text-subtle">Aug 24, 2026 · 18,962 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-103/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 103                            </span>
+            <span class="text-xs text-subtle">Aug 17, 2026 · 23,686 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-102/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 102                            </span>
+            <span class="text-xs text-subtle">Aug 10, 2026 · 25,251 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-101/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 101                            </span>
+            <span class="text-xs text-subtle">Aug 3, 2026 · 26,807 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-100/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 100                            </span>
+            <span class="text-xs text-subtle">Jul 27, 2026 · 23,994 views</span>
+        </span>
+                    </a>
+        <a href="https://rinkocomics.com/chapter/the-counts-secret-maid-chapter-99/" class="chapter-item relative flex min-h-[64px] items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-2.5 border-[#222] bg-card hover:border-line-2">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="flex items-center gap-1.5 text-sm font-semibold text-text">
+                Chapter 99                            </span>
+            <span class="text-xs text-subtle">Jul 20, 2026 · 26,588 views</span>
+        </span>
+                    </a>
+                        </div>
+                                            <button type="button" id="cwMoreChapters" data-offset="20" data-order="desc" data-comic-id="34"
+                                class="btn-ghost mt-1 h-10 self-center px-4 text-[13px]">
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span>Show more chapters (98)</span>
+                        </button>
+                                                    </div>
+
+                                    <div id="comments" role="tabpanel" aria-labelledby="tab-comments" class="cw-comments scroll-mt-24 pt-1" hidden>
+                        <div class="flex flex-wrap items-start gap-8">
+<section class="flex min-w-0 flex-[999_1_560px] flex-col gap-4" aria-labelledby="cw-comments-title"
+         data-cw-comments data-post="34" data-sort="top"
+         data-report-nonce="b37f975190"
+         data-ajax="https://rinkocomics.com/wp-admin/admin-ajax.php">
+
+    <div class="flex items-center justify-end gap-2.5">
+        <h2 id="cw-comments-title" class="m-0 flex-1 text-[19px] font-bold sr-only">Comments <span class="font-medium text-subtle" data-total>59</span></h2>
+        <nav class="flex rounded-[11px] border border-line bg-card-2 p-[3px]" aria-label="Sort comments">
+                            <a href="https://rinkocomics.com/comic/the-counts-secret-maid/#comments" class="flex h-8 items-center rounded-lg px-3 text-[12.5px] font-semibold bg-[#2e2e2e] text-text" aria-current="true">Top</a>
+                            <a href="https://rinkocomics.com/comic/the-counts-secret-maid/?csort=new#comments" class="flex h-8 items-center rounded-lg px-3 text-[12.5px] font-semibold text-muted hover:text-text">Newest</a>
+                    </nav>
+    </div>
+
+            <div class="flex items-center gap-3 rounded-card border border-dashed border-line-2 p-3.5">
+            <span class="flex-1 text-[13.5px] text-muted">Log in to join the conversation.</span>
+            <a href="#" class="login-button flex h-9 items-center rounded-full bg-brand-btn px-4 text-[13px] font-semibold text-white">Log in</a>
+        </div>
+    
+    <div data-list class="flex flex-col gap-3">
+            <div id="comment-44" data-comment="44" data-author="lileeuphoria"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/lileeuphoria-nfnr/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/4e96cdc1481bde9366ad941fbbd786923822b3c3340a09aa62a1e18f737e34c4?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/lileeuphoria-nfnr/" class="truncate hover:text-brand-text hover:underline">lileeuphoria</a>                                                        </span>
+                <span class="text-xs text-subtle">1 year ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>7 dollars juat for 5 chapters? Come on that&#039;s too expensive 🥲 appreciate your fast work tho i hope you keep uploading chapters of this webtoon. As a fan of the novel I can&#039;t wait to see future chapters</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>6</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-7887" data-comment="7887" data-author="Cyuncyunwee"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/08/21d5fd1a-148b-4111-a7a7-cc0456a77c16.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="truncate hover:text-brand-text hover:underline">Cyuncyunwee</a>                                                        </span>
+                <span class="text-xs text-subtle">9 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@lileeuphoria</span>             <p>Gloomyhara-san😯 did you read Tamon’s B-side manga too?</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-1611" data-comment="1611" data-author="Lowela12177"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/lowela12177-ypme/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/43c289d44fc76ca26d7765607f74816c7ec6d18489ecc0116e12ddfff0716c44?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/lowela12177-ypme/" class="truncate hover:text-brand-text hover:underline">Lowela12177</a>                                                        </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>i cant wait with chapter77!!</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>5</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1988" data-comment="1988" data-author="Cyuncyunwee"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/08/21d5fd1a-148b-4111-a7a7-cc0456a77c16.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="truncate hover:text-brand-text hover:underline">Cyuncyunwee</a>                                                        </span>
+                <span class="text-xs text-subtle">9 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@Lowela12177</span>             <p>Can&#039;t wait for chapter 78😅</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-235" data-comment="235" data-author="Aira F."         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/aira-f-ujgc/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/0f285ffb21328153a48e68477f27423e50d9f19024ca58576af798642b648a63?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/aira-f-ujgc/" class="truncate hover:text-brand-text hover:underline">Aira F.</a>                                                        </span>
+                <span class="text-xs text-subtle">12 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>How long do I have to wait to read chapter 68 for free? This is my first time reading on this website</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>5</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1990" data-comment="1990" data-author="Cyuncyunwee"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/08/21d5fd1a-148b-4111-a7a7-cc0456a77c16.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="truncate hover:text-brand-text hover:underline">Cyuncyunwee</a>                                                        </span>
+                <span class="text-xs text-subtle">9 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@Aira F.</span>             <p>A week probably😅</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-1635" data-comment="1635" data-author="joojoo_hii"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/97c663351e8c5465b13585d489f50cef24df37452dcce22d771b3140f80393f4?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover ring-2 ring-[#facc15]" loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="truncate hover:text-brand-text hover:underline">joojoo_hii</a>                                        <span class="rounded-full bg-[#facc15]/15 px-1.5 py-px text-[9.5px] font-bold tracking-[0.4px] text-[#facc15] uppercase">VIP</span>                </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>Okay so like…What’s the point of saying “free soon” if it’s already been a day?</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>4</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1987" data-comment="1987" data-author="Cyuncyunwee"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/08/21d5fd1a-148b-4111-a7a7-cc0456a77c16.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="truncate hover:text-brand-text hover:underline">Cyuncyunwee</a>                                                        </span>
+                <span class="text-xs text-subtle">9 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@joojoo_hii</span>             <p>Probably a week? 😅 I understand you, that&#039;s what I thought at first before I signed in😅</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-1607" data-comment="1607" data-author="Hahaha123456"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/hahaha123456-m4xb/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/860250508c6ddff24c5ba6aeef17a0e95a2860358496a2ca5a1d92ac75346e77?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/hahaha123456-m4xb/" class="truncate hover:text-brand-text hover:underline">Hahaha123456</a>                                                        </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>The information of reading newly released chapters are confusing if not seriously misleading. The hours are becoming longer until release after time passes? The dates of access are already passed too?</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>3</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1636" data-comment="1636" data-author="joojoo_hii"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/97c663351e8c5465b13585d489f50cef24df37452dcce22d771b3140f80393f4?s=80&#038;d=mm&#038;r=g" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover ring-2 ring-[#facc15]" loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="truncate hover:text-brand-text hover:underline">joojoo_hii</a>                                        <span class="rounded-full bg-[#facc15]/15 px-1.5 py-px text-[9.5px] font-bold tracking-[0.4px] text-[#facc15] uppercase">VIP</span>                </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@Hahaha123456</span>             <p>Agreed.</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>1</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-11362" data-comment="11362" data-author="Remifi88"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/remifi88-da2p/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/962d11b84a269382acad6138bd50ead2056add94042cc9a5b885947a93adb301?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover ring-2 ring-[#facc15]" loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/remifi88-da2p/" class="truncate hover:text-brand-text hover:underline">Remifi88</a>                                        <span class="rounded-full bg-[#facc15]/15 px-1.5 py-px text-[9.5px] font-bold tracking-[0.4px] text-[#facc15] uppercase">VIP</span>                </span>
+                <span class="text-xs text-subtle">6 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>Oh my gooood the new art cover 😭😭 my heart 🥺🥺❤️❤️</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>2</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4 hidden"></div></div>
+        <div id="comment-1757" data-comment="1757" data-author="ilovejavachips"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/ilovejavachips-4sin/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/65119e21049c8ce1bd651bbbc2ab854d23292822c120046656a17a9681999581?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/ilovejavachips-4sin/" class="truncate hover:text-brand-text hover:underline">ilovejavachips</a>                                                        </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>how many days does it go free? hihi and how often does it update? im getting too desperate here lol</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>2</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1765" data-comment="1765" data-author="joojoo_hii"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/97c663351e8c5465b13585d489f50cef24df37452dcce22d771b3140f80393f4?s=80&#038;d=mm&#038;r=g" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover ring-2 ring-[#facc15]" loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/joojoo-hii-6o9s/" class="truncate hover:text-brand-text hover:underline">joojoo_hii</a>                                        <span class="rounded-full bg-[#facc15]/15 px-1.5 py-px text-[9.5px] font-bold tracking-[0.4px] text-[#facc15] uppercase">VIP</span>                </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@ilovejavachips</span>             <p>A new episode is supposed to come out every 7 days…I don’t understand why this one hasn’t updated yet &amp; I refuse to pay for the episode.</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-956" data-comment="956" data-author="remiii"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/remiii-cbdo/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/8ba65622bfce4d9fe0ec68e6301ef5044b0f2eb0d97337c53f9e2d2c50943f56?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/remiii-cbdo/" class="truncate hover:text-brand-text hover:underline">remiii</a>                                                        </span>
+                <span class="text-xs text-subtle">10 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>its february 9 and chapter 75 still didnt unlock???????</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>2</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4 hidden"></div></div>
+        <div id="comment-375" data-comment="375" data-author="Aidulleke"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/aidulleke-c9kj/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/46e25b6b129ff2322c7d0a9775d550e2942ed777cffbcaf390a21a48765cbaae?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/aidulleke-c9kj/" class="truncate hover:text-brand-text hover:underline">Aidulleke</a>                                                        </span>
+                <span class="text-xs text-subtle">11 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>It&#039;s a really good webtoon and it&#039;s very emotional. Highly recommended and if you are a cry baby like me prepare your tissues 🤣</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>2</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-1989" data-comment="1989" data-author="Cyuncyunwee"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/08/21d5fd1a-148b-4111-a7a7-cc0456a77c16.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/cyuncyunwee-s0wx/" class="truncate hover:text-brand-text hover:underline">Cyuncyunwee</a>                                                        </span>
+                <span class="text-xs text-subtle">9 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@Aidulleke</span>             <p>Hahah😅 same... I cried too🥲</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        <div id="comment-9573" data-comment="9573" data-author="Bubbly21"         class="relative flex flex-col gap-2.5 rounded-card border p-3.5 md:p-4 border-[#222] bg-card">
+        
+        
+        <header class="flex items-center gap-2.5">
+                            <a href="https://rinkocomics.com/u/bubbly21-2jaa/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://secure.gravatar.com/avatar/533fee273f5de62c97c6b4afa83607c06cab477d78acd897b8c6f4779075353d?s=80&#038;d=mm&#038;r=g" alt="" class="size-[38px] shrink-0 rounded-full bg-card-3 object-cover ring-2 ring-[#facc15]" loading="lazy"></a>                        <span class="flex min-w-0 flex-1 flex-col gap-px">
+                <span class="flex items-center gap-1.5 truncate text-sm font-semibold">
+                    <a href="https://rinkocomics.com/u/bubbly21-2jaa/" class="truncate hover:text-brand-text hover:underline">Bubbly21</a>                                        <span class="rounded-full bg-[#facc15]/15 px-1.5 py-px text-[9.5px] font-bold tracking-[0.4px] text-[#facc15] uppercase">VIP</span>                </span>
+                <span class="text-xs text-subtle">8 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-sm leading-relaxed text-soft" >
+                        <p>RINKO YOU GUYS ARE CLUTCH FOR LINKING THE NOVEL! Readers will be sooooo happy! Thx for doing so! This is the first time I seen a webtoon site do that!!💕💕💕💕💕</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>1</span>
+            </button>
+                                </div>
+
+            <div data-thread class="flex flex-col gap-3 border-l-2 border-[#2a2a2a] pl-3 md:pl-4">    <div id="comment-9781" data-comment="9781" data-author="Espoir"         class="flex gap-2.5">
+        
+                    <a href="https://rinkocomics.com/u/espoir-ki4v/" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="https://rinkocomics.com/wp-content/uploads/2026/04/5ed106f8-795e-4e60-a9b2-99999b72c59c.webp" alt="" class="size-[30px] shrink-0 rounded-full bg-card-3 object-cover " loading="lazy"></a>            <div class="flex min-w-0 flex-1 flex-col gap-1">
+        
+        <header class="flex items-center gap-2.5">
+                        <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5">
+                <span class="flex items-center gap-1.5 truncate text-[13px] font-semibold">
+                    <a href="https://rinkocomics.com/u/espoir-ki4v/" class="truncate hover:text-brand-text hover:underline">Espoir</a>                                                        </span>
+                <span class="text-xs text-subtle">7 months ago<span data-edited class="ml-1 text-[11px] text-[#7a7a7a]" hidden>(edited)</span></span>
+            </span>
+                    </header>
+
+        
+                    <button type="button" data-act="reveal" hidden class="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-dashed border-[#3a3a3a] bg-[repeating-linear-gradient(45deg,#1b1b1b,#1b1b1b_8px,#202020_8px,#202020_16px)] px-3 text-[13px] font-semibold text-soft">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Spoiler · tap to reveal            </button>
+        <button type="button" data-act="rehide" hidden class="flex items-center gap-1.5 self-start text-xs font-semibold text-muted hover:text-text">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+            Hide spoiler        </button>
+        <div data-content data-spoiler="0" class="cw-comment-text text-[13.5px] leading-relaxed text-soft" >
+            <span class="font-semibold text-brand-text">@Bubbly21</span>             <p>OMG I SAW IT, IT’S INCREDIBLE  😳🤯✨✨</p>
+        </div>
+
+        <div class="flex items-center gap-1">
+            <button type="button" data-act="like" aria-pressed="false"
+                    class="flex h-[34px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold text-muted hover:text-text">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+                <span data-likes>0</span>
+            </button>
+                                </div>
+
+        </div>    </div>
+    </div></div>
+        </div>
+                <button type="button" data-act="load-more" data-offset="10" class="h-[46px] rounded-xl border border-[#2a2a2a] bg-card text-[13.5px] font-semibold hover:border-line-2">Load more comments</button>
+    
+    <template data-tpl-reply>
+        <form data-reply-box class="flex items-end gap-2 rounded-xl border border-[#2a2a2a] bg-[#1c1c1c] p-2.5">
+            <textarea name="comment" rows="2" maxlength="2000" required class="flex-1 resize-y border-0 bg-transparent text-[13.5px] leading-relaxed text-text outline-none placeholder:text-subtle"></textarea>
+            <button type="submit" class="h-[34px] rounded-full bg-brand-btn px-3.5 text-[12.5px] font-semibold text-white disabled:opacity-60">Reply</button>
+        </form>
+    </template>
+    <template data-tpl-edit>
+        <form data-edit-box class="flex flex-col gap-2">
+            <textarea name="comment" rows="3" maxlength="2000" required class="w-full rounded-xl border border-line-2 bg-card-2 p-3 text-sm leading-relaxed text-text outline-none focus:border-brand"></textarea>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" data-act="edit-spoiler" aria-pressed="false" class="mr-auto flex h-9 items-center gap-1.5 rounded-full border border-line-2 px-3 text-[12.5px] font-semibold text-muted aria-pressed:border-[#4a2a1e] aria-pressed:bg-brand/15 aria-pressed:text-brand-text">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6M3 3l18 18"/></svg>
+                    Spoiler                </button>
+                <button type="button" data-act="edit-cancel" class="h-9 rounded-full border border-line-2 px-4 text-[13px] font-semibold">Cancel</button>
+                <button type="submit" class="h-9 rounded-full bg-brand-btn px-4 text-[13px] font-semibold text-white disabled:opacity-60">Save</button>
+            </div>
+        </form>
+    </template>
+
+    <dialog data-report-dialog class="m-auto w-[calc(100%-32px)] max-w-[420px] rounded-panel border border-line-2 bg-card p-0 text-text backdrop:bg-black/70">
+        <form method="dialog" class="flex flex-col gap-4 p-5">
+            <h2 class="m-0 text-lg font-bold">Report comment</h2>
+            <div data-choice role="radiogroup" class="grid grid-cols-1 gap-2 sm:grid-cols-2"><input type="hidden" name="reason" value=""><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_reason" value="spam" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Spam or ads</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_reason" value="harassment" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Rude or harassing</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_reason" value="spoiler" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Unmarked spoiler</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_reason" value="piracy" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Links to pirate sites</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_reason" value="other" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Other</span></label></div>
+            <div class="flex justify-end gap-2">
+                <button value="cancel" class="h-10 rounded-full border border-line-2 px-4 text-sm font-semibold">Cancel</button>
+                <button value="send" class="h-10 rounded-full bg-brand-btn px-4 text-sm font-semibold text-white">Send report</button>
+            </div>
+        </form>
+    </dialog>
+</section>
+
+<aside class="hidden flex-[1_1_260px] flex-col gap-3.5 ">
+    <div class="flex flex-col gap-2.5 rounded-[18px] border border-[#222] bg-card p-[18px]">
+        <h3 class="m-0 text-[15px] font-bold">Before you comment</h3>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-[18px] text-[13px] leading-normal text-[#c9c9c9]">
+            <li>Mark spoilers with the <strong class="text-text">Spoiler</strong> button.</li>
+            <li>Be kind to other readers and to the team.</li>
+            <li>No links to other sites that post our chapters.</li>
+        </ul>
+                    <a href="https://rinkocomics.com/terms-of-service/" class="text-[13px] font-semibold text-brand-text">Terms of Service</a>
+            </div>
+    <div class="flex flex-col gap-2 rounded-[18px] border border-[#222] bg-card p-[18px]">
+        <h3 class="m-0 text-[15px] font-bold">Notify me about replies</h3>
+        <p class="m-0 text-[13px] leading-normal text-muted">You get an alert when someone replies to your comment. Change it in your profile.</p>
+    </div>
+</aside>
+</div>
+                    </div>
+                            </section>
+        </div>
+    </div>
+</div>
+
+<dialog id="cwReport" class="m-auto w-[calc(100%-32px)] max-w-[440px] rounded-panel border border-line-2 bg-card p-0 text-text backdrop:bg-black/70">
+    <form method="dialog" class="flex flex-col gap-4 p-5" id="cwReportForm">
+        <div class="flex items-center justify-between">
+            <h2 class="m-0 text-lg font-bold">Report a problem</h2>
+            <button value="cancel" class="flex size-10 items-center justify-center rounded-xl text-muted hover:bg-card-2" aria-label="Close">✕</button>
+        </div>
+        <label class="flex flex-col gap-2 text-[13px] font-medium text-soft">What is wrong?            <div data-choice role="radiogroup" class="grid grid-cols-1 gap-2 sm:grid-cols-2"><input type="hidden" id="cwReportType" value=""><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_type" value="broken" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Broken images</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_type" value="loading" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Loading problems</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_type" value="content" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Inappropriate content</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_type" value="translation" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Translation issues</span></label><label class="group relative flex cursor-pointer items-center gap-3 rounded-[14px] border border-line-2 bg-card-2 px-3.5 py-3 text-[14px] text-soft transition-colors hover:border-[#3a3a3a] has-checked:border-brand has-checked:bg-brand/10 has-checked:text-text"><input type="radio" name="cw_report_type" value="other" class="sr-only" onchange="this.closest('[data-choice]').querySelector('input[type=hidden]').value=this.value"><span aria-hidden="true" class="flex size-[18px] shrink-0 items-center justify-center rounded-full border-2 border-[#4a4a4a] group-has-checked:border-brand"><span class="size-2 rounded-full bg-brand opacity-0 group-has-checked:opacity-100"></span></span><span>Other</span></label></div>
+        </label>
+        <label class="flex flex-col gap-2 text-[13px] font-medium text-soft">Details (optional)            <textarea id="cwReportDetails" rows="3" class="rounded-[14px] border border-line-2 bg-card-2 p-3 text-sm text-text"></textarea>
+        </label>
+        <button type="button" id="cwReportSend" class="btn-primary h-12 text-[15px]">Send report</button>
+    </form>
+</dialog>
+
+<script>
+(function () {
+    var ajax = "https:\/\/rinkocomics.com\/wp-admin\/admin-ajax.php";
+    var toast = function (m, t) { if (window.showToast) window.showToast(m, t || 'default'); else alert(m); };
+
+    var syn = document.getElementById('cwSynopsis'), more = document.getElementById('cwSynMore');
+    if (syn && more) {
+        if (syn.scrollHeight <= syn.clientHeight + 4) more.hidden = true;
+        more.addEventListener('click', function () { syn.classList.remove('line-clamp-4'); more.hidden = true; });
+    }
+
+    var share = document.getElementById('cwShareBtn');
+    share && share.addEventListener('click', function () {
+        var data = { title: document.title, url: location.href.split('#')[0].split('?')[0] };
+        if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+        navigator.clipboard.writeText(data.url).then(function () { toast("Link copied!", 'share'); });
+    });
+
+    var bm = document.getElementById('bookmarkComicBtn');
+    bm && !bm.classList.contains('login-button') && bm.addEventListener('click', function () {
+        var f = new FormData();
+        f.append('action', 'comicworld_toggle_bookmark');
+        f.append('nonce', (window.comicworld_comments || {}).nonce || '');
+        f.append('comic_id', bm.getAttribute('data-comic-id'));
+        bm.disabled = true;
+        fetch(ajax, { method: 'POST', body: f, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+            bm.disabled = false;
+            if (!d.success) { toast((d.data && d.data.message) || 'Something went wrong.', 'error'); return; }
+            var on = d.data.status === 'added';
+            bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+            bm.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none');
+            bm.querySelector('span').textContent = on ? "In library" : "Add to library";
+            ['border-[#4a2a1e]', 'bg-brand/15', 'text-brand-text'].forEach(function (c) { bm.classList.toggle(c, on); });
+            ['border-line-2', 'text-text'].forEach(function (c) { bm.classList.toggle(c, !on); });
+            toast(d.data.message, 'bookmark');
+        }).catch(function () { bm.disabled = false; toast('Something went wrong. Try again.', 'error'); });
+    });
+
+    var dlg = document.getElementById('cwReport'), rb = document.getElementById('cwReportBtn'), send = document.getElementById('cwReportSend');
+    var KEY = 'cw_report_at', WAIT = 5 * 60 * 1000;
+    rb && dlg && rb.addEventListener('click', function () {
+        var last = 0; try { last = +localStorage.getItem(KEY) || 0; } catch (e) {}
+        if (Date.now() - last < WAIT) { toast("Thanks! Please wait a few minutes before sending another report.", 'error'); return; }
+        dlg.showModal();
+    });
+    send && send.addEventListener('click', function () {
+        var type = document.getElementById('cwReportType').value, det = document.getElementById('cwReportDetails').value.trim();
+        if (!type) { toast("Please choose what is wrong.", 'error'); return; }
+        if (type === 'other' && !det) { toast("Please add a few details.", 'error'); return; }
+        var f = new FormData();
+        f.append('action', 'comicworld_submit_report');
+        f.append('target_id', 34);
+        f.append('target_type', 'comic');
+        f.append('reason', 'Type: ' + type + (det ? '\nDetails: ' + det : ''));
+        f.append('nonce', "b37f975190");
+        send.disabled = true;
+        fetch(ajax, { method: 'POST', body: f, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+            send.disabled = false;
+            if (d.success) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} dlg.close(); toast((d.data && d.data.message) || 'Report sent. Thank you!', 'success'); }
+            else toast((d.data && d.data.message) || 'Could not send the report.', 'error');
+        }).catch(function () { send.disabled = false; toast('Could not send the report.', 'error'); });
+    });
+
+    var tabs = document.querySelectorAll('[data-cw-tabs] [role="tab"]');
+    function openTab(name, push) {
+        tabs.forEach(function (t) {
+            var on = t.getAttribute('data-tab') === name;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+        });
+        if (push) history.replaceState(null, '', location.pathname + location.search + (name === 'comments' ? '#comments' : '#chapters'));
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { openTab(t.getAttribute('data-tab'), true); }); });
+    if (/^#comment/.test(location.hash) || /[?&]csort=/.test(location.search)) {
+        openTab('comments', false);
+        var target = document.querySelector(location.hash.length > 1 ? location.hash : '#comments');
+        if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 50);
+    }
+
+    var moreBtn = document.getElementById('cwMoreChapters'), list = document.getElementById('cwChapters');
+    moreBtn && list && moreBtn.addEventListener('click', function () {
+        var f = new FormData();
+        f.append('action', 'load_more_chapters');
+        f.append('nonce', (window.comicworld_ajax || {}).nonce || '');
+        f.append('comic_id', moreBtn.dataset.comicId);
+        f.append('offset', moreBtn.dataset.offset);
+        f.append('order', moreBtn.dataset.order);
+        f.append('ui', 'v2');
+        moreBtn.disabled = true;
+        fetch(ajax, { method: 'POST', body: f, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+            moreBtn.disabled = false;
+            var html = d && d.success ? (d.data.html || '').trim() : '';
+            if (!html) { moreBtn.remove(); return; }
+            list.insertAdjacentHTML('beforeend', html);
+            var next = +moreBtn.dataset.offset + (+d.data.count || 0);
+            moreBtn.dataset.offset = next;
+            var left = 118 - next;
+            if (left <= 0 || !d.data.count) moreBtn.remove();
+            else moreBtn.querySelector('span').textContent = "Show more chapters" + ' (' + left + ')';
+        }).catch(function () { moreBtn.disabled = false; });
+    });
+})();
+</script>
+</main>
+
+<footer class="mt-12 border-t border-[#1f1f1f]">
+    <div class="cw-page flex flex-wrap items-center gap-x-6 gap-y-4 py-7 text-[13px] text-muted">
+        <span class="flex flex-1 items-center gap-2 font-semibold text-text">
+            <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" width="24" height="24" class="size-6 object-contain">            Rinko Comics        </span>
+                    <nav class="v2-footer-menu" aria-label="Footer">
+                <ul class="v2-footer-list"><li id="menu-item-7" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7"><a href="/">Home</a></li>
+<li id="menu-item-11" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11"><a href="/comic">Comics</a></li>
+<li id="menu-item-43356" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43356"><a href="https://rinkocomics.com/terms-of-service/">Terms of Service</a></li>
+</ul>            </nav>
+                <span class="w-full text-subtle">© 2026 Rinko Comics</span>
+    </div>
+</footer>
+
+<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-ink-2/95 px-1.5 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] backdrop-blur md:hidden" aria-label="Main">
+            <a href="https://rinkocomics.com/" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>                            </span>
+            Home        </a>
+            <a href="https://rinkocomics.com/comic/" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>                            </span>
+            Browse        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>                            </span>
+            Library        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>                            </span>
+            Alerts        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>                            </span>
+            Profile        </a>
+    </nav>
+
+<script>
+document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.cw-open-alerts');
+    if (!a) return;
+    e.preventDefault();
+    var bell = document.querySelector('.notification-button');
+    if (bell) bell.click();
+});
+(function () {
+    var badge = document.getElementById('notificationBadge'), dot = document.querySelector('.cw-alerts-dot');
+    if (!badge || !dot) return;
+    var sync = function () { dot.classList.toggle('hidden', badge.style.display === 'none' || badge.textContent.trim() === '0'); };
+    new MutationObserver(sync).observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
+    sync();
+})();
+</script>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ComicWorld/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script>(function(){var u="https:\/\/rinkocomics.com\/wp-admin\/admin-ajax.php?action=cw_view&p=34";if(navigator.sendBeacon){navigator.sendBeacon(u);}else{fetch(u,{method:"POST",keepalive:true});}})();</script><script id="jquery-core-js" src="https://rinkocomics.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="comicworld-chapter-modal-js-extra">
+var comicworldAjax = {"ajaxurl":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"438439ef56","user_coins":"0","is_logged_in":""};
+//# sourceURL=comicworld-chapter-modal-js-extra
+</script>
+<script id="comicworld-chapter-modal-js" src="https://rinkocomics.com/wp-content/plugins/ComicWorld-Coins/includes/js/chapter-modal.js?ver=1796404266"></script>
+<script id="comicworld-main-js-extra">
+var comicWorld = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","i18n":{"loading":"Loading...","error":"Something went wrong.","fill_required":"Please fill all required fields.","invalid_email":"Please enter a valid email address.","password_mismatch":"Passwords do not match.","accept_terms":"Please accept the Terms of Service.","weak":"Weak","medium":"Medium","strong":"Strong","match":"\u2713 Passwords match","no_match":"\u2717 Passwords do not match"}};
+var comicworld_comments = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"933edb158f","confirm_delete":"Are you sure you want to delete this comment?","comment_deleted":"Comment deleted successfully!","comment_delete_failed":"Failed to delete comment.","comment_delete_error":"Something went wrong. Please try again.","posting_text":"Posting...","submit_text":"Post Comment","comment_success":"Comment posted successfully!","comment_failed":"Failed to post comment.","comment_error":"Something went wrong. Please try again.","is_logged_in":"","login_message":"You must be logged in to comment."};
+//# sourceURL=comicworld-main-js-extra
+</script>
+<script defer id="comicworld-main-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/main.js?ver=7.1.5"></script>
+<script id="comicworld-loadmore-js-extra">
+var comicworld_ajax = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"f709a6756b"};
+//# sourceURL=comicworld-loadmore-js-extra
+</script>
+<script defer id="comicworld-loadmore-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/loadmore.js?ver=1796368564"></script>
+<script id="theme-auth-globals-js-before">
+window.ThemeAuth = {"ajax_url":"https:\/\/rinkocomics.com\/wp-admin\/admin-ajax.php","nonce":"75779c85c3","isLoggedIn":false,"actions":{"login":"theme_auth_login","register":"theme_auth_register","forgot":"theme_auth_forgot","logout":"theme_auth_logout"}};
+//# sourceURL=theme-auth-globals-js-before
+</script>
+<script id="cw-auth-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/auth-v2.js?ver=1796368564"></script>
+<script id="cw-search-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/search-v2.js?ver=1796368564"></script>
+<script id="cw-toast-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/toast-v2.js?ver=1796368564"></script>
+<script id="cw-comments-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/comments-v2.js?ver=1796368564"></script>
+<script id="cw-ea-js">
+(function () {
+    function f(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    var gone = false;
+    function tick() {
+        var els = document.querySelectorAll('[data-ea-end]'), now = Date.now() / 1000;
+        if (!els.length) return;
+        els.forEach(function (e) {
+            var end = +e.getAttribute('data-ea-end'), left = Math.ceil(end - now), kind = e.getAttribute('data-ea');
+            if (left > 0) {
+                if (kind === 'time') e.textContent = f(left);
+                else if (kind === 'bar') { var st = +e.getAttribute('data-ea-start'); if (st && end > st) e.style.width = Math.min(100, Math.max(0, (now - st) / (end - st) * 100)) + '%'; }
+                return;
+            }
+            e.removeAttribute('data-ea-end');
+            if (kind === 'time') e.textContent = e.getAttribute('data-ea-done') || 'Free now';
+            else if (kind === 'bar') e.style.width = '100%';
+            else if (kind === 'tag') { var c = e.closest('.cw-ea-card'); if (c) c.classList.remove('cw-ea-card'); e.remove(); }
+            else if (kind === 'row') {
+                e.classList.remove('cw-ea-row', 'is-locked'); e.classList.add('cw-ea-free');
+                var u = e.getAttribute('data-ea-url'); if (u) e.setAttribute('href', u);
+            } else if (kind === 'gate' && !gone) {
+                gone = true;
+                setTimeout(function () { var u = new URL(location.href); u.searchParams.set('free', String(end)); location.replace(u.toString()); }, 2000 + Math.random() * 4000);
+            }
+        });
+    }
+    tick(); setInterval(tick, 1000);
+    document.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-ea-notify]'); if (!b) return;
+        ev.preventDefault(); b.disabled = true;
+        var g = window.cwEa || {}, d = new FormData(); d.append('action', 'cw_ea_notify'); d.append('nonce', b.getAttribute('data-nonce') || g.n || ''); d.append('chapter_id', b.getAttribute('data-ea-notify'));
+        if (b.getAttribute('data-ea-set')) d.append('set', b.getAttribute('data-ea-set'));
+        fetch(b.getAttribute('data-ajax') || g.a, { method: 'POST', body: d, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
+            b.disabled = false; if (!r || !r.success) return;
+            b.setAttribute('aria-pressed', r.data.on ? 'true' : 'false');
+            var cid = +b.getAttribute('data-ea-notify'), w = (window.cwEa = window.cwEa || {}).w = (window.cwEa.w || []).filter(function (x) { return x !== cid; }); if (r.data.on) w.push(cid);
+            b.querySelector('[data-label]').textContent = r.data.on ? 'We’ll notify you when it’s free' : 'Notify me when it’s free';
+        }).catch(function () { b.disabled = false; });
+    });
+})();
+</script>
+    <div id="cwInstall" class="cw-install" hidden>
+    <img src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/images/pwa/icon-192.png" alt="" width="44" height="44">
+    <div class="cw-install__text">
+        <strong>Get the Rinko Comics app</strong>
+        <span id="cwInstallHint">Read faster, full screen, right from your home screen.</span>
+    </div>
+    <button type="button" id="cwInstallBtn" class="cw-install__btn">Install</button>
+    <button type="button" id="cwInstallClose" class="cw-install__close" aria-label="Close">×</button>
+</div>
+<style>
+.cw-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;max-width:520px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#181818,#1f1f1f);color:#e5e5e5;
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.55);font-size:.88rem;line-height:1.35;
+  animation:cwInstallIn .35s ease-out}
+.cw-install[hidden]{display:none}
+.cw-install img{border-radius:11px;flex:none}
+.cw-install__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cw-install__text strong{color:#fff;font-size:.95rem}
+.cw-install__text span{color:#a3a3a3}
+.cw-install__btn{flex:none;border:0;border-radius:999px;padding:9px 18px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#d05630,#ff8a65)}
+.cw-install__close{flex:none;background:none;border:0;color:#8a8a8a;font-size:1.5rem;line-height:1;padding:0 2px;cursor:pointer}
+.cw-ios-share{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 2px}
+@keyframes cwInstallIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+</style>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register("\/?cw_pwa=sw", { scope: "\/" }).catch(function () {});
+    });
+  }
+
+  var KEY = 'cw_install_hidden_until';
+  function store(k, v) { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); return v; } catch (e) { return null; } }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) return;
+  if (Date.now() < +(store(KEY) || 0)) return;
+  var views = +(store('cw_pv') || 0) + 1; store('cw_pv', String(views));
+  if (views < 2) return;
+
+  var box = document.getElementById('cwInstall'), btn = document.getElementById('cwInstallBtn');
+  var hint = document.getElementById('cwInstallHint'), close = document.getElementById('cwInstallClose');
+  if (!box) return;
+  function hide(days) { box.hidden = true; store(KEY, String(Date.now() + days * 864e5)); }
+  close.addEventListener('click', function () { hide(14); });
+
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') > -1 && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|Snapchat/i.test(ua);
+
+  if (ios && !inApp) {
+    hint.innerHTML = 'Tap <svg class="cw-ios-share" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> <b>Share</b>, then <b>“Add to Home Screen”</b>.';
+    btn.textContent = 'Got it';
+    btn.addEventListener('click', function () { hide(30); });
+    box.hidden = false;
+    return;
+  }
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    box.hidden = false;
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (r) { hide(r.outcome === 'accepted' ? 365 : 14); deferred = null; });
+  });
+  window.addEventListener('appinstalled', function () { hide(365); });
+})();
+</script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"23abc417d3b842fd94084fc183daf67e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

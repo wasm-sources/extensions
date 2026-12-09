@@ -1,0 +1,276 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+<title>The Duck Webcomics</title>
+
+<link rel="stylesheet" href="/static/CACHE/css/cc32d00b9648.css" type="text/css" />
+<link href='https://fonts.googleapis.com/css?family=Yanone+Kaffeesatz' rel='stylesheet' type='text/css' />
+<!--[if lte IE 7]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie7dd.css" />
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie8dd.css" />
+<![endif]-->
+<!--<script type="text/JavaScript" src="/static/js/curvycorners/curvycorners.src.js"></script>-->
+<!-- JQUERY -->
+<script type="text/javascript" src="/static/js/jquery/jquery-1.4.2.min.js"></script>
+
+<!-- JQUERY UI (JQUERY) -->
+<link href="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.css" type="text/css" rel="stylesheet" />
+<script type="text/javascript" src="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.min.js"></script>
+
+<!-- JQUERY FORM (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.form.js"></script>
+
+<!-- JQUERY IMAGE PREVIEW (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.imagepreview.js"></script>
+
+<!-- JQUERY VALIDATION (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/validation/jquery.validate.min.js"></script>
+<script type="text/javascript" src="/static/js/jquery/validation/additional-methods.min.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+
+	$('.like-button').click(function(){
+		
+		alert('you must be logged in to like this comic.');
+		
+	});
+	$.validator.addMethod("alphanumspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z\s\d]+$/);
+	}, "This field may only contain letters, numbers and spaces.");
+	$.validator.addMethod("alphanumunderspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z_\s\d]+$/);
+	}, "This field may only contain letters, numbers, underscores and spaces.");
+});
+</script>
+
+
+
+
+
+<link rel="shortcut icon" href="/static/images/favicon.ico" />
+
+
+
+</head>
+
+<body>
+
+
+
+
+
+
+<div class="mainDiv">
+
+
+
+<div style="height:20px;"></div>
+<div>
+  <div id="header-top">
+    <div style="float:left;margin-left:20px;margin-top:-10px;">
+      <a style="position:absolute;" href="/"><img src="/static/images/egg-logo.png"/></a>
+    </div>
+    <div id="top_ad_holder" class="duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1yBzB7zOf_YIhgJYbWSHTt3DnejufAnjeMv8zRNaBJj8/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/474/" target="_blank"><img src="/media/duckad/CaptainTempestL.png"></a>
+
+
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div id="header-bottom">
+    <div id="searchDiv">
+      <form method="get" action="/search/">
+        <input class="headersearch" style="background-color:#ffefa6;color:#000;" type="text" name="search" value=""
+               maxlength="50"/>
+        <input class="headersearchbutton" type="image" src="/static/images/magnifingglass.png"/>
+      </form>
+    </div>
+    
+
+
+
+
+<ul id="topmenu" class="blue">
+  <li><a href="/search/">comics</a></li>
+  <li><a href="/news/">news</a></li>
+  <li><a href="/tutorial/">tutorials</a></li>
+  <li><a href="/forum/">forums</a></li>
+  <li><a href="/quackcast/">quackcast</a></li>
+  
+</ul>
+
+  </div>
+  <div class="clear"></div>
+</div>
+<div style="height:10px;"></div>
+
+<div id="leftSide">
+<div id="maincontent"  style="min-height:2000px;">
+
+
+
+<div class="yellow-box passpage">
+<p class="paranomargin">this comic is only viewable to 18+ please login to view</p>
+</div>
+
+
+</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.toggle_comics').click(function(){
+		var comics = $('#my_comics')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_comics_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_comics_label').html('open');
+		}
+	});
+	$('.toggle_favorites').click(function(){
+		var comics = $('#my_favorites')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_favorites_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_favorites_label').html('open');
+		}
+	});
+	$('#favorites_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/favorites-list/?sort='+value, function(data) {
+  			$('#favorites_list').html(data);
+		});
+	});
+	$('#comics_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/comics-list/?sort='+value, function(data) {
+  			$('#comics_list').html(data);
+		});
+	});
+});
+</script>
+<div id="rightSide">
+<div style="height:10px;"></div>
+  <div class="addBox duckad">
+    
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1NZLCWcFwzi4OTvEu_gXfoFdX0WcUYB5H8CBFgPAZD2c/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/473/" target="_blank"><img src="/media/duckad/killerApeTheoryR.gif"></a>
+
+
+    
+  </div>
+  <div class="sideModule">
+    <ul class="sideTop">
+      
+      <li><a class="blue size10" href="/user/signup/">REGISTER</a></li>
+      
+      <li class="blue size10"> | </li>
+      <li><a class="blue size10" href="https://sites.google.com/site/theduckhelp/"> HELP</a></li>
+    </ul>
+    <div style="clear:both;"></div>
+    <div class="sideBody"> 
+        <a href="/user/signup/"><img src="/static/images/hi.png" /></a>
+        <form id="login_box" class="login" method="post" action="/login/">
+          <div style='display:none'><input type='hidden' name='csrfmiddlewaretoken' value='0lnLdE1oXIJ7cctHCabcQk0CTzPDj2lL' /></div>
+          <label>username:</label>
+          <input type="text" name="username" />
+          <br />
+          <label>password:</label>
+          <input type="password" name="password" />
+          <br />
+          <input type="submit" name="login" value="login" />
+        </form>
+        <br />
+        <a class="size12 blue" href="/user/forgot_password/">Forgot Password</a>  </div>
+    </div>
+    <div class="addColumn duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1y2i4ddEfya9q1uZ_yf6GFLizfSj-1oQt_I339-d-GDk/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/399/" target="_blank"><img src="/media/duckad/DDS3_jORahBY.jpg"></a>
+
+
+    </div>
+    
+</div>
+  <div class="clear"></div>
+  <div id="footer">
+    <ul class="footerinfo blue">
+    <li><a href="/about/">contact/about</a></li>
+    <li><a href="/privacy/">policies</a></li>
+    <!-- <li><a href="#">advertise</a></li> -->
+    </ul>
+  <ul id="footermenu" class="blue">
+    <li><a href="/search/">Comics</a></li>
+    <li><a href="/comics/create/">Create</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/tutorial/">Tutorials</a></li>
+    <li><a href="/video/">Videos</a></li>
+    <li><a href="/forum/">Forums</a></li>
+    <li><a href="/quackcast/">quackcast</a></li>
+    <li><a href="javascript:alert('The store is not currently available.');">Store</a></li>
+  </ul>
+ </div>
+ <div class="clear"></div>
+ <div style="margin-left:30px;">
+    <span class="white size10">&#169;2011 WOWIO, Inc. All Rights Reserved <a rel="me" href="https://mastodon.art/@drunkduck">Mastodon</a></span>
+   </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-116281039-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-116281039-1');
+</script>
+
+<!-- Quantcast Tag -->
+<script type="text/javascript">
+var _qevents = _qevents || [];
+
+(function() {
+var elem = document.createElement('script');
+elem.src = (document.location.protocol == "https:" ? "https://secure" : "http://edge") + ".quantserve.com/quant.js";
+elem.async = true;
+elem.type = "text/javascript";
+var scpt = document.getElementsByTagName('script')[0];
+scpt.parentNode.insertBefore(elem, scpt);
+})();
+
+_qevents.push({
+qacct:"p-28IPstd_ItGEg"
+});
+</script>
+
+<noscript>
+<div style="display:none;">
+<img src="//pixel.quantserve.com/pixel/p-28IPstd_ItGEg.gif" border="0" height="1" width="1" alt="Quantcast"/>
+</div>
+</noscript>
+<!-- End Quantcast tag -->
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cec3452ee95c41b1abf7edab1f7ddb5b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

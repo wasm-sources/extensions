@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="robots" content="noindex">    <title>Page not found | KeroScans</title>
+    <style>
+        :root { --bg: #060708; --surface: #111317; --line: #23262d; --line-strong: #33373f; --fg: #eef0f4; --muted: #a0a5b0; --faint: #8a909b; --accent: #22d3ee; --on-accent: #031019; color-scheme: dark; }
+        @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f1f2f4; --surface: #fff; --line: #dadde2; --line-strong: #bfc4cb; --fg: #0e1013; --muted: #4b515c; --faint: #5c626d; --accent: #0b6b80; --on-accent: #fff; color-scheme: light; } }
+        :root[data-theme="light"] { --bg: #f1f2f4; --surface: #fff; --line: #dadde2; --line-strong: #bfc4cb; --fg: #0e1013; --muted: #4b515c; --faint: #5c626d; --accent: #0b6b80; --on-accent: #fff; color-scheme: light; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+        header { display: flex; align-items: center; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); }
+        .brand { display: inline-flex; min-height: 44px; align-items: center; gap: .55rem; color: var(--fg); font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; border-radius: 8px; }
+        main { flex: 1; display: grid; place-items: center; padding: 2.5rem 1rem 3rem; }
+        .card { width: 100%; max-width: 32rem; text-align: center; }
+        .code { display: inline-block; margin: 0; padding: .2rem .7rem; border-radius: 999px; font-size: .8125rem; font-weight: 800; letter-spacing: .04em; color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); font-variant-numeric: tabular-nums; }
+        h1 { margin: 1rem 0 .5rem; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+        p { margin: 0 auto; max-width: 28rem; color: var(--muted); }
+        p + p { margin-top: .6rem; }
+        .note { margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: .9rem; }
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.75rem; }
+        .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 1.15rem; border: 0; border-radius: 8px; font: inherit; font-weight: 650; font-size: .95rem; text-decoration: none; cursor: pointer; }
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+        .btn-secondary { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong); }
+        .btn[hidden] { display: none; }
+        form.search { display: flex; gap: .5rem; max-width: 24rem; margin: 1.5rem auto 0; }
+        form.search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        form.search input { flex: 1; min-width: 0; min-height: 44px; padding: 0 .9rem; border: 0; border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: 1rem; box-shadow: inset 0 0 0 1px var(--line-strong); }
+        a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        footer { padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--faint); font-size: .8125rem; text-align: center; }
+        @media (prefers-reduced-motion: no-preference) { .card { animation: in .3s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(6px); } } }
+    </style>
+    <script>try{var t=localStorage.getItem('ks-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}</script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="https://keroscans.net">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="ks-error-mark" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5eeaff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs>
+                <path d="M4.5 13.5 6.8 3.6l6.3 5.2h5.8l6.3-5.2 2.3 9.9v4.1C27.5 24.5 22.4 29 16 29S4.5 24.5 4.5 17.6z" fill="url(#ks-error-mark)"/>
+                <path d="m9.4 16.2 4 1.9M22.6 16.2l-4 1.9" stroke="#04121c" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M14.4 22.6h3.2" stroke="#04121c" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+            </svg>
+            <span>KeroScans</span>
+        </a>
+    </header>
+    <main id="main">
+        <div class="card">
+            <p class="code">Error 404</p>
+            <h1>This page does not exist</h1>
+                <p>The link may be mistyped, or the page has moved or is no longer available. Search for a series or browse the catalogue instead.</p>
+            <div class="actions">
+                    <a class="btn btn-primary" href="https://keroscans.net">Go to the homepage</a>
+    <a class="btn btn-secondary" href="https://keroscans.net/series">Browse series</a>
+    <button type="button" class="btn btn-secondary" data-back hidden>Go back</button>
+            </div>
+                <form class="search" action="https://keroscans.net/search" method="get" role="search">
+        <label for="error-search">Search series</label>
+        <input id="error-search" type="search" name="q" placeholder="Search series" maxlength="100" enterkeyhint="search">
+        <button class="btn btn-secondary" type="submit">Search</button>
+    </form>
+        </div>
+    </main>
+    <footer>© 2026 KeroScans</footer>
+    
+    <script>try{var b=document.querySelector('[data-back]');if(b&&document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){b.hidden=false;b.addEventListener('click',function(){history.back()})}}catch(e){}</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5f4011219cec4a8a9b8dc3abc7555b8c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

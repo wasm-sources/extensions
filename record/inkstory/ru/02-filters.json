@@ -1,0 +1,216 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2026387314200968454
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Сортировать по",
+   "values": [
+    "Просмотрам",
+    "Лайкам",
+    "Главам",
+    "Закладкам",
+    "Рейтингу",
+    "Дате создания",
+    "Дате последней главы"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Статус",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Анонс",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Онгоинг",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Завершен",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Заморожен",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Формат",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Ёнкома",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Додзинси",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сборник",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Цветной",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сингл",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Веб",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Вебтун",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Артбук",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Печать",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Страна",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Япония",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Китай",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Корея",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Россия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Другая",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Возрастной рейтинг",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Безопасный",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Неприемлемый",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Эротика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Порнография",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Рейтинг",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "От",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "До",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Год выпуска",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "От",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "До",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Количество глав",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "От",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "До",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Нажмите «Сбросить», чтобы загрузить фильтры"
+  }
+ ],
+ "recordedAt": 1796549216234
+}

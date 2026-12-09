@@ -1,0 +1,25 @@
+use std::sync::Arc;
+
+use d9comics::D9Comics;
+use ext_common::Net;
+use ext_common::api::Source;
+
+#[test]
+fn extension_json_lists_the_built_sources() {
+    let file: serde_json::Value = serde_json::from_str(include_str!("../extension.json")).unwrap();
+    let listed: Vec<i64> = file["sources"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|source| source["id"].as_i64().unwrap())
+        .collect();
+    let built: Vec<i64> = ["en", "es", "pt-BR"]
+        .iter()
+        .map(|lang| {
+            D9Comics::new(lang, Net::Tape("unused".into()), Arc::new(|| 0))
+                .info()
+                .id
+        })
+        .collect();
+    assert_eq!(listed, built);
+}

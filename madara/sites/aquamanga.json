@@ -1,0 +1,39 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.aquamanga",
+    "name": "Aqua Manga",
+    "lang": "en",
+    "versionCode": 81,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 626267698662819838,
+      "name": "Aqua Manga",
+      "lang": "en",
+      "baseUrl": "https://aquamanga.io",
+      "archiveSelector": ".aqua-manga-card",
+      "archiveUrlSelector": ".aqua-manga-card__title a",
+      "nextPageSelector": "a.next",
+      "searchQueryParameter": "search",
+      "filterGenresSelector": "div.aqua-genre-pills",
+      "mangaDetailsSelectorTitle": ".aqua-series-info__title",
+      "mangaDetailsSelectorThumbnail": ".aqua-series-cover__img",
+      "mangaDetailsSelectorDescription": ".aqua-series-synopsis",
+      "mangaDetailsSelectorStatus": ".aqua-sp-status",
+      "mangaDetailsSelectorGenre": ".aqua-series-genre-pill",
+      "mangaDetailsSelectorAuthor": ".aqua-sp-fact a[href*=\"/manga-author/\"]",
+      "mangaDetailsSelectorArtist": ".aqua-sp-fact a[href*=\"/manga-artist/\"]",
+      "seriesTypeSelector": ".aqua-sp-tag",
+      "chapterListSelector": ".aqua-ch-item",
+      "chapterUrlSelector": "a",
+      "chapterNameSelector": ".aqua-ch-item__name",
+      "chapterDateSelector": ".aqua-ch-item__time",
+      "supportsPostId": false,
+      "quirks": [
+        "htmlArchive",
+        "queryGenreArchive"
+      ]
+    }
+  ]
+}

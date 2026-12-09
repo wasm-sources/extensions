@@ -1,0 +1,13 @@
+{
+  "name": "comix-quickjs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build prelude.ts find-key.ts --outdir dist --format iife --target browser",
+    "check": "biome check . && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "typescript": "^5"
+  }
+}

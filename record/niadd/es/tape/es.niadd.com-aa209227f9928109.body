@@ -1,0 +1,509 @@
+<!--话题列表-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <TITLE>Vaya, el libro se ha ido - Niadd</TITLE>
+    <META content="Vaya, el libro se ha ido, NiAdd: sube tu manga / novela original y escribe tus reseñas de manga en Niadd" name=Keywords>
+    <META content="Vaya, el libro se ha ido Read Free Manga Online, Vaya, el libro se ha ido Manga, Vaya, el libro se ha ido Inglés Manga, NiAdd: sube tu manga / novela original y escribe tus reseñas de manga en Niadd" name=Description>
+    <meta content='width=device-width,  initial-scale=1.0' name='viewport'>
+    <meta name="apple-mobile-web-app-title" content="niadd.com">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+    <meta name="format-detection" content="telephone=no, email=no"/>
+    <meta name="msapplication-tap-highlight" content="no" />
+    <link type="text/css" href="/files/css/style.css?v=178" rel="stylesheet"/><!--字体文件样式-->
+    <link type="text/css" href="/files/dist/css/nav.css?v=178" rel="stylesheet"/>
+    <!--[if lt IE 10]><link type="text/css" rel="stylesheet" href="/files/css/ie.css"/><![endif]-->
+    <script type="text/javascript" src="/files/js/jquery.min.js"></script>
+    <script type="application/javascript">
+        var cookie_pre = 'niadd_';
+        var NOTIFY_MSG = "Hemos actualizado las funciones relacionadas con 'Cargar capítulo'.";
+    </script>
+    <script type="text/javascript" src="/files/js/controller.js?v=178"></script>
+    <script type="text/javascript" src="/files/dist/js/common/common.js?v=178"></script>
+    <script type="text/javascript" src="/files/dist/js/module/func.js?v=178"></script>
+    <script type="application/javascript" src="/files/js/index1.js?v=178"></script>
+    <meta name="mnd-ver" content="dwkcmc6abmurrsixwp6tka" />
+    <meta name="clckd" content="5a7264f9012e6036b566b68ba1fcc677" />
+    <meta property="og:site_name" content="Manga Reviews">
+    <meta property="og:title" content="Vaya, El Libro Se Ha Ido">
+    <meta property="og:description" content="NiAdd: sube tu manga / novela original y escribe tus reseñas de manga en Niadd">
+        <meta property="og:image" content="https://es.niadd.com/files/images/icon.png">
+        <meta property="fb:site_name" content="Manga Reviews">
+    <meta property="fb:title" content="Vaya, El Libro Se Ha Ido">
+    <meta property="fb:description" content="NiAdd: sube tu manga / novela original y escribe tus reseñas de manga en Niadd">
+        <meta property="fb:image" content="https://es.niadd.com/files/images/icon.png">
+        <link type="image/x-icon" href="https://es.niadd.com/files/images/favicon.ico?v=178" rel="Shortcut Icon">
+    <link rel="apple-touch-icon-precomposed" href="https://es.niadd.com/files/images/touch-icon-iphone.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://es.niadd.com/files/images/touch-icon-ipad.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://es.niadd.com/files/images/touch-icon-iphone4.png?v=178">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://es.niadd.com/files/images/touch-icon-ipad2.png?v=178">
+    <link rel="manga" href="https://es.niadd.com/files/images/icon.png?v=178">
+    <script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-messaging.js"></script>
+    <script>
+        var lang_code='es';
+    </script>
+    <script src="/files/js/message.js?v=178"></script>
+    <script type="text/javascript">
+        // 获取cookie值
+        function f(name) {
+            var arg = name + "=";
+            var alen = arg.length;
+            var clen = document.cookie.length;
+            var i = 0;
+            while (i < clen) {
+                var j = i + alen;
+                if (document.cookie.substring(i, j) == arg) {
+                    return getCookieVal(j);
+                }
+                i = document.cookie.indexOf(" ", i) + 1;
+                if (i == 0)
+                    break;
+            }
+            return null;
+        }
+        var user_id = +f("niadd_"+"userid");
+        var user_isvip = f("niadd_"+"isvip") == 'null' ? false : parseInt(f("niadd_"+"isvip")) == 1;
+        var user_cover = f("niadd_"+"cover");
+    </script><link href="/files/dist/css/other/no_book.css?v=178" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<div class="nav-bar">
+    <div class="nav-bar-content">
+        <div class="menu-slide-out-trigger nav-bar-menu-btn"><span class="ifont-menu"></span></div>
+        <a href="/" title="Niadd.com"><div class="nav-logo"></div></a>
+        <!--导航-->
+        <div class="header-menu">
+            <div class="menu-select upload-btn">
+                <a href="https://es.niadd.com/create_manga.html"><div class="nav-upload-btn" title="Subir el manga">Subir el manga</div></a>
+            </div>
+            <!--移动端的个人中心入口-->
+            <div class="menu-select account-entry toggle-downbox-trigger" toggle_target_name="menu_account">
+                <script>
+                    if(USERINFO.user_id > 0){
+                        if(USERINFO.is_vip > 0){
+                            document.writeln("<div class='nav-title'><a href='https://es.niadd.com/account.html'><div class='nav-user-img'><img src='"+USERINFO.cover+"' onerror=\"this.src='/files/images/avatar.jpg'\"/></div></a>Cuenta<span class='has-list-mark ifont-list-down'></span></div>");
+                        } else {
+                            document.writeln("<div class='nav-title'><a href='https://es.niadd.com/account.html'><div class='nav-user-img vip'><img src='"+USERINFO.cover+"' onerror=\"this.src='/files/images/avatar.jpg'\"/></div></a>Cuenta<span class='has-list-mark ifont-list-down'></span></div>");
+                        }
+                    } else {
+                        document.writeln("<a href='https://es.niadd.com/login.html'><div class='nav-title login-entry'><div class='nav-user-img'><img src='/files/images/user.png' onerror=\"this.src='/files/images/avatar.jpg'\"/></div>Registrarse</div></a>");
+
+                    }
+                </script>
+                <div class="nav-item-list" toggle_name="menu_account">
+                    <a href="https://es.niadd.com/account/bookshelf.html">  <div class="nav-subitem">Estante para libros</div></a>
+                    <a href="https://es.niadd.com/account/history.html">  <div class="nav-subitem">Historia</div></a>
+                    <a href="https://es.niadd.com/logout.html">  <div class="nav-subitem">Desconectar</div></a>
+                </div>
+            </div>
+            <div class="menu-select">
+                <a href="/list/New-Update/" title="Últimos"><div class="nav-title ">Últimos</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/list/Hot-Manga/" title="Popular Manga"><div class="nav-title ">Popular Manga</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="https://es.niadd.com/category/" title="Lista De Manga"><div class="nav-title ">Lista De Manga</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/category/original/" title="El original"><div class="nav-title ">El original</div></a>
+            </div>
+            <div class="menu-select">
+                <a href="/update/" title="Hoy actualizado"><div class="nav-title ">Hoy</div></a>
+            </div>
+            <!--语言项-->
+            <div class="menu-select lang-list toggle-downbox-trigger" toggle_target_name="menu_list_lang">
+                <div class="nav-title">Inglés<span class="has-list-mark ifont-list-down"></span></div>
+                <div class="nav-item-list" toggle_name="menu_list_lang">
+                    <a href="https://www.niadd.com/"><div class="nav-subitem "><div class="nav-lang-pic" lang="en"></div>English</div></a>
+                    <a href="https://es.niadd.com">  <div class="nav-subitem  active "><div class="nav-lang-pic" lang="es"></div>Español</div></a>
+                    <a href="https://it.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="it"></div>lingua italiana</div></a>
+                    <a href="https://ru.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="ru"></div>Русский язык</div></a>
+                    <a href="https://br.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="br"></div>Português</div></a>
+                    <a href="https://de.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="de"></div>Deutsch</div></a>
+                    <a href="https://fr.niadd.com">  <div class="nav-subitem "><div class="nav-lang-pic" lang="fr"></div>Français</div></a>
+                </div>
+            </div>
+        </div>
+        <!--导航右侧部分-->
+        <table class="nav-side-menu">
+            <tr>
+                <td>
+                    <div class="nav-side-item toggle-trigger nav-side-item-search" toggle_target_name="nav_search" title="Búsqueda Avanzada">
+                        <div class="ifont-search"></div>
+                    </div>
+                </td>
+                <script>
+                    if(USERINFO.user_id > 0){
+                        document.write('<td><div class="nav-side-item" title="Cuenta"><a href="/account.html" title=""><div class="nav-user-img">');
+                        document.write("<img src=\""+user_cover+"\" onerror=\"this.src='/files/images/avatar.jpg'\"/>\n");
+                        document.write('</div></a><div class="ifont-list-down toggle-downbox-trigger nav-user-icon" toggle_target_name="nav-user-list"></div></div></td>');
+                    } else {
+                        document.writeln('<td> <a href="/login.html" title="Registrarse"> <div class="nav-side-item for-mobile-none" title="Registrarse"> <div class="" to_do="login">Registrarse</div></div></a></td>');
+                    }
+                </script>
+                <td>
+                    <div class="nav-side-item lang-list" title="Cambiar idioma">
+                        <div class="toggle-downbox-trigger" toggle_target_name="nav-lang-list" to_do="switch-lang" lang="es"></div>
+                    </div>
+                </td>
+                <td>
+                    <a href="https://es.niadd.com/create_manga.html" class="upload-btn"><div class="nav-side-item nav-upload-btn" title="Subir el manga">Subir el manga</div></a>
+                </td>
+            </tr>
+        </table>
+
+        <!--导航右侧部分展开-->
+        <!--用户入口-->
+        <ul class="nav-user-list" toggle_name="nav-user-list">
+            <a href="/account.html" title="English"><li class="nav-user-item active">Cuenta</li></a>
+            <a href="/account/history.html">  <li class="nav-user-item">Historia</li></a>
+            <a href="/account/bookshelf.html">  <li class="nav-user-item">Estante para libros</li></a>
+            <a href="https://es.niadd.com/logout.html">  <li class="nav-user-item">Desconectar</li></a>
+        </ul>
+        <!--语言项-->
+        <ul class="nav-lang-list" toggle_name="nav-lang-list">
+            <a href="https://www.niadd.com/"><li class="nav-lang-item "><div class="nav-lang-pic" lang="en"></div>English</li></a>
+            <a href="https://es.niadd.com">  <li class="nav-lang-item  active "><div class="nav-lang-pic" lang="es"></div>Español</li></a>
+            <a href="https://it.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="it"></div>lingua italiana</li></a>
+            <a href="https://ru.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="ru"></div>Русский язык</li></a>
+            <a href="https://br.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="br"></div>Português</li></a>
+            <a href="https://de.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="de"></div>Deutsch</li></a>
+            <a href="https://fr.niadd.com">  <li class="nav-lang-item "><div class="nav-lang-pic" lang="fr"></div>Français</li></a>
+        </ul>
+    </div>
+</div>
+<!--快捷搜索-->
+<div class="nav-search-bar" toggle_name="nav_search">
+    <!--搜索框 导航条专属-->
+<div class="nav-search-bar-shadow toggle-trigger" toggle_target_name="nav_search" toggle_name="nav_search"></div>
+<div class="search-bar font-zero">
+    <div class="search-bar-inner">
+        <!--搜索框-->
+        <div class="search-box">
+            <form action="/search/" method="get">
+                <div class="search-type pointer-cursor option-trigger dbclick-no-select" option_target_name="search_nav_form"><span class="search-type-name option-selected" option_selected_name="search_nav_form"></span><span class="ifont-list-down"></span></div>
+                <div class="search-type-list option-list" option_name="search_nav_form">
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="1" option_key="Manga" option_group_name="search_nav_form"  selected >Manga</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="2" option_key="Artículo" option_group_name="search_nav_form" >Artículo</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="3" option_key="Enviar" option_group_name="search_nav_form" >Enviar</div>
+                    <div class="search-type-item option-item-trigger pointer-cursor" option_val="4" option_key="Club" option_group_name="search_nav_form" >Club</div>
+                    <input type="hidden" option_input="search_nav_form" name="search_type"/>
+                </div>
+                <div class="search-input">
+                    <input type="text" name="name" class="query" autocomplete="off" value="" placeholder="Buscar...">
+
+                    <!--实时搜索候选项-->
+                    <div class="search-res-intime">
+                        <!--候选项 占位-->
+                    </div>
+                </div>
+                <button type="submit" class="search-btn pointer-cursor"><span class="ifont-search"></span></button>
+            </form>
+        </div>
+
+        <!--高级搜索按钮-->
+        <a href="https://es.niadd.com/search/?type=high" title="Búsqueda Avanzada"><div class="adv-search-open-btn pointer-cursor hover-underline">Búsqueda Avanzada >></div></a>
+    </div>
+</div></div><div class="main-content text-center">
+
+    <!--没有书 提示-->
+    <div class="no-book-img"><img src="/files/images/unit/no_book.png"/></div>
+    <div class="no-book-hint">Lo sentimos, el libro ha sido cancelado publicando o eliminado.</div>
+
+        <!--猜你喜欢-->
+    <div class="no-result-recommend ">
+        <div class="recommend-title">También te puede interesar</div>
+        <div class="recommend-list font-zero">
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/KILLING_STALKING.html" title="Yoonbum, un muchacho delgado y callado, se enamoró de uno de los chicos más populares y guapos de la escuela, Sangwoo. Un día, con la obsesión de Yoonbum hacia Sangwoo, Yoonbum decide entrar en la casa de Sangwoo. Pero lo que vio dentro no era el Sangwoo con el que había soñado.">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201701/201701101116503294.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/KILLING_STALKING.html" title="KILLING STALKING">
+                    <div class="manga-name">KILLING STALKING</div>
+                </a>
+            </div>
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/One_Piece.html" title="Monkey D. Luffy siempre había soñado con convertirse en el Rey de los Piratas.
+
+Un día y por accidente come una fruta que le da el poder de que su cuerpo se estire como la goma, aunque lamentablemente le quita la capacidad para nadar.
+
+Ahora él y sus amigos irán a buscar...&nbsp; 
+                 Monkey D. Luffy siempre había soñado con convertirse en el Rey de los Piratas.
+
+Un día y por accidente come una fruta que le da el poder de que su cuerpo se estire como la goma, aunque lamentablemente le quita la capacidad para nadar.
+
+Ahora él y sus amigos irán a buscar el 'One Piece', el mítico tesoro del que se dice que es el mayor del mundo.&nbsp;">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201508/201508270821417285.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/One_Piece.html" title="One Piece">
+                    <div class="manga-name">One Piece</div>
+                </a>
+            </div>
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/Mairimashita_Iruma_kun.html" title="Esta es la historia de Suzuki Iruma, que ha sido vendido a un demonio por sus padres irresponsables a cambio de dinero. Sorprendentemente, lo siguiente que sabe es que vive con el demonio y que ha sido transferido a una escuela del Mundo Demoníaco. Te invitamos a seguir la extraordinaria vida escolar de Iruma-kun. <a href="https://www.facebook.com/solitarionofansub/">Facebook Page</a>">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201706/201706261900052262.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/Mairimashita_Iruma_kun.html" title="Mairimashita! Iruma-kun">
+                    <div class="manga-name">Mairimashita! Iruma-kun</div>
+                </a>
+            </div>
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/Nanatsu_no_Taizai.html" title="Los siete pecados capitales representan a un grupo de malvados caballeros que intentaron en algún momento derrocar al rey de Britania. Durante la revuelta, lograron ser derrotados por los caballeros sagrados desapareciendo del reino. Una década después, los mismos caballeros sagrados organizaron un golpe de estado, tomando prisionero al rey y autodenominándose como los nuevos dueños de Britania. La princesa Elizabeth logró escapar y se puso como meta buscar a los siete pecados capitales, los únicos capaces de hacer frente a los Caballeros Sagrados.">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201508/201508270648514718.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/Nanatsu_no_Taizai.html" title="Nanatsu No Taizai">
+                    <div class="manga-name">Nanatsu No Taizai</div>
+                </a>
+            </div>
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/The_Promised_Neverland.html" title="Emma y sus amigos tienen una bonita vida en el orfanato en el que crecieron. Aunque las reglas son algo estrictas y la cuidadora es amable. Pero, ¿por qué se les prohíbe salir a los niños...?">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201608/201608030030048059.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/The_Promised_Neverland.html" title="The Promised Neverland">
+                    <div class="manga-name">The Promised Neverland</div>
+                </a>
+            </div>
+                        <div itemscope itemtype ="http://schema.org/Book" class="manga-box">
+                <a itemprop="url" href="https://es.niadd.com/manga/unORDINARY.html" title="El mundo no es perfecto. Aprender a lidiar con sus defectos es sólo una parte normal de la vida. Pero llega un punto en el que estas imperfecciones generan una percepción aplastante... y esto es algo que tiene cambiar">
+                    <div class="manga-item">
+                        <div class="manga-img">
+                            <img itemprop="image" src="https://img11.niadd.com/es_manga/logo/201602/201602120205507184.jpg" onerror="this.src='/files/images/def_logo.svg'"/>
+                        </div>
+                        <div class="manga-shadow"></div>
+                    </div>
+                </a>
+                <a itemprop="url" href="https://es.niadd.com/manga/unORDINARY.html" title="UnORDINARY">
+                    <div class="manga-name">UnORDINARY</div>
+                </a>
+            </div>
+                    </div>
+    </div>
+    </div>
+
+<div style="display: none !important; font-size: 0 !important;">
+    <span msg_lang="we_have_sent_password" value="¡Hemos enviado una nueva contraseña a su correo electrónico registrado con éxito! Por favor, compruebe su correo electrónico, o enviar de nuevo después de 60 segundos!"></span>
+    <span msg_lang="submit_suc" value=""></span>
+    <span msg_lang="submit_fail" value=""></span>
+    <span msg_lang="pic_max_size" value="Tamaño máximo de la imagen">Tamaño máximo de la imagen</span>
+    <span msg_lang="Success" value="Éxito">Éxito</span>
+    <span msg_lang="Warn" value="Advertir">Advertir</span>
+    <span msg_lang="Fail_mild" value="Oops! Algo mal ~">Oops! Algo mal ~</span>
+    <span msg_lang="transmit_suc" value="Transmitir con éxito">Transmitir con éxito</span>
+    <span msg_lang="report" value="informe">informe</span>
+    <span msg_lang="Transmit" value="Transmitir">Transmitir</span>
+    <span msg_lang="show_more" value="Mostrar más">Mostrar más</span>
+    <span msg_lang="default_last" value=""></span>
+    <span msg_lang="Article" value=""></span>
+    <span msg_lang="Help" value="Ayuda">Ayuda</span>
+    <span msg_lang="posts" value=""></span>
+    <span msg_lang="followed" value="Seguido">Seguido</span>
+    <span msg_lang="Are_you_sure_delete" value="¿Esta usted seguro que quiere borrar?">¿Esta usted seguro que quiere borrar?</span>
+    <span msg_lang="cancel" value="Cancelar">Cancelar</span>
+    <span msg_lang="report_error" value="Informe">Informe</span>
+    <span msg_lang="no_more_comments" value="No mas comentarios">No mas comentarios</span>
+    <span msg_lang="Leave_reply" value="Dejar respuesta">Dejar respuesta</span>
+    <span msg_lang="Expression" value=""></span>
+    <span msg_lang="Add_picture" value="+ Añadir imagen">+ Añadir imagen</span>
+    <span msg_lang="img_type_support" value="Solo .JPG .JPEG .PNG .GIF">Solo .JPG .JPEG .PNG .GIF</span>
+    <span msg_lang="img_min_size" value="Imagen de más de 300 * 300px">Imagen de más de 300 * 300px</span>
+    <span msg_lang="delete_success" value="Eliminar correctamente!">Eliminar correctamente!</span>
+    <span msg_lang="remove_suc" value="¡Quite con éxito!">¡Quite con éxito!</span>
+    <span msg_lang="no_result" value=""></span>
+    <span msg_lang="Copy_Link" value="Copiar link">Copiar link</span>
+    <span msg_lang="Original" value="El original">El original</span>
+    <span msg_lang="No_more_ellipsis" value="No más ...">No más ...</span>
+    <span msg_lang="Rate_not_right" value="La tasa no es correcta">La tasa no es correcta</span>
+    <span msg_lang="Size_not_right" value="El tamaño no es correcto">El tamaño no es correcto</span>
+    <span msg_lang="Banner_size_not_right" value="Por favor cargue la imagen de banner de 1000 * 600px">Por favor cargue la imagen de banner de 1000 * 600px</span>
+    <span msg_lang="we_have_sent_password" value="¡Hemos enviado una nueva contraseña a su correo electrónico registrado con éxito! Por favor, compruebe su correo electrónico, o enviar de nuevo después de 60 segundos!">¡Hemos enviado una nueva contraseña a su correo electrónico registrado con éxito! Por favor, compruebe su correo electrónico, o enviar de nuevo después de 60 segundos!</span>
+    <span msg_lang="like" value="Me gusta"></span>
+    <span msg_lang="liked" value="Gustó"></span>
+    <span msg_lang="delete" value="Borrar"></span>
+    <span msg_lang="thump_up" value="Golpear hasta"></span>
+    <span msg_lang="reply" value="Respuesta"></span>
+    <span msg_lang="emoji" value="Emoji"></span>
+    <span msg_lang="Close" value="Cerca"></span>
+    <span msg_lang="comment" value="Comentario"></span>
+    <span msg_lang="say_something" value="Di algo..."></span>
+    <span msg_lang="uploaded_filed" value="Archivado para subir"></span>
+    <span msg_lang="click_reupload" value="Haga clic para subir de nuevo"></span>
+    <span msg_lang="url_format_unvalid" value="El formato de url no es válido, verifique e intente nuevamente, por favor"></span>
+    <span msg_lang="must_youtube" value="La URL debe ser así: https://youtu.be/xxx o , https://www.youtube.com/watch?v=xxx o , https://www.youtube.com/embed/xxx"></span>
+    <span msg_lang="follow" value="Seguir"></span>
+    <span msg_lang="Unfollow" value="Siguiendo"></span>
+    <span msg_lang="following" value="Siguiendo"></span>
+    <span msg_lang="follow_him_her" value="Síguelo"></span>
+    <span msg_lang="cancel_follow" value="Siguiendo"></span>
+    <span msg_lang="delete_sure" value="¿Esta usted seguro que quiere borrar?">¿Esta usted seguro que quiere borrar?</span>
+    <span msg_lang="Content_cant_empty" value="El contenido no puede estar vacío">El contenido no puede estar vacío</span>
+    <span msg_lang="title_cant_empty" value="El título no puede estar vacío">El título no puede estar vacío</span>
+    <span msg_lang="Are_you_sure_delete" value="¿Esta usted seguro que quiere borrar?">¿Esta usted seguro que quiere borrar?</span>
+    <span msg_lang="sure_to_cancel_publish" value="¿Estás seguro de cancelar la publicación?">¿Estás seguro de cancelar la publicación?</span>
+    <span msg_lang="cancel_publish" value="Tu manga won \ \ 't show a nadie después de cancelar la publicación.¿Esta usted seguro que quiere cancelar la publicación?">Tu manga won \ \ 't show a nadie después de cancelar la publicación.¿Esta usted seguro que quiere cancelar la publicación?</span>
+    <span msg_lang="cancel_cup" value=""></span>
+    <span msg_lang="publish_cup" value="Publicar">Publicar</span>
+    <span msg_lang="name_has_exist" value="* Manga nombre ha existido.">* Manga nombre ha existido.</span>
+    <span msg_lang="delete_suc" value="Eliminar correctamente!">Eliminar correctamente!</span>
+    <span msg_lang="clear_suc" value=""></span>
+    <span msg_lang="at_least_one_picture" value="Al menos una imagen">Al menos una imagen</span>
+    <span msg_lang="no_clubs" value="No has seguido ningún club.">No has seguido ningún club.</span>
+    <span msg_lang="follow_club" value="Seguir Club">Seguir Club</span>
+    <span msg_lang="name_cant_empty" value="* Manga nombre no puede estar vacio.">* Manga nombre no puede estar vacio.</span>
+    <span msg_lang="name_has_exist" value="* Manga nombre ha existido.">* Manga nombre ha existido.</span>
+    <span msg_lang="manga_cover_required" value="Se requiere cubierta de manga">Se requiere cubierta de manga</span>
+    <span msg_lang="something_wrong" value="algo mal">algo mal</span>
+    <span msg_lang="modify_suc" value="Modificar con éxito">Modificar con éxito</span>
+    <span msg_lang="old_pwd_wrong" value="La contraseña antigua es incorrecta">La contraseña antigua es incorrecta</span>
+    <span msg_lang="profile_wrong" value="El tamaño o tipo de perfil no es correcto">El tamaño o tipo de perfil no es correcto</span>
+    <span msg_lang="site_url" value="https://es.niadd.com">https://es.niadd.com</span>
+    <span msg_lang="Follower" value="Seguidor">Seguidor</span>
+    <span msg_lang="remove" value="retirar">retirar</span>
+    <span msg_lang="no_blacksheet" value="La lista negra está vacía">La lista negra está vacía</span>
+    <span msg_lang="like_my_comment_dot" value="como mi comentario">como mi comentario</span>
+    <span msg_lang="post" value="Enviar">Enviar</span>
+    <span msg_lang="no_follower" value="Aún no has seguido a nadie.">Aún no has seguido a nadie.</span>
+    <span msg_lang="no_following" value="Aún no tienes ningún seguidor.">Aún no tienes ningún seguidor.</span>
+    <span msg_lang="you_no_message" value="No tienes ningún mensaje.">No tienes ningún mensaje.</span>
+    <span msg_lang="scroll_more" value="Desplazarse más">Desplazarse más</span>
+    <span msg_lang="No_more_ellipsis" value="No más ...">No más ...</span>
+    <span msg_lang="comments" value="Comentarios">Comentarios</span>
+    <span msg_lang="favourite" value="Favorito">Favorito</span>
+    <span msg_lang="Loading" value="Carga ...">Carga ...</span>
+    <span msg_lang="delete_failed" value=""></span>
+    <span msg_lang="modify_failed" value=""></span>
+    <span msg_lang="post_failed" value=""></span>
+</div><script type="text/javascript" src="/files/js/tooltip.js?v=178"></script>
+<script type="text/javascript">
+    $(function() {
+        var paras = $('.slides li');
+        var rand = Math.floor(Math.random() * paras.length);
+        //alert(rand);
+        paras.eq(rand).addClass('mobile-none');
+        paras.eq(rand-1).addClass('mobile-none');
+    });
+</script>
+<div class="footer">
+    <table>
+        <tr>
+            <!--产品图标-->
+            <td class="footer-col-item font-zero">
+                <div class="footer-col-title">Nuestros productos de aplicaciones</div>
+                <a href="https://www.mangadogs.com/download.html" title="Manga Dogs">
+                    <div class="footer-app-box first mangadog">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">MangaDog</div>
+                    </div>
+                </a>
+                <a href="https://club.niadd.com/download.html" title="Anime Club">
+                    <div class="footer-app-box animeclub">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">AnimeClub</div>
+                    </div>
+                </a>
+                <a href="https://i247.yx247.com/download.html" title="i247">
+                    <div class="footer-app-box last i247">
+                        <div class="footer-app-img "></div>
+                        <div class="footer-app-name">i247</div>
+                    </div>
+                </a>
+            </td>
+
+            <!--类似站点-->
+            <td class="footer-col-item font-zero">
+                <div class="footer-col-title">Afiliados</div>
+                <a href="https://www.novelcool.com" title=">Novel Cool"><div class="footer-site-name">Novel Cool</div></a>
+                <a href="https://www.mangadogs.com" title="Manga Dogs"><div class="footer-site-name">Manga Dogs</div></a>
+                <a href="https://www.mangatag.com" title="Manga Tag"><div class="footer-site-name">Manga Tag</div></a>
+            </td>
+
+            <!--Niadd 快捷入口-->
+            <td class="footer-col-item font-zero niadd-quick">
+                <div class="footer-col-title">Niadd</div>
+                <table>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://es.niadd.com/list/New-Update.html" title="Últimos"><div class="footer-site-name">Últimos</div></a></td>
+                        <td><a href="https://es.niadd.com/update.html" title="Hoy actualizado"><div class="footer-site-name">Hoy actualizado</div></a></td>
+                    </tr>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://es.niadd.com/list/New-Manga/" title="Nueva manga"><div class="footer-site-name">Nueva manga</div></a></td>
+                        <td><a href="https://es.niadd.com/category/original.html" title="Manga original"><div class="footer-site-name">Manga original</div></a></td>
+                    </tr>
+                    <tr>
+                        <td class="footer-niadd-fir-col"><a href="https://www.niadd.com/policies.html" title="Privacy Policy"><div class="footer-site-name">Privacy Policy</div></a></td>
+                        <td><a href="/cdn-cgi/l/email-protection#92e1f7e0e4fbf1f7d2fff3fcf5f3f6fdf5e1bcf1fdff" title="Contáctenos"><div class="footer-site-name">Contáctenos</div></a></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="copyright">&copy;2019 Niadd.com</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript" src="/files/js/protocalCookie.js?v=178"></script>
+<script type="text/javascript" src="/files/js/base.js?v=178"></script>
+<script type="text/javascript" src="/files/js/yh_tj.js?v=178"></script>
+
+<div style="display: none;">
+    <script type="text/javascript">var switchTo5x=true;</script>
+    <script type="text/javascript" src="https://ws.sharethis.com/button/buttons.js"></script>
+    <script  type="text/javascript">stLight.options({publisher: "dbd1ef7e-d444-4b76-aa49-094a3762bfd8", doNotHash: false, doNotCopy: false, hashAddressBar: false});</script>
+</div>
+
+<!--悬浮下载框-->
+<!--manga dog-->
+<!--manga dog 悬浮下载框-->
+<a href="https://www.mangadogs.com/download.html" title="Manga Dogs Read 100k+ manga online">
+    <div class="sus-download-app-box">
+        <div class="sus-download-app-info">
+            <table>
+                <tr>
+                    <td><div class="sus-download-app-img"><img src="/files/images/brand/Mangadogs.png" onerror="this.src='/files/images/def_logo.svg'"/></div></td>
+                    <td>
+                        <div class="sus-download-app-name">Manga Dogs</div>
+                        <div class="sus-download-app-intro">Read 100k+ manga online</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="sus-download-app-btn mangadog">Descargar</div>
+    </div>
+</a>
+<script data-cfasync="false" src="https://adflycode.com/code/ljzkphvxfgzt.js?v=1.0"></script>
+<!--返回顶部按钮-->
+<div class="backtop-trigger"><span class="ifont-top"></span></div>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S4HLFVGBS1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S4HLFVGBS1');
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"afa3eabc00c5478da389d22b026f6209","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

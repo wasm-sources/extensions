@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.allporncomic",
+    "name": "AllPornComic",
+    "lang": "en",
+    "versionCode": 66,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 8547397037512613554,
+      "name": "AllPornComic",
+      "lang": "en",
+      "baseUrl": "https://allporncomic.com",
+      "mangaSubString": "porncomic",
+      "archiveUrlSelector": ".mdr-cg-title a, .post-title a",
+      "mangaDetailsSelectorThumbnail": ".mdr-ci-cover img",
+      "mangaDetailsSelectorStatus": ".mdr-ci-pill[class*=status-]",
+      "mangaDetailsSelectorGenre": ".mdr-ci-details dt:contains(Genre) + dd a",
+      "mangaDetailsSelectorArtist": ".mdr-ci-details dt:contains(Artist) + dd a",
+      "chapterNameSelector": ".mdr-ct-name",
+      "supportsPostId": false,
+      "quirks": [
+        "htmlArchive",
+        "jsonGenreRoutes"
+      ]
+    }
+  ]
+}

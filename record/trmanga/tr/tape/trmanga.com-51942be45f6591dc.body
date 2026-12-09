@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" data-trm-theme="v3" data-av="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>404 - Sayfa Bulunamadı | TRManga</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Aradığın sayfa bulunamadı. TRManga&#039;da webtoon ve manga okumaya devam et.">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preload" href="/assets/v3/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/v3/app.css?v=56e407117e" integrity="sha384-BjXoJfnyWL8fyO9Gnj0D3JTjyGDghxwclMMyEfaSj4SmmUUmsbWMBMh3jj2S2/Xv">    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3ZGZR1HP6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', "G-E3ZGZR1HP6");
+    </script>
+</head>
+<body class="flex min-h-dvh items-center justify-center bg-base-200 p-4">
+<main class="card w-full max-w-md bg-base-100 shadow-xl">
+    <div class="card-body items-center gap-3 text-center">
+        <p class="bg-linear-to-br from-primary to-secondary bg-clip-text text-8xl leading-none font-extrabold text-transparent">404</p>
+        <h1 class="flex items-center gap-2 text-xl font-bold"><svg class="icon" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#ghost"></use></svg>Sayfa Bulunamadı</h1>
+        <p class="text-sm text-base-content/70">Aradığın sayfa mevcut değil veya taşınmış olabilir.</p>
+        <form action="/webtoon-listesi" method="GET" class="join my-2 w-full" role="search">
+            <input type="search" name="q" class="input join-item w-full" placeholder="Webtoon ara..." aria-label="Webtoon ara">
+            <button type="submit" class="btn btn-primary join-item" aria-label="Ara"><svg class="icon icon-sm" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#search"></use></svg></button>
+        </form>
+        <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm" aria-label="Hızlı bağlantılar">
+            <a href="/" class="link link-hover inline-flex items-center gap-1 py-1"><svg class="icon icon-xs" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#house"></use></svg>Ana Sayfa</a>
+            <a href="/son-eklenenler" class="link link-hover inline-flex items-center gap-1 py-1"><svg class="icon icon-xs" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#clock"></use></svg>Son Eklenenler</a>
+            <a href="/webtoon-listesi" class="link link-hover inline-flex items-center gap-1 py-1"><svg class="icon icon-xs" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#list"></use></svg>Webtoon Listesi</a>
+        </nav>
+        <a href="/" class="btn btn-primary mt-2 rounded-full"><svg class="icon icon-sm" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#arrow-left"></use></svg>Ana Sayfaya Dön</a>
+        <p class="mt-2 flex items-center gap-1 text-xs text-base-content/70"><svg class="icon icon-xs" aria-hidden="true"><use href="/assets/v3/icons.svg?v=3e0ce32935#clock"></use></svg><span id="timer">10</span> saniye sonra ana sayfaya yönlendirileceksin</p>
+    </div>
+</main>
+<script>
+    (function () {
+        var s = 10, el = document.getElementById('timer');
+        var t = setInterval(function () {
+            el.textContent = --s;
+            if (s <= 0) { clearInterval(t); location.href = '/'; }
+        }, 1000);
+    })();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b355c197c27343898cb06aef7fd5e413","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

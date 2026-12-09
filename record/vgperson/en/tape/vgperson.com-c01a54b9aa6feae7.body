@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>The Festive Monster's Cheerful Failure: Chapter 35 - vgperson's Manga Viewer</title>
+		<meta name="description" content="A manga by Manbo-Dead-Behind-the-House-P, translated by vgperson, about monsters starting a band.">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, user-scalable=yes">
+		<style>
+			* { cursor: auto; }
+			a { cursor: pointer; }
+			a img { cursor: pointer; }
+			img.linkimg { cursor: pointer; }
+			
+			body
+			{
+				font-family: Arial;
+				background-color: rgb(6, 6, 8);
+				color: white;
+				text-align: center;
+				font-size: 16px;
+				line-height: 22px;
+			}
+			
+			p, .centerbox, h2
+			{
+				margin-top: 19px;
+				margin-bottom: 19px;
+			}
+			h4
+			{
+				margin-top: 19px;
+				margin-bottom: 0px;
+				font-weight: normal;
+				font-style: italic;
+			}
+			p:first-child, h2:first-child { margin-top: 0; }
+			p:last-child, h2:last-child { margin-bottom: 0; }
+			.nospace { margin-bottom: 0; padding-bottom: 0; }
+			.nospace + p, h4 + p { margin-top: 0; } /* nospace means that whatever's after should also not have that margin above it */
+			
+			.title { font-size: 24px; line-height: 32px; }
+			.complete { color: rgb(221, 221, 221); }
+			
+			button
+			{
+				background: none;
+				border: none;
+				padding: 0px;
+				font-family: inherit;
+				font-size: inherit;
+				font-style: inherit;
+				font-weight: inherit;
+				line-height: inherit;
+			}
+			button[onClick]:not(#pagegoto button)
+			{
+				text-decoration: underline;
+				cursor: pointer;
+			}
+			
+			.selected
+			{
+				color: white;
+				font-weight: bold;
+			}
+			
+			#pageandside
+			{
+				display: flex;
+				justify-content: center;
+				align-items: baseline;
+			}
+			
+			.sidebar
+			{
+				width: 32px;
+				min-height: 100px;
+				cursor: default;
+			}
+			
+			.sidebar.usable
+			{
+				background-color: rgb(51, 51, 51);
+				cursor: pointer;
+			}
+			
+			#leftside { margin-right: 4px; }
+			#rightside { margin-left: 4px; }
+			
+			img
+			{
+				width: auto;
+				height: auto;
+				max-width: 100%;
+				max-height: 100%;
+				user-select: none;
+			}
+			
+			.centerbox p
+			{
+				font-size: 15px;
+				line-height: 20px;
+				display: inline-block;
+				letter-spacing: 3.5px;
+				font-weight: bold;
+			}
+			.centerbox button:not([onClick]) { color: rgb(88, 88, 88); }
+			
+			a:link, a:visited, a:active, button[onClick] { color: white; }
+			a:hover, button[onClick]:hover { text-shadow: 0px 0px 4px white; }
+			
+			#pagegoto { user-select: none; }
+			
+			#pagegoto button
+			{
+				margin-left: 4px;
+				margin-right: 4px;
+			}
+			#pagegoto button[onClick] { cursor: pointer; }
+			
+			.chaptertable
+			{
+				display: flex;
+				justify-content: center;
+				align-items: baseline;
+			}
+			
+			.chaptertable td:first-child:not(:last-child) { padding-right: 16px; }
+			.chaptertable td:nth-child(2)
+			{
+				text-align: left;
+				color: rgb(221, 221, 221);
+			}
+		</style>
+		<script>
+			page = 1;
+			scrollToTop = 1;
+			pageDir = 1;
+			connectToNextChapter = 1;
+			
+			function onLoad()
+			{
+				setSidebarHeight();
+				updateSideBarsVisible();
+			}
+			
+			function nextPage()
+			{
+				page += 1;
+				if (page < 23)
+					pageGoto(page, "next");
+				else if (connectToNextChapter == 1)
+					window.location.href = "?m=1";
+				else
+					page -= 1;
+			}
+			
+			function prevPage()
+			{
+				if (page > 1)
+				{
+					page -= 1;
+					pageGoto(page, "previous");
+				}
+			}
+			
+			function getPageSrc()
+			{
+				if (page == 1)
+					return "https://i.imgur.com/lvA9weB.png"
+				if (page == 2)
+					return "https://i.imgur.com/dGkLEeM.jpg"
+				if (page == 3)
+					return "https://i.imgur.com/nibRKaa.png"
+				if (page == 4)
+					return "https://i.imgur.com/PTns0Hb.png"
+				if (page == 5)
+					return "https://i.imgur.com/pwzYjTc.png"
+				if (page == 6)
+					return "https://i.imgur.com/bO2saAm.jpg"
+				if (page == 7)
+					return "https://i.imgur.com/7Z09Hk8.jpg"
+				if (page == 8)
+					return "https://i.imgur.com/jLJEp7A.jpg"
+				if (page == 9)
+					return "https://i.imgur.com/5KLhPZj.png"
+				if (page == 10)
+					return "https://i.imgur.com/AvuzrbB.png"
+				if (page == 11)
+					return "https://i.imgur.com/Q20asoK.png"
+				if (page == 12)
+					return "https://i.imgur.com/INZMeYX.png"
+				if (page == 13)
+					return "https://i.imgur.com/Bj7F56u.png"
+				if (page == 14)
+					return "https://i.imgur.com/W0mcb7p.jpg"
+				if (page == 15)
+					return "https://i.imgur.com/rzbOKCE.jpg"
+				if (page == 16)
+					return "https://i.imgur.com/BOollje.jpg"
+				if (page == 17)
+					return "https://i.imgur.com/NRDrkJ2.jpg"
+				if (page == 18)
+					return "https://i.imgur.com/fad9vr8.png"
+				if (page == 19)
+					return "https://i.imgur.com/TNGjDNk.jpg"
+				if (page == 20)
+					return "https://i.imgur.com/vdI18V1.png"
+				if (page == 21)
+					return "https://i.imgur.com/GfQZ4Yn.png"
+				if (page == 22)
+					return "https://i.imgur.com/Gs7ittG.png"
+			}
+			
+			function pageGoto(p, via)
+			{
+				page = p;
+				document.getElementById("page").src = getPageSrc(page);
+				
+				updateSideBarsVisible();
+				
+				updatePageList();
+				if (scrollToTop == 1 || (scrollToTop == 2 && via == "next"))
+					window.scrollTo({ top: 0 });
+			}
+			
+			function updateSideBarsVisible()
+			{
+				nextBar = document.getElementById(pageDir == 1? "rightside" : "leftside");
+				prevBar = document.getElementById(pageDir == 1? "leftside" : "rightside");
+				
+				if (page > 1)
+				{
+					if (!prevBar.classList.contains("usable"))
+						prevBar.classList.add("usable");
+				}
+				else
+				{
+					if (prevBar.classList.contains("usable"))
+						prevBar.classList.remove("usable");
+				}
+				
+				if (connectToNextChapter == 0)
+				{
+					if (page < 23 - 1)
+					{
+						if (!nextBar.classList.contains("usable"))
+							nextBar.classList.add("usable");
+					}
+					else
+					{
+						if (nextBar.classList.contains("usable"))
+							nextBar.classList.remove("usable");
+					}
+				}
+				else
+				{
+					if (!nextBar.classList.contains("usable"))
+						nextBar.classList.add("usable");
+				}
+			}
+			
+			function updatePageList()
+			{
+				newlist = "";
+				for (i = 1; i < 23; i++)
+				{
+					if (newlist != "")
+						newlist += " ";
+					if (i == page)
+						newlist += "<button>" + i + "</button>";
+					else
+						newlist += "<button onClick=\"pageGoto(" + i + ")\">" + i + "</button>";
+				}
+				document.getElementById("pagegoto").innerHTML = newlist;
+			}
+			
+			function setSidebarHeight()
+			{
+				var barHeight = document.getElementById("pageandside").clientHeight * .5;
+				var sidebars = document.getElementsByClassName("sidebar");
+				for (var i = 0; i < sidebars.length; i++)
+					sidebars[i].style.height = barHeight + "px";
+			}
+			
+			window.addEventListener("resize", setSidebarHeight);
+			
+			document.onkeydown = checkKey;
+			function checkKey(e)
+			{
+				e = e || window.event;
+				if (e.keyCode == "39") // Right
+				{
+					if (pageDir == 1)
+						nextPage();
+					else
+						prevPage();
+				}
+				else if (e.keyCode == "37") // Left
+				{
+					if (pageDir == 1)
+						prevPage();
+					else
+						nextPage();
+				}
+			}
+			
+			function resetForm()
+			{
+				document.postform.mangascroll.value = 1;
+				document.postform.mangapagedir.value = 1;
+				document.postform.manganextchap.value = 1;
+			}
+			
+			function toggleScroll(s)
+			{
+				resetForm();
+				document.postform.mangascroll.value = s;
+				document.postform.submit();
+			}
+			
+			function togglePageDir(s)
+			{
+				resetForm();
+				document.postform.mangapagedir.value = s;
+				document.postform.submit();
+			}
+			
+			function toggleNextChap(s)
+			{
+				resetForm();
+				document.postform.manganextchap.value = s;
+				document.postform.submit();
+			}
+		</script>
+		<script src="/analytics.js"></script>
+	</head>
+	<body onLoad="onLoad()">
+		<div class="content">
+			
+			<div id="pageandside">
+				<a onClick="prevPage()" class="sidebar" id="leftside"></a>
+				<a onClick="nextPage()"><img id="page" src="https://i.imgur.com/lvA9weB.png" alt="Page 1"></a>
+				<img style="display: none" src="https://i.imgur.com/dGkLEeM.jpg" alt="Page 2">
+				<img style="display: none" src="https://i.imgur.com/nibRKaa.png" alt="Page 3">
+				<img style="display: none" src="https://i.imgur.com/PTns0Hb.png" alt="Page 4">
+				<img style="display: none" src="https://i.imgur.com/pwzYjTc.png" alt="Page 5">
+				<img style="display: none" src="https://i.imgur.com/bO2saAm.jpg" alt="Page 6">
+				<img style="display: none" src="https://i.imgur.com/7Z09Hk8.jpg" alt="Page 7">
+				<img style="display: none" src="https://i.imgur.com/jLJEp7A.jpg" alt="Page 8">
+				<img style="display: none" src="https://i.imgur.com/5KLhPZj.png" alt="Page 9">
+				<img style="display: none" src="https://i.imgur.com/AvuzrbB.png" alt="Page 10">
+				<img style="display: none" src="https://i.imgur.com/Q20asoK.png" alt="Page 11">
+				<img style="display: none" src="https://i.imgur.com/INZMeYX.png" alt="Page 12">
+				<img style="display: none" src="https://i.imgur.com/Bj7F56u.png" alt="Page 13">
+				<img style="display: none" src="https://i.imgur.com/W0mcb7p.jpg" alt="Page 14">
+				<img style="display: none" src="https://i.imgur.com/rzbOKCE.jpg" alt="Page 15">
+				<img style="display: none" src="https://i.imgur.com/BOollje.jpg" alt="Page 16">
+				<img style="display: none" src="https://i.imgur.com/NRDrkJ2.jpg" alt="Page 17">
+				<img style="display: none" src="https://i.imgur.com/fad9vr8.png" alt="Page 18">
+				<img style="display: none" src="https://i.imgur.com/TNGjDNk.jpg" alt="Page 19">
+				<img style="display: none" src="https://i.imgur.com/vdI18V1.png" alt="Page 20">
+				<img style="display: none" src="https://i.imgur.com/GfQZ4Yn.png" alt="Page 21">
+				<img style="display: none" src="https://i.imgur.com/Gs7ittG.png" alt="Page 22">
+				<a onClick="nextPage()" class="sidebar usable" id="rightside"></a>
+			</div>
+			
+			<div class="centerbox">
+				<p id="pagegoto"><button>1</button> <button onClick="pageGoto(2, 'number')">2</button> <button onClick="pageGoto(3, 'number')">3</button> <button onClick="pageGoto(4, 'number')">4</button> <button onClick="pageGoto(5, 'number')">5</button> <button onClick="pageGoto(6, 'number')">6</button> <button onClick="pageGoto(7, 'number')">7</button> <button onClick="pageGoto(8, 'number')">8</button> <button onClick="pageGoto(9, 'number')">9</button> <button onClick="pageGoto(10, 'number')">10</button> <button onClick="pageGoto(11, 'number')">11</button> <button onClick="pageGoto(12, 'number')">12</button> <button onClick="pageGoto(13, 'number')">13</button> <button onClick="pageGoto(14, 'number')">14</button> <button onClick="pageGoto(15, 'number')">15</button> <button onClick="pageGoto(16, 'number')">16</button> <button onClick="pageGoto(17, 'number')">17</button> <button onClick="pageGoto(18, 'number')">18</button> <button onClick="pageGoto(19, 'number')">19</button> <button onClick="pageGoto(20, 'number')">20</button> <button onClick="pageGoto(21, 'number')">21</button> <button onClick="pageGoto(22, 'number')">22</button></p>
+			</div>
+			
+			<div class="centerbox">
+				<p><a href="?m=1&c=34">Chapter 34</a> | <a href="?m=1">Top</a></p>
+			</div>
+			
+		</div>
+		
+		<form name="postform" method="post">
+			<input type="hidden" name="mangascroll" value="1">
+			<input type="hidden" name="mangapagedir" value="1">
+			<input type="hidden" name="manganextchap" value="1">
+		</form>
+	</body>
+</html>

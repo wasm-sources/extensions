@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — Doro Toons</title>
+
+<link rel="preload" href="/fonts/figtree-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/brand/mark-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/brand/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doro Toons">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:site_name" content="Doro Toons">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page not found — Doro Toons">
+
+<meta property="og:image" content="https://dorotoons.com/brand/share-card.png">
+<meta property="og:image:alt" content="Page not found — Doro Toons">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page not found — Doro Toons">
+
+<meta name="twitter:image" content="https://dorotoons.com/brand/share-card.png">
+
+
+<meta name="theme-color" content="#0a090e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f6f7" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="stylesheet" href="/app.css">
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  try {
+    const s = JSON.parse(localStorage.getItem('doro.skin.v1') || '{}');
+    const root = document.documentElement;
+    const light = s.skin === 'light';
+    if (s.skin && s.skin !== 'auto') root.dataset.theme = light ? 'light' : 'dark';
+    if (s.skin && !['auto', 'midnight', 'light'].includes(s.skin)) root.dataset.skin = s.skin;
+    const pic = s.bg ? localStorage.getItem('doro.skin.img') : null;
+    if (pic && /^data:image\/(jpeg|webp|png);base64,/.test(pic)) {
+      root.classList.add('has-skin-bg');
+      root.style.setProperty('--skin-img', 'url("' + pic + '")');
+      root.style.setProperty('--skin-blur', (Number(s.blur) || 0) + 'px');
+      root.style.setProperty('--skin-dim', String((Number(s.dim ?? 55)) / 100));
+      root.style.setProperty('--skin-contrast', String((Number(s.contrast ?? 100)) / 100));
+    }
+  } catch {}
+})();
+</script>
+<style>
+  .mode-form{display:flex;flex:none}
+  .mode-switch{display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;height:36px;
+    padding:0 10px 0 12px;border-radius:99px;font-size:13px;font-weight:700;
+    color:var(--dim);background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line-2);transition:all .18s}
+  .mode-switch:hover{color:var(--muted);border-color:var(--muted)}
+  .mode-switch .knob{width:26px;height:15px;border-radius:99px;background:var(--surface-3);
+    position:relative;display:block;transition:background .18s;flex:none}
+  .mode-switch .knob::after{content:"";position:absolute;top:2px;inset-inline-start:2px;
+    width:11px;height:11px;border-radius:50%;background:var(--dim);transition:all .18s}
+  .mode-switch.is-on{color:var(--coin);border-color:color-mix(in srgb,var(--coin) 42%,transparent);
+    background:color-mix(in srgb,var(--coin) 12%,transparent)}
+  .mode-switch.is-on .knob{background:color-mix(in srgb,var(--coin) 40%,transparent)}
+  .mode-switch.is-on .knob::after{inset-inline-start:13px;background:var(--coin)}
+  .admin-menu{position:relative;flex:none}
+  .admin-menu > summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+    height:36px;width:36px;justify-content:center;border-radius:50%;font-size:13.5px;font-weight:600;white-space:nowrap;
+    color:var(--coin);background:color-mix(in srgb,var(--coin) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--coin) 32%,transparent)}
+  .admin-menu > summary::-webkit-details-marker{display:none}
+  .admin-menu > summary:hover{background:color-mix(in srgb,var(--coin) 20%,transparent)}
+  .admin-menu > summary svg{transition:transform .2s}
+  .admin-menu[open] > summary svg:last-child{transform:rotate(180deg)}
+  .admin-pop{position:absolute;inset-inline-end:0;top:calc(100% + 12px);z-index:70;min-width:228px;
+    background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--line-2);border-radius:16px;padding:7px;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:var(--shadow-pop);display:flex;flex-direction:column;gap:3px;animation:pop .18s var(--ease)}
+  .admin-group{display:flex;flex-direction:column}
+  .admin-group + .admin-group{margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}
+  .admin-group-label{font-weight:700;font-size:12px;color:var(--dim);padding:4px 10px}
+  .admin-pop a{padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
+  .admin-pop a:hover{background:var(--surface-2);color:var(--fg)}
+  .hdr-auth{min-height:38px!important;padding:0 16px!important;border-radius:99px!important;font-size:14px!important}
+  @media (max-width:1400px){ .mode-switch span{display:none} .mode-switch{padding:0 9px} }
+  @media (max-width:520px){ .hdr-auth{padding:0 13px!important;font-size:13.5px!important;min-height:36px!important} }
+</style>
+<style>
+  /* ---- the picture behind everything ---- */
+  .skin-bg{display:none}
+  .has-skin-bg body{background:transparent}
+  .has-skin-bg{background:var(--bg)}
+  .has-skin-bg .skin-bg{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .has-skin-bg .skin-bg::before{content:"";position:absolute;inset:calc(var(--skin-blur,0px) * -2.5);
+    background:var(--skin-img) center/cover no-repeat;filter:blur(var(--skin-blur,0px)) contrast(var(--skin-contrast,1))}
+  .has-skin-bg .skin-bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--skin-dim,.55)}
+  /* Cards stay solid enough to read on; the picture shows between them. */
+  .has-skin-bg header#site-header{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .has-skin-bg footer{background:color-mix(in srgb,var(--surface) 82%,transparent)}
+  body:has(.rd) .skin-bg{display:none!important}
+
+  /* ---- the menu ---- */
+  .skin-menu > summary{border-radius:11px}
+  .skin-menu[open] > summary{color:var(--fg);background:var(--surface-2)}
+  .skin-pop{width:300px;padding:12px;gap:8px;max-height:calc(100dvh - 90px);overflow-y:auto}
+  .skin-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px}
+  .skin-h b{font-size:14px}
+  .skin-h span{font-size:11.5px;color:var(--dim)}
+  .skin-h2{align-items:center;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+  .skin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .hmenu-pop .skin-grid button{flex-direction:column;gap:5px;padding:7px 4px;border-radius:10px;border:1px solid var(--line);
+    font-size:11.5px;font-weight:700;align-items:center}
+  .skin-grid i{position:relative;width:100%;height:30px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
+  .skin-grid em{position:absolute;inset-inline-end:6px;bottom:6px;width:10px;height:10px;border-radius:50%}
+  .hmenu-pop .skin-grid button[aria-checked="true"]{border-color:var(--brand);color:var(--fg);
+    background:color-mix(in srgb,var(--brand) 10%,transparent)}
+  .skin-switch{position:relative;display:inline-flex;cursor:pointer}
+  .skin-switch input{position:absolute;opacity:0;pointer-events:none}
+  .skin-switch .sw{width:36px;height:21px;border-radius:99px;background:var(--surface-3);position:relative;transition:background .18s}
+  .skin-switch .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:15px;height:15px;border-radius:50%;
+    background:var(--dim);transition:all .18s}
+  .skin-switch input:checked + .sw{background:color-mix(in srgb,var(--brand) 40%,transparent)}
+  .skin-switch input:checked + .sw::after{inset-inline-start:18px;background:var(--brand)}
+  .skin-switch input:disabled + .sw{opacity:.4}
+  .skin-pic{display:flex;gap:10px;align-items:center}
+  .skin-thumb{width:64px;height:44px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--dim);
+    background:var(--surface-2) center/cover no-repeat;border:1px dashed var(--line-2)}
+  .skin-thumb.has{border-style:solid}
+  .skin-thumb.has .ico{display:none}
+  .skin-pic-btns{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+  .hmenu-pop .skin-up{min-height:34px;padding:0 10px;font-size:12.5px;justify-content:center;cursor:pointer;color:var(--fg)}
+  .hmenu-pop .skin-rm,.hmenu-pop .skin-reset{padding:4px 6px;font-size:12px;font-weight:700;color:var(--dim);justify-content:center}
+  .hmenu-pop .skin-rm:hover,.hmenu-pop .skin-reset:hover{color:var(--hot);background:none}
+  .skin-sliders{display:flex;flex-direction:column;gap:6px;transition:opacity .15s}
+  .skin-sliders.off{opacity:.4;pointer-events:none}
+  .skin-sliders label{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted)}
+  .skin-sliders span{display:flex;justify-content:space-between}
+  .skin-sliders i{font-style:normal;font-family:var(--num);color:var(--brand-2);font-size:11.5px}
+  .skin-sliders input{width:100%;accent-color:var(--brand)}
+  .skin-note{margin:2px;font-size:11.5px;color:var(--dim);line-height:1.45}
+  .skin-note.bad{color:var(--hot)}
+  @media (max-width:560px){ .skin-pop{position:fixed;inset-inline:10px;top:66px;width:auto} }
+  /* A staff account on a small phone has two more buttons in the header. */
+  @media (max-width:420px){ header .bar{gap:6px} header .bell{width:33px} }
+  /* …and on the narrowest ones the search icon gives way (Series in the bottom bar searches too). */
+  @media (max-width:380px){ header .bar:has(.mode-form) .search-ico{display:none} }
+</style>
+<style>
+  .ndg{position:fixed;z-index:80;left:16px;bottom:16px;width:min(400px,calc(100vw - 32px));display:flex;gap:12px;
+    padding:14px 14px 14px 14px;border-radius:18px;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line-2);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:var(--shadow-pop);animation:ndgIn .28s cubic-bezier(.2,.8,.2,1)}
+  .ndg[hidden]{display:none}
+  @keyframes ndgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){ .ndg{animation:none} }
+  .ndg-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;flex:none;color:var(--nc,var(--brand));
+    background:color-mix(in srgb,var(--nc,var(--brand)) 15%,transparent)}
+  .ndg-ico .ico{width:20px;height:20px}
+  .ndg-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .ndg-body b{font-size:14.5px;line-height:1.3;padding-inline-end:20px}
+  .ndg-body p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+  .ndg-acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .ndg-acts .btn{min-height:34px;padding:0 14px;font-size:13px}
+  .ndg-x{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
+  .ndg-x:hover{color:var(--fg);background:var(--surface-2)}
+  .ndg-x .ico{width:15px;height:15px}
+  .ndg.done .ndg-acts{display:none}
+  .ndg-ios{display:none;font-size:12.5px;color:var(--muted);background:var(--surface-2);border-radius:9px;padding:8px 10px;margin-top:6px}
+  .ndg-ios.on{display:block}
+  @media (max-width:900px){
+    .ndg{left:10px;right:10px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+    body:has(.rd) .ndg{bottom:calc(14px + env(safe-area-inset-bottom,0px));right:66px}
+  }
+  /* On a phone the reader's controls are a bar along the bottom; a prompt sits above it. */
+  @media (max-width:700px){
+    body:has(.rd) .ndg{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:10px}
+  }
+</style>
+<style>
+  .cf-menu{display:flex;flex-direction:column;gap:7px;padding:10px 12px 12px;margin:2px 0 6px;
+    border-bottom:1px solid var(--line)}
+  .cf-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .cf-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:10px;
+    background:var(--bg);border:1px solid var(--line)}
+  .cf-seg button,.hmenu-pop .cf-seg button{display:flex;align-items:center;justify-content:center;width:auto;height:30px;
+    min-height:0;padding:0;gap:0;border-radius:7px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;
+    background:none;border:none}
+  .cf-seg button:hover,.hmenu-pop .cf-seg button:hover{color:var(--fg);background:var(--surface-2)}
+  .cf-seg button[aria-pressed="true"],.hmenu-pop .cf-seg button[aria-pressed="true"]{color:#fff;background:var(--brand);
+    box-shadow:0 4px 12px -6px var(--brand)}
+  .cf-seg button.cf-18[aria-pressed="true"],.hmenu-pop .cf-seg button.cf-18[aria-pressed="true"]{background:var(--hot)}
+  .skin-pop .cf-menu{margin:-6px -6px 8px;padding:12px 12px 12px}
+</style>
+
+</head>
+<body>
+<div class="skin-bg" aria-hidden="true"></div>
+<header id="site-header"><div class="wrap bar">
+  <a class="brand" href="/">
+    <img class="mark" src="/brand/mark-256.png" alt="" width="34" height="34">
+    <span class="wordmark">Doro<em>Toons</em></span>
+  </a>
+  <nav class="main"><a href="/" class="nv-home"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="/browse" class="nv-series"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Series</span></a><a href="/bl" class="nv-bl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg><span>BL</span></a><a href="/library" class="nv-library"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Library</span></a><a href="/schedule" class="nv-schedule"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Schedule</span></a><a href="/community" class="nv-community"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M17.5 14a6 6 0 0 1 4 6"/></svg><span>Community</span></a><a href="/coins" class="nv-shop"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h5M9.5 14h5"/></svg><span>Shop</span></a></nav>
+  <div class="spacer"></div>
+  <form class="search" action="/browse" method="get" role="search">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input name="q" id="hdrSearch" placeholder="Search…" aria-label="Search series" autocomplete="off" enterkeyhint="search">
+    <kbd aria-hidden="true">/</kbd>
+  </form>
+  <a class="search-ico" href="/browse" aria-label="Search series"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <details class="hmenu skin-menu" id="skinMenu">
+    <summary class="bell" aria-label="Theme and content filter" title="Theme"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/></svg></summary>
+    <div class="hmenu-pop skin-pop">
+      <div class="cf-menu">
+  <span class="cf-h">Content filter</span>
+  <form method="post" action="/content-filter" class="cf-seg" data-cf="">
+    <input type="hidden" name="back" value="/">
+    <button type="submit" name="mode" value="sfw"
+      aria-pressed="false">SFW</button><button type="submit" name="mode" value="all"
+      aria-pressed="false">All</button><button type="submit" name="mode" value="adult"
+      aria-pressed="false" class="cf-18">18+</button>
+  </form>
+</div>
+      <div class="skin-h"><b>Theme</b><span>saved on this device</span></div>
+      <div class="skin-grid" role="radiogroup" aria-label="Colours">
+        <button type="button" role="radio" data-skin="auto" aria-checked="false">
+          <i style="background:linear-gradient(135deg,#0e0d13 50%,#f7f6f9 50%)"><em style="background:#f0364d"></em></i><span>Auto</span></button><button type="button" role="radio" data-skin="midnight" aria-checked="false">
+          <i style="background:#0e0d13"><em style="background:#f0364d"></em></i><span>Midnight</span></button><button type="button" role="radio" data-skin="amoled" aria-checked="false">
+          <i style="background:#000000"><em style="background:#f0364d"></em></i><span>Pure black</span></button><button type="button" role="radio" data-skin="dusk" aria-checked="false">
+          <i style="background:#130f1f"><em style="background:#b26bff"></em></i><span>Dusk</span></button><button type="button" role="radio" data-skin="ocean" aria-checked="false">
+          <i style="background:#0a1420"><em style="background:#22a6f2"></em></i><span>Ocean</span></button><button type="button" role="radio" data-skin="forest" aria-checked="false">
+          <i style="background:#0c140f"><em style="background:#2fbf71"></em></i><span>Forest</span></button><button type="button" role="radio" data-skin="rose" aria-checked="false">
+          <i style="background:#1a0e14"><em style="background:#ff5c8a"></em></i><span>Sakura</span></button><button type="button" role="radio" data-skin="coffee" aria-checked="false">
+          <i style="background:#17120d"><em style="background:#e0893a"></em></i><span>Coffee</span></button><button type="button" role="radio" data-skin="light" aria-checked="false">
+          <i style="background:#f7f6f9"><em style="background:#d81f3a"></em></i><span>Light</span></button>
+      </div>
+      <div class="skin-h skin-h2"><b>Background picture</b>
+        <label class="skin-switch"><input type="checkbox" id="skinBgOn"><span class="sw"></span></label></div>
+      <div class="skin-pic">
+        <span class="skin-thumb" id="skinThumb"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg></span>
+        <div class="skin-pic-btns">
+          <label class="btn btn-ghost skin-up"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Choose a picture</span>
+            <input type="file" id="skinFile" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden></label>
+          <button type="button" class="skin-rm" id="skinRm" hidden>Remove picture</button>
+        </div>
+      </div>
+      <div class="skin-sliders" id="skinSliders">
+        <label><span>Blur <i data-out="blur"></i></span><input type="range" min="0" max="40" step="1" data-k="blur"></label>
+        <label><span>Darken <i data-out="dim"></i></span><input type="range" min="0" max="92" step="1" data-k="dim"></label>
+        <label><span>Contrast <i data-out="contrast"></i></span><input type="range" min="40" max="160" step="5" data-k="contrast"></label>
+      </div>
+      <p class="skin-note" id="skinNote">The picture stays on this phone or computer — it is never uploaded.</p>
+      <button type="button" class="skin-reset" id="skinReset">Reset to default</button>
+    </div>
+  </details><a class="btn btn-ghost hdr-auth" href="/login">Sign in</a>
+       <a class="btn btn-primary hdr-auth" href="/register">Create account</a>
+</div></header>
+<main><div class="wrap"><section class="err-page">
+        <div class="err-code">404</div>
+        <h1>This page is not here</h1>
+        <p>The link may be old, or the series may have moved. Try the catalogue or search instead.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/browse">Browse series</a>
+          <a class="btn btn-ghost" href="/">Back home</a>
+          
+        </div>
+      </section></div></main>
+<style>
+  .mnav{display:none}
+  .mnav-you{position:relative}
+  .mnav-n{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;font-style:normal;
+    font-size:10px;font-weight:800;line-height:16px;text-align:center;color:#fff;background:var(--brand);box-shadow:0 0 0 2px var(--bg)}
+  @media (max-width:900px){
+    .mnav{display:flex;position:fixed;z-index:56;inset:auto 0 0;
+      padding:5px max(8px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom,0px))
+              max(8px,env(safe-area-inset-right));
+      background:color-mix(in srgb,var(--bg) 84%,transparent);
+      -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+      border-top:1px solid var(--line);box-shadow:0 -14px 30px -18px rgba(0,0,0,.7)}
+    .mnav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;
+      justify-content:center;padding:6px 2px;border-radius:14px;color:var(--dim);font-size:11px;font-weight:700;
+      transition:color .15s,background .15s}
+    .mnav a:active{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+    .mnav a[aria-current="page"]{color:var(--fg)}
+    .mnav a[aria-current="page"] .ico{color:var(--brand);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--brand) 70%,transparent))}
+    /* Where you are: the star on the top edge of the bar. */
+    .mnav a[aria-current="page"]::before{content:"";position:absolute;top:-6px;left:50%;translate:-50% -50%;width:11px;height:11px;
+      background:var(--brand);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+    .mnav .ico{width:22px;height:22px;stroke-width:1.9}
+    .mnav .av,.mnav .fl{width:24px;height:24px}
+    /* Room for the bar, so the last thing on the page is never under it. */
+    body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+    /* The reader has its own controls at the bottom; two bars there would be
+       one too many. */
+    body:has(.rd) .mnav{display:none}
+    body:has(.rd){padding-bottom:0}
+  }
+</style><nav class="mnav" aria-label="Main">
+    <a href="/"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="/browse"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Series</span></a>
+    <a href="/library"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Library</span></a>
+    <a href="/community"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M17.5 14a6 6 0 0 1 4 6"/></svg><span>Community</span></a>
+    <a href="/login"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Sign in</span></a>
+  </nav>
+<style>
+  footer{margin-top:64px;position:relative;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--surface) 70%,transparent) 140px)}
+  /* The rule from the logo: a hairline, the star in the middle. */
+  .foot-rule{display:flex;align-items:center;gap:14px;color:var(--brand)}
+  .foot-rule::before,.foot-rule::after{content:"";flex:1;height:1px}
+  .foot-rule::before{background:linear-gradient(90deg,transparent,var(--line-2))}
+  .foot-rule::after{background:linear-gradient(270deg,transparent,var(--line-2))}
+  .foot-rule .star4{width:12px;height:12px;filter:drop-shadow(0 0 8px var(--brand))}
+  .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding-block:44px 30px}
+  .foot h3{font-family:var(--body);font-size:13px;color:var(--fg);font-weight:800;margin-bottom:14px;letter-spacing:.01em}
+  .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .foot a{color:var(--muted);font-size:14px;transition:color .15s}
+  .foot li a:hover{color:var(--fg)}
+  .foot-brand .brand{margin:0}
+  .foot-brand p{color:var(--dim);font-size:14px;line-height:1.65;margin:14px 0 18px;max-width:36ch}
+  .foot-social{display:flex;gap:8px;flex-wrap:wrap}
+  .foot-social a{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border-radius:99px;
+    background:color-mix(in srgb,#5865f2 16%,var(--surface));border:1px solid color-mix(in srgb,#5865f2 42%,var(--line));
+    color:var(--fg);font-size:13.5px;font-weight:700;transition:background .15s,box-shadow .2s,transform .15s}
+  .foot-social a svg{color:#8e98ff}
+  .foot-social a:hover{background:color-mix(in srgb,#5865f2 26%,var(--surface));box-shadow:0 10px 24px -14px #5865f2}
+  .foot-social a:active{transform:scale(.97)}
+  .foot-base{border-top:1px solid var(--line);padding-block:18px 28px;display:flex;gap:10px 16px;
+    flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}
+  .foot-base .note{flex:none;width:100%;line-height:1.6;max-width:92ch}
+  .foot-base a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .foot-base a:hover{color:var(--fg)}
+  .made-by{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:99px;font-size:12px;font-weight:800;
+    letter-spacing:.02em;color:#fff!important;text-decoration:none!important;background:var(--grad-brand);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--glow-brand);transition:transform .15s,filter .15s}
+  .made-by:hover{transform:translateY(-1px);filter:brightness(1.1)}
+  .made-by img{width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.25);padding:1px}
+  @media (max-width:860px){
+    .foot{grid-template-columns:1fr 1fr 1fr;gap:28px 20px;padding-block:34px 24px}
+    .foot-brand{grid-column:1 / -1}
+    .foot-brand p{max-width:52ch}
+  }
+  @media (max-width:520px){
+    footer{margin-top:44px}
+    .foot{grid-template-columns:1fr 1fr}
+    .foot a{font-size:14.5px}
+    .foot ul{gap:12px}
+  }
+</style><footer><div class="wrap">
+  <div class="foot-rule" aria-hidden="true"><i class="star4"></i></div>
+  <div class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="/">
+        <img class="mark" src="/brand/mark-256.png" alt="" width="34" height="34">
+        <span class="wordmark">Doro<em>Toons</em></span>
+      </a>
+      <p>Fan translations of manhwa, manhua and manga, updated through the week.
+         Read free, or unlock the newest chapters early.</p>
+      <div class="foot-social">
+        <a href="https://discord.gg/7mz2mkn4eT"
+          target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+  <path d="M19.3 5.4A17 17 0 0 0 15 4l-.3.6a12 12 0 0 1 3.8 1.9 11.6 11.6 0 0 0-9.9 0 12 12 0 0 1
+   3.8-2L12 4a17 17 0 0 0-4.3 1.4C5 9.3 4.3 13.1 4.6 16.8A17 17 0 0 0 9.9 20l.7-1.1a11 11 0 0
+   1-1.7-.9l.4-.3a12 12 0 0 0 10.4 0l.4.3c-.5.3-1.1.6-1.7.9l.7 1.1a17 17 0 0 0 5.3-3.2c.4-4.3-.7-8-2.8-11.4z
+   M9.7 14.6c-1 0-1.9-1-1.9-2.1 0-1.2.9-2.1 1.9-2.1s1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm4.6 0c-1
+   0-1.9-1-1.9-2.1 0-1.2.9-2.1 1.9-2.1s1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/></svg><span>Join our Discord</span></a>
+      </div>
+    </div>
+    <div><h3>Read</h3><ul><li><a href="/">Home</a></li><li><a href="/browse">All series</a></li><li><a href="/browse?sort=newest">Latest updates</a></li><li><a href="/browse?adv=1">Advanced search</a></li><li><a href="/schedule">Release schedule</a></li><li><a href="/random">Random series</a></li><li><a href="/suggestions">Suggest a series</a></li></ul></div>
+    <div><h3>Information</h3><ul><li><a href="/about">About us</a></li><li><a href="/announcements">Announcements</a></li><li><a href="/help">Help center</a></li><li><a href="/support">Contact and reports</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/refunds">Refund policy</a></li><li><a href="/dmca">Copyright and takedowns</a></li></ul></div>
+    <div><h3>Community</h3><ul><li><a href="/community">Community</a></li><li><a href="/whats-new">What's new</a></li><li><a href="https://discord.gg/7mz2mkn4eT">Discord server</a></li><li><a href="/register">Create an account</a></li><li><a href="/login">Sign in</a></li></ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Doro Toons</span>
+    <a href="/sitemap.xml">Sitemap</a>
+    <span class="spacer"></span>
+    <a class="made-by" href="/about" title="About Doro Toons">
+      <img src="/brand/mark-64.png" alt="" width="18" height="18">Made by Doro</a>
+    <span class="note">Doro Toons publishes fan translations of work owned by other people.
+      We respect rights holders: if you own something published here and want it removed,
+      see our <a href="/dmca">takedown page</a> and we will act on it.</span>
+  </div>
+</div></footer>
+<style>
+  .srch{width:min(640px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 120px));margin:84px auto auto;padding:0;border:1px solid var(--line-2);
+    border-radius:22px;background:color-mix(in srgb,var(--surface) 96%,transparent);color:var(--fg);box-shadow:var(--shadow-pop);overflow:hidden;
+    -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+  .srch[open]{display:flex;flex-direction:column;animation:pop .2s var(--ease)}
+  .srch::backdrop{background:rgba(6,5,10,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .srch-box{display:flex;align-items:center;gap:12px;padding:6px 10px 6px 18px;border-bottom:1px solid var(--line);flex:none}
+  .srch-box > .ico{width:20px;height:20px;color:var(--brand)}
+  .srch-box input{flex:1;min-width:0;height:52px;background:none;border:none;outline:none;color:inherit;font-size:17px}
+  .srch-box input::placeholder{color:var(--dim)}
+  .srch-x{font-size:12px;font-weight:700;color:var(--dim);border:1px solid var(--line-2);border-radius:8px;padding:6px 9px;flex:none}
+  .srch-x:hover{color:var(--fg);border-color:var(--muted)}
+  .srch-label{padding:14px 18px 6px;font-size:12.5px;font-weight:700;color:var(--dim);flex:none}
+  .srch-list{overflow-y:auto;overscroll-behavior:contain;padding:0 8px 6px;display:flex;flex-direction:column;gap:2px;min-height:60px}
+  .srch-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 10px;border-radius:14px;
+    border:1px solid transparent;transition:background .12s}
+  .srch-item img{width:44px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;display:block;background:var(--surface-3)}
+  .srch-item b{display:block;font-size:15px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srch-item small{display:block;font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:capitalize}
+  .srch-item small.alt{text-transform:none;color:var(--muted)}
+  .srch-item i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;padding:4px 10px;border-radius:99px;background:var(--surface-2)}
+  .srch-item:hover,.srch-item[aria-selected="true"]{background:var(--surface-2);border-color:var(--line-2)}
+  .srch-item[aria-selected="true"]{border-color:color-mix(in srgb,var(--brand) 50%,var(--line-2))}
+  .srch-item[aria-selected="true"] i{background:var(--grad-brand);color:#fff}
+  .srch-empty{padding:26px 18px 30px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .srch-empty a{color:var(--brand-2);font-weight:700}
+  .srch-foot{display:flex;align-items:center;gap:14px;padding:11px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);flex:none}
+  .srch-foot kbd{font:700 11px/1 var(--body);border:1px solid var(--line-2);border-radius:6px;padding:3px 6px;color:var(--muted)}
+  .srch-foot a{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
+  .srch-foot a:hover{color:var(--fg)}
+  .srch-foot a .ico{width:14px;height:14px}
+  @media (max-width:700px){
+    .srch{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0;border:none}
+    .srch-box{padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px 16px}
+    .srch-x{border:none;font-size:14px;color:var(--brand-2);padding:10px}
+    .srch-foot span{display:none}
+    .srch-foot a{margin-inline:auto}
+    .srch-list{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){ .srch[open]{animation:none} }
+</style><dialog class="srch" id="srch" aria-label="Search series">
+  <form class="srch-box" action="/browse" method="get" role="search">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input name="q" id="srchIn" placeholder="Title, other name, author or artist" autocomplete="off" autocapitalize="off"
+      spellcheck="false" enterkeyhint="search" aria-label="Search series" aria-controls="srchList">
+    <button type="button" class="srch-x" id="srchClose"><span class="sr">Close search</span><span aria-hidden="true" data-esc>Esc</span></button>
+  </form>
+  <div class="srch-label" id="srchLabel" aria-live="polite"></div>
+  <div class="srch-list" id="srchList" role="listbox" aria-label="Results"></div>
+  <div class="srch-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span>
+    <a href="/browse?adv=1">Advanced search <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</dialog>
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  const dlg = document.getElementById('srch');
+  if (!dlg || !dlg.showModal) return;          // very old browser: the plain form still works
+  const input = document.getElementById('srchIn');
+  const list = document.getElementById('srchList');
+  const label = document.getElementById('srchLabel');
+  const esc = dlg.querySelector('[data-esc]');
+  if (matchMedia('(max-width:700px)').matches) esc.textContent = 'Cancel';
+  let at = -1, timer = 0, ctrl = null, lastQ = null;
+
+  const items = () => [...list.querySelectorAll('.srch-item')];
+  const mark = (i) => {
+    const all = items();
+    at = all.length ? (i + all.length) % all.length : -1;
+    all.forEach((el, j) => el.setAttribute('aria-selected', j === at));
+    all[at]?.scrollIntoView({ block: 'nearest' });
+  };
+
+  // Everything is built with textContent, so a title can never become markup.
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const draw = (data) => {
+    list.textContent = '';
+    at = -1;
+    if (!data.items.length) {
+      const box = el('div', 'srch-empty');
+      box.append(el('div', '', data.q ? 'Nothing matches “' + data.q + '”.' : 'Nothing to show yet.'));
+      if (data.q) { const a = el('a', '', 'Suggest it to the team'); a.href = '/suggestions'; box.append(a); }
+      list.append(box);
+      label.textContent = data.q ? 'No results' : '';
+      return;
+    }
+    label.textContent = data.q ? (data.items.length === 1 ? '1 match' : 'Top ' + data.items.length + ' matches') : 'Being read this week';
+    for (const it of data.items) {
+      const a = el('a', 'srch-item'); a.href = '/series/' + it.slug; a.setAttribute('role', 'option');
+      const im = document.createElement('img'); im.src = it.cover; im.alt = ''; im.loading = 'lazy'; im.width = 44; im.height = 66;
+      const mid = el('span');
+      mid.append(el('b', '', it.title));
+      if (it.alt) mid.append(el('small', 'alt', 'Also known as ' + it.alt));
+      else mid.append(el('small', '', [it.kind, it.status].filter(Boolean).join(', ')));
+      a.append(im, mid);
+      if (it.latest != null) a.append(el('i', '', 'Ch. ' + String(Math.round(it.latest * 100) / 100)));
+      list.append(a);
+    }
+    if (data.q) mark(0);
+  };
+
+  const load = async (text) => {
+    if (text === lastQ) return;
+    lastQ = text;
+    ctrl?.abort(); ctrl = new AbortController();
+    try {
+      const res = await fetch('/search/suggest?q=' + encodeURIComponent(text), { signal: ctrl.signal, headers: { accept: 'application/json' } });
+      if (!res.ok) throw 0;
+      const data = await res.json();
+      if (data.q === input.value.trim()) draw(data);
+    } catch (e) { if (e?.name !== 'AbortError') { lastQ = null; } }
+  };
+
+  const open = (text) => {
+    if (dlg.open) return;
+    document.querySelectorAll('header details[open]').forEach((d) => { d.open = false; });
+    dlg.showModal();
+    if (text != null) input.value = text;
+    input.focus(); input.select();
+    load(input.value.trim());
+  };
+
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(input.value.trim()), 140); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
+    else if (e.key === 'Enter' && at >= 0 && items()[at]) { e.preventDefault(); location.href = items()[at].href; }
+  });
+  document.getElementById('srchClose').addEventListener('click', () => dlg.close());
+  // A click on the dimmed page behind the panel closes it.
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  const box = document.getElementById('hdrSearch');
+  box?.addEventListener('focus', () => { const v = box.value; box.blur(); open(v); });
+  document.querySelectorAll('.search-ico').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  document.addEventListener('keydown', (e) => {
+    const typing = e.target.closest?.('input,textarea,select,[contenteditable]');
+    if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault(); open();
+    }
+  });
+})();
+</script>
+<style>
+  .peek{position:fixed;z-index:90;width:300px;padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:9px;
+    background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--line-2);box-shadow:var(--shadow-pop);animation:peekIn .16s var(--ease)}
+  .peek[data-side="l"]{animation-name:peekInL}
+  @keyframes peekIn{from{opacity:0;transform:translateX(-6px)}}
+  @keyframes peekInL{from{opacity:0;transform:translateX(6px)}}
+  .peek-t{font-family:var(--title);font-size:17px;line-height:1.25}
+  .peek-m{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600}
+  .peek-s{color:var(--coin);font-weight:800}
+  .peek-st{color:var(--free)}
+  .peek-st.st-completed{color:var(--info)}.peek-st.st-hiatus{color:var(--warn)}
+  .peek-18{color:var(--hot);font-weight:800}
+  .peek-p{margin:0;font-size:13px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .peek-g{display:flex;gap:5px;flex-wrap:wrap}
+  .peek-g span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .peek-a{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:2px}
+  .peek-a .btn{min-height:36px;font-size:13px;justify-content:center;padding:0 12px}
+  .peek-a form{display:contents}
+  @media (prefers-reduced-motion:reduce){ .peek{animation:none} }
+</style><script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const cache = new Map();
+  let card = null, wait = 0, hideWait = 0, over = null;
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const target = (el) => {
+    const a = el.closest?.('a[href^="/series/"]');
+    if (!a || a.closest('.peek, .rd, [data-no-peek]')) return null;
+    // Covers only: a portrait picture of card size, not a banner or a slide.
+    const im = a.querySelector('img');
+    if (!im) return null;
+    const r = im.getBoundingClientRect();
+    if (r.width > 360 || r.height < r.width * 1.15) return null;
+    return /^\/series\/[a-z0-9-]+\/?$/i.test(a.getAttribute('href')) ? a : null;
+  };
+  const get = (slug) => {
+    if (!cache.has(slug)) cache.set(slug, fetch('/api/peek/' + slug, { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    return cache.get(slug);
+  };
+  function hide() { card?.remove(); card = null; over = null; }
+  function place(a) {
+    const r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+    const right = r.right + 12 + w < innerWidth;
+    const x = right ? r.right + 12 : Math.max(8, r.left - 12 - w);
+    const y = Math.max(8, Math.min(innerHeight - h - 8, r.top + r.height / 2 - h / 2));
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+    card.dataset.side = right ? 'r' : 'l';
+  }
+  async function show(a) {
+    const slug = a.getAttribute('href').split('/')[2];
+    const d = await get(slug);
+    if (!d || over !== a) return;
+    hide(); over = a;
+    card = document.createElement('div');
+    card.className = 'peek';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', d.title);
+    const go = d.resume ? { href: d.resume.href, label: 'Continue ch. ' + d.resume.no } : d.first ? { href: d.first.href, label: 'Read ch. ' + d.first.no } : null;
+    card.innerHTML = '<b class="peek-t">' + esc(d.title) + '</b>'
+      + '<div class="peek-m">' + (d.score ? '<span class="peek-s">★ ' + esc(d.score) + '</span>' : '') + '<span>' + esc(d.chapters) + ' ch.</span>'
+      + (d.status ? '<span class="peek-st st-' + esc(d.status) + '">' + esc(d.statusLabel) + '</span>' : '') + (d.adult ? '<span class="peek-18">18+</span>' : '') + '</div>'
+      + (d.synopsis ? '<p class="peek-p">' + esc(d.synopsis) + '</p>' : '')
+      + (d.genres?.length ? '<div class="peek-g">' + d.genres.map((g) => '<span>' + esc(g) + '</span>').join('') + '</div>' : '')
+      + '<div class="peek-a">' + (go ? '<a class="btn btn-primary" href="' + esc(go.href) + '">' + esc(go.label) + '</a>' : '')
+      + (d.signed ? (d.shelf ? '<a class="btn btn-ghost" href="/series/' + esc(d.slug) + '">In your library</a>'
+        : '<form method="post" action="/series/' + esc(d.slug) + '/library"><input type="hidden" name="status" value="reading"><input type="hidden" name="back" value="' + esc(location.pathname + location.search) + '"><button class="btn btn-ghost" type="submit">+ Library</button></form>')
+        : '<a class="btn btn-ghost" href="/series/' + esc(d.slug) + '">Details</a>') + '</div>';
+    document.body.append(card);
+    place(a);
+    card.addEventListener('mouseenter', () => clearTimeout(hideWait));
+    card.addEventListener('mouseleave', () => { hideWait = setTimeout(hide, 180); });
+  }
+  document.addEventListener('mouseover', (e) => {
+    const a = target(e.target);
+    if (!a) return;
+    clearTimeout(hideWait);
+    if (over === a) return;
+    clearTimeout(wait);
+    over = a;
+    wait = setTimeout(() => show(a), 520);
+  });
+  document.addEventListener('mouseout', (e) => {
+    const a = target(e.target);
+    if (!a || a.contains(e.relatedTarget)) return;
+    clearTimeout(wait);
+    if (card && card.contains(e.relatedTarget)) return;
+    hideWait = setTimeout(() => { if (!card?.matches(':hover')) hide(); }, 180);
+  });
+  addEventListener('scroll', hide, { passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+})();
+</script>
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+document.addEventListener('submit', (e) => {
+  const ask = e.target.closest('form[data-confirm]')?.dataset.confirm;
+  if (ask && !window.confirm(ask)) e.preventDefault();
+});
+(() => {
+  const here = location.pathname;
+  const section = here === '/' ? '/' : here.startsWith('/browse') || here.startsWith('/series') ? '/browse'
+    : here.startsWith('/library') ? '/library' : here.startsWith('/coins') ? '/coins'
+    : here.startsWith('/schedule') ? '/schedule'
+    : ['/community', '/top-readers', '/announcements', '/suggestions', '/xp', '/whats-new', '/lists'].some((p) => here === p || here.startsWith(p + '/')) ? '/community'
+    : here.startsWith('/bl') ? '/bl' : null;
+  if (section) document.querySelectorAll('nav.main a, .mnav a').forEach((a) => {
+    if (a.getAttribute('href') === section) a.setAttribute('aria-current', 'page');
+  });
+  // The last slot on the phone bar is your own page (or the sign-in page).
+  const mine = document.querySelector('.mnav a:last-child');
+  if (mine && !section && here === mine.getAttribute('href')) mine.setAttribute('aria-current', 'page');
+
+  // The team pages' row of links scrolls sideways; the page you are on is
+  // brought into view rather than left hidden past the edge.
+  const navCur = document.querySelector('.admin-nav [aria-current], .hb-nav [aria-current]');
+  if (navCur) navCur.parentElement.scrollLeft = navCur.offsetLeft - navCur.parentElement.clientWidth / 2 + navCur.clientWidth / 2;
+  // Close any open header menu when clicking elsewhere or pressing Escape.
+  const menus = [...document.querySelectorAll('details.hmenu')];
+  document.addEventListener('click', (e) => menus.forEach((m) => { if (!m.contains(e.target)) m.open = false; }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menus.forEach((m) => { m.open = false; }); });
+  // The installable app: register the service worker, and offer "Install the
+  // app" wherever a [data-install] button exists, once the browser allows it.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  // Kept on window so the install prompt (views/nudges.js) can use it too.
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); window.__doroInstall = e;
+    document.querySelectorAll('[data-install]').forEach((b) => { b.hidden = false; });
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-install]');
+    const deferred = window.__doroInstall;
+    if (!b || !deferred) return;
+    window.__doroInstall = null;
+    deferred.prompt(); await deferred.userChoice.catch(() => {});
+    document.querySelectorAll('[data-install]').forEach((x) => { x.hidden = true; });
+  });
+  menus.forEach((m) => m.addEventListener('toggle', () => {
+    if (m.open) menus.forEach((o) => { if (o !== m) o.open = false; });
+  }));
+
+  // Pop-up menus inside the page (Report, Mod, the library shelf picker):
+  // open downwards when there is room, upwards when there is not, and never
+  // past the side of the screen. 'toggle' does not bubble, so it is caught on
+  // the way down instead.
+  const POPS = '.rep-pop,.mod-pop,.shelf-pop';
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement) || !d.open) return;
+    const pop = d.querySelector(':scope > ' + POPS.split(',').join(', :scope > '));
+    if (!pop) return;
+    pop.classList.remove('up'); pop.style.translate = '';
+    const r = pop.getBoundingClientRect();
+    const below = innerHeight - d.getBoundingClientRect().bottom;
+    const above = d.getBoundingClientRect().top;
+    if (r.bottom > innerHeight - 10 && above > below) pop.classList.add('up');
+    const r2 = pop.getBoundingClientRect();
+    if (r2.right > innerWidth - 8) pop.style.translate = (innerWidth - 8 - r2.right) + 'px 0';
+    else if (r2.left < 8) pop.style.translate = (8 - r2.left) + 'px 0';
+    // Still not all on screen (a short phone): bring it into view.
+    const r3 = pop.getBoundingClientRect();
+    if (r3.bottom > innerHeight || r3.top < 0) pop.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, true);
+})();
+</script>
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  const menu = document.getElementById('skinMenu');
+  if (!menu) return;
+  const KEY = 'doro.skin.v1', IMG = 'doro.skin.img';
+  const root = document.documentElement;
+  const DEF = { skin: 'auto', bg: false, blur: 8, dim: 55, contrast: 100 };
+  let S = { ...DEF };
+  try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+  const pic = () => { try { return localStorage.getItem(IMG); } catch { return null; } };
+  const note = (t, bad) => { const n = document.getElementById('skinNote'); n.textContent = t; n.classList.toggle('bad', !!bad); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+  function apply() {
+    const light = S.skin === 'light';
+    if (S.skin === 'auto') delete root.dataset.theme; else root.dataset.theme = light ? 'light' : 'dark';
+    if (['auto', 'midnight', 'light'].includes(S.skin)) delete root.dataset.skin; else root.dataset.skin = S.skin;
+    const raw = S.bg ? pic() : null;
+    const p = raw && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(raw) ? raw : null;
+    root.classList.toggle('has-skin-bg', !!p);
+    if (p) root.style.setProperty('--skin-img', 'url("' + p + '")'); else root.style.removeProperty('--skin-img');
+    root.style.setProperty('--skin-blur', S.blur + 'px');
+    root.style.setProperty('--skin-dim', String(S.dim / 100));
+    root.style.setProperty('--skin-contrast', String(S.contrast / 100));
+    // The phone's own bar matches the page.
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { if (bg) m.content = bg; });
+    paint();
+  }
+  function paint() {
+    menu.querySelectorAll('[data-skin]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.skin === S.skin)));
+    const p = pic();
+    const thumb = document.getElementById('skinThumb');
+    thumb.style.backgroundImage = p ? 'url("' + p + '")' : '';
+    thumb.classList.toggle('has', !!p);
+    document.getElementById('skinRm').hidden = !p;
+    document.getElementById('skinBgOn').checked = !!(S.bg && p);
+    document.getElementById('skinBgOn').disabled = !p;
+    document.getElementById('skinSliders').classList.toggle('off', !(S.bg && p));
+    menu.querySelectorAll('[data-k]').forEach((r) => { r.value = S[r.dataset.k]; });
+    menu.querySelector('[data-out="blur"]').textContent = S.blur + 'px';
+    menu.querySelector('[data-out="dim"]').textContent = S.dim + '%';
+    menu.querySelector('[data-out="contrast"]').textContent = S.contrast + '%';
+  }
+
+  menu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-skin]');
+    if (!b) return;
+    S.skin = b.dataset.skin; save(); apply();
+  });
+  menu.addEventListener('input', (e) => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    S[k] = Number(e.target.value); save(); apply();
+  });
+  document.getElementById('skinBgOn').addEventListener('change', (e) => { S.bg = e.target.checked; save(); apply(); });
+  document.getElementById('skinRm').addEventListener('click', () => {
+    try { localStorage.removeItem(IMG); } catch {}
+    S.bg = false; save(); apply(); note('Picture removed.');
+  });
+  document.getElementById('skinReset').addEventListener('click', () => {
+    try { localStorage.removeItem(IMG); } catch {}
+    S = { ...DEF }; save(); apply(); note('Back to the default look.');
+  });
+
+  // A picture from the device: made smaller here (a 12-megapixel photo is
+  // far more than a blurred background needs) so it fits in the browser's
+  // storage and costs nothing to draw.
+  document.getElementById('skinFile').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { note('That file is not a picture.', true); return; }
+    if (file.size > 25 * 1048576) { note('That picture is over 25 MB — pick a smaller one.', true); return; }
+    note('Preparing the picture…');
+    try {
+      const bmp = await createImageBitmap(file);
+      let data = null;
+      for (const [side, q] of [[1600, 0.82], [1280, 0.72], [960, 0.65]]) {
+        const k = Math.min(1, side / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        data = c.toDataURL('image/jpeg', q);
+        if (data.length < 1.6e6) break;
+      }
+      bmp.close?.();
+      localStorage.setItem(IMG, data);
+      S.bg = true; save(); apply();
+      note('Done. Use the sliders to blur or darken it until text reads easily.');
+    } catch (err) {
+      note(/quota/i.test(String(err)) ? 'Your browser is out of room for a picture that size.'
+        : 'That picture could not be opened here. Try a JPEG or PNG.', true);
+    }
+  });
+  paint();
+})();
+</script>
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  const forms = document.querySelectorAll('form.cf-seg');
+  if (!forms.length) return;
+  const m = /(?:^|;\s*)verso_cf=(sfw|all|adult)/.exec(document.cookie);
+  forms.forEach((f) => {
+    const cur = f.dataset.cf || (m && m[1]) || "all";
+    f.querySelectorAll('button[name=mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.value === cur)));
+    f.addEventListener('submit', () => { f.elements.back.value = location.pathname + location.search; });
+  });
+})();
+</script>
+<div class="ndg" id="ndg" role="status" aria-live="polite" hidden>
+  <span class="ndg-ico" id="ndgIco"></span>
+  <div class="ndg-body"><b id="ndgTitle"></b><p id="ndgText"></p><div class="ndg-ios" id="ndgIos"></div>
+    <div class="ndg-acts" id="ndgActs"></div></div>
+  <button type="button" class="ndg-x" id="ndgX" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<template id="ndgIcons">
+  <i data-n="saver"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></i><i data-n="offline"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M19 13a10 10 0 0 0-2.4-1.6M2 9.5a15 15 0 0 1 4-2.4M22 9.5A15 15 0 0 0 10.5 6M12 20h.01"/></svg></i><i data-n="install"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i>
+  <i data-n="signin"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i><i data-n="push"><svg class="ico" viewBox="0 0 24 24"><path d="M18 16H6l1.4-2.2V10a4.6 4.6 0 0 1 9.2 0v3.8z"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></i><i data-n="ok"><svg class="ico" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></i>
+</template>
+<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+(() => {
+  const ON = {"saver":true,"install":true,"signin":true,"push":true};
+  const SIGNED = false;
+  const box = document.getElementById('ndg');
+  if (!box) return;
+  const $ = (id) => document.getElementById(id);
+  const inReader = !!document.getElementById('rd');
+  const L = { get(k, d) { try { return JSON.parse(localStorage.getItem('doro.ndg.' + k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('doro.ndg.' + k, JSON.stringify(v)); } catch {} } };
+  const sess = { get(k) { try { return sessionStorage.getItem('doro.ndg.' + k); } catch { return null; } },
+    set(k) { try { sessionStorage.setItem('doro.ndg.' + k, '1'); } catch {} } };
+  const asleep = (k) => Date.now() < (Number(L.get('sleep.' + k, 0)) || 0);
+  const sleep = (k, days) => L.set('sleep.' + k, Date.now() + days * 864e5);
+
+  // How engaged this browser is, for the invitations.
+  const views = Number(L.get('views', 0)) + 1; L.set('views', views);
+  if (inReader) L.set('chapters', Number(L.get('chapters', 0)) + 1);
+  const chapters = Number(L.get('chapters', 0));
+
+  let current = null, timer = null;
+  function show(n) {
+    if (current && current.urgent && !n.urgent) return false;
+    current = n;
+    clearTimeout(timer);
+    box.classList.remove('done');
+    box.style.setProperty('--nc', n.tone || 'var(--brand)');
+    $('ndgIco').replaceChildren($('ndgIcons').content.querySelector('[data-n="' + n.icon + '"]').firstElementChild.cloneNode(true));
+    $('ndgTitle').textContent = n.title;
+    $('ndgText').textContent = n.text || '';
+    $('ndgIos').className = 'ndg-ios'; $('ndgIos').textContent = '';
+    $('ndgActs').replaceChildren(...(n.actions || []).map(([label, fn, primary]) => {
+      const b = document.createElement(fn.href ? 'a' : 'button');
+      b.className = 'btn ' + (primary ? 'btn-primary' : 'btn-ghost');
+      b.textContent = label;
+      if (fn.href) b.href = fn.href; else { b.type = 'button'; b.addEventListener('click', fn); }
+      return b;
+    }));
+    box.hidden = false;
+    if (n.key && !n.urgent) sess.set('invited');
+    return true;
+  }
+  function hide() { box.hidden = true; current = null; }
+  function done(title, text) {
+    box.classList.add('done');
+    $('ndgIco').replaceChildren($('ndgIcons').content.querySelector('[data-n="ok"]').firstElementChild.cloneNode(true));
+    box.style.setProperty('--nc', 'var(--free)');
+    $('ndgTitle').textContent = title; $('ndgText').textContent = text || '';
+    timer = setTimeout(hide, 4000);
+  }
+  $('ndgX').addEventListener('click', () => {
+    if (current?.key) sleep(current.key, current.sleepDays || 3);
+    hide();
+  });
+
+  // ------------------------------------------------------------ offline
+  const offline = () => show({ urgent: true, icon: 'offline', tone: 'var(--warn)', title: 'You are offline',
+    text: 'Chapters you downloaded still open — read one of those until the connection is back.',
+    actions: [['Open downloads', { href: '/downloads' }, true]] });
+  addEventListener('offline', offline);
+  addEventListener('online', () => { if (current?.icon === 'offline') done('Back online', ''); });
+  if (navigator.onLine === false) offline();
+
+  // ------------------------------------------------------------ data saver
+  // In a chapter the reader runs the data saver (views/reader.js): on
+  // Automatic it switches to the lighter pages by itself on a slow connection,
+  // and this says so — with the way back to full quality. Set to Off by the
+  // reader, a slow connection still gets it offered, as before.
+  const DSV = () => window.doroSaver || null;
+  function saverNotice() {
+    if (!ON.saver || sess.get('saver-auto')) return;
+    sess.set('saver-auto');
+    show({ key: 'saver-auto', urgent: true, sleepDays: 1, icon: 'saver', tone: 'var(--info)',
+      title: 'Slow connection — lighter pages are on',
+      text: 'About a third of the size, so the chapter keeps up. Switch back whenever you like.',
+      actions: [['Full quality', () => { document.dispatchEvent(new CustomEvent('doro:saver', { detail: false })); done('Full quality', 'Pages are loading in full quality now.'); }, true],
+        ['OK', () => hide()]] });
+  }
+  function turnSaverOn() {
+    document.dispatchEvent(new CustomEvent('doro:saver', { detail: true }));
+    if (!DSV()) {
+      // Not in a chapter: remembered for the next one.
+      document.cookie = 'verso_ds=1; Path=/; Max-Age=31536000; SameSite=Lax';
+      try {
+        const k = 'doro.reader.v1', st = JSON.parse(localStorage.getItem(k) || '{}');
+        st.saverMode = 'on'; localStorage.setItem(k, JSON.stringify(st));
+      } catch {}
+    }
+    done('Data saver is on', inReader ? 'Pages are loading in the lighter version now.' : 'Chapters will load the lighter pages.');
+  }
+  function offerSaver(why) {
+    const d = DSV();
+    if (!ON.saver || (d && d.active()) || asleep('saver') || box.hidden === false && current?.key === 'saver') return;
+    show({ key: 'saver', urgent: true, sleepDays: 3, icon: 'saver', tone: 'var(--info)',
+      title: why === 'slow' ? 'Pages loading slowly?' : 'On mobile data?',
+      text: 'Turn on data saver: lighter pages, about a third of the size. You can switch it off any time.',
+      actions: [['Turn on data saver', turnSaverOn, true], ['Not now', () => { sleep('saver', 1); hide(); }]] });
+  }
+  // Slow: on Automatic it simply happens (and is said); otherwise it is offered.
+  function slowSeen(why) {
+    const d = DSV();
+    if (!inReader || !d) return;
+    if (d.mode() === 'auto') { if (d.auto() || d.active()) saverNotice(); }
+    else if (d.mode() === 'off') offerSaver(why);
+  }
+  if (inReader && DSV()?.mode() === 'auto' && DSV()?.active()) setTimeout(saverNotice, 900);
+  document.addEventListener('doro:saver-auto', saverNotice);
+  const conn = navigator.connection;
+  const slowNet = () => !!conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '') || (conn.downlink > 0 && conn.downlink < (conn.effectiveType === '3g' ? 1.2 : 0.8)));
+  if (inReader && slowNet() && DSV()?.mode() === 'off') setTimeout(() => offerSaver(conn.saveData ? 'data' : 'slow'), 1200);
+  // Measured, not guessed: if the first pages of a chapter crawl in.
+  if (inReader && ON.saver) {
+    setTimeout(() => {
+      if (DSV()?.active()) return;
+      const first = [...document.querySelectorAll('#rdStrip img')].slice(0, 3);
+      const stuck = first.filter((im) => !im.complete).length;
+      const res = performance.getEntriesByType('resource').filter((r) => r.name.includes('/pg/') && r.duration > 0);
+      const bytes = res.reduce((a, r) => a + (r.transferSize || r.encodedBodySize || 0), 0);
+      const secs = res.reduce((a, r) => a + r.duration, 0) / 1000;
+      const kbps = secs > 0 && bytes > 0 ? bytes / 1024 / secs : null;
+      if (stuck >= 2 || (kbps !== null && kbps < 90 && res.length >= 2)) slowSeen('slow');
+    }, 7000);
+  }
+
+  // ------------------------------------------------------------ invitations
+  // In a chapter they wait for its end; elsewhere for a short while on the page.
+  const invitations = [];
+  function whenReady(fn) {
+    if (inReader) {
+      const end = document.getElementById('rdEnd');
+      if (!end || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } });
+      io.observe(end);
+    } else setTimeout(fn, 12000);
+  }
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+
+  // The app.
+  invitations.push(() => {
+    if (!ON.install || standalone || asleep('install') || views < 3) return null;
+    if (!window.__doroInstall && !ios) return null;
+    return { key: 'install', sleepDays: 14, icon: 'install', tone: 'var(--free)', title: 'Get the Doro Toons app',
+      text: 'Opens full screen from your home screen, keeps downloaded chapters, and tells you about new ones.',
+      actions: [['Install', async () => {
+        if (window.__doroInstall) {
+          const e = window.__doroInstall; window.__doroInstall = null;
+          e.prompt(); const r = await e.userChoice.catch(() => null);
+          if (r?.outcome === 'accepted') done('Installing…', 'Find Doro Toons on your home screen.'); else hide();
+        } else {
+          const tip = $('ndgIos');
+          tip.textContent = 'In Safari, tap the Share button (the square with an arrow), then “Add to Home Screen”.';
+          tip.classList.add('on');
+        }
+      }, true], ['Not now', () => { sleep('install', 7); hide(); }]] };
+  });
+
+  // An account.
+  invitations.push(() => {
+    if (SIGNED || !ON.signin || asleep('signin') || (chapters < 2 && views < 5)) return null;
+    const here = location.pathname + location.search;
+    return { key: 'signin', sleepDays: 3, icon: 'signin', tone: 'var(--brand)', title: 'Keep your place — make a free account',
+      text: 'Your progress follows you to every device, and you can download chapters, comment and react.',
+      actions: [['Create account', { href: '/register' }, true], ['Sign in', { href: '/login?next=' + encodeURIComponent(here) }]] };
+  });
+
+  // Phone notifications.
+  invitations.push(() => {
+    if (!SIGNED || !ON.push || asleep('push') || chapters < 2) return null;
+    if (!('Notification' in window) || !('PushManager' in window) || Notification.permission !== 'default') return null;
+    if (ios && !standalone) return null;
+    return { key: 'push', sleepDays: 14, icon: 'push', tone: 'var(--xp)', title: 'Hear about new chapters first',
+      text: 'A notification on this device when a series in your library gets a chapter or goes free.',
+      actions: [['Turn on', async () => {
+        try {
+          if (await Notification.requestPermission() !== 'granted') { hide(); return; }
+          const reg = await navigator.serviceWorker.ready;
+          const key = await (await fetch('/push/key')).text();
+          const p = '='.repeat((4 - key.length % 4) % 4);
+          const raw = atob((key + p).replace(/-/g, '+').replace(/_/g, '/'));
+          const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from([...raw].map((c) => c.charCodeAt(0))) });
+          const res = await fetch('/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub.toJSON()) });
+          if (!res.ok) throw new Error();
+          done('Notifications are on', 'Change it any time in Settings → Notifications.');
+        } catch { hide(); }
+      }, true], ['Not now', () => { sleep('push', 7); hide(); }]] };
+  });
+
+  if (!sess.get('invited')) {
+    whenReady(() => {
+      if (current || sess.get('invited')) return;
+      for (const make of invitations) { const n = make(); if (n) { show(n); break; } }
+    });
+  }
+})();
+</script>
+
+
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="0c275f123b03d307b89dc15bb011d8b2" data-cf-beacon='{"version":"2024.11.0","token":"9331303eee4b4dc69da2f5ac1bd80de1","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

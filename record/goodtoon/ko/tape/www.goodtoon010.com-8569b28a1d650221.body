@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f7" id="gt-theme-color">
+<script>(function(){try{
+var de=document.documentElement,K='gt-theme';
+var t=localStorage.getItem(K);
+if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+de.setAttribute('data-theme',t);de.style.colorScheme=t;
+window.gtTheme={
+  get:function(){return de.getAttribute('data-theme')||'light';},
+  sync:function(){var dk=(window.gtTheme.get()==='dark');
+    var b=document.querySelectorAll('[data-gt-theme]'),i;
+    for(i=0;i<b.length;i++){b[i].hidden=false;}
+    var ic=document.querySelectorAll('.gt-tm-icon');for(i=0;i<ic.length;i++){ic[i].textContent=dk?'☀️':'🌙';}
+    var lb=document.querySelectorAll('.gt-tm-label');for(i=0;i<lb.length;i++){lb[i].textContent=dk?'주간 모드':'야간 모드';}
+    var bt=document.querySelectorAll('.gt-theme-btn');for(i=0;i<bt.length;i++){bt[i].setAttribute('title',dk?'주간 모드':'야간 모드');}
+    var mc=document.getElementById('gt-theme-color');if(mc){mc.setAttribute('content',dk?'#0a0a0a':'#f4f5f7');}
+  },
+  set:function(v){if(v!=='dark'){v='light';}if(v===window.gtTheme.get()){return;}
+    de.classList.add('gt-theme-anim');
+    de.setAttribute('data-theme',v);de.style.colorScheme=v;
+    try{localStorage.setItem(K,v);}catch(e){}
+    window.gtTheme.sync();
+    setTimeout(function(){de.classList.remove('gt-theme-anim');},260);
+  },
+  toggle:function(){window.gtTheme.set(window.gtTheme.get()==='dark'?'light':'dark');}
+};
+}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    window.gtTheme.sync();
+    document.addEventListener('click',function(ev){
+      var el=ev.target;
+      while(el&&el.nodeType===1){
+        if(el.hasAttribute&&el.hasAttribute('data-gt-theme')){ev.preventDefault();window.gtTheme.toggle();return;}
+        el=el.parentNode;
+      }
+    },false);
+  }catch(e){}
+});
+})();</script>
+<link rel="stylesheet" id="gt-theme-css" href="https://www.goodtoon014.com/wp-content/plugins/gt-members/assets/gt-theme.css?v=1792211628" media="all">
+<title>GoodToon | 무료 웹툰</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8RLRDRKSM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z8RLRDRKSM');
+</script>
+        <link rel="icon" href="/favicon.ico?v=4">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ====== GoodToon CSS ====== */
+:root {
+  --bg: #f4f5f7;
+  --surface: #fff;
+  --text: #1f232b;
+  --t2: #8b93a3;
+  --accent: #e63946;
+  --border: #e5e7eb;
+  --radius: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ====== 상단 내비게이션 ====== */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top:0; z-index:100;
+}
+.h-inner {
+  max-width: 1200px; margin:0 auto; padding:0 16px;
+  height: 72px; display:flex; align-items:center; gap:6px;
+}
+.logo {
+  font-size: 18px; font-weight:700; color:var(--accent);
+  text-decoration: none; white-space:nowrap;
+}
+.search {
+  flex:1; display:flex; max-width:320px;
+  height:36px; border:1px solid var(--border); border-radius:8px;
+  overflow:hidden;
+}
+.search input {
+  flex:1; border:none; padding:0 12px; font-size:13px;
+  outline:none; background:transparent;
+}
+.search button {
+  border:none; background:var(--accent); color:#fff;
+  padding:0 16px; cursor:pointer; font-size:14px;
+}
+.nav-links {
+  display:flex; align-items:center; gap:6px;
+  margin:0;
+}
+.nav-btn {
+  font-size:16px; font-weight:500; color:var(--text,#000);
+  text-decoration:none; padding:6px 12px;
+  border-radius:8px; transition:all .15s;
+  display:inline-flex; align-items:center; gap:4px;
+  white-space:nowrap;
+}
+.nav-btn:hover { color:var(--text); background:var(--hover,#f0f0f0); }
+.nav-btn .emoji { width:14px; height:14px; vertical-align:middle; }
+.telegram-icon { padding:4px 6px; }
+.telegram-icon svg { display:block; width:29px; height:29px; }
+.header-right-group {
+  display:flex; align-items:center; gap:8px;
+  margin-left:auto;
+}
+.chapter-menu-wrapper { position:relative; }
+.chapter-menu-btn {
+  border:none; background:none; font-size:20px;
+  cursor:pointer; padding:4px 8px; border-radius:6px;
+  color:var(--t2); line-height:1;
+}
+.chapter-menu-btn:hover { background:var(--hover,#f0f0f0); color:var(--text); }
+.chapter-menu-dropdown {
+  position:absolute; top:100%; left:0; right:auto; z-index:200;
+  background:var(--surface,#fff); border:1px solid var(--border);
+  border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.08);
+  display:none; min-width:200px; max-height:400px;
+  overflow-y:auto;
+  
+}
+.chapter-menu-dropdown.open, .chapter-menu-dropdown.show { display:block; }.chapter-menu-dropdown a{display:block;padding:12px 16px;font-size:13px;color:var(--text,#333);text-decoration:none;border-bottom:1px solid var(--border,#f0f0f0)}.chapter-menu-dropdown a:hover{background:var(--hover,#f5f5f5)}.chapter-menu-dropdown a.current{color:#e63946;font-weight:600}.chapter-menu-dropdown .menu-header{padding:10px 14px;font-size:12px;font-weight:600;color:#999;border-bottom:1px solid var(--border,#eee)}
+
+/* ====== Hamburger Menu (Mobile Only) ====== */
+.hamburger-btn {
+  display: none;
+  border: 1px solid var(--border,#e5e7eb);
+  background: var(--surface,#fff);
+  border-radius: 7px;
+  width: 30px; height: 30px;
+  font-size: 22px; cursor: pointer;
+  padding: 0; line-height: 28px; text-align: center; color: var(--text,#333);
+  flex-shrink: 0;
+}
+.hamburger-overlay {
+  display: none;
+  position: fixed; top:0; left:0; right:0; bottom:0;
+  z-index: 1999; background: rgba(0,0,0,.4);
+}
+.hamburger-overlay.open { display: block; }
+.hamburger-dropdown {
+  display: none;
+  position: fixed; top: 0; left: 0;
+  width: 260px; height: 100%;
+  z-index: 2000;
+  background: var(--surface,#fff);
+  box-shadow: 4px 0 20px rgba(0,0,0,.1);
+  overflow-y: auto;
+}
+.hamburger-dropdown.open { display: block; }
+.hamburger-nav { padding: 12px 0; }
+.hamburger-item {
+  display: block;
+  padding: 14px 20px;
+  font-size: 15px; font-weight: 500;
+  color: var(--text,#333);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border,#f0f0f0);
+}
+.hamburger-item:hover { background: var(--hover,#f4f5f7); }
+
+/* ====== 브레드크럼 + 로딩 모드 ====== */
+.breadcrumb {
+  max-width:1200px; margin:16px auto 0; padding:0 16px;
+  font-size:12px; color:var(--t2);
+}
+.breadcrumb a { color:var(--t2); text-decoration:none; }
+.breadcrumb a:hover { color:var(--text); }
+
+.view-toggle {
+  max-width:1200px; margin:12px auto 0; padding:0 16px;
+  display:flex; gap:8px;
+}
+.view-toggle button {
+  font-size:12px; padding:0 12px; border-radius:6px;
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--t2); cursor:pointer;
+}
+.view-toggle button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+/* ====== 필터 영역 ====== */
+.filter {
+  max-width:1200px; margin:16px auto 0; padding:12px 0;
+  background:var(--surface); border-radius:16px;
+}
+.filter-row { padding: 6px 16px;
+  display:flex; align-items:flex-start; gap:14px;
+  margin-bottom:12px;
+}
+.filter-row:last-child { margin-bottom:0; }
+.filter-row .label {
+  padding:6px 0;
+  font-size:13px; color:var(--text); font-weight:500;
+  width:60px;flex-shrink:0; white-space:nowrap;
+}
+.chips {
+  display:flex; flex-wrap:wrap; gap:6px;
+}
+.chip {
+  font-size:14px; padding:0 13px; height:30px; line-height:28px;
+  border-radius:999px; border:1px solid var(--border);
+  background:var(--field,#f1f2f5); color:var(--text);
+  cursor:pointer; transition:all .15s; white-space:nowrap;
+  text-decoration:none; display:inline-block;
+}
+.chip:hover { background:var(--chip,#e6e8ec); }
+.chip.active, .chip.on {
+  background:var(--accent); color:#fff; border-color:var(--accent);
+}
+.chip.active::before, .chip.on::before { content:"✓ "; }
+.chip.reset {
+  background:transparent; border-color:transparent;
+  color:var(--accent); font-size:12px;
+}
+.chip.chip--hot,
+.chip.chip--hot:hover,
+.chip.chip--hot:active,
+.chip.chip--hot:focus {
+  border-color:#6a1b9a;
+  background: linear-gradient(90deg, #6a1b9a, #ce93d8, #6a1b9a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  animation: hotFlow 2s linear infinite, hotBounce 1s ease-in-out infinite;
+}
+@keyframes hotFlow {
+  to { background-position: 200% center; }
+}
+@keyframes hotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ====== 플랫폼 (filter-row 내) ====== */
+.plat-chip {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:8px;
+  background:var(--field,#f1f2f5); border:1px solid var(--border);
+  transition:all .15s; padding:0; cursor:pointer;
+}
+.plat-chip:hover { background:var(--chip,#e6e8ec); }
+.plat-chip.active { border-color:var(--accent); background:rgba(230,57,70,.08); }
+.plat-chip img { width:22px; height:22px; border-radius:3px; }
+
+/* ====== 카드 그리드 ====== */
+.card-grid {
+  max-width:1200px; margin:16px auto; padding:0 16px;
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:12px;
+}
+.card {
+  background:var(--surface); border-radius:16px;
+  overflow:hidden; text-decoration:none; color:var(--text);
+  transition:transform .15s, box-shadow .15s;
+  display:block;
+}
+.card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.08); }
+.card .thumb {
+  position:relative; width:100%; aspect-ratio:3/4;
+  overflow:hidden; background:var(--chip,#e5e7eb);
+}
+.card .thumb img {
+  width:100%; height:100%; object-fit:cover;
+  display:block; background:var(--chip,#e8eaed);
+}
+.card .thumb .platform-icon {
+  position:absolute; top:4px; right:4px; width:23px; height:23px;
+  border-radius:3px; z-index:1;
+}
+.card .thumb .fav-badge {
+  position:absolute; top:31px; right:4px;
+  width:23px; height:23px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; line-height:1;
+  border-radius:4px; z-index:1;
+  background:#fff; border:1px solid #ccc; color:#bbb;
+}
+.card .thumb .fav-badge.fav-on {
+  background:#e63946; border-color:#e63946; color:#fff;
+}
+.card .thumb .up-badge {
+  position:absolute; top:4px; left:4px;
+  width:23px; height:23px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700;
+  border-radius:4px;
+  background:var(--accent); color:#fff;
+  z-index:2;
+}
+.wp-manga-chapter .up-badge-inline {
+  display:inline-block; margin-right:4px; padding:0 4px;
+  font-size:9px; font-weight:700; line-height:16px;
+  border-radius:3px; background:var(--accent); color:#fff; vertical-align:2px;
+}
+.card .info { padding:8px 10px 10px; }
+/*
+.card.recommended .info { background:#e63946; }
+.card.recommended .info .subject,
+.card.recommended .info .genre,
+.card.recommended .info .ep { color:#fff; }
+*/
+.card .subject {
+  font-size:13px; font-weight:500; color:var(--text);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.card .genre {
+  font-size:11.5px; color:var(--t2);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  margin-top:2px;
+}
+.card .ep {
+  font-size:11.5px; color:var(--text); margin-top:2px;
+}
+.card .ep .ep-no { font-weight:500; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.card .ep .ep-date { font-size:11px; color:var(--t2); margin-left:6px; }
+.ep-date-ov {
+  position:absolute; bottom:4px; right:4px; z-index:2;
+  background:rgba(0,0,0,.55); color:#fff;
+  font-size:11px; font-weight:500; padding:2px 6px;
+  border-radius:4px; line-height:1.3;
+  backdrop-filter:blur(2px);
+}
+.adult-badge {
+  position:absolute; bottom:4px; left:4px; z-index:2;
+  width:23px; height:23px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700;
+  border-radius:4px;
+  background:#e63946; color:#fff;
+}
+.card .ep .ep-date { color:var(--t2); margin-left:4px; }
+
+/* ====== 페이지네이션 ====== */
+.pagination {
+  max-width:1200px; margin:0 auto 32px; padding:0 16px;
+  display:flex; justify-content:center; gap:4px;
+}
+.pagination a, .pagination span {
+  font-size:13px; padding:6px 12px; border-radius:6px;
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--text); text-decoration:none;
+  transition:all .15s; min-width:36px; text-align:center;
+}
+.pagination a:hover { border-color:var(--accent); color:var(--accent); }
+.pagination .current {
+  background:var(--accent); color:#fff; border-color:var(--accent);
+}
+
+/* ====== Footer ====== */
+footer {
+  text-align:center; padding:24px;
+  font-size:12px; color:var(--t2);
+}
+footer a { color:var(--t2); text-decoration:none; }
+
+/* ====== 반응형 ====== */
+@media (max-width:900px) {
+  .card-grid { grid-template-columns:repeat(4,1fr); }
+}
+@media (max-width: 768px) {
+  /* Hamburger visible, nav-links hidden */
+  .hamburger-btn{display:block!important}
+  .nav-links{display:none!important}
+
+  /* Header compact */
+  .h-inner{height:48px!important;padding:0 8px!important;gap:4px!important}
+  .logo{font-size:16px!important}
+  .search{max-width:180px!important;height:30px!important;overflow:visible!important;flex-shrink:0!important}
+  .search input{font-size:12px!important;padding:0 8px!important}
+  .search{display:flex!important;max-width:200px!important;height:30px!important;border:1px solid var(--border,#e5e7eb)!important;border-radius:8px!important;overflow:hidden!important}.search input{flex:1!important;border:none!important;padding:0 8px!important;font-size:12px!important;outline:none!important;background:var(--hover,#f4f5f7)!important;min-width:0!important}.search button{width:34px!important;height:30px!important;padding:0!important;background:#e63946!important;border:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;cursor:pointer!important}
+  .nav-btn{font-size:11px!important;padding:3px 5px!important}
+  .nav-btn .emoji{width:12px!important;height:12px!important}
+  .nav-links{gap:2px!important}
+  .telegram-icon svg{width:28px!important;height:28px!important}
+  .header-right-group{gap:4px!important}
+
+  /* Filter: chip horizontal scroll */
+  .filter{padding:6px 0!important;margin:6px auto 0!important;border-radius:0!important;background:transparent!important}
+  .filter-row{padding:4px 8px!important;gap:5px!important;margin-bottom:5px!important}
+  .filter-row .label{font-size:11px!important;width:36px!important;min-width:36px!important;padding:2px 0!important}
+  .chips{flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+  .chips::-webkit-scrollbar{display:none!important}
+  .chip{font-size:11px!important;padding:0 10px!important;height:26px!important;line-height:24px!important}
+  .chip.active::before,.chip.on::before{content:unset!important}
+  .chip.reset{font-size:10px!important}
+
+  /* Platform chips: circular on mobile */
+  .plat-chip{width:28px!important;height:28px!important;border-radius:50%!important;background:var(--hover,#f0f0f0)!important}
+  .plat-chip img{width:18px!important;height:18px!important;border-radius:50%!important}
+  .plat-chip.active{border-color:var(--accent)!important;background:var(--surface,#fff)!important}
+
+  /* Card Grid: 3 columns compact */
+  .card-grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important;padding:0 6px!important;margin:6px auto!important}
+  .card{border-radius:8px!important}
+  .card .thumb{aspect-ratio:3/4!important}
+  .card .thumb .platform-icon{width:16px!important;height:16px!important;top:3px!important;right:3px!important}
+  .card .thumb .fav-badge{width:16px!important;height:16px!important;top:22px!important;right:3px!important;font-size:10px!important;border-radius:3px!important}
+  .card .thumb .up-badge{width:20px!important;height:20px!important;font-size:10px!important;top:3px!important;left:3px!important}
+  .card .info{padding:5px 6px 6px!important}
+  .card .subject{font-size:11px!important;overflow:hidden!important;text-overflow:ellipsis!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important}
+  .card .genre{font-size:10px!important}
+  .card .ep{font-size:10px!important}
+  .card .ep .ep-date{font-size:10px!important;margin-left:3px!important}
+
+  /* Date overlay */
+  .ep-date-ov{font-size:9px!important;padding:1px 4px!important}
+  .adult-badge{width:18px!important;height:18px!important;font-size:9px!important;bottom:3px!important;left:3px!important}
+
+  /* Pagination */
+  .pagination{gap:3px!important;padding:6px!important}
+  .pagination a,.pagination span{font-size:11px!important;padding:4px 8px!important;min-width:28px!important}
+
+  /* Result bar */
+}
+
+@media (max-width: 480px) {
+  .card-grid{grid-template-columns:repeat(3,1fr)!important;gap:4px!important;padding:0 4px!important}
+  .card .info{padding:3px 4px 4px!important}
+  .card .subject{font-size:10px!important}
+  .filter-row .label{width:28px!important;min-width:28px!important}
+  .chip{font-size:10px!important;padding:0 8px!important;height:24px!important;line-height:22px!important}
+  .h-inner{height:44px!important}
+  .search{max-width:170px!important;height:28px!important}.search input{font-size:11px!important}.search button{width:30px!important;height:28px!important}
+  .nav-btn{font-size:10px!important;padding:2px 4px!important}
+}
+}
+
+</style>
+<link rel="stylesheet" id="gtm-css" href="https://www.goodtoon014.com/wp-content/plugins/gt-members/assets/gt.css?v=1791373438" media="all">
+<script id="gtm-js" src="https://www.goodtoon014.com/wp-content/plugins/gt-members/assets/gt.js?v=1794976603" defer></script>
+<script>window.GTM={"rest":"https:\/\/www.goodtoon014.com\/wp-json\/gt\/v1","nonce":"719d388897","loggedIn":false,"favorites":0,"mailMode":"log","emailFlow":"off","urls":{"signin":"https:\/\/www.goodtoon014.com\/signin\/","signup":"https:\/\/www.goodtoon014.com\/signup\/","me":"https:\/\/www.goodtoon014.com\/me\/","favorites":"https:\/\/www.goodtoon014.com\/me\/favorites\/"}};</script><script>window.koko_analytics = {"url":"https:\/\/www.goodtoon014.com\/koko-analytics-collect.php","site_url":"https:\/\/www.goodtoon014.com","post_id":61511,"path":"\/recommend\/","method":"cookie","use_cookie":true};</script>
+</head>
+<body>
+
+
+<!-- ====== 내비게이션 ====== -->
+<header>
+<div class="h-inner">
+    <button class="hamburger-btn" onclick="document.getElementById('hb-overlay').classList.toggle('open');document.getElementById('hb-dropdown').classList.toggle('open')" title="메뉴">☰</button>
+    <a href="/" class="logo"><img src="/wp-content/themes/madara/images/logo.png" alt="ManhwaFun" style="width:88px;height:45px"></a>
+    <nav class="nav-links">
+      <a href="/" class="nav-btn">웹툰</a>
+      <a href="/ongoing/" class="nav-btn">연재</a>
+      <a href="/end/" class="nav-btn">완결</a>
+      <a href="/board/" class="nav-btn"><img draggable="false" role="img" class="emoji" alt="💬" src="https://s.w.org/images/core/emoji/17.0.2/svg/1f4ac.svg">자유게시판</a>
+      <a href="/notice/" class="nav-btn"><img draggable="false" role="img" class="emoji" alt="📢" src="https://s.w.org/images/core/emoji/17.0.2/svg/1f4e2.svg">공지사항</a>
+
+      <a href="https://t.me/goodtoon_001" target="_blank" class="nav-btn telegram-icon" title="Telegram"><svg width="29" height="29" viewBox="0 0 24 24" fill="#0088cc"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg><span>광고문의</span></a>
+      <a href="https://t.me/goodtoonurl" target="_blank" class="nav-btn telegram-icon" title="최신 주소"><svg width="29" height="29" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#e63946"/><g transform="translate(4.2 3) scale(0.65)"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#fff"/></g></svg><span>최신 주소</span></a>
+                  <a href="https://www.goodtoon014.com/signin/" class="nav-btn gtm-nav-entry">로그인</a>
+              </nav>
+    <div class="header-right-group">
+            <button type="button" class="hide-toggle" id="tk2HBL" aria-pressed="false" aria-label="BL 작품 가리기" title="BL 작품 가리기"><span class="sw-track"><span class="sw-text">BL</span><span class="sw-thumb"></span></span></button>
+      <button type="button" class="hide-toggle" id="tk2H19" aria-pressed="false" aria-label="19 작품 가리기" title="19 작품 가리기"><span class="sw-track"><span class="sw-text">19</span><span class="sw-thumb"></span></span></button>
+<style>.hide-toggle{display:inline-flex;align-items:center;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0}.hide-toggle .sw-track{width:44px;height:20px;border-radius:999px;background:#9C9A9A;position:relative;transition:background .2s;flex-shrink:0;display:flex;align-items:center;justify-content:center}.hide-toggle .sw-text{font-size:11px;font-weight:600;color:#fff;line-height:1;position:relative;z-index:1}.hide-toggle .sw-thumb{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.5);position:absolute;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.3);z-index:2}.hide-toggle[aria-pressed="true"] .sw-track,[data-theme="dark"] .hide-toggle[aria-pressed="true"] .sw-track{background:var(--accent)}.hide-toggle[aria-pressed="true"] .sw-thumb{transform:translateX(24px)}[data-theme="dark"] .hide-toggle .sw-track{background:#2B2A2A}</style>
+<script>document.addEventListener("DOMContentLoaded",function(){var UID=0,s={bl:false,adult:false};function rc(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?m[1]:""}function wc(n,v){document.cookie=n+"="+v+"; path=/; max-age=31536000"}function up(){var b1=document.getElementById("tk2HBL"),b2=document.getElementById("tk2H19");if(b1)b1.setAttribute("aria-pressed",s.bl?"true":"false");if(b2)b2.setAttribute("aria-pressed",s.adult?"true":"false")}function sv(){if(UID>0){try{fetch("/gt-hide-save.php",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({bl:s.bl?"1":"0",adult:s.adult?"1":"0"}),credentials:"same-origin",keepalive:true}).catch(function(){})}catch(e){}}}function rf(){var u=location.pathname+(location.search||"")+(location.search?"&":"?")+"_v="+Date.now();fetch(u).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html"),ng=d.querySelector(".card-grid"),cg=document.querySelector(".card-grid");if(ng&&cg)cg.innerHTML=ng.innerHTML;var np=d.querySelector(".pagination"),cp=document.querySelector(".pagination");if(np&&cp)cp.innerHTML=np.innerHTML})}function bind(){var b1=document.getElementById("tk2HBL"),b2=document.getElementById("tk2H19");if(b1)b1.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();s.bl=!s.bl;wc("gt_hide_bl",s.bl?"1":"0");sv();up();rf()});if(b2)b2.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();s.adult=!s.adult;wc("gt_hide_adult",s.adult?"1":"0");sv();up();rf()})}s.bl=rc("gt_hide_bl")==="1";s.adult=rc("gt_hide_adult")==="1";var hc=rc("gt_hide_bl")!==""||rc("gt_hide_adult")!=="";up();if(UID>0&&!hc){fetch("/gt-hide-get.php").then(function(r){return r.ok?r.json():null}).then(function(d){if(d){s={bl:!!d.bl,adult:!!d.adult};wc("gt_hide_bl",s.bl?"1":"0");wc("gt_hide_adult",s.adult?"1":"0");up()}bind()}).catch(function(){bind()})}else{bind()}});</script>
+            <button type="button" class="gt-theme-btn" data-gt-theme aria-label="야간 모드 전환" title="야간 모드" hidden><svg class="gt-i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="gt-i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+      <!-- chapter menu removed from homepage -->
+      <form class="search" method="get" action="/" id="gt-search">
+      <button type="button" id="gt-search-btn" aria-label="검색"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </form>
+      
+    </div>
+  </div>
+</header>
+<div class="gt-search-modal" id="gt-search-modal" hidden>
+        <div class="gt-search-modal-card">
+          <form method="get" action="/" id="gt-search-form">
+            <div class="gt-search-field">
+              <input type="text" name="q" placeholder="작품, 작가 검색" minlength="2" maxlength="100">
+              <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            </div>
+            <div class="gt-search-actions"><button type="button" id="gt-search-close">닫기</button></div>
+          </form>
+          <div class="search-hist" hidden>
+            <div class="search-hist-head"><span>최근 검색</span><button type="button" id="gt-hist-clear">전체 삭제</button></div>
+            <ul id="gt-hist-list"></ul>
+          </div>
+          <div class="search-hot" hidden></div>
+        </div>
+      </div>
+<style>
+.search{position:relative;overflow:visible;width:auto;flex:none!important;max-width:none!important;height:auto!important;border:none!important;border-radius:0!important}
+.search input{display:none!important}
+.search button{border:none;background:var(--accent);color:#fff;border-radius:8px;padding:6px 8px;cursor:pointer}
+.gt-search-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:0 16px}
+.gt-search-modal[hidden]{display:none}
+.gt-search-modal-card{width:100%;max-width:640px;background:var(--surface,#fff);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;transform:translateY(-8vh)}
+.gt-search-field{display:flex;align-items:center;gap:8px;padding:16px;border-bottom:1px solid var(--border)}
+.gt-search-field input{flex:1;height:44px;border:1px solid var(--border);border-radius:999px;padding:0 16px;font-size:14px;outline:none;background:var(--field,#fafafa);color:var(--text,#333)}
+.gt-search-field button[type=submit]{width:44px;height:44px;border-radius:999px;background:#e63946;color:#fff;border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.gt-search-actions{padding:0 16px 12px;text-align:right}
+#gt-search-close{background:none;border:none;color:var(--muted,#888);font-size:13px;cursor:pointer;padding:4px 8px}
+.gt-search-modal-card .search-hist{padding:0 16px 16px}
+body.modal-open{overflow:hidden}
+.search-hot{padding:0 16px 16px}
+.search-hot-head{font-size:12px;color:var(--muted,#888);margin-bottom:6px}
+.search-hot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.search-hot li a{display:inline-block;background:var(--hover,#f4f5f7);border-radius:999px;padding:4px 12px;font-size:12px;color:inherit;text-decoration:none}
+.search-hist{margin-top:8px;border-top:1px solid var(--border);padding-top:8px}
+.search-hist-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--muted,#888)}
+.search-hist-head button{background:none;border:none;color:var(--muted,#888);font-size:11px;cursor:pointer}
+#gt-hist-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#gt-hist-list li{display:flex;align-items:center;background:var(--hover,#f4f5f7);border-radius:999px;padding:2px 4px 2px 12px;font-size:12px}
+#gt-hist-list li a{color:inherit;text-decoration:none}
+#gt-hist-list li button{background:none;border:none;cursor:pointer;color:var(--muted,#888);font-size:12px;margin-left:2px;padding:0 2px}
+</style>
+
+<a href="/notice/%ec%9c%a0%ec%a0%80%eb%8b%98%eb%93%a4-%ec%95%88%eb%85%95%ed%95%98%ec%84%b8%ec%9a%94-%ea%b5%bf%ed%88%b0%ec%9e%85%eb%8b%88%eb%8b%a4/" class="gt-ann-link"><div style="max-width:1200px;margin:0 auto;height:35px;display:flex;align-items:center;overflow:hidden;padding:0 16px;font-size:13px;color:#1e8a34">
+  <span class="gt-ann-t" style="white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:center">✨유저님들 안녕하세요 굿툰입니다: 더욱더 안정적이며 빠른 방문을 위하며 최신공지를 더 편하게 확인을 위하여 저희 텔레그램채널 t.me/goodtoonurl 구독 해주시면 감사하겠습니다 항상 응원해주셔서 감사합니다</span>
+</div></a>
+<style>
+.gt-ann-link{display:block;cursor:pointer;text-decoration:none}
+.gt-ann-link:hover .gt-ann-t{animation-play-state:paused}
+.gt-ann-t{display:inline-block!important;width:auto!important;overflow:visible!important;text-overflow:clip!important;padding-left:100%;animation:gtann-mq 32s linear infinite}
+  @keyframes gtann-mq{to{transform:translateX(-100%)}}
+</style>
+
+
+<!-- Mobile Hamburger Menu -->
+<div id="hb-overlay" class="hamburger-overlay" onclick="document.getElementById('hb-dropdown').classList.remove('open');this.classList.remove('open')"></div>
+<div id="hb-dropdown" class="hamburger-dropdown">
+  <nav class="hamburger-nav">
+    <a href="/" class="hamburger-item">웹툰</a>
+    <a href="/ongoing/" class="hamburger-item">연재</a>
+    <a href="/end/" class="hamburger-item">완결</a>
+    <a href="/board/" class="hamburger-item">💬 자유게시판</a>
+    <a href="/notice/" class="hamburger-item">📢 공지사항</a>
+    <a href="#" class="hamburger-item gt-theme-menu" data-gt-theme hidden><span class="gt-tm-icon">🌙</span> <span class="gt-tm-label">야간 모드</span></a>
+        <a href="https://www.goodtoon014.com/signin/" class="hamburger-item">로그인</a>
+    <a href="https://www.goodtoon014.com/signup/" class="hamburger-item">회원가입</a>
+        <a href="https://t.me/goodtoon_001" target="_blank" class="hamburger-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0088cc" style="vertical-align:middle;margin-right:6px"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg> Telegram</a>
+    <a href="https://t.me/goodtoonurl" target="_blank" class="hamburger-item"><svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:6px"><circle cx="12" cy="12" r="12" fill="#e63946"/><g transform="translate(4.2 3) scale(0.65)"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#fff"/></g></svg> 최신 주소</a>
+  </nav>
+</div>
+
+<!-- ===== 모바일 스크롤 내리면 내비게이션 숨김, 올리면 표시 ===== -->
+<style>
+@media (max-width: 768px) {
+  header { transition: transform .3s ease; }
+  header.header-hide { transform: translateY(-100%); }
+}
+</style>
+<script>
+(function(){
+  var lastY = 0, ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      if (window.innerWidth > 768) return;
+      var h = document.querySelector('header');
+      if (!h) return;
+      var y = window.scrollY;
+      if (y > lastY && y > 80) h.classList.add('header-hide');
+      else if (y < lastY) h.classList.remove('header-hide');
+      lastY = y;
+    });
+  }, {passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var b = document.getElementById('gt-search-btn');
+  var modal = document.getElementById('gt-search-modal');
+  var form = document.getElementById('gt-search-form');
+  var inp = form ? form.querySelector('input[name="q"]') : null;
+  var closeBtn = document.getElementById('gt-search-close');
+  var uid = 0;
+  var HIST_KEY = 'gt.search.history';
+  function histRead(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY)||'[]'); }catch(e){ return []; } }
+  function histWrite(a){ try{ if(a.length){ localStorage.setItem(HIST_KEY, JSON.stringify(a)); } else { localStorage.removeItem(HIST_KEY); } }catch(e){} }
+  function histUniq(a){ var s={}, out=[]; a.forEach(function(x){ var k=String(x).toLowerCase(); if(x && !s[k]){ s[k]=1; out.push(x); } }); return out.slice(0,10); }
+  function histAdd(w){ histWrite(histUniq([w].concat(histRead()))); }
+  function histDelLocal(w){ histWrite(histRead().filter(function(x){ return String(x).toLowerCase()!==String(w).toLowerCase(); })); }
+  function renderWords(words){
+    var list = document.getElementById('gt-hist-list');
+    var box = document.querySelector('.search-hist');
+    if(!list || !box) return;
+    box.hidden = (words.length === 0);
+    list.innerHTML = '';
+    words.forEach(function(w){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '/?q=' + encodeURIComponent(w);
+      a.textContent = w;
+      a.addEventListener('click', function(){ histAdd(w); });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label', w + ' 삭제');
+      del.addEventListener('click', function(e){ e.stopPropagation(); delHist(w); });
+      li.appendChild(a); li.appendChild(del); list.appendChild(li);
+    });
+  }
+  function loadHist(){
+    if (uid > 0) {
+      fetch('/search-history-get.php').then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(words){ renderWords(words || []); })
+        .catch(function(){ renderWords([]); });
+    } else {
+      renderWords(histRead());
+    }
+  }
+  function delHist(w){
+    if (uid > 0) {
+      if (navigator.sendBeacon) { try { navigator.sendBeacon('/search-history-del.php', new URLSearchParams({keyword: w})); } catch(e){} }
+      loadHist();
+    } else {
+      histDelLocal(w);
+      renderWords(histRead());
+    }
+  }
+  function clearHist(){
+    if (uid > 0) {
+      if (navigator.sendBeacon) { try { navigator.sendBeacon('/search-history-del.php'); } catch(e){} }
+      loadHist();
+    } else {
+      histWrite([]);
+      renderWords([]);
+    }
+  }
+  function openModal(){
+    if (!modal) return;
+    modal.hidden = false;
+    loadHist();
+    hotLoad();
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ if (inp) inp.focus(); }, 60);
+  }
+  function closeModal(){
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  var hotBox = document.querySelector('.search-hot');
+  function hotLoad(){
+    if(!hotBox || hotBox.dataset.loaded) return;
+    hotBox.dataset.loaded = '1';
+    fetch('/popular-searches.php').then(function(r){ if(!r.ok) return null; return r.text(); })
+      .then(function(t){ if(t){ hotBox.innerHTML = t; hotBox.hidden = false; } });
+  }
+  function go(){
+    var v = inp ? inp.value.trim() : '';
+    if (!v) { if (inp) inp.focus(); return; }
+    histAdd(v);
+    if (uid > 0 && navigator.sendBeacon) {
+      try { navigator.sendBeacon('/search-history-log.php', new URLSearchParams({q: v})); } catch(e) {}
+    }
+    if (navigator.sendBeacon) {
+      try { navigator.sendBeacon('/search-log.php', new URLSearchParams({q: v})); } catch(e) {}
+    }
+    window.location.href = '/?q=' + encodeURIComponent(v);
+  }
+  if (b) b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openModal(); });
+  if (closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); closeModal(); });
+  if (form) form.addEventListener('submit', function(e){ e.preventDefault(); go(); });
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+  var hc = document.getElementById('gt-hist-clear');
+  if (hc) hc.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); clearHist(); });
+})();
+</script>
+
+
+<!-- ====== 필터 ====== -->
+<style>
+.ads-row { display:flex; gap:0.5px; max-width:1200px; margin:0 auto 16px; padding:0; flex-wrap:wrap; }
+.ads-row > * { width:calc(25% - 0.375px); aspect-ratio:3.745; flex:none; display:block; overflow:hidden; border-radius:0; }
+@media (max-width: 768px) {
+  .ads-row { flex-wrap:wrap; }
+  .ads-row > * { width:calc(50% - 0.25px); height:50px; flex:none; }
+}
+</style>
+<div class="ads-row">
+    <a href="http://ds337.org" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_2_1789701844.png" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a>    <a href="http://rk157.org" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_3_1789701852.png" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a>    <a href="https://youca015.com/?affiliate=9292" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_6_1793081624.gif" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a>    <a href="https://pkm-00.com/?affiliate=9292" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_7_1793084739.gif" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a>    <a href="https://t.me/goodtoon_001" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_8_1793084724.gif" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a>    <a href="https://t.me/goodtoon_001" target="_blank" rel="nofollow sponsored">                    <img src="https://www.goodtoon014.com/wp-content/uploads/ads/ad_9_1796095770.gif" alt="ad" style="width:100%;height:100%;object-fit:cover">
+            </a></div>
+<div class="filter">
+  <!-- 분류 -->
+  <div class="filter-row">
+    <div class="label">분류</div>
+    <div class="chips">
+              <button data-mcat="all" data-genre="" data-mday="all"
+           class="chip chip--cat active">전체</button>
+              <button data-mcat="webtoon" data-genre="" data-mday="all"
+           class="chip chip--cat ">일반웹툰</button>
+              <button data-mcat="bl-gl" data-genre="" data-mday="all"
+           class="chip chip--cat ">BL/GL</button>
+              <button data-mcat="adult" data-genre="" data-mday="all"
+           class="chip chip--cat ">성인웹툰</button>
+              <a href="/recommend/" class="chip chip--hot">인기순</a>
+    </div>
+  </div>
+  <!-- 요일 -->
+    <div class="filter-row">
+    <div class="label">요일</div>
+    <div class="chips">
+              <button data-mcat="all" data-genre="" data-mday="all"
+           class="chip day active">전체</button>
+              <button data-mcat="all" data-genre="" data-mday="mon"
+           class="chip day ">월</button>
+              <button data-mcat="all" data-genre="" data-mday="tue"
+           class="chip day ">화</button>
+              <button data-mcat="all" data-genre="" data-mday="wed"
+           class="chip day ">수</button>
+              <button data-mcat="all" data-genre="" data-mday="thu"
+           class="chip day ">목</button>
+              <button data-mcat="all" data-genre="" data-mday="fri"
+           class="chip day ">금</button>
+              <button data-mcat="all" data-genre="" data-mday="sat"
+           class="chip day ">토</button>
+              <button data-mcat="all" data-genre="" data-mday="sun"
+           class="chip day ">일</button>
+              <button data-mcat="all" data-genre="" data-mday="etc"
+           class="chip day ">열흘</button>
+          </div>
+  </div>
+    <!-- 장르 -->
+  <div class="filter-row">
+    <div class="label">장르</div>
+    <div class="chips">
+<button data-mcat="all" data-genre="" data-mday="all" class="chip genre active">전체</button><button data-mcat="all" data-genre="school" data-mday="all" class="chip genre ">학원</button><button data-mcat="all" data-genre="action" data-mday="all" class="chip genre ">액션</button><button data-mcat="all" data-genre="sci-fi" data-mday="all" class="chip genre ">SF</button><button data-mcat="all" data-genre="story" data-mday="all" class="chip genre ">스토리</button><button data-mcat="all" data-genre="fantasy" data-mday="all" class="chip genre ">판타지</button><button data-mcat="all" data-genre="bl" data-mday="all" class="chip genre ">BL</button><button data-mcat="all" data-genre="gag" data-mday="all" class="chip genre ">개그</button><button data-mcat="all" data-genre="romance-drama" data-mday="all" class="chip genre ">연애</button><button data-mcat="all" data-genre="drama" data-mday="all" class="chip genre ">드라마</button><button data-mcat="all" data-genre="romance" data-mday="all" class="chip genre ">로맨스</button><button data-mcat="all" data-genre="period" data-mday="all" class="chip genre ">시대극</button><button data-mcat="all" data-genre="sports" data-mday="all" class="chip genre ">스포츠</button><button data-mcat="all" data-genre="slice-of-life" data-mday="all" class="chip genre ">일상</button><button data-mcat="all" data-genre="mystery" data-mday="all" class="chip genre ">추리</button><button data-mcat="all" data-genre="horror" data-mday="all" class="chip genre ">공포</button><button data-mcat="all" data-genre="adult" data-mday="all" class="chip genre ">성인</button><button data-mcat="all" data-genre="omnibus" data-mday="all" class="chip genre ">옴니버스</button><button data-mcat="all" data-genre="episode" data-mday="all" class="chip genre ">에피소드</button><button data-mcat="all" data-genre="martial-arts" data-mday="all" class="chip genre ">무협</button><button data-mcat="all" data-genre="shounen" data-mday="all" class="chip genre ">소년</button><button data-mcat="all" data-genre="etc" data-mday="all" class="chip genre ">기타</button><button data-mcat="all" data-genre="harem" data-mday="all" class="chip genre ">하렘</button><button data-mcat="all" data-genre="forced" data-mday="all" class="chip genre ">강제</button><button data-mcat="all" data-genre="threesome" data-mday="all" class="chip genre ">3P</button><button data-mcat="all" data-genre="yuri" data-mday="all" class="chip genre ">백합</button><button data-mcat="all" data-genre="thriller" data-mday="all" class="chip genre ">스릴러</button><button data-mcat="all" data-genre="game" data-mday="all" class="chip genre ">게임</button><button data-mcat="all" data-genre="sm" data-mday="all" class="chip genre ">SM</button>    </div>
+  </div>
+  <!-- 플랫폼 -->
+  <div class="filter-row">
+    <div class="label">플랫폼</div>
+    <div class="chips">
+    <button data-mcat="all" data-genre="" data-mday="all" data-plat="" class="plat-chip active" title="전체"><img src="/wp-content/themes/madara/icons/all.png" alt="전체"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="naver" class="plat-chip " title="네이버"><img src="/wp-content/themes/madara/icons/naver.png" alt="네이버"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="kakao" class="plat-chip " title="카카오"><img src="/wp-content/themes/madara/icons/kakao.png" alt="카카오"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="rejin" class="plat-chip " title="레진"><img src="/wp-content/themes/madara/icons/rejin.png" alt="레진"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="tomics" class="plat-chip " title="투믹스"><img src="/wp-content/themes/madara/icons/tomics.png" alt="투믹스"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="toptoon" class="plat-chip " title="탑툰"><img src="/wp-content/themes/madara/icons/toptoon.png" alt="탑툰"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="ridi" class="plat-chip " title="리디"><img src="/wp-content/themes/madara/icons/ridi.png" alt="리디"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="bom" class="plat-chip " title="봄툰"><img src="/wp-content/themes/madara/icons/bom.png" alt="봄툰"></button><button data-mcat="all" data-genre="" data-mday="all" data-plat="etc" class="plat-chip " title="기타"><img src="/wp-content/themes/madara/icons/etc.png" alt="기타"></button>    </div>
+  </div>
+</div>
+<!-- ====== 필터 JS (PHP로 genre 사전 계산) ====== -->
+<script>
+(function(){
+  // 장르 다중 선택 — PHP로 계산된 data-genre 직접 사용
+  document.querySelectorAll("button.chip.genre").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();e.stopPropagation();
+      var gv=this.dataset.genre||"";
+      var p=new URLSearchParams(location.search);
+      var u=location.origin+location.pathname,q=[];
+      p.forEach(function(v,k){if(k!=="genre"&&k!=="ajax"&&k!=="pg"&&v!=="all") q.push(k+"="+v)});
+      if(gv) q.push("genre="+encodeURIComponent(gv));
+      if(q.length) u+="?"+q.join("&");
+      window.location.assign(u);
+    });
+  });
+  // 기타 버튼: 간단 내비게이션
+  function nav(k,v){
+    var p=new URLSearchParams(location.search);
+    var u=location.origin+location.pathname,q=[];
+    p.forEach(function(vv,kk){if(kk!==k&&kk!=="ajax"&&kk!=="pg"&&!(vv==="all"&&kk!=="mcat")) q.push(kk+"="+vv)});
+    if(v) q.push(k+"="+v);
+    if(q.length) u+="?"+q.join("&");
+    window.location.assign(u);
+  }
+  document.querySelectorAll("button.chip.day").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var v=this.dataset.mday;var cur=(new URLSearchParams(location.search)).get("mday")||"all";if(v===cur)v="all";nav("mday",v)})});
+  document.querySelectorAll("button.chip--cat").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var v=this.dataset.mcat;if(location.pathname.indexOf('/recommend')!==-1&&v==='all'){location.href='/';return;}var cur=(new URLSearchParams(location.search)).get("mcat")||"all";if(v===cur)v="all";nav("mcat",v)})});
+  document.querySelectorAll("button.plat-chip").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();nav("plat",this.dataset.plat)})});
+})();
+</script>
+
+<!-- ====== 카드 그리드 ====== -->
+<div class="card-grid">
+  <a href="https://www.goodtoon014.com/manga/gt-15370/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/naver.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-15370/cover.jpg?v=1794396240" alt="재혼 황후" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">07.19</span>    </div>
+    <div class="info">
+      <div class="subject">재혼 황후</div>
+      <div class="genre">드라마/판타지/로맨스</div>
+      <div class="ep">
+        <span class="ep-no">재혼 황후 재혼황후본편완결후기 252화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-20342/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-20342/cover.jpg?v=1789890986" alt="후작가의 역대급 막내아들" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">후작가의 역대급 막내아들</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">후작가의 역대급 막내아들 188화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17288/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-17288/cover.jpg?v=1790253239" alt="템빨" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">템빨</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">템빨 351화 미래의 무패왕</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-16423/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-16423/cover.jpg?v=1790333201" alt="로그인 무림" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">16시간</span>    </div>
+    <div class="info">
+      <div class="subject">로그인 무림</div>
+      <div class="genre">무협</div>
+      <div class="ep">
+        <span class="ep-no">로그인 무림 256화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17614/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/toptoon.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-17614/cover.jpg?v=1791698988" alt="무선 연결 오나홀" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">무선 연결 오나홀</div>
+      <div class="genre">로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">무선 연결 오나홀 133화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-62925/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-62925/cover.jpg?v=1793500434" alt="중세 판타지의 마법사가 되었다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">6시간</span>    </div>
+    <div class="info">
+      <div class="subject">중세 판타지의 마법사가 되었다</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">중세 판타지의 마법사가 되었다 35화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-16341/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-16341/cover.jpg?v=1789974659" alt="소설 속 엑스트라" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.30</span>    </div>
+    <div class="info">
+      <div class="subject">소설 속 엑스트라</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">소설 속 엑스트라 181화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22069/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/toptoon.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22069/cover.jpg?v=1790075796" alt="음담패설" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.30</span>    </div>
+    <div class="info">
+      <div class="subject">음담패설</div>
+      <div class="genre">드라마/성인</div>
+      <div class="ep">
+        <span class="ep-no">음담패설 80화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-14805/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-14805/cover.jpg?v=1792592822" alt="세상만 구하고 은퇴하겠습니다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">세상만 구하고 은퇴하겠습니다</div>
+      <div class="genre">판타지/sf</div>
+      <div class="ep">
+        <span class="ep-no">세상만 구하고 은퇴하겠습니다 113화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-15097/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-15097/cover.jpg?v=1790091760" alt="픽 미 업!" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">픽 미 업!</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">픽 미 업! 230화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22307/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22307/cover.jpg?v=1792592555" alt="순종적 임신" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">순종적 임신</div>
+      <div class="genre">로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">순종적 임신 특별외전 6화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-14783/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-14783/cover.jpg?v=1790075140" alt="이계 검왕 생존기" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">이계 검왕 생존기</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">이계 검왕 생존기 311화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-13363/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-13363/cover.jpg?v=1790071314" alt="무한의 마법사" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">무한의 마법사</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">무한의 마법사 196화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22149/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22149/cover.jpg?v=1792466954" alt="패션(PASSION)" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.16</span>    </div>
+    <div class="info">
+      <div class="subject">패션(PASSION)</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">패션(PASSION) 146화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-16045/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-16045/cover.jpg?v=1790406351" alt="검술명가 막내아들" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">6시간</span>    </div>
+    <div class="info">
+      <div class="subject">검술명가 막내아들</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">검술명가 막내아들 224화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-15686/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-15686/cover.jpg?v=1789892531" alt="천하제일인의 소꿉친구" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">천하제일인의 소꿉친구</div>
+      <div class="genre">무협</div>
+      <div class="ep">
+        <span class="ep-no">천하제일인의 소꿉친구 117화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17234/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-17234/cover.jpg?v=1789890320" alt="철혈검가 사냥개의 회귀" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.22</span>    </div>
+    <div class="info">
+      <div class="subject">철혈검가 사냥개의 회귀</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">철혈검가 사냥개의 회귀 2부 190화 [최종화]</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-60655/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-60655/cover.jpg?v=1791551708" alt="남편은 분명 성기사였는데 [19세 완전판]" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">남편은 분명 성기사였는데 [19세 완전판]</div>
+      <div class="genre">판타지/로맨스</div>
+      <div class="ep">
+        <span class="ep-no">남편은 분명 성기사였는데 [19세 완전판] 1부 43화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-20278/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/toptoon.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-20278/cover_1789880738.jpg" alt="회귀병사의 암컷 정복일지" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">회귀병사의 암컷 정복일지</div>
+      <div class="genre">판타지/성인/소년</div>
+      <div class="ep">
+        <span class="ep-no">회귀병사의 암컷 정복일지! 시즌2 제45화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-61741/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-61741/cover.jpg?v=1790391978" alt="SSS급 죽어야 사는 헌터" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">SSS급 죽어야 사는 헌터</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">SSS급 죽어야 사는 헌터 162화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17524/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-17524/cover.jpg?v=1790155132" alt="네크로맨서 학교의 소환천재" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">네크로맨서 학교의 소환천재</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">네크로맨서 학교의 소환천재 227화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-21536/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="up-badge">UP</span><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-21536/cover.jpg?v=1792767247" alt="끝내 닿는 봄" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">5시간</span>    </div>
+    <div class="info">
+      <div class="subject">끝내 닿는 봄</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">끝내 닿는 봄 51화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-59964/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-59964/cover.jpg?v=1792676709" alt="던전을 그리는 화가" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.28</span>    </div>
+    <div class="info">
+      <div class="subject">던전을 그리는 화가</div>
+      <div class="genre">판타지/sf</div>
+      <div class="ep">
+        <span class="ep-no">던전을 그리는 화가 35화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-14631/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-14631/cover.jpg?v=1790234012" alt="백작가의 망나니가 되었다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.26</span>    </div>
+    <div class="info">
+      <div class="subject">백작가의 망나니가 되었다</div>
+      <div class="genre">드라마</div>
+      <div class="ep">
+        <span class="ep-no">백작가의 망나니가 되었다 197화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17070/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/naver.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-17070/cover.jpg?v=1789899986" alt="화산귀환" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">10.30</span>    </div>
+    <div class="info">
+      <div class="subject">화산귀환</div>
+      <div class="genre">판타지/무협</div>
+      <div class="ep">
+        <span class="ep-no">화산귀환 185화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22545/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22545/cover.jpg?v=1792769491" alt="첫사랑 헤르츠" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">첫사랑 헤르츠</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">첫사랑 헤르츠 26화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-21965/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-21965/cover.jpg?v=1792595530" alt="맹수주의보" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">맹수주의보</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">맹수주의보 49화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-62308/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-62308/cover.jpg?v=1792767620" alt="소꿉남자친구" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">소꿉남자친구</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">소꿉남자친구 13화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-13547/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-13547/cover.jpg?v=1790590754" alt="강아지는 건드리지 마라" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">강아지는 건드리지 마라</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">강아지는 건드리지 마라 외전 30화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-13595/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-13595/cover.jpg?v=1790253863" alt="던전 견문록" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">던전 견문록</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">던전 견문록 180화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-18914/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-18914/cover.jpg?v=1790889235" alt="FlashLight (플래시라이트)" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">FlashLight (플래시라이트)</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">FlashLight (플래시라이트) 75화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-13593/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-13593/cover.jpg?v=1789890822" alt="만 년 만에 귀환한 플레이어" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">만 년 만에 귀환한 플레이어</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">만 년 만에 귀환한 플레이어 168화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17180/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-17180/cover.jpg?v=1790410329" alt="마법학교 앞점멸 천재가 되었다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">6시간</span>    </div>
+    <div class="info">
+      <div class="subject">마법학교 앞점멸 천재가 되었다</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">마법학교 앞점멸 천재가 되었다 105화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17350/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-17350/cover.jpg?v=1789890161" alt="이번 생은 가주가 되겠습니다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">이번 생은 가주가 되겠습니다</div>
+      <div class="genre">로맨스/스토리</div>
+      <div class="ep">
+        <span class="ep-no">이번 생은 가주가 되겠습니다 242화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-61847/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-61847/cover.jpg?v=1791189486" alt="사육일지" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">사육일지</div>
+      <div class="genre">드라마/성인/3P</div>
+      <div class="ep">
+        <span class="ep-no">사육일지 동생 여친 따먹기(5)</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-19678/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-19678/cover.jpg?v=1792767721" alt="록사나 : 여주인공의 오빠를 지키는 방법" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">록사나 : 여주인공의 오빠를 지키는 방법</div>
+      <div class="genre">판타지/로맨스</div>
+      <div class="ep">
+        <span class="ep-no">록사나 ： 여주인공의 오빠를 지키는 방법 49화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-21146/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-21146/cover.jpg?v=1792572422" alt="스윗 슈가 캔디맨" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">스윗 슈가 캔디맨</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">스윗 슈가 캔디맨 27화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-13753/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-13753/cover.jpg?v=1789975060" alt="만렙 영웅님께서 귀환하신다!" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">만렙 영웅님께서 귀환하신다!</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">만렙 영웅님께서 귀환하신다! 256화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-24870/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-24870/cover.jpg?v=1793433960" alt="스케치" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.27</span>    </div>
+    <div class="info">
+      <div class="subject">스케치</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">스케치 AU외전 22화 - 교차로 -</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22631/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22631/cover.jpg?v=1792555063" alt="개의 가면" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">개의 가면</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">개의 가면 43화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-21030/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-21030/cover.jpg?v=1791107430" alt="선을 넘는 짐승들" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">선을 넘는 짐승들</div>
+      <div class="genre">드라마/성인</div>
+      <div class="ep">
+        <span class="ep-no">선을 넘는 짐승들 한 잔의 사이 5</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-19626/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-19626/cover.jpg?v=1792933224" alt="절대역 [완전판]" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.22</span>    </div>
+    <div class="info">
+      <div class="subject">절대역 [완전판]</div>
+      <div class="genre">로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">절대역 [완전판] 완결 후기</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-63641/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-63641/cover.jpg?v=1795189655" alt="빌어먹을 환생2" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">6시간</span>    </div>
+    <div class="info">
+      <div class="subject">빌어먹을 환생2</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">빌어먹을 환생2 22화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-62570/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-62570/cover.jpg?v=1792906317" alt="야수의 전부인이 되겠습니다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.04</span>    </div>
+    <div class="info">
+      <div class="subject">야수의 전부인이 되겠습니다</div>
+      <div class="genre">판타지/로맨스</div>
+      <div class="ep">
+        <span class="ep-no">야수의 전부인이 되겠습니다 26화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-18221/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/tomics.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-18221/cover_1789882459.jpg" alt="신도시 마사지" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">신도시 마사지</div>
+      <div class="genre">성인</div>
+      <div class="ep">
+        <span class="ep-no">신도시 마사지 38화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22039/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22039/cover.jpg?v=1791860527" alt="키스 미 이프 유 캔 (Kiss Me If You Can)" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">키스 미 이프 유 캔 (Kiss Me If You Can)</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">키스 미 이프 유 캔(Kiss Me If You Can) 59화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-16309/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-16309/cover.jpg?v=1792767264" alt="파트타임 파트너" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.27</span>    </div>
+    <div class="info">
+      <div class="subject">파트타임 파트너</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">파트타임 파트너 외전 ~풀타임 파트너~ 9화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17886/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-17886/cover.jpg?v=1792466711" alt="패션:라가(Raga)" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">패션:라가(Raga)</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">패션：라가(Raga) 54화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-60129/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-60129/cover.jpg?v=1793019169" alt="외로운 다람쥐도 제 굴이 있다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">외로운 다람쥐도 제 굴이 있다</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">외로운 다람쥐도 제 굴이 있다 26화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17112/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/toptoon.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-17112/cover.jpg?v=1789905203" alt="아파트 관리인이 되었다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.29</span>    </div>
+    <div class="info">
+      <div class="subject">아파트 관리인이 되었다</div>
+      <div class="genre">드라마/성인</div>
+      <div class="ep">
+        <span class="ep-no">아파트 관리인이 되었다 71화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-14284/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-14284/cover.jpg?v=1790131664" alt="재앙급 영웅님이 귀환하셨다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.02</span>    </div>
+    <div class="info">
+      <div class="subject">재앙급 영웅님이 귀환하셨다</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">재앙급 영웅님이 귀환하셨다 199화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-15492/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-15492/cover.jpg?v=1790234157" alt="천재 궁수의 스트리밍" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">천재 궁수의 스트리밍</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">천재 궁수의 스트리밍 119화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-16954/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-16954/cover.jpg?v=1792767335" alt="서킷 브레이커" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.30</span>    </div>
+    <div class="info">
+      <div class="subject">서킷 브레이커</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">서킷 브레이커 67화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17870/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-17870/cover.jpg?v=1793780230" alt="토이 대디(TOY DADDY)" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">토이 대디(TOY DADDY)</div>
+      <div class="genre">로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">토이 대디(TOY DADDY) 48 화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17072/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt=""><span class="up-badge">UP</span>                    <img src="https://img.goodtoon9001.top/gt-17072/cover.jpg?v=1790408088" alt="전설급 영웅은 아카데미 우등생" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">6시간</span>    </div>
+    <div class="info">
+      <div class="subject">전설급 영웅은 아카데미 우등생</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">전설급 영웅은 아카데미 우등생 116화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-20886/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-20886/cover.jpg?v=1792769394" alt="고양이 테라피" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.21</span>    </div>
+    <div class="info">
+      <div class="subject">고양이 테라피</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">고양이 테라피 외전 4화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-61766/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-61766/cover.jpg?v=1790581397" alt="러스트" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">러스트</div>
+      <div class="genre">드라마/성인</div>
+      <div class="ep">
+        <span class="ep-no">러스트 선과 악의 캠퍼스 2</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-60112/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-60112/cover.jpg?v=1792767690" alt="남편 대신 먹었습니다" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">남편 대신 먹었습니다</div>
+      <div class="genre">판타지/로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">남편 대신 먹었습니다 외전 10화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-61399/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-61399/cover.jpg?v=1792767516" alt="연쇄 살인마의 아내로 살아남기" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.03</span>    </div>
+    <div class="info">
+      <div class="subject">연쇄 살인마의 아내로 살아남기</div>
+      <div class="genre">로맨스/성인</div>
+      <div class="ep">
+        <span class="ep-no">연쇄 살인마의 아내로 살아남기 특별편</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-61160/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/rejin.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-61160/cover.jpg?v=1791107430" alt="봇물 터지는 썰" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">12.01</span>    </div>
+    <div class="info">
+      <div class="subject">봇물 터지는 썰</div>
+      <div class="genre">드라마/성인</div>
+      <div class="ep">
+        <span class="ep-no">봇물 터지는 썰 작은 남편, 큰 친구 (3)</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-17356/" class="card" data-adult="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/toptoon.png" alt=""><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-17356/cover.jpg?v=1790079869" alt="이세계 밀프 헌터" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">11.17</span>    </div>
+    <div class="info">
+      <div class="subject">이세계 밀프 헌터</div>
+      <div class="genre">드라마/판타지/성인</div>
+      <div class="ep">
+        <span class="ep-no">이세계 밀프 헌터 145화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-28217/" class="card">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/kakao.png" alt="">                    <img src="https://img.goodtoon9001.top/gt-28217/cover.jpg?v=1790145023" alt="빌어먹을 환생" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">05.23</span>    </div>
+    <div class="info">
+      <div class="subject">빌어먹을 환생</div>
+      <div class="genre">판타지</div>
+      <div class="ep">
+        <span class="ep-no">빌어먹을환생81화</span>
+      </div>
+    </div>
+  </a>
+  <a href="https://www.goodtoon014.com/manga/gt-22704/" class="card" data-adult="1" data-bl="1">
+    <div class="thumb">
+      <img class="platform-icon" src="/wp-content/themes/madara/icons/ridi.png" alt=""><span class="up-badge">UP</span><span class="adult-badge">19</span>                    <img src="https://img.goodtoon9001.top/gt-22704/cover.jpg?v=1793884071" alt="솔트 소사이어티" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r='1';var s=this.src.split('?')[0];this.src=s.replace('https://img.goodtoon9001.top','https://www.goodtoon014.com/r2img');}else{this.onerror=null;}">
+            <span class="ep-date-ov">5시간</span>    </div>
+    <div class="info">
+      <div class="subject">솔트 소사이어티</div>
+      <div class="genre">BL/성인</div>
+      <div class="ep">
+        <span class="ep-no">솔트 소사이어티 37화</span>
+      </div>
+    </div>
+  </a>
+
+<script>
+(function(){
+    document.querySelectorAll('.ep-no').forEach(function(el){
+        if (el.scrollWidth > el.clientWidth) {
+            var t = el.textContent;
+            var lo = 1, hi = t.length, best = t;
+            while (lo <= hi) {
+                var mid = (lo + hi) >> 1;
+                el.textContent = '\u2026' + t.slice(t.length - mid);
+                if (el.scrollWidth <= el.clientWidth) { best = el.textContent; lo = mid + 1; }
+                else { hi = mid - 1; }
+            }
+            el.textContent = best;
+        }
+    });
+})();
+</script>
+
+</div>
+
+<!-- ====== 페이지네이션 ====== -->
+<div class="pagination">
+<a href="/recommend/?pg=1" class="page-numbers current">1</a><a href="/recommend/?pg=2" class="page-numbers">2</a><a href="/recommend/?pg=3" class="page-numbers">3</a><a href="/recommend/?pg=2" class="page-numbers">다음 &raquo;</a></div>
+
+<style>.gt-legal-foot{display:none!important}</style>
+<div class="gt-legal-foot" style="text-align:center;padding:20px 12px 30px;font-size:11px;letter-spacing:.02em;opacity:.55;line-height:1.9">
+  <a href="/privacy/" style="color:inherit;text-decoration:none">개인정보처리방침</a><span style="margin:0 8px">·</span><a href="/terms/" style="color:inherit;text-decoration:none">이용약관</a>
+</div>
+        
+<script>(()=>{var e=window.koko_analytics,i=["utm_source","utm_medium","utm_campaign"];function s(){let a={},t=new URLSearchParams(window.location.search),n=new URLSearchParams(window.location.hash.substring(1));return i.forEach(o=>{let r=t.get(o)||n.get(o);r&&(a[o]=r)}),a}e.trackPageview=function(a,t){if(/bot|crawl|spider|seo|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)||window._phantom||window.__nightmare||window.navigator.webdriver||window.Cypress){console.debug("Koko Analytics: Ignoring call to trackPageview because user agent is a bot or this is a headless browser.");return}navigator.sendBeacon(e.url,new URLSearchParams({action:"koko_analytics_collect",pa:a,po:t,r:document.referrer.indexOf(e.site_url)==0?"":document.referrer,m:e.use_cookie?"c":e.method[0],...s()}))};e.trackPageview(e.path,e.post_id);window.addEventListener("pageshow",a=>{a.persisted&&e.trackPageview(e.path,e.post_id)});})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a97ecfba4cd845dd9cec38a7b36ff9c1","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,1061 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="7XcTpgmkWZrRmn1OLgCn0HORBzQRjlNshwiFi9-ah2g"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=10, minimal-ui">
+  <title>Yaoi Haven Reborn | The best of Boys' Love, Bara, and Furries</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vuetify@2/dist/vuetify.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-snotify@3.2.1/styles/dark.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="shortcut icon" href="/static/images/icons/favicon.png" type="image/png">
+  <link rel="icon" href="/static/images/icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/images/icons/favicon.png" type="image/png">
+  <script defer src="/static/js/all.min.js"></script>
+  
+  
+    <meta property="og:image" content="https://yaoihavenreborn.com/static/images/icons/logo_full.png"/>
+    <meta property="og:description" content="Join the biggest yaoi community online today! The best of Boys' Love, Bara, and furries. Discord, Forums, Steam group, and more."/>
+    <meta name="description" content="Join the biggest yaoi community online today! The best of Boys' Love, Bara, and furries. Discord, Forums, Steam group, and more."/>
+    <meta name="twitter:card" content="summary">
+  
+  <meta property="og:site_name" content="Yaoi Haven Reborn">
+  <meta property="og:type" content="website">
+  <meta name="twitter:site" content="@YaoihavenReborn">
+</head>
+<body style="background-color: #121212">
+  <v-app id="app" v-cloak>
+    
+
+
+<v-app-bar app :clipped-left="false">
+  <v-app-bar-nav-icon
+      @click.stop="sidebar = !sidebar"
+      class="d-lg-none"
+  ></v-app-bar-nav-icon>
+  <v-toolbar-title>
+    <a href="/" class="d-flex align-center no-decoration">
+      <v-img
+          src="/static/images/icons/yhr-circle.png"
+          max-height="55"
+          max-width="55"
+          contain
+      ></v-img>
+      <div class="text-h4 white--text ml-2 hidden-sm-and-down">Yaoi Haven <span style="color:#1fb3dd;">Reborn</span></div>
+    </a>
+  </v-toolbar-title>
+  <v-spacer></v-spacer>
+  
+    <v-toolbar-items>
+      <v-btn href="/accounts/login/" text>Login</v-btn>
+      <v-btn text color="#1FB3DD" href="/accounts/signup/">Register</v-btn>
+    </v-toolbar-items>
+  
+</v-app-bar>
+    
+
+
+<v-navigation-drawer
+    v-model="sidebar"
+    app
+    :expand-on-hover="false"
+    :clipped="false"
+>
+  <v-list>
+
+    
+    <v-list-item href="/" id="nav-home">
+      <v-list-item-icon>
+        <i class="fas fa-home fa-lg white--text"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Home</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    <v-divider></v-divider>
+
+    
+    <v-list-item href="/gallery/" id="nav-galleries" color="red">
+      <v-list-item-icon>
+        <i class="fas fa-images fa-lg red--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Galleries</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="/doujinshi/" id="nav-doujinshi">
+      <v-list-item-icon>
+        <i class="fas fa-book-open fa-lg orange--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Doujinshi</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="/videos/" id="nav-media">
+      <v-list-item-icon>
+        <i class="fas fa-video fa-lg yellow--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Videos</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-item href="https://yaoi.chat" id="nav-chat">
+      <v-list-item-icon>
+        <i class="fas fa-comments-alt fa-lg green--text text--lighten-1"></i>
+      </v-list-item-icon>
+      <v-list-item-content>
+        <v-list-item-title>Chat</v-list-item-title>
+      </v-list-item-content>
+    </v-list-item>
+
+    
+    <v-list-group class="nav-members">
+
+      
+      <template v-slot:activator>
+        <v-list-item-icon>
+          <i class="fas fa-address-book fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-title>Members</v-list-item-title>
+      </template>
+
+      
+      <v-list-item href="/staff/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fad fa-users-crown fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Staff</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item href="/supporters/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fas fa-smile fa-lg fa-fw blue--text text--lighten-1" data-fa-transform="grow-2"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR+ Supporters</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item href="/members/" class="nav-members">
+        <v-list-item-icon>
+          <i class="fas fa-users fa-lg blue--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>All Members</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+    </v-list-group>
+
+    
+    <v-list-group class="nav-community">
+
+      
+      <template v-slot:activator>
+        <v-list-item-icon>
+          <i class="fas fa-plus-circle fa-lg purple--text text--lighten-1"></i>
+        </v-list-item-icon>
+        <v-list-item-title>More</v-list-item-title>
+      </template>
+
+      
+      <v-list-item class="nav-community" href="https://yaoi.link/discord" target="_blank">
+        <v-list-item-icon>
+          <i class="fab fa-discord fa-lg" color="#7289DA"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR Discord</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+
+
+
+
+
+
+
+
+
+      
+      <v-list-item class="nav-community" href="https://steamcommunity.com/groups/YaoiHavenReborn" target="_blank">
+        <v-list-item-icon>
+          <i class="fab fa-steam fa-lg"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>YHR Steam Community</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item class="nav-community" href="/page/star-citizen/">
+        <v-list-item-icon>
+          <i class="fad fa-starship-freighter fa-lg" style="color: #08b2d7"></i>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Star Citizen</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+      
+      <v-list-item class="nav-community" href="/page/minecraft/">
+        <v-list-item-icon>
+          <v-icon color="#0f800f">mdi-minecraft</v-icon>
+        </v-list-item-icon>
+        <v-list-item-content>
+          <v-list-item-title>Minecraft Server</v-list-item-title>
+        </v-list-item-content>
+      </v-list-item>
+
+    </v-list-group>
+
+    
+    
+
+  </v-list>
+
+</v-navigation-drawer>
+
+    <v-main>
+      
+<v-container class="mb-0 pb-0">
+  <v-card>
+    <v-card-text>
+      <v-row>
+        <v-col cols="12" class="d-none d-md-flex justify-center">
+          
+          <ins data-revive-zoneid="1" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+        </v-col>
+        <v-col cols="12" class="d-flex d-md-none justify-center">
+          
+          <ins data-revive-zoneid="10" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+        </v-col>
+      </v-row>
+    </v-card-text>
+  </v-card>
+</v-container>
+
+      <v-container class="mb-0 pb-0" v-if="donate_open">
+  
+  <v-card>
+    <v-row class="d-flex justify-center" dense>
+      <v-col md="7" cols="12" class="d-flex flex-column justify-center align-center text-center">
+        <v-card-title class="d-flex text-center text-h3">Help Fund YHR</v-card-title>
+        <v-card-text>
+          <v-progress-linear
+            rounded
+            height="25"
+            value="40.25"
+            color="success"
+            background-color="error"
+          >
+            <template v-slot:default="{ value }">
+              <strong>We are 40% funded for December!</strong>
+            </template>
+          </v-progress-linear>
+          <v-row class="mt-2 d-flex justify-center" dense>
+            <v-col cols="12" class="d-flex flex-column justify-center align-center text-center text-h6">
+              <span>Running a large site and delivering new updates is a costly expense. Please consider <span class="">becoming a Patron</span> or <span class="">feel free to send a donation!</span></span>
+            </v-col>
+          </v-row>
+        </v-card-text>
+        <v-card-actions>
+          <v-row class="d-flex justify-center" dense>
+            <v-btn href="https://www.patreon.com/YaoiHavenReborn" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1" style="color: #f96854;">mdi-patreon</v-icon> Become a Patreon
+            </v-btn>
+            <v-btn href="/page/donate/" @click="CloseDonate" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 success--text">mdi-hand-coin</v-icon> Send a Donation
+            </v-btn>
+            <v-btn href="/page/expenses/" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 info--text">mdi-finance</v-icon> View Expense Reports
+            </v-btn>
+            <v-btn @click="CloseDonate" width="248" class="mx-1 mb-1">
+              <v-icon class="mr-1 error--text">mdi-close</v-icon> Close
+            </v-btn>
+          </v-row>
+        </v-card-actions>
+      </v-col>
+    </v-row>
+  </v-card>
+
+</v-container>
+      
+  <v-container>
+    <v-card>
+      <v-card-title>
+        <h1 class="text-h5">Doujinshi</h1>
+        <v-spacer></v-spacer>
+        <v-btn
+            @click="searchDrawer =! searchDrawer"
+            color="info"
+        >
+          [[ searchDrawer ? 'Close search' : 'Open search' ]]
+        </v-btn>
+      </v-card-title>
+      <v-card-text>
+        <v-expand-transition>
+          <div v-show="searchDrawer">
+            <v-row>
+              <v-col cols="12" md="6">
+                <v-text-field
+                    outlined
+                    clearable
+                    label="Doujinshi name"
+                    v-model="searchForm.name"
+                    name="name"
+                    ref="formName"
+                    @keyup.enter="doSearch"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" md="6">
+                <v-autocomplete
+                    outlined
+                    clearable
+                    label="Artist"
+                    :items="artists"
+                    v-model="searchForm.artist"
+                ></v-autocomplete>
+              </v-col>
+              <v-col cols="12" md="6">
+                <v-autocomplete
+                    outlined
+                    clearable
+                    label="Language"
+                    :items="languages"
+                    v-model="searchForm.language"
+                ></v-autocomplete>
+              </v-col>
+              <v-col cols="12" md="6">
+                <v-autocomplete
+                    outlined
+                    clearable
+                    multiple
+                    label="Tags"
+                    :items="tags"
+                    v-model="searchForm.tags"
+                ></v-autocomplete>
+              </v-col>
+              <v-col cols="12" md="6" order-md="8">
+                <v-autocomplete
+                    outlined
+                    clearable
+                    multiple
+                    persistent-hint
+                    label="Exclude Tags"
+                    :items="tags"
+                    v-model="searchForm.exclude"
+                    hint="Hide doujinshi with these tags - Global Blacklist in <a href='/accounts/settings/'>account settings</a>"
+                    @change="checkBlacklist"
+                >
+                  <template v-slot:message="{ message, key }">
+                    <span v-html="message"></span>
+                  </template>
+                </v-autocomplete>
+              </v-col>
+              <v-col cols="6" md="3">
+                <v-radio-group v-model="searchForm.color">
+                  <v-radio label="Color & B/W" value="2"></v-radio>
+                  <v-radio label="Color only" value="1"></v-radio>
+                  <v-radio label="B/W only" value="0"></v-radio>
+                </v-radio-group>
+              </v-col>
+              <v-col cols="6" md="3">
+                <v-radio-group v-model="searchForm.tagsearchtype">
+                  <v-radio label="Include ALL tags" value="all"></v-radio>
+                  <v-radio label="Include ANY tags" value="any"></v-radio>
+                </v-radio-group>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col cols="12" class="text-right">
+                <v-btn
+                    color="success"
+                    @click="doSearch"
+                >
+                  Search
+                </v-btn>
+              </v-col>
+            </v-row>
+          </div>
+        </v-expand-transition>
+        <template v-if="doujinshi.length == 0">
+          <h1 class="text-h3 text-center">No doujinshi match your search!</h1>
+          <h2 class="text-h4 text-center">Try a broader search</h2>
+        </template>
+        <v-row>
+          <v-col cols="12" sm="6" md="4" lg="3" xl="2" v-for="doujin in doujinshi" :key="doujin.slug">
+            <v-hover
+                v-slot:default="{ hover }"
+            >
+              <v-card color="grey darken-3">
+                <a :href="`/doujinshi/${doujin.slug}/`">
+                  <v-img :src="doujin.coverImage" :aspect-ratio="0.7">
+                    <v-badge
+                        overlap
+                        bordered
+                        :value="doujin.favorite"
+                        color="red"
+                        icon="mdi-heart"
+                        class="fav-icon"
+                    ></v-badge>
+                    <v-expand-transition>
+                      <div
+                          v-if="hover"
+                          class="d-flex transition-fast-in-fast-out primary darken-4 v-card--reveal title white--text"
+                          style="height:100%"
+                      >
+                        &#91;&#8203;[[doujin.artist]]&#8203;&#93; [[ doujin.name ]] ([[ doujin.language ]])
+                      </div>
+                    </v-expand-transition>
+                  </v-img>
+                </a>
+                <v-card-text class="body-1 pa-1 text-center text-truncate" style="position: relative">
+                  <img :src="`/static/images/flags/${doujin.language}.png`" style="height: 20px;" :alt="`${doujin.language} language`" class="float-left mr-2">
+                  <span class="text-subtitle-1 white--text">&#91;&#8203;[[doujin.artist]]&#8203;&#93; [[ doujin.name ]] ([[ doujin.language ]])</span><br/>
+                </v-card-text>
+              </v-card>
+            </v-hover>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-row>
+          <v-col cols="12" md="11">
+            <v-pagination
+                v-model="page"
+                :length="pages"
+                total-visible="7"
+            ></v-pagination>
+          </v-col>
+          <v-col cols="12" md="1" class="d-flex justify-center">
+            <v-card flat max-width="100">
+              Per page:
+              <v-select
+                  dense
+                  :items="[6, 12, 24, 48, 60]"
+                  v-model="userPagination"
+              ></v-select>
+            </v-card>
+          </v-col>
+        </v-row>
+      </v-card-actions>
+    </v-card>
+  </v-container>
+
+      <vue-snotify></vue-snotify>
+    </v-main>
+
+    <v-footer app absolute padless inset>
+  <v-card flat tile width="100%" class="text-center">
+    <v-card-text>
+      <v-btn icon class="mx-4" href="https://twitter.com/YHR_Updates">
+        <i class="fab fa-twitter fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="https://www.facebook.com/YaoihavenReborn/">
+        <i class="fab fa-facebook fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="mailto:Atoro@yaoihavenreborn.com">
+        <i class="fas fa-envelope fa-lg"></i>
+      </v-btn>
+      <v-btn icon class="mx-4" href="https://www.patreon.com/YaoiHavenReborn">
+        <i class="fab fa-patreon fa-lg"></i>
+      </v-btn>
+    </v-card-text>
+    <v-divider></v-divider>
+    <v-card-text>
+      <p class="text-body-1">Website Copyright &copy; 2009 - 2026 Yaoi Haven Reborn</p>
+      <a href="/terms-of-service/">Terms of Service</a> &ndash; <a href="/privacy-policy/">Privacy Policy</a> &ndash;
+      <a href="/page/dmca-requests/">DMCA Takedown Requests</a>
+    </v-card-text>
+    
+      <v-divider></v-divider>
+      <v-card-text>
+        <v-row dense>
+          <v-col cols="12" class="d-none d-md-flex justify-center" style="min-height:102px;">
+            
+            <ins data-revive-zoneid="3" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+          </v-col>
+
+          <v-col cols="12" md="6" class="d-flex d-md-none justify-center" style="min-height: 112px;">
+            
+            <ins data-revive-zoneid="6" data-revive-id="bfc03d5134f3b5078f31ec7d8b0ad0df"></ins>
+          </v-col>
+        </v-row>
+      </v-card-text>
+    
+  </v-card>
+</v-footer>
+  </v-app>
+  
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@2/dist/vuetify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-resource@1/dist/vue-resource.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue-snotify@3/vue-snotify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+  <script async src="https://ads.yaoihavenreborn.com/www/delivery/asyncjs.php"></script>
+  
+
+  <script>
+    const None = null;
+    const False = false;
+    const True = true;
+    const csrf_token = Cookies.get('csrftoken')
+    
+    Vue.http.interceptors.push((request, next) => {
+      request.headers.set("X-CSRFToken", csrf_token)
+      next()
+    })
+    var app = new Vue({
+      delimiters: ['[[', ']]'],
+      el: '#app',
+      vuetify: new Vuetify({
+        theme: {
+          dark: true,
+        },
+      }),
+      data: {
+        sidebar: null,
+        donate_open: null,
+        notifications: [],
+friendRequests: [],
+notificationCount: 0,
+        
+  doujinshi: [
+    
+      {
+        name: 'Totsugeki Love Chucchu ~Rider datte Ii ja nai!~',
+        slug: 'tara-totsugeki-love-chucchu-rider-datte-ii-ja-nai-jpn',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Jan. 30, 2023, 2:27 p.m.',
+        artist: 'tara',
+        
+          coverImage: '/media/cache/55/c6/55c68925a71dc24e11b9b0671751fc03.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'JPN',
+        favorite: false
+        },
+    
+      {
+        name: 'Shinkon Ryokou de Love Love? Sex Zanmai',
+        slug: 'shikakui-kuromaru-shinkon-ryokou-de-love-love-sex-zanmai-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Jan. 30, 2023, 2:59 p.m.',
+        artist: 'Shikakui Kuromaru',
+        
+          coverImage: '/media/cache/c1/88/c1886e8c3b81766933384392f83b68aa.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'How We Kind of Crossed a Line When We Shared a Room and Turned from Comrades to Lovers',
+        slug: 'nurunuru-how-we-kind-of-crossed-a-line-when-we-shared-a-room-and-turned-from-comrades-to-lovers-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Jan. 30, 2023, 3:25 p.m.',
+        artist: 'Nurunuru',
+        
+          coverImage: '/media/cache/01/da/01da43ad3d9004fe3145080647a2d290.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Hamon of Love',
+        slug: 'mariello-hamon-of-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Feb. 14, 2021, 1:56 p.m.',
+        artist: 'Mariello',
+        
+          coverImage: '/media/cache/fb/e7/fbe7678e38f01341b4568ff8158242ec.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Love Cultivates',
+        slug: 'takama-love-cultivates-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Feb. 14, 2021, 1:56 p.m.',
+        artist: 'Takama',
+        
+          coverImage: '/media/cache/15/d7/15d7d740a475554fa4141e4519d8f269.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Midnight Love',
+        slug: 'hachi-duchi-midnight-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 2, 2021, 8:07 p.m.',
+        artist: 'Hachi Duchi',
+        
+          coverImage: '/media/cache/29/c6/29c6c0558a562162c353bc4ee0f15a80.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Mischief Love Manual',
+        slug: 'cheshire-mischief-love-manual-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 2, 2021, 8:15 p.m.',
+        artist: 'Cheshire',
+        
+          coverImage: '/media/cache/a7/cd/a7cd95e31c4587758193b81aadebdb4c.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'My Lover Reincarnated As A Horse',
+        slug: 'hibakichi-my-lover-reincarnated-as-a-horse-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'March 14, 2021, 5:44 p.m.',
+        artist: 'Hibakichi',
+        
+          coverImage: '/media/cache/c2/55/c255d63a5f8d90659d4542b1cdf06e87.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Love fetish',
+        slug: 'nettaikingyo-amp-fuckin-cinema-love-fetish-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'March 12, 2021, 4:52 p.m.',
+        artist: 'Nettaikingyo \u0026amp\u003B Fuck’in Cinema',
+        
+          coverImage: '/media/cache/f0/60/f0609729a87c905947152192320d79aa.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Clover Farm',
+        slug: 'tsuboya-clover-farm-chi',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'March 8, 2021, 11:01 p.m.',
+        artist: 'Tsuboya',
+        
+          coverImage: '/media/cache/09/33/0933b517692f3c4f31e11460c6e711c8.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'CHI',
+        favorite: false
+        },
+    
+      {
+        name: 'Mayonaka Love Alliance DEEP',
+        slug: 'michinoku-atami-mayonaka-love-alliance-deep-jpn',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 1, 2021, 5:08 p.m.',
+        artist: 'Michinoku Atami',
+        
+          coverImage: '/media/cache/c8/33/c833ae267531de083db891d858b0483a.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'JPN',
+        favorite: false
+        },
+    
+      {
+        name: 'Passing Love',
+        slug: 'meesh-passing-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 2, 2022, 8:22 p.m.',
+        artist: 'Meesh',
+        
+          coverImage: '/media/cache/e8/25/e825759b5913370b8b79aa96f0b7f655.jpg',
+        
+        inProgress: false,
+        color: true,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Tabun Sore ga Love Nanjanakarou ka. 3',
+        slug: 'mentaiko-tabun-sore-ga-love-nanjanakarou-ka-3-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 1, 2021, 5:24 p.m.',
+        artist: 'Mentaiko',
+        
+          coverImage: '/media/cache/52/3f/523fe6ed934de9125a932e04563a454b.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Love Story wa Totsuzen ni',
+        slug: 'shibue-love-story-wa-totsuzen-ni-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 2, 2021, 2:49 p.m.',
+        artist: 'Shibue',
+        
+          coverImage: '/media/cache/99/c7/99c749f99c6123b3d900b6666dea41e1.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Make Love',
+        slug: 'omuburo-make-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 6, 2021, 6:20 p.m.',
+        artist: 'Omuburo',
+        
+          coverImage: '/media/cache/b0/f3/b0f319154773c5ad0aa97cd8b33c13eb.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Sasaki is My Lovely Girlfriend.',
+        slug: 'yamada-kou-sasaki-is-my-lovely-girlfriend-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 11, 2021, 1:38 p.m.',
+        artist: 'Yamada Kou',
+        
+          coverImage: '/media/cache/8d/99/8d9904e5955cb7a5e7b28973ae6badd4.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Mayonaka Love Alliance (c.1)',
+        slug: 'michinoku-atami-mayonaka-love-alliance-c1-kor',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'May 9, 2021, 6:02 p.m.',
+        artist: 'MICHINOKU Atami',
+        
+          coverImage: '/media/cache/23/a2/23a29238a1f57e9ede8e0337467ce2ed.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'KOR',
+        favorite: false
+        },
+    
+      {
+        name: 'Sleep,Love,Heat,Eat,',
+        slug: 'misaka-nyuumen-amp-mahi-sleeploveheateat-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'March 30, 2021, 5:58 p.m.',
+        artist: 'Misaka Nyuumen \u0026amp\u003B Mahi',
+        
+          coverImage: '/media/cache/24/0a/240a2e2c3959250fffb64fa3a001e6cb.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Love My Dog',
+        slug: 'maririn-love-my-dog-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 4, 2022, 4:25 p.m.',
+        artist: 'Maririn',
+        
+          coverImage: '/media/cache/15/3c/153cbaf30cc016ef45a5c3a513e18b18.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Minnesota Lover',
+        slug: 'yamada-non-minnesota-lover-jpn',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'June 24, 2022, 8:48 a.m.',
+        artist: 'Yamada Non',
+        
+          coverImage: '/media/cache/39/51/3951ed6d83283cf92b0ec455d47de2bd.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'JPN',
+        favorite: false
+        },
+    
+      {
+        name: 'Invisible Lover',
+        slug: 'satsuki-fumi-invisible-lover-jpn',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 6, 2022, 10:23 a.m.',
+        artist: 'Satsuki Fumi',
+        
+          coverImage: '/media/cache/74/96/7496d738e5e2014efab11ade7d71cbbb.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'JPN',
+        favorite: false
+        },
+    
+      {
+        name: 'Ninja\u0027s Love',
+        slug: 'naop-ninjas-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'Dec. 7, 2022, 1:20 p.m.',
+        artist: 'naop',
+        
+          coverImage: '/media/cache/f4/31/f4317c237fa93fc627c6b80c3810c123.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Signs of Love',
+        slug: 'ultimate-powers-signs-of-love-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'July 19, 2021, 8:50 p.m.',
+        artist: 'Ultimate Powers',
+        
+          coverImage: '/media/cache/e0/9f/e09f2a6ad32c34653f227728776ac2d4.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        },
+    
+      {
+        name: 'Love Chains',
+        slug: 'matsumoto-azusa-love-chains-eng',
+        createdAt: 'Feb. 4, 2021, 11:54 p.m.',
+        updatedAt: 'April 17, 2021, 12:03 p.m.',
+        artist: 'Matsumoto Azusa',
+        
+          coverImage: '/media/cache/23/88/2388fe2007a2d6d3ea15177c32453dc6.jpg',
+        
+        inProgress: false,
+        color: false,
+        language: 'ENG',
+        favorite: false
+        }
+    
+  ],
+  pages: 6,
+  page: 2,
+  userPagination: 24,
+  artists: [{'text': '004', 'value': 1652}, {'text': '007', 'value': 41}, {'text': '02', 'value': 425}, {'text': '085', 'value': 380}, {'text': '1-gou', 'value': 2164}, {'text': '101MEGA', 'value': 92}, {'text': '10nin', 'value': 415}, {'text': '10nin and Inuyama Niyao', 'value': 1094}, {'text': '1103', 'value': 334}, {'text': '13th', 'value': 1568}, {'text': '157', 'value': 1255}, {'text': '16kenme', 'value': 2547}, {'text': '18PlusPlus', 'value': 2996}, {'text': '2bit', 'value': 601}, {'text': '3745House', 'value': 316}, {'text': '3cloudy', 'value': 1558}, {'text': '50% Off', 'value': 1665}, {'text': '69station', 'value': 298}, {'text': '76', 'value': 1440}, {'text': '8 Degrees', 'value': 21}, {'text': '88 Scones', 'value': 901}, {'text': '8C', 'value': 1950}, {'text': '8Square', 'value': 1453}, {'text': '96panda', 'value': 2914}, {'text': '97bx', 'value': 171}, {'text': 'A1', 'value': 995}, {'text': 'A6', 'value': 872}, {'text': 'ACCEL PLUS', 'value': 2231}, {'text': 'AKRU', 'value': 773}, {'text': 'AMD', 'value': 515}, {'text': 'AMWULF', 'value': 618}, {'text': 'ANHES', 'value': 382}, {'text': 'AOHR', 'value': 606}, {'text': 'AOI TAKAYUKI', 'value': 1671}, {'text': 'APO/ YK', 'value': 396}, {'text': 'APer', 'value': 2100}, {'text': 'ASAHIKO', 'value': 1607}, {'text': 'ASSAULT-BEER', 'value': 1632}, {'text': 'ASTROgraph', 'value': 501}, {'text': 'AV Comics', 'value': 2183}, {'text': 'Aaron', 'value': 2593}, {'text': 'Abauto Aabe Kou', 'value': 2109}, {'text': 'Abeno Chaco', 'value': 499}, {'text': 'Abgrund', 'value': 683}, {'text': 'Abgrund and High-Spirit', 'value': 1773}, {'text': 'Abi Kamesennin', 'value': 2909}, {'text': 'Abi Kamesennin', 'value': 2908}, {'text': 'Abuhyaku', 'value': 1815}, {'text': "Acbin\\'s", 'value': 705}, {'text': 'Ace', 'value': 3087}, {'text': 'Ad-Hoc', 'value': 1443}, {'text': 'Adam Wan', 'value': 674}, {'text': 'Aduma Kei', 'value': 707}, {'text': 'AeroZero', 'value': 1829}, {'text': 'Age Nasugorira', 'value': 487}, {'text': 'Agemono', 'value': 494}, {'text': 'Agitype', 'value': 1677}, {'text': 'Agro Antirrhopus', 'value': 1347}, {'text': 'AgroAntirrhopus', 'value': 1512}, {'text': 'Aian', 'value': 1769}, {'text': 'Aichi Shiho', 'value': 209}, {'text': 'Aida', 'value': 2096}, {'text': 'Aida Hibari', 'value': 214}, {'text': 'Aiha', 'value': 1886}, {'text': 'Aiko Kotori', 'value': 332}, {'text': 'Aimaimemai', 'value': 157}, {'text': 'Aimaitei Umami', 'value': 2300}, {'text': 'Ainaryumu', 'value': 2879}, {'text': 'Ainusaran', 'value': 1597}, {'text': 'Aiwa', 'value': 2680}, {'text': 'Aizawa', 'value': 715}, {'text': 'Ajisuru', 'value': 176}, {'text': 'Ajitea', 'value': 2639}, {'text': 'Aka Karasu', 'value': 17}, {'text': 'Akagi Ao', 'value': 3020}, {'text': 'Akagi Gisho', 'value': 788}, {'text': 'Akahachi', 'value': 386}, {'text': 'Akai Yoru', 'value': 1407}, {'text': 'Akakarasu', 'value': 2662}, {'text': 'Akane Sora', 'value': 1061}, {'text': 'Akanko', 'value': 1621}, {'text': 'Akari Seisuke', 'value': 1725}, {'text': 'Akasa Tanu', 'value': 3066}, {'text': 'Akatan', 'value': 3151}, {'text': 'Akatsuki Kazuho', 'value': 1819}, {'text': 'Akatsuki Tokito', 'value': 782}, {'text': 'Ake', 'value': 1026}, {'text': 'Akeno', 'value': 2822}, {'text': 'Akima', 'value': 1695}, {'text': 'Akio Takami', 'value': 375}, {'text': 'Akira Kasukabe', 'value': 2797}, {'text': 'Akira Norikazu', 'value': 1415}, {'text': 'Akito Takami', 'value': 964}, {'text': 'Akiyama Senakagashiri', 'value': 1416}, {'text': 'Akizuki Ryou', 'value': 1447}, {'text': 'Akkiro', 'value': 2332}, {'text': 'Akuno Toujou', 'value': 602}, {'text': 'Akuochisukii Sensei', 'value': 889}, {'text': 'Akutaya', 'value': 426}, {'text': 'Al', 'value': 1002}, {'text': 'AlariC-O', 'value': 1245}, {'text': 'Aleron', 'value': 2859}, {'text': 'Alex Spastic', 'value': 1987}, {'text': 'Alexander Fillion', 'value': 2468}, {'text': 'Alexandra Marimasi', 'value': 449}, {'text': 'Alicia', 'value': 2572}, {'text': 'Allegro', 'value': 485}, {'text': 'AlphaSabre', 'value': 2851}, {'text': 'AlystairCat', 'value': 2891}, {'text': 'Amai Choco', 'value': 2531}, {'text': 'Amai Hitomi', 'value': 827}, {'text': 'Amakara', 'value': 147}, {'text': 'Amakasas', 'value': 18}, {'text': 'Amakuchi', 'value': 728}, {'text': 'Amami Ryouko', 'value': 2450}, {'text': 'Amanatsu Makoto', 'value': 2018}, {'text': 'Amano Manabu', 'value': 1639}, {'text': 'Amatoya', 'value': 269}, {'text': 'Amecyan', 'value': 1956}, {'text': 'Amedama', 'value': 2449}, {'text': 'Ameinias', 'value': 2111}, {'text': 'Amemori Gigi', 'value': 2145}, {'text': 'American Rock', 'value': 168}, {'text': 'Ameyugi', 'value': 779}, {'text': 'Amezawa Koma', 'value': 2358}, {'text': 'Amin', 'value': 869}, {'text': 'Amungu', 'value': 2303}, {'text': 'Anapup Kasook', 'value': 2205}, {'text': 'Ancyuhikayu', 'value': 671}, {'text': 'Anderseeds', 'value': 2766}, {'text': 'Andou', 'value': 2059}, {'text': 'Andrea Supalla &amp; Vanessa Pridgen', 'value': 2136}, {'text': 'Andy Bunneh', 'value': 246}, {'text': 'Aneichigo Asha', 'value': 421}, {'text': 'AngryDragon', 'value': 2788}, {'text': 'Anhmaru', 'value': 3111}, {'text': 'Aniey-SS', 'value': 971}, {'text': 'Aniki Otokodou', 'value': 117}, {'text': 'Animatics', 'value': 1378}, {'text': 'Aniya Yuiji', 'value': 576}, {'text': 'Anmaru Hiro', 'value': 2115}, {'text': 'Anniemae', 'value': 2313}, {'text': 'Anoyoroshi Warrior', 'value': 1472}, {'text': 'Anryuu Hina and W.Quake', 'value': 2225}, {'text': 'Anti Dev', 'value': 1754}, {'text': 'Anupap Kasook', 'value': 190}, {'text': 'Anzen Daiichi', 'value': 129}, {'text': 'Aobe Mahito', 'value': 2881}, {'text': 'Aoboshi', 'value': 1194}, {'text': 'Aogen Genda', 'value': 2742}, {'text': 'Aogiri Penta', 'value': 2033}, {'text': 'Aoi Kanato', 'value': 1081}, {'text': 'Aoi Levin', 'value': 121}, {'text': 'Aoi Madoka', 'value': 2392}, {'text': 'Aoi Sara', 'value': 1583}, {'text': 'Aoi Taishi', 'value': 2130}, {'text': 'Aoi Takayuki', 'value': 1768}, {'text': 'Aoi Tomomi', 'value': 1791}, {'text': 'Aoiro Ichigou', 'value': 2230}, {'text': 'Aoki Kanato', 'value': 2809}, {'text': 'Aomoto Sari', 'value': 1152}, {'text': 'Aori', 'value': 933}, {'text': 'Aoshi Hina', 'value': 2128}, {'text': 'Aotsuki Ren', 'value': 1931}, {'text': 'Aoyama Alto', 'value': 1863}, {'text': 'Aozora Aoi', 'value': 454}, {'text': 'Apis', 'value': 763}, {'text': 'Aqulo and Hawawa', 'value': 1285}, {'text': 'Arabic Yamato', 'value': 2756}, {'text': 'Arai Koino', 'value': 2035}, {'text': 'Araki Kanao', 'value': 1262}, {'text': 'Aranaga Hikaru', 'value': 305}, {'text': 'Arco Iris', 'value': 1729}, {'text': 'Ardens', 'value': 205}, {'text': 'Argon Vile', 'value': 928}, {'text': 'AriesArtist', 'value': 1513}, {'text': 'Ark Warrior', 'value': 2281}, {'text': 'Arkaid Deims', 'value': 2192}, {'text': 'Aroe', 'value': 1195}, {'text': 'Aroranjiyu', 'value': 2990}, {'text': 'Arsh', 'value': 3048}, {'text': 'ArtDecade', 'value': 1567}, {'text': 'Asa', 'value': 1514}, {'text': 'Asagiryu', 'value': 944}, {'text': 'Asahi Uta', 'value': 2198}, {'text': 'Asahiko', 'value': 1749}, {'text': 'Asaki Eri', 'value': 1491}, {'text': 'Asakura', 'value': 899}, {'text': 'Asamizu', 'value': 1013}, {'text': 'Asanagi', 'value': 2508}, {'text': 'Asaoka Natsuki', 'value': 2558}, {'text': 'Asbel Lhant', 'value': 374}, {'text': 'Asderzx', 'value': 2959}, {'text': 'Ashika Sakura', 'value': 1694}, {'text': 'Ashita', 'value': 1955}, {'text': 'Asmodis', 'value': 3184}, {'text': 'Asya Sataki', 'value': 2264}, {'text': 'Asyd Rayn', 'value': 2327}, {'text': 'Atelier Bord', 'value': 2117}, {'text': 'Atene Midorima', 'value': 1316}, {'text': 'Atsuko Katagiri', 'value': 1706}, {'text': 'Atsuyu', 'value': 348}, {'text': 'Aug18', 'value': 980}, {'text': 'Augmented Reality', 'value': 2475}, {'text': 'Aumale Ebi', 'value': 1162}, {'text': 'Autumn Snow', 'value': 1231}, {'text': 'AutumnSnow', 'value': 2690}, {'text': 'Axxiecat', 'value': 2416}, {'text': 'Ayahara', 'value': 786}, {'text': 'Ayakai Shingenya', 'value': 684}, {'text': 'Ayakawa Riku', 'value': 1859}, {'text': 'Ayame', 'value': 3015}, {'text': 'Ayana Rio', 'value': 894}, {'text': 'Ayanami', 'value': 1050}, {'text': 'Ayano Naoto', 'value': 2268}, {'text': 'Ayato Ayari', 'value': 72}, {'text': 'Ayato Sasakura', 'value': 1485}, {'text': 'Ayumi', 'value': 278}, {'text': 'Ayy lmao', 'value': 738}, {'text': 'Azaleesh', 'value': 1431}, {'text': 'Azcom', 'value': 395}, {'text': 'Azican', 'value': 1023}, {'text': 'Azmut', 'value': 2972}, {'text': 'Azuki', 'value': 114}, {'text': 'Azuma Chiaki', 'value': 2393}, {'text': 'Azuma Kuroki', 'value': 936}, {'text': 'Azuma Yoshino', 'value': 795}, {'text': 'B Plus', 'value': 1087}, {'text': 'B Tarou', 'value': 1957}, {'text': 'BA', 'value': 1024}, {'text': 'BHB', 'value': 695}, {'text': 'BHLPLUSBeastTrail', 'value': 2147}, {'text': 'BK_Mita', 'value': 3004}, {'text': 'BNA_V5', 'value': 3005}, {'text': 'BNG', 'value': 24}, {'text': 'BaXrranco', 'value': 2981}, {'text': 'Babypink', 'value': 1045}, {'text': 'Backsash', 'value': 3148}, {'text': 'Bad Shade', 'value': 163}, {'text': 'Bakedtateos', 'value': 3153}, {'text': 'Bakudanburo', 'value': 146}, {'text': 'Bakugatou', 'value': 1966}, {'text': 'Balmos', 'value': 2836}, {'text': 'BanBoche', 'value': 2808}, {'text': 'Band Aid', 'value': 478}, {'text': 'Banjyaku', 'value': 659}, {'text': 'Banyuu', 'value': 1009}, {'text': 'Banzy', 'value': 306}, {'text': 'BaraKing', 'value': 1256}, {'text': 'BaraYellow', 'value': 3030}, {'text': 'Barbie Blue', 'value': 2718}, {'text': 'Bastion', 'value': 2679}, {'text': 'Batachiki', 'value': 1700}, {'text': 'Batch', 'value': 937}, {'text': 'Batsu Freak', 'value': 79}, {'text': 'Bear Tail', 'value': 1696}, {'text': 'Beartopia', 'value': 1913}, {'text': 'Beater', 'value': 2254}, {'text': 'Beez', 'value': 2999}, {'text': 'Bengala', 'value': 189}, {'text': 'Benjamin', 'value': 853}, {'text': 'Benny', 'value': 13}, {'text': 'Besuyama', 'value': 1562}, {'text': 'Betm', 'value': 2380}, {'text': 'Betobetolove', 'value': 1585}, {'text': 'Bgata-soubi', 'value': 2834}, {'text': 'Bighornsheep', 'value': 1386}, {'text': 'Binbi', 'value': 2610}, {'text': 'Binky', 'value': 1816}, {'text': 'Binto', 'value': 1471}, {'text': 'Biscotti', 'value': 2039}, {'text': 'Black Monkey', 'value': 143}, {'text': 'Black Teagan', 'value': 1728}, {'text': 'Blacklion', 'value': 2280}, {'text': 'Blackmailz', 'value': 136}, {'text': 'Blanc', 'value': 886}, {'text': 'BlankxBlanca', 'value': 2302}, {'text': 'Blaze', 'value': 2620}, {'text': 'Bleats', 'value': 170}, {'text': 'BlitheDragon', 'value': 711}, {'text': 'Blitzdrachin', 'value': 1331}, {'text': 'Blk.Oni', 'value': 3094}, {'text': 'Blotch', 'value': 1227}, {'text': 'Bludwing', 'value': 3039}, {'text': 'Blue Drop', 'value': 584}, {'text': 'Blue Hip', 'value': 1122}, {'text': 'Blue Monday', 'value': 2089}, {'text': 'Blueblur8lover', 'value': 1492}, {'text': 'Bluefield', 'value': 3134}, {'text': 'Bokuranokajitsu', 'value': 1540}, {'text': 'BonfireDemon', 'value': 3161}, {'text': 'Bonk', 'value': 2478}, {'text': 'Bonk and Botts', 'value': 256}, {'text': 'Bonsamuhai', 'value': 2248}, {'text': 'Booch', 'value': 1999}, {'text': 'Booiaher', 'value': 16}, {'text': 'BoosterPang', 'value': 3145}, {'text': 'BoredUser', 'value': 3100}, {'text': 'Botan', 'value': 493}, {'text': 'Bow and Arrow', 'value': 2767}, {'text': 'Box', 'value': 1232}, {'text': 'Bozu', 'value': 3068}, {'text': 'Braeburned', 'value': 849}, {'text': 'Braford', 'value': 1896}, {'text': 'Brick', 'value': 1878}, {'text': 'Brief Case', 'value': 2314}, {'text': 'BristleFurr', 'value': 1758}, {'text': 'Bu-chan', 'value': 1344}, {'text': 'Bucklebunny', 'value': 3164}, {'text': 'Burst Beast', 'value': 1288}, {'text': 'Bussaca', 'value': 2361}, {'text': 'Butaboro', 'value': 77}, {'text': 'C-Mania', 'value': 1086}, {'text': 'CHIRO', 'value': 912}, {'text': 'CJ Michalski', 'value': 1748}, {'text': 'COLORBLE', 'value': 3064}, {'text': 'CRISPYDOG', 'value': 1918}, {'text': 'Cacao no Sato', 'value': 1616}, {'text': 'Cai', 'value': 1153}, {'text': 'Calamitail', 'value': 2919}, {'text': 'Calheb DB', 'value': 2831}, {'text': 'Calyx', 'value': 2526}, {'text': 'Candy-ya', 'value': 405}, {'text': 'Caninelove and Peritian', 'value': 1398}, {'text': 'Canned Tuna', 'value': 2339}, {'text': 'Canyne Khai', 'value': 2992}, {'text': 'Captain Nikko', 'value': 2728}, {'text': 'CaptainZepto', 'value': 32}, {'text': 'Cara Subato', 'value': 250}, {'text': 'Caramel Macchiato', 'value': 710}, {'text': 'Carpetwurm', 'value': 460}, {'text': 'Carradine', 'value': 2123}, {'text': 'Cassino', 'value': 1626}, {'text': 'Catfiddle', 'value': 1548}, {'text': 'Catsudon', 'value': 315}, {'text': 'CausticCrayon', 'value': 909}, {'text': 'Cha Comics', 'value': 2215}, {'text': 'Chabashira Tatsukichi', 'value': 2436}, {'text': 'Chacomics', 'value': 1277}, {'text': 'Chake', 'value': 2868}, {'text': 'Chako', 'value': 636}, {'text': 'Challa', 'value': 1436}, {'text': 'Chamame', 'value': 769}, {'text': 'Chappa', 'value': 780}, {'text': 'Chawanmushi', 'value': 1211}, {'text': 'Cheshire', 'value': 709}, {'text': 'Chesuka', 'value': 2598}, {'text': 'Chibaken', 'value': 2905}, {'text': 'Chibineco Master', 'value': 2409}, {'text': 'Chigen Torino', 'value': 2012}, {'text': 'Chigireru Paseri', 'value': 2159}, {'text': 'Chihiro Langting', 'value': 2107}, {'text': 'Chijoku An', 'value': 1552}, {'text': 'Chika Sangenya', 'value': 1788}, {'text': 'Chikadoh', 'value': 1057}, {'text': 'Chikubai', 'value': 2752}, {'text': 'Chikugiri Kaoru', 'value': 2367}, {'text': 'Chimple Hotter', 'value': 1722}, {'text': 'Chinpo', 'value': 3090}, {'text': 'Chinzurena', 'value': 1429}, {'text': 'Chinzuriina', 'value': 2188}, {'text': 'Chiriko Tsumugi', 'value': 1693}, {'text': 'Chirutaa', 'value': 764}, {'text': 'Chitose Piyoko', 'value': 520}, {'text': 'Chiyako', 'value': 1479}, {'text': 'Chizu', 'value': 566}, {'text': 'ChljNiE', 'value': 3114}, {'text': 'Chobikuma', 'value': 48}, {'text': 'Chocolate Lv.5', 'value': 1765}, {'text': 'Choko Donkey', 'value': 1394}, {'text': 'Chokudankan', 'value': 80}, {'text': 'Chomo', 'value': 1462}, {'text': 'Chouji', 'value': 1827}, {'text': 'Cidea', 'value': 2081}, {'text': 'Cielo', 'value': 292}, {'text': 'Cinnamon', 'value': 2355}, {'text': 'Classic Milk + Peach and Alien', 'value': 1129}, {'text': 'Clear Glass', 'value': 1962}, {'text': 'Clip-Clop', 'value': 1995}, {'text': 'Cobbynsfw', 'value': 3109}, {'text': 'Coco', 'value': 2527}, {'text': 'Coconoe Ricoco', 'value': 2775}, {'text': 'CodyBlue', 'value': 3110}, {'text': 'CoffeeSoda', 'value': 2982}, {'text': 'Collagen', 'value': 535}, {'text': 'Colt3n', 'value': 1342}, {'text': 'Comagire Kajima', 'value': 3070}, {'text': 'Compfive', 'value': 2566}, {'text': 'Cookie', 'value': 1527}, {'text': 'Cordless Bungee', 'value': 557}, {'text': 'Corgi', 'value': 1599}, {'text': 'Cornelia Nelson', 'value': 1832}, {'text': 'Cotton', 'value': 1525}, {'text': 'Counterpart', 'value': 1811}, {'text': 'CousinAnon', 'value': 2483}, {'text': 'Cr-R', 'value': 2008}, {'text': 'Cras Sola', 'value': 2244}, {'text': 'Crazy9', 'value': 28}, {'text': 'Cresxart', 'value': 828}, {'text': 'Cri Ryugami', 'value': 526}, {'text': 'CrimsonRoach', 'value': 3135}, {'text': 'Crow', 'value': 2434}, {'text': 'Crozu', 'value': 1335}, {'text': 'Crushpepper', 'value': 3170}, {'text': 'Crystal Boy', 'value': 801}, {'text': 'Cube', 'value': 2769}, {'text': 'Cucumis', 'value': 1343}, {'text': 'Cupi', 'value': 3027}, {'text': 'Cursemarked', 'value': 2857}, {'text': 'Cuteg', 'value': 1762}, {'text': 'Cutesauce', 'value': 1756}, {'text': 'Cyberklaw', 'value': 1423}, {'text': 'D-Raw2', 'value': 656}, {'text': 'D-greatman', 'value': 2745}, {'text': 'D@i', 'value': 1068}, {'text': 'DARKWATER', 'value': 2544}, {'text': 'DATE Sakura', 'value': 1939}, {'text': 'DEATHROCK', 'value': 2234}, {'text': 'DLW', 'value': 1941}, {'text': 'DOUSAI', 'value': 2171}, {'text': 'DX Boy', 'value': 1106}, {'text': 'Dabo', 'value': 2360}, {'text': 'Dacad', 'value': 831}, {'text': 'Dachi', 'value': 713}, {'text': 'DaddyMulk', 'value': 1710}, {'text': 'Dahzi Engine', 'value': 2892}, {'text': 'Daichi Kouta', 'value': 2628}, {'text': 'Daihuku', 'value': 2948}, {'text': 'Daiichi Yutakasou (Chiku)', 'value': 2723}, {'text': 'Daikung', 'value': 2726}, {'text': 'Daimon', 'value': 1363}, {'text': 'Dainyu Dougumo', 'value': 516}, {'text': 'Dakeno Jyujika', 'value': 371}, {'text': 'Dakuhan', 'value': 1432}, {'text': 'Dalia', 'value': 2717}, {'text': 'Damon', 'value': 3043}, {'text': 'Dangpa', 'value': 1235}, {'text': 'Danza', 'value': 2843}, {'text': 'Daria McGrain', 'value': 2810}, {'text': 'Dark Penguin', 'value': 317}, {'text': 'Dark Water/ INARI Kinzo', 'value': 1034}, {'text': 'DarkMirage and F-Yoshi', 'value': 829}, {'text': 'Darkgem', 'value': 2986}, {'text': 'Daryl Toh', 'value': 2980}, {'text': 'Date Natsuku', 'value': 1750}, {'text': 'Date Natsuku and Enemaru', 'value': 139}, {'text': 'Datsuryoku Kenkyuukai', 'value': 1785}, {'text': 'DaxterDingo', 'value': 2984}, {'text': 'Daybreak', 'value': 1223}, {'text': 'Dbruin', 'value': 411}, {'text': 'Deathrock', 'value': 2516}, {'text': 'Debirobu', 'value': 2379}, {'text': 'Delica', 'value': 1493}, {'text': 'Demicoeur', 'value': 2143}, {'text': 'Denki Type', 'value': 1322}, {'text': 'Derigrowl', 'value': 1376}, {'text': 'Desu Boy', 'value': 3119}, {'text': 'Desu Boy', 'value': 3118}, {'text': 'DeyMara', 'value': 3138}, {'text': 'Diana', 'value': 1239}, {'text': 'Dicca', 'value': 2161}, {'text': 'Diga Tsukune', 'value': 2093}, {'text': 'Digimon Frontier', 'value': 1903}, {'text': 'Digital Lover', 'value': 202}, {'text': 'Diman', 'value': 1141}, {'text': 'DimoniS', 'value': 3092}, {'text': 'Dirty Smile', 'value': 990}, {'text': 'Dix-Sept', 'value': 765}, {'text': 'Dizzy Milky', 'value': 1165}, {'text': 'DizzyT', 'value': 3115}, {'text': 'Dmann', 'value': 3165}, {'text': 'DoMoBon', 'value': 2203}, {'text': 'Doededo', 'value': 1851}, {'text': 'Dogear', 'value': 2228}, {'text': 'DoggystyleZmB', 'value': 437}, {'text': 'Doguu', 'value': 1604}, {'text': 'Dokudenpa Jushintei (Kobucha)', 'value': 1290}, {'text': 'Dokudoku Baribari', 'value': 1355}, {'text': 'Dokuo', 'value': 1719}, {'text': 'Dolce Einsatz', 'value': 2458}, {'text': 'Doll', 'value': 432}, {'text': 'Donburako', 'value': 2658}, {'text': 'Donburi Una', 'value': 3129}, {'text': 'Donryu', 'value': 2601}, {'text': 'DoraBmon', 'value': 2071}, {'text': 'Doro Doneru', 'value': 392}, {'text': 'Doro Doneru', 'value': 137}, {'text': 'Doronko Yuuyake', 'value': 2587}, {'text': 'Dosentnsfw', 'value': 2771}, {'text': 'Double Slash', 'value': 1287}, {'text': 'DoubleDog', 'value': 3057}, {'text': 'Douglas Kim', 'value': 1425}, {'text': 'Doumou', 'value': 544}, {'text': 'Dousai', 'value': 655}, {'text': 'Dr. Heaven', 'value': 1339}, {'text': 'Dr. Ten', 'value': 2532}, {'text': 'DrCockula', 'value': 2967}, {'text': 'Draco_Skull', 'value': 3075}, {'text': 'Draugnut', 'value': 1690}, {'text': 'Drawpanther', 'value': 3116}, {'text': 'Drekinity', 'value': 783}, {'text': 'Dross', 'value': 3152}, {'text': 'Drum-Kan (Kine)', 'value': 1496}, {'text': 'Drum-Kan (kine)', 'value': 363}, {'text': 'Dry Chicken', 'value': 851}, {'text': 'Ducka', 'value': 1511}, {'text': 'Dummy Kaiko', 'value': 1546}, {'text': 'Duo', 'value': 2757}, {'text': 'E-Plus/Aogiri Mikoto', 'value': 1969}, {'text': 'EMI/10-Rankai', 'value': 916}, {'text': 'Earilie', 'value': 472}, {'text': 'Ebikichi', 'value': 1267}, {'text': 'Ebisubashi', 'value': 64}, {'text': 'Ebitendon', 'value': 349}, {'text': 'Ebuko', 'value': 2565}, {'text': 'Echo Jiro', 'value': 734}, {'text': 'Edamomo', 'value': 2479}, {'text': 'Edis Krad', 'value': 663}, {'text': 'Edjit', 'value': 2845}, {'text': 'Edogawa Shundei', 'value': 847}, {'text': 'Egami', 'value': 1044}, {'text': 'Ei', 'value': 1813}, {'text': 'EiJi', 'value': 2539}, {'text': 'Eiji Shomoeda', 'value': 1006}, {'text': 'Eiki Eiki, Zaou Taishi', 'value': 1847}, {'text': 'Eikichi', 'value': 57}, {'text': 'Eixin', 'value': 681}, {'text': 'Ekataraf', 'value': 1164}, {'text': 'El Cuerco Pin', 'value': 842}, {'text': 'El Cuervo', 'value': 1724}, {'text': 'ElSr.Lobo', 'value': 965}, {'text': 'Eldiman', 'value': 2848}, {'text': 'Elfein', 'value': 1799}, {'text': 'Eltakis', 'value': 3181}, {'text': 'Ema & Kozi', 'value': 2954}, {'text': 'Emilio Naikai', 'value': 197}, {'text': 'Emu Emuo', 'value': 1484}, {'text': 'Enaka', 'value': 2522}, {'text': 'Enari Yumi', 'value': 2647}, {'text': 'Endium', 'value': 1842}, {'text': 'Endou Mamekichi/Natsuki Yuu', 'value': 1461}, {'text': 'Engawaken', 'value': 2042}, {'text': 'Enotou', 'value': 383}, {'text': 'Enrike', 'value': 1689}, {'text': 'EosFoxx', 'value': 340}, {'text': 'Epuko', 'value': 1356}, {'text': 'Ere 2 Earo', 'value': 635}, {'text': 'Eros Boys Comics', 'value': 680}, {'text': 'ErotIs', 'value': 832}, {'text': 'Error', 'value': 1390}, {'text': 'Erutasuku', 'value': 1065}, {'text': 'Essien', 'value': 2265}, {'text': 'Eternal Rose', 'value': 750}, {'text': 'Eternal Snow', 'value': 2301}, {'text': 'Eternal Snow/Suno Ichino', 'value': 2141}, {'text': 'Etienne', 'value': 75}, {'text': 'Etori Yuuya', 'value': 1418}, {'text': 'Eureka Blade', 'value': 1555}, {'text': 'Ever', 'value': 726}, {'text': 'Evo Sapien', 'value': 746}, {'text': 'Exileanarkie', 'value': 1265}, {'text': 'Exoticdreamer', 'value': 404}, {'text': 'Extreme', 'value': 1783}, {'text': 'Ezo Renge', 'value': 2373}, {'text': 'F-Mushoku', 'value': 1333}, {'text': 'FCLG', 'value': 697}, {'text': 'FUKAMI Hisato', 'value': 2289}, {'text': 'FUMIN', 'value': 413}, {'text': 'Fabiano Ferreira', 'value': 1307}, {'text': 'Factory@M', 'value': 2734}, {'text': 'Fairwind', 'value': 1328}, {'text': 'Faithry', 'value': 1018}, {'text': 'Faker Face', 'value': 1441}, {'text': 'Falcrus', 'value': 3121}, {'text': 'Fasttrack37D', 'value': 453}, {'text': 'Faust', 'value': 1145}, {'text': 'FauxPaw', 'value': 3097}, {'text': 'Fel and Van', 'value': 630}, {'text': 'Fennec', 'value': 1837}, {'text': 'Feraligatr7', 'value': 2058}, {'text': 'Ferbit', 'value': 1053}, {'text': 'Ferwin', 'value': 2974}, {'text': 'Fight', 'value': 2266}, {'text': 'Finely', 'value': 1242}, {'text': 'FireToAsh', 'value': 3081}, {'text': 'Fk696, Nekotasou', 'value': 2144}, {'text': 'Flabbyotter', 'value': 3112}, {'text': 'Flash Point', 'value': 297}, {'text': 'FlowerBlade', 'value': 1212}, {'text': 'Flucra', 'value': 649}, {'text': 'Fluke', 'value': 2501}, {'text': 'Forge', 'value': 1334}, {'text': 'Forgewielder', 'value': 2555}, {'text': 'Forsen', 'value': 111}, {'text': 'Fozzey', 'value': 3101}, {'text': 'Frank Motta', 'value': 3173}, {'text': 'Fratcheralna', 'value': 3107}, {'text': 'Freckles', 'value': 187}, {'text': 'Frenky_HW', 'value': 3089}, {'text': 'Fresh Fruits', 'value': 1865}, {'text': 'Frustratedsquirrel', 'value': 2340}, {'text': 'Fudatsu', 'value': 3166}, {'text': 'Fuf', 'value': 152}, {'text': 'Fuji-han', 'value': 1992}, {'text': 'Fujii Kouki', 'value': 2682}, {'text': 'Fujii Niya', 'value': 600}, {'text': 'Fujimachine', 'value': 1637}, {'text': 'Fujimako', 'value': 2733}, {'text': 'Fujimaru', 'value': 3065}, {'text': 'Fujimoto Hideaki', 'value': 40}, {'text': 'Fujinami', 'value': 1271}, {'text': 'Fujino', 'value': 3014}, {'text': 'Fujino Akitsugu', 'value': 1523}, {'text': 'Fujino and Marumo', 'value': 345}, {'text': 'Fujioka Yuu', 'value': 108}, {'text': 'Fujishirokei', 'value': 2644}, {'text': 'Fujitsuna', 'value': 86}, {'text': 'Fujiya Apota', 'value': 1240}, {'text': 'Fujoking', 'value': 3049}, {'text': 'Fukaya', 'value': 1954}, {'text': 'Fuko', 'value': 1839}, {'text': 'Fukuzawa Yukine', 'value': 409}, {'text': 'Fumi Haru', 'value': 1266}, {'text': 'Fumiko', 'value': 3140}, {'text': 'Funa', 'value': 3038}, {'text': 'Funkybun', 'value': 3096}, {'text': 'Funny Fanny', 'value': 952}, {'text': 'Fuo~', 'value': 1401}, {'text': 'Furry Canon', 'value': 670}, {'text': 'Furstreet', 'value': 550}, {'text': 'Futaba841', 'value': 50}, {'text': 'Futairo', 'value': 2940}, {'text': 'Futase Hikaru', 'value': 283}, {'text': 'Futee', 'value': 1818}, {'text': 'Futtsu Misaki', 'value': 2169}, {'text': 'Fuu', 'value': 2878}, {'text': 'Fuuka', 'value': 2549}, {'text': 'Fuwawa', 'value': 682}, {'text': 'Fuyunagi Reku', 'value': 1384}, {'text': 'Fuyuno Ikuya', 'value': 751}, {'text': 'Fuzai Yumoto', 'value': 2056}, {'text': 'Fuze', 'value': 2221}, {'text': 'GGianNSFW', 'value': 2968}, {'text': 'GIO', 'value': 2640}, {'text': 'Gabshiba', 'value': 89}, {'text': 'Gaku', 'value': 356}, {'text': 'Gakuranman', 'value': 2535}, {'text': 'Galen Dhaelos', 'value': 2595}, {'text': 'Gallon/Smith', 'value': 774}, {'text': 'Gamako', 'value': 1648}, {'text': 'Gamma', 'value': 2839}, {'text': 'Gamma Chaos', 'value': 118}, {'text': 'Gangstar Yoshio and Maki Murakami', 'value': 753}, {'text': 'Ganmeka', 'value': 879}, {'text': 'Gano Akira', 'value': 2196}, {'text': 'Gany', 'value': 2976}, {'text': 'Gany', 'value': 2975}, {'text': 'Garaha Dou', 'value': 1747}, {'text': 'Garoto Guloso', 'value': 2811}, {'text': 'GayPita', 'value': 391}, {'text': 'Gazeru', 'value': 2423}, {'text': 'Gazeru, Hebiichigo', 'value': 1757}, {'text': 'Gear', 'value': 614}, {'text': 'Gege', 'value': 2872}, {'text': 'Gekko-Touzoku', 'value': 481}, {'text': 'GeminiSaint', 'value': 1474}, {'text': 'Gengoroh Tagame', 'value': 699}, {'text': 'Genji', 'value': 355}, {'text': 'Genta', 'value': 687}, {'text': 'Germees', 'value': 313}, {'text': 'Gesshi', 'value': 2007}, {'text': 'Getsumen Spiral', 'value': 1214}, {'text': 'Getsurin', 'value': 2763}, {'text': 'Gewitter', 'value': 65}, {'text': 'GhostBoy', 'value': 2901}, {'text': 'Gideon', 'value': 222}, {'text': 'Gin Kemeko', 'value': 2697}, {'text': 'Gin Sanada', 'value': 1327}, {'text': 'Gin no Suke and Touta Ookami', 'value': 2530}, {'text': 'Ginnosuke', 'value': 2543}, {'text': 'Giro', 'value': 2896}, {'text': 'Giro', 'value': 2897}, {'text': 'Giu', 'value': 133}, {'text': 'Glass Jaw Boxer', 'value': 1274}, {'text': 'Glico', 'value': 338}, {'text': 'Gloebis', 'value': 1410}, {'text': 'GlowFox', 'value': 2613}, {'text': 'Gnaw', 'value': 2491}, {'text': 'Go Fujimoto', 'value': 1592}, {'text': 'Goat', 'value': 119}, {'text': 'Goendama', 'value': 1066}, {'text': 'Gokaze', 'value': 1261}, {'text': 'Gokudo Daigensui', 'value': 910}, {'text': 'Golden Pudding', 'value': 2906}, {'text': 'GomTang', 'value': 708}, {'text': 'Gomabura', 'value': 3}, {'text': 'Gomix!', 'value': 2232}, {'text': 'Gonbuto', 'value': 2552}, {'text': 'Gondom', 'value': 3126}, {'text': 'Goonie-San', 'value': 3155}, {'text': 'Gorico', 'value': 2627}, {'text': 'Goro', 'value': 1464}, {'text': 'Goroujirou', 'value': 1469}, {'text': 'Goshi', 'value': 1731}, {'text': 'Gothic Siamese', 'value': 1737}, {'text': 'Gotou Isa', 'value': 1069}, {'text': 'Gouryu', 'value': 1743}, {'text': 'Goya', 'value': 1188}, {'text': 'Gozyo Atto', 'value': 1784}, {'text': 'Graceful World', 'value': 2577}, {'text': 'Grelx', 'value': 357}, {'text': 'Grenade', 'value': 2214}, {'text': 'Greone', 'value': 2911}, {'text': 'Grey Libra', 'value': 1102}, {'text': 'Grillo', 'value': 183}, {'text': 'Grimart', 'value': 1711}, {'text': 'GuNMouTH', 'value': 3154}, {'text': 'Guil, Puggy, Rath', 'value': 1338}, {'text': 'Gujira 4 Gou', 'value': 2678}, {'text': 'Gum', 'value': 2283}, {'text': 'Gumi Syrup', 'value': 2220}, {'text': 'Gun Mania', 'value': 1276}, {'text': 'Gura', 'value': 2592}, {'text': 'Guren Naomi', 'value': 1580}, {'text': 'Gurida Soumu', 'value': 2937}, {'text': 'Guts no Kani', 'value': 1569}, {'text': 'Guttari', 'value': 1881}, {'text': 'Gyarandoh', 'value': 1049}, {'text': 'Gyoko', 'value': 895}, {'text': 'Gyomania', 'value': 2683}, {'text': 'Gyoukou (Yaki Rio)', 'value': 2645}, {'text': 'Gyuunyuu Linda, Katagiri Atsuko', 'value': 1984}, {'text': 'H0rs3', 'value': 2862}, {'text': 'HARIKONOTORR midoh', 'value': 702}, {'text': 'HARUCC20', 'value': 424}, {'text': 'HEATWAVE', 'value': 1168}, {'text': 'HIbakichi', 'value': 2687}, {'text': 'Ha-ru', 'value': 1506}, {'text': 'Hachi Duchi', 'value': 582}, {'text': 'Hachigatsu Iko', 'value': 2481}, {'text': 'Hachimaru/ Saruya Hachi', 'value': 1312}, {'text': 'Hachisu/ OKUYO Saya', 'value': 1867}, {'text': 'Hacho', 'value': 760}, {'text': 'Hagi', 'value': 532}, {'text': 'Hagiyoshi', 'value': 1409}, {'text': 'Hagure Maniacs', 'value': 1502}, {'text': 'Hai', 'value': 1740}, {'text': 'Haiki', 'value': 1121}, {'text': 'Haikibutsushorijou', 'value': 2674}, {'text': 'Hakuari', 'value': 1787}, {'text': 'Hakujira Uminekodan', 'value': 587}, {'text': 'Halakadira', 'value': 2134}, {'text': 'Halco', 'value': 585}, {'text': 'HalcyonWinter', 'value': 506}, {'text': 'Hamukororo', 'value': 3130}, {'text': 'Hamutaro', 'value': 546}, {'text': 'Hana', 'value': 2660}, {'text': 'Hanabi', 'value': 1411}, {'text': 'Hanafubuki Gorilla', 'value': 2664}, {'text': 'Hanamaki Kaeru', 'value': 1970}, {'text': 'Hanamoto Ari', 'value': 43}, {'text': 'Hanamura Shikika', 'value': 2708}, {'text': 'Hanayori Kemono', 'value': 667}, {'text': 'Haniwamania', 'value': 321}, {'text': 'Happy', 'value': 2956}, {'text': 'Harada', 'value': 647}, {'text': 'Haraguro Tenshi', 'value': 698}, {'text': 'Harami Tori', 'value': 864}, {'text': 'Haramiya', 'value': 2157}, {'text': 'Hardyboy', 'value': 1503}, {'text': 'Hardyboy and Braineater Rob', 'value': 552}, {'text': 'Hari', 'value': 362}, {'text': 'Harmarist', 'value': 2553}, {'text': 'Harmarist and Kitaness', 'value': 353}, {'text': 'Haro', 'value': 1000}, {'text': 'Haruaki', 'value': 1345}, {'text': 'Haruchika', 'value': 416}, {'text': 'Harugoya', 'value': 1203}, {'text': 'Haruka Minami', 'value': 2666}, {'text': 'Haruki', 'value': 2142}, {'text': 'Harumachi Itsuko', 'value': 34}, {'text': 'Harumitsu', 'value': 2295}, {'text': 'Haruori', 'value': 994}, {'text': 'Harusuke', 'value': 2032}, {'text': 'Harusuke, Itadakicat &amp; Nekouri', 'value': 540}, {'text': 'Haruta', 'value': 905}, {'text': 'Haruya Nagumo', 'value': 1615}, {'text': 'Hasekura', 'value': 1777}, {'text': 'Hash', 'value': 100}, {'text': 'Hashikure Tarou', 'value': 2528}, {'text': 'Hashinoha', 'value': 1040}, {'text': 'Hatonic', 'value': 2661}, {'text': 'Hatoya Kobayashi', 'value': 1745}, {'text': 'Hattori Mitsuka', 'value': 1349}, {'text': 'Hayama Rei Dog Ear', 'value': 1923}, {'text': 'Hayashi', 'value': 722}, {'text': 'Hayashida Toranosuke', 'value': 981}, {'text': 'Haychel', 'value': 784}, {'text': 'Hayuta', 'value': 1318}, {'text': 'Hazaki Ryou', 'value': 262}, {'text': 'Hazama', 'value': 1321}, {'text': 'Hazio', 'value': 2243}, {'text': 'Hazuki Aoi', 'value': 1140}, {'text': 'Hazuki Ryou', 'value': 1361}, {'text': 'Heartless K*moke', 'value': 172}, {'text': 'Heather Burton', 'value': 97}, {'text': 'Heddy', 'value': 2993}, {'text': 'Heereis', 'value': 1792}, {'text': 'Hekicha', 'value': 1653}, {'text': 'Helbram', 'value': 2853}, {'text': 'Hemu', 'value': 1116}, {'text': 'Hemuchang', 'value': 3176}, {'text': 'Hentai B &amp; Vee Stitch', 'value': 1467}, {'text': 'Herahera', 'value': 388}, {'text': 'Hero Rukawa', 'value': 1067}, {'text': 'HerrAardy', 'value': 1870}, {'text': 'Hibakichi', 'value': 2155}, {'text': 'HibariHiro', 'value': 888}, {'text': 'Hibino Tomoki &amp; Shima Seiryuu', 'value': 1163}, {'text': 'Hickeybickeyboo', 'value': 1505}, {'text': 'Hidari Ogawa', 'value': 988}, {'text': 'Hidari Pory5n', 'value': 1124}, {'text': 'Higashi Sangoku Kamen', 'value': 1576}, {'text': 'Hige Daifuku', 'value': 1167}, {'text': 'Higemori Gen', 'value': 1680}, {'text': 'Higure Samon', 'value': 2127}, {'text': 'Hiiragi Masaki', 'value': 2378}, {'text': 'Hiiragi Misaki', 'value': 913}, {'text': 'Hiiragi Mizuka', 'value': 850}, {'text': 'Hikari', 'value': 1707}, {'text': 'Hikaru Aranaga', 'value': 509}, {'text': 'Hima', 'value': 3028}, {'text': 'Himawari Souya', 'value': 2206}, {'text': 'Himemiko', 'value': 589}, {'text': 'Himiko Adachi', 'value': 1405}, {'text': 'Himitu Yakyubu', 'value': 1608}, {'text': 'Himuro Sakura', 'value': 1430}, {'text': 'Himuro Shizuku', 'value': 826}, {'text': 'Hinahara Yashiki', 'value': 1858}, {'text': 'Hinako', 'value': 333}, {'text': 'Hinako Takanaga', 'value': 1478}, {'text': 'Hinami', 'value': 464}, {'text': 'Hinata Takayuki', 'value': 510}, {'text': 'Hinata Yagaki', 'value': 2747}, {'text': 'Hinatsu', 'value': 2918}, {'text': 'Hindenburg', 'value': 902}, {'text': 'Hinemosu Notari', 'value': 725}, {'text': 'Hinotora', 'value': 2798}, {'text': 'Hirano', 'value': 2623}, {'text': 'Hirezushi', 'value': 2910}, {'text': 'Hiro', 'value': 1688}, {'text': 'Hiroko', 'value': 2365}, {'text': 'Hiroshi', 'value': 1025}, {'text': 'Hitomi Kurisu', 'value': 2020}, {'text': 'Hitsuji', 'value': 1382}, {'text': 'Hitsuka', 'value': 1846}, {'text': 'Hitsunekun', 'value': 2966}, {'text': 'Hituka', 'value': 227}, {'text': 'Hiya (Gumiyasan)', 'value': 2024}, {'text': 'Hiyo', 'value': 185}, {'text': 'Hizuki Haruka', 'value': 986}, {'text': 'Hladilnik', 'value': 3179}, {'text': 'Ho-Ricom(Miso)', 'value': 1146}, {'text': 'Hoba Hideaki', 'value': 747}, {'text': 'Hobi (Gekkou Touzoku)', 'value': 2746}, {'text': 'Hokkyoku Kumaneko', 'value': 370}, {'text': 'HolloNut', 'value': 53}, {'text': 'Honami Majo', 'value': 745}, {'text': 'Honeorizon', 'value': 1571}, {'text': 'Honey', 'value': 528}, {'text': 'Honey Fish', 'value': 1264}, {'text': 'Honey HQ', 'value': 2786}, {'text': 'Honey QP', 'value': 1949}, {'text': 'Honobo Yukotogaketo', 'value': 651}, {'text': 'Honpo KES (Keisuke)', 'value': 1247}, {'text': 'Hontoku', 'value': 2422}, {'text': 'Horaana de Coffee (3ji)', 'value': 226}, {'text': 'Hori Makoto', 'value': 2200}, {'text': 'Horihone Saizou', 'value': 1935}, {'text': 'Horror Akiba', 'value': 1877}, {'text': 'Hoshiai Hilo', 'value': 1091}, {'text': 'Hoshieda', 'value': 2946}, {'text': 'Hoshino Lily', 'value': 643}, {'text': 'Hoshino Minato', 'value': 1254}, {'text': 'Hoshino Rumia', 'value': 2403}, {'text': 'Hotcha', 'value': 2784}, {'text': 'Hufnaar', 'value': 1880}, {'text': 'Huka', 'value': 2713}, {'text': 'Hulder', 'value': 2770}, {'text': 'Hummel', 'value': 2098}, {'text': 'Husky', 'value': 1115}, {'text': 'Hydrogen', 'value': 2208}, {'text': 'Hyper Blonde', 'value': 2282}, {'text': 'IIvochka', 'value': 3108}, {'text': 'IKEGAMI Shougo', 'value': 1708}, {'text': 'IKUTA Mugi', 'value': 318}, {'text': 'INAX', 'value': 3009}, {'text': 'Ian Hanks', 'value': 551}, {'text': 'Ibuki You', 'value': 116}, {'text': 'Ice Cloud', 'value': 220}, {'text': 'IceBlizzard', 'value': 1101}, {'text': 'Iceman Blue', 'value': 2258}, {'text': 'Ichi', 'value': 1246}, {'text': 'Ichigaya Mor', 'value': 2105}, {'text': 'Ichiha', 'value': 2500}, {'text': 'Ichihara Yukino and Yukigakure', 'value': 54}, {'text': 'Ichikata', 'value': 335}, {'text': 'Ichikawa Ichiko', 'value': 766}, {'text': 'Ichikawa Kazuhide', 'value': 1118}, {'text': 'Ichikawa Kei', 'value': 518}, {'text': 'Ichikura Karasawa', 'value': 179}, {'text': 'Ichimura', 'value': 2812}, {'text': 'Ichimura Hitoshi', 'value': 2519}, {'text': 'Ichinomiya Shihan', 'value': 1658}, {'text': 'Ichitaka', 'value': 290}, {'text': 'Icica', 'value': 2061}, {'text': 'Icybeak', 'value': 3172}, {'text': 'Ideoka Aiji', 'value': 2563}, {'text': 'Ike Reibun', 'value': 1746}, {'text': 'Ikezaki Misa', 'value': 420}, {'text': 'Iko', 'value': 1697}, {'text': 'Ikujinashi no Fetishist', 'value': 2465}, {'text': 'Ikusa Miyamoto', 'value': 824}, {'text': 'Ikuto', 'value': 727}, {'text': 'Ikuyasu', 'value': 1445}, {'text': 'Imada Makoto', 'value': 947}, {'text': 'Imai Hanako', 'value': 1892}, {'text': 'Imaki Hitotose', 'value': 198}, {'text': 'Immelmann', 'value': 219}, {'text': 'ImpXimon', 'value': 2533}, {'text': 'InYouAndI', 'value': 492}, {'text': 'Inaba Cozy', 'value': 628}, {'text': 'Inakagurashi', 'value': 2218}, {'text': 'Inamori', 'value': 1650}, {'text': 'Inao Maasa', 'value': 583}, {'text': 'Inari', 'value': 2473}, {'text': 'Inazumasaru', 'value': 1435}, {'text': 'Incase', 'value': 652}, {'text': 'Incho', 'value': 1560}, {'text': 'Inishie no Nushi', 'value': 2315}, {'text': 'InkStone', 'value': 1541}, {'text': 'Inoby', 'value': 1810}, {'text': 'Inochi Wazuka', 'value': 547}, {'text': 'Inomoto Rikako', 'value': 2596}, {'text': 'Inose', 'value': 686}, {'text': 'Inoue Yuki', 'value': 1993}, {'text': 'Insomniel', 'value': 1965}, {'text': 'InuZumi', 'value': 328}, {'text': 'Inufuro', 'value': 2431}, {'text': 'Inugami Ro', 'value': 2899}, {'text': 'Inugami Sukekiyo', 'value': 2785}, {'text': 'Inugami Toroya', 'value': 1150}, {'text': 'Inui', 'value': 1897}, {'text': 'Inuima', 'value': 1930}, {'text': 'Inuki', 'value': 233}, {'text': 'Inumaru', 'value': 1489}, {'text': 'Inumimi Moeta', 'value': 2719}, {'text': 'Inumiso', 'value': 925}, {'text': 'Inumog', 'value': 2370}, {'text': 'Inutoki', 'value': 1379}, {'text': 'Inuyama', 'value': 1814}, {'text': 'Inuyashiki', 'value': 2727}, {'text': 'Ippo', 'value': 1702}, {'text': 'Iroito', 'value': 1617}, {'text': 'Irori', 'value': 282}, {'text': 'Irori Yui', 'value': 1727}, {'text': 'Isa', 'value': 2404}, {'text': 'Isako', 'value': 2885}, {'text': 'Ishida Kaname', 'value': 666}, {'text': 'Ishigami ni wi', 'value': 2167}, {'text': 'Ishoku Dougen', 'value': 2633}, {'text': 'Itadaki Cat', 'value': 1082}, {'text': 'Itameshi', 'value': 1704}, {'text': 'Itami', 'value': 1778}, {'text': 'Itaru', 'value': 631}, {'text': 'Itoda', 'value': 3062}, {'text': 'Itose Ikuto', 'value': 1419}, {'text': 'Itsuki Makoto', 'value': 211}, {'text': 'Ittsui Jun', 'value': 2842}, {'text': 'Iwami Shouko', 'value': 232}, {'text': 'Iwano', 'value': 1691}, {'text': 'Iztli', 'value': 1922}, {'text': 'Izumi', 'value': 748}, {'text': 'Izumi Aki', 'value': 1774}, {'text': 'Izumi Gakuen', 'value': 563}, {'text': 'Izumi Kureha', 'value': 690}, {'text': 'Izumi Rion', 'value': 2874}, {'text': 'Izumi Tsukimori', 'value': 1542}, {'text': 'J.O.C e.go!!', 'value': 2705}, {'text': 'J3T', 'value': 309}, {'text': 'Jackaloo', 'value': 758}, {'text': 'Jaco', 'value': 2951}, {'text': 'Jacob Mott &amp; Patrick Fillion', 'value': 2092}, {'text': 'Jailbird', 'value': 603}, {'text': 'Jairou', 'value': 1452}, {'text': 'Jakou Nezumi', 'value': 2038}, {'text': 'Jaleo', 'value': 2476}, {'text': 'Jamboree!/ jin]', 'value': 1770}, {'text': 'James Hotate', 'value': 2511}, {'text': 'James Howard', 'value': 275}, {'text': 'Jasdavi', 'value': 2151}, {'text': 'Jasonafex', 'value': 141}, {'text': 'Jay Huskeh', 'value': 1079}, {'text': 'Jay Mutt', 'value': 461}, {'text': 'Jay Naylor', 'value': 897}, {'text': 'Jay-R', 'value': 2991}, {'text': 'JayEm', 'value': 768}, {'text': 'JayKasai', 'value': 2321}, {'text': 'Jeffrey Carrion', 'value': 2078}, {'text': 'Jet Monster', 'value': 9}, {'text': 'Jigkey6', 'value': 1198}, {'text': 'Jiita', 'value': 1936}, {'text': 'Jin', 'value': 792}, {'text': 'Jiraiya', 'value': 2051}, {'text': 'Jiro', 'value': 2792}, {'text': 'Jisyakunyudo (Hayuta)', 'value': 2113}, {'text': 'Jockman87', 'value': 467}, {'text': 'Joey St. John', 'value': 694}, {'text': 'Joojoo', 'value': 1895}, {'text': 'Josman', 'value': 1663}, {'text': 'JouigiDragon', 'value': 3072}, {'text': 'Jtu', 'value': 2950}, {'text': 'Ju', 'value': 263}, {'text': 'Juan Gotoh', 'value': 2029}, {'text': 'Jumping Dogeza', 'value': 2290}, {'text': 'Junjou Otome (Yuka)', 'value': 2594}, {'text': 'Jurietto Syuppon', 'value': 1921}, {'text': 'Justsyl', 'value': 1310}, {'text': 'Juumaru Shigeru', 'value': 1396}, {'text': 'Jyunintoiro', 'value': 2022}, {'text': 'K. K usako', 'value': 249}, {'text': 'K/N/Brothers', 'value': 866}, {'text': 'KAKUGARI Kyoudai', 'value': 2704}, {'text': 'KAMI D.', 'value': 469}, {'text': 'KATOU Sumio', 'value': 1076}, {'text': 'KAZU', 'value': 536}, {'text': 'KENN', 'value': 324}, {'text': 'KIKKAWA Shou', 'value': 203}, {'text': 'KIMURA Hidesato', 'value': 1884}, {'text': 'KM-15', 'value': 533}, {'text': 'KRT!', 'value': 1125}, {'text': 'KS', 'value': 2480}, {'text': 'KUMAK', 'value': 2146}, {'text': 'KaKhaO', 'value': 3144}, {'text': 'Kabe', 'value': 182}, {'text': 'Kabier', 'value': 1901}, {'text': 'Kabier and Jasonfex', 'value': 875}, {'text': 'Kabosu', 'value': 2603}, {'text': 'Kabu', 'value': 926}, {'text': 'Kadarinka', 'value': 1019}, {'text': 'Kadath', 'value': 1928}, {'text': 'Kadota Sakana', 'value': 2149}, {'text': 'Kaede', 'value': 1579}, {'text': 'Kael', 'value': 463}, {'text': 'Kagami Satoi', 'value': 696}, {'text': 'Kagari Nakiwo', 'value': 627}, {'text': 'Kagayakitei', 'value': 267}, {'text': 'Kagechin', 'value': 2269}, {'text': 'Kagemusha', 'value': 701}, {'text': 'Kahru', 'value': 287}, {'text': 'Kai Makoto', 'value': 1598}, {'text': 'Kaidou Kana', 'value': 1661}, {'text': 'Kailys', 'value': 1075}, {'text': 'Kaimon15', 'value': 815}, {'text': 'Kairi', 'value': 1988}, {'text': 'Kaiser Zero-Shiki', 'value': 2582}, {'text': 'Kaiten/ Tsutomu', 'value': 1614}, {'text': 'Kaito Darksnow', 'value': 2840}, {'text': 'Kaito Shirou', 'value': 2070}, {'text': 'Kaitou Yuuhi', 'value': 241}, {'text': 'Kaitou Yuuhi, Yukimachi Tounosuke', 'value': 2796}, {'text': 'Kajiki', 'value': 2119}, {'text': 'Kajitsu', 'value': 20}, {'text': 'Kakenari', 'value': 2624}, {'text': 'Kakusei Desire', 'value': 1269}, {'text': 'Kamaboko', 'value': 236}, {'text': 'Kamaboko RED', 'value': 1480}, {'text': 'Kamachi 4-Gou', 'value': 1520}, {'text': 'Kamachi 4-gou', 'value': 2285}, {'text': 'Kamado', 'value': 165}, {'text': 'Kame', 'value': 2369}, {'text': 'Kamena Kaoji', 'value': 3085}, {'text': 'Kamicheetah', 'value': 1565}, {'text': 'Kaminosaki', 'value': 2964}, {'text': 'Kamisae Ryouya', 'value': 1010}, {'text': 'Kamishi Yue', 'value': 1199}, {'text': 'Kamishima Akira', 'value': 2237}, {'text': 'Kamitake', 'value': 2821}, {'text': 'Kamiyoshi', 'value': 796}, {'text': 'Kamogawa', 'value': 1797}, {'text': 'Kamome', 'value': 2060}, {'text': 'Kamoshika Ryo', 'value': 2995}, {'text': 'KamuDragon', 'value': 2997}, {'text': 'KamuiJack', 'value': 2223}, {'text': 'Kan da chi', 'value': 1213}, {'text': 'Kana Kouduki', 'value': 322}, {'text': 'Kanaezushi', 'value': 1572}, {'text': 'Kanako Nagi', 'value': 662}, {'text': 'Kanan', 'value': 2140}, {'text': 'Kanbayashi Takaki', 'value': 1402}, {'text': 'Kanbe Chuji', 'value': 900}, {'text': 'Kandagawa Gufu', 'value': 2702}, {'text': 'Kaneda Goen', 'value': 365}, {'text': 'Kangaroo Kick', 'value': 180}, {'text': 'Kangarookick', 'value': 555}, {'text': 'Kanibasami', 'value': 2351}, {'text': 'Kaniko', 'value': 397}, {'text': 'Kanimaru', 'value': 527}, {'text': 'Kanipon', 'value': 113}, {'text': 'Kannagi Haruka', 'value': 400}, {'text': 'Kannazuki Aya', 'value': 638}, {'text': 'Kanno Izuka', 'value': 1998}, {'text': 'Kanno Izuka, Narumi', 'value': 30}, {'text': 'Kanpachi', 'value': 530}, {'text': 'Kansaibijutu Insatu &amp; Suzutousydou Insatu', 'value': 1635}, {'text': 'Kanyapyi', 'value': 2299}, {'text': 'Kanyou Shounen (Ura)', 'value': 1224}, {'text': 'Kanzaki Nemu', 'value': 2698}, {'text': 'Kanzaki Yuzu', 'value': 2386}, {'text': 'Kapibara', 'value': 2408}, {'text': 'Kappa', 'value': 35}, {'text': 'Kappax', 'value': 3082}, {'text': 'Karaage', 'value': 2381}, {'text': 'Karanarinosu', 'value': 2317}, {'text': 'Karasukiboshi', 'value': 1426}, {'text': 'Karasuma Pink Higashiiru', 'value': 1776}, {'text': 'Karasuma Piyohiko', 'value': 2561}, {'text': 'Karasuma Yayoi', 'value': 2011}, {'text': 'Karasuneko (NEKOME Nora)', 'value': 188}, {'text': 'Karukanko', 'value': 273}, {'text': 'Karuma Tatsurou', 'value': 958}, {'text': 'Karune Ichijo', 'value': 857}, {'text': 'Kasai Kowmei', 'value': 2502}, {'text': 'Kasane Haruo', 'value': 835}, {'text': 'Kashima', 'value': 999}, {'text': 'Kashimada Shiki', 'value': 1175}, {'text': 'Kashio', 'value': 1438}, {'text': 'Kashiwa', 'value': 1406}, {'text': 'Kasshoku Waisei', 'value': 1421}, {'text': 'Kasuga Souichi', 'value': 2052}, {'text': 'Kasukabe Akira', 'value': 957}, {'text': 'Kasukabe and Akira', 'value': 1237}, {'text': 'Kata', 'value': 2524}, {'text': 'Katagiri Atsuko, Gyuunyuu Rinda', 'value': 412}, {'text': 'Kataru', 'value': 2222}, {'text': 'Kateran', 'value': 2426}, {'text': 'Katoh Muu', 'value': 1064}, {'text': 'Katou Chakichi', 'value': 2118}, {'text': 'Katou Jun', 'value': 1872}, {'text': 'Katou Teppei', 'value': 2947}, {'text': 'Katsuke', 'value': 259}, {'text': 'Katze', 'value': 505}, {'text': 'Kaukau', 'value': 2129}, {'text': 'Kawada Shogo', 'value': 329}, {'text': 'Kawaisaw', 'value': 343}, {'text': 'Kawamoto Banri', 'value': 1241}, {'text': 'Kaya', 'value': 2309}, {'text': 'Kayama Kifumi', 'value': 982}, {'text': 'Kayama Noriaki', 'value': 2419}, {'text': 'Kaylii & Kadath', 'value': 3177}, {'text': 'Kazuhide ichikawa', 'value': 2469}, {'text': 'Kazuka Minami', 'value': 712}, {'text': 'Kazuki and Matsuo', 'value': 2736}, {'text': 'Kazusa Takashima', 'value': 1934}, {'text': 'Kazuya', 'value': 159}, {'text': 'Kazuyuki Amemiya', 'value': 2710}, {'text': 'Kei', 'value': 1705}, {'text': 'Keisuke', 'value': 2026}, {'text': 'Keizuki Suuri', 'value': 950}, {'text': 'Kemeo', 'value': 2271}, {'text': 'Kemukemuke', 'value': 15}, {'text': 'Ken', 'value': 1566}, {'text': 'Ken Tatsuse', 'value': 1655}, {'text': 'Kenashi Ai', 'value': 446}, {'text': 'Kengai San', 'value': 1742}, {'text': 'Kenn Fudou', 'value': 280}, {'text': 'Kenoru', 'value': 2889}, {'text': 'Kenta', 'value': 2612}, {'text': 'Kenzofong', 'value': 1823}, {'text': 'Keto and Kashira', 'value': 1111}, {'text': 'Kezukaya', 'value': 794}, {'text': 'Kibitko', 'value': 664}, {'text': 'Kichijyoji Maki', 'value': 439}, {'text': 'Kickingshoes', 'value': 1486}, {'text': 'Kien-Biu', 'value': 931}, {'text': 'Kiep Out', 'value': 984}, {'text': 'Kigurumi Marmot', 'value': 1268}, {'text': 'Kihito', 'value': 2405}, {'text': 'Kiina Vitamin', 'value': 1588}, {'text': 'Kijima Daisyarin', 'value': 2652}, {'text': 'Kijima Hyougo', 'value': 817}, {'text': 'Kikaider Reijhiro', 'value': 1911}, {'text': 'Kiku Yarou', 'value': 1458}, {'text': 'Kikuchi', 'value': 503}, {'text': 'Kikunyi', 'value': 2649}, {'text': 'Killer Bambi', 'value': 1803}, {'text': 'Killing Sense', 'value': 2270}, {'text': 'Killioma', 'value': 4}, {'text': 'Kimagu', 'value': 2777}, {'text': 'Kimagure Monja', 'value': 3060}, {'text': 'Kimidori Arisa', 'value': 1845}, {'text': 'Kimura', 'value': 2933}, {'text': 'Kimuti', 'value': 2635}, {'text': 'Kin no Tamamushi', 'value': 372}, {'text': 'Kinako Bou', 'value': 1314}, {'text': 'Kinako, Ooki', 'value': 685}, {'text': 'Kinari', 'value': 2799}, {'text': 'Kine', 'value': 2068}, {'text': 'KingAsphy', 'value': 3103}, {'text': 'Kinoshita Jiroh', 'value': 672}, {'text': 'Kinui Mameko and Saitou Maho', 'value': 1974}, {'text': 'Kira Nerisu, Tecfront', 'value': 860}, {'text': 'Kirimoto Yuuji', 'value': 94}, {'text': 'Kirimoto Yuuji &amp; kokokisu', 'value': 599}, {'text': 'Kirin', 'value': 595}, {'text': 'Kiriya', 'value': 2694}, {'text': 'Kiriya Gymno', 'value': 970}, {'text': 'Kiriya/Gimno', 'value': 2204}, {'text': 'Kiriyama Machi', 'value': 1686}, {'text': 'Kirsi', 'value': 450}, {'text': 'Kisa', 'value': 2457}, {'text': 'Kisaki', 'value': 1119}, {'text': 'Kisaki Noah', 'value': 2921}, {'text': 'Kisaragi Minami', 'value': 1536}, {'text': 'Kisaragi Mizu', 'value': 2695}, {'text': 'Kishiguma', 'value': 1942}, {'text': 'Kishiguma Toragrou', 'value': 2239}, {'text': 'Kisho Muri', 'value': 101}, {'text': 'KitHawking', 'value': 207}, {'text': 'Kita', 'value': 1874}, {'text': 'Kitagaoka Ado', 'value': 1636}, {'text': 'Kitagawa', 'value': 379}, {'text': 'Kitaichi Naco', 'value': 962}, {'text': 'Kitajima', 'value': 887}, {'text': 'Kitaness', 'value': 2463}, {'text': 'Kitani Ikkou', 'value': 2376}, {'text': 'Kitayori Minami', 'value': 1600}, {'text': 'Kitazawa Haruka', 'value': 1559}, {'text': 'Kito', 'value': 946}, {'text': 'Kitora', 'value': 2193}, {'text': 'Kitora and Kuroma', 'value': 1477}, {'text': 'Kitsune', 'value': 1866}, {'text': 'Kitsune Choukan', 'value': 368}, {'text': 'Kitsune Miyashita', 'value': 327}, {'text': 'Kivwolf &amp; ReDoXX', 'value': 2569}, {'text': 'Kiwami Kirabiki', 'value': 1531}, {'text': 'Kiyo', 'value': 2122}, {'text': 'Kiyomiya Ryou', 'value': 541}, {'text': 'Kiyosumikairi', 'value': 2791}, {'text': 'Kizuna Aikawa', 'value': 1427}, {'text': 'Klonoa', 'value': 2737}, {'text': 'Knuckle Chop', 'value': 2025}, {'text': 'Ko Tora', 'value': 2806}, {'text': 'Ko-Gami', 'value': 2390}, {'text': 'Ko-ri Azuki', 'value': 2619}, {'text': 'Kobayashi Smeagol', 'value': 985}, {'text': 'Kobouzu', 'value': 2156}, {'text': 'Kobu Art', 'value': 3182}, {'text': 'Kobutsushou', 'value': 3003}, {'text': 'Kodaka Kazuma', 'value': 19}, {'text': 'Kodawa Osamu', 'value': 126}, {'text': 'Koeri', 'value': 1476}, {'text': 'Kohata Tsunechika', 'value': 2342}, {'text': 'Koishi Chikasa', 'value': 1794}, {'text': 'Koiuta', 'value': 2247}, {'text': 'Kojima Shoutarou', 'value': 2216}, {'text': 'Kojirou', 'value': 807}, {'text': 'Koka', 'value': 2583}, {'text': 'Kokutenn no Sato', 'value': 2506}, {'text': 'Komaki', 'value': 31}, {'text': 'Kometsubu', 'value': 1196}, {'text': 'Komiyama Komachi', 'value': 1367}, {'text': 'Komo', 'value': 1230}, {'text': 'Komotoda Emai', 'value': 2474}, {'text': 'Komotowaka', 'value': 2015}, {'text': 'Komu', 'value': 2459}, {'text': 'Kon', 'value': 1308}, {'text': 'Konata Hyuura', 'value': 2433}, {'text': 'Konayama Kata', 'value': 642}, {'text': 'Konboi', 'value': 553}, {'text': 'Koneko Gumi, Shounen Marionette', 'value': 2600}, {'text': 'Konekonaku', 'value': 1351}, {'text': 'Konketsu Dopamine', 'value': 252}, {'text': 'Konnatokorono Kinnikumade Kitaerunate', 'value': 342}, {'text': 'Konno Tsugumi', 'value': 2284}, {'text': 'Konsuke', 'value': 1649}, {'text': 'Koro', 'value': 797}, {'text': 'Koshikawa Kyou', 'value': 45}, {'text': 'Kosuke Haruhito', 'value': 70}, {'text': 'Kosuke Poke', 'value': 2494}, {'text': 'Kosuzu', 'value': 813}, {'text': 'Kotoh-R', 'value': 42}, {'text': 'Kotoko', 'value': 245}, {'text': 'Kotokot', 'value': 2417}, {'text': 'Kotori', 'value': 1275}, {'text': 'Kotori Aiko', 'value': 721}, {'text': 'Kotou Jun', 'value': 1387}, {'text': 'Kotsumudi', 'value': 1388}, {'text': 'Koufuku Iinchou', 'value': 55}, {'text': 'Kougami', 'value': 186}, {'text': 'Kougami Eri', 'value': 1325}, {'text': 'Kouji', 'value': 1284}, {'text': 'Kounou', 'value': 1159}, {'text': 'Kousen Zephyr', 'value': 3180}, {'text': 'Koushi', 'value': 2003}, {'text': 'Kousuke Poke', 'value': 270}, {'text': 'Kowmeiism', 'value': 1074}, {'text': 'Koz', 'value': 2160}, {'text': 'Kozakura Shou', 'value': 2608}, {'text': 'Kozirow', 'value': 1385}, {'text': 'Kozouya', 'value': 861}, {'text': 'Ksuga', 'value': 2233}, {'text': 'Ktora and Kuroma', 'value': 2460}, {'text': 'Kubu', 'value': 2135}, {'text': 'Kuchibirukara Sandanjuu', 'value': 1336}, {'text': 'Kudamono Damono', 'value': 1181}, {'text': 'Kugi', 'value': 366}, {'text': 'Kujira no Mori (Ao)', 'value': 1016}, {'text': 'Kuma Hachi', 'value': 1807}, {'text': 'Kumagaya Shin', 'value': 873}, {'text': 'Kumagaya Shin, Yotaka', 'value': 1843}, {'text': 'Kumak, Luwei', 'value': 1861}, {'text': 'Kumammoto', 'value': 3010}, {'text': 'Kumaneko Yamashiro', 'value': 1891}, {'text': 'Kume Natsuo', 'value': 431}, {'text': 'Kuneho', 'value': 3059}, {'text': 'Kuon Mao', 'value': 1253}, {'text': 'Kurada', 'value': 1228}, {'text': 'Kurasawa Makoto', 'value': 689}, {'text': 'Kuren', 'value': 393}, {'text': 'Kurenai Yuuji', 'value': 979}, {'text': 'Kurikama', 'value': 3007}, {'text': 'Kurikomi', 'value': 2013}, {'text': 'Kurimonakaya', 'value': 1789}, {'text': 'Kuriyama Natsuki', 'value': 87}, {'text': 'Kuro', 'value': 255}, {'text': 'Kurocastle', 'value': 2827}, {'text': 'Kurohoshi Hachiko', 'value': 2259}, {'text': 'Kuroi Sumi', 'value': 2884}, {'text': 'Kuroiwa Menou', 'value': 2126}, {'text': 'Kuroiwa Tagaya', 'value': 423}, {'text': 'Kuroka', 'value': 2176}, {'text': 'Kurokawa Juso', 'value': 837}, {'text': 'Kurokiri', 'value': 1687}, {'text': 'Kuroko', 'value': 406}, {'text': 'Kurokuma', 'value': 2424}, {'text': 'Kuroma', 'value': 2418}, {'text': 'Kuromame', 'value': 2629}, {'text': 'Kuromamepack', 'value': 2063}, {'text': 'Kuronezumiinu', 'value': 2567}, {'text': 'Kurono Nanae', 'value': 1906}, {'text': 'Kurono Rokurou', 'value': 1404}, {'text': 'Kuroodod', 'value': 2324}, {'text': 'Kuroshiro', 'value': 1855}, {'text': 'Kuroshitsuji', 'value': 706}, {'text': 'Kurosu', 'value': 268}, {'text': 'Kurosuke AA', 'value': 2520}, {'text': 'Kurotsuki Kyouto Jirou', 'value': 2275}, {'text': 'Kurou Karasu', 'value': 2103}, {'text': 'Kurumi Masho', 'value': 805}, {'text': 'Kurumigi Kurumi', 'value': 1672}, {'text': 'Kuzumi Yuno', 'value': 1786}, {'text': 'Kuzumochi', 'value': 2503}, {'text': 'Kuzumochi &amp; kozi', 'value': 2017}, {'text': 'Kuzumochi, Kozi', 'value': 810}, {'text': 'Kuzuya Toshiyuki', 'value': 1083}, {'text': 'Kuzuyu Kuzukiri', 'value': 2576}, {'text': 'Kwik', 'value': 1675}, {'text': 'Kyantaman', 'value': 1529}, {'text': 'Kyou Kitazawa', 'value': 2108}, {'text': 'Kyozoya', 'value': 2000}, {'text': 'Kyu Shioji', 'value': 2490}, {'text': 'Kyuugou', 'value': 1375}, {'text': 'Kyuuhari / Hazard Barzard', 'value': 1093}, {'text': 'Kyuun', 'value': 2813}, {'text': 'Kzhma', 'value': 3136}, {'text': 'L-CAT, Ohiya kudasai! (Nariko,Teba)', 'value': 598}, {'text': 'LECHE', 'value': 992}, {'text': 'LUNATIQUE', 'value': 1790}, {'text': 'La Pis', 'value': 1130}, {'text': 'Lakehound', 'value': 1468}, {'text': 'Lali', 'value': 2869}, {'text': 'Laosmut', 'value': 3122}, {'text': 'Laosmut', 'value': 3137}, {'text': 'LaraWesker, Novaberry', 'value': 1169}, {'text': 'Lastcrime', 'value': 1647}, {'text': 'Lavenderpandy', 'value': 1620}, {'text': 'Law of Chaos', 'value': 2507}, {'text': 'Lazies', 'value': 2825}, {'text': 'Lego', 'value': 2518}, {'text': 'Leini', 'value': 1640}, {'text': 'Leo Kurosaki', 'value': 975}, {'text': 'Leobo', 'value': 568}, {'text': 'Leonois', 'value': 529}, {'text': 'LetoDoesArt', 'value': 2989}, {'text': 'Levin Aoi', 'value': 2177}, {'text': 'Lew', 'value': 2816}, {'text': 'Libra-11', 'value': 394}, {'text': 'Lily-Tea', 'value': 173}, {'text': 'Lincho', 'value': 109}, {'text': 'LinkLink', 'value': 513}, {'text': 'Linno', 'value': 27}, {'text': 'Lion Heart', 'value': 2227}, {'text': 'Liquid Berry Revolution', 'value': 2795}, {'text': 'Lithium', 'value': 1031}, {'text': 'LizardLars', 'value': 2333}, {'text': 'Locon', 'value': 1764}, {'text': 'Locus', 'value': 1808}, {'text': 'Logan', 'value': 10}, {'text': 'Loneliest', 'value': 1132}, {'text': 'Loui', 'value': 145}, {'text': 'Love Addict', 'value': 2877}, {'text': 'Love Scythe', 'value': 2581}, {'text': 'Lovely Hollow', 'value': 2969}, {'text': 'Lucas Adrian', 'value': 1158}, {'text': 'LuckyClover21', 'value': 2979}, {'text': 'Lucy!', 'value': 2604}, {'text': 'Luka', 'value': 1011}, {'text': 'Lup & Kozi', 'value': 2942}, {'text': 'Luwei', 'value': 2562}, {'text': 'Luxuris', 'value': 1835}, {'text': 'M', 'value': 1135}, {'text': 'M2GO', 'value': 2102}, {'text': 'MADARA Mada', 'value': 480}, {'text': 'MAK.S', 'value': 639}, {'text': 'MD Comics NEO', 'value': 1043}, {'text': 'MICHINOKU Atami', 'value': 234}, {'text': 'MICROMACRO', 'value': 2201}, {'text': 'MM', 'value': 258}, {'text': 'MNTO', 'value': 1699}, {'text': 'MOMOMAN Club ( KURISU Hitomi)', 'value': 848}, {'text': 'MR-GT/KADO', 'value': 2331}, {'text': 'MRPARLON', 'value': 2195}, {'text': 'MSG', 'value': 3016}, {'text': 'MSXE', 'value': 1171}, {'text': 'MTNO', 'value': 743}, {'text': 'Machizou', 'value': 2609}, {'text': 'Macop', 'value': 1117}, {'text': 'Macy Dokku', 'value': 1104}, {'text': 'Madwak', 'value': 1072}, {'text': 'Maeh', 'value': 84}, {'text': 'Maemukina Do M', 'value': 2211}, {'text': 'Magarikoji Lily', 'value': 1060}, {'text': 'Magnus.L.Alexander &amp; Amcelelgort10', 'value': 62}, {'text': 'Mahi', 'value': 1250}, {'text': 'MaiTeik', 'value': 3142}, {'text': 'Maine', 'value': 693}, {'text': 'Mairu', 'value': 1841}, {'text': 'Majihama', 'value': 2086}, {'text': 'Majikichi Anthology', 'value': 1127}, {'text': 'Makarimorph', 'value': 2670}, {'text': 'Maki Murakami', 'value': 1717}, {'text': 'Makimura Maki', 'value': 1631}, {'text': 'Makiron', 'value': 1062}, {'text': 'Makita Masaki', 'value': 1889}, {'text': 'Makita Miki', 'value': 1391}, {'text': 'Makita Misaki', 'value': 470}, {'text': 'Makkuro', 'value': 1574}, {'text': 'Mako', 'value': 46}, {'text': 'Makoto Kanna', 'value': 1289}, {'text': 'Makuro', 'value': 201}, {'text': 'Mamabliss', 'value': 1899}, {'text': 'Mameko Arita', 'value': 742}, {'text': 'Mamina M', 'value': 793}, {'text': 'Manda Ringo', 'value': 369}, {'text': 'Manekineko', 'value': 884}, {'text': 'Mani Mania', 'value': 261}, {'text': 'Manji', 'value': 2943}, {'text': 'Manjiro', 'value': 422}, {'text': 'Manmosu Marimo', 'value': 939}, {'text': 'Manya', 'value': 2716}, {'text': 'Maorenc', 'value': 1557}, {'text': 'Mappa', 'value': 1238}, {'text': 'Maraparte Kojima', 'value': 785}, {'text': 'Marble', 'value': 2755}, {'text': 'Marcy Dog', 'value': 299}, {'text': 'Mare Lunaire', 'value': 1606}, {'text': 'Mareo', 'value': 1270}, {'text': 'Mariano', 'value': 47}, {'text': 'Maribou', 'value': 558}, {'text': 'Mariello', 'value': 253}, {'text': 'Marika Tanimura', 'value': 91}, {'text': 'Mariko', 'value': 640}, {'text': 'Marimo', 'value': 2659}, {'text': 'Marinconia (Marumari', 'value': 1667}, {'text': 'Mario', 'value': 1174}, {'text': 'Mario Yamada', 'value': 1594}, {'text': 'Maririn', 'value': 1563}, {'text': 'Mark Wulfgar', 'value': 61}, {'text': 'Marooned', 'value': 3093}, {'text': 'Mars', 'value': 465}, {'text': 'Marsy_Pawsy', 'value': 3162}, {'text': 'Martan', 'value': 128}, {'text': 'Maru', 'value': 716}, {'text': 'Maru Mokkou', 'value': 2372}, {'text': 'Maru Tendon', 'value': 1257}, {'text': 'Maruberry', 'value': 1590}, {'text': 'Maruchang / Happy Birthday', 'value': 66}, {'text': 'Marumari', 'value': 921}, {'text': 'Marvin T. Raptor', 'value': 1668}, {'text': 'Masahiro Cle', 'value': 2499}, {'text': 'Masahiro Cle and Haduki', 'value': 215}, {'text': 'Masakazu Akagi', 'value': 2421}, {'text': 'Masaki', 'value': 633}, {'text': 'Masaki Makita', 'value': 2782}, {'text': 'Masanori', 'value': 2521}, {'text': 'Masoe', 'value': 1721}, {'text': 'Masuko Toyama', 'value': 1084}, {'text': 'Masurao', 'value': 658}, {'text': 'Matan', 'value': 52}, {'text': 'Matashita Kintama', 'value': 2162}, {'text': 'Matemi', 'value': 3117}, {'text': 'Mato', 'value': 2513}, {'text': 'Mato &amp; KENN', 'value': 1283}, {'text': 'MatoC', 'value': 22}, {'text': 'Matoc', 'value': 271}, {'text': 'Matsu Takeshi', 'value': 2194}, {'text': 'Matsu no An', 'value': 978}, {'text': 'Matsuda 65', 'value': 1821}, {'text': 'Matsumoto Akinari', 'value': 2749}, {'text': 'Matsumoto Azusa', 'value': 1591}, {'text': 'Matsumoto Inaki', 'value': 455}, {'text': 'Matsumoto Kazusa', 'value': 2368}, {'text': 'Matsumoto Kichidi', 'value': 1189}, {'text': 'Matsumoto Noda', 'value': 1595}, {'text': 'Matsunaga Hijiri', 'value': 2924}, {'text': 'Matsuo', 'value': 1020}, {'text': 'Matsuo and Sagara', 'value': 1395}, {'text': 'Mawei', 'value': 2353}, {'text': 'Max', 'value': 1450}, {'text': 'Mayana', 'value': 612}, {'text': 'Mayoi Tsudzuki', 'value': 1244}, {'text': 'Mayoi Tsuzuki', 'value': 2288}, {'text': 'Mayuki', 'value': 2212}, {'text': 'Mayupon', 'value': 2413}, {'text': 'MazedMarten', 'value': 1179}, {'text': 'Mazjojo', 'value': 1977}, {'text': 'Mc Kago', 'value': 644}, {'text': 'McC', 'value': 2634}, {'text': 'McQueen', 'value': 1767}, {'text': 'Mebata Shun', 'value': 881}, {'text': 'Medataya', 'value': 1864}, {'text': 'Medical Care Box', 'value': 2732}, {'text': 'Meesh', 'value': 1834}, {'text': 'Mega, Mochi', 'value': 507}, {'text': 'Megalomania', 'value': 2669}, {'text': 'Megumi', 'value': 1994}, {'text': 'Meguro Linu', 'value': 1812}, {'text': 'Meian', 'value': 1973}, {'text': 'Meiji Chimera', 'value': 2031}, {'text': 'Meishou Misettei (Hatoko)', 'value': 2352}, {'text': 'Mekuru-KuramU', 'value': 915}, {'text': 'Meme50', 'value': 2427}, {'text': 'Memento Mori', 'value': 3017}, {'text': 'Memeo', 'value': 448}, {'text': 'Mennu', 'value': 522}, {'text': 'Menoko', 'value': 677}, {'text': 'Mentai', 'value': 2154}, {'text': 'Mentaiko', 'value': 1601}, {'text': 'Mentaiko &amp; Kobucha', 'value': 285}, {'text': 'Mercurochrome', 'value': 564}, {'text': 'Mescalin', 'value': 2557}, {'text': 'Mesotane', 'value': 1989}, {'text': 'Mew&amp;Siren', 'value': 1278}, {'text': 'MiN', 'value': 2150}, {'text': 'Miburi', 'value': 2153}, {'text': 'MicahFox', 'value': 2841}, {'text': 'Michinoku Atami', 'value': 181}, {'text': 'Mickey the Retriever', 'value': 882}, {'text': 'Midoh Torako', 'value': 1216}, {'text': 'Midori', 'value': 2554}, {'text': 'Midori Kouichi', 'value': 740}, {'text': 'Midoriiro', 'value': 1961}, {'text': 'Midorima Atene', 'value': 2580}, {'text': 'Miga', 'value': 1883}, {'text': 'Miga, Izumi Miwa', 'value': 1535}, {'text': 'Migite', 'value': 1714}, {'text': 'Mikado Yuya', 'value': 1279}, {'text': 'Mikadsukikansokuio', 'value': 169}, {'text': 'Mikaduki Karasu and Po-ju', 'value': 948}, {'text': 'Mikami Hokuto', 'value': 445}, {'text': 'Mikazuki Karasu', 'value': 300}, {'text': 'Mikkoukun', 'value': 2016}, {'text': 'Mikoto Kei', 'value': 929}, {'text': 'Miku Sagawa', 'value': 497}, {'text': 'Mikuni Saho, Tatsune Yumino', 'value': 1315}, {'text': 'Mikurou', 'value': 2626}, {'text': 'Milk Boy', 'value': 650}, {'text': 'Milky', 'value': 2672}, {'text': 'Mimana Orimoto', 'value': 729}, {'text': 'Mimic!', 'value': 498}, {'text': 'Mimoton', 'value': 2699}, {'text': 'Mina', 'value': 2764}, {'text': 'Minagata', 'value': 195}, {'text': 'Minakami Riku', 'value': 1317}, {'text': 'Minami', 'value': 808}, {'text': 'Minami Haruka', 'value': 2292}, {'text': 'Minamo', 'value': 2684}, {'text': 'Minase Sizuku', 'value': 870}, {'text': 'Minasokomori', 'value': 135}, {'text': 'Minazuki Juuzoh', 'value': 579}, {'text': 'Mine Mura', 'value': 2759}, {'text': 'Mine Noujou', 'value': 1332}, {'text': 'Mine Noujou and Mine Mura', 'value': 991}, {'text': 'Minekawa Reko', 'value': 679}, {'text': 'Minemura', 'value': 1103}, {'text': 'Minion', 'value': 1365}, {'text': 'Minokichi', 'value': 865}, {'text': 'Mio', 'value': 1133}, {'text': 'Miroku Kotoko', 'value': 1990}, {'text': 'Misa Iwashita', 'value': 1156}, {'text': 'Misaka Niumu', 'value': 2741}, {'text': 'Misaka Nyuumen', 'value': 787}, {'text': 'Misaka Nyuumen &amp; Mahi', 'value': 2091}, {'text': 'MissOro', 'value': 430}, {'text': 'MisterStallion', 'value': 2648}, {'text': 'Mitarou Teishoku', 'value': 1417}, {'text': 'Miteya / Otapyon', 'value': 1775}, {'text': 'Mito', 'value': 2631}, {'text': 'Mitsuashi', 'value': 2926}, {'text': 'Mitsuashi', 'value': 2936}, {'text': 'Mitsui Jun', 'value': 806}, {'text': 'Mitsuki', 'value': 1657}, {'text': 'Mitsuki Sakura', 'value': 1673}, {'text': 'Mitsuko', 'value': 1888}, {'text': 'Mitsuru', 'value': 1627}, {'text': 'Mitsuya Yoguru', 'value': 2700}, {'text': 'Mitsuya Yorgl', 'value': 571}, {'text': 'Mitui', 'value': 2676}, {'text': 'Miu', 'value': 1071}, {'text': 'Miwa Aoba', 'value': 1428}, {'text': 'Miwa Azusa and Sakakibara Tomomi', 'value': 288}, {'text': 'Miyabi Ash', 'value': 284}, {'text': 'Miyahama Ryou', 'value': 3006}, {'text': 'Miyako Mimeko', 'value': 3131}, {'text': 'Miyashita Kitsune', 'value': 1038}, {'text': 'Miyuki', 'value': 2274}, {'text': 'Miyuu', 'value': 221}, {'text': 'Mizore', 'value': 1907}, {'text': 'Mizukami Ranmaru', 'value': 1107}, {'text': 'Mizuki Gai', 'value': 730}, {'text': 'Mizuki Tama, Akatsuki Riku', 'value': 1039}, {'text': 'Mizuno Inc', 'value': 90}, {'text': 'Mizushima Yui', 'value': 1848}, {'text': 'Mizushiro Yuduki', 'value': 878}, {'text': 'Mizuuchi Mayuko', 'value': 1392}, {'text': 'Mmd', 'value': 1642}, {'text': 'Mo', 'value': 2564}, {'text': 'Mob', 'value': 378}, {'text': 'Mobilemutt', 'value': 1914}, {'text': 'Mochi', 'value': 3000}, {'text': 'Mochi-ko', 'value': 2261}, {'text': 'Mochisuke, Wrong Direction, Bubunhanten', 'value': 1900}, {'text': 'Modem Redpill', 'value': 1080}, {'text': 'Moegi Yukue', 'value': 1948}, {'text': 'Mogiki Hayami', 'value': 2517}, {'text': 'Mohi', 'value': 1894}, {'text': 'Moisama', 'value': 867}, {'text': 'Mokemoke', 'value': 39}, {'text': 'Molly', 'value': 3124}, {'text': 'Molokonomi', 'value': 381}, {'text': 'Momoco', 'value': 2616}, {'text': 'Momoishi', 'value': 1526}, {'text': 'Momoko', 'value': 565}, {'text': 'Momono', 'value': 1659}, {'text': 'Momorawrr', 'value': 678}, {'text': 'Momose Sei', 'value': 2006}, {'text': 'Momose sei', 'value': 534}, {'text': 'Monanko', 'value': 1612}, {'text': 'Monochrome Mitsuno', 'value': 2131}, {'text': 'Monogg', 'value': 471}, {'text': 'Monogusa', 'value': 301}, {'text': 'Monty radiohead sakamoto hayato', 'value': 911}, {'text': 'Moon', 'value': 69}, {'text': 'Moonstalker', 'value': 1500}, {'text': 'Mor', 'value': 517}, {'text': 'Morca Narse', 'value': 1670}, {'text': 'Morespecial', 'value': 1875}, {'text': 'Morikoke', 'value': 833}, {'text': 'Morino Bambi', 'value': 2882}, {'text': 'Morishima Kon', 'value': 1561}, {'text': 'Morisuzu', 'value': 1187}, {'text': 'Moritake', 'value': 44}, {'text': 'Morochin-san', 'value': 2482}, {'text': 'Morota Shigetaka', 'value': 2817}, {'text': 'Morry', 'value': 1463}, {'text': 'Moshi', 'value': 1291}, {'text': 'Moshu', 'value': 2958}, {'text': 'Motoichi', 'value': 2257}, {'text': 'Moyashi', 'value': 1348}, {'text': 'Moza', 'value': 2472}, {'text': 'Mozuku', 'value': 1584}, {'text': 'Mr Baton', 'value': 38}, {'text': 'Mr.Cores', 'value': 3008}, {'text': 'MrBaton', 'value': 3178}, {'text': 'MsObscure', 'value': 2484}, {'text': 'Mu', 'value': 572}, {'text': 'Mube', 'value': 2133}, {'text': 'Mudflat', 'value': 401}, {'text': 'MugenCanvas', 'value': 1028}, {'text': 'Mujina', 'value': 1596}, {'text': 'Mukaunosato Isuke', 'value': 156}, {'text': 'Mukyuu', 'value': 2087}, {'text': 'Mura Nanashino', 'value': 33}, {'text': 'Murakami', 'value': 918}, {'text': 'Murasaki Nyaa', 'value': 1981}, {'text': 'Murasame  Maru', 'value': 2689}, {'text': 'Murmur Heaven 16', 'value': 1021}, {'text': 'Mushiba', 'value': 2611}, {'text': 'Mushikera', 'value': 1575}, {'text': 'Muskie', 'value': 279}, {'text': 'Muskie, Tolok, Drhoz, Slimywolf', 'value': 484}, {'text': 'Mustang R. Wolver', 'value': 703}, {'text': 'Musukichi', 'value': 2650}, {'text': 'Mutou Mato', 'value': 1629}, {'text': 'Mutsuki Ran', 'value': 1054}, {'text': 'Mutsumix', 'value': 2399}, {'text': 'Myure', 'value': 408}, {'text': 'N.G.I/KOUSAKA Akiho', 'value': 2316}, {'text': 'N/A', 'value': 2389}, {'text': 'NAGI Ichi', 'value': 942}, {'text': 'NANAKO', 'value': 3023}, {'text': 'NARUSE Isa', 'value': 1517}, {'text': 'NATSUME Isaku', 'value': 2174}, {'text': 'NISHIDA Higashi', 'value': 1782}, {'text': 'NIXXXBOT', 'value': 2970}, {'text': 'NX-3000', 'value': 2586}, {'text': 'Nabeneco', 'value': 1860}, {'text': 'Naco', 'value': 1499}, {'text': 'Nadine Hartwig', 'value': 1996}, {'text': 'Naes', 'value': 1497}, {'text': 'Naga Ichi', 'value': 2774}, {'text': 'Naganolila', 'value': 1638}, {'text': 'Nagi Ichi', 'value': 2330}, {'text': 'Nakagawa Waka', 'value': 2787}, {'text': 'Nakaji Hana', 'value': 2250}, {'text': 'Nakajima Kotoko', 'value': 2338}, {'text': 'Nakajou Akira', 'value': 2870}, {'text': 'Nakajyo', 'value': 1716}, {'text': 'Nakamuratei', 'value': 310}, {'text': 'Nakanoo Kei', 'value': 373}, {'text': 'Nakaore Porkbits', 'value': 3002}, {'text': 'Nakayuki', 'value': 1844}, {'text': 'Nako', 'value': 60}, {'text': 'Nakoudo', 'value': 809}, {'text': 'Nama Wasabi Honten', 'value': 632}, {'text': 'Namaiki and Camopus', 'value': 1412}, {'text': 'Namaru', 'value': 2276}, {'text': 'Namazakana', 'value': 573}, {'text': 'Name', 'value': 2036}, {'text': 'Namekata Fumiaki', 'value': 868}, {'text': 'Namusan', 'value': 2293}, {'text': 'Nana Humistuki', 'value': 2057}, {'text': 'Nanabishi Hiro', 'value': 834}, {'text': 'Nanahoshi Suama', 'value': 433}, {'text': 'Nanai', 'value': 1138}, {'text': 'Nanai Yuri', 'value': 736}, {'text': 'Nanairo-Koubou', 'value': 1005}, {'text': 'Nanamatsu Kenji', 'value': 2410}, {'text': 'Nanami Kasuga', 'value': 2132}, {'text': 'Nanamoto', 'value': 2953}, {'text': 'Nanana Setoyasu', 'value': 1320}, {'text': 'Nananachu', 'value': 924}, {'text': 'Nanashi Shounen', 'value': 429}, {'text': 'Nangoku Bouzu', 'value': 1}, {'text': 'Nanjou Papiko', 'value': 1263}, {'text': 'Nanjou Tsugumi', 'value': 25}, {'text': 'Nanjoyo Papiko', 'value': 2753}, {'text': 'Nanka no Atama', 'value': 2546}, {'text': 'Nankai no Sizimi', 'value': 545}, {'text': 'Nao', 'value': 1678}, {'text': 'Nao Hiren', 'value': 2765}, {'text': 'Nao Michi', 'value': 2525}, {'text': 'Naoki', 'value': 1735}, {'text': 'Naokichi', 'value': 1095}, {'text': 'Naop', 'value': 1303}, {'text': 'Nari', 'value': 1092}, {'text': 'Nariko', 'value': 1752}, {'text': 'NaritamaSaty', 'value': 1547}, {'text': 'Narse', 'value': 1160}, {'text': 'Narse and Dreamous', 'value': 2617}, {'text': 'NaruEver', 'value': 1622}, {'text': 'Narukami', 'value': 1357}, {'text': 'Narusawa Sora', 'value': 2707}, {'text': 'Narushige and Rinpei', 'value': 482}, {'text': 'Nasuo', 'value': 2541}, {'text': 'Natasha', 'value': 175}, {'text': 'Natsuba Yashi', 'value': 2010}, {'text': 'Natsuki Coco', 'value': 2928}, {'text': 'Natsuki Marina', 'value': 2925}, {'text': 'Natsume Takao', 'value': 274}, {'text': 'Natsumi Sorano', 'value': 134}, {'text': 'Natsuo', 'value': 435}, {'text': 'Natsuo Monaka', 'value': 814}, {'text': 'Natsutama', 'value': 2751}, {'text': 'Nattsu', 'value': 2377}, {'text': 'Nattu', 'value': 1403}, {'text': 'Natural High', 'value': 2855}, {'text': 'Nayo', 'value': 2875}, {'text': 'Nayoshi', 'value': 2398}, {'text': 'Nayuzaki Natsumi', 'value': 1524}, {'text': 'Neash', 'value': 3102}, {'text': 'Necrosmos', 'value': 2287}, {'text': 'Nega Akio', 'value': 2438}, {'text': 'Negahyst', 'value': 2067}, {'text': 'Negi', 'value': 2359}, {'text': 'Neko Maru Rentarou', 'value': 1532}, {'text': 'Nekogen', 'value': 561}, {'text': 'Nekojishi', 'value': 1916}, {'text': 'Nekomaru Rentarou', 'value': 1209}, {'text': 'Nekota Yonezou', 'value': 1097}, {'text': 'NemuNemu', 'value': 1047}, {'text': 'Nemuoki', 'value': 2730}, {'text': 'Nenemaru', 'value': 1360}, {'text': 'Nenemaru and Date Natsuku', 'value': 2044}, {'text': 'Neon Ui', 'value': 1100}, {'text': 'Nerihibari', 'value': 2447}, {'text': 'Neru', 'value': 661}, {'text': 'Nerune', 'value': 648}, {'text': 'Nesou', 'value': 1763}, {'text': 'Netsunine', 'value': 1251}, {'text': 'Nettaikingyo &amp; Fuck’in Cinema', 'value': 1793}, {'text': 'New', 'value': 1630}, {'text': 'Nexus', 'value': 2099}, {'text': 'Neyukidou', 'value': 2346}, {'text': 'Nezchop', 'value': 436}, {'text': 'NiHiKiHiO', 'value': 562}, {'text': 'Nia Sawa', 'value': 2411}, {'text': 'Niaoniao', 'value': 1221}, {'text': 'Nicko', 'value': 1185}, {'text': 'Nicoco', 'value': 2001}, {'text': 'Nihon no Mirai wa Gyogyogyogyo', 'value': 3128}, {'text': 'Nikaido Kai', 'value': 2929}, {'text': 'Nikita', 'value': 418}, {'text': 'Nikkibunn', 'value': 2985}, {'text': 'Niku Jill', 'value': 2448}, {'text': 'Niku Ringo', 'value': 296}, {'text': 'Nikumaki-Bacon', 'value': 1147}, {'text': 'Nilo', 'value': 1944}, {'text': 'Nimoda Ai', 'value': 2432}, {'text': 'Nimoya', 'value': 2729}, {'text': 'Nimoyu', 'value': 2082}, {'text': 'Ninomotoko', 'value': 2740}, {'text': 'Nise', 'value': 1027}, {'text': 'Nishida', 'value': 122}, {'text': 'Nishida &amp; usa', 'value': 1645}, {'text': 'Nishiki Meyu', 'value': 739}, {'text': 'Nishin Masumi', 'value': 1369}, {'text': 'Nitako', 'value': 2083}, {'text': 'Nito', 'value': 1554}, {'text': 'Niwatori', 'value': 2262}, {'text': 'Niyama', 'value': 549}, {'text': 'Nno', 'value': 524}, {'text': 'Noako', 'value': 3063}, {'text': 'Nobi Nobita', 'value': 496}, {'text': 'Nobody147', 'value': 1003}, {'text': 'Nochiko', 'value': 2425}, {'text': 'Noda Gaku', 'value': 304}, {'text': 'Nokishita Negio', 'value': 593}, {'text': 'Nokoppa', 'value': 1220}, {'text': 'Nolly', 'value': 2963}, {'text': 'Non', 'value': 2124}, {'text': 'Noname', 'value': 1912}, {'text': 'Nonta', 'value': 158}, {'text': 'Norazi &amp; Rimi Komakawa', 'value': 489}, {'text': 'Norazi/Rimi Komakawa', 'value': 2495}, {'text': 'Nori Imoo', 'value': 2184}, {'text': 'Noriko', 'value': 903}, {'text': 'Norun', 'value': 1533}, {'text': 'Noruriri', 'value': 1890}, {'text': 'Nosada', 'value': 414}, {'text': 'Nostradamuo', 'value': 1504}, {'text': 'Nostradamus/Mercator Zuhou', 'value': 2357}, {'text': 'NotAFurryTho', 'value': 3159}, {'text': 'NotGlacier', 'value': 3088}, {'text': 'NoteSaver', 'value': 3091}, {'text': 'Noudo', 'value': 2724}, {'text': 'Nounaihokan', 'value': 2654}, {'text': 'NowandLater', 'value': 2814}, {'text': 'Nugget', 'value': 605}, {'text': 'Nukobao', 'value': 389}, {'text': 'NullGhost', 'value': 3074}, {'text': 'Numa', 'value': 1099}, {'text': 'Numeri', 'value': 2066}, {'text': 'NuruNuru', 'value': 2079}, {'text': 'Nuruli', 'value': 1991}, {'text': 'Nurunuru', 'value': 2754}, {'text': 'Nviek5', 'value': 3052}, {'text': 'Nyakkuru', 'value': 1219}, {'text': 'Nyarosu', 'value': 623}, {'text': 'Nyorubee', 'value': 1051}, {'text': 'Nyuudles', 'value': 569}, {'text': 'O Kano', 'value': 447}, {'text': 'O-Mars', 'value': 1582}, {'text': 'O-Mars &amp; Yomogi Ringo', 'value': 1017}, {'text': 'O-Mars &amp;amp; Yomogi Ringo', 'value': 2121}, {'text': 'O-Saka Tari', 'value': 1550}, {'text': 'ODASHI', 'value': 164}, {'text': 'OGERETSU Tanaka', 'value': 2693}, {'text': 'OJmomo (yoshi)', 'value': 2062}, {'text': 'OKADAYA Tetuzoh', 'value': 2080}, {'text': 'OMEGA 2-D', 'value': 1802}, {'text': 'OREism', 'value': 1226}, {'text': 'OWZA', 'value': 3125}, {'text': 'Obeccho', 'value': 2675}, {'text': 'Ochi-On', 'value': 2542}, {'text': 'Ochine/Kuroshiro K', 'value': 1488}, {'text': 'Odabuttu', 'value': 951}, {'text': 'Oden', 'value': 2395}, {'text': 'Odoshiro Canvas', 'value': 1296}, {'text': 'Ofuro', 'value': 2023}, {'text': 'Ogami Aki', 'value': 184}, {'text': 'Ogataya Haruka', 'value': 724}, {'text': 'Ogawa Chise', 'value': 1669}, {'text': 'Ogawa Hidari', 'value': 2607}, {'text': 'Ogura Daizu, Ogura Azuki', 'value': 767}, {'text': 'Ohigetan', 'value': 1202}, {'text': 'Oijiya', 'value': 604}, {'text': 'Okabayashi Beru', 'value': 1260}, {'text': 'Okada Kou', 'value': 2307}, {'text': 'Okadu', 'value': 1393}, {'text': 'Okamoto K Munesumi', 'value': 1096}, {'text': 'Oki Rumiru', 'value': 326}, {'text': 'Okino Matsushiro', 'value': 336}, {'text': 'Okkinoko', 'value': 2805}, {'text': 'Okojo', 'value': 1654}, {'text': 'Okuni Kazushi', 'value': 954}, {'text': 'Oliver Lutor', 'value': 2054}, {'text': 'Omame', 'value': 2505}, {'text': 'Omecho', 'value': 1603}, {'text': 'Omega', 'value': 2903}, {'text': 'Omni Corporation', 'value': 248}, {'text': 'Omochi', 'value': 2865}, {'text': 'Omuburo', 'value': 504}, {'text': 'Omyurice', 'value': 2245}, {'text': 'Oni', 'value': 1459}, {'text': 'Onigiri', 'value': 303}, {'text': 'Oniku Danchou &amp; Yuuyuu', 'value': 475}, {'text': 'Onil', 'value': 2960}, {'text': 'Onil', 'value': 2961}, {'text': 'Onil', 'value': 1304}, {'text': 'Onsen Namaniku Geisha', 'value': 2701}, {'text': 'Onta (Doxy)', 'value': 88}, {'text': 'Ontsuna', 'value': 2826}, {'text': 'Ooki Bonta', 'value': 93}, {'text': 'Ookiku Furikabutte', 'value': 2504}, {'text': 'Oono', 'value': 266}, {'text': 'Oops', 'value': 103}, {'text': 'Oouyuki Benten', 'value': 2354}, {'text': 'Oouyuki Benten, Seiya', 'value': 1233}, {'text': 'Orange and Danji', 'value': 2298}, {'text': 'OreJON Manjiro', 'value': 1112}, {'text': 'Orf', 'value': 3146}, {'text': 'Original Complex', 'value': 2037}, {'text': 'Orika Rin', 'value': 1862}, {'text': 'Orishima Yupopo', 'value': 1553}, {'text': 'Oro97', 'value': 3033}, {'text': 'Orugouru', 'value': 1481}, {'text': 'Orukoa', 'value': 2945}, {'text': 'Oscar Eduardo Alejandro Jimenez', 'value': 1856}, {'text': 'Oshidori', 'value': 2762}, {'text': 'Oshiya', 'value': 591}, {'text': 'Ossanmokemosky', 'value': 1975}, {'text': 'Otapyon', 'value': 1012}, {'text': 'Othukimi', 'value': 1389}, {'text': 'Otona Ookami', 'value': 2538}, {'text': 'Otori', 'value': 1656}, {'text': 'Otosato Ryoutarou', 'value': 2219}, {'text': 'Ototo', 'value': 407}, {'text': 'Otousan', 'value': 1197}, {'text': 'Otsukimi', 'value': 1613}, {'text': 'Oumi Shinano', 'value': 330}, {'text': 'Ousawa Kanata', 'value': 228}, {'text': 'Overrunner', 'value': 1166}, {'text': 'Owaru', 'value': 852}, {'text': 'Oyamada Ami', 'value': 2720}, {'text': 'Ozihito', 'value': 755}, {'text': 'P', 'value': 762}, {'text': 'P Yamada', 'value': 1048}, {'text': 'P-me', 'value': 675}, {'text': 'PCrow', 'value': 3076}, {'text': 'PGB', 'value': 836}, {'text': 'PINK POWER', 'value': 1487}, {'text': 'POT80S', 'value': 592}, {'text': 'PRB+ &amp; Himeno', 'value': 2668}, {'text': 'PULIN Nabe', 'value': 1521}, {'text': 'Pachi', 'value': 2606}, {'text': 'Pain', 'value': 1323}, {'text': 'Pair Bear / Omike', 'value': 692}, {'text': 'Pal', 'value': 1004}, {'text': 'Palco Nagashima', 'value': 2497}, {'text': 'Palcomix', 'value': 1457}, {'text': 'Pancakepornography', 'value': 3080}, {'text': 'Panco.', 'value': 1078}, {'text': 'Panda4Gou', 'value': 410}, {'text': 'Pang9943', 'value': 2461}, {'text': 'Panimi', 'value': 166}, {'text': 'Panta', 'value': 523}, {'text': 'Pantu', 'value': 574}, {'text': 'PaperDaddy', 'value': 2350}, {'text': 'Pappa', 'value': 457}, {'text': 'Paraiso/ Harada', 'value': 1959}, {'text': 'Pbbaybee', 'value': 3160}, {'text': 'Peeping Phantom', 'value': 7}, {'text': 'Peko Renmei', 'value': 803}, {'text': 'Pell-Mell Works', 'value': 2420}, {'text': 'Penguin Frontier', 'value': 1201}, {'text': 'Penguindou', 'value': 2955}, {'text': 'Peritian', 'value': 302}, {'text': 'Pes', 'value': 3018}, {'text': 'Pfactory', 'value': 2312}, {'text': 'Phausto', 'value': 2464}, {'text': 'Picao', 'value': 914}, {'text': 'PicoEd', 'value': 2462}, {'text': 'Picotama', 'value': 216}, {'text': 'Pikachurin', 'value': 2439}, {'text': 'Pikapika', 'value': 634}, {'text': 'Pine', 'value': 2510}, {'text': 'Pink Kitten', 'value': 1734}, {'text': 'Pink Pepper', 'value': 2860}, {'text': 'Pinkch', 'value': 608}, {'text': 'Pinklop', 'value': 2273}, {'text': 'Pinky Crown', 'value': 993}, {'text': 'Piri', 'value': 1052}, {'text': 'Pirori', 'value': 1206}, {'text': 'Piyotm', 'value': 2642}, {'text': 'Piyotto March', 'value': 1301}, {'text': 'Play My Style Workshop', 'value': 2714}, {'text': 'Plico', 'value': 1144}, {'text': 'Plus', 'value': 350}, {'text': 'Plyotm', 'value': 2241}, {'text': 'Po Ju', 'value': 597}, {'text': 'Po-Ju and Aoi Takayuki', 'value': 2213}, {'text': 'Po-Ju, Aoi Takayuki, and Takuno Toujou', 'value': 2114}, {'text': 'Pocchi', 'value': 2328}, {'text': 'PointyShuri', 'value': 3031}, {'text': 'Pokilewd', 'value': 2711}, {'text': 'Pokosu', 'value': 2559}, {'text': 'Pokyuii', 'value': 2168}, {'text': 'PolylonQ', 'value': 2487}, {'text': 'Pon Takahanada', 'value': 1319}, {'text': 'Ponkotsu-ki', 'value': 1204}, {'text': 'Ponsuke', 'value': 2971}, {'text': "Pop 'n Music", 'value': 1905}, {'text': 'Popship', 'value': 81}, {'text': 'Popularplus', 'value': 613}, {'text': 'Poron Koneko Gumi', 'value': 289}, {'text': 'Porry', 'value': 596}, {'text': 'Powfooo', 'value': 637}, {'text': 'PrincePuck', 'value': 741}, {'text': 'Prismhawk', 'value': 2319}, {'text': 'PromiscuousMaractus', 'value': 1983}, {'text': 'Psyche', 'value': 1943}, {'text': 'PsychoRam', 'value': 2548}, {'text': 'Puggy', 'value': 2978}, {'text': 'Puggy / Guil_Bunny / Redemption3445', 'value': 488}, {'text': 'Pukkun', 'value': 2681}, {'text': 'Pulsar', 'value': 2180}, {'text': 'Puppyemonade', 'value': 3106}, {'text': 'Purasubeeta', 'value': 2305}, {'text': 'Purinnokanzume', 'value': 2322}, {'text': 'Purplebirdman', 'value': 1364}, {'text': 'Puru', 'value': 2883}, {'text': 'Pussy', 'value': 2962}, {'text': 'Quartzshow (hari)', 'value': 1628}, {'text': 'RA4S', 'value': 98}, {'text': 'RIRIADOLL', 'value': 2498}, {'text': 'RODRING/ TANI Rinko', 'value': 1507}, {'text': 'RR Ruratto', 'value': 1313}, {'text': 'RS', 'value': 1515}, {'text': 'RT', 'value': 877}, {'text': 'RURU', 'value': 1967}, {'text': 'Raier', 'value': 2523}, {'text': 'Raijin', 'value': 1528}, {'text': 'Raika', 'value': 615}, {'text': 'Rainbowpanda', 'value': 2585}, {'text': 'Rakkyou', 'value': 2486}, {'text': 'Rakuda Torino', 'value': 641}, {'text': 'Rakugaki', 'value': 1850}, {'text': 'Rame', 'value': 1753}, {'text': 'Rand', 'value': 452}, {'text': 'RandoRamble', 'value': 3011}, {'text': 'Rankai', 'value': 907}, {'text': 'Ranma Nekokichi', 'value': 2772}, {'text': 'Rarakie', 'value': 2084}, {'text': 'Rata', 'value': 257}, {'text': 'Ratcha', 'value': 2988}, {'text': 'Rauhreif (INOUE Yuki)', 'value': 538}, {'text': 'Raus', 'value': 654}, {'text': 'Raymond158', 'value': 36}, {'text': 'Rebellion', 'value': 800}, {'text': 'RedImpLight', 'value': 2166}, {'text': 'RedRusker', 'value': 2605}, {'text': 'RedWolfXIII', 'value': 3120}, {'text': 'Reddblush', 'value': 2467}, {'text': 'Redemption3445', 'value': 468}, {'text': 'Redgart', 'value': 720}, {'text': 'Redishdragie', 'value': 2994}, {'text': 'Reflection-Panta', 'value': 932}, {'text': 'Rei Rei, Eriray076', 'value': 295}, {'text': 'Reisei Horumon', 'value': 1759}, {'text': 'Relina-Ru', 'value': 49}, {'text': 'Ren', 'value': 1029}, {'text': 'Renoky', 'value': 2041}, {'text': 'Reto', 'value': 3001}, {'text': 'Rhratto', 'value': 1518}, {'text': 'Ri Suou', 'value': 354}, {'text': 'Richard Moore', 'value': 2255}, {'text': 'Rie', 'value': 1258}, {'text': 'Rightous', 'value': 2116}, {'text': 'Rihara', 'value': 276}, {'text': 'Rihito', 'value': 1685}, {'text': 'Rii', 'value': 1329}, {'text': 'Riko', 'value': 1760}, {'text': 'Rikou', 'value': 1718}, {'text': 'Rimi Komakawa', 'value': 2706}, {'text': 'Rin Momose', 'value': 2789}, {'text': 'Rinunu', 'value': 1741}, {'text': 'Rinzy', 'value': 617}, {'text': 'Rioka Masaki', 'value': 2743}, {'text': 'Ripe Banana &amp; Jungkwon', 'value': 85}, {'text': 'Riroryder &amp; Ryderriro', 'value': 776}, {'text': 'Riserupu', 'value': 1088}, {'text': 'Risuou', 'value': 1299}, {'text': 'Rittiri', 'value': 151}, {'text': 'Ritts', 'value': 1229}, {'text': 'Riyu and Yamakami', 'value': 1008}, {'text': 'Riz', 'value': 1373}, {'text': 'Ro', 'value': 1236}, {'text': 'Roanoak', 'value': 56}, {'text': 'Robokeh', 'value': 2686}, {'text': 'RockGaara', 'value': 125}, {'text': 'Rocky', 'value': 2446}, {'text': 'Roger Dusky', 'value': 153}, {'text': 'Roki', 'value': 2256}, {'text': 'Rokuju Mita', 'value': 2391}, {'text': 'Rokuyo Ten', 'value': 1362}, {'text': 'Romio', 'value': 2112}, {'text': 'Ron', 'value': 376}, {'text': 'Ron 9', 'value': 2655}, {'text': 'Roro', 'value': 1539}, {'text': 'Roromo', 'value': 427}, {'text': 'RosaReah', 'value': 107}, {'text': 'Ross', 'value': 2783}, {'text': 'Rototika (Kamishi Yue)', 'value': 1400}, {'text': 'Rotten Robbie', 'value': 1370}, {'text': 'Rov', 'value': 149}, {'text': 'Royal*Garden', 'value': 1780}, {'text': 'RrowdyBeast', 'value': 1920}, {'text': 'Ru and Ebisuke', 'value': 537}, {'text': 'Ruaidri', 'value': 2636}, {'text': 'Rui', 'value': 2021}, {'text': 'Ruiko', 'value': 477}, {'text': 'Ruisereren', 'value': 308}, {'text': 'Ruka Kaname', 'value': 1449}, {'text': 'Rukis', 'value': 2804}, {'text': 'Rundagon', 'value': 1618}, {'text': 'Runrun', 'value': 200}, {'text': 'Ruri Fujikawa', 'value': 749}, {'text': 'Ruri Tsubame', 'value': 3051}, {'text': 'Rushichi', 'value': 2912}, {'text': 'Russina Roulette', 'value': 1551}, {'text': 'Rycanthropy', 'value': 2210}, {'text': 'Ryo', 'value': 1910}, {'text': 'Ryoji', 'value': 917}, {'text': 'Ryoken', 'value': 1643}, {'text': 'Ryoko', 'value': 1919}, {'text': 'Ryome Gantai', 'value': 419}, {'text': 'Ryota', 'value': 3183}, {'text': 'Ryou Hoshizaki', 'value': 968}, {'text': 'Ryu Morikawa', 'value': 2325}, {'text': 'Ryu Sugahara', 'value': 2385}, {'text': 'Ryunosuke', 'value': 358}, {'text': 'Ryutah', 'value': 1007}, {'text': 'Ryuzen Kittla', 'value': 1709}, {'text': 'S-Shinozaki', 'value': 1634}, {'text': 'S.H', 'value': 1795}, {'text': 'SABLE', 'value': 2750}, {'text': 'SAKIRA', 'value': 2139}, {'text': 'SGK', 'value': 1089}, {'text': 'SGPT Shiogochi', 'value': 1161}, {'text': 'SIDATSU Takayuki', 'value': 2046}, {'text': 'SKSK団', 'value': 3071}, {'text': 'SKYJACK', 'value': 2829}, {'text': 'SPICA/ Inamori Megumi', 'value': 953}, {'text': 'SPRUCELOOPS', 'value': 3012}, {'text': 'STEPHEN', 'value': 1123}, {'text': 'SUPER22', 'value': 479}, {'text': 'SUVWAVE', 'value': 754}, {'text': 'SUZUKI 2-gou', 'value': 987}, {'text': 'SUZUMARU Minta', 'value': 2347}, {'text': 'Saaya', 'value': 1581}, {'text': 'Saba', 'value': 646}, {'text': 'Sabawo', 'value': 8}, {'text': 'Sable', 'value': 2536}, {'text': 'SabretoothedErmine', 'value': 1131}, {'text': 'Sachi Takatoh and Naoto Sioh', 'value': 2394}, {'text': 'Sadakichi', 'value': 325}, {'text': 'Saeki', 'value': 231}, {'text': 'Sagaraten', 'value': 2952}, {'text': 'SagawaEX', 'value': 2632}, {'text': 'Saiga Asuka', 'value': 621}, {'text': 'Saiga Mayu', 'value': 871}, {'text': 'Saiga Mayu, Tanaka Rin', 'value': 2349}, {'text': 'Saigado', 'value': 1225}, {'text': 'Saihate', 'value': 799}, {'text': 'Saillestraife', 'value': 771}, {'text': 'Saitoh Maho & Kinui Tohko', 'value': 756}, {'text': 'Saitou Maho', 'value': 2529}, {'text': 'Sakai Ringo', 'value': 2709}, {'text': 'Sakaki Tsui', 'value': 115}, {'text': 'Sakamei Hamachi', 'value': 1280}, {'text': 'Sakamoto Hayato', 'value': 127}, {'text': 'Sakana Tomomi', 'value': 2470}, {'text': 'Sakananohone', 'value': 74}, {'text': 'Sakazi', 'value': 2240}, {'text': 'Sakichi', 'value': 311}, {'text': 'Sakiika', 'value': 2614}, {'text': 'Sakisita', 'value': 2120}, {'text': 'Sakiya Haruhi & Yamamoto Kotesuko', 'value': 1208}, {'text': 'Sakiya Haruhi &amp; Yamamoto Kotesuko', 'value': 237}, {'text': 'Saku Saku Circle', 'value': 502}, {'text': 'Sakukiri Kaoru', 'value': 58}, {'text': 'Sakuma', 'value': 969}, {'text': 'Sakura Ashika', 'value': 1519}, {'text': 'Sakura Denbu', 'value': 855}, {'text': 'Sakura Hanpen', 'value': 1732}, {'text': 'Sakura Hitsuji', 'value': 1873}, {'text': 'Sakura Kei', 'value': 1852}, {'text': 'Sakura Puchilo', 'value': 23}, {'text': 'Sakura Riko', 'value': 483}, {'text': 'Sakura Shirou', 'value': 68}, {'text': 'Sakura Siro', 'value': 2646}, {'text': 'Sakuran Shokudoh, and  Yazakura', 'value': 645}, {'text': 'Salkitten', 'value': 2492}, {'text': 'Salmon', 'value': 3077}, {'text': 'Salon Pixiv', 'value': 854}, {'text': 'Samaraka', 'value': 2815}, {'text': 'Sammy Stowes', 'value': 2622}, {'text': 'Samoko &amp; Hageko', 'value': 2725}, {'text': 'Samwise', 'value': 581}, {'text': 'Sana', 'value': 2383}, {'text': 'Sanada Kazufumi', 'value': 2830}, {'text': 'Sanche', 'value': 2286}, {'text': 'Sanchiku', 'value': 1978}, {'text': 'Sanda Kazufumi', 'value': 624}, {'text': 'Sanmer', 'value': 665}, {'text': 'Sano Akira', 'value': 1879}, {'text': 'Sanpei Kamirenjaku', 'value': 2341}, {'text': 'Sapuri', 'value': 2618}, {'text': 'Sarae', 'value': 3022}, {'text': 'Sarovak', 'value': 2267}, {'text': 'Saruya Hachi', 'value': 1602}, {'text': 'Sasagawa Nagaru', 'value': 459}, {'text': 'Sasaki', 'value': 2279}, {'text': 'Sasakura Ayato', 'value': 761}, {'text': 'Sasami Torino', 'value': 1483}, {'text': 'Sasami no Maruyaki', 'value': 2308}, {'text': 'Sasorigatame', 'value': 2045}, {'text': 'Sato-satoru', 'value': 1796}, {'text': 'Satonishi', 'value': 2291}, {'text': 'Satora Ryuka', 'value': 1915}, {'text': 'Satoru Sugajima', 'value': 1157}, {'text': 'Satou', 'value': 319}, {'text': 'Satsuki', 'value': 1176}, {'text': 'Satsuki Fumi', 'value': 2455}, {'text': 'Satsuki Usagi', 'value': 1058}, {'text': 'Sawa', 'value': 1143}, {'text': 'SayUncle', 'value': 1828}, {'text': 'Saya Kanasaki', 'value': 312}, {'text': 'Sayaka', 'value': 863}, {'text': 'Sayako', 'value': 922}, {'text': 'Sayuncle', 'value': 223}, {'text': 'SciMunk', 'value': 2864}, {'text': 'Scotch', 'value': 476}, {'text': 'ScruffyTheDeer', 'value': 2965}, {'text': 'Seaweed', 'value': 191}, {'text': 'SebaCiel', 'value': 2556}, {'text': 'Sebone', 'value': 2055}, {'text': 'Sefeiren', 'value': 3034}, {'text': 'Sehoke', 'value': 1151}, {'text': 'Sei Torao', 'value': 2838}, {'text': 'Seibear', 'value': 2602}, {'text': 'Seihoukei', 'value': 1660}, {'text': 'Seiji', 'value': 2998}, {'text': 'Seika Hinata', 'value': 217}, {'text': 'Seikatsu Seshishou', 'value': 2703}, {'text': 'Seikox', 'value': 112}, {'text': 'Sein Anji', 'value': 2242}, {'text': 'Seizoh ebisubashi', 'value': 1346}, {'text': 'Seizou Ebisubashi', 'value': 206}, {'text': 'Seizu-Kihira', 'value': 2064}, {'text': 'Sekisel', 'value': 1929}, {'text': 'Sekunohara', 'value': 1723}, {'text': 'Sena', 'value': 83}, {'text': 'Senbu', 'value': 2297}, {'text': 'Senga Migiri and Muma', 'value': 996}, {'text': 'Senmatsu Chaya (Kamado)', 'value': 2304}, {'text': 'Senmatu-Chaya (Kamado)', 'value': 2072}, {'text': 'Sennomori Maitake', 'value': 1534}, {'text': 'Senri', 'value': 2934}, {'text': 'Sera', 'value': 2445}, {'text': 'Serakichi', 'value': 2944}, {'text': 'Serene Kotobuki', 'value': 323}, {'text': 'Seri Nazuna', 'value': 1059}, {'text': 'Seseri', 'value': 811}, {'text': 'Sesso Nashiko', 'value': 2048}, {'text': 'Sessou Nashiko', 'value': 1738}, {'text': 'Seth-Iova', 'value': 2790}, {'text': 'Sethpup', 'value': 2396}, {'text': 'Setsuna Kai', 'value': 2009}, {'text': 'Seven Rise', 'value': 2172}, {'text': 'Sevenwells', 'value': 731}, {'text': 'Sexyturkey', 'value': 1149}, {'text': 'Seyumi Uha', 'value': 2833}, {'text': 'Sezaki', 'value': 2185}, {'text': 'Shadman', 'value': 1736}, {'text': 'Shadow of Light', 'value': 1001}, {'text': 'Shakeko', 'value': 1887}, {'text': 'Shamoji', 'value': 320}, {'text': 'Shamon Tei', 'value': 1779}, {'text': 'Shampa', 'value': 1909}, {'text': 'Shamrock', 'value': 2329}, {'text': 'Shan big cat', 'value': 1871}, {'text': 'Sharu', 'value': 906}, {'text': 'Shen Yan', 'value': 2923}, {'text': 'Shen Yan', 'value': 2922}, {'text': 'Shia', 'value': 2568}, {'text': 'Shiawase Ninaru and Yoshikazu Yosage', 'value': 2085}, {'text': 'Shiba', 'value': 1968}, {'text': 'Shiba Yuuji', 'value': 1085}, {'text': 'Shibacco', 'value': 2224}, {'text': 'Shibao Kenta', 'value': 456}, {'text': 'Shibito Koiwazurai', 'value': 1806}, {'text': 'Shibue', 'value': 2207}, {'text': 'Shibusawa Hayato', 'value': 1869}, {'text': 'Shichimen Soka', 'value': 668}, {'text': 'Shidatsu Takayuki', 'value': 398}, {'text': 'Shigemaru Shigeru', 'value': 1035}, {'text': 'Shigetaka &amp; Morota (Story &amp; Art)', 'value': 891}, {'text': 'Shihimaru', 'value': 1444}, {'text': 'Shiho and Matsuo', 'value': 2493}, {'text': 'Shiitake En', 'value': 723}, {'text': 'Shikakui Kuromaru', 'value': 1733}, {'text': 'Shikimi Bibi', 'value': 3029}, {'text': 'Shikimura', 'value': 1113}, {'text': 'Shima', 'value': 124}, {'text': 'Shima Hinata', 'value': 2104}, {'text': 'Shima Kyousuke', 'value': 775}, {'text': 'Shimaboue', 'value': 2939}, {'text': 'Shimaji Rou', 'value': 1063}, {'text': 'Shimaki Yousuke', 'value': 949}, {'text': 'Shimesaba', 'value': 961}, {'text': 'Shimojo Mitsuki', 'value': 2415}, {'text': 'Shimorinka', 'value': 178}, {'text': 'Shimuro', 'value': 2428}, {'text': 'Shina Himetsuka', 'value': 12}, {'text': 'Shinachiku', 'value': 440}, {'text': 'Shinagawa Em', 'value': 511}, {'text': 'Shinagawa Mikuzu', 'value': 2430}, {'text': 'Shinjuuji Tsukasa', 'value': 1172}, {'text': 'Shinkai', 'value': 2165}, {'text': 'Shino', 'value': 2014}, {'text': 'Shino Inaba', 'value': 462}, {'text': 'Shinobu Neko', 'value': 1908}, {'text': 'Shinogiri Zun', 'value': 904}, {'text': 'Shinohara Udzuki', 'value': 1352}, {'text': 'Shinoneko', 'value': 307}, {'text': 'Shinora Sakami', 'value': 1538}, {'text': 'Shinozaki Rei', 'value': 2665}, {'text': 'Shinta Harekawa', 'value': 3095}, {'text': 'Shintani', 'value': 1148}, {'text': 'Shinya', 'value': 2047}, {'text': 'Shio', 'value': 1137}, {'text': 'Shiogochi', 'value': 1564}, {'text': 'Shiomi Shijimi', 'value': 1898}, {'text': 'Shippo', 'value': 920}, {'text': 'Shiramatsu', 'value': 943}, {'text': 'Shiratama', 'value': 1830}, {'text': 'Shiritsu', 'value': 339}, {'text': 'Shiro', 'value': 314}, {'text': 'Shiroi Mochi', 'value': 1798}, {'text': 'Shiroiro', 'value': 2871}, {'text': 'Shiromitsu Daiya', 'value': 2152}, {'text': 'Shiroo', 'value': 466}, {'text': 'Shirouri and Soul', 'value': 543}, {'text': 'Shiruetto Sakura', 'value': 2179}, {'text': 'Shishi Maru', 'value': 2366}, {'text': 'Shitori', 'value': 609}, {'text': 'Shiuk', 'value': 196}, {'text': 'Shiwasu no Okina', 'value': 1683}, {'text': 'Shobunkan', 'value': 893}, {'text': 'Shoko', 'value': 2326}, {'text': 'Shoku Shima Yupopo', 'value': 789}, {'text': 'Shono Kotaro', 'value': 1470}, {'text': 'Shono Kotarou', 'value': 1272}, {'text': 'Shono Kotarou, Toufu', 'value': 1681}, {'text': 'Shoshi Magazine Hitori', 'value': 959}, {'text': 'Shotabyss', 'value': 3133}, {'text': 'Shotaian', 'value': 2443}, {'text': 'Shou Suzu', 'value': 2074}, {'text': 'Shounen H', 'value': 1982}, {'text': 'Shounen Kikakugai', 'value': 213}, {'text': 'Shounen Spectre', 'value': 144}, {'text': 'Shouno Kotaroo', 'value': 193}, {'text': 'Shoutaroh Kojima', 'value': 2334}, {'text': 'Shuffle/Trump', 'value': 1885}, {'text': 'Shuhan', 'value': 2748}, {'text': 'Shuichi Hanamura', 'value': 240}, {'text': 'Shuik', 'value': 1498}, {'text': 'Shumi wa Zenryoku Jikkon de', 'value': 2065}, {'text': 'Shungiku Nakamura', 'value': 2894}, {'text': 'Shunjitsu Kikaku', 'value': 1460}, {'text': 'Shunpei Nakata', 'value': 823}, {'text': 'Shunshokankai (MINAZUKI Akira)', 'value': 759}, {'text': 'Shurashushushu', 'value': 1713}, {'text': 'Sicklyhypnos', 'value': 3079}, {'text': 'Sidatsu Takayuki', 'value': 1126}, {'text': 'SigmaX', 'value': 2138}, {'text': 'Silhouette Sakura', 'value': 2780}, {'text': 'Silver Edge', 'value': 2294}, {'text': 'Simaji', 'value': 2957}, {'text': 'SinCastermon', 'value': 3158}, {'text': 'Sinba', 'value': 1701}, {'text': 'Sio Kara', 'value': 1282}, {'text': "Sio O\\'Connor &amp;quot;Sioteru&amp;quot;", 'value': 2190}, {'text': 'Sisco, Edesk', 'value': 2800}, {'text': 'Sisei', 'value': 2794}, {'text': 'Skia Skai', 'value': 2847}, {'text': 'Skirt Tsuki', 'value': 37}, {'text': 'Skizu', 'value': 825}, {'text': 'Slash', 'value': 2828}, {'text': 'Slyus', 'value': 2637}, {'text': 'Smat.', 'value': 1309}, {'text': 'Smuttymutt', 'value': 346}, {'text': 'Snafee', 'value': 2570}, {'text': 'Snowdrop', 'value': 966}, {'text': 'Soappo', 'value': 1820}, {'text': 'Sobachya', 'value': 2435}, {'text': 'Sobayu', 'value': 845}, {'text': 'SoftRaylo', 'value': 3099}, {'text': 'SoftRaylo', 'value': 3098}, {'text': 'Softpaw', 'value': 2371}, {'text': 'Soina', 'value': 1730}, {'text': 'Solafana', 'value': 1676}, {'text': 'Sollyz', 'value': 1186}, {'text': 'Some', 'value': 2471}, {'text': 'Sonia Liao', 'value': 1893}, {'text': 'SonicFox', 'value': 508}, {'text': 'Sonohoka taisei', 'value': 625}, {'text': 'Sora Narusawa', 'value': 235}, {'text': 'SoraSlipheed', 'value': 3141}, {'text': 'Sorabatake', 'value': 1801}, {'text': 'Sorachi', 'value': 839}, {'text': 'Sorah Daiisuke', 'value': 2913}, {'text': 'Sorairo March', 'value': 1193}, {'text': 'Sorano Suzume', 'value': 224}, {'text': 'Sorashu', 'value': 2849}, {'text': 'Sou Akiko', 'value': 1726}, {'text': 'Soukuo', 'value': 1281}, {'text': 'Soul', 'value': 1570}, {'text': 'Soushuku', 'value': 2069}, {'text': 'Sovayu', 'value': 874}, {'text': 'Soyane', 'value': 2867}, {'text': 'Spelunker Sal', 'value': 830}, {'text': 'Spica', 'value': 1940}, {'text': 'Spooo', 'value': 1372}, {'text': 'Spunkcomics', 'value': 676}, {'text': 'Sqoon', 'value': 2509}, {'text': 'Squeeshy', 'value': 3013}, {'text': 'Ssize', 'value': 1042}, {'text': 'St. Boogie', 'value': 2320}, {'text': 'Steeltigerwolf', 'value': 204}, {'text': 'Stella.Ing', 'value': 2363}, {'text': 'Stephen Doerr', 'value': 660}, {'text': 'Stranger', 'value': 1190}, {'text': 'Su Zhilong', 'value': 844}, {'text': 'Suama Nanahoshi', 'value': 2002}, {'text': 'Subako Kirihara', 'value': 2768}, {'text': 'Subaru Miyauchi & Takedo Peko', 'value': 1605}, {'text': 'Subaru Miyauchi &amp; Takedo Peko', 'value': 1300}, {'text': 'Suelix', 'value': 3143}, {'text': 'Suemitsu Dicca', 'value': 963}, {'text': 'Sugai Aya', 'value': 1589}, {'text': 'Sugaishi', 'value': 1337}, {'text': 'Sugaya', 'value': 956}, {'text': "Sugoi Kin'niku", 'value': 130}, {'text': 'Sugoku Zako', 'value': 2898}, {'text': 'Sugou Hiroyuki', 'value': 2778}, {'text': 'Suguhara Ryu', 'value': 2005}, {'text': 'Suikanotane', 'value': 2721}, {'text': 'Suiton00', 'value': 2252}, {'text': 'Suke6', 'value': 556}, {'text': 'Sukidarake', 'value': 1022}, {'text': 'Sukoshi Takasaki Anekishi', 'value': 2876}, {'text': 'Sumeragi Bron', 'value': 2588}, {'text': 'Sumeshi', 'value': 360}, {'text': 'Sumou', 'value': 2941}, {'text': 'Sunika', 'value': 1033}, {'text': 'Sunitai', 'value': 2260}, {'text': 'Sunny Victor', 'value': 1311}, {'text': 'Super24', 'value': 2574}, {'text': 'Sushipuri', 'value': 2382}, {'text': 'Susukino Nao', 'value': 525}, {'text': 'SuvWave', 'value': 934}, {'text': 'Suvwave', 'value': 2512}, {'text': 'Suyohara', 'value': 1408}, {'text': 'Suzubiru', 'value': 2097}, {'text': 'Suzuhara Hirono', 'value': 2731}, {'text': 'Suzuka Sakito', 'value': 2199}, {'text': 'Suzuka Shina', 'value': 1182}, {'text': 'Suzuki', 'value': 199}, {'text': 'Suzusawa Aki', 'value': 1817}, {'text': 'SweatySabel', 'value': 3150}, {'text': 'Syakkou', 'value': 1420}, {'text': 'Syaku', 'value': 2197}, {'text': 'Syaokitty', 'value': 2641}, {'text': 'SydneySnake', 'value': 2712}, {'text': 'SylvaneDaDeer', 'value': 3175}, {'text': 'Syougo Kota', 'value': 2073}, {'text': 'Syouzirou', 'value': 843}, {'text': 'Syukouakanaru', 'value': 1465}, {'text': 'Syumatsusyorijou', 'value': 688}, {'text': 'Syynx', 'value': 2638}, {'text': 'T0L0K', 'value': 2803}, {'text': 'TAKAKU Shouko', 'value': 1800}, {'text': 'TEC', 'value': 2630}, {'text': 'TGR', 'value': 286}, {'text': 'TIM', 'value': 155}, {'text': 'TTK', 'value': 1824}, {'text': 'TWINTEL', 'value': 1840}, {'text': 'Tacchi', 'value': 620}, {'text': 'Tachibana Kou', 'value': 2318}, {'text': 'Tachibana Mizuki', 'value': 2545}, {'text': 'Tachibana Momoya', 'value': 2277}, {'text': 'Tachikawa Negoro', 'value': 1252}, {'text': 'Tacoyaki', 'value': 444}, {'text': 'Tadano Yowaiko', 'value': 1108}, {'text': 'Taethefox', 'value': 1114}, {'text': 'Taguchi Monyata', 'value': 2615}, {'text': 'Taiku Yamori', 'value': 927}, {'text': 'Takagi Kyou', 'value': 657}, {'text': 'Takagi Takumi', 'value': 2451}, {'text': 'Takagi kyou', 'value': 2820}, {'text': 'Takahanada, Hoshiai Hilo', 'value': 229}, {'text': 'Takaki Takashi', 'value': 2110}, {'text': 'Takaku Nozomu', 'value': 123}, {'text': 'Takaku Syouko', 'value': 1822}, {'text': 'Takama', 'value': 819}, {'text': 'Takami Akio', 'value': 1924}, {'text': 'Takamiya', 'value': 777}, {'text': 'Takano You', 'value': 2335}, {'text': 'Takao Ukyou', 'value': 2348}, {'text': 'Takase Yuu', 'value': 781}, {'text': 'Takashi', 'value': 2643}, {'text': 'Takatsu', 'value': 890}, {'text': 'Takatu and J.M.BOX', 'value': 521}, {'text': 'Takaya Kirigakure', 'value': 2278}, {'text': 'Takaya Manon', 'value': 2175}, {'text': 'Takenoko;Harunosuke', 'value': 2402}, {'text': 'Takenokoya', 'value': 1399}, {'text': 'Takeru Mikami', 'value': 1933}, {'text': 'Takeru Mikami and Tekka G', 'value': 892}, {'text': 'Takeshi Matsu', 'value': 1037}, {'text': 'Takeshi Matsu &amp; Tsukasa Matsuzaki', 'value': 1946}, {'text': 'Takezamurai', 'value': 1184}, {'text': 'Taki Dora', 'value': 1377}, {'text': 'Taki Kaze', 'value': 2973}, {'text': 'Takk', 'value': 2927}, {'text': 'Takowasa', 'value': 244}, {'text': 'Taku Hiraku', 'value': 2571}, {'text': 'Takui Aoto', 'value': 2043}, {'text': 'Tam', 'value': 1501}, {'text': 'Tamago no kara', 'value': 2514}, {'text': 'Tamahiro', 'value': 1200}, {'text': 'Tamaki Yui', 'value': 377}, {'text': 'Tamako Tenkawa', 'value': 1259}, {'text': 'Tamanosuke', 'value': 131}, {'text': 'Tamaquis Wren', 'value': 1692}, {'text': 'Tanaka Natsumi', 'value': 160}, {'text': 'Tanaka Rin, Saiga Mayu', 'value': 2579}, {'text': 'Tanaka Tarou', 'value': 272}, {'text': 'Tanakana', 'value': 11}, {'text': 'Tanks', 'value': 2793}, {'text': 'Tannu', 'value': 254}, {'text': 'Tanraak', 'value': 2844}, {'text': 'Tansan Shounen', 'value': 1456}, {'text': 'Tantiki', 'value': 772}, {'text': 'Tanukichi', 'value': 1136}, {'text': 'Tanunosuke', 'value': 390}, {'text': 'Taodog', 'value': 1537}, {'text': 'Tare Mayuzou', 'value': 2137}, {'text': 'Tarutaru', 'value': 2873}, {'text': 'Tarutoru', 'value': 2987}, {'text': 'Tasu', 'value': 1833}, {'text': 'Tasubana Momoya', 'value': 2356}, {'text': 'Tataki Katsuo', 'value': 2949}, {'text': 'Tataru', 'value': 2444}, {'text': 'Tateno Makoto', 'value': 812}, {'text': 'Tateyokoissen (Shinagawa Mikuzu)', 'value': 474}, {'text': 'Tatsuki', 'value': 1715}, {'text': 'Tatsumairi', 'value': 337}, {'text': 'Tatsumichi', 'value': 2406}, {'text': 'Tatsuse', 'value': 361}, {'text': 'Tatsuse Yumino', 'value': 1234}, {'text': 'Tatsuyoshi', 'value': 403}, {'text': 'Taurin Fox', 'value': 2861}, {'text': 'Tawara', 'value': 1623}, {'text': 'Tayu', 'value': 955}, {'text': 'Team Shuffle', 'value': 2311}, {'text': 'TechnoRama', 'value': 1305}, {'text': 'Tekorun', 'value': 1937}, {'text': 'Tekuho', 'value': 757}, {'text': 'Tempura Tamao', 'value': 1577}, {'text': 'Tenaflux', 'value': 770}, {'text': 'Tendenbarabara', 'value': 2935}, {'text': 'Teniya Yoshiwaki', 'value': 2888}, {'text': 'Tenkawa Ai', 'value': 102}, {'text': 'Tennouji Mio', 'value': 1302}, {'text': 'Tenten_Coga', 'value': 2226}, {'text': 'Tentenkingyo', 'value': 1494}, {'text': 'Terere', 'value': 818}, {'text': 'Terrie Smith', 'value': 2696}, {'text': 'Terujirou', 'value': 1218}, {'text': 'Terujirou &amp;amp; Imukata Taimu', 'value': 110}, {'text': 'Tetrapod Melon Tea', 'value': 2429}, {'text': 'Tetsu Sabi', 'value': 344}, {'text': 'Tetsuo', 'value': 132}, {'text': 'The Black Rook', 'value': 1938}, {'text': 'The Black Rook and Lavender Pandy', 'value': 577}, {'text': 'The Secret Cave', 'value': 1854}, {'text': 'The Secret Cave &amp; Cheetahs', 'value': 2336}, {'text': 'TheHades', 'value': 1619}, {'text': 'ThePurp', 'value': 2671}, {'text': 'Theo Young', 'value': 2442}, {'text': 'Theory of HEAVEN', 'value': 364}, {'text': 'Theredfish', 'value': 3078}, {'text': 'ThisArmor', 'value': 2272}, {'text': 'Thoodie', 'value': 3105}, {'text': 'Tigerstripes', 'value': 2191}, {'text': 'Tikyugi', 'value': 3024}, {'text': 'Tim Kon', 'value': 78}, {'text': 'Tinmeshi', 'value': 1046}, {'text': 'TinyMars', 'value': 2852}, {'text': 'Tobenai Tori', 'value': 1306}, {'text': 'Tog &amp; Kanzaki Nemu', 'value': 1243}, {'text': 'Tog &amp;amp; Kanzaki Nemu', 'value': 1293}, {'text': 'Togame', 'value': 148}, {'text': 'Togi', 'value': 434}, {'text': 'Toitoi', 'value': 791}, {'text': 'Tojo the Thief', 'value': 2534}, {'text': 'Toki*Doki', 'value': 908}, {'text': 'Tokifuji', 'value': 29}, {'text': 'Tokimachi Eisei', 'value': 238}, {'text': 'Tokimachi Eisei &amp; Kakugari Kyoudai', 'value': 737}, {'text': 'Tokiya Shimazaki', 'value': 1573}, {'text': 'Tolok', 'value': 1134}, {'text': 'Tolok &amp;  Vee Stitch', 'value': 1475}, {'text': 'Tom of Finland', 'value': 840}, {'text': 'TomCat', 'value': 3025}, {'text': 'Tomakomai', 'value': 2095}, {'text': 'Tomekichi', 'value': 2663}, {'text': 'Tometo', 'value': 1868}, {'text': 'Tomiko', 'value': 2773}, {'text': 'Tomoe', 'value': 714}, {'text': 'Tomoharu', 'value': 1142}, {'text': 'Tomohiro', 'value': 2715}, {'text': 'Tomose', 'value': 610}, {'text': 'Tonami', 'value': 399}, {'text': 'Tonikaku', 'value': 1298}, {'text': 'Tonkatsu', 'value': 883}, {'text': 'TooMuchDynamite (Alabaster)', 'value': 281}, {'text': 'Tooka', 'value': 387}, {'text': 'Tooru', 'value': 2053}, {'text': 'Tooyama Masuka', 'value': 1882}, {'text': 'Tora Tamatama', 'value': 704}, {'text': 'Torajimaneko', 'value': 1739}, {'text': 'Torakichi', 'value': 291}, {'text': 'Toranoe', 'value': 1340}, {'text': 'Toratora', 'value': 260}, {'text': 'Toreneko', 'value': 876}, {'text': 'Tori', 'value': 2217}, {'text': 'Tori Harami', 'value': 2034}, {'text': 'Toribami Sasami', 'value': 2345}, {'text': 'Torikawa Uomi', 'value': 294}, {'text': 'Toriki Kuuya', 'value': 1578}, {'text': 'Torisana', 'value': 1070}, {'text': 'Tosa', 'value': 2758}, {'text': 'Toshi', 'value': 2263}, {'text': 'Toshigeru Yukari', 'value': 2364}, {'text': 'Toshiyuki', 'value': 2030}, {'text': 'Toto', 'value': 500}, {'text': 'Totofumi', 'value': 531}, {'text': 'Totomi', 'value': 2400}, {'text': 'Tottototomekichi', 'value': 1556}, {'text': 'Touma', 'value': 2917}, {'text': 'Toushigeru Yukari', 'value': 1180}, {'text': 'Touyoru Tsuduru', 'value': 1932}, {'text': 'Toya Mayu', 'value': 846}, {'text': 'Tra-Tamary', 'value': 744}, {'text': 'Trance', 'value': 1030}, {'text': 'Transgenics', 'value': 1947}, {'text': 'Transistor Angel', 'value': 1032}, {'text': 'Tredian', 'value': 1015}, {'text': 'Tricksta', 'value': 691}, {'text': 'Tropical Matsuda', 'value': 2761}, {'text': 'Trump', 'value': 578}, {'text': 'Tsampiko', 'value': 3086}, {'text': 'Tsuboya', 'value': 673}, {'text': 'Tsui', 'value': 735}, {'text': 'Tsukasa Matsuzaki', 'value': 669}, {'text': 'Tsukikage Mitsumaru', 'value': 1173}, {'text': 'Tsukimori Izumi', 'value': 607}, {'text': 'Tsukizuki Yoshi', 'value': 67}, {'text': 'Tsukumo Gou (Box)', 'value': 1586}, {'text': 'Tsukumo Nikyu', 'value': 2657}, {'text': 'Tsukuru', 'value': 2323}, {'text': 'Tsukuru (Seki Sabato)', 'value': 2835}, {'text': 'Tsumuzimaru', 'value': 208}, {'text': 'Tsunami', 'value': 2251}, {'text': 'Tsune Yoshi', 'value': 2249}, {'text': 'Tsunoda Way', 'value': 1744}, {'text': 'Tsurugi', 'value': 1482}, {'text': 'Tunashi', 'value': 140}, {'text': 'Tush', 'value': 2807}, {'text': 'Twang', 'value': 2983}, {'text': 'Twinge/ Mushiba', 'value': 161}, {'text': 'Twinkle-sez', 'value': 1960}, {'text': 'Ty', 'value': 210}, {'text': 'Tygurstar', 'value': 73}, {'text': 'Tôô Gakuen', 'value': 218}, {'text': 'U', 'value': 2537}, {'text': 'U-Hi', 'value': 1926}, {'text': 'UME', 'value': 1958}, {'text': 'UNAP! Maine', 'value': 1495}, {'text': 'UTU Systems', 'value': 575}, {'text': 'UZSK', 'value': 1297}, {'text': 'Uber and Zinno', 'value': 2235}, {'text': 'Uchi-Uchi Keyaki', 'value': 1587}, {'text': 'Uchoten', 'value': 590}, {'text': 'Uchuu', 'value': 2651}, {'text': 'Udagawa Miu', 'value': 2540}, {'text': 'Udon', 'value': 2344}, {'text': 'Udura Mori', 'value': 2181}, {'text': 'Ueda Yuu', 'value': 923}, {'text': 'Uehasu', 'value': 2920}, {'text': 'Uenaka', 'value': 95}, {'text': 'Ueno Tomoki', 'value': 1876}, {'text': 'Ugo Gou and Asazaki', 'value': 2296}, {'text': 'Uguisu Kagura', 'value': 2597}, {'text': 'Uke Bonnie the bunny', 'value': 2895}, {'text': 'Ultimate Powers', 'value': 2050}, {'text': 'UltimatePowers/RURU', 'value': 1014}, {'text': 'Ume', 'value': 2125}, {'text': 'Umeko Matsuke', 'value': 1366}, {'text': 'Una Hiyodou', 'value': 2916}, {'text': 'Unagigoya', 'value': 512}, {'text': 'Underswap', 'value': 2625}, {'text': 'Unknown', 'value': 2591}, {'text': 'Unko Yoshida', 'value': 1610}, {'text': 'Unvext', 'value': 242}, {'text': 'Uoh-Saoh', 'value': 1976}, {'text': 'Ura-Urethan', 'value': 1853}, {'text': 'Urakuso', 'value': 1451}, {'text': 'Uraraka Saida', 'value': 1849}, {'text': 'Urawa Mogutasu, Oshige', 'value': 997}, {'text': 'Urimukaimu', 'value': 1128}, {'text': 'Uruudoshi', 'value': 417}, {'text': 'Usachico', 'value': 841}, {'text': 'Ushigami', 'value': 1154}, {'text': 'Usuchi', 'value': 733}, {'text': 'Uta Kawamyu', 'value': 821}, {'text': 'Utako', 'value': 1964}, {'text': 'Utana', 'value': 194}, {'text': 'Utano', 'value': 2027}, {'text': 'Utopia', 'value': 1139}, {'text': 'Utsubo Kazura', 'value': 2049}, {'text': 'Utukiyo', 'value': 2178}, {'text': 'Uurin', 'value': 790}, {'text': 'Uzukinoko', 'value': 6}, {'text': 'Uzumaki-Shikenkan', 'value': 1439}, {'text': 'VIRAL-7/ Monma', 'value': 1191}, {'text': 'Valkoinen', 'value': 3113}, {'text': 'Vallhund', 'value': 930}, {'text': 'Van and FEL', 'value': 402}, {'text': 'Various', 'value': 239}, {'text': 'Various Artists', 'value': 2685}, {'text': 'Various/Chocobo', 'value': 1292}, {'text': 'Velvet Toucher', 'value': 1433}, {'text': 'Ventkazemaru', 'value': 2306}, {'text': 'Vialu', 'value': 2781}, {'text': 'Vibrant Echoes', 'value': 542}, {'text': 'Viktria', 'value': 2722}, {'text': 'VonBoche', 'value': 247}, {'text': 'Vonboche', 'value': 1857}, {'text': 'W. Mustang', 'value': 2362}, {'text': 'WATANABE Asia/Anettai Ajia Kikou', 'value': 998}, {'text': 'WFA', 'value': 1155}, {'text': 'Waco Wacoco', 'value': 2466}, {'text': 'Wafflebond', 'value': 2075}, {'text': 'WagnerMutt', 'value': 14}, {'text': 'Waka', 'value': 2739}, {'text': 'Waka Sagami', 'value': 2187}, {'text': 'Wakabe Rei', 'value': 1543}, {'text': 'Wakasou', 'value': 1330}, {'text': 'Wakatobi Chakku', 'value': 919}, {'text': 'Wako', 'value': 1248}, {'text': 'Wamusato Haru', 'value': 2550}, {'text': 'Wangdangle', 'value': 1549}, {'text': 'Wanriky', 'value': 2515}, {'text': 'Wasp', 'value': 1217}, {'text': 'Wasukoro', 'value': 1609}, {'text': 'Watabe', 'value': 486}, {'text': 'Watagashi Maker (Tomiko) and Nakai (Emilio)', 'value': 1720}, {'text': 'Watanabe Asia', 'value': 2496}, {'text': 'Watanabe Tsubaki', 'value': 2414}, {'text': 'Watase Hiroko', 'value': 1766}, {'text': 'Watase Ringo', 'value': 490}, {'text': 'Wataya', 'value': 1809}, {'text': 'Wchees', 'value': 1904}, {'text': 'Weiss Kurosaki', 'value': 3132}, {'text': 'Wemd', 'value': 1380}, {'text': 'West One', 'value': 2779}, {'text': 'West kiosk', 'value': 3139}, {'text': 'Wetherby', 'value': 778}, {'text': 'White Crest', 'value': 2440}, {'text': 'Whygena', 'value': 96}, {'text': 'Wijj', 'value': 1177}, {'text': 'Wild Critters', 'value': 2437}, {'text': 'Wild Style', 'value': 26}, {'text': 'Wilddaggers', 'value': 2189}, {'text': 'Winick Lim', 'value': 1646}, {'text': 'Wolf Con F', 'value': 816}, {'text': 'Wolfwood', 'value': 880}, {'text': 'Wolfy-Nail', 'value': 177}, {'text': 'Wolver Mustang', 'value': 1826}, {'text': 'WooferKid', 'value': 1222}, {'text': 'Wookiee', 'value': 1192}, {'text': 'Wool bl', 'value': 820}, {'text': 'Woonseok', 'value': 1805}, {'text': 'Wordcaster', 'value': 2584}, {'text': 'Working', 'value': 2453}, {'text': 'Wotasu', 'value': 983}, {'text': 'Wulfgar', 'value': 2573}, {'text': 'Wyntersun', 'value': 2846}, {'text': 'X03', 'value': 1510}, {'text': 'Xanthippos', 'value': 2387}, {'text': 'Xigma', 'value': 1374}, {'text': 'Xxlazili', 'value': 622}, {'text': 'Y', 'value': 856}, {'text': 'YANAGI', 'value': 580}, {'text': 'YK', 'value': 1593}, {'text': 'YOZAKURA Sakyou', 'value': 896}, {'text': 'Yabure Kabure', 'value': 653}, {'text': 'Yae', 'value': 2691}, {'text': 'Yagi', 'value': 539}, {'text': 'Yaizou', 'value': 2088}, {'text': 'Yakisoba oomor', 'value': 341}, {'text': 'Yamachan', 'value': 1466}, {'text': 'Yamada Kou', 'value': 2375}, {'text': 'Yamada Non', 'value': 2019}, {'text': 'Yamada Papiko', 'value': 1674}, {'text': 'Yamada Sakurako', 'value': 1508}, {'text': 'Yamada Toriko', 'value': 76}, {'text': 'Yamadori', 'value': 2823}, {'text': 'Yamagara Tasuku &amp; Karasuma Yayoi', 'value': 554}, {'text': 'Yamake', 'value': 2452}, {'text': 'Yamako', 'value': 2182}, {'text': 'Yamamoh', 'value': 972}, {'text': 'Yamamomo Kajitsu', 'value': 1755}, {'text': 'Yamamura Yamako', 'value': 804}, {'text': 'Yamano', 'value': 1170}, {'text': 'Yamano Kitsune', 'value': 225}, {'text': 'YamatoKuroko', 'value': 2902}, {'text': 'Yami no Naka', 'value': 1679}, {'text': 'Yami no Naka &amp; Sennen Kimatsu', 'value': 1413}, {'text': 'Yami no Naka, Mayuki, Ichina', 'value': 1703}, {'text': 'Yamito', 'value': 1295}, {'text': 'Yamome', 'value': 1624}, {'text': 'Yanase Kotatsu', 'value': 2040}, {'text': 'Yao', 'value': 1414}, {'text': 'YaoiHavenReborn', 'value': 2863}, {'text': 'Yaoimeowmaster', 'value': 1836}, {'text': 'Yasaka', 'value': 859}, {'text': 'Yasuhara Yuki', 'value': 167}, {'text': 'Yasumi (Nobu &amp; Matsu)', 'value': 1326}, {'text': 'Yatsuzaki', 'value': 1383}, {'text': 'Yazaki', 'value': 2401}, {'text': 'Yazaki Ryoo', 'value': 2004}, {'text': 'YeenStank', 'value': 2163}, {'text': 'Yen Potechi', 'value': 858}, {'text': 'Yes, Sir', 'value': 2441}, {'text': 'Yk', 'value': 1359}, {'text': 'Yo Yo', 'value': 2094}, {'text': 'Yodataba', 'value': 2904}, {'text': 'Yodogawa Yuo &amp; Setsuna Kai', 'value': 2621}, {'text': 'Yoisho53', 'value': 2170}, {'text': 'Yojouhan toshi', 'value': 142}, {'text': 'Yokonaka', 'value': 2477}, {'text': 'Yokoshimatoraten', 'value': 2819}, {'text': 'Yokota Kumi', 'value': 1109}, {'text': 'Yokoyama Yegi', 'value': 2677}, {'text': 'Yoku', 'value': 2776}, {'text': 'Yomogi Ringo', 'value': 2209}, {'text': 'Yomosugara', 'value': 1945}, {'text': 'Yon Ta', 'value': 2599}, {'text': 'Yoneda', 'value': 2343}, {'text': 'Yonekura Kengo', 'value': 2578}, {'text': 'Yorutime', 'value': 3168}, {'text': 'Yoshi', 'value': 1454}, {'text': 'Yoshidaya Roku', 'value': 2158}, {'text': 'Yoshiizumi Hana', 'value': 1422}, {'text': 'Yoshimi Amasaki', 'value': 2667}, {'text': 'Yoshino Miri', 'value': 1371}, {'text': 'Yoshino Sora', 'value': 2202}, {'text': 'Yoshino Tama', 'value': 1781}, {'text': 'Yoshio', 'value': 104}, {'text': 'You Masaki', 'value': 82}, {'text': 'You-ri', 'value': 2101}, {'text': 'Yu Hazuki', 'value': 331}, {'text': 'Yu-Go Tohno', 'value': 1368}, {'text': 'YuYu+', 'value': 1831}, {'text': 'YuanYuan', 'value': 1516}, {'text': 'Yuatari', 'value': 1110}, {'text': 'Yubinbasya', 'value': 1205}, {'text': 'Yudetamago', 'value': 1666}, {'text': 'Yuduru Togakasa', 'value': 1358}, {'text': 'Yuguni', 'value': 3169}, {'text': 'Yuh Moegi', 'value': 106}, {'text': 'Yui', 'value': 629}, {'text': 'Yuichi Moribe', 'value': 1041}, {'text': 'Yukako', 'value': 798}, {'text': 'Yuki', 'value': 1611}, {'text': 'Yuki Yashiki', 'value': 802}, {'text': 'Yukichi', 'value': 2337}, {'text': 'Yukimachi Tounosuke', 'value': 2653}, {'text': 'Yukimachiya', 'value': 2489}, {'text': 'Yukina', 'value': 1286}, {'text': 'Yukiya Hirose', 'value': 1927}, {'text': 'Yukke', 'value': 898}, {'text': 'Yukky', 'value': 2589}, {'text': 'Yukowa', 'value': 1804}, {'text': 'Yuma', 'value': 2374}, {'text': 'Yumasaki Ron', 'value': 1971}, {'text': 'Yumeji', 'value': 63}, {'text': 'Yumekoro', 'value': 1698}, {'text': 'Yumeyume', 'value': 2454}, {'text': 'Yumino Tatsue / Dark water', 'value': 1625}, {'text': 'Yumino Tatsuse', 'value': 2407}, {'text': 'Yumiya', 'value': 2551}, {'text': 'Yunosatosouko Yuzukusa', 'value': 570}, {'text': 'Yurige', 'value': 352}, {'text': 'Yurina', 'value': 2485}, {'text': 'Yuruyakatou', 'value': 1353}, {'text': 'Yusatona', 'value': 438}, {'text': 'Yuu Takase', 'value': 359}, {'text': 'Yuuji', 'value': 5}, {'text': 'Yuuki', 'value': 2456}, {'text': 'Yuuki Chizuco', 'value': 2880}, {'text': 'Yuuma', 'value': 941}, {'text': 'Yuurikin', 'value': 3104}, {'text': 'Yuzucky', 'value': 2388}, {'text': 'Yuzuko Syou', 'value': 2575}, {'text': 'Yuzuru', 'value': 351}, {'text': 'ZAK', 'value': 1354}, {'text': 'Zack', 'value': 514}, {'text': 'Zackary911', 'value': 2854}, {'text': 'Zakiko', 'value': 2106}, {'text': 'Zakuro', 'value': 2656}, {'text': 'Zambuka', 'value': 1838}, {'text': 'Zangel Zedone', 'value': 1684}, {'text': 'Zaou Taishi', 'value': 2412}, {'text': 'Zaria', 'value': 611}, {'text': 'Zarigani Arms', 'value': 2076}, {'text': 'Zatta', 'value': 1073}, {'text': 'Zawar', 'value': 619}, {'text': 'Zawmg', 'value': 3084}, {'text': 'Zaza', 'value': 559}, {'text': 'Zazush-una', 'value': 1424}, {'text': 'Zelo Lee', 'value': 567}, {'text': 'Zeno', 'value': 718}, {'text': 'Zenra', 'value': 2397}, {'text': 'Zenra QQ', 'value': 2253}, {'text': 'Zephyxus', 'value': 3156}, {'text': 'Zerofox1000', 'value': 2229}, {'text': 'Zeroshiki', 'value': 1490}, {'text': 'Zerozero', 'value': 1090}, {'text': 'Zeta-Haru', 'value': 1641}, {'text': 'Zeus Ralo', 'value': 700}, {'text': 'Zippo', 'value': 885}, {'text': 'Zipsha', 'value': 3035}, {'text': 'Ziude', 'value': 752}, {'text': 'Zo', 'value': 2932}, {'text': 'Zoharwolf', 'value': 977}, {'text': 'Zola', 'value': 1761}, {'text': 'Zorro Re', 'value': 1979}, {'text': 'Zourik', 'value': 1952}, {'text': 'Zucky', 'value': 1207}, {'text': 'absolutbleu', 'value': 277}, {'text': 'agemon', 'value': 243}, {'text': 'aikobuns', 'value': 2887}, {'text': 'amarans', 'value': 3067}, {'text': 'amechan', 'value': 1294}, {'text': 'arabicYAMATO', 'value': 192}, {'text': 'argonvile', 'value': 1434}, {'text': 'arkapami', 'value': 3037}, {'text': 'asabatrophy', 'value': 2186}, {'text': 'atomicboyx', 'value': 1442}, {'text': 'ayatao', 'value': 945}, {'text': 'bar peachpit', 'value': 1249}, {'text': 'bb (Ume)', 'value': 2673}, {'text': 'botterdraws', 'value': 3167}, {'text': 'buhi', 'value': 59}, {'text': 'caramel', 'value': 3069}, {'text': 'chocolat kurotsuki kyouto', 'value': 1972}, {'text': 'cooljazz', 'value': 1324}, {'text': 'cooltom boy', 'value': 2931}, {'text': 'dg/Doguu', 'value': 251}, {'text': 'dgu', 'value': 1917}, {'text': 'dotsuco', 'value': 1980}, {'text': 'echto', 'value': 3174}, {'text': 'enaka', 'value': 1825}, {'text': 'enjoiPANDAS', 'value': 442}, {'text': 'esmeralda (Mitsuki)', 'value': 1036}, {'text': 'fowpoo godcheater perishan pwnta ruckypan', 'value': 367}, {'text': 'fujiko', 'value': 2893}, {'text': 'furryrevolution', 'value': 3053}, {'text': 'furukadou (Sinntarou)', 'value': 548}, {'text': 'gay', 'value': 2977}, {'text': 'gon', 'value': 1381}, {'text': 'grisser', 'value': 862}, {'text': 'guri', 'value': 1771}, {'text': 'hash', 'value': 384}, {'text': 'herraardy', 'value': 2760}, {'text': 'hokuro ryuuseigun', 'value': 3040}, {'text': 'host, totsuka', 'value': 1951}, {'text': 'ica', 'value': 1712}, {'text': 'ichijou Karune', 'value': 1397}, {'text': 'ichitaka', 'value': 1105}, {'text': 'ikeda jun', 'value': 1341}, {'text': 'ikuyasu', 'value': 1056}, {'text': 'io', 'value': 1633}, {'text': 'ishoku dougen', 'value': 1925}, {'text': 'ishoku dougen pico saigado', 'value': 822}, {'text': 'iudicium 86', 'value': 2173}, {'text': 'jin', 'value': 2692}, {'text': 'jomo', 'value': 264}, {'text': 'joraffasalmon', 'value': 3044}, {'text': 'justyl', 'value': 989}, {'text': 'k-9', 'value': 3054}, {'text': 'k4m', 'value': 1473}, {'text': 'kachiku', 'value': 1183}, {'text': 'kakin-OZI-sun', 'value': 162}, {'text': 'karasuma kemushi', 'value': 1120}, {'text': 'katou chakichi', 'value': 594}, {'text': 'kayuma mimu', 'value': 2832}, {'text': 'kikikyon', 'value': 3123}, {'text': 'kingchan', 'value': 3032}, {'text': 'kirin', 'value': 935}, {'text': 'knsk', 'value': 1273}, {'text': 'koi', 'value': 2}, {'text': 'koma', 'value': 3061}, {'text': 'kozi', 'value': 1986}, {'text': 'kozi & Tamako', 'value': 586}, {'text': 'kukumomo', 'value': 3041}, {'text': 'kurosweets', 'value': 491}, {'text': 'ligaya', 'value': 2238}, {'text': 'locon', 'value': 1682}, {'text': 'lvlv', 'value': 1530}, {'text': 'macca☆star', 'value': 451}, {'text': 'magifuro Konnyaku', 'value': 441}, {'text': 'mamabliss', 'value': 2802}, {'text': 'mame', 'value': 1902}, {'text': 'mao_j', 'value': 1210}, {'text': 'megumi', 'value': 174}, {'text': 'mew / amenon', 'value': 588}, {'text': 'micco', 'value': 1985}, {'text': 'modca', 'value': 3056}, {'text': 'mofumofu', 'value': 1509}, {'text': 'mogg', 'value': 458}, {'text': 'moku', 'value': 719}, {'text': 'moorsheadfalling', 'value': 1644}, {'text': 'mor.', 'value': 230}, {'text': 'morikoke / morittokoke', 'value': 717}, {'text': 'morry', 'value': 51}, {'text': 'moshi', 'value': 2148}, {'text': 'mosilll', 'value': 3042}, {'text': 'mrlynxiee', 'value': 1522}, {'text': 'mti777', 'value': 2488}, {'text': 'mu.', 'value': 3127}, {'text': 'myv', 'value': 2818}, {'text': 'nanabishi hiro', 'value': 71}, {'text': 'naokichi', 'value': 2028}, {'text': 'naono boura', 'value': 120}, {'text': 'naop', 'value': 1350}, {'text': 'narusawa sora', 'value': 1544}, {'text': 'negger', 'value': 3083}, {'text': 'nekometeo (sy)', 'value': 2560}, {'text': 'nick7005', 'value': 3147}, {'text': 'nico', 'value': 105}, {'text': 'noko_illust', 'value': 2907}, {'text': 'null', 'value': 2886}, {'text': 'ofuro', 'value': 212}, {'text': 'okazu', 'value': 293}, {'text': 'omega 2-d', 'value': 1772}, {'text': 'onna', 'value': 732}, {'text': 'ooki bonta', 'value': 960}, {'text': 'pcraxkers', 'value': 3163}, {'text': 'perkytiddies09', 'value': 3036}, {'text': 'pgb', 'value': 99}, {'text': 'pngx', 'value': 3149}, {'text': 'poitrine', 'value': 1448}, {'text': 'polon', 'value': 974}, {'text': 'ppatta', 'value': 3021}, {'text': 'qrnrr', 'value': 3058}, {'text': 'radiohead trump', 'value': 838}, {'text': 'raipanda', 'value': 967}, {'text': 'ramzkun', 'value': 1651}, {'text': 'rangetsu', 'value': 2824}, {'text': 'redcladking', 'value': 138}, {'text': 'ri', 'value': 428}, {'text': 'risenpaw', 'value': 2900}, {'text': 'sakura ashika', 'value': 1963}, {'text': 'sakura sakuya', 'value': 2688}, {'text': 'sesena yau', 'value': 1953}, {'text': 'shibi', 'value': 3055}, {'text': 'shimajirou / aida', 'value': 473}, {'text': 'shiro', 'value': 385}, {'text': 'shoco', 'value': 1455}, {'text': 'shuffle &amp; kozi', 'value': 2801}, {'text': 'shuffle, kozi', 'value': 626}, {'text': 'sombre slahc', 'value': 3045}, {'text': 'stephen', 'value': 2738}, {'text': 'tanirinko/ rodring', 'value': 2236}, {'text': 'tanirinko/rodring', 'value': 1098}, {'text': 'tara', 'value': 495}, {'text': 'tayuri', 'value': 347}, {'text': 'tennen green', 'value': 1997}, {'text': 'tenzen', 'value': 1545}, {'text': 'terere / pinthiku', 'value': 976}, {'text': 'tetsuo', 'value': 150}, {'text': 'thathornycat', 'value': 2930}, {'text': 'thekinkybear', 'value': 154}, {'text': 'ume', 'value': 1178}, {'text': 'unko yoshida', 'value': 1446}, {'text': 'unkown', 'value': 1437}, {'text': 'willatasticnsfw', 'value': 3046}, {'text': 'withsoda (Kitaichi Naco)', 'value': 443}, {'text': 'yeobosan', 'value': 3047}, {'text': 'yk', 'value': 519}, {'text': 'yusa', 'value': 616}, {'text': 'yuzpoco', 'value': 2915}, {'text': 'ziploc', 'value': 2384}, {'text': '△cus', 'value': 1215}, {'text': None, 'value': 3050}, {'text': None, 'value': 2850}],
+  tags: [{'header': 'Censorship'}, {'text': 'Bar Censorship', 'value': 'Bar Censorship'}, {'text': 'Censorship', 'value': 'Censorship'}, {'text': 'Mosaic Censorship', 'value': 'Mosaic Censorship'}, {'text': 'Uncensored', 'value': 'Uncensored'}, {'header': 'Eroticism'}, {'text': 'Erotic', 'value': 'Erotic'}, {'text': 'Hardcore', 'value': 'Hardcore'}, {'text': 'Non-erotic', 'value': 'Non-erotic'}, {'text': 'Story', 'value': 'Story'}, {'header': 'Fandom'}, {'text': 'A3!', 'value': 'A3!'}, {'text': 'Ace Attorney', 'value': 'Ace Attorney'}, {'text': 'Ace of Diamond', 'value': 'Ace of Diamond'}, {'text': 'Adventure Time', 'value': 'Adventure Time'}, {'text': 'Aggretsuko', 'value': 'Aggretsuko'}, {'text': 'Aldnoah.Zero', 'value': 'Aldnoah.Zero'}, {'text': 'Angel Beats!', 'value': 'Angel Beats!'}, {'text': 'Animal Crossing', 'value': 'Animal Crossing'}, {'text': 'Ao no Exorcist/Blue Exorcist', 'value': 'Ao no Exorcist/Blue Exorcist'}, {'text': 'Assassination Classroom', 'value': 'Assassination Classroom'}, {'text': 'Attack on Titan', 'value': 'Attack on Titan'}, {'text': 'Avatar', 'value': 'Avatar'}, {'text': 'BNA: Brand New Animal', 'value': 'BNA: Brand New Animal'}, {'text': 'Baka to Test to Shoukanjuu', 'value': 'Baka to Test to Shoukanjuu'}, {'text': "Bakusou Kyoudai Let's & Go!!", 'value': "Bakusou Kyoudai Let's & Go!!"}, {'text': 'Banjo-Kazooie', 'value': 'Banjo-Kazooie'}, {'text': 'Barakamon', 'value': 'Barakamon'}, {'text': 'Battle Spirits', 'value': 'Battle Spirits'}, {'text': 'Beastars', 'value': 'Beastars'}, {'text': 'Beauty and The Beast', 'value': 'Beauty and The Beast'}, {'text': 'Ben10', 'value': 'Ben10'}, {'text': 'Berserk', 'value': 'Berserk'}, {'text': 'Beyblade', 'value': 'Beyblade'}, {'text': 'Big Hero 6', 'value': 'Big Hero 6'}, {'text': 'Black Butler', 'value': 'Black Butler'}, {'text': 'BlazBlue', 'value': 'BlazBlue'}, {'text': 'Bleach', 'value': 'Bleach'}, {'text': 'Boku no Hero Academia/My Hero Academia', 'value': 'Boku no Hero Academia/My Hero Academia'}, {'text': 'Brocken Blood', 'value': 'Brocken Blood'}, {'text': 'Call of Duty', 'value': 'Call of Duty'}, {'text': 'Camp Buddy', 'value': 'Camp Buddy'}, {'text': 'Captain Tsubasa', 'value': 'Captain Tsubasa'}, {'text': 'Cardfight!! Vanguard', 'value': 'Cardfight!! Vanguard'}, {'text': 'Castlevania', 'value': 'Castlevania'}, {'text': 'Cells at Work', 'value': 'Cells at Work'}, {'text': 'ClassicaLoid', 'value': 'ClassicaLoid'}, {'text': 'Code Geass', 'value': 'Code Geass'}, {'text': 'Conker', 'value': 'Conker'}, {'text': 'Cooking Papa', 'value': 'Cooking Papa'}, {'text': 'Crash Bandicoot', 'value': 'Crash Bandicoot'}, {'text': 'Crush Gear', 'value': 'Crush Gear'}, {'text': 'Cult of the Lamb', 'value': 'Cult of the Lamb'}, {'text': 'D.Gray-man', 'value': 'D.Gray-man'}, {'text': 'DC Universe', 'value': 'DC Universe'}, {'text': 'DN Angel', 'value': 'DN Angel'}, {'text': 'Danganronpa', 'value': 'Danganronpa'}, {'text': 'Darkness Hound', 'value': 'Darkness Hound'}, {'text': 'Days', 'value': 'Days'}, {'text': 'Dead by Daylight', 'value': 'Dead by Daylight'}, {'text': 'Death Note', 'value': 'Death Note'}, {'text': 'Demon Slayer', 'value': 'Demon Slayer'}, {'text': 'Detective Conan/Case Closed', 'value': 'Detective Conan/Case Closed'}, {'text': 'Devil May Cry', 'value': 'Devil May Cry'}, {'text': 'Digimon', 'value': 'Digimon'}, {'text': 'Dinosaur King', 'value': 'Dinosaur King'}, {'text': 'Disney', 'value': 'Disney'}, {'text': 'Dodge Danpei', 'value': 'Dodge Danpei'}, {'text': 'Dog Days', 'value': 'Dog Days'}, {'text': 'Donkey Kong', 'value': 'Donkey Kong'}, {'text': 'Dragon Ball', 'value': 'Dragon Ball'}, {'text': 'Dragon Quest', 'value': 'Dragon Quest'}, {'text': 'Dramatical Murder/DRAMAtical Murder', 'value': 'Dramatical Murder/DRAMAtical Murder'}, {'text': 'Durarara!!', 'value': 'Durarara!!'}, {'text': 'Elden Ring', 'value': 'Elden Ring'}, {'text': 'Ensemble Stars', 'value': 'Ensemble Stars'}, {'text': 'Eyeshield 21', 'value': 'Eyeshield 21'}, {'text': 'Fairy Tail', 'value': 'Fairy Tail'}, {'text': 'Fate', 'value': 'Fate'}, {'text': 'Fate/Grand Order', 'value': 'Fate/Grand Order'}, {'text': 'Fate/Zero', 'value': 'Fate/Zero'}, {'text': 'Fate/stay night', 'value': 'Fate/stay night'}, {'text': 'Final Fantasy', 'value': 'Final Fantasy'}, {'text': 'Fire Emblem', 'value': 'Fire Emblem'}, {'text': 'Fire Force', 'value': 'Fire Force'}, {'text': "Five Nights at Freddy's", 'value': "Five Nights at Freddy's"}, {'text': 'Free!', 'value': 'Free!'}, {'text': "Friday Night Funkin'", 'value': "Friday Night Funkin'"}, {'text': 'Frozen', 'value': 'Frozen'}, {'text': 'Fuga: Melodies of Steel', 'value': 'Fuga: Melodies of Steel'}, {'text': 'Fullmetal Alchemist', 'value': 'Fullmetal Alchemist'}, {'text': 'Future Card Buddyfight', 'value': 'Future Card Buddyfight'}, {'text': 'Gamerz Heaven', 'value': 'Gamerz Heaven'}, {'text': 'Gatchaman', 'value': 'Gatchaman'}, {'text': 'Genji Tsuushin Agedama', 'value': 'Genji Tsuushin Agedama'}, {'text': 'Genshin Impact', 'value': 'Genshin Impact'}, {'text': 'Gintama', 'value': 'Gintama'}, {'text': 'Golden Kamuy', 'value': 'Golden Kamuy'}, {'text': 'Granblue Fantasy', 'value': 'Granblue Fantasy'}, {'text': 'Gravitation', 'value': 'Gravitation'}, {'text': 'Gravity Falls', 'value': 'Gravity Falls'}, {'text': 'Guild Wars 2', 'value': 'Guild Wars 2'}, {'text': 'Gundam', 'value': 'Gundam'}, {'text': 'Gyrozetter', 'value': 'Gyrozetter'}, {'text': 'Hacka Doll', 'value': 'Hacka Doll'}, {'text': 'Haikyuu!!', 'value': 'Haikyuu!!'}, {'text': 'Haiyore! Nyaruko-san', 'value': 'Haiyore! Nyaruko-san'}, {'text': 'Happiness!', 'value': 'Happiness!'}, {'text': 'Harry Potter', 'value': 'Harry Potter'}, {'text': 'Hellsing', 'value': 'Hellsing'}, {'text': 'Hetalia', 'value': 'Hetalia'}, {'text': 'Hidoku Shinaide', 'value': 'Hidoku Shinaide'}, {'text': 'High*Speed', 'value': 'High*Speed'}, {'text': 'Hikaru no Go', 'value': 'Hikaru no Go'}, {'text': 'Homestuck', 'value': 'Homestuck'}, {'text': 'Hoozuki no Reitetsu', 'value': 'Hoozuki no Reitetsu'}, {'text': 'How to Train Your Dragon', 'value': 'How to Train Your Dragon'}, {'text': 'Hunter X Hunter', 'value': 'Hunter X Hunter'}, {'text': 'Hypnosis Mic', 'value': 'Hypnosis Mic'}, {'text': 'IDOLiSH7/Idolish7', 'value': 'IDOLiSH7/Idolish7'}, {'text': 'Inazuma Eleven', 'value': 'Inazuma Eleven'}, {'text': 'Inuyasha', 'value': 'Inuyasha'}, {'text': 'Itsuka Hataraku Onii-san', 'value': 'Itsuka Hataraku Onii-san'}, {'text': 'Jojo’s Bizarre Adventure', 'value': 'Jojo’s Bizarre Adventure'}, {'text': 'Jormungand', 'value': 'Jormungand'}, {'text': 'Jujutsu Kaisen', 'value': 'Jujutsu Kaisen'}, {'text': 'Jungle wa Itsumo Hare nochi Guu / Haré+Guu', 'value': 'Jungle wa Itsumo Hare nochi Guu / Haré+Guu'}, {'text': 'K', 'value': 'K'}, {'text': 'K Project', 'value': 'K Project'}, {'text': 'Kaitou Tenshi Twin Angel', 'value': 'Kaitou Tenshi Twin Angel'}, {'text': 'Kantai Collection/KanColle', 'value': 'Kantai Collection/KanColle'}, {'text': 'Katekyo Hitman Reborn!', 'value': 'Katekyo Hitman Reborn!'}, {'text': 'Kemono Jihen', 'value': 'Kemono Jihen'}, {'text': 'Kid Icarus', 'value': 'Kid Icarus'}, {'text': 'Kimi no Na wa/Your Name', 'value': 'Kimi no Na wa/Your Name'}, {'text': 'King of Fighters', 'value': 'King of Fighters'}, {'text': 'King of Prism', 'value': 'King of Prism'}, {'text': 'Kingdom Hearts', 'value': 'Kingdom Hearts'}, {'text': 'Koukoku no Shugosha', 'value': 'Koukoku no Shugosha'}, {'text': 'Kuroko no Basuke', 'value': 'Kuroko no Basuke'}, {'text': 'League of Legends', 'value': 'League of Legends'}, {'text': 'Legend of Zelda', 'value': 'Legend of Zelda'}, {'text': 'Little Tail Bronx', 'value': 'Little Tail Bronx'}, {'text': 'Looney Tunes', 'value': 'Looney Tunes'}, {'text': 'Magi', 'value': 'Magi'}, {'text': 'Mamoru-kun', 'value': 'Mamoru-kun'}, {'text': 'Maria Holic', 'value': 'Maria Holic'}, {'text': 'Mario', 'value': 'Mario'}, {'text': 'Marvel Universe', 'value': 'Marvel Universe'}, {'text': 'Medabots', 'value': 'Medabots'}, {'text': 'Megaman', 'value': 'Megaman'}, {'text': 'Megido 72', 'value': 'Megido 72'}, {'text': 'Mob Psycho 100', 'value': 'Mob Psycho 100'}, {'text': 'Monster Hunter', 'value': 'Monster Hunter'}, {'text': 'Monster Prom', 'value': 'Monster Prom'}, {'text': 'Monsters, Inc.', 'value': 'Monsters, Inc.'}, {'text': 'My Little Pony', 'value': 'My Little Pony'}, {'text': 'My Teen Romantic Comedy Snafu', 'value': 'My Teen Romantic Comedy Snafu'}, {'text': 'NU: Carnival', 'value': 'NU: Carnival'}, {'text': 'Naruto', 'value': 'Naruto'}, {'text': 'Natsume Yuujinchou', 'value': 'Natsume Yuujinchou'}, {'text': 'Neon Genesis Evangelion', 'value': 'Neon Genesis Evangelion'}, {'text': 'Octopath Traveler', 'value': 'Octopath Traveler'}, {'text': 'Odin Sphere', 'value': 'Odin Sphere'}, {'text': 'Okuni Kazushi', 'value': 'Okuni Kazushi'}, {'text': 'One Piece', 'value': 'One Piece'}, {'text': 'One-Punch Man', 'value': 'One-Punch Man'}, {'text': 'Onii-chan to Issho', 'value': 'Onii-chan to Issho'}, {'text': 'Onmyou Taisenki', 'value': 'Onmyou Taisenki'}, {'text': 'Ookiku Furikabutte/Big Windup!', 'value': 'Ookiku Furikabutte/Big Windup!'}, {'text': 'Osomatsu-san', 'value': 'Osomatsu-san'}, {'text': 'Ouran Highschool Host Club', 'value': 'Ouran Highschool Host Club'}, {'text': 'Overwatch', 'value': 'Overwatch'}, {'text': 'Persona', 'value': 'Persona'}, {'text': 'Phantasy Star', 'value': 'Phantasy Star'}, {'text': 'Pokemon', 'value': 'Pokemon'}, {'text': 'Pop’n Music', 'value': 'Pop’n Music'}, {'text': 'Pretty Rhythm', 'value': 'Pretty Rhythm'}, {'text': 'Prince of Tennis', 'value': 'Prince of Tennis'}, {'text': 'Princess Connect!', 'value': 'Princess Connect!'}, {'text': 'Promare', 'value': 'Promare'}, {'text': 'Psycho-Pass', 'value': 'Psycho-Pass'}, {'text': 'Punch-Out!!', 'value': 'Punch-Out!!'}, {'text': 'Ratchet & Clank', 'value': 'Ratchet & Clank'}, {'text': 'Rick & Morty', 'value': 'Rick & Morty'}, {'text': 'Rise of The Guardians', 'value': 'Rise of The Guardians'}, {'text': 'SSSS.Gridman', 'value': 'SSSS.Gridman'}, {'text': 'Sakura Wars', 'value': 'Sakura Wars'}, {'text': 'Sarazanmai', 'value': 'Sarazanmai'}, {'text': 'Sengoku Basara', 'value': 'Sengoku Basara'}, {'text': 'Sengoku Puzzle', 'value': 'Sengoku Puzzle'}, {'text': 'Seven Deadly Sins', 'value': 'Seven Deadly Sins'}, {'text': 'Shaman King', 'value': 'Shaman King'}, {'text': 'Shiki', 'value': 'Shiki'}, {'text': 'Shin Megami Tensei', 'value': 'Shin Megami Tensei'}, {'text': 'Shinkansen Henkei Robo Shinkalion', 'value': 'Shinkansen Henkei Robo Shinkalion'}, {'text': 'Show by Rock!!', 'value': 'Show by Rock!!'}, {'text': 'Silver Spoon', 'value': 'Silver Spoon'}, {'text': 'Solatorobo', 'value': 'Solatorobo'}, {'text': 'Sonic', 'value': 'Sonic'}, {'text': 'Soul Eater', 'value': 'Soul Eater'}, {'text': 'South Park', 'value': 'South Park'}, {'text': 'Star Fox', 'value': 'Star Fox'}, {'text': 'Stardew Valley', 'value': 'Stardew Valley'}, {'text': 'Starry Sky', 'value': 'Starry Sky'}, {'text': 'Summer Wars', 'value': 'Summer Wars'}, {'text': 'Super Smash Bros.', 'value': 'Super Smash Bros.'}, {'text': 'Supernatural', 'value': 'Supernatural'}, {'text': 'Sword Art Online', 'value': 'Sword Art Online'}, {'text': 'Tail Concerto', 'value': 'Tail Concerto'}, {'text': 'Tales', 'value': 'Tales'}, {'text': 'Tales of Zestiria', 'value': 'Tales of Zestiria'}, {'text': 'Teenage Mutant Ninja Turtles', 'value': 'Teenage Mutant Ninja Turtles'}, {'text': 'Tenkai Knights', 'value': 'Tenkai Knights'}, {'text': 'The Devil is a Part Timer', 'value': 'The Devil is a Part Timer'}, {'text': 'The iDOLM@STER/The Idolmaster', 'value': 'The iDOLM@STER/The Idolmaster'}, {'text': 'Tiger & Bunny', 'value': 'Tiger & Bunny'}, {'text': 'Togainu no Chi', 'value': 'Togainu no Chi'}, {'text': 'Tokyo Afterschool Summoners', 'value': 'Tokyo Afterschool Summoners'}, {'text': 'Tokyo Ghoul', 'value': 'Tokyo Ghoul'}, {'text': 'Tokyo Revengers', 'value': 'Tokyo Revengers'}, {'text': 'Toriko', 'value': 'Toriko'}, {'text': 'Touhou Project', 'value': 'Touhou Project'}, {'text': 'Touken Ranbu', 'value': 'Touken Ranbu'}, {'text': 'Toward the Terra', 'value': 'Toward the Terra'}, {'text': 'Tsurune', 'value': 'Tsurune'}, {'text': 'Undertale', 'value': 'Undertale'}, {'text': 'Uta no Prince-sama', 'value': 'Uta no Prince-sama'}, {'text': 'Valvrave the Liberator', 'value': 'Valvrave the Liberator'}, {'text': 'Vocaloid', 'value': 'Vocaloid'}, {'text': 'Voltron', 'value': 'Voltron'}, {'text': 'Whistle!', 'value': 'Whistle!'}, {'text': 'Winnie the Pooh', 'value': 'Winnie the Pooh'}, {'text': 'Winx', 'value': 'Winx'}, {'text': 'World Trigger', 'value': 'World Trigger'}, {'text': 'World of Warcraft (WOW)', 'value': 'World of Warcraft (WOW)'}, {'text': 'Xenoblade Chronicles', 'value': 'Xenoblade Chronicles'}, {'text': 'Yarichin Bitch Club', 'value': 'Yarichin Bitch Club'}, {'text': 'Youkai Watch', 'value': 'Youkai Watch'}, {'text': 'Yowamushi Pedal', 'value': 'Yowamushi Pedal'}, {'text': 'Yu Yu Hakusho', 'value': 'Yu Yu Hakusho'}, {'text': 'Yu-Gi-Oh!', 'value': 'Yu-Gi-Oh!'}, {'text': 'Yuri on Ice', 'value': 'Yuri on Ice'}, {'text': 'Zatch Bell', 'value': 'Zatch Bell'}, {'text': 'Zenless Zone Zero', 'value': 'Zenless Zone Zero'}, {'text': 'Zootopia', 'value': 'Zootopia'}, {'text': 'xxxHolic', 'value': 'xxxHolic'}, {'header': 'Genre'}, {'text': 'Animated', 'value': 'Animated'}, {'text': 'Bara', 'value': 'Bara'}, {'text': 'Furry/Anthro', 'value': 'Furry/Anthro'}, {'text': 'Yaoi', 'value': 'Yaoi'}, {'header': 'Kinks/Fetishes'}, {'text': '3D', 'value': '3D'}, {'text': 'Animal Boy', 'value': 'Animal Boy'}, {'text': 'Autofellatio', 'value': 'Autofellatio'}, {'text': 'Beastiality', 'value': 'Beastiality'}, {'text': 'Big Penis', 'value': 'Big Penis'}, {'text': 'Bioluminescence/Unnatural Colors', 'value': 'Bioluminescence/Unnatural Colors'}, {'text': 'Blood', 'value': 'Blood'}, {'text': 'Bondage', 'value': 'Bondage'}, {'text': 'Chastity', 'value': 'Chastity'}, {'text': 'Chubby/Fat', 'value': 'Chubby/Fat'}, {'text': 'Cloaca', 'value': 'Cloaca'}, {'text': 'Crossdressing', 'value': 'Crossdressing'}, {'text': 'Cum Eating', 'value': 'Cum Eating'}, {'text': 'Cute/Small', 'value': 'Cute/Small'}, {'text': 'Dark Skin', 'value': 'Dark Skin'}, {'text': 'Death', 'value': 'Death'}, {'text': 'Diapers', 'value': 'Diapers'}, {'text': 'Drugs/Alcohol', 'value': 'Drugs/Alcohol'}, {'text': 'Excessive Cum', 'value': 'Excessive Cum'}, {'text': 'Fantasy', 'value': 'Fantasy'}, {'text': 'Feet/Paws', 'value': 'Feet/Paws'}, {'text': 'Femboy', 'value': 'Femboy'}, {'text': 'Feral', 'value': 'Feral'}, {'text': 'Frotting', 'value': 'Frotting'}, {'text': 'Futanari', 'value': 'Futanari'}, {'text': 'Glory Hole', 'value': 'Glory Hole'}, {'text': 'Group/Orgy', 'value': 'Group/Orgy'}, {'text': 'Guro/Gore', 'value': 'Guro/Gore'}, {'text': 'Handjob', 'value': 'Handjob'}, {'text': 'Hyper', 'value': 'Hyper'}, {'text': 'Hypnosis', 'value': 'Hypnosis'}, {'text': 'Incest', 'value': 'Incest'}, {'text': 'Inflation', 'value': 'Inflation'}, {'text': 'Internal', 'value': 'Internal'}, {'text': 'Knotting', 'value': 'Knotting'}, {'text': 'Lactation/Milking', 'value': 'Lactation/Milking'}, {'text': 'Macro/Micro', 'value': 'Macro/Micro'}, {'text': 'Male Pregnancy', 'value': 'Male Pregnancy'}, {'text': 'Masturbation/Pawing', 'value': 'Masturbation/Pawing'}, {'text': 'Mind Break', 'value': 'Mind Break'}, {'text': 'Multi Penetration', 'value': 'Multi Penetration'}, {'text': 'Multiple Penises', 'value': 'Multiple Penises'}, {'text': 'Muscle', 'value': 'Muscle'}, {'text': 'Musk', 'value': 'Musk'}, {'text': 'Netorare/Infidelity', 'value': 'Netorare/Infidelity'}, {'text': 'Omegaverse/ABO', 'value': 'Omegaverse/ABO'}, {'text': 'Omorashi/Watersports', 'value': 'Omorashi/Watersports'}, {'text': 'Photography/Filming', 'value': 'Photography/Filming'}, {'text': 'Prostitution', 'value': 'Prostitution'}, {'text': 'Public Sex', 'value': 'Public Sex'}, {'text': 'Rape', 'value': 'Rape'}, {'text': 'Scat/Scatophilia', 'value': 'Scat/Scatophilia'}, {'text': 'Sci-Fi', 'value': 'Sci-Fi'}, {'text': 'Self Facial', 'value': 'Self Facial'}, {'text': 'Selfcest', 'value': 'Selfcest'}, {'text': 'Sex Toys', 'value': 'Sex Toys'}, {'text': 'Sheath', 'value': 'Sheath'}, {'text': 'Size Difference', 'value': 'Size Difference'}, {'text': 'Sleep/Somnophilia', 'value': 'Sleep/Somnophilia'}, {'text': 'Slit', 'value': 'Slit'}, {'text': 'Small Penis', 'value': 'Small Penis'}, {'text': 'Sounding', 'value': 'Sounding'}, {'text': 'Tentacles', 'value': 'Tentacles'}, {'text': 'Time Stop', 'value': 'Time Stop'}, {'text': 'Ugly Bastard', 'value': 'Ugly Bastard'}, {'text': 'Vore', 'value': 'Vore'}, {'header': 'Sexuality'}, {'text': 'Bisexual', 'value': 'Bisexual'}, {'text': 'Females', 'value': 'Females'}, {'text': 'Males Only', 'value': 'Males Only'}, {'text': 'Transfem', 'value': 'Transfem'}, {'text': 'Transmasc', 'value': 'Transmasc'}, {'header': 'Species'}, {'text': 'Alien', 'value': 'Alien'}, {'text': 'Alpaca', 'value': 'Alpaca'}, {'text': 'Amphibian', 'value': 'Amphibian'}, {'text': 'Android/Robot', 'value': 'Android/Robot'}, {'text': 'Angel', 'value': 'Angel'}, {'text': 'Armadillo', 'value': 'Armadillo'}, {'text': 'Basitin', 'value': 'Basitin'}, {'text': 'Bat', 'value': 'Bat'}, {'text': 'Bear', 'value': 'Bear'}, {'text': 'Bird/Avian', 'value': 'Bird/Avian'}, {'text': 'Bunny/Rabbit', 'value': 'Bunny/Rabbit'}, {'text': 'Canine', 'value': 'Canine'}, {'text': 'Cat', 'value': 'Cat'}, {'text': 'Cheetah', 'value': 'Cheetah'}, {'text': 'Cougar', 'value': 'Cougar'}, {'text': 'Coyote', 'value': 'Coyote'}, {'text': 'Crocodile', 'value': 'Crocodile'}, {'text': 'Deer', 'value': 'Deer'}, {'text': 'Demon', 'value': 'Demon'}, {'text': 'Dinosaur', 'value': 'Dinosaur'}, {'text': 'Dog', 'value': 'Dog'}, {'text': 'Donkey', 'value': 'Donkey'}, {'text': 'Dragon', 'value': 'Dragon'}, {'text': 'Dragon test', 'value': 'Dragon test'}, {'text': 'Duck', 'value': 'Duck'}, {'text': 'Elephant', 'value': 'Elephant'}, {'text': 'Elf', 'value': 'Elf'}, {'text': 'Feline', 'value': 'Feline'}, {'text': 'Fennec', 'value': 'Fennec'}, {'text': 'Fish', 'value': 'Fish'}, {'text': 'Fox', 'value': 'Fox'}, {'text': 'Gryphon', 'value': 'Gryphon'}, {'text': 'Hedgehog', 'value': 'Hedgehog'}, {'text': 'Horse/Pony/Equine', 'value': 'Horse/Pony/Equine'}, {'text': 'Human', 'value': 'Human'}, {'text': 'Hybrid', 'value': 'Hybrid'}, {'text': 'Hyena', 'value': 'Hyena'}, {'text': 'Insect/Parasyte', 'value': 'Insect/Parasyte'}, {'text': 'Jackal', 'value': 'Jackal'}, {'text': 'Jaguar', 'value': 'Jaguar'}, {'text': 'Kangaroo', 'value': 'Kangaroo'}, {'text': 'Kemonomimi', 'value': 'Kemonomimi'}, {'text': 'Koala', 'value': 'Koala'}, {'text': 'Lamb/Sheep/Ovine', 'value': 'Lamb/Sheep/Ovine'}, {'text': 'Leopard/Panther', 'value': 'Leopard/Panther'}, {'text': 'Lion', 'value': 'Lion'}, {'text': 'Lizard', 'value': 'Lizard'}, {'text': 'Llama', 'value': 'Llama'}, {'text': 'Lynx', 'value': 'Lynx'}, {'text': 'Monkey/Primate', 'value': 'Monkey/Primate'}, {'text': 'Monster', 'value': 'Monster'}, {'text': 'Mouse/Rat', 'value': 'Mouse/Rat'}, {'text': 'Mustela/Weasel', 'value': 'Mustela/Weasel'}, {'text': 'Orc', 'value': 'Orc'}, {'text': 'Otter', 'value': 'Otter'}, {'text': 'Owl', 'value': 'Owl'}, {'text': 'Ox/Bull/Cow', 'value': 'Ox/Bull/Cow'}, {'text': 'Panda', 'value': 'Panda'}, {'text': 'Penguin', 'value': 'Penguin'}, {'text': 'Pig/Swine', 'value': 'Pig/Swine'}, {'text': 'Polar Bear', 'value': 'Polar Bear'}, {'text': 'Puma', 'value': 'Puma'}, {'text': 'Raccoon', 'value': 'Raccoon'}, {'text': 'Red Panda', 'value': 'Red Panda'}, {'text': 'Reptile', 'value': 'Reptile'}, {'text': 'Rhino', 'value': 'Rhino'}, {'text': 'Rodent', 'value': 'Rodent'}, {'text': 'Seal/Sea Lion', 'value': 'Seal/Sea Lion'}, {'text': 'Shark', 'value': 'Shark'}, {'text': 'Skunk', 'value': 'Skunk'}, {'text': 'Snake', 'value': 'Snake'}, {'text': 'Squirrel', 'value': 'Squirrel'}, {'text': 'Tauren', 'value': 'Tauren'}, {'text': 'Tiger', 'value': 'Tiger'}, {'text': 'Turtle', 'value': 'Turtle'}, {'text': 'Wolf', 'value': 'Wolf'}, {'text': 'Yordle', 'value': 'Yordle'}, {'text': 'Zebra', 'value': 'Zebra'}],
+  languages: [{'text': 'English', 'value': 'ENG'}, {'text': 'Japanese', 'value': 'JPN'}, {'text': 'Chinese', 'value': 'CHI'}, {'text': 'Korean', 'value': 'KOR'}, {'text': 'Spanish', 'value': 'SPA'}, {'text': 'French', 'value': 'FRE'}, {'text': 'German', 'value': 'GER'}, {'text': 'Portuguese', 'value': 'POR'}, {'text': 'Italian', 'value': 'ITA'}, {'text': 'Russian', 'value': 'RUS'}, {'text': 'No Language', 'value': 'ZZZ'}],
+  searchDrawer: false,
+  searchForm: {
+    name: 'love',
+    artist: null,
+    language: '',
+    tags: [],
+    exclude: [],
+    tagsearchtype: 'all',
+    color: '2'
+  },
+  searchLoading: false
+
+      },
+      props: {},
+      methods: {
+                CloseDonate() {
+          this.donate_open = false;
+          localStorage.setItem('donate', 'false');
+          localStorage.setItem('donate_hidden', new Date().toISOString())
+        },
+        CreateCheckDonate() {
+          if(!localStorage.getItem('donate')) {
+            localStorage.setItem('donate', 'true');
+          }
+          if (!localStorage.getItem('donate_hidden')) {
+            localStorage.setItem('donate_hidden', new Date().toISOString());
+          }
+          this.donate_open = (localStorage.getItem('donate') === 'true');
+          let hiddenTime = new Date(localStorage.getItem('donate_hidden'));
+          let checkTime = new Date(new Date().setDate(new Date().getDate()-7));
+          if(hiddenTime < checkTime){
+            this.donate_open = true;
+            localStorage.setItem('donate', 'true');
+          }
+        },
+        acceptFriendRequest(id) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.patch(`/api/users/friends/${id}/`, {action: 'accept'}, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => {
+      this.$snotify.success("You are now friends", "Accepted")
+      this.notificationCount--
+    })
+    .then(() => {
+      let removeIndex = this.friendRequests.findIndex( i => i.id === id )
+      this.friendRequests.splice(removeIndex, 1)
+    })
+    .catch(err => {
+      this.$snotify.error("Check console for errors", "Error")
+      console.log(err)
+    })
+},
+rejectFriendRequest(id) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.patch(`/api/users/friends/${id}/`, {action: 'reject'}, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => {
+      this.$snotify.success("Request rejected", "Rejected")
+      this.notificationCount--
+    })
+    .then(() => {
+      let removeIndex = this.friendRequests.findIndex( i => i.id === id )
+      this.friendRequests.splice(removeIndex, 1)
+    })
+    .catch(err => {
+      this.$snotify.error("Check console for errors", "Error")
+      console.log(err)
+    })
+},
+        deleteNotification(nid) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.delete(`/api/notifications/${nid}/`, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => this.notifications.filter(i => i.id == nid)[0].deleted = true)
+    .then(() => this.notificationCount--)
+    .catch(err => console.log(err))
+},
+        
+  doSearch() {
+      let params = new URLSearchParams()
+      if (!!this.searchForm.name) {
+        params.set('name', this.searchForm.name)
+      }
+      if (!!this.searchForm.artist) {
+        params.set('artist', this.searchForm.artist)
+      }
+      if (!!this.searchForm.tags.length) {
+        params.set('tags', this.searchForm.tags)
+      }
+      if (!!this.searchForm.exclude.length) {
+        params.set('exclude', this.searchForm.exclude)
+      }
+      if (!!this.searchForm.tagsearchtype) {
+        params.set('tagsearchtype', this.searchForm.tagsearchtype)
+      }
+      if (!!this.searchForm.language) {
+        params.set('language', this.searchForm.language)
+      }
+      if (this.searchForm.color < 2) {
+        params.set('color', this.searchForm.color)
+      }
+      if (!!params.toString()) {
+        params = '?' + params.toString()
+      } else {
+        params = ''
+      }
+      window.location = '/doujinshi/' + params
+  },
+  checkBlacklist(val) {
+    let blacklist = []
+    let newArray = this.searchForm.exclude.filter(i => !blacklist.includes(i))
+    newArray = blacklist.concat(newArray)
+    this.searchForm.exclude = newArray
+  }
+
+      },
+      watch: 
+  {
+    page: function(val) {
+  let url = new URL(window.location)
+  let params = new URLSearchParams(url.search.slice(1))
+  params.set('page', val)
+  window.location = '/doujinshi/?' + params.toString()
+},
+userPagination: function(val) {
+  let csrf_token = Cookies.get('csrftoken')
+  this.$http.post('/api/accounts/pagination/', {'paginate_by': this.userPagination}, {headers: {'X-CSRFToken': csrf_token}})
+    .then(r => {
+      let url = new URL(window.location)
+      let params = new URLSearchParams(url.search.slice(1))
+      params.delete('page')
+      window.location = '/doujinshi/?' + params.toString()
+    })
+    .catch(err => console.log(err))
+}
+  }
+,
+      computed: {},
+      mounted() {
+        this.CreateCheckDonate();
+        
+        
+      },
+      created() {
+        
+      },
+      filters: {}
+    });
+  </script>
+
+  
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cb1e35cad5b04ad1b2e4561c7ddbfa3e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

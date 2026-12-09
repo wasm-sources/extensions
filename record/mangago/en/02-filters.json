@@ -1,0 +1,49 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2470059397662084186
+ },
+ "result": [
+  {
+   "type": "Header",
+   "name": "Ignored if using text search"
+  },
+  {
+   "type": "Select",
+   "name": "Sort",
+   "values": [
+    "Default",
+    "Views",
+    "Popular",
+    "New Manga",
+    "Latest Update"
+   ],
+   "default": 1
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796613358507
+}

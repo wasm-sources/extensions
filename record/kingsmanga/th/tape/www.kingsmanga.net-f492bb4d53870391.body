@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns="//www.w3.org/1999/xhtml" lang="th" prefix="og: //ogp.me/ns# fb: //ogp.me/ns/fb#">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",(e=>{this.persisted=e.persisted})),window.addEventListener("DOMContentLoaded",(()=>{this._preconnect3rdParties()})),this.delayedScripts={normal:[],async:[],defer:[]},this.allJQueries=[]}_addUserInteractionListener(e){document.hidden?e._triggerListener():(this.triggerEvents.forEach((t=>window.addEventListener(t,e.userEventHandler,{passive:!0}))),window.addEventListener("touchstart",e.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",e.touchStartHandler),document.addEventListener("visibilitychange",e.userEventHandler))}_removeUserInteractionListener(){this.triggerEvents.forEach((e=>window.removeEventListener(e,this.userEventHandler,{passive:!0}))),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(e){"HTML"!==e.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),e.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"onclick","rocket-onclick"))}_onTouchMove(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick")}_onTouchEnd(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(e){e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick"),this.interceptedClicks.push(e),e.preventDefault(),e.stopPropagation(),e.stopImmediatePropagation()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach((e=>{e.target.dispatchEvent(new MouseEvent("click",{view:e.view,bubbles:!0,cancelable:!0}))}))}_renameDOMAttribute(e,t,n){e.hasAttribute&&e.hasAttribute(t)&&(event.target.setAttribute(n,event.target.getAttribute(t)),event.target.removeAttribute(t))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let e=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((t=>{if(t.hasAttribute("src")){const n=new URL(t.src).origin;n!==location.origin&&e.push({src:n,crossOrigin:t.crossOrigin||"module"===t.getAttribute("data-rocket-type")})}})),e=[...new Map(e.map((e=>[JSON.stringify(e),e]))).values()],this._batchInjectResourceHints(e,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(e){}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._replayClicks()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((e=>{e.hasAttribute("src")?e.hasAttribute("async")&&!1!==e.async?this.delayedScripts.async.push(e):e.hasAttribute("defer")&&!1!==e.defer||"module"===e.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(e):this.delayedScripts.normal.push(e):this.delayedScripts.normal.push(e)}))}async _transformScript(e){return await this._littleBreath(),new Promise((t=>{const n=document.createElement("script");[...e.attributes].forEach((e=>{let t=e.nodeName;"type"!==t&&("data-rocket-type"===t&&(t="type"),n.setAttribute(t,e.nodeValue))})),e.hasAttribute("src")?(n.addEventListener("load",t),n.addEventListener("error",t)):(n.text=e.text,t());try{e.parentNode.replaceChild(n,e)}catch(e){t()}}))}async _loadScriptsFromList(e){const t=e.shift();return t?(await this._transformScript(t),this._loadScriptsFromList(e)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(e,t){var n=document.createDocumentFragment();e.forEach((e=>{if(e.src){const i=document.createElement("link");i.href=e.src,i.rel=t,"preconnect"!==t&&(i.as="script"),e.getAttribute&&"module"===e.getAttribute("data-rocket-type")&&(i.crossOrigin=!0),e.crossOrigin&&(i.crossOrigin=e.crossOrigin),n.appendChild(i)}})),document.head.appendChild(n)}_delayEventListeners(){let e={};function t(t,n){!function(t){function n(n){return e[t].eventsToRewrite.indexOf(n)>=0?"rocket-"+n:n}e[t]||(e[t]={originalFunctions:{add:t.addEventListener,remove:t.removeEventListener},eventsToRewrite:[]},t.addEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.add.apply(t,arguments)},t.removeEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.remove.apply(t,arguments)})}(t),e[t].eventsToRewrite.push(n)}function n(e,t){let n=e[t];Object.defineProperty(e,t,{get:()=>n||function(){},set(i){e["rocket"+t]=n=i}})}t(document,"DOMContentLoaded"),t(window,"DOMContentLoaded"),t(window,"load"),t(window,"pageshow"),t(document,"readystatechange"),n(document,"onreadystatechange"),n(window,"onload"),n(window,"onpageshow")}_delayJQueryReady(e){let t=window.jQuery;Object.defineProperty(window,"jQuery",{get:()=>t,set(n){if(n&&n.fn&&!e.allJQueries.includes(n)){n.fn.ready=n.fn.init.prototype.ready=function(t){e.domReadyFired?t.bind(document)(n):document.addEventListener("rocket-DOMContentLoaded",(()=>t.bind(document)(n)))};const t=n.fn.on;n.fn.on=n.fn.init.prototype.on=function(){if(this[0]===window){function e(e){return e.split(" ").map((e=>"load"===e||0===e.indexOf("load.")?"rocket-jquery-load":e)).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=e(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach((t=>{delete Object.assign(arguments[0],{[e(t)]:arguments[0][t]})[t]}))}return t.apply(this,arguments),this},e.allJQueries.push(n)}t=n}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach((e=>e(window).trigger("rocket-jquery-load"))),await this._littleBreath();const e=new Event("rocket-pageshow");e.persisted=this.persisted,window.dispatchEvent(e),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){const e=new Map;document.write=document.writeln=function(t){const n=document.currentScript,i=document.createRange(),r=n.parentElement;let o=e.get(n);void 0===o&&(o=n.nextSibling,e.set(n,o));const s=document.createDocumentFragment();i.setStart(s,0),s.appendChild(i.createContextualFragment(t)),r.insertBefore(s,o)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise((e=>setTimeout(e))):new Promise((e=>requestAnimationFrame(e)))}static run(){const e=new RocketLazyLoadScripts;e._addUserInteractionListener(e)}}RocketLazyLoadScripts.run();</script>
+	
+	<title>อ่านการ์ตูน TS Tensei shite Masaka no Sub Heroine ni. 10 TH แปลไทย อัพเดทรวดเร็วทันใจที่ Kingsmanga</title>
+	<meta name="description" content="อ่านการ์ตูน TS Tensei shite Masaka no Sub Heroine ni. 10 TH แปลไทยออนไลน์ล่าสุดก่อนใคร อ่านมังงะอัพเดทรวดเร็วทันใจที่ Kingsmanga. Now you are reading TS Tensei shite Masaka no Sub Heroine ni. 10 at Kingsmanga.net"/>
+	<meta name="viewport" content="width=1120" />
+	<meta name="keywords" content="อ่านการ์ตูน TS Tensei shite Masaka no Sub Heroine ni. 10 TH แปลไทยออนไลน์ล่าสุดก่อนใคร อ่านมังงะอัพเดทรวดเร็วทันใจที่ Kingsmanga, IPad, IOS, Android, IPhone, ดาวน์โหลด"/>
+	<meta property="article:publisher" content="https://www.facebook.com/kingsmanga.net/"/>
+	<meta property="fb:app_id" content="4946423538803161"/>
+		<meta content="document" name="resource-type"/>
+	<meta content="all" name="audience"/>
+	<meta content="general" name="rating"/>
+	<meta content="all" name="robots"/>
+	<meta content="index, follow" name="robots"/>
+	<meta content="th" http-equiv="content-language"/>
+	<meta content="th" name="geo.country"/>
+	<meta content="global" name="distribution"/>
+	<meta content="1 days" name="revisit-after"/>
+	<meta name="author" content="Kingsmanga">
+	<meta http-equiv="last-modified" content="2026-12-07 06:18:06"/>
+	<meta content="Thailand" name="geo.placename"/>
+
+	<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//www.kingsmanga.net' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="KingsManga อ่านการ์ตูน อ่านการ์ตูนออนไลน์ &raquo; TS Tensei shite Masaka no Sub Heroine ni. 10 ฟีดความเห็น" href="https://www.kingsmanga.net/ts-tensei-shite-masaka-no-sub-heroine-ni-10/feed/" />
+<link rel='stylesheet' id='wp-block-library-css'  href='https://www.kingsmanga.net/wp-includes/css/dist/block-library/style.min.css?ver=5.8.20' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='prefix-style-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/alphabet-listing/css/alphabet_listing.css?ver=1796623498' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='dashicons-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-includes/css/dashicons.min.css?ver=1796623498' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='post-views-counter-frontend-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/post-views-counter/css/frontend.css?ver=1796623498' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='wp-pagenavi-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='wordpress-popular-posts-css-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/wordpress-popular-posts/assets/css/wpp.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='bootstrap-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/css/bootstrap.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='bootstrap-theme-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/css/bootstrap-theme.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='kingsmanga-style-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/style.css?ver=1796623496' type='text/css' media='all' />
+<script type='application/json' id='wpp-json'>
+{"sampling_active":1,"sampling_rate":50,"ajax_url":"https:\/\/www.kingsmanga.net\/wp-json\/wordpress-popular-posts\/v1\/popular-posts","api_url":"https:\/\/www.kingsmanga.net\/wp-json\/wordpress-popular-posts","ID":442948,"token":"2c328292e8","lang":0,"debug":0}
+</script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js?ver=6.0.3' id='wpp-js-js' defer></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.kingsmanga.net/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://www.kingsmanga.net/wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 5.8.20" />
+<link rel="canonical" href="https://www.kingsmanga.net/ts-tensei-shite-masaka-no-sub-heroine-ni-10/" />
+<link rel="alternate" type="application/json+oembed" href="https://www.kingsmanga.net/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kingsmanga.net%2Fts-tensei-shite-masaka-no-sub-heroine-ni-10%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://www.kingsmanga.net/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kingsmanga.net%2Fts-tensei-shite-masaka-no-sub-heroine-ni-10%2F&#038;format=xml" />
+            <style id="wpp-loading-animation-styles">@-webkit-keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}@keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}.wpp-widget-placeholder,.wpp-widget-block-placeholder{margin:0 auto;width:60px;height:3px;background:#dd3737;background:linear-gradient(90deg,#dd3737 0%,#571313 10%,#dd3737 100%);background-size:200% auto;border-radius:3px;-webkit-animation:bgslide 1s infinite linear;animation:bgslide 1s infinite linear}</style>
+            
+		<style>
+			#wp-admin-bar-pvc-post-views .pvc-graph-container { padding-top: 6px; padding-bottom: 6px; position: relative; display: block; height: 100%; box-sizing: border-box; }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph {
+				display: inline-block;
+				width: 1px;
+				margin-right: 1px;
+				background-color: #ccc;
+				vertical-align: baseline;
+			}
+			#wp-admin-bar-pvc-post-views .pvc-line-graph:hover { background-color: #eee; }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-0 { height: 1% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-1 { height: 5% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-2 { height: 10% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-3 { height: 15% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-4 { height: 20% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-5 { height: 25% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-6 { height: 30% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-7 { height: 35% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-8 { height: 40% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-9 { height: 45% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-10 { height: 50% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-11 { height: 55% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-12 { height: 60% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-13 { height: 65% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-14 { height: 70% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-15 { height: 75% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-16 { height: 80% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-17 { height: 85% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-18 { height: 90% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-19 { height: 95% }
+			#wp-admin-bar-pvc-post-views .pvc-line-graph-20 { height: 100% }
+		</style>	<link rel="icon" href="//www.kingsmanga.net/favicon.ico">
+<style>
+	* {
+		cursor: auto !important;
+	}
+	
+	a, a:-webkit-any-link, a:link, .home-box, .link-homepage {
+		cursor: pointer !important;
+	}
+	
+	a > img {
+		cursor: pointer !important;
+	}
+	
+	html, body {
+    opacity: unset !important;
+	}
+	#__admvnlb_modal_container {
+		display: none !important;
+	}
+	.panel {
+	  background-color: inherit;
+	}
+	.list-group-item {
+	  background-color: inherit;
+	}
+	.nav-tabs>li.active>a, .nav-tabs>li.active>a:hover, .nav-tabs>li.active>a:focus {
+	  background-color: #d9534f;
+	}
+</style>
+<style type="text/css" media="print">
+body {display:none;visibility:hidden;}
+</style>
+
+</head>
+<body data-rsssl=1>
+
+	<div id="fb-root"></div>
+<script type="rocketlazyloadscript" async defer crossorigin="anonymous" src="https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v14.0&appId=4946423538803161&autoLogAppEvents=1" nonce="8XJzl8Z9"></script>
+	<div id="wrapper">
+		<div id="header">
+			<div class="kingsmanga-logo">
+				<a class="display-block text-center" href="//www.kingsmanga.net">
+					<img width="997" height="262" alt="Kingsmanga" src="https://www.kingsmanga.net/wp-content/uploads/2019/12/KingsLogo.png" style="width: 400px;height: 110px;">
+<!-- 					<div style="margin: 0 auto;width: 400px;height: 110px;display:block;background-image: url('https://www.kingsmanga.net/wp-content/uploads/2019/12/KingsLogo.png');background-size: 100% auto;background-repeat: no-repeat;"></div> -->
+				</a>
+			</div>
+			<div class="sec-memu">
+				<div class="main-menu">
+	<ul>
+		<li><a href="https://www.kingsmanga.net">หน้าแรก</a></li>
+		<li><a href="https://www.kingsmanga.net/manga-directory/">รายชื่อการ์ตูน</a></li>
+		<li><a href="https://www.kingsmanga.net/h-manga-update/">การ์ตูน 18+</a></li>
+		<li><a href="https://www.kingsmanga.net/novel/" target="_blank">นิยาย</a></li>
+		<li><a href="https://www.kingsmanga.net/hot-manga/">ยอดนิยม</a></li>
+		<li><a href="https://www.kingsmanga.net/favorite-manga/">เรื่องโปรด</a></li>
+	</ul>
+</div>			</div>
+		</div>
+		<div class="new-kingsmanga-section">
+						<div class="col-md-12 text-center padding-top-15 new-widget-width">
+	<div class="clearfix"></div>
+</div>
+		</div>
+		<div class="clearfix"></div>
+				<div class="page-title-bar" style="width: 1120px;height: 86.16px;">
+			<div class="kingsmanga-breadcrumbs">
+				<ul id="breadcrumbs" class="breadcrumbs"><li><a href="https://www.kingsmanga.net"><i class="glyphicon glyphicon-home"></i> หน้าแรก</a></li><li class="active"><a href="https://www.kingsmanga.net/ts-tensei-shite-masaka-no-sub-heroine-ni-10/"><a href="https://www.kingsmanga.net/manga/ts-tensei-shite-masaka-no-sub-heroine-ni/" rel="category tag">TS Tensei shite Masaka no Sub Heroine ni.</a></a></li><li class="active">TS Tensei shite Masaka no Sub Heroine ni. 10</li></ol>			</div>
+		</div>
+			<div class="col-xs-12" id="main">
+		<div class="reader-content">
+						<div>
+				<h1 class="entry-title"><a href="https://www.kingsmanga.net/ts-tensei-shite-masaka-no-sub-heroine-ni-10/" rel="bookmark" title="TS Tensei shite Masaka no Sub Heroine ni. 10">TS Tensei shite Masaka no Sub Heroine ni. 10</a></h1>
+				<div class="post-content" style="text-align:center">
+				<div class="clearfix"><br/></div>
+									</div>
+				<div class="clearfix"><br/></div>
+				<div class="row">
+					<div class="col-xs-3 text-left" id="kingsmanga-chapter-prev"></div>
+					<div class="col-xs-6 text-center">
+												<select class="form-control" id="kingsmanga-chapter-select" disabled>
+							<option>Loading...</option>
+						</select>
+											</div>
+					<div class="col-xs-3 text-right" id="kingsmanga-chapter-next"></div>
+										<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+					(function() {
+						var postId = 442948;
+						var ajaxUrl = "https:\/\/www.kingsmanga.net\/wp-admin\/admin-ajax.php?action=kingsmanga_chapter_nav";
+						var prevEl = document.getElementById('kingsmanga-chapter-prev');
+						var nextEl = document.getElementById('kingsmanga-chapter-next');
+						var selectEl = document.getElementById('kingsmanga-chapter-select');
+
+						function escapeHtml(text) {
+							var div = document.createElement('div');
+							div.textContent = text;
+							return div.innerHTML;
+						}
+
+						function renderPrevLink(container, chapter) {
+							if (!container || !chapter) {
+								return;
+							}
+							container.innerHTML = '<a class="btn btn-danger btn-lg" href="' + chapter.url + '" rel="prev">' +
+								'<i class="glyphicon glyphicon-backward"></i>  ก่อนหน้า</a>';
+						}
+
+						function renderNextLink(container, chapter) {
+							if (!container || !chapter) {
+								return;
+							}
+							container.innerHTML = '<a class="btn btn-danger btn-lg" href="' + chapter.url + '" rel="next">' +
+								'ถัดไป  <i class="glyphicon glyphicon-forward"></i></a>';
+						}
+
+						var xhr = new XMLHttpRequest();
+						xhr.open('GET', ajaxUrl + '&post_id=' + encodeURIComponent(postId));
+						xhr.onload = function() {
+							if (xhr.status !== 200 || !selectEl) {
+								if (selectEl) {
+									selectEl.innerHTML = '<option>ไม่สามารถโหลดได้</option>';
+								}
+								return;
+							}
+
+							var response = JSON.parse(xhr.responseText);
+							if (!response.success || !response.data) {
+								selectEl.innerHTML = '<option>ไม่สามารถโหลดได้</option>';
+								return;
+							}
+
+							var data = response.data;
+							var html = '';
+
+							for (var i = 0; i < data.chapters.length; i++) {
+								var chapter = data.chapters[i];
+								html += '<option value="' + escapeHtml(chapter.slug) + '"' +
+									(chapter.slug === data.current_slug ? ' selected' : '') + '>' +
+									escapeHtml(chapter.title) + '</option>';
+							}
+
+							selectEl.innerHTML = html;
+							selectEl.disabled = false;
+							selectEl.onchange = function() {
+								location.href = data.base_url + this.value + '/';
+							};
+
+							renderPrevLink(prevEl, data.prev);
+							renderNextLink(nextEl, data.next);
+						};
+						xhr.onerror = function() {
+							if (selectEl) {
+								selectEl.innerHTML = '<option>ไม่สามารถโหลดได้</option>';
+							}
+						};
+						xhr.send();
+					})();
+					</script>
+										<div class="col-xs-12 text-right" style="margin-top:30px;">
+						<a class="btn btn-danger btn-block" style="white-space: normal;" onclick="saveFavoriteManga('TS Tensei shite Masaka no Sub Heroine ni.','ts-tensei-shite-masaka-no-sub-heroine-ni')">
+							<i class="glyphicon glyphicon-star"></i> TS Tensei shite Masaka no Sub Heroine ni. ชอบเรื่องนี้กดเลย
+						</a>
+					</div>
+				</div>
+				
+				<div class="alert alert-danger">
+				อ่านการ์ตูน TS Tensei shite Masaka no Sub Heroine ni. 10 TH แปลไทยออนไลน์ล่าสุดก่อนใคร อ่านมังงะ manga มังฮวา manhwa โดจิน doujin แปลไทยอัพเดทรวดเร็วทันใจที่ Kingsmanga ราชาการ์ตูน				</div>
+				<div class="chapter-upload-date">
+					<i class="glyphicon glyphicon-time"></i>
+					อัพโหลดเมื่อ 3 ธันวาคม 2026					<span class="vcard author" style="display:none;">
+						<span class="org">KingsManga</span>
+						<span class="role">Admin</span>
+						<time class="published" datetime="2026-12-03T15:32:37+07:00">2026-12-03</time>
+					</span>
+				</div>
+				<div class="fb-comment-box">
+					<span class="fb-comment-title">ร่วมแสดงความคิดเห็น</span><hr/>
+	                		<div class="fb-comments margin-top-15" data-href="https://www.kingsmanga.net/ts-tensei-shite-masaka-no-sub-heroine-ni-10/" data-width="1000" data-numposts="30" data-colorscheme="light"></div>
+				</div>
+				<div class="clearfix"><br/></div>
+				<div class="col-xs-12 text-center">
+					<div id="debug"></div>
+				</div>
+			</div>
+			</div>
+								</div>
+	</div>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/jquery.min.js?ver=3.6.0' id='jquery-core-js'></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/ui/core.min.js?ver=1.12.1' id='jquery-ui-core-js' defer></script>
+<script type='text/javascript' id='post-views-counter-frontend-js-extra'>
+/* <![CDATA[ */
+var pvcArgsFrontend = {"mode":"js","postID":"442948","nonce":"92ee2f13f8","requestURL":"https:\/\/www.kingsmanga.net\/wp-admin\/admin-ajax.php"};
+/* ]]> */
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/post-views-counter/js/frontend.js?ver=1796623499' id='post-views-counter-frontend-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' id='twa-dark-js-js-before'>
+window.TWA_DARK={"endpoint":"https:\/\/www.kingsmanga.net\/wp-json\/twa\/v1\/track","token":"mOjfXXZKRiZT3u5pEDhpVxCUIR5ZkfIl","pid":442948,"ptype":"post","cats":"ts-tensei-shite-masaka-no-sub-heroine-ni","status":200,"logged":0,"role":""};
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/tiny-wp-analytics-pro-darkB/assets/twa-dark.js?ver=1796623496' id='twa-dark-js-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/jquery.timeago.js?ver=1796623496' id='timeago-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/core.js?ver=1796623496' id='corekingsmanga-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/bootstrap.min.js' id='bootstrapjs-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/mobile-detect.min.js' id='mobiledetect-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/jquery.cookie.js?ver=1796623496' id='jquerycookie-js' defer></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/lazyload.min.js' id='lazyloading-js'></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/wp-embed.min.js?ver=5.8.20' id='wp-embed-js' defer></script>
+		<div class="col-xs-12 footer">
+			<div class="text-center">
+				<a href="#TOP"><img width="64" height="64" referrerpolicy="no-referrer" src="https://www.kingsmanga.net/wp-content/uploads/2026/05/Upload-up-CM85D-By-KingZer.png" style="height: 64px;width: 64px;" alt="Scroll to top"/></a><br /><br />
+			</div>
+			<div class="footer-copyright-area">
+				<div class="copyright-content">
+					<div class="copyright-notice" style="padding-bottom: 0px;">
+						<div class="pull-left">
+							ติดต่อแอดมิน <a href="/cdn-cgi/l/email-protection#204b494e47534d414e47416050524f544f4e4d41494c0e434f4d"><span class="__cf_email__" data-cfemail="83e8eaede4f0eee2ede4e2c3f3f1ecf7ecedeee2eaefade0ecee">[email&#160;protected]</span></a>
+						</div>
+						<div class="pull-right">
+							<a href="https://www.kingsmanga.net" title="Kingsmanga">Kingsmanga</a> 
+							<a href="https://www.kingsmanga.net" title="การ์ตูน">อ่านการ์ตูน Kingsmanga</a><br/>
+							 การ์ตูน <a href="https://www.kingsmanga.net">อ่านการ์ตูน</a> อ่านการ์ตูนออนไลน์ เว็บอ่านการ์ตูน มังงะแปลไทย
+							<a href="https://www.kingsmanga.net">อ่านมังงะ</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+jQuery(document).ready(function($){
+	var myLazyLoad = new LazyLoad({
+		elements_selector: ".lazy"
+	});
+});
+</script>
+<div>
+	<div id="10448"></div>
+	<div id="BD63293C"></div>
+	<div id="FD42EC42"></div>
+</div>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">tb_closeImage = "https://www.kingsmanga.net/wp-includes/js/thickbox/tb-close3.png";</script>
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4726913,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4726913&101" alt="hidden hit counter" border="0"></a></noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c5dc5a5809fd4d4989b443ce79f002cb","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html><!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+Retrieved 837 objects (557 KB) from Redis using Predis (v1.1.10).
+-->
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me -->

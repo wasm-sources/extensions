@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.kensscan",
+    "name": "Kensscan",
+    "lang": "en",
+    "versionCode": 63,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 8764527828239838961,
+      "name": "Kensscan",
+      "lang": "en",
+      "baseUrl": "https://kensscan.com",
+      "archiveSelector": "div.manga-item, .c-tabs-item__content",
+      "archiveUrlSelector": "h3.manga-title a, .post-title a",
+      "nextPageSelector": "a.next.page-numbers",
+      "mangaDetailsSelectorTitle": "h1.title",
+      "mangaDetailsSelectorDescription": "div.manga-meta-item.description",
+      "supportsPostId": false,
+      "quirks": [
+        "htmlArchive",
+        "vipEarlyAccess",
+        "advancedSearchOnly",
+        "filterFromSearch",
+        "normalizeChapterDeeplink"
+      ],
+      "mangaDetailsSelectorThumbnail": "div.manga-cover img",
+      "mangaDetailsSelectorStatus": "div.manga-meta-item.status"
+    }
+  ]
+}

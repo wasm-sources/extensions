@@ -1,0 +1,620 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 4712783922379490416
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Сортувати за",
+   "values": [
+    "За оновленнями",
+    "За кількістю вподобайок",
+    "За кількістю переглядів"
+   ],
+   "default": {
+    "index": 1,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Select",
+   "name": "Тип (відобразити)",
+   "values": [
+    "Всі типи",
+    "Артбук",
+    "Вебкомікс",
+    "Графічний роман",
+    "Мальопис",
+    "Манхва",
+    "Маньхва",
+    "Манґа",
+    "Новела"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Тип (приховати)",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Артбук",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Вебкомікс",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Графічний роман",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Мальопис",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манхва",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Маньхва",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манґа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Новела",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Жанри",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Апокаліпсис",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ваншот",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Вестерн",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Героїчне фентезі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Готика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Деменція",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Детектив",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Джьосей",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Доджінші",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Драма",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Екшн",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Еротика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Еччі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Жахи",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ісекай",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Історія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Йонкома",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Комедія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Магія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Махо-шьоджьо",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Махо-шьонен",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Меха",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Містика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Наукова фантастика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Омегаверс",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Пародія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Повсякденність",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Постапокаліпсис",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Пригоди",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Психологія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Романтика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Сейнен",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Спокон",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Трагедія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Триллер",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Фантастика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Фентезі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Філософія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Шьоджьо",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Шьоджьо-ай",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Шьонен",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Шьонен-ай",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Юрі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Яой",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Категорії",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Авторська робота",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Аристократія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Артефакти",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Божевілля",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Бойові мистецтва",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Бої на мечах",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Брат і сестра",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Вампіри",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Вигодовування",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Виживання",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Війна",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "ГГ жінка",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "ГГ чоловік",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Гарем",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Гільдії",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Демони",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Для дітей",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Дружба",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Жорстокість",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Звіролюди",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Зміна статі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Імперії",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Казка",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Космос",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Культивація",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Кіберпанк",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Магія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Машини",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Медицина",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Музика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Мурім",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Надприродне",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Неко",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Парапсихологія",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Побут",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Подорожі у часі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Політика",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Помста",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Пригоди",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Підземелля",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Реїнкарнація",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Самураї",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Система",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Спорт",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Суперсила",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Тварини",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Фурі",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Чарівники",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Чудовиська",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Школа",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Шматочок життя",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Якудза",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Статус",
+   "values": [
+    "Будь-який статус",
+    "Анонс",
+    "Завершено",
+    "Онґоїнґ",
+    "Покинуто",
+    "Призупинено"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Переклад",
+   "values": [
+    "Будь-який статус",
+    "Анонс",
+    "Завершено",
+    "Перекладається",
+    "Покинуто",
+    "Призупинено"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Тип контенту",
+   "values": [
+    "Весь контент, без обмежень",
+    "Без контенту 18+",
+    "Лише 18+"
+   ],
+   "default": 0
+  }
+ ],
+ "recordedAt": 1796588178348
+}

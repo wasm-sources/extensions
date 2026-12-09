@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+      <meta name="monetag" content="7c5bd23fa0fa17a907a246adceaf413e">
+        <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JN14HP7QQ6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JN14HP7QQ6');
+  </script>
+   <meta name="profiton-domain-verification" content="51678b6f99f2d5256bff9f2ace30fc55b855454439877890dbc489dc40d1374f" />    
+      
+      <meta name="google-site-verification" content="ca-mTNfHGXStaDJGt0Ja59pK7MgPI3JxeuT4JEgBa2I" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Leesin Comic - Kho Truyện Tranh Online (leesincomic.com)</title>
+    <!-- Các thẻ meta, description, og, google tag, font chữ... -->
+    <link rel="icon" id="site-favicon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" id="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-qUAP5QVm.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-EFu0_Jvp.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-CeX2OZr6.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-utils-kQOEitfy.js">
+    <link rel="modulepreload" crossorigin href="/assets/initial-comics-data-nl12DTGP.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DTwNAW3j.css">
+  </head>
+  <body class="bg-[#0f1117] text-slate-100 antialiased selection:bg-amber-500 selection:text-black">
+    <div id="root"></div>
+    <!-- Vite sẽ tự động build và nhúng file JS/CSS chính vào đây -->
+  <script>
+(function () {
+    "use strict";
+
+    const AD_ID = "leesin-aqle-banner";
+    const SCRIPT_ID = "leesin-aqle-script";
+
+    function insertChapterAd() {
+        const isChapter =
+            /^\/truyen\/[^/]+\/chap-[^/]+\/?$/.test(
+                window.location.pathname
+            );
+
+        const existingAd = document.getElementById(AD_ID);
+
+        // Không phải trang đọc chương thì xóa quảng cáo
+        if (!isChapter) {
+            existingAd?.remove();
+            document.getElementById(SCRIPT_ID)?.remove();
+            return;
+        }
+
+        const backButton =
+            document.getElementById("btn-reader-back");
+
+        if (!backButton) return;
+
+        const toolbar = backButton.closest(".sticky");
+
+        if (!toolbar) return;
+
+        // Nếu quảng cáo đã ở đúng vị trí thì giữ nguyên
+        if (existingAd) {
+            if (existingAd.previousElementSibling === toolbar) {
+                return;
+            }
+            existingAd.remove();
+        }
+
+        // Tạo vùng quảng cáo
+        const ad = document.createElement("div");
+        ad.id = AD_ID;
+
+        ad.style.cssText = `
+            width: 100%;
+            max-width: 768px;
+            min-height: 90px;
+            margin: 12px auto 16px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        `;
+
+        // Chèn vùng quảng cáo vào dưới toolbar
+        toolbar.insertAdjacentElement("afterend", ad);
+
+        // Nạp mã quảng cáo mới
+        const script = document.createElement("script");
+
+        script.id = SCRIPT_ID;
+        script.async = true;
+        script.setAttribute("data-cfasync", "false");
+        script.setAttribute("data-size", "728x90");
+        script.setAttribute("data-category", "anime");
+        script.setAttribute("data-id", "dl-banner-728x90");
+        script.setAttribute("data-zone", "10049826");
+
+        script.src = "https://aqle3.com/btag.min.js";
+
+        ad.appendChild(script);
+    }
+
+    // Theo dõi React render và chuyển chương
+    let scheduled = false;
+
+    function scheduleInsert() {
+        if (scheduled) return;
+
+        scheduled = true;
+
+        requestAnimationFrame(function () {
+            scheduled = false;
+            insertChapterAd();
+        });
+    }
+
+    function start() {
+        const observer = new MutationObserver(scheduleInsert);
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        scheduleInsert();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
+
+
+  
+
+
+<script>
+(function () {
+    "use strict";
+
+    if (window.__leesinAdsStarted) return;
+    window.__leesinAdsStarted = true;
+
+    const ads = [
+        {
+            name: "shopee",
+            url: "https://s.shopee.vn/W7fs3pWWo",
+            firstDelay: 5000,
+            interval: 180000
+        },
+        {
+            name: "tiktok",
+            url: "https://vt.tiktok.com/ZS9y6nMBS4p74-GYr6Z/",
+            firstDelay: 600000,
+            interval: 180000
+        }
+    ];
+
+    const startedKey = "leesin_ads_first_visit_v1";
+
+    let firstVisit = Number(localStorage.getItem(startedKey));
+
+    if (!firstVisit || firstVisit > Date.now()) {
+        firstVisit = Date.now();
+        localStorage.setItem(startedKey, String(firstVisit));
+    }
+
+    ads.forEach(function (ad) {
+        const lastKey = "leesin_ads_last_" + ad.name + "_v1";
+
+        function checkAd() {
+            const now = Date.now();
+            const firstAllowed = firstVisit + ad.firstDelay;
+            const lastOpened = Number(localStorage.getItem(lastKey)) || 0;
+
+            if (now < firstAllowed) return;
+            if (lastOpened && now - lastOpened < ad.interval) return;
+            if (document.visibilityState !== "visible") return;
+
+            // Lưu thời gian trước khi thử mở
+            localStorage.setItem(lastKey, String(now));
+
+            try {
+                window.open(ad.url, "_blank", "noopener,noreferrer");
+            } catch (error) {
+                console.warn("Không thể mở quảng cáo:", error);
+            }
+        }
+
+        checkAd();
+        setInterval(checkAd, 1000);
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") {
+                checkAd();
+            }
+        });
+    });
+})();
+</script>
+
+<script>
+(function () {
+    "use strict";
+
+    var loaded = false;
+
+    function activateAd() {
+        if (loaded) return;
+
+        var isChapter =
+            /^\/truyen\/[^/]+\/chap-\d+(?:\.\d+)?\/?$/
+            .test(window.location.pathname);
+
+        if (!isChapter) return;
+
+        loaded = true;
+
+        (function(s){
+            s.dataset.zone = '10000127';
+            s.src = 'https://al5sm.com/tag.min.js';
+        })([document.documentElement, document.body]
+            .filter(Boolean)
+            .pop()
+            .appendChild(document.createElement('script')));
+    }
+
+    activateAd();
+
+    window.addEventListener("popstate", activateAd);
+
+    setInterval(activateAd, 500);
+})();
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65dd87c9f33e82b',t:'MTc5NjU4Njg5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65dd87c9f33e82b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

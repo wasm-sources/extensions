@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca de Omniscient - Scan. Explora, filtra y guarda todos los manhwas, manhuas, mangas y novelas disponibles.">
+  <title>Biblioteca — Omniscient - Scan</title>
+  <meta name="theme-color" content="#050102">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=48-temas">
+  <link rel="stylesheet" href="/omni-theme.css?v=1792687731">
+<script>(function(){var d=document.documentElement,t="";try{if(!t)t=localStorage.getItem('omni-theme')}catch(e){}d.setAttribute('data-omni-theme',t||'violeta')})()</script>
+<script src="/omni-theme.js?v=1792687732"></script>
+  <link rel="stylesheet" href="/omni-extras.css?v=12">
+  <link rel="stylesheet" href="/biblioteca.css?v=4">
+  <script>try{if(localStorage.getItem('omni_perf')==='1')document.documentElement.classList.add('omni-perf')}catch(e){}</script>
+</head>
+<body data-theme="violeta" class="library-page user-personalized" style="--user-comments-color:var(--ot-comments);--user-chapter-color:var(--ot-chapter);--user-button-color:var(--ot-button);--user-link-color:var(--ot-link);">
+<canvas id="pageConstellationCanvas" aria-hidden="true"></canvas>
+<div class="lbx-bg" aria-hidden="true" style="--bg-img:url('/biblioteca-bg.webp?v=1793958124')"></div>
+
+<nav class="lbx-side" aria-label="Navegación principal">
+  <a class="lbx-side-brand" href="/" aria-label="Omniscient Scan - Inicio">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><defs><linearGradient id="lbxSb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9b765"/></linearGradient></defs>
+      <circle cx="24" cy="24" r="21" fill="rgba(14,8,28,.9)" stroke="url(#lbxSb)" stroke-width="1.6"/>
+      <path d="M24 9 27 21 39 24 27 27 24 39 21 27 9 24 21 21Z" fill="url(#lbxSb)"/></svg>
+  </a>
+  <span class="lbx-side-sep"></span>
+      <a class="lbx-side-item" href="/" data-tip="Inicio" aria-label="Inicio"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+      <a class="lbx-side-item active" href="/biblioteca" data-tip="Series" aria-label="Series" aria-current="page"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg></a>
+      <a class="lbx-side-item" href="/biblioteca?fav=1" data-tip="Favoritos" aria-label="Favoritos"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg></a>
+      <a class="lbx-side-item" href="https://discord.gg/MSTcHrecYQ" data-tip="Discord" aria-label="Discord" target="_blank" rel="noopener"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 6.5c3.3-1.7 6.7-1.7 10 0l2 8.8c-2 1.6-4.1 2.4-7 2.7-2.9-.3-5-1.1-7-2.7l2-8.8Z"/><path d="M8.8 13.2h.1M15.1 13.2h.1M8.5 17.4 6 20M15.5 17.4 18 20"/></svg></a>
+      <a class="lbx-side-item" href="https://www.patreon.com/cw/MRdevourr" data-tip="Patreon" aria-label="Patreon" target="_blank" rel="noopener"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4v16"/><path d="M5 5h8a4 4 0 1 1 0 8H5"/><circle cx="17.5" cy="8.5" r="3.5"/></svg></a>
+      <a class="lbx-side-item" href="/perfil" data-tip="Perfil" aria-label="Perfil"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-4.1 3-6.2 7-6.2s6.3 2.1 7 6.2"/></svg></a>
+  </nav>
+
+<header class="topbar" id="inicio">
+  <div class="nav-wrap">
+    <a class="brand brand-demon" href="/" aria-label="Omniscient Scan - Ir al inicio">
+      <svg class="dl-logo" viewBox="0 0 470 110" role="img" aria-label="Omniscient Scan">
+        <defs>
+          <radialGradient id="dlCore" cx="50%" cy="45%"><stop offset="0" stop-color="#fff"/><stop offset=".24" stop-color="#ffb3a1"/><stop offset=".58" stop-color="#ff2a36"/><stop offset="1" stop-color="#4a0508"/></radialGradient>
+          <linearGradient id="dlText" x1="0" x2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#ffd0c0"/><stop offset=".72" stop-color="#ff4a3a"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <filter id="dlGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="dl-orbit"><ellipse cx="55" cy="55" rx="48" ry="20" fill="none" stroke="#ff2a36" stroke-width="1.4" opacity=".7"/><ellipse cx="55" cy="55" rx="20" ry="48" fill="none" stroke="#ff8a3a" stroke-width="1" opacity=".5"/></g>
+        <g transform="translate(55 55)">
+          <circle r="39" fill="#080204" stroke="#ff2a36" stroke-width="2"/>
+          <circle class="dl-runes" r="34" fill="none" stroke="#ff6a1a" stroke-width="1" stroke-dasharray="2 6" opacity=".8"/>
+          <path class="dl-core" d="M0-28 L8-9 L28 0 L8 9 L0 28 L-8 9 L-28 0 L-8-9Z" fill="url(#dlCore)" filter="url(#dlGlow)"/>
+          <circle r="8" fill="#0a0204" stroke="#ffd0c0" stroke-width="1.5"/>
+          <ellipse class="dl-eye" rx="2.2" ry="5" fill="#ff2a36" filter="url(#dlGlow)"/>
+        </g>
+        <text class="dl-text" x="108" y="51" font-family="Cinzel,Georgia,serif" font-size="30" font-weight="800" letter-spacing="3" fill="url(#dlText)">OMNISCIENT</text>
+        <path class="dl-line" d="M112 67 H396" stroke="#ff2a36" stroke-width="1.2"/>
+        <text x="236" y="90" font-family="Arial,sans-serif" font-size="10" letter-spacing="7" fill="#d9a9a2">SCAN</text>
+        <!-- gatito demonio -->
+        <g class="dl-cat" transform="translate(414 24)">
+          <path class="dl-tail" d="M30 40 Q46 36 44 22 Q43 16 38 18" fill="none" stroke="#ff2a36" stroke-width="3" stroke-linecap="round"/>
+          <path d="M5 14 L2 -2 L15 8Z" fill="#c1121f" stroke="#ff2a36" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M31 14 L34 -2 L21 8Z" fill="#c1121f" stroke="#ff2a36" stroke-width="1.2" stroke-linejoin="round"/>
+          <ellipse cx="18" cy="28" rx="17" ry="15" fill="#14060a" stroke="#ff2a36" stroke-width="1.6"/>
+          <g class="dl-cat-eyes"><ellipse cx="12" cy="26" rx="3" ry="4" fill="#ff2a36" filter="url(#dlGlow)"/><ellipse cx="24" cy="26" rx="3" ry="4" fill="#ff2a36" filter="url(#dlGlow)"/></g>
+          <path d="M13 34 Q18 38 23 34" fill="none" stroke="#ffd0c0" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M15 34 v3 M21 34 v3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="cosmic-nav" aria-label="Navegación principal">
+      <a class="cosmic-nav-item" href="/"><span class="nav-icon icon-home" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span>Inicio</span></a>
+      <a class="cosmic-nav-item active" href="/biblioteca"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v14H7a2 2 0 0 1-2-2V4.5Z"/><path d="M7 4.5V20M9.5 8h6M9.5 12h6M9.5 16h4"/></svg></span><span>Series</span></a>
+      <a class="cosmic-nav-item" href="https://discord.gg/MSTcHrecYQ" target="_blank" rel="noopener"><span class="nav-icon icon-discord" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 6.5c3.3-1.7 6.7-1.7 10 0l2 8.8c-2 1.6-4.1 2.4-7 2.7-2.9-.3-5-1.1-7-2.7l2-8.8Z"/><path d="M8.8 13.2h.1M15.1 13.2h.1M8.5 17.4 6 20M15.5 17.4 18 20"/></svg></span><span>Discord</span></a>
+      <a class="cosmic-nav-item" href="https://www.patreon.com/cw/MRdevourr" target="_blank" rel="noopener"><span class="nav-icon icon-patreon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M5 5h8a4 4 0 1 1 0 8H5"/><circle cx="17.5" cy="8.5" r="3.5"/></svg></span><span>Patreon</span></a>
+      <a class="cosmic-nav-item" href="/perfil"><span class="nav-icon icon-user" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.7-4.1 3-6.2 7-6.2s6.3 2.1 7 6.2"/></svg></span><span>Perfil</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="lbx-main">
+
+  <!-- ===== HERO ===== -->
+  <section class="lbx-hero" style="">
+    <div class="lbx-hero-bg is-empty" aria-hidden="true"></div>
+    <div class="lbx-hero-inner">
+      <div class="lbx-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="128" height="128"><defs><linearGradient id="lbxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--ac2)"/></linearGradient></defs>
+          <path d="M60 8 66 30 88 36 66 42 60 64 54 42 32 36 54 30Z" fill="url(#lbxG)" opacity=".95"/>
+          <path d="M60 104C48 92 28 88 12 90V52c16-2 36 2 48 14 12-12 32-16 48-14v38c-16-2-36 2-48 14Z" fill="rgba(20,10,40,.7)" stroke="url(#lbxG)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M60 66v38" stroke="url(#lbxG)" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="lbx-title">
+        <span class="lbx-pill"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg> OMNISCIENT SCAN</span>
+        <h1>Biblioteca</h1>
+        <p>Tus obras favoritas, siempre a un clic.</p>
+        <span class="lbx-orn" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="lbx-stats">
+      <div class="lbx-stat"><span class="lbx-stat-ic"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg></span><div><strong>23</strong><small>Obras en la biblioteca</small></div></div>
+      <div class="lbx-stat"><span class="lbx-stat-ic"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg></span><div><strong>376</strong><small>Capítulos publicados</small></div></div>
+      <button class="lbx-stat lbx-stat-btn" type="button" data-lbx-fav aria-pressed="false" title="Ver solo mis favoritos"><span class="lbx-stat-ic"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></span><div><strong data-lbx-favcount>0</strong><small>Favoritos</small></div></button>
+      <div class="lbx-stat"><span class="lbx-stat-ic"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><strong>Hace 7 h</strong><small>Última actividad</small></div></div>
+      <p class="lbx-quote">“Leer es viajar sin límites.”</p>
+    </div>
+  </section>
+
+  <!-- ===== BUSCADOR ===== -->
+  <label class="lbx-search">
+    <svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>    <input id="lbxSearch" type="search" placeholder="Buscar en la biblioteca..." autocomplete="off" aria-label="Buscar en la biblioteca">
+    <kbd id="lbxKbd">Ctrl K</kbd>
+  </label>
+
+  <div class="lbx-layout" id="lbxLayout">
+    <div class="lbx-content">
+
+      <!-- ===== PESTAÑAS + VISTA ===== -->
+      <div class="lbx-bar">
+        <div class="lbx-tabs" role="tablist" aria-label="Filtro rápido">
+          <button class="lbx-tab active" type="button" data-reset-tabs><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg> Todas</button>
+                      <button class="lbx-tab" type="button" data-set="tipo" data-v="manga"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg> Manga</button>
+                      <button class="lbx-tab" type="button" data-set="tipo" data-v="manhwa"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg> Manhwa</button>
+                      <button class="lbx-tab" type="button" data-set="tipo" data-v="manhua"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg> Manhua</button>
+                      <button class="lbx-tab" type="button" data-set="tipo" data-v="novela-ligera"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg> Novela Ligera</button>
+                                <button class="lbx-tab" type="button" data-set="estado" data-v="progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg> En progreso</button>
+                  </div>
+        <div class="lbx-view" role="group" aria-label="Tipo de vista">
+          <button type="button" class="active" data-view="grid" aria-pressed="true" title="Cuadrícula"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" title="Lista"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+        </div>
+      </div>
+
+      <!-- ===== DESPLEGABLES ===== -->
+      <div class="lbx-dds">
+                  <div class="lbx-dd" data-dd="estado" data-label="Estado">
+            <button type="button" class="lbx-dd-btn" aria-haspopup="listbox" aria-expanded="false"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><span class="lbx-dd-label">Estado</span><svg class="lbx-ic lbx-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lbx-dd-menu" role="listbox" hidden>
+              <button type="button" role="option" class="active" data-set="estado" data-v="all">Todos</button>                              <button type="button" role="option" data-set="estado" data-v="progreso">En progreso<small>23</small></button>
+                          </div>
+          </div>
+                  <div class="lbx-dd" data-dd="tipo" data-label="Tipo">
+            <button type="button" class="lbx-dd-btn" aria-haspopup="listbox" aria-expanded="false"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span class="lbx-dd-label">Tipo</span><svg class="lbx-ic lbx-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lbx-dd-menu" role="listbox" hidden>
+              <button type="button" role="option" class="active" data-set="tipo" data-v="all">Todos</button>                              <button type="button" role="option" data-set="tipo" data-v="manga">Manga<small>2</small></button>
+                              <button type="button" role="option" data-set="tipo" data-v="manhwa">Manhwa<small>15</small></button>
+                              <button type="button" role="option" data-set="tipo" data-v="manhua">Manhua<small>4</small></button>
+                              <button type="button" role="option" data-set="tipo" data-v="novela-ligera">Novela Ligera<small>2</small></button>
+                          </div>
+          </div>
+                  <div class="lbx-dd" data-dd="genero" data-label="Género">
+            <button type="button" class="lbx-dd-btn" aria-haspopup="listbox" aria-expanded="false"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg><span class="lbx-dd-label">Género</span><svg class="lbx-ic lbx-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lbx-dd-menu" role="listbox" hidden>
+              <button type="button" role="option" class="active" data-set="genero" data-v="all">Todos</button>                              <button type="button" role="option" data-set="genero" data-v="accion">Accion<small>5</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="action">Action<small>2</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="adventure">Adventure<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="apocaliptico">Apocaliptico<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="artes-marciales">Artes Marciales<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="aventura">Aventura<small>7</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="comedia">Comedia<small>3</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="comedy">Comedy<small>2</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="drama">Drama<small>5</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="drama-accion">Drama Accion<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="ecchi">Ecchi<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="fantasia">Fantasia<small>7</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="fantasy">Fantasy<small>2</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="fragmento-de-vida">Fragmento De Vida<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="harem">Harem<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="magia">Magia<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="pantallas-de-sistemas">Pantallas De Sistemas<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="psicologico">Psicológico<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="reencarnacion">Reencarnacion<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="regresion">Regresion<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="regresor">Regresor<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="romance">Romance<small>3</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="romance-accion-venganza">Romance Accion Venganza<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="romance-harem-comedia-fantasia-ciencia-ficcion-isekai-reencarnacion">Romance Harem Comedia Fantasia Ciencia Ficción Isekai Reencarnacion<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="shonen">Shonen<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="shounen">Shounen<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="sistema">Sistema<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="slice-of-life">Slice Of Life<small>2</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="sobrenatural">Sobrenatural<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="supernatural">Supernatural<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="vampiros">Vampiros<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="venganza">Venganza<small>1</small></button>
+                              <button type="button" role="option" data-set="genero" data-v="webtoon">Webtoon<small>1</small></button>
+                          </div>
+          </div>
+                  <div class="lbx-dd" data-dd="sort" data-label="Ordenar por">
+            <button type="button" class="lbx-dd-btn" aria-haspopup="listbox" aria-expanded="false"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5v14M7 19l-3-3M7 19l3-3M17 19V5M17 5l-3 3M17 5l3 3"/></svg><span class="lbx-dd-label">Ordenar por</span><svg class="lbx-ic lbx-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lbx-dd-menu" role="listbox" hidden>
+                                            <button type="button" role="option" data-set="sort" data-v="recent">Recientes</button>
+                              <button type="button" role="option" data-set="sort" data-v="visits">Más visitadas</button>
+                              <button type="button" role="option" data-set="sort" data-v="caps">Más capítulos</button>
+                              <button type="button" role="option" data-set="sort" data-v="az">A – Z</button>
+                              <button type="button" role="option" data-set="sort" data-v="za">Z – A</button>
+                          </div>
+          </div>
+                <button type="button" class="lbx-clear" id="lbxClear" hidden><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg> Limpiar filtros</button>
+        <button type="button" class="lbx-filters-btn" data-lbx-open-aside><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5Z"/></svg> Filtros <b id="lbxActiveN" hidden>0</b></button>
+        <span class="lbx-count" id="lbxCount" aria-live="polite">23 obras</span>
+      </div>
+
+      <!-- ===== CUADRÍCULA ===== -->
+      <div class="lbx-grid" id="lbxGrid">
+              <article class="lbx-card" style="--i:0"
+          data-title="secuestre a la hija menor del clan tang de sichuan" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|romance-accion-venganza|harem|comedia|fantasia|aventura|artes-marciales|"
+          data-visits="7113" data-ts="1796598220" data-caps="31"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/49640f59b98b9ae641411b16.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+          <span class="lbx-new">NUEVO</span>                    <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="5" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Secuestre a la Hija Menor del Clan Tang de Sichuan"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan">Secuestre a la Hija Menor del Clan Tang de Sichuan</a></h3>
+            <p class="lbx-meta">Manhwa • Romance Accion Venganza</p>
+            <p class="lbx-syn">Cheon Hwi, el Demonio de la Espada, comenzó a blandir su espada para escapar del hambre y ascendió al nivel de un maestro supremo. Las Llanuras Centrales caen en una catástrofe con la llegada del Demonio Celestial, el guerrero más grande de todos los tiempos y un verdadero desastre para la comunidad de artes marciales. Cheon Hwi forma un profundo vínculo con Dang So-wol, la Dukmuhou del Clan Tang de Sichuan, quien quedó sola después de perder a todo su clan a manos del Demonio Celestial, y se une a ella en su búsqueda de venganza contra el Demonio Celestial. Sin embargo, las puntas de sus espadas no logran alcanzar al Demonio Celestial, y encuentran la muerte el mismo día en el mismo lugar. Si tan solo hubieran tenido un poco más de talento. Si tan solo hubieran tenido un poco más de tiempo. Si tan solo hubieran dominado un arte marcial un poco más poderoso. Sumido en el arrepentimiento, Cheon Hwi regresa al pasado, veinte años atrás. Tras recuperar rápidamente sus habilidades originales, el joven Cheon Hwi decide protegerla esta vez sí o sí. Así, busca a Dang So-wol, quien debuta en el mundo de las artes marciales con casi veinte años, y la secuestra.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 31</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>7.1K</span>            <a class="lbx-go" href="/obra/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan" aria-label="Abrir Secuestre a la Hija Menor del Clan Tang de Sichuan"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:1"
+          data-title="el prodigioso caballero oscuro con tiempo limitado" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="3197" data-ts="1796574521" data-caps="176"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/60baf30b74fad03373a77e97.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+          <span class="lbx-new">NUEVO</span>                    <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="8" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: El Prodigioso Caballero Oscuro con Tiempo Limitado"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado">El Prodigioso Caballero Oscuro con Tiempo Limitado</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">Fantasy RPG &#039;Inner Lunatic&#039;, que es conocido por su extrema dificultad. Para Yu-chan, que tenía una enfermedad terminal a una edad temprana, este juego era todo para él, y ahora se ha convertido en una cruel realidad. De ahora en adelante, Yu-chan debe sobrevivir en este mundo como Knox von Reinharbour, el villano más grande de la Parte 1 y un límite de tiempo. ¿Podrá llegar sano y salvo al final de la historia?</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 176</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>3.2K</span>            <a class="lbx-go" href="/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado" aria-label="Abrir El Prodigioso Caballero Oscuro con Tiempo Limitado"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:2"
+          data-title="elegido por una mujer al borde de morir congelada" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|comedy|romance|slice-of-life|supernatural|webtoon|"
+          data-visits="231" data-ts="1796225093" data-caps="6"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/elegido-por-una-mujer-al-borde-de-morir-congelada" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/24a8f7abc00096a2f8b29045.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+          <span class="lbx-new">NUEVO</span>                    <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="21" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Elegido por una mujer al borde de morir congelada"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/elegido-por-una-mujer-al-borde-de-morir-congelada">Elegido por una mujer al borde de morir congelada</a></h3>
+            <p class="lbx-meta">Manhwa • Comedy</p>
+            <p class="lbx-syn">En un día nevado intenso, Gang-hyeon rescata a una mujer desplomada en la calle. ¡¿Pero esta mujer dice ser un gato callejero?! Un romance de cohabitación excéntrico pero conmovedor entre Gang-hyeon, quien accidentalmente se convierte en mayordomo, y el misterioso gato (?), Na-hee♡</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 6</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>231</span>            <a class="lbx-go" href="/obra/elegido-por-una-mujer-al-borde-de-morir-congelada" aria-label="Abrir Elegido por una mujer al borde de morir congelada"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:3"
+          data-title="mi relajante tienda de conveniencia de la academia." data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="12131" data-ts="1796215941" data-caps="26"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/b221d10c5383124d6e1d9dc82dfd5dfa.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+          <span class="lbx-new">NUEVO</span>                    <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="1" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Mi relajante tienda de conveniencia de la academia."><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia">Mi relajante tienda de conveniencia de la academia.</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">-Soy Lee Young-jin, veintinueve años, huérfano y maestro dependiente de una tienda de conveniencia. Me mudé a Seúl con solo cinco millones de wones en mi nombre y demostré mi valía trabajando en una tienda de conveniencia en Seongbuk-dong. Entonces, la misma noche en que finalmente iba a convertirme en el dueño de la tienda, fui atropellado por un maldito camión de reparto y morí... O al menos, debería haber muerto. En cambio, desperté dentro del cuerpo del príncipe villano del juego basura con el que había estado obsesionado. Ahora soy Wolfram von Lohengrin, un príncipe, el expresidente del consejo estudiantil que fue expulsado de su cargo y un villano destinado a ser decapitado durante la introducción del juego. ¿Pero morir otra vez justo después de haber muerto ya una vez? No, gracias. El amor y la aventura pueden pertenecer a los protagonistas. De ahora en adelante, mi sueño es simple: convertirme en dueño de una tienda de conveniencia en otro mundo. Armado con las habilidades de un maestro dependiente de tienda de conveniencia y el absurdo conocimiento de juego de un jugador veterano empedernido, pondré mis talentos a trabajar... ¡y vaciaré los bolsillos de todos en la academia!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 26</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>12.1K</span>            <a class="lbx-go" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia" aria-label="Abrir Mi relajante tienda de conveniencia de la academia."><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:4"
+          data-title="tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras." data-kind="serie"
+          data-tipo="manhua" data-estado="progreso" data-genres="|drama-accion|venganza|fantasia|aventura|apocaliptico|vampiros|"
+          data-visits="721" data-ts="1795670553" data-caps="14"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/tras-romper-nuestros-lazos-todas-mis-invocaciones-se-convirtieron-en-criaturas-oscuras" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/dcb1dab282e76f386bb49133.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="6" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras."><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/tras-romper-nuestros-lazos-todas-mis-invocaciones-se-convirtieron-en-criaturas-oscuras">Tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras.</a></h3>
+            <p class="lbx-meta">Manhua • Drama Accion</p>
+            <p class="lbx-syn">Tras ser traicionado por su propio hermano, el guerrero supremo Gu Chen regresa a su yo de 18 años justo antes de su despertar de clase. En su vida pasada, a pesar de haber sido abandonado en una aldea agrícola por su padre y oprimido por su madrastra y su hermano, Gu Chen los seguía considerando familia, y su constante sumisión lo llevó a la traición definitiva. Armado con una segunda oportunidad y ahora fusionado con la Sangre del Rey Demonio, decide tomar un camino diferente. Rompe lazos con su tóxica familia y elige convertirse en un Invocador Oscuro, aprovechando su inmenso talento y el conocimiento de su vida pasada para embarcarse en un camino imparable de ascenso de nivel.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 14</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>721</span>            <a class="lbx-go" href="/obra/tras-romper-nuestros-lazos-todas-mis-invocaciones-se-convirtieron-en-criaturas-oscuras" aria-label="Abrir Tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras."><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:5"
+          data-title="¿mis habilidades de nigromante me restan años de vida ¡qué pena, si soy inmortal!" data-kind="serie"
+          data-tipo="manhua" data-estado="progreso" data-genres="|action|drama|fantasy|"
+          data-visits="171" data-ts="1795316303" data-caps="5"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/71efa12a1426dc9d25e38030.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="20" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: ¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal">¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!</a></h3>
+            <p class="lbx-meta">Manhua • Action</p>
+            <p class="lbx-syn">En una era donde los juegos invaden la realidad, el genio adolescente Ye Chen despierta a una clase oculta: **¡Nigromante!**
+
+Pero en lugar de admiración, no recibe más que burlas.
+
+¿por qué? Porque cada vez que un Nigromante invoca a un no-muerto, consume su propia vida. Es una clase patética para los efímeros y los desafortunados… una profesión inútil destinada a una muerte temprana.
+
+Pero, ¿qué le importa eso a Ye Chen, que puede absorber la esperanza de vida de los monstruos?!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 5</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>171</span>            <a class="lbx-go" href="/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal" aria-label="Abrir ¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:6"
+          data-title="genio invocador de la academia de nigromantes" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="2934" data-ts="1795309875" data-caps="225"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/genio-invocador-de-la-academia-de-nigromantes" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/125d0a4c16f00714e14f5ab6.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="10" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Genio Invocador De La Academia De Nigromantes"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/genio-invocador-de-la-academia-de-nigromantes">Genio Invocador De La Academia De Nigromantes</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">Después de la “guerra de un siglo” entre las facciones de nigromantes y sacerdotes, nació el talento más fuerte que podía inclinar el equilibrio de poder. Tenía un potencial más allá de lo que nadie podría imaginar. Después de heredar la legión de no-muertos de su padre, se inscribe en la gran academia de nigromantes, &quot;Kizen&quot;, una de las dos mayores potencias del continente. Como genio abrumador incluso entre las élites, su aparición causó revuelo en el mundo de la investigación. Los funcionarios y jefes de agencias de todo el reino estaban ansiosos por reclutarlo. &quot;¡Profesor! ¿Cuándo puedo crear un Lich? &quot;En serio, es ridículo lo talentoso que eres&quot;. Había aparecido un genio entre genios.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 225</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>2.9K</span>            <a class="lbx-go" href="/obra/genio-invocador-de-la-academia-de-nigromantes" aria-label="Abrir Genio Invocador De La Academia De Nigromantes"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:7"
+          data-title="el loco yerno del gran duque del norte" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|drama|romance|accion|comedia|aventura|reencarnacion|magia|"
+          data-visits="754" data-ts="1795308256" data-caps="10"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/el-loco-yerno-del-gran-duque-del-norte" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/a0e8ec3a43ee45660cd5e43d.webp" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="17" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: El loco yerno del Gran Duque del Norte"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/el-loco-yerno-del-gran-duque-del-norte">El loco yerno del Gran Duque del Norte</a></h3>
+            <p class="lbx-meta">Manhwa • Drama</p>
+            <p class="lbx-syn">Galahad es un mago de élite y un agente destacado de la oficina de inteligencia. Sin embargo, debido a planes políticos, lo venden para convertirse en yerno residente del Gran Duque del Norte. Su nueva novia es una noble helada que en secreto tiene el destino de derrotar al Rey Demonio y salvar al mundo. Para ganarse su corazón, Galahad se acerca a ella con su característica locura que desafía la lógica y su impulso implacable. Pero hay un problema enorme: ella es una Maestra de Espada mortal cuyo aura quema pasivamente maná. Para un mago como Galahad, ¡simplemente tomarle la mano le provoca un dolor insoportable y agonizante que desgarra todo su cuerpo! Pero la tortura física no detendrá a esta loca agente… “Quiero volver a tocarla. Un poco más largo esta vez</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 10</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>754</span>            <a class="lbx-go" href="/obra/el-loco-yerno-del-gran-duque-del-norte" aria-label="Abrir El loco yerno del Gran Duque del Norte"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:8"
+          data-title="bishoujo shika inai seitokai no gidai ga itsumo ore na ken" data-kind="serie"
+          data-tipo="manga" data-estado="progreso" data-genres="|comedia|romance|fragmento-de-vida|shounen|ecchi|"
+          data-visits="212" data-ts="1794777726" data-caps="2"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/e09daffec26c6bcd44ac5909.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="19" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken">Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken</a></h3>
+            <p class="lbx-meta">Manga • Comedia</p>
+            <p class="lbx-syn">El consejo estudiantil de la Academia Minamisawa es famoso por contener a las estudiantes más hermosas y talentosas, pero su agenda de reuniones diarias resulta ser solo discutir una cosa: ¡consultas de amor! Sin darse cuenta, el chico del que están enamoradas todos los miembros del consejo estudiantil es Haruhisa Nanjou, miembro del Comité Disciplinario. Desde la presidenta que rompe deliberadamente las reglas del uniforme hasta la tesorera que dibuja un manga erótico sobre él, Haruhisa es ahora el objetivo de una avalancha de tentaciones románticas bien diseñadas en sus reuniones secretas.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 2</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>212</span>            <a class="lbx-go" href="/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken" aria-label="Abrir Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:9"
+          data-title="the laid-off cheat-granting mage enjoys a second lease on life" data-kind="serie"
+          data-tipo="manga" data-estado="progreso" data-genres="|adventure|comedy|action|fantasy|slice-of-life|"
+          data-visits="194" data-ts="1794520770" data-caps="0"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/4761625ab8ea0f8f4a080fa0.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="18" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life">The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life</a></h3>
+            <p class="lbx-meta">Manga • Adventure</p>
+            <p class="lbx-syn">Rein the Enchanter es un mago de apoyo con la capacidad de mejorar armas y armaduras. Pero cuando lo despiden de su gremio por la sencilla razón de que ya ha encantado todo lo que poseen, decide devolver el poder a sus propias manos—¡literalmente! Rein recuerda cada encantamiento que puso en el equipo de sus compañeros de gremio y recupera los puntos de bonificación para sí mismo. Pero ¿acaso no tiene realmente nada mejor para encantar con ellos que unos Paños de civil y una Espada de Cobre…? ¡Acompáñenos en un viaje de trucos desde los orígenes más comunes!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip is-none">Sin capítulos</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>194</span>            <a class="lbx-go" href="/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life" aria-label="Abrir The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:10"
+          data-title="¡bienvenidos a happy real estate!" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|drama|accion|fantasia|aventura|"
+          data-visits="238" data-ts="1794247538" data-caps="3"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/bienvenidos-a-happy-real-estate" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/a35531ef8fb3e361dd0de70e.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="14" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: ¡Bienvenidos a Happy Real Estate!"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/bienvenidos-a-happy-real-estate">¡Bienvenidos a Happy Real Estate!</a></h3>
+            <p class="lbx-meta">Manhwa • Drama</p>
+            <p class="lbx-syn">Tras ser víctima de una estafa, Sammy consigue un trabajo en una agencia inmobiliaria que promete un sueldo alto.
+
+Sin embargo, resulta ser una agencia sospechosa que compra casas embrujadas a bajo precio, las exorciza y luego las revende a precio completo. j
+
+Además, el jefe la contrató porque se dio cuenta de que podía ver fantasmas!
+
+¿Sientes que tu casa tiene algo raro? ¡Bienvenido a Bienes Raíces Felices!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 3</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>238</span>            <a class="lbx-go" href="/obra/bienvenidos-a-happy-real-estate" aria-label="Abrir ¡Bienvenidos a Happy Real Estate!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:11"
+          data-title="el slime estrella del streaming" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|aventura|fantasia|shonen|sistema|pantallas-de-sistemas|"
+          data-visits="795" data-ts="1792705456" data-caps="8"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/el-slime-estrella-del-streaming" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/343db6cf8846502484d812f4.webp" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="16" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: El Slime Estrella del Streaming"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/el-slime-estrella-del-streaming">El Slime Estrella del Streaming</a></h3>
+            <p class="lbx-meta">Manhwa • Aventura</p>
+            <p class="lbx-syn">Nacido en una cueva oscura y húmeda, Squishy es un limo de bajo nivel con un destino común por delante: vivir y morir como un monstruo insignificante. Sin embargo, desde el momento de su nacimiento, Squishy fue elegido tanto por la magia como por el sistema, despertando como un slime inusualmente inteligente en medio de una transmisión en vivo... ...Y el mundo con el que se encuentra por primera vez es mucho más vasto y maravilloso de lo que jamás había imaginado. Mientras recorre el mundo con su diminuto cuerpo, luchando, comiendo y evolucionando, Squishy pronto se encuentra frente a nuevas aventuras que superan todo lo que podría haber imaginado. ¡Aquí comienza el caótico viaje de supervivencia y exploración de un adorable e inofensivo slime! ¿Logrará Squishy sobrevivir ileso y llegar a ver el vasto y maravilloso mundo con el que siempre ha soñado?</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 8</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>795</span>            <a class="lbx-go" href="/obra/el-slime-estrella-del-streaming" aria-label="Abrir El Slime Estrella del Streaming"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:12"
+          data-title="el héroe regresa por millonésima vez." data-kind="serie"
+          data-tipo="manhua" data-estado="progreso" data-genres="|drama|accion|fantasia|aventura|regresion|"
+          data-visits="626" data-ts="1791862545" data-caps="2"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/el-heroe-regresa-por-millonesima-vez" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/bbf8d5e1d32732daebeffef7.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="15" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: El héroe regresa por millonésima vez."><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/el-heroe-regresa-por-millonesima-vez">El héroe regresa por millonésima vez.</a></h3>
+            <p class="lbx-meta">Manhua • Drama</p>
+            <p class="lbx-syn">En la prestigiosa Casa de Freiheit, la destreza con la espada es la única medida del valor humano. Nacido en este linaje despiadado con el poder de la regresión, Sieg padecía un cuerpo frágil y enfermizo, lo que le impedía blandir una espada y lo condenaba al desprecio y al rechazo. Negándose a rendirse, muere y revive una y otra vez hasta que su número de muertes alcanza la asombrosa cifra de un millón.
+
+En ese momento crucial, una voz divina resuena en sus oídos: “Esta será tu regresión final. A cambio, recibirás un cuerpo excepcional”.
+
+Tras recuperar por fin una salud perfecta y una destreza física sin parangón, Sieg inicia su última vida. Armado con la astucia, las tácticas y la perspicacia en combate forjadas a lo largo de un millón de vidas, el otrora frágil marginado se dispone a conquistar la cima de la Casa Freiheit.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 2</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>626</span>            <a class="lbx-go" href="/obra/el-heroe-regresa-por-millonesima-vez" aria-label="Abrir El héroe regresa por millonésima vez."><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:13"
+          data-title="¡me vi inmerso en un manga desconocido!" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|romance-harem-comedia-fantasia-ciencia-ficcion-isekai-reencarnacion|"
+          data-visits="1824" data-ts="1791246425" data-caps="41"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/me-vi-inmerso-en-un-manga-desconocido" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/ae5bdbd432cd86cfb57f76a1.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="4" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: ¡Me vi inmerso en un manga desconocido!"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/me-vi-inmerso-en-un-manga-desconocido">¡Me vi inmerso en un manga desconocido!</a></h3>
+            <p class="lbx-meta">Manhwa • Romance Harem Comedia Fantasia Ciencia Ficción Isekai Reencarnacion</p>
+            <p class="lbx-syn">&quot;Scramble Love&quot; es un manga de comedia romántica japonés de gran éxito con más de 10 millones de copias vendidas. Me arrojaron al mundo de ese manga, uno que ni siquiera había leído. Y no como un personaje principal, sino como un extra olvidable con apenas un papel.!!!!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 41</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>1.8K</span>            <a class="lbx-go" href="/obra/me-vi-inmerso-en-un-manga-desconocido" aria-label="Abrir ¡Me vi inmerso en un manga desconocido!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="el villano loco recupera la cordura." data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres="|accion|fantasia|regresor|"
+          data-visits="719" data-ts="1791074403" data-caps="1"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/el-villano-loco-recupera-la-cordura" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/0e7cf2903a9ae0fddbbafe16.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="13" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: El villano loco recupera la cordura."><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/el-villano-loco-recupera-la-cordura">El villano loco recupera la cordura.</a></h3>
+            <p class="lbx-meta">Manhwa • Accion</p>
+            <p class="lbx-syn">El protagonista, Choi Joon-ho, quien había vivido su vida como un villano despiadado, disfrutando de poder y sangre, un día regresó al pasado cuando era un desempleado.
+
+Decidió cambiar su vida y usar su fuerza para el bien, enfrentándose a diversas desafíos y obstáculos en el camino.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 1</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>719</span>            <a class="lbx-go" href="/obra/el-villano-loco-recupera-la-cordura" aria-label="Abrir El villano loco recupera la cordura."><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="reencarne como un villano menor en mi mundo de juego favorito!" data-kind="novela"
+          data-tipo="novela-ligera" data-estado="progreso" data-genres=""
+          data-visits="0" data-ts="1790919009" data-caps="0"
+          data-fav="0">
+          <a class="lbx-cover" href="/novela/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/novelas/8146ac813f15c6635e99a420.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <div class="lbx-info">
+            <h3><a href="/novela/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito">Reencarne como un villano menor en mi mundo de juego favorito!</a></h3>
+            <p class="lbx-meta">Novela Ligera</p>
+            <p class="lbx-syn">!Kai es un chico que reencarna dentro de su videojuego favorito como un villano menor destinado a fracasar. Para cambiar su destino, decide actuar diferente: rescata a varias heroínas y las ayuda a escapar usando objetos valiosos que tenía en su vida anterior. Sin embargo, sus acciones provocan un gran malentendido: todos creen que es alguien poderoso y misterioso (como un agente secreto o un experto guerrero). Debido a esto, gana fama sin querer y varias heroínas comienzan a admirarlo y seguirlo.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip is-none">Sin capítulos</span>                        <a class="lbx-go" href="/novela/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito" aria-label="Abrir Reencarne como un villano menor en mi mundo de juego favorito!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="el villano rubio de la novela de la protagonista femenina quiere ser feliz" data-kind="novela"
+          data-tipo="novela-ligera" data-estado="progreso" data-genres=""
+          data-visits="0" data-ts="1790918999" data-caps="0"
+          data-fav="0">
+          <a class="lbx-cover" href="/novela/el-villano-rubio-de-la-novela-de-la-protagonista-femenina-quiere-ser-feliz" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/novelas/95744bb1eb10a9d1a85915ba.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <div class="lbx-info">
+            <h3><a href="/novela/el-villano-rubio-de-la-novela-de-la-protagonista-femenina-quiere-ser-feliz">el villano rubio de la novela de la protagonista femenina quiere ser feliz</a></h3>
+            <p class="lbx-meta">Novela Ligera</p>
+            <p class="lbx-syn">Transmigrando al cuerpo de una villana de pelo amarillo en las primeras etapas de una novela Yuri, Moon sólo quiere sobrevivir. Pero... ¿por qué parece que la historia se desvía? La princesa ya ha sido drogada, e incluso le han quitado los pantalones... ¿por qué no ha aparecido aún el protagonista? ¿Por qué la amiga de la infancia de la protagonista, una santa noble y pura, no deja de lanzarme miradas coquetas? Incluso mi obediente y leal criada personal ha empezado a mirarme con ojos cada vez más peligrosos. ¡¿Dónde está el protagonista?! ¡¡Por favor, que alguien me salve!!</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip is-none">Sin capítulos</span>                        <a class="lbx-go" href="/novela/el-villano-rubio-de-la-novela-de-la-protagonista-femenina-quiere-ser-feliz" aria-label="Abrir el villano rubio de la novela de la protagonista femenina quiere ser feliz"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="mi posesión se convirtió en una historia de fantasmas" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="402" data-ts="1789331571" data-caps="5"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/mi-posesion-se-convirtio-en-una-historia-de-fantasmas" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/f9c6cc7a498631e3589782dd.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="7" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: mi posesión se convirtió en una historia de fantasmas"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/mi-posesion-se-convirtio-en-una-historia-de-fantasmas">mi posesión se convirtió en una historia de fantasmas</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">El problema es que desperté dentro de un ataúd… ¡y nada menos que el día de mi propio funeral! Después de leer demasiadas novelas web, ni siquiera recuerdo en cuál historia me he metido. La familia me mira con frialdad, las criadas tiemblan y evitan mirarme a los ojos… está clarísimo: he poseído el cuerpo de una villana destinada a un final terrible. ¡Perfecto! Usaré todos mis años de experiencia como lectora de romance fantástico para evitar los clichés de “villana malvada” y sobrevivir tranquilamente. Ese era el plan… Hasta que encontré un extraño emblema con un círculo de invocación. “¿Un dragón? ¿Un espíritu guardián? ¡Genial, una villana necesita poder!” Pero en vez de una bestia poderosa… apareció un gato pelirrojo con estampado de leopardo y tres ojos que solo dijo: “Miau.” Bueno… es lindo, así que supongo que no importa. O eso creía.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 5</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>402</span>            <a class="lbx-go" href="/obra/mi-posesion-se-convirtio-en-una-historia-de-fantasmas" aria-label="Abrir mi posesión se convirtió en una historia de fantasmas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="rey usurero de murim" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="348" data-ts="1789330699" data-caps="5"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/rey-usurero-de-murim" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/5e660ca7d1d19d074bfd9a92.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="11" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Rey usurero de Murim"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/rey-usurero-de-murim">Rey usurero de Murim</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">En el Murim, nada es gratis. Practicar artes marciales, mantener a tus discípulos e incluso sobrevivir requiere dinero. ¿Sin efectivo? ¿Con una calificación crediticia desastrosa? ¡Finanzas del Gran Continente está aquí para ayudarte! Aprobación inmediata. Sin garantías. Préstamos para cualquiera. ¿No puedes pagar? No hay problema. Aceptamos métodos de pago alternativos. Como tu energía interna. ¡Finanzas del Gran Continente! Siempre al servicio de nuestros valiosos clientes. &quot;Estimado cliente, gracias por su preferencia.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 5</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>348</span>            <a class="lbx-go" href="/obra/rey-usurero-de-murim" aria-label="Abrir Rey usurero de Murim"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="todos los heroes son mis enemigos: el desertor escolar; vence a todos con su habilidad de barrera y se venga." data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="434" data-ts="1789329625" data-caps="2"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/todos-los-heroes-son-mis-enemigos-el-desertor-escolar-vence-a-todos-con-su-habilidad-de-barrera-y-se-venga" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/591905d4bce8d5a528447c10.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="9" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Todos los heroes son mis enemigos: El desertor escolar; vence a todos con su habilidad de barrera y se venga."><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/todos-los-heroes-son-mis-enemigos-el-desertor-escolar-vence-a-todos-con-su-habilidad-de-barrera-y-se-venga">Todos los heroes son mis enemigos: El desertor escolar; vence a todos con su habilidad de barrera y se venga.</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">Siempre es más seguro no involucrarse con nadie.” Minato Okabe, quien carga con un profundo trauma de su pasado, ha vivido levantando muros entre él y los demás. Un día, él y sus compañeros son convocados a otro mundo para convertirse en “héroes que derrotarán a los demonios”. Mientras que todos los demás reciben poderosas habilidades, Minato es tachado de inútil, expulsado de la clase y arrojado solo a una mazmorra mortal repleta de monstruos. Rodeado de enemigos y supuestamente “sin habilidades”, descubre la verdadera naturaleza de su poder: Barrera. A partir de ese momento, todo cambia. Esta es la historia de un chico que convierte a todos los supuestos héroes en sus enemigos y, armado con abrumadores poderes de barrera, emprende un camino de rebelión y venganza, mientras derriba lentamente los “muros” emocionales que lo separan de los demás.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 2</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>434</span>            <a class="lbx-go" href="/obra/todos-los-heroes-son-mis-enemigos-el-desertor-escolar-vence-a-todos-con-su-habilidad-de-barrera-y-se-venga" aria-label="Abrir Todos los heroes son mis enemigos: El desertor escolar; vence a todos con su habilidad de barrera y se venga."><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="reencarne como un villano menor en mi mundo de juego favorito!" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="791" data-ts="1789240483" data-caps="0"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/57650cda20070db4afda06e4.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="12" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Reencarne como un villano menor en mi mundo de juego favorito!"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito">Reencarne como un villano menor en mi mundo de juego favorito!</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">!Kai es un chico que reencarna dentro de su videojuego favorito como un villano menor destinado a fracasar. Para cambiar su destino, decide actuar diferente: rescata a varias heroínas y las ayuda a escapar usando objetos valiosos que tenía en su vida anterior. Sin embargo, sus acciones provocan un gran malentendido: todos creen que es alguien poderoso y misterioso (como un agente secreto o un experto guerrero). Debido a esto, gana fama sin querer y varias heroínas comienzan a admirarlo y seguirlo.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip is-none">Sin capítulos</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>791</span>            <a class="lbx-go" href="/obra/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito" aria-label="Abrir Reencarne como un villano menor en mi mundo de juego favorito!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="shark" data-kind="serie"
+          data-tipo="manhwa" data-estado="progreso" data-genres=""
+          data-visits="309" data-ts="1789108451" data-caps="0"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/prueba" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/1e8b0ac90380a17241daf64842f8f1f8.png" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="2" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: Shark"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/prueba">Shark</a></h3>
+            <p class="lbx-meta">Manhwa</p>
+            <p class="lbx-syn">Los tiburones no tienen pulmones, pero deben de respirar oxígeno para sobrevivir. Sin embargo, en lugar de respirar aire, los tiburones obtienen el oxígeno del agua que les rodea. Así que tienen que moverse, si dejan de moverse durante un tiempo, se hunden en el agua y mueren, Así que los tiburones tienen que moverse y desplazarse constantemente desde que nacen hasta que mueren. Lo mismo ocurre contigo. Si quieres sobrevivir, sigue moviéndote, entonces serás el mejor cazador... justo como un tiburón.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip is-none">Sin capítulos</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>309</span>            <a class="lbx-go" href="/obra/prueba" aria-label="Abrir Shark"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+              <article class="lbx-card" style="--i:14"
+          data-title="¡mi avatar se esta convirtiendo en el jefe final!!" data-kind="serie"
+          data-tipo="manhua" data-estado="progreso" data-genres="|drama|accion|fantasia|aventura|sobrenatural|psicologico|"
+          data-visits="627" data-ts="1789107638" data-caps="5"
+          data-fav="0">
+          <a class="lbx-cover" href="/obra/mi-avatar-se-esta-convirtiendo-en-el-jefe-final" tabindex="-1" aria-hidden="true">
+            <img src="/uploads/covers/1c8183a459d89811c629fbaa.jpg" alt="" loading="lazy" decoding="async">            <span class="lbx-shade"></span>
+          </a>
+          <span class="lbx-badge is-progreso"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg>En progreso</span>
+                              <button class="lbx-star save-series-button " type="button" data-save-series data-serie-id="3" aria-pressed="false" title="Guardar en favoritos" aria-label="Favorito: ¡Mi avatar se esta convirtiendo en el jefe final!!"><span class="save-icon" aria-hidden="true"></span><span class="save-label">GUARDAR</span></button>
+                    <div class="lbx-info">
+            <h3><a href="/obra/mi-avatar-se-esta-convirtiendo-en-el-jefe-final">¡Mi avatar se esta convirtiendo en el jefe final!!</a></h3>
+            <p class="lbx-meta">Manhua • Drama</p>
+            <p class="lbx-syn">Un jugador obtiene la habilidad de controlar un avatar en otro mundo, pero algo sale mal: su avatar empieza a evolucionar por su cuenta… hasta convertirse en el jefe final (final boss) del propio mundo. Mientras intenta recuperar el control, el protagonista debe enfrentar las consecuencias de haber creado, sin querer, a su peor enemigo.</p>          </div>
+          <div class="lbx-row">
+            <span class="lbx-chip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 4.5A2.5 2.5 0 0 1 9 2h6a2.5 2.5 0 0 1 2.5 2.5V21l-5.5-3.4L6.5 21V4.5Z"/></svg>Cap. 5</span>            <span class="lbx-vis" title="Visitas"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>627</span>            <a class="lbx-go" href="/obra/mi-avatar-se-esta-convirtiendo-en-el-jefe-final" aria-label="Abrir ¡Mi avatar se esta convirtiendo en el jefe final!!"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+            </div>
+
+      <div class="lbx-empty" id="lbxEmpty" hidden>
+        <svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>        <strong id="lbxEmptyTitle">No encontramos esa obra</strong>
+        <p id="lbxEmptyText">Prueba con otro título o limpia los filtros.</p>
+      </div>
+
+      <div class="lbx-strip"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></svg><span>Disfruta de tus obras favoritas en un solo lugar.</span></div>
+    </div>
+
+    <!-- ===== PANEL LATERAL ===== -->
+    <aside class="lbx-aside" id="lbxAside" aria-label="Filtros rápidos">
+      <div class="lbx-panel">
+        <div class="lbx-panel-head"><span><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5Z"/></svg> Filtros Rápidos</span><button type="button" data-lbx-close-aside aria-label="Cerrar filtros"><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+                <h4>Estado</h4>
+        <div class="lbx-chips">
+          <button type="button" class="lbx-chipbtn active" data-set="estado" data-v="all">Todos</button>
+          <button type="button" class="lbx-chipbtn" data-set="estado" data-v="progreso">En progreso</button>        </div>
+                        <h4>Tipo</h4>
+        <div class="lbx-chips">
+          <button type="button" class="lbx-chipbtn active" data-set="tipo" data-v="all">Todos</button>
+          <button type="button" class="lbx-chipbtn" data-set="tipo" data-v="manga">Manga</button><button type="button" class="lbx-chipbtn" data-set="tipo" data-v="manhwa">Manhwa</button><button type="button" class="lbx-chipbtn" data-set="tipo" data-v="manhua">Manhua</button><button type="button" class="lbx-chipbtn" data-set="tipo" data-v="novela-ligera">Novela Ligera</button>        </div>
+                        <h4>Géneros</h4>
+        <div class="lbx-selwrap"><select id="lbxGenreSel" aria-label="Género">
+          <option value="all">Selecciona un género...</option>
+          <option value="accion">Accion (5)</option><option value="action">Action (2)</option><option value="adventure">Adventure (1)</option><option value="apocaliptico">Apocaliptico (1)</option><option value="artes-marciales">Artes Marciales (1)</option><option value="aventura">Aventura (7)</option><option value="comedia">Comedia (3)</option><option value="comedy">Comedy (2)</option><option value="drama">Drama (5)</option><option value="drama-accion">Drama Accion (1)</option><option value="ecchi">Ecchi (1)</option><option value="fantasia">Fantasia (7)</option><option value="fantasy">Fantasy (2)</option><option value="fragmento-de-vida">Fragmento De Vida (1)</option><option value="harem">Harem (1)</option><option value="magia">Magia (1)</option><option value="pantallas-de-sistemas">Pantallas De Sistemas (1)</option><option value="psicologico">Psicológico (1)</option><option value="reencarnacion">Reencarnacion (1)</option><option value="regresion">Regresion (1)</option><option value="regresor">Regresor (1)</option><option value="romance">Romance (3)</option><option value="romance-accion-venganza">Romance Accion Venganza (1)</option><option value="romance-harem-comedia-fantasia-ciencia-ficcion-isekai-reencarnacion">Romance Harem Comedia Fantasia Ciencia Ficción Isekai Reencarnacion (1)</option><option value="shonen">Shonen (1)</option><option value="shounen">Shounen (1)</option><option value="sistema">Sistema (1)</option><option value="slice-of-life">Slice Of Life (2)</option><option value="sobrenatural">Sobrenatural (1)</option><option value="supernatural">Supernatural (1)</option><option value="vampiros">Vampiros (1)</option><option value="venganza">Venganza (1)</option><option value="webtoon">Webtoon (1)</option>        </select><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+              </div>
+
+      <div class="lbx-panel lbx-mine">
+        <div class="lbx-panel-head"><span><svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg> Tu Biblioteca</span></div>
+        <p>Una colección única, llena de historias inolvidables.</p>
+                  <a class="lbx-mine-btn" href="/perfil">Inicia sesión para guardar <svg class="lbx-ic " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></a>
+              </div>
+    </aside>
+  </div>
+  <div class="lbx-backdrop" id="lbxBackdrop" hidden></div>
+</main>
+
+<script src="/biblioteca.js?v=4" defer></script>
+<script src="script.js?v=524"></script>
+<link rel="stylesheet" href="/omni-foro.css?v=1">
+
+<script>try{if(localStorage.getItem('omni_perf')==='1')document.documentElement.classList.add('omni-perf')}catch(e){}</script>
+
+<!-- ========== Barra inferior (solo móvil) ========== -->
+<nav class="omni-bottom" id="omniBottom" aria-label="Navegación móvil">
+  <span class="omni-bn-ind" aria-hidden="true"></span>
+  <a class="omni-bn" href="/">
+    <span class="omni-bn-ico"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="omni-bn-lbl">Inicio</span>
+  </a>
+  <a class="omni-bn is-active" href="/biblioteca">
+    <span class="omni-bn-ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span class="omni-bn-lbl">Biblioteca</span>
+  </a>
+  <button type="button" class="omni-bn omni-bn-search" id="omniBnSearch" aria-label="Buscar">
+    <span class="omni-bn-ico omni-bn-center"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="omni-bn-lbl">Buscar</span>
+  </button>
+  <a class="omni-bn" href="/ranking">
+    <span class="omni-bn-ico"><svg viewBox="0 0 24 24"><path d="M3.5 8.5 8 12l4-6 4 6 4.5-3.5-1.8 9.5H5.3z"/><path d="M5.5 20.5h13"/></svg></span><span class="omni-bn-lbl">Ranking</span>
+  </a>
+  <button type="button" class="omni-bn" data-omni-open="chat" aria-label="Abrir comunidad">
+    <span class="omni-bn-ico"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5.5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><i class="omni-dot" data-omni-dot hidden></i></span><span class="omni-bn-lbl">Chat</span>
+  </button>
+  <a class="omni-bn" href="/perfil">
+    <span class="omni-bn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></span><span class="omni-bn-lbl">Perfil</span>
+  </a>
+</nav>
+
+<!-- ========== Botón Rendimiento (quita efectos en PC y celular) ========== -->
+<button type="button" class="omni-perf-btn" id="omniPerf" aria-pressed="false" title="Modo rendimiento: quita animaciones y efectos para que todo vaya más fluido">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>
+  <span class="pf-lbl">Rendimiento</span><i class="pf-sw" aria-hidden="true"></i>
+</button>
+
+<!-- ========== Globo flotante (orbe estelar, siempre visible) ========== -->
+<button type="button" class="omni-fab" id="omniFab" title="Comunidad" aria-label="Abrir comunidad: foro, chat y spoilers" aria-haspopup="dialog" aria-expanded="false">
+  <span class="omni-fab-sat" aria-hidden="true"></span>
+  <svg class="omni-fab-ico" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4.5 17.5 9 11.5l4.5 3L19.5 6"/><path d="M13.5 14.5 15.5 20"/><path d="M9 11.5 7.5 6"/>
+    <circle class="st" cx="4.5" cy="17.5" r="1.7"/><circle class="st" cx="9" cy="11.5" r="1.9"/><circle class="st" cx="13.5" cy="14.5" r="1.7"/>
+    <circle class="st" cx="19.5" cy="6" r="2.1"/><circle class="st" cx="15.5" cy="20" r="1.4"/><circle class="st" cx="7.5" cy="6" r="1.3"/>
+  </svg>
+  <svg class="omni-fab-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg>
+  <i class="omni-dot" data-omni-dot hidden></i>
+</button>
+
+<!-- ========== Panel ========== -->
+<div class="omni-backdrop" id="omniBackdrop" hidden></div>
+<section class="omni-panel" id="omniPanel" role="dialog" aria-modal="true" aria-labelledby="omniTitle" hidden
+  data-csrf="686bce5412824251e36849547f0ac04b"
+  data-logged="0"
+  data-admin="0"
+  data-login="/login.php?next=biblioteca"
+  data-api="/chat-ajax.php">
+  <div class="omni-sky" aria-hidden="true">
+    <svg class="omni-const" viewBox="0 0 190 88"><path d="M6 70 L48 40 L92 58 L134 22 L182 44"/><path d="M92 58 L112 82"/><path d="M48 40 L40 12"/>
+      <circle cx="6" cy="70" r="2"/><circle cx="48" cy="40" r="2.6"/><circle cx="92" cy="58" r="2.2"/><circle cx="134" cy="22" r="3"/><circle cx="182" cy="44" r="2"/></svg>
+  </div>
+  <header class="omni-head">
+    <div>
+      <span class="omni-kicker">SANTUARIO ESTELAR</span>
+      <h2 id="omniTitle">Comunidad</h2>
+      <p class="omni-online"><i></i><span id="omniOnline">— en línea</span></p>
+    </div>
+    <button type="button" class="omni-close" id="omniClose" aria-label="Cerrar">✕</button>
+  </header>
+
+  <div class="omni-tabs" role="tablist">
+    <button type="button" role="tab" class="omni-tab" data-tab="foro"><span>◈</span>Foro<i class="omni-dot" data-tab-dot="foro" hidden></i></button>
+    <button type="button" role="tab" class="omni-tab is-active" data-tab="chat"><span>✦</span>Chat global<i class="omni-dot" data-tab-dot="chat" hidden></i></button>
+    <button type="button" role="tab" class="omni-tab" data-tab="spoiler"><span>☾</span>Spoilers<i class="omni-dot" data-tab-dot="spoiler" hidden></i></button>
+  </div>
+
+  <!-- FORO -->
+  <div class="omni-pane" data-pane="foro" hidden>
+        <div class="omni-feed" data-feed="foro">    <section class="on-log" aria-label="Registro de actualizaciones">
+      <header class="on-log-head">
+        <span class="on-log-pin" aria-hidden="true">✦</span>
+        <div>
+          <small>FIJADO · PARA SIEMPRE</small>
+          <h3>Registro de actualizaciones</h3>
+        </div>
+        <button type="button" class="on-log-open" data-omni-news-open>Ver ventana ✦</button>
+      </header>
+              <details class="on-rel">
+          <summary>
+            <span class="on-rel-ver">v0.6</span>
+            <span class="on-rel-title">Constelación divina</span>
+            <span class="on-rel-date">10 Oct 2026</span>
+            <i class="on-rel-chev" aria-hidden="true">›</i>
+          </summary>
+          <p class="on-rel-sum">Un nuevo tema para todo el sitio: inicio, biblioteca, buscador, chat y navegación móvil rediseñados, con animaciones nuevas y un modo rendimiento.</p>          <ul class="on-rel-list">
+                          <li style="--c1:#a85cff">
+                <span class="on-rel-ico" aria-hidden="true">✦</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Nuevo tema: Constelación divina</b>
+                  <em>Cambiamos el diseño de toda la página: dorado y violeta, estrellas que parpadean y un estilo más limpio en PC y celular.</em>
+                  <small class="on-rel-pts"><span>Nuevos colores dorado y violeta</span><span>Se quitó todo el naranja</span><span>Adaptado a PC y celular</span></small>                </span>
+              </li>
+                          <li style="--c1:#ffd98a">
+                <span class="on-rel-ico" aria-hidden="true">◉</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-mejora">MEJORA</span> Carrusel «Más visitados»</b>
+                  <em>Rediseñado como un observatorio: nebulosa de fondo, insignia N.º y la portada inclinada con marco dorado.</em>
+                  <small class="on-rel-pts"><span>Visitas como dato principal</span><span>Valoración y guardados</span><span>Botón «Leer ahora»</span><span>Ya no se encima en PC</span></small>                </span>
+              </li>
+                          <li style="--c1:#c98aff">
+                <span class="on-rel-ico" aria-hidden="true">▦</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-mejora">MEJORA</span> Historias del archivo</b>
+                  <em>Las fichas de obras ahora son horizontales en PC y de dos columnas en celular, con visitas en cada una.</em>
+                  <small class="on-rel-pts"><span>Contador de visitas ◉</span><span>Borde de constelación animado</span><span>Inclinación 3D con el cursor</span><span>Explosión de estrellas al guardar</span></small>                </span>
+              </li>
+                          <li style="--c1:#f0b35c">
+                <span class="on-rel-ico" aria-hidden="true">♛</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Ranking: obras más visitadas</b>
+                  <em>Un podio estelar: la obra N.º 1 va destacada y las demás compiten con barras de visitas animadas.</em>
+                  <small class="on-rel-pts"><span>Contador que cuenta hacia arriba</span><span>Medallas de plata, bronce y violeta</span><span>Barras proporcionales a la #1</span></small>                </span>
+              </li>
+                          <li style="--c1:#7ad7ff">
+                <span class="on-rel-ico" aria-hidden="true">◷</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-mejora">MEJORA</span> Últimos capítulos en línea de tiempo</b>
+                  <em>Cada capítulo es una tarjeta de cristal unida por una línea de nodos luminosos, como una constelación.</em>
+                  <small class="on-rel-pts"><span>Etiqueta «CAP. 18» sin ceros sobrantes</span><span>Tiempo relativo: «Hace 2 días»</span><span>NEW en las últimas 48 h</span></small>                </span>
+              </li>
+                          <li style="--c1:#6cc9f5">
+                <span class="on-rel-ico" aria-hidden="true">📚</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Nueva biblioteca</b>
+                  <em>Interfaz renovada para explorar el archivo, con las visitas de cada obra y orden a tu gusto.</em>
+                  <small class="on-rel-pts"><span>«◉ X visitas» en cada ficha</span><span>Ordenar: Recientes · Más visitadas · A–Z</span><span>Funciona con el buscador y los filtros</span></small>                </span>
+              </li>
+                          <li style="--c1:#ff7ac8">
+                <span class="on-rel-ico" aria-hidden="true">⌕</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Nuevo buscador</b>
+                  <em>Un buscador con otra interfaz y animaciones nuevas para encontrar tu próxima historia más rápido.</em>
+                                  </span>
+              </li>
+                          <li style="--c1:#a85cff">
+                <span class="on-rel-ico" aria-hidden="true">💬</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Chat: orbe y santuario estelar</b>
+                  <em>El globo del chat es ahora un orbe dorado y el panel de Comunidad tiene cielo estrellado y mensajes con avatar de anillo giratorio.</em>
+                  <small class="on-rel-pts"><span>Foro · Chat global · Spoilers</span><span>«N viajeros en línea»</span><span>Punto dorado de mensaje nuevo</span><span>Siempre visible en celular</span></small>                </span>
+              </li>
+                          <li style="--c1:#8b5cf6">
+                <span class="on-rel-ico" aria-hidden="true">▭</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-nuevo">NUEVO</span> Dock flotante en celular</b>
+                  <em>La barra inferior ahora flota con esquinas redondeadas y una pastilla luminosa que se desliza a la pestaña activa.</em>
+                  <small class="on-rel-pts"><span>Indicador con rebote</span><span>Botón central «Buscar» dorado</span><span>El contenido ya no queda tapado</span></small>                </span>
+              </li>
+                          <li style="--c1:#ffd98a">
+                <span class="on-rel-ico" aria-hidden="true">⚡</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-evento">EVENTO</span> Botón «Rendimiento»</b>
+                  <em>Un interruptor para quitar animaciones y efectos si tu equipo va lento. Se recuerda tu elección en todas las páginas.</em>
+                  <small class="on-rel-pts"><span>Quita animaciones, blur y sombras</span><span>Apaga partículas y estrellas</span><span>El contenido sigue funcionando igual</span></small>                </span>
+              </li>
+                          <li style="--c1:#9a8fb0">
+                <span class="on-rel-ico" aria-hidden="true">🐾</span>
+                <span class="on-rel-txt">
+                  <b><span class="on-tag t-quitado">ELIMINADO</span> Se fue el gato de beta</b>
+                  <em>Eliminamos el gato que caminaba mostrando el aviso de beta, junto con su globo de texto.</em>
+                                  </span>
+              </li>
+                      </ul>
+        </details>
+          </section>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="omni-pane is-active" data-pane="chat">
+    <div class="omni-messages" id="omniMessages" aria-live="polite">
+      <button type="button" class="omni-more" id="omniMore" hidden>Cargar mensajes anteriores</button>
+      <div class="omni-list" id="omniList"></div>
+    </div>
+    <button type="button" class="omni-jump" id="omniJump" hidden>↓ Mensajes nuevos</button>
+    <div class="omni-composer">
+      <p class="omni-notice" id="omniNotice" hidden></p>
+      <div class="omni-replybar" id="omniReplyBar" hidden><span id="omniReplyTxt"></span><button type="button" id="omniReplyX" aria-label="Quitar respuesta">✕</button></div>
+      <div class="omni-emojis" id="omniEmojis" hidden></div>
+      <textarea id="omniInput" rows="1" maxlength="280" placeholder="Escribe un mensaje..." autocomplete="off"></textarea>
+      <div class="omni-tools">
+        <button type="button" id="omniEmojiBtn" aria-label="Emojis">😊</button>
+        <span class="omni-counter" id="omniCounter">0/280</span>
+        <button type="button" class="omni-send" id="omniSend">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPOILERS -->
+  <div class="omni-pane" data-pane="spoiler" hidden>
+        <p class="omni-warn">☾ Esta sección contiene spoilers. Toca una tarjeta para revelarla.</p>
+    <div class="omni-feed" data-feed="spoiler"></div>
+  </div>
+</section>
+
+    <link rel="stylesheet" href="/omni-novedades.css?v=4">
+    <div class="on-modal" id="omniNews" aria-hidden="true" hidden
+         data-ver="2026-10-10-v0.6" data-auto="0">
+      <div class="on-backdrop" data-on-close></div>
+      <div class="on-box" role="dialog" aria-modal="true" aria-labelledby="onTitle">
+        <button type="button" class="on-x" data-on-close aria-label="Cerrar">✕</button>
+
+        <header class="on-hero">
+          <small class="on-kicker">NOVEDADES</small>
+          <h2 class="on-title" id="onTitle">Constelación divina</h2>
+          <p class="on-meta">v0.6 · 10 Oct 2026 · 11 cambios</p>
+          <p class="on-sum">Un nuevo tema para todo el sitio: inicio, biblioteca, buscador, chat y navegación móvil rediseñados, con animaciones nuevas y un modo rendimiento.</p>        </header>
+
+        <ul class="on-list">
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Nuevo tema: Constelación divina</b>
+              <span>Cambiamos el diseño de toda la página: dorado y violeta, estrellas que parpadean y un estilo más limpio en PC y celular.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-mejora">MEJORA</span> Carrusel «Más visitados»</b>
+              <span>Rediseñado como un observatorio: nebulosa de fondo, insignia N.º y la portada inclinada con marco dorado.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-mejora">MEJORA</span> Historias del archivo</b>
+              <span>Las fichas de obras ahora son horizontales en PC y de dos columnas en celular, con visitas en cada una.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Ranking: obras más visitadas</b>
+              <span>Un podio estelar: la obra N.º 1 va destacada y las demás compiten con barras de visitas animadas.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-mejora">MEJORA</span> Últimos capítulos en línea de tiempo</b>
+              <span>Cada capítulo es una tarjeta de cristal unida por una línea de nodos luminosos, como una constelación.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Nueva biblioteca</b>
+              <span>Interfaz renovada para explorar el archivo, con las visitas de cada obra y orden a tu gusto.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Nuevo buscador</b>
+              <span>Un buscador con otra interfaz y animaciones nuevas para encontrar tu próxima historia más rápido.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Chat: orbe y santuario estelar</b>
+              <span>El globo del chat es ahora un orbe dorado y el panel de Comunidad tiene cielo estrellado y mensajes con avatar de anillo giratorio.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-nuevo">NUEVO</span> Dock flotante en celular</b>
+              <span>La barra inferior ahora flota con esquinas redondeadas y una pastilla luminosa que se desliza a la pestaña activa.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-evento">EVENTO</span> Botón «Rendimiento»</b>
+              <span>Un interruptor para quitar animaciones y efectos si tu equipo va lento. Se recuerda tu elección en todas las páginas.</span>
+            </li>
+                      <li>
+              <b><span class="on-tag t-quitado">ELIMINADO</span> Se fue el gato de beta</b>
+              <span>Eliminamos el gato que caminaba mostrando el aviso de beta, junto con su globo de texto.</span>
+            </li>
+                  </ul>
+
+        <footer class="on-foot">
+          <label class="on-check">
+            <input type="checkbox" id="onHide">
+            <span>No volver a mostrar</span>
+          </label>
+          <div class="on-foot-btns">
+            <button type="button" class="on-ghost" data-omni-open="foro" data-on-close>Ver historial en el foro</button>
+            <button type="button" class="on-go" id="onOk" data-on-close>Entendido</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="/omni-novedades.js?v=3" defer></script>
+    
+<script src="/omni-foro.js?v=1" defer></script>
+<script src="/omni-extras.js?v=8" defer></script>
+</body>
+</html>

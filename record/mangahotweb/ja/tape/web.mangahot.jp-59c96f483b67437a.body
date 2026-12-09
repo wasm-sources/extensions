@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+<link rel="canonical" href="https://web.mangahot.jp/works/detail.php?work_code=z_R0235" />
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <meta name="robots" content="noarchive" />
+
+ <meta name="viewport" content="width=device-width">
+
+
+ <link rel="stylesheet" href="/css/common.css.php" media="screen">
+ <script type="text/javascript" src="/js/jquery-3.6.0.min.js"></script>
+
+ <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    //googletag.defineSlot('/22651331677/web.mangahot.jp_work_wide_banner', [[320, 50], [320, 100]], 'div-gpt-ad-1661162221077-0').addService(googletag.pubads());
+    googletag.defineSlot('/22651331677/web.mangahot.jp_work_wide_banner', [320, 100], 'div-gpt-ad-1668644841235-0').addService(googletag.pubads());
+    // googletag.pubads().enableSingleRequest();
+    // googletag.enableServices();
+
+  // window.googletag = window.googletag || {cmd: []};
+  // googletag.cmd.push(function() {
+    googletag.defineSlot('/22651331677/web.mangahot.jp_work_rectangle', [[250, 250], [336, 280], [300, 250]], 'div-gpt-ad-1661162442375-0').addService(googletag.pubads());
+    googletag.pubads().enableSingleRequest();
+    googletag.enableServices();
+  });
+</script>
+<link rel="stylesheet" href="/js/remodal/dist/remodal.css">
+<link rel="stylesheet" href="/js/remodal/dist/remodal-default-theme.css">
+<script src="/js/remodal/dist/remodal.js?ver=64"></script>
+	<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+	<script>
+	  window.googletag = window.googletag || {cmd: []};
+
+	  // GPT ad slots
+	  var interstitialSlot, staticSlot;
+
+	  googletag.cmd.push(function() {
+		// Define a web interstitial ad slot.
+		interstitialSlot = googletag.defineOutOfPageSlot(
+			'/22651331677/web.mangahot.jp_viewer_interstitial',
+			googletag.enums.OutOfPageFormat.INTERSTITIAL);
+
+		// Slot returns null if the page or device does not support interstitials.
+		if (interstitialSlot) {
+		  interstitialSlot.addService(googletag.pubads());
+
+		  document.getElementById('status').innerText = 'Interstitial is loading...';
+
+		  // Add event listener to enable navigation once the interstitial loads.
+		  // If this event doesn't fire, try clearing local storage and refreshing
+		  // the page.
+		  googletag.pubads().addEventListener('slotOnload', function(event) {
+			if (interstitialSlot === event.slot) {
+			  document.getElementById('link').style.display = 'block';
+			  document.getElementById('status').innerText = 'Interstitial is loaded.';
+			}
+		  });
+		}
+
+		// Define static ad slots.
+		staticSlot = googletag.defineSlot(
+			'/22651331677/web.mangahot.jp_viewer_interstitial', [100, 100], 'div-gpt-ad-1662702881780-0')
+		  .addService(googletag.pubads());
+
+		// Enable SRA and services.
+		googletag.pubads().enableSingleRequest();
+		googletag.enableServices();
+	  });
+
+
+$(function () {
+	$("a").each(function(index) {
+		var href = $(this).attr('href');
+		if (!href.match(/\/works\/free\.php/)) {
+			$(this).attr("data-google-interstitial", "false");
+		}
+	});
+});
+	</script>
+
+
+<style type="text/css" media="screen">
+/* ヘッダ：検索窓 */
+.common-header .search_icon {
+	text-align: right;
+	vertical-align: middle;
+	padding-right:10px;
+}
+.common-header .search_icon img {
+	width:20%;
+	max-width: 30px;
+}
+@media screen and (max-width: 767px) {
+	.common-header .search_icon img {
+		max-width: 23px;
+		margin-top:12px;
+	}
+}
+
+.common-header .search_box {
+	display: none;
+	background-color: initial;
+	margin: 0;
+	padding: 2px 10px 0px 5px;
+	vertical-align: top;
+}
+
+.common-header .search {
+	width:100%;
+	/*margin-top: 10px;*/
+	position:relative;
+}
+.common-header .search-input-box {
+	height:34px;
+	width: 100%;
+	padding: 0 30px;
+	border: solid 1px #D5D4D5;
+	border-radius:3px 0 0 3px;
+}
+.common-header .search-button{
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/icon-search-gray.png') no-repeat 0 0;
+	background-position: center;
+	background-size:25px auto;
+	position:absolute;
+	top:2px;
+	left:2px;
+	cursor : pointer;
+}
+.common-header .search-close-button {
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/close.png') no-repeat 0 0;
+	background-position: center;
+	background-size:16px auto;
+	position:absolute;
+	top:2px;
+	right:2px;
+	cursor : pointer;
+}
+</style>
+<script type="text/javascript">
+$(function() {
+	$('.common-header .search_icon').on('click', function() {
+		var h = $('.common-header .parent').height();
+		$('.common-header .parent').height(h);
+		$('.common-header-logo').css('display', 'none');
+		$('.common-header .search_icon').css('display', 'none');
+		$('.common-header .search_box').css('display', 'table-cell');
+		$('.common-header .search-input-box').focus();
+	});
+	$('.common-header .search-close-button').on('click', function() {
+		$('.common-header .search_box').css('display', 'none');
+		$('.common-header-logo').css('display', 'table-cell');
+		$('.common-header .search_icon').css('display', 'table-cell');
+	});
+});
+</script>
+
+
+<link rel="apple-touch-icon" href="/img/common/web_icon.png">
+
+<title>マリッジシンデレラ 拾われた花嫁は一途な副社長に溺愛される｜マンガほっとWEB</title>
+
+<meta property="fb:app_id" content="1668188140098602" />
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="マリッジシンデレラ 拾われた花嫁は一途な副社長に溺愛される｜マンガほっとWEB"/>
+<meta property="og:description" content="" />
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mangahot_jp">
+<meta name="twitter:title" content="マリッジシンデレラ 拾われた花嫁は一途な副社長に溺愛される｜マンガほっとWEB">
+<meta name="twitter:description" content="">
+<meta property="og:url" content="https://web.mangahot.jp/works/detail.php?work_code=z_R0235" />
+<meta name="twitter:url" content="https://web.mangahot.jp/works/detail.php?work_code=z_R0235" />	
+
+<meta property="og:image" content="https://web.mangahot.jp/app_img/475/banner_large_1749450901.4415.jpg" />
+<meta name="twitter:image" content="https://web.mangahot.jp/app_img/475/banner_large_1749450901.4415.jpg">
+
+
+</head>
+
+
+<body>
+
+<header class="common-header">
+	<div class="parent">
+		<div class="child common-header-logo">
+			<a href="/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'logo','value': '1'});"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a>
+		</div>
+		<div class="child search_icon">
+			<a href="javascript:void(0);"><img src="/img/common/search_icon_white.png" alt="マンガほっと 検索"></a>
+		</div>
+		<div class="child100 search_box">
+			<form action="/search/" method="get">
+				<div class="search">
+					<input type="text" name="keyword" class="search-input-box" value="" placeholder="作品名、作家名で検索" maxlength="50" required="required">
+					<input class="search-button" type="submit" value="">
+					<div class="search-close-button"></div>
+				</div>
+			</form>
+		</div>
+	</div><!-- .parent -->
+	<div class="menu-link">
+
+
+		
+		<a href="/login.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'login','value': '1'});">ログイン</a>
+		<a href="/ranking/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'ranking','value': '1'});">ランキング</a>
+		<a href="/zenon/list.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'zenon','value': '1'});">ゼノン</a>
+
+
+
+	</div>
+</header>
+
+<style type="text/css" media="screen">
+
+/*---------------------------------------------*/
+body {
+/*	padding-right: 0!important; */
+}
+.content {
+	width:  100%;
+
+	padding: 0px 0px 30px;
+	text-align: center;
+}
+
+
+
+.work_box {
+	background-color: #FAEEE6;
+	color: #000000;
+	text-align: left;
+
+	box-shadow: none;
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+/*	padding-bottom: 15px;*/
+	padding-bottom: 10px;
+	font-size:14px;
+
+	margin-bottom: 10px !important;
+}
+.work_box .catch_phrase {
+	margin-top: 5px;
+	font-size:13px;
+}
+.work_box .work_name {
+	margin-top: 3px;
+	font-weight: bold;
+	font-size:18px;
+}
+.work_box .author_name {
+	margin-top: 10px;
+	font-size: 95%;
+}
+.work_box .genre {
+	margin-top: 10px;
+}
+
+.work_box .more_on {
+	margin-top: 15px;
+	display: none;
+}
+.work_box .more_off {
+	margin-top: 15px;
+}
+
+
+.work_box .more_off .summary {
+	width: 100%;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	font-size:14px;
+}
+.work_box .more_title {
+	margin-top: 10px;
+	text-align: right;
+	cursor: pointer;
+}
+.work_box .more_title span {
+	text-decoration: underline;
+}
+
+.work_box img {
+	text-align: center;
+	width: 100%;
+
+	vertical-align: bottom;
+}
+
+img.dcm_regist_cpButton {
+	width: 60%;
+}
+
+/* 初めから読むボタン */
+.read_button {
+	display: block;
+	text-align: center;
+	background-color: #9AD3EA;
+	color: #000000!important;
+	width: 100%;
+	margin: 15px auto;
+	padding: 10px;
+}
+
+.read_button .bold {
+	font-weight: bold;
+}
+
+
+/* --------------*/
+/*  リストタイプ1    */
+/* --------------*/
+.list_box1 {
+	background-color: #fff;
+	margin-bottom:0;
+}
+
+.list_box1 a {
+	color: #000;
+/*	margin-top: 20px; */
+/*	background-color: #fff; */
+}
+
+.list_box1 .parent {
+	border-top: solid 1px rgb(221, 221, 221);
+
+	height: 100%;
+}
+.list_box1 .end {
+	border-bottom: solid 1px rgb(221, 221, 221);
+}
+
+.list_box1 .child35 {
+	padding: 10px;
+	vertical-align: middle;
+}
+.list_box1 .child65 {
+	padding: 10px;
+	vertical-align: top;
+
+/*	height: 100%; */
+}
+.list_box1 .child65 .episode_name {
+	font-weight: bold;
+	text-align: left;
+	color: #000;
+}
+.list_box1 .child65 .date_and_read {
+	font-size: 90%;
+
+	text-align: left;
+	color: #000000;
+
+	display: table-cell;
+	vertical-align: bottom;
+}
+
+.list_box1 .child65 .life {
+	width: 30%;
+
+	background-color: #9AD3EA;
+	color: #000000;
+
+	padding: 3px;
+
+	font-size: 70%;
+
+	display: table-cell;
+	vertical-align: bottom;
+	margin-left: auto;
+}
+
+/* 既読 */
+.list_box1 .is_read {
+	background: linear-gradient(to right, #fff, 65%, #ccc);
+}
+
+/* 全ての話を表示 */
+.view_all {
+	text-align: center;
+	padding: 15px;
+	font-weight: bold;
+	text-decoration: underline;
+	color: #1d3994;
+	cursor: pointer;
+}
+
+.wrap {
+	height: 100%;
+
+	display:-webkit-box;
+	display:-ms-flexbox;
+	display:flex;
+	flex-direction: column;
+
+	-webkit-box-pack:justify;
+	-ms-flex-pack:justify;
+	justify-content:space-between;
+
+}
+
+
+
+
+.work_base {
+	padding: 10px 10px 0;
+	position: relative;
+}
+
+.work_base .favorite {
+	padding: 5px;
+
+	border-radius: 50%;
+	-moz-border-radius: 50%;
+	-webkit-border-radius: 50%;
+	-o-border-radius: 50%;
+	-ms-border-radius: 50%;
+
+	cursor: pointer;
+}
+.work_base .favorite img {
+	width: 100%;
+}
+.work_base .child90 {
+	vertical-align: top;
+}
+.work_base .child100 {
+	vertical-align: top;
+	width:100%;
+	clear:both;
+}
+
+
+
+
+/* 閲覧種別アイコン */
+.kind_icon {
+	display: inline-block;
+	border-radius: 7px;
+	-moz-border-radius: 7px;
+	-webkit-border-radius: 7px;
+	-o-border-radius: 7px;
+	-ms-border-radius: 7px;
+	background-color: #DA593E;
+	color: #fff;
+	text-align: center;
+	font-weight: bold;
+	padding: 3px 8px;
+	text-decoration: none;
+	margin-left: 3px;
+	font-size:13px;
+}
+
+/* メルマガCPアイコン：左 */
+.mailmag_cp_icon_l {
+	text-align:center;
+	font-weight:bold;
+	width:10%;
+	max-width:15px;
+	vertical-align: middle;
+}
+.mailmag_cp_icon_l_text {
+	vertical-align: middle;
+	font-size: 80%;
+	padding-top:3px;
+}
+@media (max-width: 767px) {
+	.mailmag_cp_icon_l {
+		text-align:center;
+		font-weight:bold;
+		width:10%;
+		max-width: 14px;
+		padding-bottom:2px;
+		vertical-align: middle;
+	}
+	.mailmag_cp_icon_l_text {
+		vertical-align: middle;
+		font-size: 55%;
+		padding-bottom:1px;
+	}
+}
+
+/* メルマガCPアイコン：右 */
+.mailmag_cp_icon_r {
+	display: inline-block;
+	border-radius: 7px;
+	-moz-border-radius: 7px;
+	-webkit-border-radius: 7px;
+	-o-border-radius: 7px;
+	-ms-border-radius: 7px;
+	background-color: #FF0;
+	color: #000;
+	text-align: center;
+	font-weight: bold;
+	padding: 6px 8px 6px 8px;
+	text-decoration: none;
+	margin-left: 3px;
+	font-size:13px;
+}
+
+
+.web_status_wrapper {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+/* 閲覧日時 */
+.reading_datetime {
+	text-align: right;
+	font-size:13px;
+}
+.web_status_mark {
+	text-align: right;
+}
+
+/* コメントアイコン */
+.web_status_comment {
+	display: inline-block;
+	border-radius: 7px;
+	-moz-border-radius: 7px;
+	-webkit-border-radius: 7px;
+	-o-border-radius: 7px;
+	-ms-border-radius: 7px;
+	background-color: #FFF;
+	border: solid 2px #B3B2B2;
+	color: #A9634D;
+	text-align: center;
+	font-weight: bold;
+/*	padding: 3px 8px; */
+	padding: 1px 4px;
+	text-decoration: none;
+	margin-left: 3px;
+	font-size:13px;
+}
+
+.comment_hide {
+	visibility :hidden;
+}
+
+/* 最近見た作品 */
+/* 新連載 */
+.recent_box,
+.new_box,
+.ranking_box,
+.ad_bottom_box
+{
+	background-color: #fff;
+	text-align: left;
+
+	margin-top: 15px;
+	padding: 10px;
+}
+
+.recent_box .title,
+.new_box .title,
+.ranking_box .title {
+	font-weight: bold;
+	font-size:15px;
+	padding: 5px 5px 0px;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.recent_box .parent,
+.new_box .parent,
+.ranking_box .parent
+{
+	margin-top: 10px;
+}
+.recent_box .child,
+.new_box .child,
+.ranking_box .child
+{
+	padding-left: 5px;
+	padding-right: 5px;
+}
+.recent_box img,
+.recent_box img,
+.ranking_box img
+{
+	width: 100%;
+}
+
+
+.a_href {
+	cursor: pointer;
+}
+*:focus {
+	outline: none;
+}
+
+/* 無料アカウント */
+.register_box {
+	padding: 20px 10px;
+	background-color: #fff;
+}
+
+.register_title {
+	margin: 0px 0 10px;
+	text-align: center;
+	font-weight: bold;
+	color: #000;
+	font-size:20px;
+}
+.register_title .red {
+	color: #f00;
+}
+.register_link {
+	text-align: center;
+	padding: 10px;
+	background-color: #5071BE;
+	font-weight: bold;
+	color: #fff;
+	width: 100%;
+	margin: 0 auto;
+}
+
+</style>
+
+<script type="text/javascript">
+
+$(function(){
+	window.onpageshow = function(event) {
+		if (event.persisted) {
+			window.location.reload();
+		}
+	};
+		$('body').on('contextmenu',function(e){
+			return false;
+		});
+
+	$('.more_on').on('click', function() {
+		$(this).hide();
+		$('.more_off').show();
+	});
+
+	$('.more_off').on('click', function() {
+		$(this).hide();
+		$('.more_on').show();
+	});
+
+	$('.favorite').on('click', function() {
+		$.ajax({
+			url: "/works/favorite.php?work_id=475",
+			cache: false,
+			dataType: "json"
+		}).done(function(data, dataType, xhr) {
+			var url = '/img/works/star_' + data.status + '_black.png';
+			$(".favorite img").attr('src', url);
+
+		}).fail(function(XMLHttpRequest, textStatus, errorThrown) {
+			console.log(XMLHttpRequest.status);
+			console.log(textStatus);
+			console.log(errorThrown.message);
+		});
+	});
+
+	$('.view_all').on('click', function() {
+		$.ajax({
+			url: "/works/detail.php?work_code=z_R0235&mode=ajax_stories",
+			cache: false,
+			dataType: "json"
+		}).done(function(data, dataType, xhr) {
+			$("#stories").html(data.result);
+			$(".view_all").remove();
+
+			location.hash = "";
+			location.hash = "STORY" + data.current_story_id;
+		}).fail(function(XMLHttpRequest, textStatus, errorThrown) {
+			console.log(XMLHttpRequest.status);
+			console.log(textStatus);
+			console.log(errorThrown.message);
+			alert('エラーが発生しました');
+		});
+	});
+
+
+});
+
+
+var g_dialog_inst;
+
+/*
+function storePosition() {
+	var ycoord = $(window).scrollTop();
+	$('body').data('ycoord',ycoord);
+	ycoord = ycoord * -1;
+	$('body').css('position','fixed').css('left','0px').css('right','0px').css('top',ycoord + 'px');
+}
+function restorePosition() {
+	$('body').css('position','').css('left','auto').css('right','auto').css('top','auto');
+	$(window).scrollTop($('body').data('ycoord'));
+}
+*/
+
+function reward_dialog(work_id, story_id) {
+	if (g_dialog_inst) {
+		g_dialog_inst.close();
+		g_dialog_inst.destroy();
+		// restorePosition();
+	}
+
+	$.ajax({
+		url: "/works/reward_dialog.php",
+		data: {
+			work_id: work_id,
+			story_id: story_id,
+		},
+		cache: false,
+		dataType: "json"
+	}).done(function(data, dataType, xhr) {
+
+		$('.reward_dialog').html(data.result);
+		var options = {
+			"hashTracking":false,
+			"closeOnEscape":false,
+			"closeOnOutsideClick":false
+		};
+		g_dialog_inst = $('[data-remodal-id=reward_modal]').remodal(options);
+		g_dialog_inst.open();
+	}).fail(function(XMLHttpRequest, textStatus, errorThrown) {
+		console.log(XMLHttpRequest.status);
+		console.log(textStatus);
+		console.log(errorThrown.message);
+	});
+
+}
+
+function dialog(story_id) {
+	$.ajax({
+		url: "/works/dialog.php",
+		data: {
+			story_id: story_id,
+			type: 1
+		},
+		cache: false,
+		dataType: "json"
+	}).done(function(data, dataType, xhr) {
+		if (!data.popup) {
+			document.location.href = "/works/checkout.php?story_id="+story_id+"&type="+data.option.type;
+		}
+		else {
+// alert("type:"+data.type);
+			$('[data-remodal-id=modal]').remove();
+			$('.remodal-is-closed').remove();
+			$('.dialog').html(data.result);
+
+			var options = {
+				"hashTracking":false
+			};
+			g_dialog_inst = $('[data-remodal-id=modal]').remodal(options);
+			g_dialog_inst.open();
+
+/*
+			var tmp = $('.remodal-overlay').css(["position", "z-index", "top", "right", "bottom", "left","display"]);
+			tmp = "position:"+tmp.position+ ",z-index:" +tmp['z-index']+",top:"+tmp.top +",right:" +tmp.right+",bottom:"+tmp.bottom +",left:"+tmp.left+",display:"+tmp.display;
+			$('.content').append(tmp);
+*/
+
+		} // else
+	}).fail(function(XMLHttpRequest, textStatus, errorThrown) {
+		console.log(XMLHttpRequest.status);
+		console.log(textStatus);
+		console.log(errorThrown.message);
+	});
+
+}
+
+</script>
+
+
+	<div class="content">
+
+<!-- top -->
+		<div class="work_box box">
+			<img src="/app_img/475/banner_large_1749450901.4415.jpg">
+
+
+
+
+			<div class="work_base">
+				<div class="parent" style="position:relative;">
+					<div class="child90">
+
+
+
+						<div class="work_name">マリッジシンデレラ 拾われた花嫁は一途な副社長に溺愛される</div>
+						<div class="catch_phrase">その場しのぎの結婚が、真の愛に変わりゆく——。</div>
+
+						<div class="author_name">原作／須賀千夏　作画／おいば花歩</div>
+					</div>
+					<div class="child10">
+					</div>
+
+				</div><!-- .parent -->
+		<a href="/works/free.php?story_id=34889" class="read_button">
+			<span class="bold">最初から読む</span>
+		</a>
+				<div class="more_on">
+					<div class="summary">
+						捨てられた花嫁の、拾われ先は御曹司…!?
+大企業の副社長秘書を務める、幸乃。結婚を目前に控え、幸せな花嫁になるはずだった…。しかし、結婚式当日に婚約者に裏切られ、花婿は会場に現れず、ウエディングドレスのまま捨てられてしまう…。途方に暮れてへたり込んでいたときに、助けてくれたのは副社長で…!? 
+その場しのぎの結婚が、真の愛に変わりゆく——。捨てられた花嫁の、拾われ溺愛新婚ラブストーリー！
+
+©須賀千夏・おいば花歩／コアミックス
+					</div>
+					<div class="more_title">
+						<span>閉じる</span>
+					</div>
+				</div>
+				<div class="more_off">
+					<div class="summary">
+						捨てられた花嫁の、拾われ先は御曹司…!?
+大企業の副社長秘書を務める、幸乃。結婚を目前に控え、幸せな花嫁になるはずだった…。しかし、結婚式当日に婚約者に裏切られ、花婿は会場に現れず、ウエディングドレスのまま捨てられてしまう…。途方に暮れてへたり込んでいたときに、助けてくれたのは副社長で…!? 
+その場しのぎの結婚が、真の愛に変わりゆく——。捨てられた花嫁の、拾われ溺愛新婚ラブストーリー！
+
+©須賀千夏・おいば花歩／コアミックス
+					</div>
+					<div class="more_title">
+						<span>続きを読む</span>
+					</div>
+				</div><!-- .more_off -->
+			</div><!-- .work_base -->
+		</div><!-- .work_box -->
+
+<div style="text-align: center;margin-top: 0px; margin-bottom: 10px;">
+
+<!-- /22651331677/web.mangahot.jp_work_wide_banner -->
+<div id='div-gpt-ad-1668644841235-0' style='min-width: 320px; min-height: 100px;'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1668644841235-0'); });
+  </script>
+</div>
+
+</div>
+
+		<!-- 話一覧 -->
+		<div id="stories" class="list_box1 box">
+							<a href="/works/free.php?story_id=34889" class="parent  " id="STORY34889">
+					<div class="child35">
+											<img src="/app_img/475/34889/story_banner_1739427783.7972.jpg">
+
+					</div><!-- .child35 -->
+					<div class="child65">
+						<div class="wrap">
+							<div class="episode_name ellipsis2">
+								1.第1話 迫られる選択（1）
+							</div>
+											<div class="web_status_wrapper">
+					<object class="">
+						<a href="/works/comment.php?story_id=34889">
+							<div class="web_status_comment">
+											<img src="/img/works/comment/comment-red.png" style="width: 20px;vertical-align: middle;">&nbsp;&nbsp;<span style="color:#AE6C58;">＞</span>
+
+							</div>
+						</a>
+					</object>
+					<div class="web_status_mark">
+						<div class="kind_icon">無料</div>
+					</div>
+				</div>
+						</div><!-- .wrap -->
+					</div>
+				</a>
+				<a href="/works/free.php?story_id=34890" class="parent  " id="STORY34890">
+					<div class="child35">
+											<img src="/app_img/475/34890/story_banner_1739427835.0791.jpg">
+
+					</div><!-- .child35 -->
+					<div class="child65">
+						<div class="wrap">
+							<div class="episode_name ellipsis2">
+								2.第1話 迫られる選択（2）
+							</div>
+											<div class="web_status_wrapper">
+					<object class="">
+						<a href="/works/comment.php?story_id=34890">
+							<div class="web_status_comment">
+											<img src="/img/works/comment/comment-red.png" style="width: 20px;vertical-align: middle;">&nbsp;&nbsp;<span style="color:#AE6C58;">＞</span>
+
+							</div>
+						</a>
+					</object>
+					<div class="web_status_mark">
+						<div class="kind_icon">無料</div>
+					</div>
+				</div>
+						</div><!-- .wrap -->
+					</div>
+				</a>
+				<a href="javascript: dialog('34891');" class="parent  " id="STORY34891">
+					<div class="child35">
+											<img src="/app_img/475/34891/story_banner_1739427882.8206.jpg">
+
+					</div><!-- .child35 -->
+					<div class="child65">
+						<div class="wrap">
+							<div class="episode_name ellipsis2">
+								3.第1話 迫られる選択（3）
+							</div>
+											<div class="web_status_wrapper">
+					<object class="">
+						<a href="/works/comment.php?story_id=34891">
+							<div class="web_status_comment">
+											<img src="/img/works/comment/comment-red.png" style="width: 20px;vertical-align: middle;">&nbsp;&nbsp;<span style="color:#AE6C58;">＞</span>
+
+							</div>
+						</a>
+					</object>
+					<div class="web_status_mark">
+						<div class="kind_icon">今なら無料</div>
+					</div>
+				</div>
+						</div><!-- .wrap -->
+					</div>
+				</a>
+				<a href="javascript: dialog('34892');" class="parent  " id="STORY34892">
+					<div class="child35">
+											<img src="/app_img/475/34892/story_banner_1739427886.1794.jpg">
+
+					</div><!-- .child35 -->
+					<div class="child65">
+						<div class="wrap">
+							<div class="episode_name ellipsis2">
+								4.第1話 迫られる選択（4）
+							</div>
+											<div class="web_status_wrapper">
+					<object class="">
+						<a href="/works/comment.php?story_id=34892">
+							<div class="web_status_comment">
+											<img src="/img/works/comment/comment-red.png" style="width: 20px;vertical-align: middle;">&nbsp;&nbsp;<span style="color:#AE6C58;">＞</span>
+
+							</div>
+						</a>
+					</object>
+					<div class="web_status_mark">
+						<div class="kind_icon">CM</div>
+						<div class="kind_icon">PT</div>
+					</div>
+				</div>
+
+						</div><!-- .wrap -->
+					</div>
+				</a>
+				<a href="javascript: dialog('34893');" class="parent  end" id="STORY34893">
+					<div class="child35">
+											<img src="/app_img/475/34893/story_banner_1739427889.6715.jpg">
+
+					</div><!-- .child35 -->
+					<div class="child65">
+						<div class="wrap">
+							<div class="episode_name ellipsis2">
+								5.第2話 一生をかけて（1）
+							</div>
+											<div class="web_status_wrapper">
+					<object class="">
+						<a href="/works/comment.php?story_id=34893">
+							<div class="web_status_comment">
+											<img src="/img/works/comment/comment-red.png" style="width: 20px;vertical-align: middle;">&nbsp;&nbsp;<span style="color:#AE6C58;">＞</span>
+
+							</div>
+						</a>
+					</object>
+					<div class="web_status_mark">
+						<div class="kind_icon">CM</div>
+						<div class="kind_icon">PT</div>
+					</div>
+				</div>
+
+						</div><!-- .wrap -->
+					</div>
+				</a>
+
+		</div><!-- .list_box1 -->
+		<div class="view_all">
+			全ての話を表示
+		</div>
+<div class="ad_bottom_box" style="text-align: center;margin-top:0;margin-bottom:15px;">
+	<!-- /22651331677/web.mangahot.jp_work_rectangle -->
+	<div id='div-gpt-ad-1661162442375-0' style='min-width: 250px; min-height: 250px;'>
+	  <script>
+	    googletag.cmd.push(function() { googletag.display('div-gpt-ad-1661162442375-0'); });
+	  </script>
+	</div>
+</div>
+		<div class="new_box box" style="margin-bottom: 15px; margin-top:0;">
+			<div class="title">
+				新連載も読んでみよう！
+			</div>
+				<div class="parent">
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0259" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'newer','value': '1'});">
+							<img src="/app_img/496/banner_medium_1758500231.9309.jpg">
+						</a>
+					</div><!-- .child -->
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0263" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'newer','value': '1'});">
+							<img src="/app_img/498/banner_medium_1760923771.5429.jpg">
+						</a>
+					</div><!-- .child -->
+				</div><!-- .parent -->
+				<div class="parent">
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0260" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'newer','value': '1'});">
+							<img src="/app_img/487/banner_medium_1756963664.0133.jpg">
+						</a>
+					</div><!-- .child -->
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0249" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'newer','value': '1'});">
+							<img src="/app_img/493/banner_medium_1756963785.2404.jpg">
+						</a>
+					</div><!-- .child -->
+				</div><!-- .parent -->
+			</div><!-- .new_box -->
+		<div class="ranking_box box" style="margin-bottom: 15px; margin-top:0;">
+			<div class="title">
+				人気の作品
+			</div>
+				<div class="parent">
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0251" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/484/banner_medium_1756963573.0581.jpg">
+						</a>
+					</div><!-- .child -->
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0186" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/337/banner_medium_1759291019.6092.jpg">
+						</a>
+					</div><!-- .child -->
+				</div><!-- .parent -->
+				<div class="parent">
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0208" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/397/banner_medium_1746776581.909.jpg">
+						</a>
+					</div><!-- .child -->
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0156" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/257/banner_medium_1697777124.8766.jpg">
+						</a>
+					</div><!-- .child -->
+				</div><!-- .parent -->
+				<div class="parent">
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0160" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/294/banner_medium_1678085076.2416.jpg">
+						</a>
+					</div><!-- .child -->
+					<div class="child">
+						<a href="/works/detail.php?work_code=z_R0006" onclick="gtag('event', 'click', {'event_category': 'works','event_label': 'ranking','value': '1'});">
+							<img src="/app_img/28/banner_medium_1698136235.8422.jpg">
+						</a>
+					</div><!-- .child -->
+				</div><!-- .parent -->
+				<a href="/ranking/" class="to_ranking">
+					人気作品をもっと見る
+				</a>
+			</div><!-- .ranking_box -->
+
+	</div><!-- .content -->
+
+	<!-- dialog -->
+	<div class="dialog" style="display:none;"></div>
+	<div class="reward_dialog" style="display:none;"></div>	<div id="div-gpt-ad-1662702881780-0" style="width: 100px; height: 100px;"></div>
+
+	<script>
+		googletag.cmd.push(function() {
+		  // Ensure the first call to display comes after static ad slot
+		  // divs are defined.
+		  googletag.display(staticSlot);
+		});
+	</script>
+
+<footer class="common-footer">
+	<div><a href="/"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a></div>
+	
+	<div class="link">
+		<a href="/ranking/">ランキング</a>
+		<a href="/zenon/list.php">月刊コミックゼノン</a><br>
+		<a href="/contract/">利用規約</a>
+		<a href="/contract/privacy.php">プライバシーポリシー</a><br>
+		<a href="/inquiry/">お問い合わせ</a>
+		<a href="/faq/">よくあるご質問</a>
+		<a href="/environment/">推奨環境</a><br>
+		<a href="/contract/transaction.php">特定商取引法に基づく表示</a>
+		<a href="/contract/fund_settlement.php">資金決済法に基づく表示</a><br>
+
+
+
+		<div style="height:5px;"></div>
+		<a href="https://mangahot.jp/koreyomo/" target="_blank">コレヨモ</a>
+		<a href="https://mangahot.jp/new_page.php?hash=Dfi44tZtqT" target="_blank">LINEスタンプ</a>
+		<a href="https://twitter.com/mangahot_jp" target="_blank">Twitter</a>
+		<div style="height:30px;"></div>
+		
+		<div class="copyright">
+			©Coamix Inc.<br>
+			©Imagineer Co., Ltd.
+		</div>
+	</div>
+</footer>
+</body>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9YVB992D8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X9YVB992D8');
+</script>
+
+
+</html>

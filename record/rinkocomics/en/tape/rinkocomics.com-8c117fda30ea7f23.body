@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script>
+    (function () {
+        var d = document.documentElement, ok = ['narrow', 'standard', 'wide', 'ultra'], w = 'standard';
+        try { w = localStorage.getItem('cw_read_width') || 'standard'; } catch (e) {}
+        d.setAttribute('data-read-width', ok.indexOf(w) < 0 ? 'standard' : w);
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('[data-read-width]');
+            if (!b || b === d) return;
+            var v = b.getAttribute('data-read-width');
+            d.setAttribute('data-read-width', v);
+            try { localStorage.setItem('cw_read_width', v); } catch (e2) {}
+            document.querySelectorAll('button[data-read-width]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-read-width') === v ? 'true' : 'false'); });
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            var v = d.getAttribute('data-read-width');
+            document.querySelectorAll('button[data-read-width]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-read-width') === v ? 'true' : 'false'); });
+        });
+    })();
+    </script>
+    <meta name='robots' content='max-image-preview:large' />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#202225">
+    <meta name="msapplication-TileColor" content="#202225">
+    <meta name="color-scheme" content="dark light">
+    <meta name="generator" content="ComicWorld Enhanced SEO">
+    
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//platform.twitter.com">
+    
+            <link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics.webp" sizes="32x32">
+        <link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics.webp" sizes="192x192">
+                <link rel="apple-touch-icon" sizes="180x180" href="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/images/pwa/apple-touch-icon.png">
+        
+    <meta name="apple-mobile-web-app-title" content="Rinko Comics">
+    <meta name="application-name" content="Rinko Comics">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; Feed" href="https://rinkocomics.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; Comments Feed" href="https://rinkocomics.com/comments/feed/" />
+<link rel="manifest" href="https://rinkocomics.com/?cw_pwa=manifest">
+<link rel="alternate" type="application/rss+xml" title="Rinko Comics &raquo; Comics Feed" href="https://rinkocomics.com/comic/feed/" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='cw-fonts-css' href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&#038;display=swap' media='all' />
+<link rel='stylesheet' id='cw-ui-css' href='https://rinkocomics.com/wp-content/themes/ComicWorld/dist/output.css?ver=1795784734' media='all' />
+<link rel="https://api.w.org/" href="https://rinkocomics.com/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://rinkocomics.com/xmlrpc.php?rsd" />
+
+<style>
+        @font-face {
+            font-family: 'Poppins';
+            src: url('https://rinkocomics.com/wp-content/themes/ComicWorld/fonts/Poppins-Medium.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    body {
+        font-family: 'Poppins', sans-serif;
+    }</style><style id='comicworld-ui-vars'>:root {--color-bg:#0f0f0f;--color-bg-hover:#1a1a1a;--color-bg-alt:#181818;--color-text:#f5f5f5;--color-muted:#747a85;--color-accent:#d05630;--color-accent-hover:#8d371d;--color-accent-hover-alt:#393939;--color-border:#242424;--color-info:#1565c0;--color-danger:#c62828;--color-success:#10b981;--color-secondary-text:#ffffff;--font-source:local;--font-variants:400,700;--google-font-url:;--local-font-file:Poppins-Medium.ttf;}@font-face {
+            font-family: 'Poppins';
+            src: url('https://rinkocomics.com/wp-content/themes/ComicWorld/fonts/Poppins') format('truetype');
+            font-display: swap;
+        }
+        body { font-family: 'Poppins', sans-serif; }</style><style id="cw-ea-css">.cw-ea-row{background:#2a2210!important;border-color:#6b5420!important;color:#ffd98a!important}.cw-ea-row:hover{background:#3a2e14!important}.cw-ea-time{font-variant-numeric:tabular-nums;font-weight:600;color:#f5c04a;white-space:nowrap}.cw-ea-free{background:#1f1f1f!important;border-color:transparent!important;color:#e5e5e5!important}.cw-ea-free .cw-ea-time,.cw-ea-free .cw-ea-sub{color:#6ee7a0!important}.cw-ea-free .cw-ea-bolt{display:none}.cw-ea-label{color:#ffd98a}.cw-ea-sub{color:#bfae80}.cw-ea-tag{position:absolute;top:8px;left:8px;z-index:1;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:#f5c04a;color:#1a1406;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1}.cw-ea-card{position:relative;background:linear-gradient(135deg,#3a2c0c 0%,#211a09 45%,#2b210b 100%)!important;border:1px solid #9a7426!important;box-shadow:0 0 0 1px rgba(245,192,74,.18),0 10px 34px -12px rgba(245,192,74,.45)}.cw-ea-card .chapter-item:not(.cw-ea-row){background:rgba(0,0,0,.35)!important}@media(max-width:639px){.cw-ea-card{padding:12px!important;border-radius:16px;margin:8px 0}}.cw-ea-box{border-color:#5c4818!important;background:#17140c!important}.cw-ea-gate{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.cw-ea-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:#f5c04a;color:#1a1406;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.cw-ea-big{font-size:38px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}.cw-ea-track{width:100%;height:6px;border-radius:999px;background:#2a2418;overflow:hidden}.cw-ea-track>span{display:block;height:100%;background:#f5c04a;border-radius:999px;transition:width 1s linear}.cw-ea-btn{background:#f5c04a!important;color:#1a1406!important;border-color:#f5c04a!important}.cw-ea-btn:hover{background:#ffd26a!important}.cw-ea-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;border:1px solid #5c4818;background:transparent;color:#ffd98a;font-weight:600;font-size:14px;cursor:pointer;width:100%}.cw-ea-ghost:hover{background:#2a2210}.peer:checked+.cw-ea-chip{border-color:#f5c04a!important;background:#2a2210!important;color:#ffd98a!important}.cw-ea-hours{width:56px;height:32px;border-radius:8px;border:1px solid #6b5420;background:#17140c;color:#fff;text-align:center;font-weight:600;font-size:14px}.cw-ea-ghost[aria-pressed=true]{background:#2a2210;color:#fff}.cw-nt-plain{border-color:#3a3a3a!important;color:#e5e5e5!important}.cw-nt-plain:hover{background:#1f1f1f!important}.cw-nt-row{padding:0 20px 20px}#cwEaNotifyBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:12px;border:1px solid #3a3a3a;background:transparent;color:#e5e5e5;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}#cwEaNotifyBtn:hover{background:#1f1f1f}#cwEaNotifyBtn.cw-ea-ghost{border-color:#5c4818;color:#ffd98a}#cwEaNotifyBtn.cw-ea-ghost:hover{background:#2a2210}#cwEaNotifyBtn[aria-pressed=true]{color:#6ee7a0;border-color:#1f4a33}</style><link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-192x192.webp" sizes="192x192" />
+<meta name="msapplication-TileImage" content="https://rinkocomics.com/wp-content/uploads/2025/10/cropped-RinkoComics-270x270.webp" />
+    <title>Archives: Comics | Rinko Comics</title>
+    <meta name="description" content="Browse comics and chapters on Rinko Comics." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://rinkocomics.com/comic/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Archives: Comics | Rinko Comics" />
+    <meta property="og:description" content="Browse comics and chapters on Rinko Comics." />
+    <meta property="og:url" content="https://rinkocomics.com/comic/" />
+    <meta property="og:image" content="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/default-og-image.jpg" />
+    <meta property="og:site_name" content="Rinko Comics" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Archives: Comics | Rinko Comics" />
+    <meta name="twitter:description" content="Browse comics and chapters on Rinko Comics." />
+    <meta name="twitter:image" content="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/default-og-image.jpg" />
+        </head>
+<body class="archive post-type-archive post-type-archive-comic wp-theme-ComicWorld ui-v2">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[300] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
+
+<header class="sticky top-0 z-40 border-b border-[#1f1f1f] bg-ink/95 backdrop-blur">
+    <div class="cw-page flex items-center gap-3 py-3 md:gap-6">
+        <a href="https://rinkocomics.com/" class="flex shrink-0 items-center gap-2.5">
+                            <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" width="34" height="34" class="size-[30px] object-contain md:size-[34px]">
+                        <span class="text-[19px] font-bold tracking-tight md:text-[21px]">Rinko</span>
+        </a>
+
+        <nav class="v2-nav hidden md:block" aria-label="Main">
+            <ul id="menu-header-menu" class="menu"><li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="/">Home</a></li>
+<li id="menu-item-12" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-12"><a href="/comic" aria-current="page">Comics</a></li>
+<li id="menu-item-9049" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9049"><a href="/novel">Novels</a></li>
+<li id="menu-item-1719" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1719"><a href="/shop">Shop</a></li>
+</ul>        </nav>
+
+        <div class="ml-auto flex items-center gap-2">
+            <button type="button" class="search-button flex h-11 items-center gap-2 rounded-xl border border-line bg-card-2 px-3 text-subtle md:w-64 lg:w-80" aria-label="Search">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>                <span class="hidden flex-1 text-left text-sm md:inline">Search comics and novels</span>
+                <kbd class="hidden lg:inline">Ctrl K</kbd>
+            </button>
+
+                            <a href="#" class="login-button hidden h-11 items-center rounded-xl px-4 text-sm font-semibold text-soft hover:bg-card-2 sm:flex">Log in</a>
+                <a href="#" class="signup-button btn-primary h-11 rounded-xl px-4 text-sm">Sign up</a>
+                    </div>
+    </div>
+</header>
+
+<dialog id="cwSearch" data-ajax="https://rinkocomics.com/wp-admin/admin-ajax.php" data-browse="https://rinkocomics.com/comic/"
+        aria-label="Search"
+        class="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-text backdrop:bg-black/70 md:mx-auto md:mt-[10vh] md:h-fit md:max-h-[76vh] md:w-[640px] md:rounded-panel md:border md:border-line-2 md:bg-[#141414]">
+    <div class="flex h-full flex-col md:max-h-[76vh]">
+        <form role="search" action="https://rinkocomics.com/comic/" method="get" class="flex items-center gap-2 border-b border-line px-4 py-3 md:px-5">
+            <label class="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border border-line-2 bg-card-2 px-3.5 focus-within:border-brand md:border-0 md:bg-transparent md:px-0">
+                <span class="text-subtle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <span class="sr-only">Search comics and novels</span>
+                <input type="search" name="q" id="cwSearchInput" autocomplete="off" enterkeyhint="search" placeholder="Search comics and novels"
+                       class="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-text outline-none placeholder:text-subtle">
+            </label>
+            <button type="button" data-close class="h-11 shrink-0 rounded-xl px-2.5 text-sm font-semibold text-brand-text md:hidden">Cancel</button>
+            <kbd class="hidden shrink-0 rounded-md border border-line-2 px-1.5 py-0.5 font-sans text-[11px] text-subtle md:block">Esc</kbd>
+        </form>
+
+        <div id="cwSearchBody" class="flex-1 overflow-y-auto px-2 py-3 md:px-3" aria-live="polite">
+            <div data-view="start" class="flex flex-col gap-5 px-2 py-1">
+                <div data-recent-box hidden class="flex flex-col gap-2.5">
+                    <div class="flex items-center">
+                        <h2 class="m-0 flex-1 text-xs font-semibold tracking-[0.6px] text-muted uppercase">Recent searches</h2>
+                        <button type="button" data-clear-recent class="text-xs font-semibold text-subtle hover:text-text">Clear</button>
+                    </div>
+                    <div data-recent class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                    <h2 class="m-0 text-xs font-semibold tracking-[0.6px] text-muted uppercase">Browse</h2>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://rinkocomics.com/comic/" class="flex h-14 items-center gap-3 rounded-card border border-line bg-card-2 px-4 text-sm font-semibold hover:border-line-2"><span class="text-brand-text"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>All comics</a>
+                        <a href="https://rinkocomics.com/novel/" class="flex h-14 items-center gap-3 rounded-card border border-line bg-card-2 px-4 text-sm font-semibold hover:border-line-2"><span class="text-brand-text"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>All novels</a>
+                    </div>
+                </div>
+            </div>
+            <div data-view="results" hidden class="flex flex-col gap-4"></div>
+            <p data-view="loading" hidden class="m-0 px-2 py-8 text-center text-sm text-muted">Searching…</p>
+            <div data-view="empty" hidden class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+                <span class="text-subtle"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                <p class="m-0 text-[15px] font-semibold" data-empty-title></p>
+                <p class="m-0 text-sm text-muted">Check the spelling, or try the English or Korean title.</p>
+            </div>
+        </div>
+    </div>
+</dialog>
+<dialog id="cwAuth" aria-labelledby="cwAuthTitle"
+        class="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-text backdrop:bg-black/75 sm:m-auto sm:h-fit sm:max-h-[92vh] sm:w-[440px] sm:rounded-[24px] sm:border sm:border-line-2 sm:bg-card">
+    <div class="flex h-full flex-col overflow-y-auto">
+        <div class="flex items-center justify-between px-5 pt-5 sm:px-7 sm:pt-6">
+            <span class="flex items-center gap-2 text-lg font-bold">
+                <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" class="size-7 rounded-lg object-contain">                Rinko Comics            </span>
+            <button type="button" data-auth-close class="flex size-10 items-center justify-center rounded-xl text-muted hover:bg-card-2 hover:text-text" aria-label="Close">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="flex flex-1 flex-col px-5 pt-5 pb-7 sm:px-7">
+            <form data-view="login" class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 id="cwAuthTitle" class="m-0 text-[24px] font-bold tracking-tight">Welcome back</h2>
+                    <p class="m-0 text-sm text-muted" data-auth-reason>Log in to continue reading.</p>
+                </div>
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-[13px] font-semibold text-soft">Email or username</span>
+                    <input name="login" required autocomplete="username" autocapitalize="none" spellcheck="false" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                    <span class="flex items-center justify-between text-[13px] font-semibold text-soft">Password                        <button type="button" data-goto="forgot" class="text-[13px] font-semibold text-brand-text">Forgot password?</button>
+                    </span>
+                    <span class="relative">
+                        <input type="password" name="password" required autocomplete="current-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand pr-12">
+                        <button type="button" data-peek class="absolute top-0 right-0 flex size-12 items-center justify-center text-subtle hover:text-text" aria-label="Show password"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-2.5 text-sm text-soft">
+                    <input type="checkbox" name="remember" checked class="size-[18px] accent-brand">Keep me logged in                </label>
+                <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Log in</button>
+                                    <p class="m-0 text-center text-sm text-muted">New to Rinko? <button type="button" data-goto="signup" class="font-semibold text-brand-text">Create an account</button></p>
+                            </form>
+
+            <form data-view="signup" hidden class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 class="m-0 text-[24px] font-bold tracking-tight">Create your account</h2>
+                    <p class="m-0 text-sm text-muted">Follow series, get alerts for new chapters and comment.</p>
+                </div>
+                                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Username</span>
+                        <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]{3,30}" autocomplete="username" autocapitalize="none" spellcheck="false" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                        <span class="text-xs text-subtle">3–30 characters: letters, numbers, dot, dash or underscore. Others see your display name, which you can change later.</span>
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Email</span>
+                        <input type="email" name="email" required autocomplete="email" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Password</span>
+                        <span class="relative">
+                            <input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand pr-12">
+                            <button type="button" data-peek class="absolute top-0 right-0 flex size-12 items-center justify-center text-subtle hover:text-text" aria-label="Show password"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="flex h-1.5 flex-1 gap-1" aria-hidden="true"><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span><span data-bar class="flex-1 rounded-full bg-[#2a2a2a] transition-colors"></span></span>
+                            <span data-strength class="w-[110px] text-right text-xs text-subtle">12+ characters</span>
+                        </span>
+                    </label>
+                    <label class="flex flex-col gap-1.5">
+                        <span class="text-[13px] font-semibold text-soft">Repeat password</span>
+                        <input type="password" name="password_confirm" required autocomplete="new-password" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                    </label>
+                    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                    <label class="flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-soft">
+                        <input type="checkbox" name="accept_terms" class="mt-0.5 size-[18px] shrink-0 accent-brand">
+                        <span>I agree to the <a href="https://rinkocomics.com/terms-of-service/" target="_blank" rel="noopener" class="font-semibold text-brand-text underline underline-offset-2">Terms of Service</a> and <a href="https://rinkocomics.com/privacy-policy/" target="_blank" rel="noopener" class="font-semibold text-brand-text underline underline-offset-2">Privacy Policy</a>.</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-soft">
+                        <input type="checkbox" name="send_notifications" checked class="mt-0.5 size-[18px] shrink-0 accent-brand">
+                        <span>Alert me about new chapters and replies (change anytime in your profile)</span>
+                    </label>
+                    <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                    <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Create account</button>
+                                <p class="m-0 text-center text-sm text-muted">Already have an account? <button type="button" data-goto="login" class="font-semibold text-brand-text">Log in</button></p>
+            </form>
+
+            <form data-view="forgot" hidden class="flex flex-col gap-4" novalidate>
+                <div class="flex flex-col gap-1">
+                    <h2 class="m-0 text-[24px] font-bold tracking-tight">Reset your password</h2>
+                    <p class="m-0 text-sm text-muted">Enter your email or username and we will email you a link to choose a new password.</p>
+                </div>
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-[13px] font-semibold text-soft">Email or username</span>
+                    <input name="login_or_email" required autocomplete="email" autocapitalize="none" class="h-12 w-full rounded-[14px] border border-line-2 bg-card-2 px-3.5 text-[15px] text-text outline-none placeholder:text-subtle focus:border-brand">
+                </label>
+                <p data-error role="alert" hidden class="m-0 rounded-xl border border-[#4a1f1f] bg-[#ef4444]/10 px-3.5 py-2.5 text-[13.5px] text-[#fca5a5]"></p>
+                <p data-done role="status" hidden class="m-0 rounded-xl border border-[#1f4a2e] bg-[#4ade80]/10 px-3.5 py-2.5 text-[13.5px] text-[#86efac]"></p>
+                <button class="btn-primary h-12 text-[15px] disabled:opacity-60">Send reset link</button>
+                <p class="m-0 text-center text-sm text-muted"><button type="button" data-goto="login" class="font-semibold text-brand-text">Back to log in</button></p>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+<main id="main" class="pb-24 md:pb-0">
+<div class="cw-page pt-5 pb-10 md:pt-8">
+<form method="get" action="https://rinkocomics.com/comic/" id="cwBrowse" class="flex flex-wrap items-start gap-6 lg:gap-8">
+
+    <aside class="flex w-full min-w-0 flex-col gap-4 lg:sticky lg:top-24 lg:w-[260px] lg:shrink-0 lg:gap-6">
+        <div class="flex items-center gap-3">
+            <h1 class="m-0 flex-1 text-[26px] leading-tight font-bold tracking-tight lg:text-[30px]">Comics</h1>
+            <div class="flex rounded-xl border border-line bg-card-2 p-[3px]" role="group" aria-label="Comics or novels">
+                                    <a href="https://rinkocomics.com/comic/" class="flex h-8 items-center rounded-lg px-3 text-[13px] font-semibold bg-[#2e2e2e] text-text" aria-current="page">Comics</a>
+                                    <a href="https://rinkocomics.com/novel/" class="flex h-8 items-center rounded-lg px-3 text-[13px] font-semibold text-muted hover:text-text">Novels</a>
+                            </div>
+        </div>
+
+        <label class="flex h-12 items-center gap-2.5 rounded-[14px] border border-line-2 bg-card-2 px-3.5 focus-within:border-brand">
+            <span class="text-subtle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <span class="sr-only">Search by title</span>
+            <input type="search" name="q" value="" placeholder="Search comics"
+                   class="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-text outline-none placeholder:text-subtle">
+        </label>
+
+        <div class="flex gap-2.5 lg:flex-col lg:gap-5">
+            <label class="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span class="text-xs font-semibold text-muted">Sort by</span>
+                <select name="sort" data-auto class="h-11 rounded-xl border border-line-2 bg-card-2 px-3 text-sm text-text">
+                    <option value="az"  selected='selected'>A–Z</option><option value="updated" >Latest update</option><option value="views" >Most viewed</option><option value="new" >Newest series</option>                </select>
+            </label>
+            <label class="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span class="text-xs font-semibold text-muted">Status</span>
+                <select name="status" data-auto class="h-11 rounded-xl border border-line-2 bg-card-2 px-3 text-sm text-text">
+                    <option value=""  selected='selected'>Any</option><option value="ongoing" >Ongoing</option><option value="completed" >Completed</option><option value="season_end" >Season end</option><option value="dropped" >Dropped</option>                </select>
+            </label>
+        </div>
+
+                    <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+                <legend class="mb-2 p-0 text-xs font-semibold text-muted">Genres</legend>
+                <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="academy" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Academy</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="action" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Action</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="adventure" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Adventure</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="comedy" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Comedy</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="drama" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Drama</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="family" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Family</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="fantasy" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Fantasy</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="historical" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Historical</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="horror" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Horror</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="isekai" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Isekai</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="josei" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Josei</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="magic" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Magic</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="mystery" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Mystery</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="parenthood" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Parenthood</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="reincarnation" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Reincarnation</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="revenge" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Revenge</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="romance" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Romance</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="school-life" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">School Life</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="shoujo" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Shoujo</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="slice-of-life" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Slice of Life</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="sports" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Sports</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="supernatural" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Supernatural</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="survival-game" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Survival Game</span>
+                        </label>
+                                            <label class="relative shrink-0 cursor-pointer">
+                            <input type="checkbox" name="genres[]" value="tragedy" data-auto class="peer sr-only" >
+                            <span class="flex h-9 items-center rounded-full border border-[#2a2a2a] bg-card-2 px-3.5 text-[13px] font-medium whitespace-nowrap text-soft peer-checked:border-text peer-checked:bg-text peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-brand hover:border-line-2">Tragedy</span>
+                        </label>
+                                    </div>
+            </fieldset>
+        
+        <div class="flex items-center gap-3">
+            <button type="submit" class="btn-primary h-10 px-5 text-[13.5px] [.js_&]:hidden">Apply</button>
+                    </div>
+    </aside>
+
+    <section class="flex min-w-0 flex-1 basis-[600px] flex-col gap-4" aria-labelledby="cw-results">
+        <h2 id="cw-results" class="m-0 text-sm font-medium text-muted">
+            <span class="font-semibold text-text">438 series</span>
+                         · a–z        </h2>
+        
+                    <ul class="m-0 grid list-none grid-cols-3 gap-x-3 gap-y-5 p-0 sm:grid-cols-4 md:grid-cols-5 md:gap-x-4 xl:grid-cols-6">
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/28-youth/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="480" height="623" src="https://rinkocomics.com/wp-content/uploads/2026/08/c8db6658-f188-4096-b05b-5def7d27959d.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/08/c8db6658-f188-4096-b05b-5def7d27959d.webp 480w, https://rinkocomics.com/wp-content/uploads/2026/08/c8db6658-f188-4096-b05b-5def7d27959d-231x300.webp 231w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 12</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">28, Youth!</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-beast-swallowed-by-a-flower/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="768" height="1153" src="https://rinkocomics.com/wp-content/uploads/2025/11/qwerrty-768x1153.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/11/qwerrty-768x1153.webp 768w, https://rinkocomics.com/wp-content/uploads/2025/11/qwerrty-200x300.webp 200w, https://rinkocomics.com/wp-content/uploads/2025/11/qwerrty-682x1024.webp 682w, https://rinkocomics.com/wp-content/uploads/2025/11/qwerrty.webp 878w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 170</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Beast Swallowed by a Flower</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Completed</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-child-who-looks-like-me/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="480" height="769" src="https://rinkocomics.com/wp-content/uploads/2025/12/A-Child-Who-Looks-Like-Me.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/12/A-Child-Who-Looks-Like-Me.webp 480w, https://rinkocomics.com/wp-content/uploads/2025/12/A-Child-Who-Looks-Like-Me-187x300.webp 187w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 61</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Child Who Looks Like Me</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-fragrant-contractual-relationship/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="768" height="1112" src="https://rinkocomics.com/wp-content/uploads/2026/02/poster-768x1112.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/02/poster-768x1112.webp 768w, https://rinkocomics.com/wp-content/uploads/2026/02/poster-207x300.webp 207w, https://rinkocomics.com/wp-content/uploads/2026/02/poster-707x1024.webp 707w, https://rinkocomics.com/wp-content/uploads/2026/02/poster.webp 910w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 47</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Fragrant Contractual Relationship</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-girl-clumsy-with-her-words/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="480" height="623" src="https://rinkocomics.com/wp-content/uploads/2026/10/61d0b6aa-0e09-4d9e-a901-87ba186428ef.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/10/61d0b6aa-0e09-4d9e-a901-87ba186428ef.webp 480w, https://rinkocomics.com/wp-content/uploads/2026/10/61d0b6aa-0e09-4d9e-a901-87ba186428ef-231x300.webp 231w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 15</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Girl Clumsy With Her Words</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-king-is-born-on-the-road/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="448" height="640" src="https://rinkocomics.com/wp-content/uploads/2026/11/c5999ddc-5258-43c7-8661-43d7855e47bf.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/11/c5999ddc-5258-43c7-8661-43d7855e47bf.webp 448w, https://rinkocomics.com/wp-content/uploads/2026/11/c5999ddc-5258-43c7-8661-43d7855e47bf-210x300.webp 210w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 22</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A King is Born on the Road</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-life-for-a-lie/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="720" height="1030" src="https://rinkocomics.com/wp-content/uploads/2026/09/a4447424-e9a4-4631-8aa0-d93762d5b8f1.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/09/a4447424-e9a4-4631-8aa0-d93762d5b8f1.webp 720w, https://rinkocomics.com/wp-content/uploads/2026/09/a4447424-e9a4-4631-8aa0-d93762d5b8f1-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2026/09/a4447424-e9a4-4631-8aa0-d93762d5b8f1-716x1024.webp 716w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 50</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Life for a Lie</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-marriage-alliance-for-revenge/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="650" height="758" src="https://rinkocomics.com/wp-content/uploads/2026/02/1000001259.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/02/1000001259.webp 650w, https://rinkocomics.com/wp-content/uploads/2026/02/1000001259-257x300.webp 257w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 105</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Marriage Alliance for Revenge</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-punk-devoted-to-pure-love/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="376" height="553" src="https://rinkocomics.com/wp-content/uploads/2026/02/image-1.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/02/image-1.webp 376w, https://rinkocomics.com/wp-content/uploads/2026/02/image-1-204x300.webp 204w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 46</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Punk, Devoted to Pure Love</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-secretly-capable-child-is-seeking-for-her-dad/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="379" height="552" src="https://rinkocomics.com/wp-content/uploads/2026/02/20260214_140705.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/02/20260214_140705.webp 379w, https://rinkocomics.com/wp-content/uploads/2026/02/20260214_140705-206x300.webp 206w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 55</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Secretly Capable Child Is Seeking For Her Dad</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-very-personal-space/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="480" height="623" src="https://rinkocomics.com/wp-content/uploads/2026/08/9e379721-da10-4c3e-885d-03401460287d.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/08/9e379721-da10-4c3e-885d-03401460287d.webp 480w, https://rinkocomics.com/wp-content/uploads/2026/08/9e379721-da10-4c3e-885d-03401460287d-231x300.webp 231w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 21</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Very Personal Space</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-vile-marriage/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="322" height="496" src="https://rinkocomics.com/wp-content/uploads/2026/02/e1d57948-0d3b-4afa-80b6-e3b55e5cd8e3.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/02/e1d57948-0d3b-4afa-80b6-e3b55e5cd8e3.webp 322w, https://rinkocomics.com/wp-content/uploads/2026/02/e1d57948-0d3b-4afa-80b6-e3b55e5cd8e3-195x300.webp 195w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 77</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Vile Marriage</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-villains-pure-love/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="768" height="1097" src="https://rinkocomics.com/wp-content/uploads/2025/12/1000000984-1-768x1097.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/12/1000000984-1-768x1097.webp 768w, https://rinkocomics.com/wp-content/uploads/2025/12/1000000984-1-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2025/12/1000000984-1-717x1024.webp 717w, https://rinkocomics.com/wp-content/uploads/2025/12/1000000984-1.webp 896w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 53</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Villain’s Pure Love</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/a-wicked-husband/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="350" height="508" src="https://rinkocomics.com/wp-content/uploads/2026/07/480a3d3d-9e13-4c30-a0c0-be7b4413ff0d.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/07/480a3d3d-9e13-4c30-a0c0-be7b4413ff0d.webp 350w, https://rinkocomics.com/wp-content/uploads/2026/07/480a3d3d-9e13-4c30-a0c0-be7b4413ff0d-207x300.webp 207w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 57</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Wicked Husband</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/violets-one-line/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="351" height="496" src="https://rinkocomics.com/wp-content/uploads/2026/04/aa4d2ec1-cab1-485f-a0f8-26f2e5d0ab16.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/04/aa4d2ec1-cab1-485f-a0f8-26f2e5d0ab16.webp 351w, https://rinkocomics.com/wp-content/uploads/2026/04/aa4d2ec1-cab1-485f-a0f8-26f2e5d0ab16-212x300.webp 212w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 42</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">A Word From Violet</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/about-things-that-havent-occurred-yet/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="447" height="640" src="https://rinkocomics.com/wp-content/uploads/2026/09/57fa64bb-f268-443f-a602-712599d17140.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/09/57fa64bb-f268-443f-a602-712599d17140.webp 447w, https://rinkocomics.com/wp-content/uploads/2026/09/57fa64bb-f268-443f-a602-712599d17140-210x300.webp 210w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 29</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">About Things That Haven’t Occurred Yet</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/adjusting-the-intensity-level-of-the-gangster-male-lead/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="720" height="1030" src="https://rinkocomics.com/wp-content/uploads/2025/12/5492a940-99fc-417f-a5c6-c2aea94f96c0.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/12/5492a940-99fc-417f-a5c6-c2aea94f96c0.webp 720w, https://rinkocomics.com/wp-content/uploads/2025/12/5492a940-99fc-417f-a5c6-c2aea94f96c0-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2025/12/5492a940-99fc-417f-a5c6-c2aea94f96c0-716x1024.webp 716w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 56</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">Adjusting the Intensity Level of the Gangster Male Lead</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/after-reincarnation-my-nemesis-loves-me-too-much-and-its-a-problem/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="552" height="780" src="https://rinkocomics.com/wp-content/uploads/2025/12/cover_x2_14-1.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/12/cover_x2_14-1.webp 552w, https://rinkocomics.com/wp-content/uploads/2025/12/cover_x2_14-1-212x300.webp 212w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 31</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">After Reincarnation, My Nemesis Loves Me Too Much, and It&#8217;s a Problem</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/after-resignation-i-refuse-the-obsession-from-the-male-leads/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="720" height="1030" src="https://rinkocomics.com/wp-content/uploads/2026/07/4a1b9d9e-0c25-4809-9b1d-17c688e3e275.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/07/4a1b9d9e-0c25-4809-9b1d-17c688e3e275.webp 720w, https://rinkocomics.com/wp-content/uploads/2026/07/4a1b9d9e-0c25-4809-9b1d-17c688e3e275-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2026/07/4a1b9d9e-0c25-4809-9b1d-17c688e3e275-716x1024.webp 716w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 34</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">After Resignation, I Refuse the Obsession from the Male Leads</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/after-ten-years-my-slave-returned-to-me/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="351" height="496" src="https://rinkocomics.com/wp-content/uploads/2026/04/c216c1cf-d220-4d06-93dc-1e8d79c186d7.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/04/c216c1cf-d220-4d06-93dc-1e8d79c186d7.webp 351w, https://rinkocomics.com/wp-content/uploads/2026/04/c216c1cf-d220-4d06-93dc-1e8d79c186d7-212x300.webp 212w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 19</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">After Ten Years, My Slave Returned to Me</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/after-the-possessor-left/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="720" height="1030" src="https://rinkocomics.com/wp-content/uploads/2026/07/d536e99c-7267-4632-a4d8-354a121bd55b.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/07/d536e99c-7267-4632-a4d8-354a121bd55b.webp 720w, https://rinkocomics.com/wp-content/uploads/2026/07/d536e99c-7267-4632-a4d8-354a121bd55b-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2026/07/d536e99c-7267-4632-a4d8-354a121bd55b-716x1024.webp 716w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 28</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">After The Possessor Left</span>
+                                                            <span class="-mt-1 text-[11.5px] text-subtle">Dropped</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/aiming-for-the-alimony/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="480" height="623" src="https://rinkocomics.com/wp-content/uploads/2025/12/53d7fcf5-3a62-4ef0-8e5d-ae2f920e3072.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2025/12/53d7fcf5-3a62-4ef0-8e5d-ae2f920e3072.webp 480w, https://rinkocomics.com/wp-content/uploads/2025/12/53d7fcf5-3a62-4ef0-8e5d-ae2f920e3072-231x300.webp 231w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 83</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">Aiming for the Alimony</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/all-i-want-is-my-dream-home/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="768" height="1098" src="https://rinkocomics.com/wp-content/uploads/2026/01/6cffb45e-efb0-4413-945b-9a42236c1748-768x1098.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/01/6cffb45e-efb0-4413-945b-9a42236c1748-768x1098.webp 768w, https://rinkocomics.com/wp-content/uploads/2026/01/6cffb45e-efb0-4413-945b-9a42236c1748-210x300.webp 210w, https://rinkocomics.com/wp-content/uploads/2026/01/6cffb45e-efb0-4413-945b-9a42236c1748-716x1024.webp 716w, https://rinkocomics.com/wp-content/uploads/2026/01/6cffb45e-efb0-4413-945b-9a42236c1748.webp 895w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 77</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">All I Want is My Dream Home</span>
+                                                    </a>
+                    </li>
+                                    <li class="min-w-0">
+                        <a href="https://rinkocomics.com/comic/an-extra-stole-the-male-leads/" class="group flex flex-col gap-2">
+                            <span class="relative block aspect-[3/4] overflow-hidden rounded-xl bg-card-3">
+                                <img width="386" height="553" src="https://rinkocomics.com/wp-content/uploads/2026/05/0e30fd20-52f1-4836-a2f1-035574e8c96e.webp" class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.04] wp-post-image" alt="" loading="lazy" sizes="auto, (min-width: 1280px) 170px, (min-width: 768px) 20vw, 33vw" decoding="async" srcset="https://rinkocomics.com/wp-content/uploads/2026/05/0e30fd20-52f1-4836-a2f1-035574e8c96e.webp 386w, https://rinkocomics.com/wp-content/uploads/2026/05/0e30fd20-52f1-4836-a2f1-035574e8c96e-209x300.webp 209w" />                                                                    <span class="absolute bottom-1.5 left-1.5 rounded-md bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">Ch. 101</span>
+                                                                                            </span>
+                            <span class="line-clamp-2 text-[13px] leading-snug font-semibold group-hover:text-brand-text md:text-sm">An Extra Stole the Male Leads</span>
+                                                    </a>
+                    </li>
+                            </ul>
+
+                            <nav class="flex flex-wrap items-center justify-center gap-1.5 pt-4" aria-label="Pages">
+                    <span aria-current="page" class="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold bg-brand-btn text-white page-numbers current">1</span><a class="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold border border-line-2 bg-card-2 text-soft hover:border-[#3a3a3a] hover:text-text page-numbers" href="https://rinkocomics.com/comic/page/2/">2</a><span class="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold text-subtle page-numbers dots">&hellip;</span><a class="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold border border-line-2 bg-card-2 text-soft hover:border-[#3a3a3a] hover:text-text page-numbers" href="https://rinkocomics.com/comic/page/19/">19</a><a class="flex h-10 min-w-10 items-center justify-center rounded-xl px-3 text-sm font-semibold border border-line-2 bg-card-2 text-soft hover:border-[#3a3a3a] hover:text-text next page-numbers" href="https://rinkocomics.com/comic/page/2/">›</a>                </nav>
+                        </section>
+</form>
+</div>
+<script>
+(function () {
+    document.documentElement.classList.add('js');
+    var form = document.getElementById('cwBrowse');
+    if (!form) return;
+    form.addEventListener('change', function (e) { if (e.target.hasAttribute('data-auto')) form.requestSubmit(); });
+    form.addEventListener('submit', function () {
+        form.querySelectorAll('input[name="q"], select').forEach(function (el) {
+            if (!el.value || (el.name === 'sort' && el.value === 'az')) el.disabled = true;
+        });
+    });
+})();
+</script>
+</main>
+
+<footer class="mt-12 border-t border-[#1f1f1f]">
+    <div class="cw-page flex flex-wrap items-center gap-x-6 gap-y-4 py-7 text-[13px] text-muted">
+        <span class="flex flex-1 items-center gap-2 font-semibold text-text">
+            <img src="https://rinkocomics.com/wp-content/uploads/2025/10/RinkoComics1024.webp" alt="" width="24" height="24" class="size-6 object-contain">            Rinko Comics        </span>
+                    <nav class="v2-footer-menu" aria-label="Footer">
+                <ul class="v2-footer-list"><li id="menu-item-7" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7"><a href="/">Home</a></li>
+<li id="menu-item-11" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-11"><a href="/comic" aria-current="page">Comics</a></li>
+<li id="menu-item-43356" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43356"><a href="https://rinkocomics.com/terms-of-service/">Terms of Service</a></li>
+</ul>            </nav>
+                <span class="w-full text-subtle">© 2026 Rinko Comics</span>
+    </div>
+</footer>
+
+<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-ink-2/95 px-1.5 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] backdrop-blur md:hidden" aria-label="Main">
+            <a href="https://rinkocomics.com/" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>                            </span>
+            Home        </a>
+            <a href="https://rinkocomics.com/comic/" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-brand-text" aria-current="page">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>                            </span>
+            Browse        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>                            </span>
+            Library        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>                            </span>
+            Alerts        </a>
+            <a href="#" class="flex h-[52px] flex-col items-center justify-center gap-[3px] text-[11px] font-medium text-muted login-button">
+            <span class="relative flex">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>                            </span>
+            Profile        </a>
+    </nav>
+
+<script>
+document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.cw-open-alerts');
+    if (!a) return;
+    e.preventDefault();
+    var bell = document.querySelector('.notification-button');
+    if (bell) bell.click();
+});
+(function () {
+    var badge = document.getElementById('notificationBadge'), dot = document.querySelector('.cw-alerts-dot');
+    if (!badge || !dot) return;
+    var sync = function () { dot.classList.toggle('hidden', badge.style.display === 'none' || badge.textContent.trim() === '0'); };
+    new MutationObserver(sync).observe(badge, { attributes: true, childList: true, characterData: true, subtree: true });
+    sync();
+})();
+</script>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ComicWorld/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="jquery-core-js" src="https://rinkocomics.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="comicworld-chapter-modal-js-extra">
+var comicworldAjax = {"ajaxurl":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"438439ef56","user_coins":"0","is_logged_in":""};
+//# sourceURL=comicworld-chapter-modal-js-extra
+</script>
+<script id="comicworld-chapter-modal-js" src="https://rinkocomics.com/wp-content/plugins/ComicWorld-Coins/includes/js/chapter-modal.js?ver=1796404266"></script>
+<script id="comicworld-main-js-extra">
+var comicWorld = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","i18n":{"loading":"Loading...","error":"Something went wrong.","fill_required":"Please fill all required fields.","invalid_email":"Please enter a valid email address.","password_mismatch":"Passwords do not match.","accept_terms":"Please accept the Terms of Service.","weak":"Weak","medium":"Medium","strong":"Strong","match":"\u2713 Passwords match","no_match":"\u2717 Passwords do not match"}};
+var comicworld_comments = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"933edb158f","confirm_delete":"Are you sure you want to delete this comment?","comment_deleted":"Comment deleted successfully!","comment_delete_failed":"Failed to delete comment.","comment_delete_error":"Something went wrong. Please try again.","posting_text":"Posting...","submit_text":"Post Comment","comment_success":"Comment posted successfully!","comment_failed":"Failed to post comment.","comment_error":"Something went wrong. Please try again.","is_logged_in":"","login_message":"You must be logged in to comment."};
+//# sourceURL=comicworld-main-js-extra
+</script>
+<script defer id="comicworld-main-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/main.js?ver=7.1.5"></script>
+<script id="comicworld-loadmore-js-extra">
+var comicworld_ajax = {"ajax_url":"https://rinkocomics.com/wp-admin/admin-ajax.php","nonce":"f709a6756b"};
+//# sourceURL=comicworld-loadmore-js-extra
+</script>
+<script defer id="comicworld-loadmore-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/loadmore.js?ver=1796368564"></script>
+<script id="theme-auth-globals-js-before">
+window.ThemeAuth = {"ajax_url":"https:\/\/rinkocomics.com\/wp-admin\/admin-ajax.php","nonce":"75779c85c3","isLoggedIn":false,"actions":{"login":"theme_auth_login","register":"theme_auth_register","forgot":"theme_auth_forgot","logout":"theme_auth_logout"}};
+//# sourceURL=theme-auth-globals-js-before
+</script>
+<script id="cw-auth-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/auth-v2.js?ver=1796368564"></script>
+<script id="cw-search-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/search-v2.js?ver=1796368564"></script>
+<script id="cw-toast-js" src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/js/toast-v2.js?ver=1796368564"></script>
+<script id="cw-ea-js">
+(function () {
+    function f(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    var gone = false;
+    function tick() {
+        var els = document.querySelectorAll('[data-ea-end]'), now = Date.now() / 1000;
+        if (!els.length) return;
+        els.forEach(function (e) {
+            var end = +e.getAttribute('data-ea-end'), left = Math.ceil(end - now), kind = e.getAttribute('data-ea');
+            if (left > 0) {
+                if (kind === 'time') e.textContent = f(left);
+                else if (kind === 'bar') { var st = +e.getAttribute('data-ea-start'); if (st && end > st) e.style.width = Math.min(100, Math.max(0, (now - st) / (end - st) * 100)) + '%'; }
+                return;
+            }
+            e.removeAttribute('data-ea-end');
+            if (kind === 'time') e.textContent = e.getAttribute('data-ea-done') || 'Free now';
+            else if (kind === 'bar') e.style.width = '100%';
+            else if (kind === 'tag') { var c = e.closest('.cw-ea-card'); if (c) c.classList.remove('cw-ea-card'); e.remove(); }
+            else if (kind === 'row') {
+                e.classList.remove('cw-ea-row', 'is-locked'); e.classList.add('cw-ea-free');
+                var u = e.getAttribute('data-ea-url'); if (u) e.setAttribute('href', u);
+            } else if (kind === 'gate' && !gone) {
+                gone = true;
+                setTimeout(function () { var u = new URL(location.href); u.searchParams.set('free', String(end)); location.replace(u.toString()); }, 2000 + Math.random() * 4000);
+            }
+        });
+    }
+    tick(); setInterval(tick, 1000);
+    document.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-ea-notify]'); if (!b) return;
+        ev.preventDefault(); b.disabled = true;
+        var g = window.cwEa || {}, d = new FormData(); d.append('action', 'cw_ea_notify'); d.append('nonce', b.getAttribute('data-nonce') || g.n || ''); d.append('chapter_id', b.getAttribute('data-ea-notify'));
+        if (b.getAttribute('data-ea-set')) d.append('set', b.getAttribute('data-ea-set'));
+        fetch(b.getAttribute('data-ajax') || g.a, { method: 'POST', body: d, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
+            b.disabled = false; if (!r || !r.success) return;
+            b.setAttribute('aria-pressed', r.data.on ? 'true' : 'false');
+            var cid = +b.getAttribute('data-ea-notify'), w = (window.cwEa = window.cwEa || {}).w = (window.cwEa.w || []).filter(function (x) { return x !== cid; }); if (r.data.on) w.push(cid);
+            b.querySelector('[data-label]').textContent = r.data.on ? 'We’ll notify you when it’s free' : 'Notify me when it’s free';
+        }).catch(function () { b.disabled = false; });
+    });
+})();
+</script>
+    <div id="cwInstall" class="cw-install" hidden>
+    <img src="https://rinkocomics.com/wp-content/themes/ComicWorld/assets/images/pwa/icon-192.png" alt="" width="44" height="44">
+    <div class="cw-install__text">
+        <strong>Get the Rinko Comics app</strong>
+        <span id="cwInstallHint">Read faster, full screen, right from your home screen.</span>
+    </div>
+    <button type="button" id="cwInstallBtn" class="cw-install__btn">Install</button>
+    <button type="button" id="cwInstallClose" class="cw-install__close" aria-label="Close">×</button>
+</div>
+<style>
+.cw-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;max-width:520px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#181818,#1f1f1f);color:#e5e5e5;
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.55);font-size:.88rem;line-height:1.35;
+  animation:cwInstallIn .35s ease-out}
+.cw-install[hidden]{display:none}
+.cw-install img{border-radius:11px;flex:none}
+.cw-install__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cw-install__text strong{color:#fff;font-size:.95rem}
+.cw-install__text span{color:#a3a3a3}
+.cw-install__btn{flex:none;border:0;border-radius:999px;padding:9px 18px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#d05630,#ff8a65)}
+.cw-install__close{flex:none;background:none;border:0;color:#8a8a8a;font-size:1.5rem;line-height:1;padding:0 2px;cursor:pointer}
+.cw-ios-share{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 2px}
+@keyframes cwInstallIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+</style>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register("\/?cw_pwa=sw", { scope: "\/" }).catch(function () {});
+    });
+  }
+
+  var KEY = 'cw_install_hidden_until';
+  function store(k, v) { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); return v; } catch (e) { return null; } }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) return;
+  if (Date.now() < +(store(KEY) || 0)) return;
+  var views = +(store('cw_pv') || 0) + 1; store('cw_pv', String(views));
+  if (views < 2) return;
+
+  var box = document.getElementById('cwInstall'), btn = document.getElementById('cwInstallBtn');
+  var hint = document.getElementById('cwInstallHint'), close = document.getElementById('cwInstallClose');
+  if (!box) return;
+  function hide(days) { box.hidden = true; store(KEY, String(Date.now() + days * 864e5)); }
+  close.addEventListener('click', function () { hide(14); });
+
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') > -1 && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|Snapchat/i.test(ua);
+
+  if (ios && !inApp) {
+    hint.innerHTML = 'Tap <svg class="cw-ios-share" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> <b>Share</b>, then <b>“Add to Home Screen”</b>.';
+    btn.textContent = 'Got it';
+    btn.addEventListener('click', function () { hide(30); });
+    box.hidden = false;
+    return;
+  }
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    box.hidden = false;
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (r) { hide(r.outcome === 'accepted' ? 365 : 14); deferred = null; });
+  });
+  window.addEventListener('appinstalled', function () { hide(365); });
+})();
+</script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"23abc417d3b842fd94084fc183daf67e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

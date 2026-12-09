@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.id.luvyaa",
+    "name": "Luvyaa",
+    "lang": "id",
+    "versionCode": 8,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 1316015886884953118,
+      "name": "Luvyaa",
+      "lang": "id",
+      "baseUrl": "https://v6.luvyaa.co",
+      "customBaseUrl": true,
+      "baseUrlLookup": {
+        "url": "https://luvyaa.co/"
+      },
+      "datePattern": "dd/MM/yyyy",
+      "seriesAuthorSelector": ".meta-item:has(> .meta-label:contains(Author)) .meta-pill",
+      "seriesArtistSelector": ".meta-item:has(> .meta-label:contains(Artist)) .meta-pill",
+      "seriesTypeSelector": ".meta-item:has(> .meta-label:contains(Type)) .meta-pill",
+      "seriesGenreSelector": ".mgen a",
+      "seriesStatusSelector": ".kh-status .status-text",
+      "quirks": [
+        "rootTextQuerySearch",
+        "scriptLockedChapters",
+        "sameDomainDeeplinks"
+      ]
+    }
+  ]
+}

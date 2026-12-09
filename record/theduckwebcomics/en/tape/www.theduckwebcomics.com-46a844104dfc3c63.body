@@ -1,0 +1,1537 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+<title>Search for Webcomics on Drunk Duck!</title>
+
+<link rel="stylesheet" href="/static/CACHE/css/cc32d00b9648.css" type="text/css" />
+<link href='https://fonts.googleapis.com/css?family=Yanone+Kaffeesatz' rel='stylesheet' type='text/css' />
+<!--[if lte IE 7]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie7dd.css" />
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie8dd.css" />
+<![endif]-->
+<!--<script type="text/JavaScript" src="/static/js/curvycorners/curvycorners.src.js"></script>-->
+<!-- JQUERY -->
+<script type="text/javascript" src="/static/js/jquery/jquery-1.4.2.min.js"></script>
+
+<!-- JQUERY UI (JQUERY) -->
+<link href="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.css" type="text/css" rel="stylesheet" />
+<script type="text/javascript" src="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.min.js"></script>
+
+<!-- JQUERY FORM (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.form.js"></script>
+
+<!-- JQUERY IMAGE PREVIEW (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.imagepreview.js"></script>
+
+<!-- JQUERY VALIDATION (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/validation/jquery.validate.min.js"></script>
+<script type="text/javascript" src="/static/js/jquery/validation/additional-methods.min.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+
+	$('.like-button').click(function(){
+		
+		alert('you must be logged in to like this comic.');
+		
+	});
+	$.validator.addMethod("alphanumspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z\s\d]+$/);
+	}, "This field may only contain letters, numbers and spaces.");
+	$.validator.addMethod("alphanumunderspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z_\s\d]+$/);
+	}, "This field may only contain letters, numbers, underscores and spaces.");
+});
+</script>
+
+
+
+
+
+<link rel="shortcut icon" href="/static/images/favicon.ico" />
+
+
+
+  <meta name="description" content="We have thousands of webcomics that you can search through here on Drunk Duck, by title, rating, genre, and style.">
+
+</head>
+
+<body>
+
+
+
+
+
+
+<div class="mainDiv">
+
+
+
+<div style="height:20px;"></div>
+<div>
+  <div id="header-top">
+    <div style="float:left;margin-left:20px;margin-top:-10px;">
+      <a style="position:absolute;" href="/"><img src="/static/images/egg-logo.png"/></a>
+    </div>
+    <div id="top_ad_holder" class="duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1yBzB7zOf_YIhgJYbWSHTt3DnejufAnjeMv8zRNaBJj8/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/474/" target="_blank"><img src="/media/duckad/CaptainTempestL.png"></a>
+
+
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div id="header-bottom">
+    <div id="searchDiv">
+      <form method="get" action="/search/">
+        <input class="headersearch" style="background-color:#ffefa6;color:#000;" type="text" name="search" value=""
+               maxlength="50"/>
+        <input class="headersearchbutton" type="image" src="/static/images/magnifingglass.png"/>
+      </form>
+    </div>
+    
+
+
+
+
+<ul id="topmenu" class="blue">
+  <li><a href="/search/">comics</a></li>
+  <li><a href="/news/">news</a></li>
+  <li><a href="/tutorial/">tutorials</a></li>
+  <li><a href="/forum/">forums</a></li>
+  <li><a href="/quackcast/">quackcast</a></li>
+  
+</ul>
+
+  </div>
+  <div class="clear"></div>
+</div>
+<div style="height:10px;"></div>
+
+<div id="leftSide">
+<div id="maincontent"  style="min-height:2000px;">
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$('#deselect_all').click(function(){
+		$('input[type=checkbox]').attr('checked', false);
+	});
+	$('#select_all').click(function(){
+		$('input[type=checkbox]').attr('checked', true);
+	});
+});
+</script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.ratings').mouseenter(function(event){
+		var position = $(this).position();
+		$('#ratings-popup').css('left', position.left - 170).css('top', position.top + 15);
+		$('#ratings-popup').show();
+	});
+	$('.ratings').mouseleave(function(event){
+		$('#ratings-popup').hide();
+	});
+});
+</script>
+<style type="text/css">
+#ratings-popup {
+	z-index:2;
+}	
+</style>
+<div id="ratings-popup" class="hide absolute">
+    <img src="/static/images/ratings-popup.png" />	
+</div>
+
+<div class="title"> 
+    <div>
+        <img class="comicsearch" src="/static/images/title-comicssearch.png" />
+    </div>
+</div>
+<div class="left push24 lift3">
+  <a class="button" href="/search/users/">switch to user search</a>
+</div>
+<form id="comicsearches" method="GET" class="blue bold size12">
+<div id="searchcomicsbutton">
+  	  <div>
+  	  	<input class="search_page_searchbar span26 pull6" type="text" name="search" maxlength="255" value="search" onclick="this.value=''" />
+<input class="headersearchbutton" style="margin:5px 0 0 -25px !important;" type="image" src="/static/images/magnifyingglass-white.png" />
+      </div>
+  </div>
+<div class="yellow-box passpage">
+  <div class="topcomicsearch">
+    <fieldset id="typecomicsearch">
+  	  <label style="margin-left:25px;">type of comic</label>
+  	  <ul>
+<li><label for="id_type_0"><input type="checkbox" name="type" value="0" id="id_type_0" /> Comic Strip</label></li>
+<li><label for="id_type_1"><input type="checkbox" name="type" value="1" id="id_type_1" /> Comic Book/Story</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="tonesearch">
+      <label style="margin-left:25px;">tone</label>
+      <ul>
+<li><label for="id_tone_0"><input type="checkbox" name="tone" value="0" id="id_tone_0" /> Comedy</label></li>
+<li><label for="id_tone_1"><input type="checkbox" name="tone" value="1" id="id_tone_1" /> Drama</label></li>
+<li><label for="id_tone_2"><input type="checkbox" name="tone" value="3" id="id_tone_2" /> Other</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="genresearch">
+      <label style="margin-left:25px;">genre</label> 
+      <ul>
+<li><label for="id_genre_0"><input type="checkbox" name="genre" value="0" id="id_genre_0" /> Fantasy</label></li>
+<li><label for="id_genre_1"><input type="checkbox" name="genre" value="1" id="id_genre_1" /> Parody</label></li>
+<li><label for="id_genre_2"><input type="checkbox" name="genre" value="2" id="id_genre_2" /> Real Life</label></li>
+<li><label for="id_genre_3"><input type="checkbox" name="genre" value="4" id="id_genre_3" /> Sci-Fi</label></li>
+<li><label for="id_genre_4"><input type="checkbox" name="genre" value="5" id="id_genre_4" /> Horror</label></li>
+<li><label for="id_genre_5"><input type="checkbox" name="genre" value="6" id="id_genre_5" /> Abstract</label></li>
+<li><label for="id_genre_6"><input type="checkbox" name="genre" value="8" id="id_genre_6" /> Adventure</label></li>
+<li><label for="id_genre_7"><input type="checkbox" name="genre" value="9" id="id_genre_7" /> Noir</label></li>
+<li><label for="id_genre_8"><input type="checkbox" name="genre" value="12" id="id_genre_8" /> Political</label></li>
+<li><label for="id_genre_9"><input type="checkbox" name="genre" value="13" id="id_genre_9" /> Spiritual</label></li>
+<li><label for="id_genre_10"><input type="checkbox" name="genre" value="14" id="id_genre_10" /> Romance</label></li>
+<li><label for="id_genre_11"><input type="checkbox" name="genre" value="15" id="id_genre_11" /> Superhero</label></li>
+<li><label for="id_genre_12"><input type="checkbox" name="genre" value="16" id="id_genre_12" /> Western</label></li>
+<li><label for="id_genre_13"><input type="checkbox" name="genre" value="17" id="id_genre_13" /> Mystery</label></li>
+<li><label for="id_genre_14"><input type="checkbox" name="genre" value="18" id="id_genre_14" /> War</label></li>
+<li><label for="id_genre_15"><input type="checkbox" name="genre" value="19" id="id_genre_15" /> Tribute</label></li>
+</ul>
+    </fieldset>
+  </div>
+  <div class="bottomcomicsearch">
+    <fieldset id="artstylessearch">
+      <label style="margin-left:36px;">art style</label>
+      <ul>
+<li><label for="id_style_0"><input type="checkbox" name="style" value="0" id="id_style_0" /> Cartoon</label></li>
+<li><label for="id_style_1"><input type="checkbox" name="style" value="1" id="id_style_1" /> American</label></li>
+<li><label for="id_style_2"><input type="checkbox" name="style" value="2" id="id_style_2" /> Manga</label></li>
+<li><label for="id_style_3"><input type="checkbox" name="style" value="3" id="id_style_3" /> Realism</label></li>
+<li><label for="id_style_4"><input type="checkbox" name="style" value="4" id="id_style_4" /> Sprite</label></li>
+<li><label for="id_style_5"><input type="checkbox" name="style" value="5" id="id_style_5" /> Sketch</label></li>
+<li><label for="id_style_6"><input type="checkbox" name="style" value="6" id="id_style_6" /> Experimental</label></li>
+<li><label for="id_style_7"><input type="checkbox" name="style" value="7" id="id_style_7" /> Photographic</label></li>
+<li><label for="id_style_8"><input type="checkbox" name="style" value="8" id="id_style_8" /> Stick Figure</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="ratingsearch">
+      <label class="ratings" style="margin-left:26px;">rating</label>
+      <ul>
+<li><label for="id_rating_0"><input type="checkbox" name="rating" value="E" id="id_rating_0" /> Everyone</label></li>
+<li><label for="id_rating_1"><input type="checkbox" name="rating" value="T" id="id_rating_1" /> Teen</label></li>
+<li><label for="id_rating_2"><input type="checkbox" name="rating" value="M" id="id_rating_2" /> Mature</label></li>
+<li><label for="id_rating_3"><input type="checkbox" name="rating" value="A" id="id_rating_3" /> Adult</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="updatesearch">
+      <label style="margin-left:15px;">last update</label>
+      <ul>
+<li><label for="id_last_update_0"><input type="radio" id="id_last_update_0" value="" name="last_update" /> any</label></li>
+<li><label for="id_last_update_1"><input checked="checked" type="radio" id="id_last_update_1" value="today" name="last_update" /> today</label></li>
+<li><label for="id_last_update_2"><input type="radio" id="id_last_update_2" value="week" name="last_update" /> last week</label></li>
+<li><label for="id_last_update_3"><input type="radio" id="id_last_update_3" value="month" name="last_update" /> last month</label></li>
+</ul>
+    </fieldset>
+    
+  </div>
+  <div>
+    <ul id="advancedsearchbuttons" class="push8">
+      <li><input type="button" id="select_all" value="select all" /></li>
+      <li><input type="button" id="deselect_all" value="deselect all" /></li>
+      <li><input type="submit" value="search" /></li>
+    </ul>
+  </div>
+</div>
+</form>
+<div class="clear"></div>
+
+<div class="yellow-box passpage breadcrumb"><p class="breadcrumbs blue bold size12">29 comics matched your search criteria.</p></div>
+
+<div class="clear"></div>
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Adam_the_Martian/">
+        <img src="/media/users/jorgear/comics/Adam_the_Martian/thumb/600x600-red.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Adam_the_Martian/">Adam the Martian</a> by <a class="blue size18" href="/user/jorgear/">jorgear</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 1334 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Adam is a martian who lives during the ancient civilization of Mars. He is the architect who leads thousands of Martian workers that build monuments, pyramids, statues, cities&#8230; on the red planet. Enjoy adventure, fun, history and humor during the ancient Mars. <br/><br/>Read the comic description, characters&#8230; and get the comic book collection.<br/><br/>The comic is updated Tuesdays, Thursdays, Saturdays and Sundays on this site, adventures of Adam and his legion of Martians here.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="50085">12</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Stick_Figure_Apocalypse/">
+        <img src="/media/users/MattDavise/comics/Stick_Figure_Apocalypse/thumb/TwitterProfile.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Stick_Figure_Apocalypse/">Stick Figure Apocalypse</a> by <a class="blue size18" href="/user/MattDavise/">MattDavise</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 1845 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A journal comic about life and love in Eau Claire, Wisconsin. Updates 7 days a week.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="51712">11</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Ark_Hunters/">
+        <img src="/media/users/Tombag/comics/Ark_Hunters/thumb/Cover.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Ark_Hunters/">Ark Hunters</a> by <a class="blue size18" href="/user/Tombag/">Tombag</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 1498 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">(UPDATED EVERY WEEKEND) Humanity has discovered strange ruins, left by an ancient civilization with technology far more advanced than ours. These &ldquo;Arks&rdquo; have become the new goldmines, where many adventurers venture to find something to make them rich. However, the Arks are full of dangers and traps that only certain people can avoid. The &ldquo;Whispered&rdquo; are somehow able to understand the writings of the ancient civilization and thus guide the adventurers through them. But even then there are many dangers ahead for anyone who dares to enter the Arks, like with the two heroes of this story.<br/><br/>Sammy: A headstrong Ark Hunter, who is more brawn than brain, but is also very loyal to those she considers her friends.<br/><br/>Vincent: A young Whispered that is the opposite of his partner in almost every way. He provides the intelligence that Sammy lacks in her work.<br/><br/>What kind of discoveries will these two make, as they enter a world of danger and peril?</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="50034">8</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Runaway_Criminal_/">
+        <img src="/media/users/Gh45tly_5n0wm4n/comics/Runaway_Criminal_/thumb/runaway 32 icon.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Runaway_Criminal_/">Runaway Criminal</a> by <a class="blue size18" href="/user/Gh45tly_5n0wm4n/">Gh45tly_5n0wm4n</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 1363 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">(or &ldquo;Runaway&rdquo;, because apparently that name is already taken) <br/><br/>Jonah Wilkins is a runaway delinquent. Has been doing crimes for years to order to survive out in the city. That is until an unfortunate turn of events that he finds himself running from everyone for the sole purpose of his safety. The question is, will he make out of this situation unscathed? Or will he find himself in a shallow grave?<br/><br/>Story Arc 1 (Chapter 1 - 25)<br/>Story Arc 2 (Chapter 26 - ongoing) <br/>Current Chapter: 32</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="52784">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Ever_and_Always/">
+        <img src="/media/users/PaddyWolfe/comics/Ever_and_Always/thumb/IMG_9839.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Ever_and_Always/">Ever and Always</a> by <a class="blue size18" href="/user/PaddyWolfe/">PaddyWolfe</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 95 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">a sequel to Pieces of Lingering Dust, Ever &amp; Always follows four friends whose picnic goes terribly wrong and are spirited away to fairy land&#8230;</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53597">9</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Exposure/">
+        <img src="/media/users/InkyMoondrop/comics/Exposure/thumb/new thumb_iHfeYEb.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Exposure/">Exposure</a> by <a class="blue size18" href="/user/InkyMoondrop/">InkyMoondrop</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 265 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">When Niko Scholl, a troubled, asocial security guard with voyeuristic tendencies starts to investigate the strange suicide of a co-worker, he gets mixed up with a controversial therapist and her sex offender patients. Each resident of the halfway house is a medical mystery of their own, each holding a piece of the dark puzzle on  what led to the death of Mona Schreiber. A psychosexual whodunit with adult subjects. UPDATES DAILY.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53304">16</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Psychopomp_MD/">
+        <img src="/media/users/jazzy/comics/Psychopomp_MD/thumb/IMG_20260328_033659_590~2_IcIGI8L.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Psychopomp_MD/">Psychopomp MD</a> by <a class="blue size18" href="/user/jazzy/">jazzy</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 456 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">By day Dr. Macabre is a board certified licensed psychopomp.<br/>By night he is a spirit of vengeance.<br/><br/>an experimental-sketch-horror-noir-comedy/tragedy<br/></p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53453">6</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Amber_Mage/">
+        <img src="/media/users/ArrenMcStealsalot/comics/Amber_Mage/thumb/Amber-Mage.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Amber_Mage/">Amber Mage</a> by <a class="blue size18" href="/user/ArrenMcStealsalot/">ArrenMcStealsalot</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 405 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Slice of life/fantasy comic about Lo-Ren - an average girl who recently finished school and now works helping her mother who is a herbalist. She really likes reading books about wizards and dreams about learning magic herself. One day she will get exactly what she wished for, but it's not going to look like she imagined.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="51629">23</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Bad_Narc/">
+        <img src="/media/users/SHKoustrup/comics/Bad_Narc/thumb/Untitled_Artwork 1.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Bad_Narc/">Bad Narc</a> by <a class="blue size18" href="/user/SHKoustrup/">SHKoustrup</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 37 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">An ambitious detective dead set on nailing a local drug lord. <br/>The bureau's new intern who is both her targets ex girlfriend and her boss' daughter. <br/>Stakeouts, schemes and secrets. Believe it or not, it only gets worse from there.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53704">6</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Dilly_and_Denise_meet_Officer_Blaze/">
+        <img src="/media/users/dillycomics/comics/Dilly_and_Denise_meet_Officer_Blaze/thumb/Sketch4302342.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Dilly_and_Denise_meet_Officer_Blaze/">Dilly and Denise ...</a> by <a class="blue size18" href="/user/dillycomics/">dillycomics</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 836 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">This is a Satire comedy meets Stoner &amp; Surfer pop culture comic set in Santa Cruz CA, it even has a Stoner cop in the strip! Updated every Sunday and Wednesday.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="49148">7</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/My_Life_as_an_American_Hero_3_Three/">
+        <img src="/media/users/agentny003/comics/My_Life_as_an_American_Hero_3_Three/thumb/My Life as an American Hero 3 Newest Cover_4HuqxZW.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/My_Life_as_an_American_Hero_3_Three/">My Life as ...</a> by <a class="blue size18" href="/user/agentny003/">agentny003</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 363 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">With the events of S.C.U 12 years ago behind them, the Valentine sisters have departed their separate ways to begin their individual lives, but after learning about a dangerous threat facing the world’s two most powerful superpower nations, they must unite with long time faces as well as having the two nations work together in order to stop the Imperial Regiment Group (I.R.G): a Russian Paramilitary Militia from obtaining the Vitanium before it becomes a catastrophic World War III. Will they be able to have them work together and help stop this threat or will it be the end of civilization?</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="52633">15</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Cliches_And_Cryptids/">
+        <img src="/media/users/CCComicTeam/comics/Cliches_And_Cryptids/thumb/icon.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Cliches_And_Cryptids/">Cliches And Cryptids</a> by <a class="blue size18" href="/user/CCComicTeam/">CCComicTeam</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 62 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">World's most amateur paranormal investigator can't stop bumbling her way into mysterious mysteries - and romance. A supernatural yuri about two very different kinds of monstergirls in love.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53642">3</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Molly_Lusc/">
+        <img src="/media/users/Andreas_Helixfinger/comics/Molly_Lusc/thumb/MOLLY LUSC Banner 1.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Molly_Lusc/">Molly Lusc</a> by <a class="blue size18" href="/user/Andreas_Helixfinger/">Andreas_Helixfinger</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 141 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">This is the neo-noir story about Molly Lusc who is a bald, chain-smoking, half-human, half-seal mutant femme fatale who blows bubbles eating soap and keeps getting herself into all sorts of trouble around her sinking swamp of a hometown of Port Hommerond. Like going through a bumpy marriage, solving mysteries as a private detective, bumping off thugs, murderers, cops, mutant monsters and clawsharks alike, and rediscovering her lost origins.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="50157">24</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Fantanoir/">
+        <img src="/media/users/Willed/comics/Fantanoir/thumb/Lumii_20261106_071023214.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Fantanoir/">Fantanoir</a> by <a class="blue size18" href="/user/Willed/">Willed</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 28 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Anthology of short stories. </p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53694">3</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Grayling/">
+        <img src="/media/users/arborwin/comics/Grayling/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Grayling/">Grayling</a> by <a class="blue size18" href="/user/arborwin/">arborwin</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 730 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Who wants heaven to be hell? How do you make hell into heaven?</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="20631">7</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Bad_Heroes/">
+        <img src="/media/users/siopaobun/comics/Bad_Heroes/thumb/thumbnail.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Bad_Heroes/">Bad Heroes</a> by <a class="blue size18" href="/user/siopaobun/">siopaobun</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 61 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Two superheroes with nothing better to do with their time.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53388">5</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Bees_and_Bunnies/">
+        <img src="/static/images/avatar-generic-comic-A.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Bees_and_Bunnies/">Bees and Bunnies</a> by <a class="blue size18" href="/user/ArrenMcStealsalot/">ArrenMcStealsalot</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Adult, 255 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Collection of comics abouit sex and sexuality I created over the years.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="51737">25</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Another_Random_Sequential_Experiment/">
+        <img src="/media/users/JAWskellyman/comics/Another_Random_Sequential_Experiment/thumb/ArseICON.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Another_Random_Sequential_Experiment/">Another Random Sequential ...</a> by <a class="blue size18" href="/user/JAWskellyman/">JAWskellyman</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 54 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A random assortment of gags, jokes, puns, and guffaws to make you laugh.<br/>It's all A.R.S.E.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53466">10</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Shiortsighted/">
+        <img src="/media/users/TomoTerry/comics/Shiortsighted/thumb/Untitled61_20261124170139.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Shiortsighted/">Shiortsighted</a> by <a class="blue size18" href="/user/TomoTerry/">TomoTerry</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 125 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Girlfailure Shiori re-acclimates to people again and makes some friends and love along the way!<br/><br/>A mostly traditional webcomic exploring social anxiety</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="52853">8</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Max_Zing/">
+        <img src="/media/users/JamesTurner/comics/Max_Zing/thumb/thumb_2.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Max_Zing/">Max Zing</a> by <a class="blue size18" href="/user/JamesTurner/">JamesTurner</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 151 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Join newly minted (mmm, mint!) Emperor Maximillian Zing and his sedentary thrill-a-thon adventures in the retro pre-past as he tries to establish himself as an evil overlord in the vein of Ming The Merciless and Emperor Palpatine. Can he summon the necessary ruthlessness to push Io, the fourth moon of Jupiter, into the same orbit as other nefarious space empires? Or will he just watch space casts and eat Ding Dongs? Find out in three panel stints!</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="42931">13</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/The_Body_in_Place_of_the_Long_Sword/">
+        <img src="/media/users/rickrudge/comics/The_Body_in_Place_of_the_Long_Sword/thumb/TBodyiPOfLongSwordThumb.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/The_Body_in_Place_of_the_Long_Sword/">The Body in ...</a> by <a class="blue size18" href="/user/rickrudge/">rickrudge</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 16 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">The Body in Place of the Long Sword<br/><br/>Drako the barbarian is asked by his wizard friend, Harsova to accompany him to check out some Mongolian visitors that he has foresaw in a trance.  The mongols might be visiting, exploring, or spying for the next army to take over this part of the Steppe.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53701">3</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Turtle_House_Comics/">
+        <img src="/media/users/ferburton/comics/Turtle_House_Comics/thumb/duckavatar.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Turtle_House_Comics/">Turtle House Comics</a> by <a class="blue size18" href="/user/ferburton/">ferburton</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 214 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Ya gotta start somewhere and unfortunately for Nova she's starting out with Derrick as her teacher! Join 2 dogs every Sunday at midnight. You can also catch the exploits of Derrick and his family before Nova came in to the picture.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="52686">6</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/FaerieTales/">
+        <img src="/media/users/viciousvenison/comics/FaerieTales/thumb/dd_seriesicon.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/FaerieTales/">FaerieTales</a> by <a class="blue size18" href="/user/viciousvenison/">viciousvenison</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 101 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Magic, memory and mistakes. A fantasy comic about grief, rebellion, and the stories we inherit.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53151">9</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Water_Lily_Shorts/">
+        <img src="/media/users/WLHcomics/comics/Water_Lily_Shorts/thumb/Untitled84_20230227145033.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Water_Lily_Shorts/">Water Lily Shorts</a> by <a class="blue size18" href="/user/WLHcomics/">WLHcomics</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 35 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A collection of random, strange, spooky, and funny comics! Featuring reoccurring story lines like: Welcome To Camp Hollow, Rockabilly Reaper and more!</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="52430">2</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/town_town/">
+        <img src="/media/users/zwoddity/comics/town_town/thumb/Untitled1630_20260809231132_0StcJjh.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/town_town/">town town</a> by <a class="blue size18" href="/user/zwoddity/">zwoddity</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 15 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">welcome to the neighborhood!<br/>updates on sundays</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53581">1</span> <span class="blue size12">like!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div class="pagination">
+    
+        <span class="disabled prev">&lsaquo;&lsaquo; previous</span>
+    
+    
+        
+            
+                <span class="current page">1</span>
+            
+        
+    
+        
+            
+                <a href="?page=2&amp;search=&amp;last_update=today" class="page">2</a>
+            
+        
+    
+    
+        <a href="?page=2&amp;search=&amp;last_update=today" class="next">next &rsaquo;&rsaquo;</a>
+    
+</div>
+
+
+
+
+</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.toggle_comics').click(function(){
+		var comics = $('#my_comics')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_comics_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_comics_label').html('open');
+		}
+	});
+	$('.toggle_favorites').click(function(){
+		var comics = $('#my_favorites')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_favorites_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_favorites_label').html('open');
+		}
+	});
+	$('#favorites_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/favorites-list/?sort='+value, function(data) {
+  			$('#favorites_list').html(data);
+		});
+	});
+	$('#comics_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/comics-list/?sort='+value, function(data) {
+  			$('#comics_list').html(data);
+		});
+	});
+});
+</script>
+<div id="rightSide">
+<div style="height:10px;"></div>
+  <div class="addBox duckad">
+    
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1NZLCWcFwzi4OTvEu_gXfoFdX0WcUYB5H8CBFgPAZD2c/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/473/" target="_blank"><img src="/media/duckad/killerApeTheoryR.gif"></a>
+
+
+    
+  </div>
+  <div class="sideModule">
+    <ul class="sideTop">
+      
+      <li><a class="blue size10" href="/user/signup/">REGISTER</a></li>
+      
+      <li class="blue size10"> | </li>
+      <li><a class="blue size10" href="https://sites.google.com/site/theduckhelp/"> HELP</a></li>
+    </ul>
+    <div style="clear:both;"></div>
+    <div class="sideBody"> 
+        <a href="/user/signup/"><img src="/static/images/hi.png" /></a>
+        <form id="login_box" class="login" method="post" action="/login/">
+          <div style='display:none'><input type='hidden' name='csrfmiddlewaretoken' value='0lnLdE1oXIJ7cctHCabcQk0CTzPDj2lL' /></div>
+          <label>username:</label>
+          <input type="text" name="username" />
+          <br />
+          <label>password:</label>
+          <input type="password" name="password" />
+          <br />
+          <input type="submit" name="login" value="login" />
+        </form>
+        <br />
+        <a class="size12 blue" href="/user/forgot_password/">Forgot Password</a>  </div>
+    </div>
+    <div class="addColumn duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1y2i4ddEfya9q1uZ_yf6GFLizfSj-1oQt_I339-d-GDk/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/399/" target="_blank"><img src="/media/duckad/DDS3_jORahBY.jpg"></a>
+
+
+    </div>
+    
+</div>
+  <div class="clear"></div>
+  <div id="footer">
+    <ul class="footerinfo blue">
+    <li><a href="/about/">contact/about</a></li>
+    <li><a href="/privacy/">policies</a></li>
+    <!-- <li><a href="#">advertise</a></li> -->
+    </ul>
+  <ul id="footermenu" class="blue">
+    <li><a href="/search/">Comics</a></li>
+    <li><a href="/comics/create/">Create</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/tutorial/">Tutorials</a></li>
+    <li><a href="/video/">Videos</a></li>
+    <li><a href="/forum/">Forums</a></li>
+    <li><a href="/quackcast/">quackcast</a></li>
+    <li><a href="javascript:alert('The store is not currently available.');">Store</a></li>
+  </ul>
+ </div>
+ <div class="clear"></div>
+ <div style="margin-left:30px;">
+    <span class="white size10">&#169;2011 WOWIO, Inc. All Rights Reserved <a rel="me" href="https://mastodon.art/@drunkduck">Mastodon</a></span>
+   </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-116281039-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-116281039-1');
+</script>
+
+<!-- Quantcast Tag -->
+<script type="text/javascript">
+var _qevents = _qevents || [];
+
+(function() {
+var elem = document.createElement('script');
+elem.src = (document.location.protocol == "https:" ? "https://secure" : "http://edge") + ".quantserve.com/quant.js";
+elem.async = true;
+elem.type = "text/javascript";
+var scpt = document.getElementsByTagName('script')[0];
+scpt.parentNode.insertBefore(elem, scpt);
+})();
+
+_qevents.push({
+qacct:"p-28IPstd_ItGEg"
+});
+</script>
+
+<noscript>
+<div style="display:none;">
+<img src="//pixel.quantserve.com/pixel/p-28IPstd_ItGEg.gif" border="0" height="1" width="1" alt="Quantcast"/>
+</div>
+</noscript>
+<!-- End Quantcast tag -->
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cec3452ee95c41b1abf7edab1f7ddb5b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

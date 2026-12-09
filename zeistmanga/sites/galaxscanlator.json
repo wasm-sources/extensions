@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.galaxscanlator",
+    "name": "GALAX Scans",
+    "lang": "pt",
+    "versionCode": 21,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 5553519415877811746,
+      "name": "GALAX Scans",
+      "lang": "pt-BR",
+      "baseUrl": "https://galaxscanlator.blogspot.com",
+      "popularMangaSelector": "#PopularPosts2 article",
+      "popularMangaSelectorTitle": "h4",
+      "popularMangaSelectorUrl": "a",
+      "mangaDetailsSelector": ".grid.gta-series",
+      "mangaDetailsSelectorGenres": "dt:contains(Genre) + dd a[rel=tag]",
+      "useNewChapterFeed": true,
+      "chapterCategory": "Chapter",
+      "pageListSelector": ".separator",
+      "hasFilters": true,
+      "hasLanguageFilter": false,
+      "requestsPerPeriod": 5,
+      "rateLimitPeriodMs": 2000,
+      "quirks": [
+        "readerEmbeddedHtml"
+      ]
+    }
+  ]
+}

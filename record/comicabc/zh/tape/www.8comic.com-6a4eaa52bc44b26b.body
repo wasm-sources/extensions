@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>404.找不到頁面</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<script src="/js/global.js"></script>
+<meta http-equiv="refresh" content="2;url=https://www.comicabc.com"> 
+</head>
+<body>
+<main role="main">
+<div class="container">
+<div class="row mt-5">
+<div class="col-6"><a href="/" target="_top"><img src="https://www.comicabc.com/images/logo.png" style="width: 220px;"></a></div>
+<div class="col-6 text-center">
+</div>
+</div>
+<hr class="my-4">
+<div class="row my-4">
+<div class="col-12">
+<ul class="list-group">
+<li class="list-group-item bg-light">
+<h3 class="m-auto text-center text-danger">找不到網頁</h3>
+</li>
+<li class="list-group-item">
+<div class="row">
+<div class="col-12 text-center">
+<h6 class="p-2"><img src="/images/notfound.png"></h6>
+        <h6 class="p-2">您查詢的網頁可能已經移除、重新命名或者暫時無法使用。</h6>
+        <h6 class="p-2">請按【返回主頁】按鈕，進行觀看或者檢索尋找。</h6>
+        <h6 class="p-2">如果沒有執行操作，將會在 2 秒后轉跳到首頁。</h6>
+		<!--
+        <h6 class="p-5"><a onClick="openwin('/msg/msgauto.aspx?autoclick=1&r=1&title=404.Page cant be found &content=The missed link below:\n'+document.location.href);return false;" href="#"  class="btn btn-danger">發送錯誤</a></h6>
+		-->
+		<h6 class="pt-3"><a href="/" target="_top"><button type="button" class="btn btn-danger text-white">返回主頁</button></a></h6>
+</div>
+</div>
+</li>
+<li class="list-group-item bg-light">
+<div class="row">
+<div class="col-12 text-right">
+<h4 class="text-light">.
+</h4></div>	
+</div></li>
+</ul>
+</div>
+</div>
+</div>
+<br><br><br><br><br>
+<iframe id="ifr" width="1" height="1" style="display:none;">
+</iframe>
+<script>
+var u=document.location.href
+
+if (u.indexOf("/comic-")>=0) {
+uu=u.split("/");
+uu=uu[4].split(".");
+uu=uu[0].split("-")
+var uuu="https://www.comicabc.com/html/"+uu[1]+".html"
+document.location.href=uuu
+}
+
+if (u.indexOf("/manga-")>=0) {
+uu=u.split("/");
+uu=uu[4].split(".");
+uu=uu[0].split("-")
+var uuu="https://www.comicabc.com/html/"+uu[1]+".html"
+document.location.href=uuu
+}
+
+if (u.indexOf("/manga_")>=0) {
+uu=u.split("/");
+uu=uu[4].split(".");
+uu=uu[0].split("_")
+var uuu="https://www.comicabc.com/html/"+uu[1]+".html"
+document.location.href=uuu
+}
+
+if (navigator.userAgent.indexOf("Googlebot")){}
+
+if (navigator.userAgent.indexOf("BingPreview")>=0){}
+
+if(navigator.userAgent.indexOf("Pinterestbot")){}
+
+else
+{
+document.getElementById("ifr").src='https://www.comicabc.com/msg/msgauto.aspx?autoclick=1&r=0&content=The missed link is below:' + '<br>' + document.location.href + '<br>' + document.referrer + '<br>' + navigator.userAgent + '<br>' + screen.width + 'X' + screen.height+'<br>'+window.parent.referrer;
+}
+</script>
+</div> <!-- /container -->
+</main>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d22f6665436b404eb541ac436f7b33f2","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

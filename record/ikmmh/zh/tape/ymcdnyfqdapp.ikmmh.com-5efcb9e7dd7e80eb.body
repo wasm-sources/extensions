@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html class="fixed-auto" lang="zh-cn">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="Content-Language" content="zh-CN" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="renderer" content="webkit" />
+    <title>爱看漫-您的漫画宝藏库-免费在线漫画平台</title>
+    <meta name="keywords" content="爱看漫,下拉式，手机阅读，韩漫，日漫，美漫，国漫，免费漫画,漫画在线观看,免费漫画平台" />
+    <meta name="description" itemprop="description" content="爱看漫是免费的漫画在线分享平台。漫迷们可以在这里收集,分享自己喜爱和原创漫画作品。爱看漫界面友好简洁，下拉观看，是你看漫的最佳选择" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="applicable-device" content="mobile" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <script>top.location != location && (top.location = location.href), function(i, e) {function t() {var e = o.getBoundingClientRect().width;540 < e / s && (e = 540 * s);var t = e / 10;o.style.fontSize = t + "px", m.rem = i.rem = t}var a, n = i.document, o = n.documentElement, r = n.querySelector('meta[name="viewport"]'), l = n.querySelector('meta[name="flexible"]'), s = 0, d = 0, m = e.flexible || (e.flexible = {});if (r) {console.warn("将根据已有的meta标签来设置缩放比例");var c = r.getAttribute("content").match(/initial\-scale=([\d\.]+)/);c && (d = parseFloat(c[1]), s = parseInt(1 / d))} else if (l) {var p = l.getAttribute("content");if (p) {var u = p.match(/initial\-dpr=([\d\.]+)/), f = p.match(/maximum\-dpr=([\d\.]+)/);u && (s = parseFloat(u[1]), d = parseFloat((1 / s).toFixed(2))), f && (s = parseFloat(f[1]), d = parseFloat((1 / s).toFixed(2)))}}if (!s && !d) {var h = (i.navigator.appVersion.match(/android/gi), i.navigator.appVersion.match(/iphone/gi)), v = i.devicePixelRatio;d = 1 / (s = h ? 3 <= v && (!s || 3 <= s) ? 3 : 2 <= v && (!s || 2 <= s) ? 2 : 1 : 1)}if (o.setAttribute("data-dpr", s), !r) if ((r = n.createElement("meta")).setAttribute("name", "viewport"), r.setAttribute("content", "initial-scale=" + d + ", maximum-scale=" + d + ", minimum-scale=" + d + ", user-scalable=no"), o.firstElementChild) o.firstElementChild.appendChild(r); else {var b = n.createElement("div");b.appendChild(r), n.write(b.innerHTML)}i.addEventListener("resize", function() {clearTimeout(a), a = setTimeout(t, 300)}, !1), i.addEventListener("pageshow", function(e) {e.persisted && (clearTimeout(a), a = setTimeout(t, 300))}, !1), "complete" === n.readyState ? n.body.style.fontSize = 12 * s + "px": n.addEventListener("DOMContentLoaded", function() {n.body.style.fontSize = 12 * s + "px"}, !1), t(), m.dpr = i.dpr = s, m.refreshRem = t, m.rem2px = function(e) {var t = parseFloat(e) * this.rem;return "string" == typeof e && e.match(/rem$/) && (t += "px"), t}, m.px2rem = function(e) {var t = parseFloat(e) / this.rem;return "string" == typeof e && e.match(/px$/) && (t += "rem"), t}} (window, window.lib || (window.lib = {})), window.shareConf = null</script>
+<link href="/static/shipman_m/css/vendor.css?v=1680982218" rel="stylesheet" />
+<script>var KIMICMS={islogin:'0',uid:'0'};</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7330b86b8f6577b8ae1ae8fd49c144ab";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<meta name="clckd" content="3519b2d7dff990a27a03631bff9e0c6c" />
+
+<!---->
+<!--<script type='text/javascript' src='//outrepublicanshelf.com/6f/96/17/6f961789dae9e5c134e4a71bf7e964f0.js'></script>-->
+<!---->
+<!-- css-guard-v1 样式加载自检：CSS 没生效时自动重试，重试失败则提示用户换线路。必须内联，外链文件会跟 CSS 一起挂掉。 -->
+<script>(function () {
+'use strict';
+if (window.__cssGuardRan) return;
+window.__cssGuardRan = 1;
+var MAX_RETRY = 2;          // 重试次数。失败率只有 0.0x%，重试一次基本就成
+var CHECK_DELAY = 1200;     // 首次检查的延迟，给 CSS 一点加载时间
+var SWITCH_KEY = '_ln_try'; // 记在 sessionStorage，防止在几个域名之间来回跳
+var retried = 0;
+var barShown = false;
+function linkOk(link) {
+var sh;
+try { sh = link.sheet; } catch (e) { return true; }
+if (!sh) return false;
+try {
+return !!(sh.cssRules && sh.cssRules.length);
+} catch (e) {
+return true;
+}
+}
+function ownLinks() {
+var links = document.querySelectorAll('link[rel~="stylesheet"]');
+var out = [];
+for (var i = 0; i < links.length; i++) {
+var href = links[i].getAttribute('href') || '';
+if (!href || href.charAt(0) === '#' || href.indexOf('data:') === 0) continue;
+out.push(links[i]);
+}
+return out;
+}
+function findBroken() {
+var all = ownLinks();
+var bad = [];
+for (var i = 0; i < all.length; i++) {
+if (!linkOk(all[i])) bad.push(all[i]);
+}
+return { all: all, bad: bad };
+}
+function reload(bad, done) {
+var left = bad.length;
+if (!left) return done();
+for (var i = 0; i < bad.length; i++) {
+(function (old) {
+var el = document.createElement('link');
+el.rel = 'stylesheet';
+var base = (old.getAttribute('href') || '').split('?')[0];
+el.href = base + '?_r=' + Date.now() + '-' + Math.floor(Math.random() * 1e4);
+el.onload = el.onerror = function () { if (--left === 0) done(); };
+(document.head || document.documentElement).appendChild(el);
+})(bad[i]);
+}
+setTimeout(function () { if (left > 0) { left = 0; done(); } }, 8000);
+}
+function el(tag, css, text) {
+var e = document.createElement(tag);
+if (css) e.setAttribute('style', css);
+if (text) e.textContent = text;
+return e;
+}
+function showBar() {
+if (barShown) return;
+barShown = true;
+var bar = el('div',
+'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#222;color:#fff;' +
+'font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
+'padding:12px 14px;box-shadow:0 -2px 12px rgba(0,0,0,.3)');
+bar.appendChild(el('div', 'margin-bottom:8px', '页面样式没有加载成功，显示会比较乱。'));
+bar.appendChild(el('div', 'margin-bottom:10px;font-size:12px;color:#bbb',
+'这不是账号问题，多为网络中断。重新加载通常就能恢复。'));
+var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+var btnCss = 'flex:1 1 auto;min-width:110px;border:0;border-radius:999px;padding:9px 14px;' +
+'font-size:14px;font-weight:600';
+var b1 = el('button', btnCss + ';background:#ff5f8f;color:#fff', '重新加载');
+b1.type = 'button';
+b1.onclick = function () { location.reload(); };
+var b3 = el('button', btnCss + ';background:transparent;color:#999;flex:0 0 auto;min-width:56px', '忽略');
+b3.type = 'button';
+b3.onclick = function () { if (bar.parentNode) bar.parentNode.removeChild(bar); };
+row.appendChild(b1);
+row.appendChild(b3);
+bar.appendChild(row);
+(document.body || document.documentElement).appendChild(bar);
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var n = 0;
+for (var i = 0; i < list.length; i++) if (list[i] && list[i] !== here) n++;
+if (!n) return;
+var b2 = el('button', btnCss + ';background:#444;color:#fff', '换条线路');
+b2.type = 'button';
+b2.onclick = function () { switchLine(b2); };
+row.insertBefore(b2, b3);
+});
+}
+function xhrJson(url, ms, cb) {
+var x = new XMLHttpRequest();
+var done = false;
+x.open('GET', url, true);
+x.timeout = ms;
+x.onreadystatechange = function () {
+if (x.readyState !== 4 || done) return;
+done = true;
+if (x.status < 200 || x.status >= 300) return cb(null);
+try { cb(JSON.parse(x.responseText)); } catch (e) { cb(null); }
+};
+x.ontimeout = x.onerror = function () { if (!done) { done = true; cb(null); } };
+try { x.send(); } catch (e) { cb(null); }
+}
+function switchLine(btn) {
+btn.disabled = true;
+btn.textContent = '正在找可用线路…';
+var tried = [];
+try { tried = JSON.parse(sessionStorage.getItem(SWITCH_KEY) || '[]'); } catch (e) { tried = []; }
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var cand = [];
+for (var i = 0; i < list.length; i++) {
+var o = list[i];
+if (!o || o === here) continue;
+if (tried.indexOf(o) >= 0) continue;   // 试过的不再试，防止来回跳
+cand.push(o);
+}
+if (!cand.length) {
+btn.disabled = false;
+btn.textContent = '没有可用线路';
+return;
+}
+probe(cand, 0);
+function probe(arr, i) {
+if (i >= arr.length || i >= 6) {   // 最多探 6 个，别让用户等太久
+btn.disabled = false;
+btn.textContent = '线路都不通，请稍后重试';
+return;
+}
+var target = arr[i];
+btn.textContent = '正在检测线路 ' + (i + 1) + '/' + Math.min(arr.length, 6) + '…';
+xhrJson(target + '/api/app/index/ping', 6000, function (r) {
+if (!r || r.code !== 0) return probe(arr, i + 1);
+tried.push(target);
+try { sessionStorage.setItem(SWITCH_KEY, JSON.stringify(tried)); } catch (e) {}
+location.href = target + location.pathname + location.search;
+});
+}
+});
+}
+function run() {
+var r = findBroken();
+if (!r.bad.length) return;
+if (retried < MAX_RETRY) {
+retried++;
+reload(r.bad, function () { setTimeout(run, 400); });
+return;
+}
+if (r.bad.length >= r.all.length) showBar();
+}
+function boot() { setTimeout(run, CHECK_DELAY); }
+if (document.readyState === 'complete' || document.readyState === 'interactive') boot();
+else document.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('load', function () { setTimeout(run, 600); });
+})();</script>
+<style id="mk-anti-fouo">/* MHKAMI_ANTI_FOUO_V1 */html.mk-booting{background:#f2eee7}html.mk-booting.mk-pg-reader{background:#0c0b0a}html.mk-booting.mk-booting.mk-booting.mk-booting body,html.mk-booting.mk-booting.mk-booting.mk-booting body *{visibility:hidden!important}</style><script>(function(){var r=document.documentElement;r.classList.add("mk-skin");r.classList.add("mk-booting");var u=function(){r.classList.remove("mk-booting");};window.__mkReveal=u;setTimeout(u,5000);window.addEventListener("pageshow",u);})();</script><meta name="mk-site" content="爱看漫" /><meta name="mk-recent" content="/historylist.html" /><link rel="stylesheet" href="/static/mhkami-ink/skin.css?v=1796290225" /><script defer src="/static/mhkami-ink/skin.js?v=1796434888"></script><meta name="theme-color" content="#14120F" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="爱看漫" />
+<script id="mk-pwa-early-resume">(function(){try{var w=window,d=document,n=navigator,u=n.userAgent||"";if(/(?:MhkamiVipApp|ManComicApp|FavComicApp|ManLaiApp)\//i.test(u))return;var mm=w.matchMedia;var st=(mm&&(mm("(display-mode: standalone)").matches||mm("(display-mode: fullscreen)").matches||mm("(display-mode: window-controls-overlay)").matches))||n.standalone===true;var mu=Boolean(mm&&mm("(display-mode: minimal-ui)").matches);var ref=d.referrer||"";var aRef=ref.indexOf("android-app://")===0;var p=location.pathname||"/",q=location.search||"";var hasSrc=q.indexOf("source=pwa")>=0&&/(?:^|[?&])source=pwa(?:&|$)/.test(q);var isHw=/HuaweiBrowser|OpenHarmony|ArkWeb/i.test(u)||(/HarmonyOS/i.test(u)&&!/Android/i.test(u));function gc(k){try{var cs=(d.cookie||"").split(";");for(var j=0;j<cs.length;j++){var pt=cs[j].replace(/^\s+/,"");if(pt.indexOf(k+"=")===0)return decodeURIComponent(pt.slice(k.length+1));}}catch(e){}return "";}function sc(k,v,sec){try{var ck=k+"="+encodeURIComponent(String(v))+"; path=/; max-age="+String(sec)+"; SameSite=Lax";if(location.protocol==="https:")ck+="; Secure";d.cookie=ck;}catch(e){}}if(st||mu||aRef||hasSrc){try{w.localStorage.setItem("mk_pwa_installed_v1","1");}catch(e){}try{w.sessionStorage.setItem("mk_pwa_session_active_v1","1");}catch(e){}sc("mk_pwa_inst_v1","1",31536000);}if(p!=="/"&&p!=="/index.php")return;if(/[?&]pwa_guide=/.test(q))return;var sameOrig=Boolean(ref&&ref.indexOf(location.origin)===0);var eligible=st||mu||aRef||hasSrc||(isHw&&!sameOrig);if(!eligible)return;try{var navs=performance.getEntriesByType&&performance.getEntriesByType("navigation");if(navs&&navs.length){if(navs[0].type==="back_forward")return;if(navs[0].type==="reload"&&w.sessionStorage.getItem("mk_pwa_home_seen_v1")==="1")return;}}catch(e){}if(sameOrig&&!hasSrc){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var hi=0;try{hi=Math.max(Number(w.sessionStorage.getItem("mk_pwa_home_intent_v1")||"0"),Number(gc("mk_pwa_hi_v1")||"0"));}catch(e){}if(hi&&Date.now()-hi<15000){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var s=null;try{var raw=w.localStorage.getItem("mk_pwa_resume_v1");if(raw)s=JSON.parse(raw);}catch(e){s=null;}if(!s||typeof s.url!=="string"){try{var craw=gc("mk_pwa_snap_v1");if(craw){var c=JSON.parse(craw);if(c&&typeof c.u==="string"){s={v:c.v||1,url:c.u,kind:c.k==="r"?"reader":"page",title:c.t||"",subtitle:c.s||"",imgIndex:c.i||0,imgOffsetRatio:c.r||0,scrollY:c.y||0,ts:c.ts||0,dismissedAt:c.d||0};try{w.localStorage.setItem("mk_pwa_resume_v1",JSON.stringify(s));}catch(e2){}}}}catch(e){s=null;}}if(!s||typeof s.url!=="string"||s.url.charAt(0)!=="/"||s.url.indexOf("//")===0||s.url==="/"||s.url==="/index.php"){try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}return;}var sp=s.url.split(/[?#]/)[0];var ban=["/user/login","/user/reg","/user/forget","/user/logout","/user/buy","/user/pay","/user/wallet","/user/edit","/user/epay","/login","/register","/logout","/pay","/epay","/recharge","/order","/app","/api","/admin","/pwa-offline"];for(var i=0;i<ban.length;i++){if(sp===ban[i]||sp.indexOf(ban[i]+"/")===0)return;}var age=Date.now()-Number(s.ts||0);if(isNaN(age)||age<0)return;if(age<=86400000){try{var lr=w.sessionStorage.getItem("mk_pwa_resume_loop_v1");if(lr){var lp=JSON.parse(lr);if(lp&&lp.url===s.url&&Date.now()-Number(lp.ts||0)<15000){w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");return;}}w.sessionStorage.setItem("mk_pwa_resume_loop_v1",JSON.stringify({url:s.url,ts:Date.now()}));w.sessionStorage.setItem("mk_pwa_resume_handoff_v1",JSON.stringify({url:s.url,imgIndex:s.imgIndex||0,imgOffsetRatio:s.imgOffsetRatio||0,scrollY:s.scrollY||0,ts:Date.now()}));}catch(e){}location.replace(s.url);return;}try{w.sessionStorage.setItem("mk_pwa_home_seen_v1","1");}catch(e){}if(age<=2592000000&&!s.dismissedAt){w.__MK_PWA_PENDING_BANNER__=s;}}catch(e){}})();</script>
+<link rel="manifest" href="/manifest.webmanifest?v=1795870237" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/mhkami-ink/pwa/apple-touch-icon.png?v=1795585482" /><script>window.KIMICMS=window.KIMICMS||{};window.KIMICMS.isvip='0';(function(){var m=document.querySelector('meta[name="viewport"]');if(m){var c=m.getAttribute('content')||'';if(c.indexOf('viewport-fit=cover')<0)m.setAttribute('content',c+', viewport-fit=cover');}})();</script>
+<link rel="stylesheet" href="/static/mhkami-ink/pwa.css?v=1796213456" /><script defer src="/static/mhkami-ink/pwa.js?v=1796251703"></script>    <link href="/static/shipman_m/css/index.css" rel="stylesheet" />
+</head>
+<body class="fixed-footer">
+<section class="view-port">
+    <div class="btn-search"><i class="ift-search"></i></div>
+    <article class="view-body" id="js_body">
+        <section class="book-main" id="js_content" data-pagesize="9">
+            <div data-tpl="18" class="tpl-18 mult dow">
+                <div class="mult-body">
+                    <div class="mult-warp diw swiper-container swiper-container-horizontal">
+                        <ul class="swiper-wrapper">
+                                                    </ul>
+                        <ol class="mult-slide-bar right js_slide_bar"><li class="active"></li><li class=""></li><li class=""></li></ol>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="mult sow">-->
+            <!--    <div class="mult-head">-->
+            <!--        <h2 class="left mult-caption"><span class="mult-title">爱看漫首推</span></h2>-->
+            <!--        <div class="mult-style-func">-->
+            <!--            <div class="mult-change"><i class="icon-change"></i></div>-->
+            <!--        </div>-->
+            <!--    </div>-->
+            <!--    <div class="mult-body">-->
+            <!--        <ul class="mult-warp siw">-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/7499/" title="间谍过家家~,间谍过家家~漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/jiandieguojiajia/024f78e4-3fa2-11eb-bb17-024352452ce0.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/jiandieguojiajia/024f78e4-3fa2-11eb-bb17-024352452ce0.jpg" alt="间谍过家家~漫画" /></div>-->
+            <!--                    <div class="card-title">间谍过家家~</div>-->
+            <!--                    <div class="card-text">技艺高超的间谍&lt;黄昏&gt;，为了更加美好的世界,每天从事着谍报任务。有一天，司令下达了新的难题——…。为了完成任务，所临时组建的家庭，所展开的新生活，但是！？间谍×打斗×与众不同的家族喜剧现在开始！！萌即正义！</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/4131/" title="夏日重现,夏日重现漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co15636.png" data-src="https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co15636.png" alt="夏日重现漫画" /></div>-->
+            <!--                    <div class="card-title">夏日重现</div>-->
+            <!--                    <div class="card-text">在小岛上流传的影子病，奇怪的杀人事件与失踪事件，这一切都指向……？！</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/7491/" title="更衣人偶坠入爱河~,更衣人偶坠入爱河~漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/gengyinrenouzhuiruaihe/980c2fad-abbb-11e9-8ef8-024352452ce0.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/gengyinrenouzhuiruaihe/980c2fad-abbb-11e9-8ef8-024352452ce0.jpg" alt="更衣人偶坠入爱河~漫画" /></div>-->
+            <!--                    <div class="card-title">更衣人偶坠入爱河~</div>-->
+            <!--                    <div class="card-text">製作雏人偶脸部的“头师”高中生新菜×喜爱cosplay的JK喜多川，《不良妹控的粉色日常》的作者福田晋一描绘的校园恋爱剧</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/36166/" title="国王排名~,国王排名~漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/guowangpaiming/470c080e-29bb-11ec-a88f-00163e0ca5bd.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/guowangpaiming/470c080e-29bb-11ec-a88f-00163e0ca5bd.jpg" alt="国王排名~漫画" /></div>-->
+            <!--                    <div class="card-title">国王排名~</div>-->
+            <!--                    <div class="card-text">国王排名──以麾下有名骑士的数量、国民人口、城镇发展，以及国王本人是否像勇者一样强大，综合以上条件来评价各国国王的排行榜。「你想要成为全世界最棒的国王？」伯斯王国的大王子波吉，天生就听不见、话也说不好、身体孱弱得举不起剑，即使如此，他仍然想完成与母亲的约定。这样的坚强与执着也感动了影子一族的卡克，他决定支持波吉，并成为波吉第一个朋友！但波吉隔天却怎麽找也找不到卡克──</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/7454/" title="转生贤者的异世界生活~取得副职业并成为世界最强~,转生贤者的异世界生活~取得副职业并成为世界最强~漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/zhuanshengxianzhedeyishijieshenghuoqudefuzhiyebing/765476ec-f7c2-11e8-9439-00163e0ca5bd.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/zhuanshengxianzhedeyishijieshenghuoqudefuzhiyebing/765476ec-f7c2-11e8-9439-00163e0ca5bd.jpg" alt="转生贤者的异世界生活~取得副职业并成为世界最强~漫画" /></div>-->
+            <!--                    <div class="card-title">转生贤者的异世界生活~取得副职业并成为世界最强~</div>-->
+            <!--                    <div class="card-text">那一天回过神来就已经在森林之中了，还能看见漂浮在空中的神秘窗口。</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--            <li class="card r1c3">-->
+            <!--                <a href="/book/5367/" title="4000年后重生异世界的大魔导师,4000年后重生异世界的大魔导师漫画">-->
+            <!--                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co17751.png" data-src="https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co17751.png" alt="4000年后重生异世界的大魔导师漫画" /></div>-->
+            <!--                    <div class="card-title">4000年后重生异世界的大魔导师</div>-->
+            <!--                    <div class="card-text">弗雷·布莱克—他是西路德魔法学院的劣等生，他是布莱克家族的耻辱。无法忍受如此痛苦人生的他选择了死亡。但奇迹般的他的肉体被新的灵魂附身！他就是4千年前被神灵封印了的大魔导师—卢卡斯·特劳曼，看他如何利用弱鸡的身体开启复仇之路！</div>-->
+            <!--                </a>-->
+            <!--            </li>-->
+            <!--            -->
+            <!--        </ul>-->
+            <!--    </div>-->
+            <!--</div>-->
+            <div class="mult sow">
+                <div class="mult-head">
+                    <h2 class="left mult-caption"><span class="mult-title">爱看漫推荐&middot;最新完结！</span></h2>
+                    <div class="mult-style-func"><div class="mult-change"><i class="icon-change"></i></div></div>
+                </div>
+                <div class="mult-body">
+                    <ul class="mult-warp siw">
+                                            </ul>
+                </div>
+            </div>
+
+            <div class="tpl-27 mult sow">
+                <div class="mult-head">
+                    <h2 class="left mult-caption"><span class="mult-title">新作&middot;热腾腾出炉</span></h2>
+                    <div class="mult-style-func"><div class="mult-change"><i class="icon-change"></i></div></div>
+                </div>
+                <div class="mult-body">
+                    <ul class="mult-warp siw">
+                                                <li class="card r1c2">
+                            <a href="/book/72672/" title="令人上瘾的朋友关系~漫画">
+                                <div class="card-graph r3x4">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lingrenshangyindepengyouguanxi/1796478365.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/lingrenshangyindepengyouguanxi/1796478365.jpg.328x422.jpg" alt="令人上瘾的朋友关系~,令人上瘾的朋友关系~漫画" />
+                                    <div class="abs-bottom"><ul class="tags-list"><li class="item">耽美</li></ul></div>
+                                </div>
+                                <div class="card-title">令人上瘾的朋友关系~</div>
+                                <div class="card-text">令人上瘾的朋友关系</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/72671/" title="是鬼是蛇吉凶难料~漫画">
+                                <div class="card-graph r3x4">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shiguishishejixiongnanliao/1796495320.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/shiguishishejixiongnanliao/1796495320.jpg.328x422.jpg" alt="是鬼是蛇吉凶难料~,是鬼是蛇吉凶难料~漫画" />
+                                    <div class="abs-bottom"><ul class="tags-list"><li class="item">东方</li><li class="item">欢乐向</li></ul></div>
+                                </div>
+                                <div class="card-title">是鬼是蛇吉凶难料~</div>
+                                <div class="card-text">某天华扇的右腕突然消失、自己也变成了蛇，这时遇到了曾经的伙伴——萃香和勇仪，还有同样被猯藏变成狐狸的灵梦。这是华扇她们为寻找消失的右腕和猯藏而奔走的故事。</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/72670/" title="广播大流行~漫画">
+                                <div class="card-graph r3x4">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/guangbodaliuxing/1796495431.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/guangbodaliuxing/1796495431.jpg.328x422.jpg" alt="广播大流行~,广播大流行~漫画" />
+                                    <div class="abs-bottom"><ul class="tags-list"><li class="item">欢乐向</li></ul></div>
+                                </div>
+                                <div class="card-title">广播大流行~</div>
+                                <div class="card-text">人类似乎要因丧尸病毒而走向灭亡了。但午夜零点，电台里却传来了希望之声——是救援信号呢！？还是重要情报啊！？结果居然悠哉悠哉地搞聊天类广播节目啊！！明明满街都是丧尸？不，正因为满街都是丧尸！！？由占据电波塔的暴君系公主DJ × 照顾人的保姆型MC的带来的聊天节目喜剧要开播了！！</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/72669/" title="缤纷・色彩~漫画">
+                                <div class="card-graph r3x4">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/binfensecai/1796495531.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/binfensecai/1796495531.jpg.328x422.jpg" alt="缤纷・色彩~,缤纷・色彩~漫画" />
+                                    <div class="abs-bottom"><ul class="tags-list"><li class="item">耽美</li></ul></div>
+                                </div>
+                                <div class="card-title">缤纷・色彩~</div>
+                                <div class="card-text">就读于森丘美术大学平面设计学科的彩辉，因日常课题达不到理想效果而感到焦虑。就在此时，雕塑学科的学长天野突然对他说：“你很可爱呢。”自那天起，天野频繁出现在彩辉面前，彩辉虽感困惑，却因某个契机开始请他帮忙处理课题。随着共处时间增多，彩辉渐渐在意起那个始终坦率面对自己的天野——？天才型雕塑学科大学生×细腻平面设计学科大学生共同描绘的绚丽青春恋爱故事。以美术大学为舞台，收录各种恋爱模样。</div>
+                            </a>
+                        </li>
+                                            </ul>
+                </div>
+            </div>
+            <div class="mult sow">
+                <div class="mult-head">
+                    <h2 class="left mult-caption"><span class="mult-title">经典&middot;永不退色的记忆</span></h2>
+                    <div class="mult-style-func"><div class="mult-change"><i class="icon-change"></i></div></div>
+                </div>
+                <div class="mult-body">
+                    <ul class="mult-warp siw">
+                                                    <li class="card r1c3">
+                                <a href="/book/72413/" title="不真实历史事件簿~,不真实历史事件簿~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/buzhenshilishishijianbu/1795331152.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/buzhenshilishishijianbu/1795331152.jpg.328x422.jpg" alt="不真实历史事件簿~漫画" /></div>
+                                    <div class="card-title">不真实历史事件簿~</div>
+                                    <div class="card-text">不真实历史事件簿</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/12880/" title="校园迷糊大王~,校园迷糊大王~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/xymihudw/cover.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/xymihudw/cover.jpg" alt="校园迷糊大王~漫画" /></div>
+                                    <div class="card-title">校园迷糊大王~</div>
+                                    <div class="card-text">校园迷糊大王漫画 ，冢本天满是高中2年生。和许多的女孩子一样，她也在恋爱。但是，她一直没能向她非常喜欢的人——同班同学的乌丸大路表白爱意。 天不佑人！她突然知道了乌丸还有1年就要转校了这件事!!尽管如此，她还是得到了妹妹——八云和友人们的协助，为了告白一会化装成护士，一会试着发出箭书···。还有一个喜欢这样的天满的高中2年生——播磨拳児(是个不良少年)。虽然也是那麽的喜欢天满，但是和天满一样，无法</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72671/" title="是鬼是蛇吉凶难料~,是鬼是蛇吉凶难料~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shiguishishejixiongnanliao/1796495320.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/shiguishishejixiongnanliao/1796495320.jpg.328x422.jpg" alt="是鬼是蛇吉凶难料~漫画" /></div>
+                                    <div class="card-title">是鬼是蛇吉凶难料~</div>
+                                    <div class="card-text">某天华扇的右腕突然消失、自己也变成了蛇，这时遇到了曾经的伙伴——萃香和勇仪，还有同样被猯藏变成狐狸的灵梦。这是华扇她们为寻找消失的右腕和猯藏而奔走的故事。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72669/" title="缤纷・色彩~,缤纷・色彩~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/binfensecai/1796495531.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/binfensecai/1796495531.jpg.328x422.jpg" alt="缤纷・色彩~漫画" /></div>
+                                    <div class="card-title">缤纷・色彩~</div>
+                                    <div class="card-text">就读于森丘美术大学平面设计学科的彩辉，因日常课题达不到理想效果而感到焦虑。就在此时，雕塑学科的学长天野突然对他说：“你很可爱呢。”自那天起，天野频繁出现在彩辉面前，彩辉虽感困惑，却因某个契机开始请他帮忙处理课题。随着共处时间增多，彩辉渐渐在意起那个始终坦率面对自己的天野——？天才型雕塑学科大学生×细腻平面设计学科大学生共同描绘的绚丽青春恋爱故事。以美术大学为舞台，收录各种恋爱模样。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72668/" title="恋之病~,恋之病~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lianzhibing/1796495769.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/lianzhibing/1796495769.jpg.328x422.jpg" alt="恋之病~漫画" /></div>
+                                    <div class="card-title">恋之病~</div>
+                                    <div class="card-text">青梅竹马是个可爱的孩子</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72666/" title="Cherreversible~,Cherreversible~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/cherreversible/1796532794.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/cherreversible/1796532794.jpg.328x422.jpg" alt="Cherreversible~漫画" /></div>
+                                    <div class="card-title">Cherreversible~</div>
+                                    <div class="card-text">本作是已成年且退役后的IF线。含饮酒情节。大概是光祈2、祈光7。适合百无禁忌的读者阅读。</div>
+                                </a>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+            <div class="tpl-27 mult sow">
+                <div class="mult-head"><h2 class="left mult-caption"><span class="mult-title">最强C位</span></h2></div>
+                <div class="mult-body">
+                    <ul class="mult-warp siw">
+                                                <li class="card r1c2">
+                            <a href="/book/69352/" title="只是体检而已~漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/zstjey/1779671557.png.328x422.jpg" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/zstjey/1779671557.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">TL</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">只是体检而已~</div>
+                                <div class="card-text">只是体检而已</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/68786/" title="代替丈夫喝下它~漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/dtzfhxt/1776653438.WEBP.328x422.jpg" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/dtzfhxt/1776653438.WEBP.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">TL</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">代替丈夫喝下它~</div>
+                                <div class="card-text">代替丈夫喝下它</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/72672/" title="令人上瘾的朋友关系~漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/lingrenshangyindepengyouguanxi/1796478365.jpg.328x422.jpg" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/lingrenshangyindepengyouguanxi/1796478365.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">耽美</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">令人上瘾的朋友关系~</div>
+                                <div class="card-text">令人上瘾的朋友关系</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/67491/" title="顺从怀孕~漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/shunconghuaiyun/1767505253.jpeg.328x422.jpg" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/shunconghuaiyun/1767505253.jpeg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">TL</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">顺从怀孕~</div>
+                                <div class="card-text">顺从怀孕</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/41904/" title="淫乱的法棍~漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/yldfg/1653186862.jpg.328x422.jpg" style="background: url('https://tuer.justpic01pt.com:666/picbed/CPMH/yldfg/1653186862.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">爱情</li><li class="item">TL</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">淫乱的法棍~</div>
+                                <div class="card-text">我今年二十七岁，虽然已经到了可以谈恋爱的年纪，但是因为在20岁的时候与第一位男朋友发生冲击性第一次后，无法遇到合适的男人。唯一重要的是男人的大小！所以，我对屡次向我表达好感的同期也非常冷漠……. 摔倒后不小心碰到的那个男人的大腿间的东西。 又长又结实的…..法棍？ &quot;我是真心的，不是因为你的背景，而是你腿…间的东西！&quot;</div>
+                            </a>
+                        </li>
+                                                <li class="card r1c2">
+                            <a href="/book/103/" title="一人之下漫画">
+                                <div class="card-graph r16x16">
+                                    <img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co10263.png" style="background: url('https://tuer.justpic01pt.com:666/picbed/ohmanhua/cover/co10263.png') center center / cover no-repeat; opacity: 1;">
+                                    <div class="abs-bottom">
+                                        <ul class="tags-list"><li class="item">玄幻</li><li class="item">爆笑</li><li class="item">格斗</li></ul>
+                                    </div>
+                                </div>
+                                <div class="card-title">一人之下</div>
+                                <div class="card-text">大学生张楚岚清明回乡，遭遇神秘少女冯宝宝。素未谋面的冯宝宝却对张楚岚异常熟悉，并将其带去自己打工的快递公司。为了帮冯宝宝寻找她的身世，也为了查清自己与爷爷身上的秘密，张楚岚的生活被彻底颠覆，与冯宝宝一同踏上&quot;异人&quot;之旅。</div>
+                            </a>
+                        </li>
+                                            </ul>
+                </div>
+            </div>
+            <div class="mult sow">
+                <div class="mult-head">
+                    <h2 class="left mult-caption"><span class="mult-title">完结&middot;一次爽翻天</span></h2>
+                    <div class="mult-style-func"><div class="mult-change"><i class="icon-change"></i></div></div>
+                </div>
+                <div class="mult-body">
+                    <ul class="mult-warp siw">
+                                                    <li class="card r1c3">
+                                <a href="/book/72664/" title="废人大人的终极玩法~,废人大人的终极玩法~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/feirendarendezhognjiuwanfa/1796266755.png.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/feirendarendezhognjiuwanfa/1796266755.png.328x422.jpg" alt="废人大人的终极玩法~漫画" /></div>
+                                    <div class="card-title">废人大人的终极玩法~</div>
+                                    <div class="card-text">以在线RPG为背景，描绘一群将游戏视为人生全部、被称为“废人”的极端玩家群体。作品通过夸张的搞笑手法，以萝莉控等变态元素为切入点，对当代网络社会中过度沉迷虚拟世界的现象发出警示。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72663/" title="可爱的大凶星~,可爱的大凶星~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/keaidedaxiongxing/1796390602.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/keaidedaxiongxing/1796390602.jpg.328x422.jpg" alt="可爱的大凶星~漫画" /></div>
+                                    <div class="card-title">可爱的大凶星~</div>
+                                    <div class="card-text">百百世×龙的全新绘制短篇漫画本，收录两篇短篇漫画和搞笑四格。包括在星空下享受幽会的两人、谈论新宠物的两人等☆请享受大蜈蚣与大天狗这一别具一格的异种间恋爱♪</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72662/" title="(C96) 无法反抗掌权者、两格就堕落的本子~,(C96) 无法反抗掌权者、两格就堕落的本子~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/wufafankangquianlizhe/1796390743.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/wufafankangquianlizhe/1796390743.jpg.328x422.jpg" alt="(C96) 无法反抗掌权者、两格就堕落的本子~漫画" /></div>
+                                    <div class="card-title">(C96) 无法反抗掌权者、两格就堕落的本子~</div>
+                                    <div class="card-text">标题说很清楚了。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72661/" title="和杏子一起！~,和杏子一起！~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/hexingziyiqi/1796390867.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/hexingziyiqi/1796390867.jpg.328x422.jpg" alt="和杏子一起！~漫画" /></div>
+                                    <div class="card-title">和杏子一起！~</div>
+                                    <div class="card-text">找借口迫害杏子的漫画。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72660/" title="(C108) 初星学园的骚乱！~,(C108) 初星学园的骚乱！~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/chuxingxueyuandesaoluan/1796391014.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/chuxingxueyuandesaoluan/1796391014.jpg.328x422.jpg" alt="(C108) 初星学园的骚乱！~漫画" /></div>
+                                    <div class="card-title">(C108) 初星学园的骚乱！~</div>
+                                    <div class="card-text">《学园偶像大师》四格漫画本。</div>
+                                </a>
+                            </li>
+                                                    <li class="card r1c3">
+                                <a href="/book/72650/" title="99级冒险者的首次领地经营~,99级冒险者的首次领地经营~漫画">
+                                    <div class="card-graph r3x4"><img class="lazy-image" src="https://tuer.justpic01pt.com:666/picbed/CPMH/99jimaoxianzhedeshoucilingdijingying/1796312064.jpg.328x422.jpg" data-src="https://tuer.justpic01pt.com:666/picbed/CPMH/99jimaoxianzhedeshoucilingdijingying/1796312064.jpg.328x422.jpg" alt="99级冒险者的首次领地经营~漫画" /></div>
+                                    <div class="card-title">99级冒险者的首次领地经营~</div>
+                                    <div class="card-text">高中生天草悠斗被传送到异世界布鲁斯，他和同伴一同出手，将世界从毁灭危机之中拯救出来。作为功绩的奖赏，一同奋战的女性圣堂骑士瓦尔特鲁德获封爵位与领地，悠斗也随之和她一起着手领地经营。悠斗时而借助魔法，时而活用现代知识，再加上近乎开挂的雄厚财力，接连攻克各式各样的难题！</div>
+                                </a>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+        </section>
+    </article>
+    <footer class="view-footer">
+    <div class="footer-nav">
+        <ul class="nav-list">
+            <li class="item" id="index">
+                <a href="/" title="首页">
+                    <figure class="figure">
+                        <i class="icon-home"></i>
+                        <figcaption class="text">首页</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="update">
+                <a href="/update/1.html">
+                    <figure class="figure">
+                        <i class="icon-update"></i>
+                        <figcaption class="text">更新</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="top">
+                <a href="/top/alldj.html">
+                    <figure class="figure">
+                        <i class="ift-fire" style="font-size:0.7rem;color: #b6b6b6;"></i>
+                        <figcaption class="text">排行</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="book">
+                <a href="/booklists/9/全部/3/1.html">
+                    <figure class="figure">
+                        <i class="icon-bookshelf"></i>
+                        <figcaption class="text">书库</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="user">
+                <a href="/user/index" rel="nofollow">
+                    <figure class="figure">
+                        <i class="icon-mine"></i>
+                        <figcaption class="text">我的</figcaption>
+                    </figure>
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+<script src="/static/system/badges.js?v=5"></script>
+<script src="/static/system/fav_local.js?v=1"></script>
+</section>
+<section class="view-port slide-wrap" id="js_searchCenter" style="display: none;">
+    <header class="view-header">
+        <div class="header-wrap">
+            <div class="header-left search-header-left"><span class="header-icon js_searchBack"><i class="ift-back"></i></span></div>
+            <div class="header-center header-pull-right">
+                <div class="search-container">
+                    <input class="search-area" maxlength="40" type="text" value="" placeholder="搜索漫画名或者作者">
+                    <span class="search-btn js_searchBtn"><i class="ift-search"></i></span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <article class="view-body search-wapper" id="js_searchWapper">
+        <div class="content">
+            <div class="hot-search" id="js_hotSearch"><div class="hot-hd">热门搜索</div>
+                <ul class="hot-tags">
+                                            <li class="tag"><a href="/book/38450/">我！天命大反派</a></li>
+                                            <li class="tag"><a href="/book/103/">一人之下</a></li>
+                                            <li class="tag"><a href="/book/24/">斗破苍穹</a></li>
+                                            <li class="tag"><a href="/book/3431/">我为邪帝</a></li>
+                                            <li class="tag"><a href="/book/5539/">全知读者视角</a></li>
+                                            <li class="tag"><a href="/book/6377/">魔皇大管家</a></li>
+                                            <li class="tag"><a href="/book/48494/">高武：登陆未来一万年</a></li>
+                                            <li class="tag"><a href="/book/44694/">从大树开始的进化</a></li>
+                                            <li class="tag"><a href="/book/5689/">开局一座山</a></li>
+                                            <li class="tag"><a href="/book/38439/">星甲魂将传</a></li>
+                                            <li class="tag"><a href="/book/50820/">死灵法师！我即是天灾</a></li>
+                                            <li class="tag"><a href="/book/37154/">这一世我要当至尊</a></li>
+                                    </ul>
+            </div>
+            <div class="hisSrch"></div>
+            <div class="tmpSrch" style="display: none;"></div>
+        </div>
+    </article>
+</section>
+<script src="/static/system/jquery.min.js?v=1795516241"></script>
+<script src="/static/shipman_m/js/base.js"></script>
+<script src="/static/shipman_m/js/swiper-bundle.min.js?v=1680982218"></script>
+<script src="/static/shipman_m/js/index.js"></script>
+<script>$('#index').addClass('active');$('.icon-home').removeClass('icon-home').addClass('icon-home-active')</script>
+</body>
+</html>

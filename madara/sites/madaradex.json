@@ -1,0 +1,41 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.madaradex",
+    "name": "MadaraDex",
+    "lang": "en",
+    "versionCode": 71,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 2136088453725931591,
+      "name": "MadaraDex",
+      "lang": "en",
+      "baseUrl": "https://madaradex.org",
+      "mangaSubString": "all",
+      "archiveSelector": "article.mdxr-card",
+      "archiveUrlSelector": "h3 a",
+      "nextPageSelector": "a[rel=next]",
+      "mangaDetailsSelectorTitle": "#mdxr-series-title",
+      "mangaDetailsSelectorAuthor": "[data-detail-field='author'] a",
+      "mangaDetailsSelectorArtist": "[data-detail-field='artist'] a",
+      "mangaDetailsSelectorStatus": "[data-detail-field='status']",
+      "mangaDetailsSelectorDescription": "#mdxr-summary-text",
+      "mangaDetailsSelectorThumbnail": ".mdxr-series-cover img",
+      "mangaDetailsSelectorGenre": "[data-term-group='genres'] a.mdxr-detail-term",
+      "mangaDetailsSelectorTag": "[data-term-group='tags'] a.mdxr-detail-term",
+      "seriesTypeSelector": ".mdxr-type-badge",
+      "altNameSelector": "[data-alternative-preview] bdi",
+      "chapterNameSelector": ".mdxr-chapter-name",
+      "chapterDateSelector": "time.chapter-release-date",
+      "chapterAjaxPaginatedParam": "mdxr_chapter_page",
+      "supportsPostId": false,
+      "chapterMode": "mangaAjaxPaginated",
+      "quirks": [
+        "htmlArchive"
+      ],
+      "readerImageAttribute": "data-mdx-protected-src",
+      "readerChallengeHost": "cdn.madaradex.org"
+    }
+  ]
+}

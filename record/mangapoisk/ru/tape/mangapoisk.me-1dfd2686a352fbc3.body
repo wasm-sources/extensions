@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html  lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
+            <link rel="canonical" href="https://mangapoisk.me/manga/zzzz-missing">
+        <link rel="apple-touch-icon" href="https://mangapoisk.me/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="https://mangapoisk.me/apple-touch-icon-57x57.png"/>
+    <link rel="apple-touch-icon" sizes="72x72" href="https://mangapoisk.me/apple-touch-icon-72x72.png"/>
+    <link rel="apple-touch-icon" sizes="76x76" href="https://mangapoisk.me/apple-touch-icon-76x76.png"/>
+    <link rel="apple-touch-icon" sizes="114x114" href="https://mangapoisk.me/apple-touch-icon-114x114.png"/>
+    <link rel="apple-touch-icon" sizes="120x120" href="https://mangapoisk.me/apple-touch-icon-120x120.png"/>
+    <link rel="apple-touch-icon" sizes="144x144" href="https://mangapoisk.me/apple-touch-icon-144x144.png"/>
+    <link rel="apple-touch-icon" sizes="152x152" href="https://mangapoisk.me/apple-touch-icon-152x152.png"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://mangapoisk.me/apple-touch-icon-180x180.png"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="https://mangapoisk.me/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://mangapoisk.me/favicon-16x16.png">
+    <link rel="shortcut icon" href="https://mangapoisk.me/favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="https://mangapoisk.me/site.webmanifest">
+    <link rel="mask-icon" href="https://mangapoisk.me/safari-pinned-tab.svg" color="#5bbad5">
+
+    <link rel="preconnect" href="https://static3.mangapoisk.me">
+            <link rel="preconnect" href="https://ddb404e7-a763-4312-8e2d-04eb348534e4.selcdn.net">
+    
+    
+    <script>
+    window.rsyaRender = function (params, attempt) {
+        var el = document.getElementById(params.renderTo);
+        if (!el) {
+            
+            
+            
+            if ((attempt || 0) < 10) {
+                requestAnimationFrame(function () {
+                    window.rsyaRender(params, (attempt || 0) + 1);
+                });
+            }
+            return;
+        }
+
+        
+        
+        
+        
+        var eager = !!params.eager;
+        delete params.eager;
+
+        var container = el.closest('.ad-container');
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        var content = el.closest('.ad-content');
+        if (content && content.style.maxHeight && !el.style.maxHeight) {
+            el.style.maxHeight = content.style.maxHeight;
+        }
+
+        var placeholder = container && container.querySelector('.ad-placeholder');
+        if (placeholder && placeholder.parentNode !== el) {
+            el.appendChild(placeholder);
+        }
+
+        
+        
+        
+        var settled = false;
+        var collapse = function () {
+            if (settled) {
+                return;
+            }
+            settled = true;
+
+            
+            
+            
+            
+            
+            var tpl = container && container.querySelector('template.ad-fallback');
+            if (tpl) {
+                
+                
+                
+                
+                el.replaceChildren(tpl.content.cloneNode(true));
+                return;
+            }
+
+            if (!eager) {
+                (container || el).style.display = 'none';
+            }
+        };
+
+        var render = function () {
+            params.darkTheme = document.documentElement.classList.contains('dark')
+                || document.body.classList.contains('dark');
+            params.onError = collapse;
+            
+            window.yaContextCb.push(function () {
+                Ya.Context.AdvManager.render(params, collapse);
+            });
+        };
+
+        if (eager || typeof IntersectionObserver === 'undefined') {
+            render();
+            return;
+        }
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                observer.unobserve(entry.target);
+                if (!entry.target._rsyaRendered) {
+                    entry.target._rsyaRendered = true;
+                    render();
+                }
+            });
+        }, {rootMargin: '4000px 0px'});
+        observer.observe(el);
+    };
+</script>
+<script>
+    document.addEventListener('adops:nofill', function (e) {
+        var el = e.target;
+        if (!el || !el.closest) return;
+        var container = el.closest('.ad-container');
+        var tpl = container && container.querySelector('template.ad-fallback');
+        if (tpl) {
+            e.preventDefault();
+            el.replaceChildren(tpl.content.cloneNode(true));
+            return;
+        }
+        if (container && el.getAttribute('data-adops-preserve-height') !== '1') {
+            e.preventDefault();
+            container.style.display = 'none';
+        }
+    });
+    document.addEventListener('inertia:navigate', function () {
+        if (window.adops && typeof window.adops.navigate === 'function') {
+            window.adops.navigate();
+        }
+    });
+</script>
+<script async src="/adops/w.js" data-adops-arm="smartlazy"></script>
+    <!-- Yandex.RTB -->
+<script>window.yaContextCb=window.yaContextCb||[]</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+
+    <link rel="preload" as="style" href="https://mangapoisk.me/build/assets/app-5dbe98d7.css" /><link rel="preload" as="style" href="https://mangapoisk.me/build/assets/app-3790bdb5.css" /><link rel="modulepreload" as="script" href="https://mangapoisk.me/build/assets/app-7296e1f4.js" /><link rel="stylesheet" href="https://mangapoisk.me/build/assets/app-5dbe98d7.css" data-navigate-track="reload" /><link rel="stylesheet" href="https://mangapoisk.me/build/assets/app-3790bdb5.css" data-navigate-track="reload" /><script type="module" src="https://mangapoisk.me/build/assets/app-7296e1f4.js" data-navigate-track="reload"></script>    <title>Страница не найдена</title><!-- HEAD_svelte-1ika62j_START --><meta name="description" content="Извините, страница, которую вы ищете, не найдена."><!-- HEAD_svelte-1ika62j_END -->
+<style data-vite-css></style>    <script>
+    (function () {
+        var CF = "static3.mangapoisk.me";
+        var BUNNY = 'static' + '2.mangapoisk.me';
+        var COOKIE = "cdn_bunny2";
+        var STALL_MS = 8000;
+        var STRIKES = 2;
+        var DEMOTE_DAYS = 7;
+        var demoted = false;
+        var strikes = 0;
+        var struck = new WeakSet();
+
+        function onCf(img) {
+            return (img.currentSrc || img.src || '').indexOf(CF) !== -1;
+        }
+
+        function swap(img) {
+            var picture = img.parentElement;
+            if (picture && picture.tagName === 'PICTURE') {
+                picture.querySelectorAll('source[srcset]').forEach(function (s) {
+                    s.srcset = s.srcset.split(CF).join(BUNNY);
+                });
+            }
+            if (img.srcset) img.srcset = img.srcset.split(CF).join(BUNNY);
+            if (img.src.indexOf(CF) !== -1) img.src = img.src.split(CF).join(BUNNY);
+        }
+
+        function demote(reason) {
+            if (demoted) return;
+            demoted = true;
+            document.cookie = COOKIE + '=1; path=/; max-age=' + (DEMOTE_DAYS * 86400) + '; SameSite=Lax; Secure';
+            document.querySelectorAll('img').forEach(function (img) {
+                if (onCf(img) || pointsAtCf(img)) swap(img);
+            });
+            if (window.siteAnalitics) window.siteAnalitics.event('cdn_fallback', {reason: reason});
+        }
+
+        
+        function strike(img, reason) {
+            swap(img);
+            if (struck.has(img)) return;
+            struck.add(img);
+            if (++strikes >= STRIKES) demote(reason);
+        }
+
+        
+        
+        
+        
+        
+        function pointsAtCf(img) {
+            return (img.getAttribute('src') || '').indexOf(CF) !== -1 || (img.srcset || '').indexOf(CF) !== -1;
+        }
+
+        if (window.MutationObserver) {
+            new MutationObserver(function (records) {
+                records.forEach(function (r) {
+                    if (r.type === 'attributes') {
+                        if (r.target.tagName === 'IMG' && (demoted || struck.has(r.target)) && pointsAtCf(r.target)) swap(r.target);
+                    } else if (demoted) {
+                        r.addedNodes.forEach(function (n) {
+                            if (n.nodeType !== 1) return;
+                            (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img')).forEach(function (img) {
+                                if (pointsAtCf(img)) swap(img);
+                            });
+                        });
+                    }
+                });
+            }).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'srcset']});
+        }
+
+        document.addEventListener('error', function (e) {
+            var img = e.target;
+            if (!img || img.tagName !== 'IMG' || !onCf(img)) return;
+            if (demoted) swap(img);
+            else strike(img, 'error');
+        }, true);
+
+        if (!window.IntersectionObserver || !window.WeakSet) return;
+
+        var onScreen = new Set();
+        var since = new Map();
+        var watched = new WeakSet();
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    onScreen.add(e.target);
+                } else {
+                    onScreen.delete(e.target);
+                    since.delete(e.target);
+                }
+            });
+        });
+
+        function forget(img) {
+            io.unobserve(img);
+            onScreen.delete(img);
+            since.delete(img);
+        }
+
+        
+        
+        
+        setInterval(function () {
+            if (demoted) return;
+            if (document.visibilityState !== 'visible') {
+                since.clear();
+                return;
+            }
+            document.querySelectorAll('img').forEach(function (img) {
+                if (!watched.has(img) && !img.complete && onCf(img)) {
+                    watched.add(img);
+                    io.observe(img);
+                }
+            });
+            var now = Date.now();
+            onScreen.forEach(function (img) {
+                if (img.complete || !onCf(img) || !img.isConnected) return forget(img);
+                if (!since.has(img)) return since.set(img, now);
+                if (now - since.get(img) > STALL_MS) {
+                    forget(img);
+                    strike(img, 'stall');
+                }
+            });
+        }, 2000);
+    })();
+</script>
+</head>
+<body class="overflow-x-hidden" data-theme="default-theme">
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-clock" viewBox="0 0 20 20" fill="none">
+            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                  d="M10 6v4l3.276 3.276M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 22 20" fill="currentColor">
+            <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+        </symbol>
+    </svg>
+    <div data-server-rendered="true" id="app" data-page="{&quot;component&quot;:&quot;Error/Show&quot;,&quot;props&quot;:{&quot;errors&quot;:{},&quot;isYaoiHidden&quot;:0,&quot;theme&quot;:&quot;default-theme&quot;,&quot;defaultTheme&quot;:&quot;default-theme&quot;,&quot;telegramChatExist&quot;:false,&quot;telegramBotUrl&quot;:&quot;https://t.me/mangapoiskrubot?start=null&quot;,&quot;flash&quot;:{&quot;status&quot;:null},&quot;csrf_token&quot;:&quot;xDyCSEMu7CAEHdY49lIejnLxqu2Th0TFtxVwfEtP&quot;,&quot;multi_tenant_active&quot;:true,&quot;adult_host&quot;:false,&quot;analyticsVariants&quot;:{&quot;adops_smartlazy&quot;:&quot;smartlazy&quot;},&quot;analyticsPageType&quot;:&quot;book&quot;,&quot;pushSubscriptionsExist&quot;:false,&quot;config&quot;:{&quot;app.name&quot;:&quot;MangaPoisk&quot;,&quot;app.url&quot;:&quot;https://mangapoisk.me&quot;},&quot;settings&quot;:{&quot;localName&quot;:&quot;МангаПоиск&quot;,&quot;localNameShort&quot;:&quot;МП&quot;,&quot;slogan&quot;:&quot;MangaPoisk.me Найди свою мангу&quot;,&quot;hide_recommendations&quot;:null,&quot;hide_top&quot;:null,&quot;footer&quot;:&quot;Почему вы должны &lt;a href=\&quot;/\&quot; class=\&quot;text-light\&quot;&gt;&lt;h1 class=\&quot;h6 d-inline-block\&quot;&gt;читать мангу онлайн&lt;/h1&gt;&lt;/a&gt; на &lt;b&gt;MangaPoisk.me?&lt;/b&gt;&lt;br&gt;\n    &lt;p style=\&quot;font-size: 14px;\&quot;&gt;\n        Есть много причин, по которым вы должны читать Мангу онлайн, и если вы являетесь поклонником этого уникального стиля рассказывания историй, то узнавать о них\n        просто необходимо.\n        Манга - это вид комиксов японского происхождения. Манга пользуется большой популярностью по всему миру, и читают ее практически во всех странах.\n        В России манга настолько популярна, что можно найти даже самые редкие манги в русском переводе.\n        MangaPoisk.me предлагает для онлайн чтения больший выбор манги разных жанров на любой вкус.\n        У нас вы можете читать мангу удобным для вас способом, как с ПК, так и с мобильных устройств.\n        Благодаря использованию CDN, манга грузится невероятно быстро, где бы вы не находились.\n    &lt;/p&gt;\n&lt;br&gt;&quot;,&quot;copyright&quot;:&quot;MangaPoisk.me, все права защищены.&quot;,&quot;title&quot;:&quot;МангаПоиск. Читать мангу онлайн&quot;,&quot;description&quot;:&quot;Чтение манги на русском онлайн, каталог манги, переводы манги, топ манги. Самые популярные манги в рунете.&quot;,&quot;text_chapters&quot;:null},&quot;locale&quot;:&quot;ru_RU&quot;,&quot;status&quot;:404,&quot;auth&quot;:{&quot;user&quot;:null},&quot;links&quot;:{&quot;login&quot;:&quot;https://mangapoisk.me/login?redirectTo=https%3A%2F%2Fmangapoisk.me%2Fmanga%2Fzzzz-missing&quot;,&quot;register&quot;:&quot;https://mangapoisk.me/register?redirectTo=https%3A%2F%2Fmangapoisk.me%2Fmanga%2Fzzzz-missing&quot;}},&quot;url&quot;:&quot;/manga/zzzz-missing?tab=chapters&quot;,&quot;version&quot;:&quot;1796562061&quot;,&quot;clearHistory&quot;:false,&quot;encryptHistory&quot;:false}">      <div id="appShell" class="w-full h-full flex flex-col overflow-hidden " data-testid="app-shell"> <header id="shell-header" class="flex-none z-10"> <nav class="fixed bg-surface-100-800-token text-surface-600-300-token shadow-2xl px-2 py-2.5 xs:px-1 lg:px-4 w-full"><div class="mx-auto flex flex-wrap justify-between items-center md:flex-nowrap max-w-full container "> <a class="flex items-center" title="MangaPoisk.me Найди свою мангу" href="/"><img src="/images/logo_mini.png" width="30" height="35" alt="MangaPoisk" title="MangaPoisk"> <span class="navbar-menu self-center whitespace-nowrap ml-1 !text-base !px-0 sm:!text-xl font-semibold !bg-transparent">МангаПоиск</span> </a> <div class="flex md:order-2 justify-content-end"><button aria-label="Dark mode" type="button" class="navbar-button" data-svelte-h="svelte-1t9dsw9"><span class="hidden dark:block"><svg class="w-6 h-6 xs:w-5 xs:h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1
+    0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></span> <span class="block dark:hidden"><svg class="w-6 h-6 xs:w-5 xs:h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg></span></button>  <button aria-label="Поиск" type="button" class="lg:!hidden navbar-button"><svg class="w-6 h-6 xs:w-5 xs:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"></path></svg></button> <div class="hidden relative lg:block mx-3"><div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none"><svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"></path></svg></div> <input id="search-navbar" class="textarea focus:!filter-none hover:!filter-none border-1 focus:!outline-0 block w-full text-sm pl-10" placeholder="Поиск" title="* Введите поисковый запрос"></div>  <div class="hidden md:block" data-popup="fake-popup"></div> <button type="button" class="md:!hidden navbar-button" aria-controls="navbar-hamburger" aria-expanded="false" data-svelte-h="svelte-10gfdv2"><span class="sr-only">Open main menu</span> <svg class="w-5 h-5 xs:w-4 xs:h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"></path></svg></button></div> <div id="navbar-hamburger" data-popup="dropdown-navbar" class="hidden md:ml-2 w-full md:w-auto flex-auto max-md:!left-0 max-md:card !rounded max-md:shadow-2xl !ring-0 !border-t-transparent !border-t-0 md:!block md:!static md:!opacity-100 !duration-0"><ul class="flex flex-col p-2 mt-4 md:flex-row md:space-x-2 lg:space-x-5 md:mt-0 text-sm font-medium whitespace-nowrap"><li class="navbar-menu"> <a class="w-full h-full block" href="/manga">Каталог</a></li> <li class="navbar-menu"> <a class="w-full h-full block" href="/genre">Жанры</a></li> <li class="navbar-menu"> <a class="w-full h-full block" href="/recommendations">Рекомендации</a></li> <li class="navbar-menu"> <a class="w-full h-full block" href="/top">Топ 100</a></li> <li class="navbar-menu"><a href="https://mangapoisk.me/login?redirectTo=https%3A%2F%2Fmangapoisk.me%2Fmanga%2Fzzzz-missing" rel="nofollow" class="flex items-center w-full h-full"><svg class="mr-1 w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 15"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 7.5h11m0 0L8 3.786M12 7.5l-4 3.714M12 1h3c.53 0 1.04.196 1.414.544.375.348.586.82.586 1.313v9.286c0 .492-.21.965-.586 1.313A2.081 2.081 0 0 1 15 14h-3"></path></svg> Вход</a></li> <li class="navbar-menu"><a href="https://mangapoisk.me/register?redirectTo=https%3A%2F%2Fmangapoisk.me%2Fmanga%2Fzzzz-missing" rel="nofollow" class="flex items-center w-full h-full"><svg class="mr-1 w-5 h-5 md:hidden lg:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 18"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-2 3h4a4 4 0 0 1 4 4v2H1v-2a4 4 0 0 1 4-4Z"></path></svg> Регистрация</a></li> </ul></div></div></nav> </header>  <div class="flex-auto w-full h-full flex overflow-hidden">   <div id="page" class=" flex-1 overflow-x-hidden flex flex-col" style="scrollbar-gutter: auto;">   <main id="page-content" class="flex-auto "><div class="mt-[64px]">  <div class="container mx-auto py-4"><div class="card py-1 px-4 xs:px-2 min-h-[300px]"><header class="card-header"><h1 class="mb-2 text-center h1">404: Страница не найдена</h1></header> <section class="p-4 flex flex-col space-y-4 w-full"><div class="text-xl text-center">Извините, страница, которую вы ищете, не найдена.</div>  <a class="mx-auto btn btn-lg variant-filled-secondary" href="/">Перейти на главную</a></section></div></div></div></main>  </div>  </div>  <footer id="shell-footer" class="flex-none "><footer class="flex-none"><footer class="card rounded-none shadow-2xl p-4 md:px-6 md:py-8 bg-surface-100-800-token"><div class="sm:flex sm:items-center sm:justify-between"><ul class="flex flex-wrap justify-between items-center mb-6 text-md sm:mb-0 text-surface-600-300-token"><li class="m-2"> <a href="/legal">Пользовательское соглашение</a></li> <li class="m-2"> <a href="/copyright">Правообладателям</a></li>  <li class="m-2"> <a href="/dataDeletion">Удаление персональных данных</a></li> <li class="m-2"> <a href="/privacyPolicy">Политика конфиденциальности</a></li></ul></div> <hr class="my-6 sm:mx-auto lg:my-8"> <div class="text-center"> <span class="text-surface-600-300-token">© 2026 MangaPoisk.me, все права защищены. <br></span></div></footer></footer> </footer></div></div>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js?v=10')
+                    .then((reg) => console.log('SW Registered'))
+                    .catch((err) => console.log('SW Fail', err));
+            });
+        }
+    </script>
+
+    
+    <div data-analytics-variants="{&quot;adops_smartlazy&quot;:&quot;smartlazy&quot;}"
+     data-analytics-entry-variants="{}"
+      data-analytics-page-type="book"      hidden></div>
+
+<script>
+    window.siteAnalitics = (function () {
+        
+        
+        
+        let hits = 0;
+
+        return {
+            
+            
+            pageview: function () {
+                if (typeof window.ym !== 'function' || !window.YM_ID) return;
+                hits++;
+                
+                
+                
+                const isEntry = hits === 1
+                    && window.document.referrer.indexOf(window.location.origin) !== 0;
+                
+                
+                setTimeout(function () {
+                    const options = {
+                        title: window.document.title,
+                        referer: window.document.referrer,
+                    };
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    const ab = window.document.querySelector('[data-analytics-variants]');
+                    if (ab) {
+                        let variants = {};
+                        try {
+                            variants = JSON.parse(ab.dataset.analyticsVariants || '{}');
+                        } catch (e) {
+                            variants = {};
+                        }
+                        for (const exp in variants) {
+                            options.params = options.params || {};
+                            options.params['ab_' + exp] = variants[exp];
+                            if (isEntry) {
+                                options.params['ab_' + exp + '_entry'] = variants[exp];
+                            }
+                        }
+                    }
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    if (ab && isEntry) {
+                        let entryVariants = {};
+                        try {
+                            entryVariants = JSON.parse(ab.dataset.analyticsEntryVariants || '{}');
+                        } catch (e) {
+                            entryVariants = {};
+                        }
+                        for (const exp in entryVariants) {
+                            options.params = options.params || {};
+                            options.params['ab_' + exp] = entryVariants[exp];
+                        }
+                    }
+                    const pt = window.document.querySelector('[data-analytics-page-type]');
+                    if (isEntry && pt && pt.dataset.analyticsPageType) {
+                        options.params = options.params || {};
+                        options.params.entry_page_type = pt.dataset.analyticsPageType;
+                    }
+                    window.ym(window.YM_ID, 'hit', window.location.href, options);
+                }, 20);
+            },
+
+            
+            
+            
+            
+            
+            event: function (name, params) {
+                if (typeof window.ym === 'function' && window.YM_ID) {
+                    window.ym(window.YM_ID, 'reachGoal', name, params || {});
+                }
+            },
+
+            
+            
+            
+            
+            visitParams: function (params) {
+                if (params && typeof window.ym === 'function' && window.YM_ID) {
+                    window.ym(window.YM_ID, 'params', params);
+                }
+            },
+        };
+    })();
+
+    
+    
+    
+    window.metricaHit = function () {
+        window.siteAnalitics.pageview();
+    };
+</script>
+
+<script>
+    (function () {
+        var END = Date.parse('2026-12-03T00:00:00+03:00');
+        var KEY = 'cdn_probe_1';
+        var BIG = '/pages/11063/1121067/0omDFRmURJCdPIqwh8OVs2KvcVZTpnctitsGcUg6.webp?probe=1';
+        var BIG_BYTES = 329262;
+        var SMALL = '/posters/12348/X3p9C6vnDGdVTtzRKHh5UqnUXPPel6jpiCy6UqDf_micro.jpg?probe=1';
+        
+        var HOSTS = {bunny: 'https://static' + '2.mangapoisk.me', cf: 'https://static3.mangapoisk.me'};
+        var TIMEOUT = 20000;
+
+        if (Date.now() > END || !window.performance) return;
+        var conn = navigator.connection;
+        if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+        try {
+            if (Date.now() - (+localStorage.getItem(KEY) || 0) < 864e5) return;
+        } catch (e) {
+            return; 
+        }
+
+        function send(key, value) {
+            var probe = {};
+            probe[key] = value;
+            if (window.siteAnalitics) window.siteAnalitics.visitParams({cdn_probe: probe});
+        }
+
+        function speedBucket(kBps) {
+            if (kBps < 100) return '0: <100 KB/s';
+            if (kBps < 300) return '1: 100-300 KB/s';
+            if (kBps < 1000) return '2: 0.3-1 MB/s';
+            if (kBps < 3000) return '3: 1-3 MB/s';
+            if (kBps < 10000) return '4: 3-10 MB/s';
+            return '5: >10 MB/s';
+        }
+
+        function timeBucket(ms) {
+            if (ms < 1000) return '0: <1s';
+            if (ms < 3000) return '1: 1-3s';
+            if (ms < 10000) return '2: 3-10s';
+            return '3: >10s';
+        }
+
+        var inFlight = null;
+        window.addEventListener('pagehide', function () {
+            if (!inFlight) return;
+            send(inFlight.key, {result: 'unfinished', time: timeBucket(performance.now() - inFlight.t0)});
+            inFlight = null;
+        });
+
+        
+        
+        
+        function load(key, url, cb) {
+            var img = new Image();
+            var t0 = performance.now();
+            var timer;
+            inFlight = {key: key, t0: t0};
+            function finish(result) {
+                if (!inFlight || inFlight.key !== key) return;
+                inFlight = null;
+                clearTimeout(timer);
+                img.onload = img.onerror = null;
+                if (result === 'timeout') img.src = '';
+                var ms = performance.now() - t0;
+                var entry = performance.getEntriesByName ? performance.getEntriesByName(url).pop() : null;
+                if (result === 'ok' && entry && entry.duration > 0) ms = entry.duration;
+                cb(result, ms);
+            }
+            timer = setTimeout(function () { finish('timeout'); }, TIMEOUT);
+            img.onload = function () { finish('ok'); };
+            img.onerror = function () { finish('error'); };
+            img.src = url;
+        }
+
+        function big(key, next) {
+            load(key, HOSTS[key] + BIG, function (result, ms) {
+                var r = {result: result, time: timeBucket(ms)};
+                if (result === 'ok') {
+                    r.kBps = Math.round(BIG_BYTES / ms);
+                    r.speed = speedBucket(r.kBps);
+                }
+                send(key, r);
+                next();
+            });
+        }
+
+        function run() {
+            try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+            var order = Math.random() < 0.5 ? ['bunny', 'cf'] : ['cf', 'bunny'];
+            send('first', order[0]);
+            big(order[0], function () {
+                big(order[1], function () {
+                    load('cf_small', HOSTS.cf + SMALL, function (result, ms) {
+                        send('cf_small', {result: result, time: timeBucket(ms)});
+                    });
+                });
+            });
+        }
+
+        function schedule() {
+            setTimeout(function () {
+                if (window.requestIdleCallback) window.requestIdleCallback(run, {timeout: 5000});
+                else run();
+            }, 10000);
+        }
+
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule);
+    })();
+</script>
+    <!-- Yandex.Metrika counter --> <script type="text/javascript" > (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date(); for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }} k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}) (window, document, "script", "https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js", "ym"); ym(51895784, "init", { defer: true, clickmap:true, trackLinks:true, accurateTrackBounce:true }); window.YM_ID = 51895784; </script> <noscript><div><img src="https://mc.yandex.ru/watch/51895784" style="position:absolute; left:-9999px;" alt="" /></div></noscript> <!-- /Yandex.Metrika counter -->
+
+<!-- Yandex.RTB global blocks -->
+<script>
+(function () {
+    var FLOOR_DELAY = 10000;         // ms after load / navigation before the floor ad is attempted
+    var FULLSCREEN_MIN_AGE = 5000;   // ms the page must be open before a fullscreen may show
+    var FLOOR_MIN_INTERVAL = 30000;  // ms minimum between two floor renders
+
+    var touch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
+        || /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    var PLATFORM = touch ? "touch" : "desktop";
+    var FLOOR_BLOCK = touch ? "R-A-19614957-5" : "R-A-19614957-7";
+    var FULLSCREEN_BLOCK = touch ? "R-A-19614957-6" : "R-A-19614957-8";
+
+    var loadedAt = Date.now();
+    var floorTimer = null, floorRenderedAt = 0;
+
+    var render = function (blockId, type) {
+        window.yaContextCb = window.yaContextCb || [];
+        window.yaContextCb.push(function () {
+            try {
+                Ya.Context.AdvManager.render({ blockId: blockId, type: type, platform: PLATFORM });
+            } catch (e) {}
+        });
+    };
+
+    var scheduleFloor = function () {
+        if (floorTimer) return;                                    // an attempt is already pending
+        floorTimer = setTimeout(function () {
+            floorTimer = null;
+            if (Date.now() - floorRenderedAt < FLOOR_MIN_INTERVAL) return;
+            floorRenderedAt = Date.now();
+            render(FLOOR_BLOCK, "floorAd");
+        }, FLOOR_DELAY);
+    };
+
+    window.initGlobalAds = function () {
+        scheduleFloor();
+        // Fullscreen only after a real navigation: the initial-load event
+        // arrives within a moment of this script running, so the age check is
+        // what keeps it off the entry page.
+        if (Date.now() - loadedAt >= FULLSCREEN_MIN_AGE) {
+            render(FULLSCREEN_BLOCK, "fullscreen");
+        }
+    };
+
+    scheduleFloor();	// initial page load
+})();
+</script>
+</body>
+</html>

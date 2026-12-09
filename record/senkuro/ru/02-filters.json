@@ -1,0 +1,194 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1452500215874655811
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Сортировка",
+   "values": [
+    "По рейтингу",
+    "По популярности"
+   ],
+   "default": {
+    "index": 1,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Тип",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Манга",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Манхва",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Маньхуа",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Комикс",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "OEL Манга",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "РуМанга",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Формат",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Сборник",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Додзинси",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "В цвете",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Сингл",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Веб",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Вебтун",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ёнкома",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Short",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Статус",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Анонс",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Онгоинг",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Выпущено",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Приостановлено",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Отменено",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Статус перевода",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Переводится",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Завершён",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Заморожен",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Заброшен",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Возрастное ограничение",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "0+",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "12+",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "16+",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "18+",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Нажмите «Сбросить», чтобы загрузить фильтры"
+  }
+ ],
+ "recordedAt": 1796549697506
+}

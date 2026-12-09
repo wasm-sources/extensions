@@ -1,0 +1,31 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.yuriverso",
+    "name": "Yuri on Air",
+    "lang": "pt",
+    "versionCode": 68,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 4476506734614164770,
+      "name": "Yuri on Air",
+      "lang": "pt-BR",
+      "baseUrl": "https://yurionair.top",
+      "chapterMode": "mangaAjax",
+      "archiveUrlSelector": ".post-title a:not(:has(.manga-title-badges))",
+      "genreDirectory": "manga-genero",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "chapterDateLocale": "pt-BR",
+      "rateLimit": {
+        "permits": 1,
+        "seconds": 2,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "htmlArchive",
+        "rateLimited"
+      ]
+    }
+  ]
+}

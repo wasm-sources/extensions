@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zero&#25644;&#36816;&#32593;</title>
+    
+    <!-- Tailwind CSS (static build for this page) -->
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <link rel="stylesheet" href="/pc/pc/assets/css/pc-tailwind.css?20260527" />
+    <script defer src="/static/zero/js/alpinejs.cdn.min.js?20260621"></script>
+    <link rel="stylesheet" href="/pc/pc/assets/css/pc-inline.css?20260621redis2" />
+    <script>
+        (function() {
+            const scriptSrc = '/pc/cnhkzhuanhuan/cnhk-browser.js?20260623b';
+            let loading = null;
+
+            function readLang() {
+                try {
+                    return localStorage.getItem('user_lang') === 'HK' ? 'HK' : 'CN';
+                } catch (e) {
+                    return 'CN';
+                }
+            }
+
+            function writeLang(lang) {
+                try {
+                    localStorage.setItem('user_lang', lang);
+                } catch (e) {}
+                document.cookie = 'user_lang=' + lang + '; path=/; max-age=31536000';
+            }
+
+            function loadConverter(callback) {
+                if (window.PcCnHk) {
+                    if (callback) callback(window.PcCnHk);
+                    return;
+                }
+                if (!loading) {
+                    loading = new Promise(function(resolve, reject) {
+                        const script = document.createElement('script');
+                        script.src = scriptSrc;
+                        script.onload = function() { resolve(window.PcCnHk); };
+                        script.onerror = function() {
+                            loading = null;
+                            reject(new Error('CN/HK converter load failed'));
+                        };
+                        document.head.appendChild(script);
+                    });
+                }
+                loading.then(function(api) {
+                    if (callback) callback(api);
+                }).catch(function(error) {
+                    console.error(error);
+                    document.documentElement.classList.remove('is-translating');
+                });
+            }
+
+            window.pcCnHkGetLang = readLang;
+            window.pcCnHkSetLang = function(newLang) {
+                const lang = newLang === 'HK' ? 'HK' : 'CN';
+                writeLang(lang);
+                if (lang === 'HK') {
+                    loadConverter(function(api) { api.setLang('HK'); });
+                } else {
+                    if (window.PcCnHk) window.PcCnHk.setLang('CN');
+                    location.reload();
+                }
+            };
+            if (readLang() === 'HK') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    loadConverter(function(api) { api.applySaved(); });
+                });
+            }
+        })();
+    </script>
+</head>
+<!-- 
+    x-data: Initialize Alpine.js state
+    toggleTheme: Toggle logic
+-->
+<body x-data="{ 
+    darkMode: localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+    uploadModalOpen: false,
+    isLoading: false,
+    lang: window.pcCnHkGetLang ? window.pcCnHkGetLang() : 'CN',
+    setLang(newLang) {
+        this.lang = newLang === 'HK' ? 'HK' : 'CN';
+        if (window.pcCnHkSetLang) window.pcCnHkSetLang(this.lang);
+    },
+    toggleTheme() {
+        this.darkMode = !this.darkMode;
+        if (this.darkMode) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('color-theme', 'dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('color-theme', 'light');
+        }
+    }
+}" class="pc-pc-page bg-gray-50 text-gray-900 dark:bg-darkbg-900 dark:text-gray-200 font-sans antialiased min-h-screen flex flex-col transition-colors duration-300">
+
+    <link rel="stylesheet" type="text/css" href="/data/cache/style_2_common.css?OGg" />
+<!--[if IE]><link rel="stylesheet" type="text/css" href="/data/cache/style_2_iefix.css?OGg" /><![endif]-->
+<script type="text/javascript">
+var STYLEID = '2', STATICURL = '/static/', IMGDIR = '/static/image/common', VERHASH = 'OGg', charset = 'utf-8', discuz_uid = '0', cookiepre = 'W6vj_2132_', cookiedomain = '', cookiepath = '/', showusercard = '1', attackevasive = '0', disallowfloat = 'newthread', creditnotice = '1|威望|,2|金钱|,3|贡献|', defaultstyle = '', REPORTURL = 'aHR0cDovL3d3dy56ZXJvYnl3MzMuY29tL3BjL3BjLz9jYXRlZ29yeV9pZD0yMyZwYWdlPTE=', SITEURL = 'http://www.zerobyw33.com/pc/pc/', JSPATH = '/data/cache/', CSSPATH = '/data/cache/style_', DYNAMICURL = '', DEFAULTAVATAR = './data/avatar/noavatar.svg';
+</script>
+<script src="/data/cache/common.js?OGg" type="text/javascript"></script>
+<script src="/static/js/mobile/jquery.min.js?OGg" type="text/javascript"></script>
+<script>jQuery.noConflict();</script>
+<link rel="stylesheet" type="text/css" href="/pc/pc/assets/css/pingguo-top.css?20260606avatar32" />
+<link rel="stylesheet" type="text/css" href="/static/zero/css/pc-navigation.css?v=1796386980" />
+<script defer src="/static/zero/js/pc-navigation.js?v=1796386736"></script>
+<div id="append_parent"></div><div id="ajaxwaitid"></div><div id="nv_forum" class="pg_index dz_pg_index dz_tbnvb dz_wide" data-zero-pc-navbar>
+		<div id="dz_btm_layer" class="topbox dz_nav_dismall">
+		<div class="dz_layer_top">
+			<div class="dz_btm_layer dz_nav">
+				<div class="dz_nav_logo">
+					<a href="/" title="zero搬运网" class="dzlogo"><img src="/template/discuzx5/static/logo-zero-x5-home.svg" alt="zero搬运网" class="boardlogo" id="boardlogo" border="0" /></a>
+				</div>
+				<div class="dz_layer_nav" data-zero-pc-nav style="--pc-din-nav-item-width:92px;--pc-din-nav-gap:14px;">
+					<ul data-zero-pc-links data-limit="8">
+						<li class="a" id="mn_N2110" ><a href="/pc/pc/" hidefocus="true"  >在线漫画</a></li><li id="mn_N86a0" ><a href="/pc/tiaozhuang/vip.php" hidefocus="true"  >VIP</a></li><li id="mn_Nb840" ><a href="/forum.php?mod=forumdisplay&fid=10" hidefocus="true"  >求搬运</a></li><li id="mn_N2909" ><a href="/forum.php?mod=viewthread&tid=6&extra=" hidefocus="true"  >没图</a></li><li id="mn_forum_2" ><a href="/forum.php" hidefocus="true"  >论坛</a></li><li id="mn_N07bc" ><a href="/forum.php?mod=viewthread&tid=7&extra=" hidefocus="true"  >客户端</a></li>						<li data-zero-pc-more hidden>
+							<details>
+								<summary>更多</summary>
+								<ul data-zero-pc-overflow></ul>
+							</details>
+						</li>
+					</ul>
+									</div>
+				<div class="dz_layer_dl"><div class="header-right">
+<div class="header-searcher">
+<div class="searcher-wrap">
+<form method="get" autocomplete="off" action="/pc/pc/"><input type="text" name="keyword" placeholder="&#35831;&#36755;&#20837;&#25628;&#32034;&#20869;&#23481;" value="" class="search-input"><button type="submit" class="search-icon" value="true"></button></form>
+</div>
+</div><button type="button" @click="toggleTheme()" class="dz-theme-placeholder pc-theme-toggle" title="&#20999;&#25442;&#28145;&#33394;/&#27973;&#33394;&#27169;&#24335;" aria-label="&#20999;&#25442;&#28145;&#33394;/&#27973;&#33394;&#27169;&#24335;"><svg x-show="darkMode" class="pc-theme-icon-when-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg><svg x-show="!darkMode" class="pc-theme-icon-when-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg></button>
+<div class="header-user-login">
+<div class="login_btn"><a href="/member.php?mod=logging&amp;action=login" onclick="showWindow('login', this.href)">登录</a></div>
+</div>
+</div>
+<script type="text/javascript">
+document.querySelectorAll('.header-user, .header-notice, .header-i18n, .header-client').forEach(function(element) {
+    element.addEventListener('mouseenter', function() {
+        this.classList.add('open');
+    });
+
+    element.addEventListener('mouseleave', function() {
+        this.classList.remove('open');
+    });
+});
+if($("qmenu_loop")){
+var qmenu_timer, qmenu_scroll_l;
+var qmenu_in = 0;
+var qmenu_width = 163;
+var qmenu_loop = $('qmenu_loop');
+var qmenu_all_width = 41 * $('qmenu_loopul').getElementsByTagName("li").length - qmenu_width;
+if(qmenu_all_width < 20){
+$('qmenu_an').style.display = 'none';
+}
+}
+function qmenu_move(qmenu_lr){
+if(qmenu_in == 0 && ((qmenu_lr == 1 && qmenu_loop.scrollLeft < qmenu_all_width) || (qmenu_lr == 0 && qmenu_loop.scrollLeft > 0))){
+qmenu_in = 1;
+qmenu_scroll_l = qmenu_loop.scrollLeft;
+qmenu_timer = setInterval(function(){
+qmenu_scroll(qmenu_lr);
+}, 10);
+}
+}
+function qmenu_scroll(qmenu_lr){
+if((qmenu_lr == 1 && qmenu_loop.scrollLeft >= qmenu_width + qmenu_scroll_l) || (qmenu_lr == 0 && ((qmenu_loop.scrollLeft <= qmenu_scroll_l - qmenu_width) || qmenu_loop.scrollLeft == 0))){
+clearInterval(qmenu_timer);
+qmenu_in = 0;
+}else{
+if(qmenu_lr == 1){
+qmenu_loop.scrollLeft += Math.round((qmenu_width + qmenu_scroll_l - qmenu_loop.scrollLeft) / 15) + 1;
+}else{
+qmenu_loop.scrollLeft -= Math.round((qmenu_width - (qmenu_scroll_l - qmenu_loop.scrollLeft)) / 15) + 1;
+}
+}
+}
+</script>
+</div>
+				<div class="clear"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<link rel="stylesheet" href="/static/zero/css/float-login-fix.css?20260621">
+<script>
+(function() {
+	function pcRootFloatUrl(value) {
+		if(!value || /^(?:[a-z][a-z0-9+\-.]*:|\/\/|\/|#|javascript:|mailto:)/i.test(value)) {
+			return value;
+		}
+		return '/' + value.replace(/^\.\//, '').replace(/^(?:\.\.\/)+/, '');
+	}
+
+	function pcRemoveFloatParam(url, name) {
+		var hashIndex = url.indexOf('#');
+		var hash = hashIndex === -1 ? '' : url.slice(hashIndex);
+		var cleanUrl = hashIndex === -1 ? url : url.slice(0, hashIndex);
+		var queryIndex = cleanUrl.indexOf('?');
+		if(queryIndex === -1) {
+			return url;
+		}
+		var base = cleanUrl.slice(0, queryIndex);
+		var query = cleanUrl.slice(queryIndex + 1).split('&').filter(function(part) {
+			return part.split('=')[0] !== name;
+		}).join('&');
+		return base + (query ? '?' + query : '') + hash;
+	}
+
+	function pcFixFloatLinks(root) {
+		if(!root || !root.querySelectorAll) {
+			return;
+		}
+		root.querySelectorAll('[href],[src],[action]').forEach(function(element) {
+			['href', 'src', 'action'].forEach(function(attr) {
+				var value = element.getAttribute(attr);
+				var rooted = pcRootFloatUrl(value);
+				if(rooted !== value) {
+					element.setAttribute(attr, rooted);
+				}
+			});
+		});
+		root.querySelectorAll('form[name="login"], form[id^="loginform_"]').forEach(function(form) {
+			var action = pcRemoveFloatParam(pcRootFloatUrl(form.getAttribute('action') || ''), 'inajax');
+			form.setAttribute('action', action);
+			form.setAttribute('target', '_self');
+			form.removeAttribute('onsubmit');
+			form.onsubmit = null;
+		});
+	}
+
+	var appendParent = document.getElementById('append_parent');
+	if(!appendParent || !window.MutationObserver) {
+		return;
+	}
+	pcFixFloatLinks(appendParent);
+	new MutationObserver(function(records) {
+		records.forEach(function(record) {
+			Array.prototype.forEach.call(record.addedNodes, function(node) {
+				if(node.nodeType === 1) {
+					pcFixFloatLinks(node);
+				}
+			});
+		});
+	}).observe(appendParent, { childList: true, subtree: true });
+})();
+</script>
+    <!-- Content -->
+    <main class="pc-list-main flex-grow max-w-7xl mx-auto w-full px-4 pt-4 pb-8 space-y-5">
+        
+        <!-- Filters -->
+        <section class="transition-colors">
+            <div class="bg-white dark:bg-white/5 px-6 py-3 rounded-2xl border border-gray-300 dark:border-white/20 shadow-sm flex flex-col gap-1">
+                <!-- Categories (Multi-select) -->
+                <div class="flex items-start gap-4 py-2">
+                    <span class="text-sm font-bold text-gray-400 dark:text-gray-500 w-12 pt-1.5 text-right">分类</span>
+                    <div class="flex flex-wrap gap-2">
+                                                <a href="/pc/pc/" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">全部</a>
+                        
+                                                <a href="/pc/pc/?category_id=23%2C1" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            卖肉                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C6" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            后宫                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C22" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            冒险                        </a>
+                                                <a href="/pc/pc/" 
+                        class="bg-brand-500 text-white shadow-sm 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            奇幻                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C13" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            搞笑                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C28" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            日常                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C35" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            职业                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C29" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            体育                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C15" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            战斗                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C31" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            爱情                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C34" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            机战                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C40" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            悬疑                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C41" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            美食                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C42" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            百合                        </a>
+                                                <a href="/pc/pc/?category_id=23%2C43" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            等网源                        </a>
+                                            </div>
+                </div>
+                
+                <div class="h-px bg-gray-100 dark:bg-white/5"></div>
+
+                <!-- Progress -->
+                <div class="flex items-start gap-4 py-2">
+                    <span class="text-sm font-bold text-gray-400 dark:text-gray-500 w-12 pt-1.5 text-right">进度</span>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="/pc/pc/?category_id=23" 
+                        class="bg-brand-500 text-white shadow-sm 
+                                px-3 py-1 rounded text-sm transition-colors">全部</a>
+                        
+                                                <a href="/pc/pc/?category_id=23&jindu=0" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            连载中                        </a>
+                                                <a href="/pc/pc/?category_id=23&jindu=1" 
+                        class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                px-3 py-1 rounded text-sm transition-colors">
+                            已完结                        </a>
+                                            </div>
+                </div>
+
+                <div class="h-px bg-gray-100 dark:bg-white/5"></div>
+
+                <!-- Language (语言) -->
+                <div class="flex items-start justify-between gap-4 py-2">
+                    <div class="flex items-start gap-4">
+                        <span class="text-sm font-bold text-gray-400 dark:text-gray-500 w-12 pt-1.5 text-right">语言</span>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="/pc/pc/?category_id=23" 
+                            class="bg-brand-500 text-white shadow-sm 
+                                    px-3 py-1 rounded text-sm transition-colors">全部</a>
+                            
+                                                        <a href="/pc/pc/?category_id=23&shuxing=%E4%B8%80%E5%8D%8A%E4%B8%AD%E6%96%87%E4%B8%80%E5%8D%8A%E7%94%9F%E8%82%89" 
+                            class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                    px-3 py-1 rounded text-sm transition-colors">
+                                一半中文一半生肉                            </a>
+                                                        <a href="/pc/pc/?category_id=23&shuxing=%E5%85%A8%E4%B8%AD%E6%96%87" 
+                            class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                    px-3 py-1 rounded text-sm transition-colors">
+                                全中文                            </a>
+                                                        <a href="/pc/pc/?category_id=23&shuxing=%E5%85%A8%E7%94%9F%E8%82%89" 
+                            class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                    px-3 py-1 rounded text-sm transition-colors">
+                                全生肉                            </a>
+                                                    </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                            <span>出版社</span>
+                            <select onchange="window.location.href=this.value"
+                                    class="h-8 min-w-28 rounded border border-gray-200 bg-white px-2 text-sm text-gray-700 shadow-sm outline-none transition-colors hover:bg-gray-50 focus:border-brand-500 dark:border-white/10 dark:bg-darkbg-800 dark:text-gray-300 dark:hover:bg-darkbg-700">
+                                <option value="/pc/pc/?category_id=23" selected>全部</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;publisher=%E8%A7%92%E5%B7%9D" >角川</option>
+                                                            </select>
+                        </label>
+
+                        <label class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                            <span>年份</span>
+                            <select onchange="window.location.href=this.value"
+                                    class="h-8 min-w-28 rounded border border-gray-200 bg-white px-2 text-sm text-gray-700 shadow-sm outline-none transition-colors hover:bg-gray-50 focus:border-brand-500 dark:border-white/10 dark:bg-darkbg-800 dark:text-gray-300 dark:hover:bg-darkbg-700">
+                                <option value="/pc/pc/?category_id=23" selected>全部</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2026" >2026</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2025" >2025</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2024" >2024</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2023" >2023</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2022" >2022</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2021" >2021</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2020" >2020</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2019" >2019</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2018" >2018</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2017" >2017</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2016" >2016</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2015" >2015</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2014" >2014</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2013" >2013</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2012" >2012</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2011" >2011</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2010" >2010</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2009" >2009</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2008" >2008</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2007" >2007</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2006" >2006</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2005" >2005</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2004" >2004</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2003" >2003</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2002" >2002</option>
+                                                                    <option value="/pc/pc/?category_id=23&amp;year=2001" >2001</option>
+                                                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="h-px bg-gray-100 dark:bg-white/5"></div>
+
+                <!-- Sort (排序) -->
+                <div class="flex items-center justify-between gap-4 py-2">
+                    <div class="flex items-start gap-4">
+                        <span class="text-sm font-bold text-gray-400 dark:text-gray-500 w-12 pt-1.5 text-right">排序</span>
+                        <div class="flex flex-wrap gap-2">
+                                                        <a href="/pc/pc/?category_id=23&order=addtime&dir=asc" 
+                            class="bg-brand-500 text-white shadow-sm 
+                                    px-3 py-1 rounded text-sm transition-colors flex items-center gap-1">
+                                <span>上架</span>
+                                                                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                                                                                </a>
+                                                        <a href="/pc/pc/?category_id=23&order=views&dir=desc" 
+                            class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                    px-3 py-1 rounded text-sm transition-colors flex items-center gap-1">
+                                <span>人气</span>
+                                                            </a>
+                                                        <a href="/pc/pc/?category_id=23&order=favores&dir=desc" 
+                            class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:bg-darkbg-800 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 
+                                    px-3 py-1 rounded text-sm transition-colors flex items-center gap-1">
+                                <span>收藏</span>
+                                                            </a>
+                                                    </div>
+                    </div>
+
+                    <!-- 个人漫屋快捷链接 -->
+                    <div class="flex items-center gap-5 pr-2">
+                        <a href="/pc/pc/" class="bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 dark:text-gray-400 dark:border-white/5 dark:hover:text-white dark:hover:bg-darkbg-700 px-3 py-1 rounded text-sm transition-colors flex items-center shadow-sm">
+                            重新筛选
+                        </a>
+                        <span class="text-gray-300 dark:text-white/10 text-xs">|</span>
+                        <a href="/pc/pcmy/?tab=fav" class="flex items-center gap-1.5 text-[15px] font-bold text-gray-400 hover:text-brand-500 transition-colors dark:text-gray-300 dark:hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                            我的收藏
+                        </a>
+                        <span class="text-gray-300 dark:text-white/10 text-xs">|</span>
+                        <a href="/pc/pcmy/?tab=lishi" class="flex items-center gap-1.5 text-[15px] font-bold text-gray-400 hover:text-brand-500 transition-colors dark:text-gray-300 dark:hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            阅读记录
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- List -->
+        <div>
+                            <div class="pc-manga-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-8">
+                                        <a href="/pc/details/?kuid=23510" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/l4u4d0h0da/3/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="鲁蛇少女的超离谱神颜大逆袭【1-3卷 全是中文】【魯蛇少女的超離譜神顏大逆襲】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">鲁蛇少女的超离谱神颜大逆袭</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-3卷 全是中文</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23509" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/gi8a8d8n5d/1/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="淫叹的爱莉西亚外传 被哥布林帝国淫堕的女战士【1卷 全是中文】【ゴブリン王国に堕ちた女戦士  嘆きのアリシア外伝／淫嘆的愛莉西亞外傳 被哥布林帝國淫墮的女戰士】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">淫叹的爱莉西亚外传 被哥布林帝国淫堕的女战士</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23508" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/ni0g0n1a5ud/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="岭鬼【1-9卷 3-9是生肉】【峠鬼／嶺鬼】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">岭鬼</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-9卷 3-9是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23507" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/ji1d1u5a4d/1/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="救赎与围食【1卷 全是中文】【救い、巣喰われ／救贖與圍食】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">救赎与围食</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1卷 全是中文</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23505" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/a4n7d7i2nd/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="淫叹的爱莉西亚【1-2卷 全是中文】【嘆きのアリシア／淫嘆的愛莉西亞】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">淫叹的爱莉西亚</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-2卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23504" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/q8d8m8da6o/4/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="驱魔师祓清【1-118话 36-118是生肉】【悪祓士のキヨシくん／伏魔師祓清】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">驱魔师祓清</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-118话 36-118是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23503" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/fa4n4r4h5ade/1/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="凡人探索者的愉快现代地下城生活【1卷 全是中文】【凡人探索者のたのしい現代ダンジョンライフ／凡人探索者的愉快現代地下城生活】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">凡人探索者的愉快现代地下城生活</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23501" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/r7a7h7dh7a/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="勇者想要人妻作为奖励【1-57话 全是中文】【勇者さまは報酬に人妻をご希望です／勇者大人想要人妻作為報酬】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">勇者想要人妻作为奖励</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-57话 全是中文</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23500" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/d7e7h7d8ua/1/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="登出VRMMO之後，來到真正的異世界 ～回歸現實，屬性依舊崩壞【1-23话 7-23是生肉】【ログアウトしたのはVRMMOじゃなく本物の異世界でした ～現実に戻ってもステータスが壊れている件／登出VRMMO之後，來到真正的異世界 ～回歸現實，屬性依舊崩壞】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">登出VRMMO之後，來到真正的異世界 ～回歸現實，屬性依舊崩壞</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-23话 7-23是生肉 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23494" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/U6n6i6i9ng/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="刀剑神域 Unital Ring【1-26话 16-26是生肉】【ソードアート オンライン ユナイタル リング／Sword Art Online刀劍神域 Unital ring 】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">刀剑神域 Unital Ring</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-26话 16-26是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23493" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/G4A4L4A4XIAS/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="GALAXIAS【1-4卷 3-4是生肉】【GALAXIAS 冒險之旅】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">GALAXIAS</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-4卷 3-4是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23492" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/n8d8d8y8ouod/1/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="异世界男优【1-108话 全是中文 2-3卷是文本替换】【異世界男優 汁男優が異世界転生してエロ知識フル活用で無双男優になる話／異世界男優~汁男優轉生到異世界， 活用情色知識所向披靡】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">异世界男优</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-108话 全是中文 2-3卷是文本替换 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23490" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/of8e8m8n0ant/8/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="FGO亚种特异点Ⅳ 禁忌降临庭院【1-8卷 全是中文】【FateGrand Order -Epic of Remnant- 亜種特異点Ⅳ 禁忌降臨庭園 セイレム 異端なるセイレム／亞種特異點Ⅳ 禁忌降臨庭園 塞勒姆 異端塞勒姆】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">FGO亚种特异点Ⅳ 禁忌降临庭院</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-8卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23488" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/c7o7a7n7dhd/86-92/001.jpeg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="重生的猫骑士与精灵娘的日常【1-88话 44-88是生肉】【Sランクモンスターの《ベヒーモス》だけど、猫と間違われてエルフ娘の騎士(ペット)として暮らしてます／S級怪獸《貝希摩斯》被誤認成小貓，成為精靈女孩的騎士（寵物）一起生活】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">重生的猫骑士与精灵娘的日常</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-88话 44-88是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23487" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/y3d3na1d1n/11/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="愚者之夜【1-113话 100-113是生肉】【フールナイト／愚者之夜】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">愚者之夜</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-113话 100-113是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23485" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/m7d7o5a1dh/4/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="99级冒险者的首次领地经营【1-4卷 全是渣翻2.1】【レベル99冒険者によるはじめての領地経営】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">99级冒险者的首次领地经营</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-4卷 全是渣翻2.1 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23484" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/s4h4i5ja6di/14/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="黄泉的使者【1-14卷 12-14是生肉】【黄泉のツガイ／黃泉使者】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">黄泉的使者</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-14卷 12-14是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23483" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/g0i0e0oa9d/26-30/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="当然请给我精神损失费【1-40话 26-40是生肉】【勿論、慰謝料請求いたします】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">当然请给我精神损失费</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-40话 26-40是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23482" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/ii7d7a9n9d/46-49/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="异世噬灭鲛【1-56话 13-56是生肉】【異世界喰滅のサメ】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">异世噬灭鲛</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-56话 13-56是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23481" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/m7o7g7f9adna/3/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="欲为魔女便为魔女【1-3卷 全是中文】【魔女らば魔女れば／欲為魔女便為魔女】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">欲为魔女便为魔女</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-3卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23480" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/zi7d1a7o9d/69-72/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="从人外姬开始的自由时代【1-72话 13-72是生肉】【人外姫様、始めました】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">从人外姬开始的自由时代</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-72话 13-72是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23479" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/f9n9a9u5wd/56-59/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="关于反复被召唤这件事【1-59话 44-59是生肉】【めっちゃ召喚された件】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">关于反复被召唤这件事</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-59话 44-59是生肉</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23478" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/d7n7f7a7if/2/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="方寸庭奇谭【1-2卷 全是中文】【グリーンフィンガーズの箱庭／植物學家的箱庭】【已完结】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">方寸庭奇谭</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-2卷 全是中文 &#24050;&#23436;&#32467;</p>
+                        </div>
+                    </a>
+                                        <a href="/pc/details/?kuid=23477" target="_blank" class="group block h-full rounded-xl overflow-hidden bg-white dark:bg-darkbg-800 shadow-md ring-1 ring-black/5 dark:ring-white/5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand-500/40">
+                        <div class="relative aspect-[3/4] overflow-hidden bg-gray-200 dark:bg-darkbg-800 border-b border-gray-100 dark:border-white/5">
+                            <!-- Placeholder Icon (Optional) -->
+                            <div class="absolute inset-0 flex items-center justify-center text-gray-400 dark:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <img loading="lazy" decoding="async" data-pc-cover-preload="1" src="http://tupa.zerobyw33.com/manhua/c0n0dh6a6d/5/001.jpg" 
+                                 class="absolute inset-0 w-full h-full object-contain transition duration-500 group-hover:scale-105 [will-change:transform]" 
+                                 alt="转生大小姐立志成为冒险者【1-41话 21-41是生肉】【転生令嬢は冒険者を志す】">
+                        </div>
+                        <div class="px-3 py-2.5">
+                            <h3 class="manga-card-title text-sm font-bold text-gray-900 dark:text-gray-200 group-hover:text-brand-500 transition-colors">转生大小姐立志成为冒险者</h3>
+                            <p class="manga-card-meta text-xs text-gray-500 dark:text-gray-500 mt-1">1-41话 21-41是生肉</p>
+                        </div>
+                    </a>
+                                    </div>
+            
+            <script>
+            (function () {
+                var covers = Array.prototype.slice.call(document.querySelectorAll('.pc-manga-grid img[data-pc-cover-preload="1"]'));
+                if (!covers.length) {
+                    return;
+                }
+
+                function isSettled(img) {
+                    return img.complete;
+                }
+
+                function waitForImage(img, done) {
+                    if (isSettled(img)) {
+                        done();
+                        return;
+                    }
+                    var finished = false;
+                    var finish = function () {
+                        if (finished) {
+                            return;
+                        }
+                        finished = true;
+                        img.removeEventListener('load', finish);
+                        img.removeEventListener('error', finish);
+                        done();
+                    };
+                    img.addEventListener('load', finish, { once: true });
+                    img.addEventListener('error', finish, { once: true });
+                }
+
+                function waitForInitialCovers(done) {
+                    var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+                    var preloadLine = viewportHeight + 160;
+                    var initialCovers = covers.filter(function (img) {
+                        var rect = img.getBoundingClientRect();
+                        return rect.top < preloadLine && rect.bottom > -80;
+                    });
+
+                    if (!initialCovers.length) {
+                        done();
+                        return;
+                    }
+
+                    var left = initialCovers.length;
+                    var completed = false;
+                    var complete = function () {
+                        if (completed) {
+                            return;
+                        }
+                        completed = true;
+                        window.clearTimeout(timer);
+                        done();
+                    };
+                    var timer = window.setTimeout(complete, 5000);
+                    initialCovers.forEach(function (img) {
+                        waitForImage(img, function () {
+                            left -= 1;
+                            if (left <= 0) {
+                                complete();
+                            }
+                        });
+                    });
+                }
+
+                function preloadRemainingCovers() {
+                    covers.forEach(function (img) {
+                        if (isSettled(img)) {
+                            return;
+                        }
+                        img.loading = 'eager';
+                        var url = img.currentSrc || img.src;
+                        if (!url) {
+                            return;
+                        }
+                        var preload = new Image();
+                        preload.decoding = 'async';
+                        preload.src = url;
+                    });
+                }
+
+                var started = false;
+                function startAfterInitialCovers() {
+                    if (started) {
+                        return;
+                    }
+                    started = true;
+                    waitForInitialCovers(preloadRemainingCovers);
+                }
+
+                if (document.readyState === 'complete') {
+                    startAfterInitialCovers();
+                } else {
+                    window.addEventListener('load', startAfterInitialCovers, { once: true });
+                }
+            })();
+            </script>
+            
+            <!-- Pagination -->
+                        <div class="mt-12 relative flex items-center justify-center py-4">
+                <!-- Center: Main Pagination -->
+                <div class="flex items-center gap-2">
+                    <!-- 上一页 -->
+                                        
+                    <!-- 页码列表 -->
+                    <div class="hidden sm:flex items-center gap-1">
+                                                    <a href="/pc/pc/?category_id=23&page=1" 
+                               class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all bg-brand-500 text-white shadow-md">
+                                1                            </a>
+                                                    <a href="/pc/pc/?category_id=23&page=2" 
+                               class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10">
+                                2                            </a>
+                                                    <a href="/pc/pc/?category_id=23&page=3" 
+                               class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10">
+                                3                            </a>
+                                                    <a href="/pc/pc/?category_id=23&page=4" 
+                               class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10">
+                                4                            </a>
+                                                    <a href="/pc/pc/?category_id=23&page=5" 
+                               class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-bold transition-all text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10">
+                                5                            </a>
+                                                    <span class="text-gray-400 px-1">...</span>                            <a href="/pc/pc/?category_id=23&page=113" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500">113</a>
+                                            </div>
+
+                    <!-- 下一页 -->
+                                            <a href="/pc/pc/?category_id=23&page=2" class="px-4 py-2 bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-white/10 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all shadow-sm">下一页</a>
+                                    </div>
+
+                <!-- Far Right: Jump Tool -->
+                <div class="hidden lg:flex absolute right-0 items-center gap-2">
+                    <span class="text-xs text-gray-400">跳至</span>
+                    <input type="number" id="jumpPage" min="1" max="113" value="1"
+                           onkeydown="if(event.keyCode==13) { let p = this.value; if(p >= 1 && p <= 113) location.href = '/pc/pc/?category_id=23&page=REPLACE_PAGE'.replace('REPLACE_PAGE', p); }"
+                           class="w-12 h-8 text-center text-sm bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-white/10 rounded focus:border-brand-500 focus:outline-none">
+                    <button onclick="let p = document.getElementById('jumpPage').value; if(p >= 1 && p <= 113) location.href = '/pc/pc/?category_id=23&page=REPLACE_PAGE'.replace('REPLACE_PAGE', p);" 
+                            class="h-8 px-3 bg-gray-100 dark:bg-white/10 hover:bg-brand-500 hover:text-white rounded text-xs transition-all">
+                        确定
+                    </button>
+                </div>
+            </div>
+                    </div>
+        
+    </main>
+
+        <footer class="border-t border-gray-200 dark:border-white/10 bg-white dark:bg-darkbg-900 mt-auto py-8 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 text-sm font-bold">
+            <!-- Left Side: Language Switcher -->
+            <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                <button @click="open = !open" class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-white/10 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-all shadow-sm">
+                    <span class="text-[10px] font-bold text-gray-400" x-text="lang === 'CN' ? 'CN' : 'HK'">CN</span>
+                    <span x-text="lang === 'CN' ? '简体中文 (CN)' : '繁體中文 (HK/TW)'">简体中文 (CN)</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 transition-transform" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                
+                <!-- Dropdown Menu (Opens Upwards) -->
+                <div x-show="open" 
+                     x-transition:enter="transition ease-out duration-100"
+                     x-transition:enter-start="transform opacity-0 scale-95"
+                     x-transition:enter-end="transform opacity-100 scale-100"
+                     style="display: none;"
+                     class="absolute bottom-full mb-2 left-0 w-64 bg-white dark:bg-darkbg-800 border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden py-1 z-[60]">
+                    
+                    <!-- Item: CN -->
+                    <button @click="setLang('CN'); open = false" class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors text-left">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] font-bold text-gray-400">CN</span>
+                            <span class="text-sm" :class="lang === 'CN' ? 'font-bold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400'">简体中文 (CN)</span>
+                        </div>
+                        <svg x-show="lang === 'CN'" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <!-- Item: HK -->
+                    <button @click="setLang('HK'); open = false" class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors text-left border-t border-gray-50 dark:border-white/5">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[10px] font-bold text-gray-400">HK</span>
+                            <span class="text-sm" :class="lang === 'HK' ? 'font-bold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400'">繁體中文 (HK/TW)</span>
+                        </div>
+                        <svg x-show="lang === 'HK'" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Links and Clock -->
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex items-center gap-6 text-gray-500 dark:text-gray-200">
+                    <a href="index.php" class="text-gray-600 dark:text-gray-200 hover:text-brand-500 dark:hover:text-white transition-colors">首页</a>
+                    <span class="text-gray-300 dark:text-gray-200">|</span>
+                    <a href="/forum.php" class="text-gray-600 dark:text-gray-200 hover:text-brand-500 dark:hover:text-white transition-colors">社区</a>
+                </div>
+                                <span class="text-gray-400 dark:text-gray-200">共 2704 部</span>
+                                <span class="hidden md:block text-gray-300 dark:text-gray-200">|</span>
+                <div class="text-gray-400 dark:text-gray-200 font-mono" id="footerClock"></div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- Result Modal (PHP Generated) -->
+    
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleDateString('zh-CN', { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit',
+                hour: '2-digit', 
+                minute: '2-digit', 
+                hour12: false 
+            });
+            const footerClock = document.getElementById('footerClock');
+            if (footerClock) {
+                footerClock.textContent = timeString;
+            }
+        }
+        setInterval(updateClock, 60000);
+        updateClock(); // 立即执行一次
+    </script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b3b0b22b7f1d4f289b37e8eeba176c47","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - 漫画社</title>
+    <meta name="description" content="抱歉，您访问的页面不存在或已被移除。返回首页继续浏览精彩漫画。">
+    <meta name="robots" content="noindex, follow">
+    <meta name="googlebot" content="noindex, follow">
+    <link rel="canonical" href="https://www.26ya.com">
+    <link rel="stylesheet" href="/template/pc/zizhi001/css/all.min.css">
+    <link rel="stylesheet" href="/template/pc/zizhi001/css/index.css">
+    <script src="/packs/js/jquery.min.js"></script>
+    <style>
+        .error-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background-color: #f5f5f5;
+        }
+        .error-content {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 60px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #e63946;
+            line-height: 1;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .error-code .num {
+            display: inline-block;
+            animation: float 2s ease-in-out infinite;
+        }
+        .error-code .icon {
+            font-size: 100px;
+            color: #e63946;
+            animation: shake 1s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+        .error-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .error-desc {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .error-search {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto 30px;
+            border: 2px solid #e63946;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+        .error-search input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+        .error-search button {
+            padding: 12px 20px;
+            background-color: #e63946;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .error-search button:hover {
+            background-color: #d62839;
+        }
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 30px;
+            background-color: #e63946;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-home:hover {
+            background-color: #d62839;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 30px;
+            background-color: #fff;
+            color: #333;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            border-color: #e63946;
+            color: #e63946;
+            transform: translateY(-2px);
+        }
+        .guide-section {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .guide-section .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .guide-section .category-section {
+            display: inline-block;
+            width: 100%;
+            text-align: left;
+        }
+        .guide-section .category-grid {
+            justify-content: center;
+        }
+        @media (max-width: 768px) {
+            .error-code { font-size: 80px; }
+            .error-code .icon { font-size: 60px; }
+            .error-title { font-size: 22px; }
+            .error-actions { flex-direction: column; }
+            .btn-home, .btn-back { width: 100%; justify-content: center; }
+            .guide-section .category-grid { grid-template-columns: repeat(2, 1fr); justify-items: center; }
+            .guide-section .category-item { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="/">
+                        <img src="/template/pc/zizhi001/img/logo.png" alt="26ya漫画">
+                    </a>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索漫画、作者">
+                    <button type="submit" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="userinfo">
+                    <a href="/user/login" class="login">登录/注册</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            var searchInput = document.getElementById("searchInput");
+            var searchButton = document.getElementById("searchButton");
+            function performSearch() {
+                var keyword = searchInput.value.trim();
+                if (keyword) {
+                    window.location.href = "/search?key=" + encodeURIComponent(keyword);
+                }
+            }
+            searchButton.addEventListener("click", performSearch);
+            searchInput.addEventListener("keypress", function (event) {
+                if (event.key === "Enter") {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+    <!-- 主导航 -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="/">首页</a></li>
+                <li><a href="/custom/recom">热门推荐</a></li>
+                <li><a href="/custom/new">最新更新</a></li>
+                <li><a href="/custom/end">完结漫画</a></li>
+                <li><a href="/category">分类浏览</a></li>
+                <li><a href="/custom/top">排行榜</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 错误内容区 -->
+    <main class="error-container">
+        <div class="error-content">
+            <div class="error-code">
+                <span class="num">4</span>
+                <span class="icon"><i class="fas fa-ghost"></i></span>
+                <span class="num">4</span>
+            </div>
+            <h1 class="error-title">页面去冒险了</h1>
+            <p class="error-desc">抱歉，您访问的页面链接已变更或者不存在<br>别担心，让我们帮您找到想看的内容</p>
+            <form class="error-search" action="/search" method="get">
+                <input type="text" name="key" placeholder="搜索您想看的漫画...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            <div class="error-actions">
+                <a href="/" class="btn-home"><i class="fas fa-home"></i> 返回首页</a>
+                <a href="javascript:history.back()" class="btn-back"><i class="fas fa-arrow-left"></i> 返回上页</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 引导区域 -->
+    <section class="guide-section">
+        <div class="container">
+            <section class="category-section">
+                <div class="section-header">
+                    <h2>热门分类</h2>
+                    <a href="/category" class="more-link">更多 <i class="fas fa-angle-right"></i></a>
+                </div>
+                <div class="category-grid">
+                    <a href="/category/tags/6" class="category-item"><span>热血</span></a>
+                    <a href="/category/tags/17" class="category-item"><span>恋爱</span></a>
+                    <a href="/category/tags/11" class="category-item"><span>校园</span></a>
+                    <a href="/category/tags/13" class="category-item"><span>搞笑</span></a>
+                    <a href="/category/tags/7" class="category-item"><span>冒险</span></a>
+                    <a href="/category/tags/10" class="category-item"><span>玄幻</span></a>
+                    <a href="/category/tags/18" class="category-item"><span>悬疑</span></a>
+                    <a href="/category/tags/8" class="category-item"><span>科幻</span></a>
+                </div>
+            </section>
+            <section class="category-section">
+                <div class="section-header">
+                    <h2>快捷入口</h2>
+                </div>
+                <div class="category-grid">
+                    <a href="/custom/top" class="category-item"><i class="fas fa-fire"></i><span>排行榜</span></a>
+                    <a href="/custom/new" class="category-item"><i class="fas fa-clock"></i><span>最新更新</span></a>
+                    <a href="/custom/end" class="category-item"><i class="fas fa-check-circle"></i><span>完结漫画</span></a>
+                    <a href="/custom/recom" class="category-item"><i class="fas fa-star"></i><span>热门推荐</span></a>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="footer-bottom" style="padding: 30px 20px; text-align: center;">
+            <p style="color: #ccc; font-size: 14px;">© 2026 26ya漫画 </p>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            var backToTopBtn = document.querySelector(".back-to-top");
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 300) {
+                    backToTopBtn.style.display = "block";
+                } else {
+                    backToTopBtn.style.display = "none";
+                }
+            });
+            backToTopBtn.addEventListener("click", function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c3f76283c1f9443b90fbaead5336eb13","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

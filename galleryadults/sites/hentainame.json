@@ -1,0 +1,43 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.all.hentainame",
+    "name": "Hentai.name",
+    "lang": "all",
+    "versionCode": 12,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 5877161978238359494,
+      "name": "Hentai.name",
+      "lang": "all",
+      "baseUrl": "https://www.hentai.name",
+      "supportsLatest": false,
+      "supportsFilterFetching": false,
+      "popularMangaSelector": "div.gallery",
+      "nextPageSelector": "a.next",
+      "mangaUrlSelector": "a.cover",
+      "mangaThumbnailSelector": "img",
+      "mangaDetailInfoSelector": "#bigcontainer",
+      "coverSelector": "#cover img",
+      "idPrefixUri": "g",
+      "infoSelector": {
+        "kind": "container",
+        "container": "#info .field-name",
+        "ownText": true,
+        "colon": true,
+        "item": ".tags a"
+      },
+      "quirks": [
+        "browsePathNew",
+        "pageUriQueryP",
+        "mangaByIdTrailingSlash",
+        "searchPathSlug",
+        "totalPagesInfoDiv",
+        "timeIsoLocalDate",
+        "pageListCoverSiblingWebp",
+        "filtersHentaiName"
+      ]
+    }
+  ]
+}

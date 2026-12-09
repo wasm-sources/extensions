@@ -1,0 +1,27 @@
+[package]
+name = "comiciviewer"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait = "0.1.92"
+base64 = "0.22.1"
+ext-common = { path = "../ext-common" }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+md-5 = "0.10.6"
+regex = "1.13.2"
+scraper = "0.29.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["sync", "macros"] }
+url = "2.5.9"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros"] }

@@ -1,0 +1,36 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.comicasura",
+    "name": "Comic Asura",
+    "lang": "en",
+    "versionCode": 7,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 499082788596590240,
+      "name": "Comic Asura",
+      "lang": "en",
+      "baseUrl": "https://comicasura.net",
+      "datePattern": "MMMM d yyyy",
+      "seriesDetailsSelector": ".bg-\\[\\#222222\\]:has(h1)",
+      "seriesTitleSelector": ".comic-title-content",
+      "seriesThumbnailSelector": "img[alt=poster]",
+      "seriesDescriptionSelector": ".comic-content.mobile",
+      "seriesGenreSelector": "div.hidden div:contains(Genres) + div > a",
+      "seriesStatusSelector": "div:contains(Status) + div",
+      "pageSelector": "div > img.object-cover.mx-auto",
+      "rateLimit": {
+        "requests": 1,
+        "seconds": 2
+      },
+      "searchMangaSelector": ".grid > a[href*=manga], .flex-wrap.flex a[href*=manga]",
+      "searchMangaNextPageSelector": "a:has(img[alt=Next])",
+      "chapterListSelector": ".chapter-items",
+      "quirks": [
+        "advancedSearch",
+        "comicAsuraCards"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 7420534233267322527
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Тип",
+   "values": [
+    "Все",
+    "Манга",
+    "Манхва",
+    "Маньхуа",
+    "Комикс"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Статус",
+   "values": [
+    "Любой",
+    "Онгоинг",
+    "Завершён",
+    "Приостановлен"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Sort",
+   "name": "Сортировка",
+   "values": [
+    "Популярное",
+    "Дата обновления",
+    "Дата добавления",
+    "Рейтинг",
+    "По алфавиту",
+    "Год выпуска",
+    "Кол-во глав"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Жанры (могут не комбинироваться с текстовым поиском)"
+  },
+  {
+   "type": "Group",
+   "name": "Жанры",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Азартные игры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Алхимия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Альтернативное настоящее",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Амнезия / Потеря памяти",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ангелы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Антигерой",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Апокалиптический",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Аристократия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Армия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Артефакты",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Безумие",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Бейсбол",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Бог",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Боги",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Боевик",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Боевое",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Боевые искусства",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Бои на мечах",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Борьба за власть",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Будущее",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Вампиры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ведьма",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Видеоигры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Виртуальная реальность",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Владыка демонов",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Военный",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Война",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Волшебник / Маг",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Волшебные существа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Всесильный главный герой",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Выживание",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гарем",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Геймеры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Героическое фэнтези",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гильдии",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Главная героиня",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Главный герой мужчина",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гоблины",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Горничная",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Городское фэнтези",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гурман",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гэг-юмор",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Гяру",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Девочки-волшебницы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Девушки-монстры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Демоны",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Детектив",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Дзёсей",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Драконы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Драма",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Дружба",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Жестокий мир",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Завоевание мира",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Зверолюди",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Злодейка",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Зомби",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Игровые элементы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Игры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Империи",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Исекай",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Исторический",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "История",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Киберпанк",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Комедия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Королевские дела",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Космос",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Криминал / Преступники",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Кровь",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Культивация",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Легендарное оружие",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Лоли",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Магическая академия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Магические существа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Магия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Мафия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Медицина",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Месть",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Меха",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Милфы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Мистика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Монстры",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Мурим",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Навыки",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Наёмники",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Насилие",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Научная фантастика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Нежить",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ниндзя",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Обмен телами",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Огнестрельное оружие",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Отношения",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Офисные работники",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Пародия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Перерождение",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Подземелье",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Политика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Полиция",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Постапокалиптический",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Психологическое",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Путешествие во времени",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Рабы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ранги силы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Регрессия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Реинкарнация",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Робот",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Романтика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Рыцари",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Самурай",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сверхъестественное",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сёдзё",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Секс",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сёнэн",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Система",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Скрытие личности",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Спасение мира",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Спорт",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Средневековье",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Старшая школа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Супер сила",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Супергерои",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сэйнэн",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Сянься",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Трагедия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Триллер",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ужасы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Умный главный герой",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Управление территорией",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Учитель",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Фантастика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Фехтование",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Философия",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Фэнтези",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Хентай",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Хоррор",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Хулиганы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Цундэрэ",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Шантаж",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Школа",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Школьная жизнь",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Шоу-бизнес",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Экшен",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Элементы юмора",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Эльфы",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Эротика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Этти",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Якудза",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Яндере",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Япония",
+     "default": false
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796586921300
+}

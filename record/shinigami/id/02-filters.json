@@ -1,0 +1,128 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 3411809758861089969
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Sort",
+   "values": [
+    "Latest Updates",
+    "New Series",
+    "Popularity",
+    "Rating",
+    "A-Z"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Format",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Type",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Project",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Mirror",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Status",
+   "values": [
+    "All",
+    "Ongoing",
+    "Completed",
+    "Hiatus"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Genre",
+   "filters": []
+  },
+  {
+   "type": "Group",
+   "name": "Theme",
+   "filters": []
+  },
+  {
+   "type": "Group",
+   "name": "Sub-format",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Long Strip",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Web Comic",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Adaptation",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Full Color",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Chapters",
+   "values": [
+    "All",
+    "10+",
+    "50+",
+    "100+",
+    "200+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796587708822
+}

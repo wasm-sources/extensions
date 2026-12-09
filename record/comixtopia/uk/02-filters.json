@@ -1,0 +1,72 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 7425856965491574725
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Сортувати за",
+   "values": [
+    "Датою",
+    "Популярністю",
+    "Кількістю перекладених випусків",
+    "Рік випуску"
+   ],
+   "default": {
+    "index": 1,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Вікове обмеження",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "0+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "6+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "13+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "16+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "18+",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Статус виходу",
+   "values": [
+    "Будь-який статус",
+    "Триває",
+    "Закінчено"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Натисніть «Скинути», щоб завантажити фільтри"
+  }
+ ],
+ "recordedAt": 1796608041893
+}

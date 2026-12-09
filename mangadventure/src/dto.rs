@@ -1,0 +1,230 @@
+use std::fmt::Write;
+
+use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use serde::Deserialize;
+
+const STATUS_UNKNOWN: i32 = 0;
+const STATUS_ONGOING: i32 = 1;
+const STATUS_COMPLETED: i32 = 2;
+const STATUS_LICENSED: i32 = 3;
+const STATUS_CANCELLED: i32 = 5;
+const STATUS_ON_HIATUS: i32 = 6;
+
+#[derive(Deserialize)]
+pub struct Results<T> {
+    pub results: Vec<T>,
+}
+
+#[derive(Deserialize)]
+pub struct Paginator<T> {
+    pub last: bool,
+    pub results: Vec<T>,
+}
+
+#[derive(Deserialize)]
+pub struct MaPage {
+    pub image: String,
+    pub number: i32,
+}
+
+#[derive(Deserialize)]
+pub struct Chapter {
+    pub id: i32,
+    pub number: f32,
+    pub published: String,
+    #[serde(rename = "final")]
+    pub is_final: bool,
+    pub groups: Vec<String>,
+    pub full_title: String,
+}
+
+#[derive(Deserialize)]
+pub struct Series {
+    pub slug: String,
+    pub title: String,
+    pub cover: String,
+    #[serde(default)]
+    pub description: Option<String>,
+    #[serde(default)]
+    pub status: Option<String>,
+    #[serde(default)]
+    pub licensed: Option<bool>,
+    #[serde(default)]
+    pub aliases: Option<Vec<String>>,
+    #[serde(default)]
+    pub authors: Option<Vec<String>>,
+    #[serde(default)]
+    pub artists: Option<Vec<String>>,
+    #[serde(default)]
+    pub categories: Option<Vec<String>>,
+}
+
+impl Series {
+    #[must_use]
+    pub fn into_manga(self) -> SManga {
+        let mut description = self.description.unwrap_or_default();
+        if let Some(aliases) = self.aliases
+            && !aliases.is_empty()
+        {
+            let _ = write!(
+                description,
+                "\n\nAlternative titles:\n{}",
+                aliases.join("\n")
+            );
+        }
+        let status = if self.licensed == Some(true) {
+            STATUS_LICENSED
+        } else {
+            match self.status.as_deref() {
+                Some("completed") => STATUS_COMPLETED,
+                Some("ongoing") => STATUS_ONGOING,
+                Some("hiatus") => STATUS_ON_HIATUS,
+                Some("canceled") => STATUS_CANCELLED,
+                _ => STATUS_UNKNOWN,
+            }
+        };
+        SManga {
+            url: self.slug,
+            title: Some(self.title),
+            thumbnail_url: Some(self.cover),
+            description: Some(description),
+            author: self.authors.map(|list| list.join(", ")),
+            artist: self.artists.map(|list| list.join(", ")),
+            genre: self.categories.map(|list| list.join(", ")),
+            status,
+            ..SManga::default()
+        }
+    }
+}
+
+impl Chapter {
+    pub fn into_chapter(self) -> Result<SChapter, SourceError> {
+        let date_upload = self.published.parse::<i64>().map_err(|error| {
+            SourceError::Other(format!(
+                "invalid chapter timestamp '{}': {error}",
+                self.published
+            ))
+        })?;
+        let name = if self.is_final {
+            format!("{} [END]", self.full_title)
+        } else {
+            self.full_title
+        };
+        Ok(SChapter {
+            url: self.id.to_string(),
+            name,
+            chapter_number: self.number,
+            date_upload,
+            scanlator: Some(self.groups.join(", ")),
+            ..SChapter::default()
+        })
+    }
+}
+
+impl MaPage {
+    #[must_use]
+    pub fn into_page(self) -> Page {
+        Page {
+            index: self.number,
+            url: String::new(),
+            image_url: Some(self.image),
+        }
+    }
+}
+
+pub fn parse_mangas_page(body: &str) -> Result<MangasPage, SourceError> {
+    let paginator: Paginator<Series> = serde_json::from_str(body)
+        .map_err(|error| SourceError::Other(format!("invalid series paginator json: {error}")))?;
+    Ok(MangasPage {
+        mangas: paginator
+            .results
+            .into_iter()
+            .map(Series::into_manga)
+            .collect(),
+        has_next_page: !paginator.last,
+    })
+}
+
+pub fn parse_series(body: &str) -> Result<SManga, SourceError> {
+    let series: Series = serde_json::from_str(body)
+        .map_err(|error| SourceError::Other(format!("invalid series json: {error}")))?;
+    Ok(series.into_manga())
+}
+
+pub fn parse_chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
+    let wrapper: Results<Chapter> = serde_json::from_str(body)
+        .map_err(|error| SourceError::Other(format!("invalid chapters json: {error}")))?;
+    wrapper
+        .results
+        .into_iter()
+        .map(Chapter::into_chapter)
+        .collect()
+}
+
+pub fn parse_pages(body: &str) -> Result<Vec<Page>, SourceError> {
+    let wrapper: Results<MaPage> = serde_json::from_str(body)
+        .map_err(|error| SourceError::Other(format!("invalid pages json: {error}")))?;
+    Ok(wrapper.results.into_iter().map(MaPage::into_page).collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn series_formats_aliases_and_status() {
+        let json = r#"{
+            "slug": "test",
+            "title": "Test",
+            "cover": "https://example.com/c.png",
+            "description": "Summary.",
+            "status": "canceled",
+            "licensed": false,
+            "aliases": ["Alt 1", "Alt 2"],
+            "authors": ["A", "B"],
+            "artists": ["C"],
+            "categories": ["Drama", "Sci-Fi"]
+        }"#;
+        let manga = parse_series(json).unwrap();
+        assert_eq!(
+            manga.description.as_deref(),
+            Some("Summary.\n\nAlternative titles:\nAlt 1\nAlt 2")
+        );
+        assert_eq!(manga.author.as_deref(), Some("A, B"));
+        assert_eq!(manga.artist.as_deref(), Some("C"));
+        assert_eq!(manga.genre.as_deref(), Some("Drama, Sci-Fi"));
+        assert_eq!(manga.status, STATUS_CANCELLED);
+    }
+
+    #[test]
+    fn licensed_overrides_status() {
+        let json = r#"{
+            "slug": "lic",
+            "title": "Lic",
+            "cover": "https://example.com/c.png",
+            "status": "ongoing",
+            "licensed": true
+        }"#;
+        let manga = parse_series(json).unwrap();
+        assert_eq!(manga.status, STATUS_LICENSED);
+        assert_eq!(manga.description.as_deref(), Some(""));
+    }
+
+    #[test]
+    fn chapter_appends_end_marker_when_final() {
+        let json = r#"{"results":[{
+            "id": 42,
+            "number": 10.5,
+            "published": "1574871689000",
+            "final": true,
+            "groups": ["G1", "G2"],
+            "full_title": "Ch. 10.5: Finale"
+        }]}"#;
+        let chapters = parse_chapters(json).unwrap();
+        assert_eq!(chapters.len(), 1);
+        assert_eq!(chapters[0].url, "42");
+        assert_eq!(chapters[0].name, "Ch. 10.5: Finale [END]");
+        assert_eq!(chapters[0].date_upload, 1_574_871_689_000);
+        assert_eq!(chapters[0].scanlator.as_deref(), Some("G1, G2"));
+    }
+}

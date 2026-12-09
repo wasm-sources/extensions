@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Sayfa Bulunamadı | MangaMAC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --accent: #f472b6;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+            animation: bgRotate 30s linear infinite;
+        }
+        
+        @keyframes bgRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Floating Manga Pages */
+        .floating-pages {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .manga-page {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            opacity: 0.4;
+            animation: floatPage 20s ease-in-out infinite;
+        }
+        
+        .manga-page::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.05) 0px,
+                rgba(255, 255, 255, 0.05) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+        
+        .manga-page:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; animation-duration: 25s; }
+        .manga-page:nth-child(2) { top: 20%; right: 10%; animation-delay: -5s; animation-duration: 22s; }
+        .manga-page:nth-child(3) { bottom: 30%; left: 15%; animation-delay: -10s; animation-duration: 28s; }
+        .manga-page:nth-child(4) { top: 60%; right: 5%; animation-delay: -15s; animation-duration: 20s; }
+        .manga-page:nth-child(5) { bottom: 10%; left: 40%; animation-delay: -8s; animation-duration: 24s; }
+        .manga-page:nth-child(6) { top: 5%; right: 30%; animation-delay: -12s; animation-duration: 26s; }
+        
+        @keyframes floatPage {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-40px) rotate(8deg); }
+        }
+        
+        /* Main Content */
+        .error-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            max-width: 600px;
+        }
+        
+        /* Glitch 404 */
+        .error-code {
+            font-size: clamp(8rem, 25vw, 14rem);
+            font-weight: 800;
+            line-height: 1;
+            position: relative;
+            color: transparent;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: glitch 3s ease-in-out infinite;
+        }
+        
+        .error-code::before,
+        .error-code::after {
+            content: '404';
+            position: absolute;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .error-code::before {
+            animation: glitchTop 3s ease-in-out infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+        }
+        
+        .error-code::after {
+            animation: glitchBottom 3s ease-in-out infinite;
+            clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+        }
+        
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-5px, 0); }
+            94% { transform: translate(5px, 0); }
+            96% { transform: translate(-3px, 0); }
+            98% { transform: translate(3px, 0); }
+        }
+        
+        @keyframes glitchTop {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(10px, -2px); }
+            94% { transform: translate(-8px, 2px); }
+            96% { transform: translate(6px, -1px); }
+            98% { transform: translate(-4px, 1px); }
+        }
+        
+        @keyframes glitchBottom {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-8px, 2px); }
+            94% { transform: translate(10px, -2px); }
+            96% { transform: translate(-6px, 1px); }
+            98% { transform: translate(4px, -1px); }
+        }
+        
+        /* Emoji Animation */
+        .error-emoji {
+            font-size: 4rem;
+            margin: 1.5rem 0;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        
+        /* Message Box */
+        .error-message {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .error-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .error-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Buttons */
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Search Box */
+        .search-box {
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .search-btn {
+            padding: 0.875rem 1.25rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-light);
+        }
+        
+        /* Fun Facts */
+        .fun-fact {
+            margin-top: 3rem;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        
+        .fun-fact i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+        
+        /* Character Animation */
+        .character {
+            position: absolute;
+            bottom: -10px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            opacity: 0.15;
+            animation: characterFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes characterFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            
+            .error-message {
+                padding: 1.5rem;
+            }
+            
+            .error-title {
+                font-size: 1.5rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+        }
+        
+        /* Easter Egg - Konami Code */
+        .easter-egg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .easter-egg.active {
+            display: flex;
+        }
+        
+        .easter-egg-content {
+            text-align: center;
+            animation: zoomIn 0.5s ease;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .easter-egg h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b, #4ecdc4, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 2s linear infinite;
+            background-size: 400% 400%;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Floating Manga Pages -->
+    <div class="floating-pages">
+        <div class="manga-page"></div>
+        <div class="manga-page"></div>
+        <div class="manga-page"></div>
+        <div class="manga-page"></div>
+        <div class="manga-page"></div>
+        <div class="manga-page"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="error-container">
+        <div class="error-code">404</div>
+        
+        <div class="error-emoji">📺</div>
+        
+        <div class="error-message">
+            <h1 class="error-title">Filler Arc&#039;a Düştün!</h1>
+            <p class="error-description">Aradığın sayfa ana hikayede yok, belki OVA&#039;da?</p>
+        </div>
+        
+        <div class="error-actions">
+            <a href="https://mangamac.com/" class="btn btn-primary">
+                <i class="fas fa-home"></i> Ana Sayfaya Dön
+            </a>
+            <button onclick="history.back()" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Geri Git
+            </button>
+        </div>
+        
+        <div class="search-box">
+            <form action="https://mangamac.com/search.php" method="GET" class="search-form">
+                <input type="text" name="q" class="search-input" placeholder="Manga, webtoon veya novel ara...">
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+        
+        <div class="fun-fact">
+            <i class="fas fa-lightbulb"></i>
+            <span id="funFact">Biliyor muydun? One Piece'in 1000. bölümü 2021'de yayınlandı!</span>
+        </div>
+    </div>
+    
+    <!-- Easter Egg -->
+    <div class="easter-egg" id="easterEgg">
+        <div class="easter-egg-content">
+            <h2>🎮 Konami Code Aktif! 🎮</h2>
+            <p style="color: #a1a1aa; margin-bottom: 1rem;">Gerçek bir otaku olduğunu kanıtladın!</p>
+            <button onclick="closeEasterEgg()" class="btn btn-primary">
+                <i class="fas fa-times"></i> Kapat
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Fun Facts
+        const funFacts = [
+            "Biliyor muydun? One Piece'in 1000. bölümü 2021'de yayınlandı!",
+            "Naruto'nun en sevdiği yemek ramen, özellikle Ichiraku Ramen!",
+            "Dragon Ball Z'nin orijinal adı 'Dragon Ball: Sparking' olacaktı.",
+            "Attack on Titan mangası 139 bölümde tamamlandı.",
+            "Demon Slayer filmi, Japonya'nın en çok gişe yapan filmi oldu!",
+            "My Hero Academia'nın yazarı Kohei Horikoshi, Marvel hayranı!",
+            "Jujutsu Kaisen'in yazarı Gege Akutami'nin cinsiyeti bilinmiyor.",
+            "Hunter x Hunter 1998'den beri yayınlanıyor ama hâlâ bitmedi!",
+            "Bleach'in son arc'ı 'Thousand-Year Blood War' 2022'de anime oldu.",
+            "Chainsaw Man'in yazarı Tatsuki Fujimoto, film yönetmeni olmak istiyordu."
+        ];
+        
+        // Random fun fact
+        document.getElementById('funFact').textContent = funFacts[Math.floor(Math.random() * funFacts.length)];
+        
+        // Konami Code Easter Egg
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let konamiIndex = 0;
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    document.getElementById('easterEgg').classList.add('active');
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+        
+        function closeEasterEgg() {
+            document.getElementById('easterEgg').classList.remove('active');
+        }
+        
+        // Click counter for another easter egg
+        let clickCount = 0;
+        document.querySelector('.error-code').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount >= 10) {
+                this.style.animation = 'none';
+                this.style.background = 'linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)';
+                this.style.backgroundSize = '400% 400%';
+                this.style.webkitBackgroundClip = 'text';
+                this.style.backgroundClip = 'text';
+                this.style.animation = 'rainbow 2s linear infinite';
+                clickCount = 0;
+            }
+        });
+        
+        // Parallax effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            const pages = document.querySelectorAll('.manga-page');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            pages.forEach((page, index) => {
+                const speed = (index + 1) * 0.5;
+                page.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

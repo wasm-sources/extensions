@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="jp"> 
+ <head> <!-- Google Tag Manager --> 
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TLTGNHQ');</script> <!-- End Google Tag Manager --> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta name="keywords" content="電子書籍,コミック,書籍,無料,試し読み,立ち読み,ドコモ.dbook,dブック"> 
+  <meta property="site_name" content="電子書籍[コミック・小説・実用書]なら、ドコモのdブック"> 
+  <meta property="og:locale" content="ja_JP"> <!-- Twitter Card --> 
+  <meta name="twitter:card" content="summary"> 
+  <meta http-equiv="x-ua-compatible" content="IE=11"> 
+  <meta http-equiv="x-ua-compatible" content="IE=EmulateIE11"> 
+  <link rel="stylesheet" href="https://mw-wfs.akamaized.net/DM/common/style/dbook/templates/layout/base.css?v=20261028"> 
+  <link rel="stylesheet" href="https://mw-wfs.akamaized.net/DM/common/style/dbook/pages/item/detail.css?v=20241219"> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/jquery-3.5.0.min.js"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/webhash.js?v=20261028" id="whg_js"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/dbookRecommend.js?v=20241219"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/bookDetail_v2.js?v=20250422"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/logSend.js?v=20220822"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/purchase.js?v=20240123_r2"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/auth.js?v=20241105"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/gssa.js?v=20220822"></script> <!-- 価格 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/PriceUIImprovement.js?v=20250422"></script> <!-- ドコモポイント --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/DocomoPointUIImprovement.js?v=20250422"></script> <!-- 書影差し替え --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/CoverChange.js?v=20250422"></script> <!-- コンテンツ装飾起動用 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/ContentDecoration.js?v=20250422"></script> <!-- UI改善ラベル付与 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/Label.js?v=20250422"></script> <!-- 完結ラベル付与 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/SeriesEndLabelForTarget.js?v=20250422"></script> <!-- キャプション付与 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/CaptionForBook.js?v=20250422"></script> <!-- モーダル/スナックバー --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/ModalAndSnackbar.js?v=20250422"></script> <!-- 詳細画面用棚 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/DBookLabelDecorationCarousel.js?v=20250422"></script> <!-- 詳細棚用価格 --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/PriceCarousel.js?v=20250422"></script> <!-- バナー表示、カルーセル制御（各カルーセルの中でも呼んでいる。複数呼び出し） --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/pages/item/detail.bundle.js?v=20240723" defer></script> <!-- ボタン制御(作品詳細、シリーズ作品のリスト) --> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/BasicButton.js?v=20250422"></script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/Price.js?v=20250422"></script> 
+  <script>
+    const CC = new CoverChange();
+    const DBC = new DBookLabelDecorationCarousel();
+    const PC = new PriceCarousel();
+    // 購入済みの場合、価格のタグをトグル
+    const BBPriceWrapper = new BasicButton({
+      read_now: {
+        selector: ".cd-price_wrapper",
+        toggle_class: "-hidden"
+      }
+    });
+    // 購入済みの場合、購入済のタグをトグル
+    const BBCarouselItemPurchased = new BasicButton({
+      read_now: {
+        selector: ".carousel__item-purchased",
+        toggle_class: "-hidden"
+      }
+    });
+
+    // 同じ作者の本、最近見た本、出版社のおすすめ本、ジャンルのおすすめ本の棚で使用
+    const CD2 = new ContentDecoration([CC, DBC, PC, BBPriceWrapper, BBCarouselItemPurchased]);
+    setContentDecorationMap("RecommendGenre", CD2);
+    setContentDecorationMap("RecommendPublisher", CD2);
+</script> 
+  <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/outputDataUtilizationLog.js" defer></script> 
+  <meta property="og:image" content="https://mw-cds.akamaized.net/MW-Product/603/993/68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142/RS4A/thumbnail/cover.jpg"> 
+  <link rel="canonical" href="https://dbook.docomo.ne.jp/item/68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142/2000/"> 
+  <title>宰相補佐様の偏愛、初恋につき18 （最新刊）（ましろぷに 他 | EVOパブリッシング） 無料試し読みならドコモの漫画・電子書籍ストアdブック</title> 
+  <meta property="og:title" content="宰相補佐様の偏愛、初恋につき18 （最新刊）（ましろぷに 他 | EVOパブリッシング） 無料試し読みならドコモの漫画・電子書籍ストアdブック"> 
+  <meta name="description" content="宰相補佐様の偏愛、初恋につき18。人気のコミック、小説、実用書など電子書籍はドコモのdブック【公式サイト】。3キャリア対応、無料の試し読みも豊富です。多彩なジャンルの電子書籍を簡単に利用できるdブック！！">
+  <meta property="og:description" content="宰相補佐様の偏愛、初恋につき18。人気のコミック、小説、実用書など電子書籍はドコモのdブック【公式サイト】。3キャリア対応、無料の試し読みも豊富です。多彩なジャンルの電子書籍を簡単に利用できるdブック！！">
+ </head> 
+ <body class="header-fixed--page"> 
+  <script type="application/ld+json">
+{
+  "@context" : "https://schema.org",
+  "@type" : "BreadcrumbList",
+  "itemListElement" : [
+    {
+      "@type" : "ListItem",
+      "item" : "https://dbook.docomo.ne.jp/",
+      "name" : "漫画無料試し読みならdブック",
+      "position" : 1
+    },
+    {
+      "@type" : "ListItem",
+      "item" : "https://dbook.docomo.ne.jp/search/?g=a58a50dc432b8a7b735143ebd4ddd070143bf1b78f7341d111e708fcae380843",
+      "name" : "少女マンガ",
+      "position" : 2
+    },
+    {
+      "@type" : "ListItem",
+      "item" : "https://dbook.docomo.ne.jp/item/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/2000/",
+      "name" : "宰相補佐様の偏愛、初恋につき",
+      "position" : 3
+    },
+    {
+      "@type" : "ListItem",
+      "name" : "宰相補佐様の偏愛、初恋につき18",
+      "position" : 4
+    }
+  ]
+}
+</script> <!-- Google Tag Manager (noscript) --> 
+  <noscript> <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TLTGNHQ" height="0" width="0" style="display:none;visibility:hidden"></iframe> 
+  </noscript> <!-- End Google Tag Manager (noscript) --> 
+  <div class="t-container"> 
+   <div id="header-banner" class="o-banner-on-header -fit whg_ssr whg_done" data-hashkey="859/721/e80a577328c0a0d1ad44ea2f4a480b86010660cf29881c2bc68b0af1a467c75b"> 
+    <style>.o-banner-on-header {display: flex;justify-content: center;background-color:         #EBDFFD;}.o-banner-on-header a {z-index: 1;}.o-banner-on-header a img {width: 100%;height: auto;max-height: 120px;}@media (min-width: 769px) {.o-banner-on-header a img {max-width: 960px;}}</style><a href="https://dbook.docomo.ne.jp/campaign/detail/2612-kodansha-coupon/"><img src="https://mw-wfs.akamaized.net/DM/creative/dbo/campaign/static/detail/261112/2612-kodansha-coupon_full.png" alt="講談社クーポン"></a> 
+   </div> <!-- ヘッダー --> 
+   <header class="o-header fixed whg" id="js-header" data-hashkey="068/679/ee7647ec78cf41a7eb3cc73dfb6238f2213b52c1a514542d398e6c2d1d737b87"></header> 
+   <main class="t-main"> <!-- コンテンツブロック --> 
+    <div class="t-contents"> 
+     <div class="t-bg-container"> <!-- 初回訴求枠 --> 
+      <div id="appealFrameFirstPurchase" class="p-top-banner -fit whg whg_empty" data-hashkey="547/661/550b0123de4627cd3e8c9de21808a9f22fcfa0eaba82f81d42eaaa692f43a1f6"></div> <!-- 書籍詳細 --> <!-- data-hashkey="793/561/5a856da1a798ea71cb10d6d3a605afaf4fbb4140375ecaf05bd3c346be94eedb" --> 
+      <div id="target_id1" class="p-responsive-group" data-series_id="b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf" data-product_id="68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142" data-content_code="2000" data-ad_position="top-left" data-ad_run_type="1"> 
+       <div class="p-header"> 
+        <div class="p-message elem_empty"></div> <span class="p-header__label elem_empty"></span> 
+        <h1 class="p-header__title">宰相補佐様の偏愛、初恋につき18</h1> 
+       </div> 
+       <div class="p-cover"> 
+        <div class="p-cover__image"> 
+         <img src="https://mw-cds.akamaized.net/MW-Product/603/993/68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="宰相補佐様の偏愛、初恋につき18" id="0" class="cd-cover p-cover__image"> 
+        </div> 
+        <div class="p-cover__button trial_reading -hidden"> <a class="a-round-basic-button--outline -small -ico -ico-read" onclick="onClickTrialReading(&quot;68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142&quot;, '0000', &quot;\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D18&quot;)">試し読み</a> 
+        </div> 
+       </div> 
+       <div class="p-information"> 
+        <div class="p-information__label elem_empty"></div> 
+        <div class="p-information__author"> 
+         <ul class="p-information__author-list"> 
+          <li> <a href="javascript:openSearchPageWithSafeSearch('/list/1I60/c2d6bdbd315f479772fc661f2d157e0c9287ea9ceb95755133e52e765f086d7d/')">ましろぷに</a> </li> 
+          <li> <a href="javascript:openSearchPageWithSafeSearch('/list/1I60/576acef61d240f61fbc6e12cacdaef8efd9cb395f2a3674dcd859fb9dd34dade/')">百門一新</a> </li> 
+         </ul> 
+         <div class="p-information__author-follow"> <button type="button" class="a-icon-button -ico-follow btn-favorite-creator" style="display: none;" onclick="onClickFollowButtonNonLogin()">フォローする</button> 
+         </div> 
+        </div> 
+        <p class="p-information__category"></p> 
+        <div class="p-information__price"> 
+         <p class="p-information__price-group cd-price_wrapper"></p> 
+         <p class="p-information__price-term elem_empty"></p> 
+         <p class="p-information__purchased -hidden">購入済み</p> 
+        </div> 
+        <div class="p-information__point" style="display: none;"> 
+         <p class="p-information__point-group"> <span class="p-information__point-dp"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/dp-point.png" alt="dポイント"> </span> <span class="p-information__point-num-group"> <span class="p-information__point-num cd-point"></span><span class="p-information__point-unit">pt</span>獲得</span> </p> <button type="button" class="p-information__point-detail" onclick="openPointModal();">ポイント詳細</button> 
+        </div> <button type="button" class="p-information__point-tips" style="display: none;" onclick="openPointModal();">dカード利用でさらにポイント+2%</button> 
+        <p class="p-information__text"> <a href="/info/about/">返品不可</a> </p> 
+       </div> 
+       <div class="p-action-share"> 
+        <div class="p-action" id="js-sticky-action__position"> 
+         <div class="p-action__inner"> <button type="button" class="a-round-basic-button--outline -bold -ico -ico-add-to-cart--primary-dark add_to_cart -hidden" onclick="onClickAddCart();">カートへ</button> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-read--white trial_reading_increase -hidden" onclick="onClickTrialReading();"> 増量試し読み <span class="trial_reading_increase_caption elem_empty"></span> </a> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-full-trial--white trial_reading_full -hidden" onclick="onClickTrialReading();"> 無料で読む <span class="trial_reading_full_caption elem_empty"></span> </a> <a class="a-round-basic-button--fill-primary -bold -ico -ico-en--white buy_now -hidden" onclick="onClickPurchasePaymentV2();">今すぐ買う</a> <a class="a-round-basic-button--outline -bold -ico -ico-smartphone read_app -hidden" onclick="onClickReadApp();">アプリで読む</a> <a class="a-round-basic-button--fill-primary -bold -ico -ico-read--white read_now -hidden" onclick="onClickReadNow();">今すぐ読む</a> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-book-free--white read_priceless -hidden" onclick="onClickPurchaseFree();">購入して読む</a> 
+         </div> 
+         <div class="p-action__check"> <button type="button" class="a-round-basic-button--outline -small -ico -ico-check btn-check" style="display: none;" onclick="onClickCheckButton(this, &quot;68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142&quot;, &quot;2000&quot;, '')">作品をチェックする</button> 
+         </div> 
+        </div> 
+        <section class="o-share"> 
+         <header class="o-share__header"> 
+          <h2 class="o-share__title">作品をシェアする</h2> 
+         </header> 
+         <div class="o-share__body"> 
+          <ul class="m-share-list"> 
+           <li> <a href="" target="_blank" onclick="sendSharingLog('t');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_x.svg?v=20240326" alt="Twitter"> </a> </li> 
+           <li> <a href="" target="_blank" onclick="sendSharingLog('l');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_line.svg" alt="Line"> </a> </li> 
+           <li> <a href="" target="_blank" onclick="sendSharingLog('f');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_facebook.svg" alt="Facebook"> </a> </li> 
+           <li> <a href="" target="_blank" onclick="sendSharingLog('b');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_hatena.svg" alt="はてなブックマーク"> </a> </li> 
+           <li> <a href="" onclick="copyToClipboard();"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_link.svg" alt="コピー"> </a> </li> 
+          </ul> 
+         </div> 
+        </section> 
+       </div> 
+       <div class="p-jump-link"> <a href="#product-information" class="a-jump-link">作品情報へ</a> 
+       </div> 
+       <section class="o-series-list"> 
+        <header class="o-series-list__header"> 
+         <h3 class="o-series-list__title">シリーズ</h3> 
+         <div class="o-series-list__header-sub-group"> 
+          <p class="o-series-list__header-number" id="series_numbeer"> 全18冊 <span class="series-end-label-for-content-decoration"></span> </p> 
+          <div class="o-series-list__header-favorite"> <button type="button" class="o-series-list__header-favorite-button btn-favorite-comic" style="display: none;" onclick="onClickFavoriteButton(this, &quot;68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142&quot;, &quot;2000&quot;)">お気に入り登録</button> 
+          </div> 
+         </div> 
+         <div class="o-series-list__action"> <a href="/cart/series_put/b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf/" class="a-round-basic-button--outline -ico -ico-add-to-cart--primary">未購入巻をまとめて買う</a> 
+         </div> 
+        </header> 
+        <div class="o-series-list__body"> 
+         <div class="o-series-list__sort"> <button class="o-series-list__sort-item -active" id="js-series-list__sort-asc">1巻から</button> | <button class="o-series-list__sort-item" id="js-series-list__sort-desc">最新刊から</button> 
+         </div> 
+         <ul class="o-series-list__card-list" id="js-series-list"> 
+          <li class="o-series-list__card-item" id="ID_06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682"> 
+           <div class="o-series-list__card" data-product_id="06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682" data-content_code="2000"> 
+            <div class="o-series-list__card-thumbnail"> <a class="o-series-list__card-image" href="/item/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/160/801/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/RS4A/thumbnail/cover.jpg?ivm=true" alt="宰相補佐様の偏愛、初恋につき1"> </a> 
+            </div> 
+            <div class="o-series-list__card-detail"> 
+             <div class="o-series-list__card-data"> <a class="o-series-list__card-title" href="/item/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/2000/">宰相補佐様の偏愛、初恋につき1</a> 
+              <p class="cd-price_wrapper">198</p> 
+              <p class="o-series-list__card-purchased -hidden">購入済み</p> 
+             </div> 
+             <div class="o-series-list__card-action"> <a class="a-square-button -ico-smartphone -visible-sp -hidden" href="/applaunch/view/?pid=06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682&amp;launch=app"> <span class="a-square-button__text">アプリ</span> </a> <a class="a-square-button -ico-book-free--secondary -hidden" onclick="onClickPurchaseFreeFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-increase -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-full-trial -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read--primary -hidden" onclick="onClickReadNowFromSeriesList($(this))"> <span class="a-square-button__text">読む</span> </a> <a class="a-square-button -ico-add-to-cart--primary -hidden" onclick="onClickAddCartFromSeriesList($(this), &quot;198&quot;)"> <span class="a-square-button__text">カートへ</span> </a> 
+             </div> 
+            </div> 
+           </div> </li> 
+          <li class="o-series-list__card-item" id="ID_e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9"> 
+           <div class="o-series-list__card" data-product_id="e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9" data-content_code="2000"> 
+            <div class="o-series-list__card-thumbnail"> <a class="o-series-list__card-image" href="/item/e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/250/983/e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9/RS4A/thumbnail/cover.jpg?ivm=true" alt="宰相補佐様の偏愛、初恋につき2"> </a> 
+            </div> 
+            <div class="o-series-list__card-detail"> 
+             <div class="o-series-list__card-data"> <a class="o-series-list__card-title" href="/item/e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9/2000/">宰相補佐様の偏愛、初恋につき2</a> 
+              <p class="cd-price_wrapper">198</p> 
+              <p class="o-series-list__card-purchased -hidden">購入済み</p> 
+             </div> 
+             <div class="o-series-list__card-action"> <a class="a-square-button -ico-smartphone -visible-sp -hidden" href="/applaunch/view/?pid=e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9&amp;launch=app"> <span class="a-square-button__text">アプリ</span> </a> <a class="a-square-button -ico-book-free--secondary -hidden" onclick="onClickPurchaseFreeFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-increase -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-full-trial -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read--primary -hidden" onclick="onClickReadNowFromSeriesList($(this))"> <span class="a-square-button__text">読む</span> </a> <a class="a-square-button -ico-add-to-cart--primary -hidden" onclick="onClickAddCartFromSeriesList($(this), &quot;198&quot;)"> <span class="a-square-button__text">カートへ</span> </a> 
+             </div> 
+            </div> 
+           </div> </li> 
+          <li class="o-series-list__card-item" id="ID_532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866"> 
+           <div class="o-series-list__card" data-product_id="532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866" data-content_code="2000"> 
+            <div class="o-series-list__card-thumbnail"> <a class="o-series-list__card-image" href="/item/532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/804/300/532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866/RS4A/thumbnail/cover.jpg?ivm=true" alt="宰相補佐様の偏愛、初恋につき3"> </a> 
+            </div> 
+            <div class="o-series-list__card-detail"> 
+             <div class="o-series-list__card-data"> <a class="o-series-list__card-title" href="/item/532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866/2000/">宰相補佐様の偏愛、初恋につき3</a> 
+              <p class="cd-price_wrapper">198</p> 
+              <p class="o-series-list__card-purchased -hidden">購入済み</p> 
+             </div> 
+             <div class="o-series-list__card-action"> <a class="a-square-button -ico-smartphone -visible-sp -hidden" href="/applaunch/view/?pid=532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866&amp;launch=app"> <span class="a-square-button__text">アプリ</span> </a> <a class="a-square-button -ico-book-free--secondary -hidden" onclick="onClickPurchaseFreeFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-increase -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-full-trial -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read--primary -hidden" onclick="onClickReadNowFromSeriesList($(this))"> <span class="a-square-button__text">読む</span> </a> <a class="a-square-button -ico-add-to-cart--primary -hidden" onclick="onClickAddCartFromSeriesList($(this), &quot;198&quot;)"> <span class="a-square-button__text">カートへ</span> </a> 
+             </div> 
+            </div> 
+           </div> </li> 
+          <li class="o-series-list__card-item" id="ID_990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c"> 
+           <div class="o-series-list__card" data-product_id="990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c" data-content_code="2000"> 
+            <div class="o-series-list__card-thumbnail"> <a class="o-series-list__card-image" href="/item/990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/850/265/990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c/RS4A/thumbnail/cover.jpg?ivm=true" alt="宰相補佐様の偏愛、初恋につき4"> </a> 
+            </div> 
+            <div class="o-series-list__card-detail"> 
+             <div class="o-series-list__card-data"> <a class="o-series-list__card-title" href="/item/990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c/2000/">宰相補佐様の偏愛、初恋につき4</a> 
+              <p class="cd-price_wrapper">198</p> 
+              <p class="o-series-list__card-purchased -hidden">購入済み</p> 
+             </div> 
+             <div class="o-series-list__card-action"> <a class="a-square-button -ico-smartphone -visible-sp -hidden" href="/applaunch/view/?pid=990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c&amp;launch=app"> <span class="a-square-button__text">アプリ</span> </a> <a class="a-square-button -ico-book-free--secondary -hidden" onclick="onClickPurchaseFreeFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-increase -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">試し読み</span> </a> <a class="a-square-button -ico-full-trial -hidden" onclick="onClickTrialReadingFromSeriesList($(this))"> <span class="a-square-button__text">1冊無料</span> </a> <a class="a-square-button -ico-read--primary -hidden" onclick="onClickReadNowFromSeriesList($(this))"> <span class="a-square-button__text">読む</span> </a> <a class="a-square-button -ico-add-to-cart--primary -hidden" onclick="onClickAddCartFromSeriesList($(this), &quot;198&quot;)"> <span class="a-square-button__text">カートへ</span> </a> 
+             </div> 
+            </div> 
+           </div> </li> 
+         </ul> 
+         <div class="o-series-list__more"> <button class="a-bottom-more" id="js-series-list__more" style="display: "> <span class="a-bottom-more__text">もっと見る</span> </button> 
+         </div> 
+        </div> 
+        <input id="series_id" type="hidden" value="b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf"> 
+        <input id="series_page" type="hidden" value="2"> 
+        <input id="gssa_gender" type="hidden" value=""> 
+        <input id="gssa_age" type="hidden" value=""> 
+        <script id="contentDecorationJsonToMoreView" type="application/json">[{"target_id":"ID_06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682","exec_type":"1","account_id":"non-user","product_id":"06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682"},{"target_id":"ID_e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9","exec_type":"1","account_id":"non-user","product_id":"e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9"},{"target_id":"ID_532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866","exec_type":"1","account_id":"non-user","product_id":"532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866"},{"target_id":"ID_990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c","exec_type":"1","account_id":"non-user","product_id":"990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c"}]</script> 
+        <script id="gaEcommerceRequestBeanToMoreView" type="application/json">[{"event":"view_item_list","ecommerce":{"items":[{"item_name":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D1","item_id":"06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682","item_brand":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D"},{"item_name":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D2","item_id":"e07ed8223e3e43cff77c3ccb8509b90736a4d211b87abad305396f5b8ad9a8d9","item_brand":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D"},{"item_name":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D3","item_id":"532f02ac783fe10c4de0019d2031027850b81f907a3f15eb65b93a16cd89f866","item_brand":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D"}],"item_list_name":"\u8A73\u7D30"}},{"event":"view_item_list","ecommerce":{"items":[{"item_name":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D4","item_id":"990185dae5eea111c11f8e9a4a503c6cf140476f86eae09c082c042ae0c4d41c","item_brand":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D"}],"item_list_name":"\u8A73\u7D30"}}]</script> 
+        <script src="https://mw-wfs.akamaized.net/DM/common/script/dbook/seriesShelf.js?v=20250422"></script> 
+       </section> 
+       <section class="o-product-information" id="product-information"> 
+        <header class="o-product-information__header"> 
+         <h2 class="o-product-information__title">作品情報</h2> 
+        </header> 
+        <div class="o-product-information__body"> 
+         <div class="o-product-information__summary"> 
+          <input id="summary-more" type="checkbox"> 
+          <p class="o-product-information__summary-text" id="js-summary-more__text">「君こそが僕の“番”だ」ここは、竜族と人族が共存するアヴィリクタ王国。国の発展を陰で支えてきた竜族は、人族を遥かに凌ぐ力と叡智を持った尊き種族。彼らには、本能が導く「運命の番（つがい）」という定められた伴侶がいる。それは理屈ではなく魂が惹かれ合い、出会うべくして出会う、竜族にだけ与えられた特別な絆――王宮を離れ、新たな人生を歩もうとしていた元王女付き侍女・エミリ。彼女の前に現れたのは冷徹宰相補佐官と呼ばれる竜族・エルヴィオ。誰もが恐れるその男はなぜかエミリに優しく微笑み、手の甲に牙を立てた――それは竜族にとっての求愛、そして“番”として選んだ証だった。自分にだけ向けられる異様なほどの優しさ、あまりにも一方的な好意―それは本心か、それとも何か裏があるのか…―戸惑いながらも、エミリは次第に気づいていく。彼の瞳に宿るのは、“恋”では済まされない、もっと深く重い何か――すれ違いと謎を孕む、異種族間の“運命の絆”。それは、愛すべきただ一人を選んだ竜族の、抗えぬ執着と初恋の物語。</p> 
+          <div class="o-product-information__summary-more" id="js-summary-more__more"> <label for="summary-more"> 
+            <div class="a-bottom-more -toggle" id="product-information"> <span class="a-bottom-more__text"></span> 
+            </div> </label> 
+          </div> 
+         </div> 
+         <ul class="m-data-list"> 
+          <li> <span class="m-data-list__name">著者</span> 
+           <div class="m-data-list__data"> 
+            <ul class="m-data-list__list"> 
+             <li> <a href="javascript:openSearchPageWithSafeSearch('/list/1I60/c2d6bdbd315f479772fc661f2d157e0c9287ea9ceb95755133e52e765f086d7d/')">ましろぷに</a> </li> 
+             <li> <a href="javascript:openSearchPageWithSafeSearch('/list/1I60/576acef61d240f61fbc6e12cacdaef8efd9cb395f2a3674dcd859fb9dd34dade/')">百門一新</a> </li> 
+            </ul> 
+           </div> </li> 
+          <li> <span class="m-data-list__name">出版社</span> <span class="m-data-list__data"> <a href="javascript:openSearchPageWithSafeSearch('/list/1I11/2d2dd41e8f3b68b8eeddfb8e74dba7082a03b705e1e95639088b3c88329a399f/')">EVOパブリッシング</a> </span> </li> 
+          <li> <span class="m-data-list__name">ジャンル</span> 
+           <div class="m-data-list__data"> 
+            <ul class="m-data-list__list"> 
+             <li> <a href="javascript:openSearchPageWithSafeSearch('/list/1I31/a58a50dc432b8a7b735143ebd4ddd070143bf1b78f7341d111e708fcae380843/')">少女マンガ</a> </li> 
+            </ul> 
+           </div> </li> 
+          <li> <span class="m-data-list__name">レーベル</span> <span class="m-data-list__data"> <a href="javascript:openSearchPageWithSafeSearch('/list/1I13/f8877ab5a7562670a51a677cf16df557f906c74be7c0d41d577fbab5bd666926/')">ユトピcomic</a> </span> </li> 
+          <li> <span class="m-data-list__name">シリーズ</span> <span class="m-data-list__data"> <a href="/list/1I21/b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf/">宰相補佐様の偏愛、初恋につき</a> </span> </li> 
+          <li> <span class="m-data-list__name">電子版配信開始日</span> <span class="m-data-list__data">2026/12/06</span> </li> 
+          <li> <span class="m-data-list__name">ファイルサイズ</span> <span class="m-data-list__data">- MB</span> </li> 
+         </ul> 
+        </div> 
+       </section> 
+      </div> 
+      <section class="o-share"> 
+       <header class="o-share__header"> 
+        <h2 class="o-share__title">作品をシェアする</h2> 
+       </header> 
+       <div class="o-share__body"> 
+        <ul class="m-share-list"> 
+         <li> <a href="" target="_blank" onclick="sendSharingLog('t');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_x.svg?v=20240326" alt="Twitter"> </a> </li> 
+         <li> <a href="" target="_blank" onclick="sendSharingLog('l');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_line.svg" alt="Line"> </a> </li> 
+         <li> <a href="" target="_blank" onclick="sendSharingLog('f');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_facebook.svg" alt="Facebook"> </a> </li> 
+         <li> <a href="" target="_blank" onclick="sendSharingLog('b');"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_hatena.svg" alt="はてなブックマーク"> </a> </li> 
+         <li> <a href="" onclick="copyToClipboard();"> <img src="https://mw-wfs.akamaized.net/DM/common/image/dbook/common/icon/share/ico_sns_link.svg" alt="コピー"> </a> </li> 
+        </ul> 
+       </div> 
+      </section> 
+      <script type="application/json" id="json-data">
+{"account_id":null,"app_version":null,"content_code":"2000","content_name":"宰相補佐様の偏愛、初恋につき18","content_version":"00","device_id":null,"plan_code":"0001","product_id":"68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142","segment_detail":null,"service_id":"DM552","sharing_info":null}
+</script> 
+      <script id="creators" type="application/json">{"525c0ef95f506852cd160e884b094e3c3f2eb5a4ed8659b9f0370605521ff296":[{"a0e689c09b6fdfaccb26fbbe9c3bb5f0b4edf237486c81166a35ab726de83dab":"c2d6bdbd315f479772fc661f2d157e0c9287ea9ceb95755133e52e765f086d7d","afa2f1fcfeacc65648d8356238f92178bb44f710c2ebad1bcd68ccd6bcc550ab":"1I60","83ad9bc872dfb0bc62b2685bf955ab751ef88aaf6e8724e5a0afedc611153036":""},{"a0e689c09b6fdfaccb26fbbe9c3bb5f0b4edf237486c81166a35ab726de83dab":"576acef61d240f61fbc6e12cacdaef8efd9cb395f2a3674dcd859fb9dd34dade","afa2f1fcfeacc65648d8356238f92178bb44f710c2ebad1bcd68ccd6bcc550ab":"1I60","83ad9bc872dfb0bc62b2685bf955ab751ef88aaf6e8724e5a0afedc611153036":""}]}</script> 
+      <script id="bookDetailContentDecorationJson" type="application/json">{"target_id":"target_id1","product_id":"68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142","account_id":null,"exec_type":"1","series_id":"b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf"}</script> 
+      <input type="hidden" id="bookDetailDataSeriesHash" value="259/541/b8ded8e31be6385d251b2d9ecf7af1a2310522cc3aa0f255174b75765c9df6cf"> 
+      <input type="hidden" id="bookDetailDataPublisherHash" value="142/320/2d2dd41e8f3b68b8eeddfb8e74dba7082a03b705e1e95639088b3c88329a399f"> 
+      <input type="hidden" id="bookDetailDataProductHash" value="603/993/68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142"> 
+      <input type="hidden" id="bookDetailDataPrice" value="198"> 
+      <input type="hidden" id="bookDetailDataProductId" value="68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142"> 
+      <input type="hidden" id="bookDetailDataTitle" value="宰相補佐様の偏愛、初恋につき18"> 
+      <script id="GAEcommerceRequestBean" type="application/json">{"event":"view_item","ecommerce":{"items":[{"item_name":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D18","item_id":"68cb3be308bf78a9f16cf089972fefd98fb30eb2e630060405cafe9b64ea3142","item_brand":"\u5BB0\u76F8\u88DC\u4F50\u69D8\u306E\u504F\u611B\u3001\u521D\u604B\u306B\u3064\u304D"}],"value":180,"currency":"JPY"}}</script> 
+     </div> <!-- バナー --> 
+     <div class="o-fixed-banner -full" id="js-fixed-banner" style="display:none;"> 
+      <div class="o-fixed-banner__inner"> 
+       <ul class="o-fixed-banner__list -col2"> 
+        <li id="seriesHash" class="whg whg_empty"></li> 
+        <li id="allItemHash" class="whg whg_empty" data-hashkey="715/386/04d6a4a306151ab2fd6de3f0b3f4cd058997c8b562185ce4834dd37652ce9ba6"></li> 
+        <li id="publisherHash" class="whg whg_empty"></li> 
+        <li id="productHash" class="whg whg_empty"></li> 
+       </ul> 
+      </div> 
+     </div> <!-- レコメンド --> 
+     <section id="dbookRecommend" class="whg o-shelf -async -bottom-border whg_empty" data-hashkey="656/071/7ee44b206d3128179c1ed2e766f380b1bc195faf3a18e7a0a80a34173724643c"></section> <!-- 棚(同じ作者の本) --> 
+     <section id="sameCreators" class="whg_ssr o-shelf whg_empty -bottom-border whg_done" data-hashkey="515/878/1e70abe392edad16f4be8e57a42b977af0e4817d38a7c1276697060db80cbe45"> 
+      <header class="o-shelf__header"> 
+       <h2 class="o-shelf__title">同じ作者の本</h2> 
+       <div class="o-shelf__more"> <a class="a-more" href="javascript:openSearchPageWithSafeSearch('/search/?t=2&amp;a=c2d6bdbd315f479772fc661f2d157e0c9287ea9ceb95755133e52e765f086d7d,576acef61d240f61fbc6e12cacdaef8efd9cb395f2a3674dcd859fb9dd34dade')">もっと見る</a> 
+       </div> 
+      </header> 
+      <div class="o-shelf__body"> 
+       <div class="m-shelf-carousel js-shelf-carousel"> 
+        <div class="carousel__slide slide"> 
+         <ul class="carousel__list"> 
+          <li id="sameCreatorsCarousel0" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/552/728/6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="ループ4回目、もうあなたを選ばないと決めたのに1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">ループ4回目、もうあなたを選ばないと決めたのに1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel1" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/160/801/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="宰相補佐様の偏愛、初恋につき1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">宰相補佐様の偏愛、初恋につき1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel2" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/2e693724eeb66d5440ae5bf227a46a3a8e5787c05f5c5f70e6a838b66d353524/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/332/948/2e693724eeb66d5440ae5bf227a46a3a8e5787c05f5c5f70e6a838b66d353524/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="推しは殿下じゃございません…！！～悪役令嬢、甘攻め溺愛ルートに突入しました！？～１" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">推しは殿下じゃございません…！！～悪役令嬢、甘攻め溺愛ルートに突入しました！？～１</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥132</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel3" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/8bdd625d2d8bc93546c608e75062d1b03d7733dec064454f6f68456a695eee43/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/661/733/8bdd625d2d8bc93546c608e75062d1b03d7733dec064454f6f68456a695eee43/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="悪女と呼ばれた死に戻り令嬢ですが、堅物の大公殿下に溺愛されて契約結婚をやめられません" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">悪女と呼ばれた死に戻り令嬢ですが、堅物の大公殿下に溺愛されて契約結婚をやめられません</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥891</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel4" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/e0e118655848494c5b310233e388f908e260ec77307fd6eab8d063b4dfddea79/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/229/364/e0e118655848494c5b310233e388f908e260ec77307fd6eab8d063b4dfddea79/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="黒兎伯爵の溺愛求婚: 1【電子限定描き下ろし付き】" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">黒兎伯爵の溺愛求婚: 1【電子限定描き下ろし付き】</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥814</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel5" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/347980ce00408fa280fd756cb50789574857cfc4c8d2d261a07e6779ada5e5bc/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/062/074/347980ce00408fa280fd756cb50789574857cfc4c8d2d261a07e6779ada5e5bc/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="初恋をこじらせた堅物騎士団長は妖精令嬢に童貞を捧げたい　単話版1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">初恋をこじらせた堅物騎士団長は妖精令嬢に童貞を捧げたい　単話版1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥220</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel6" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/e5a965adb081219592f391f576cedea964fc2162ec9eaca95319a58817476fed/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/077/757/e5a965adb081219592f391f576cedea964fc2162ec9eaca95319a58817476fed/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="酔った勢いであろうことか最恐大公様とドエロい一夜を過ごしてしまったみたいです" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">酔った勢いであろうことか最恐大公様とドエロい一夜を過ごしてしまったみたいです</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥770</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel7" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/b883471f6ad9953dc96eac3702b3122778ee87f417df25dc24a2f31c59f1f7db/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/167/413/b883471f6ad9953dc96eac3702b3122778ee87f417df25dc24a2f31c59f1f7db/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="皆様ありがとう！今日で王妃、やめます！～十三歳で王妃に、十八歳でこのたび離縁いたしました～" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">皆様ありがとう！今日で王妃、やめます！～十三歳で王妃に、十八歳でこのたび離縁いたしました～</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥220</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel8" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/3157907574c5fdddebc836279bb80a0a044c2ffd163f3530e889333c1aa4e325/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/197/637/3157907574c5fdddebc836279bb80a0a044c2ffd163f3530e889333c1aa4e325/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="Berry’sFantasy六歳の王女ですが、嫌われ竜騎士に嫁ぐことになりました～兄姉に虐げられた末っ子が、過保護に愛でられ幸せになるまで～1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">Berry’sFantasy六歳の王女ですが、嫌われ竜騎士に嫁ぐことになりました～兄姉に虐げられた末っ子が、過保護に愛でられ幸せになるまで～1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥165</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="sameCreatorsCarousel9" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/8b0d1408b1d4998390524f5655729eb1a19e53c49826b0fbc041f88a2f48d1f9/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/120/163/8b0d1408b1d4998390524f5655729eb1a19e53c49826b0fbc041f88a2f48d1f9/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="引きこもり令嬢は冷酷な王太子に甘く溺愛される～仮婚約は破棄させてください！！～【分冊版】1話" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">引きこもり令嬢は冷酷な王太子に甘く溺愛される～仮婚約は破棄させてください！！～【分冊版】1話</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥165</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+         </ul> 
+        </div> 
+        <div class="carousel__prev prev"></div> 
+        <div class="carousel__next next on"></div> 
+        <div class="carousel__scrollbar scrollbar"> <span class="scrollbar-thumb"></span> 
+        </div> 
+       </div> 
+      </div> 
+      <script id="bookDetailContentDecorationSameCreatorsJson" type="application/json">[{"target_id":"sameCreatorsCarousel0","account_id":null,"product_id":"6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697"},{"target_id":"sameCreatorsCarousel1","account_id":null,"product_id":"06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682"},{"target_id":"sameCreatorsCarousel2","account_id":null,"product_id":"2e693724eeb66d5440ae5bf227a46a3a8e5787c05f5c5f70e6a838b66d353524"},{"target_id":"sameCreatorsCarousel3","account_id":null,"product_id":"8bdd625d2d8bc93546c608e75062d1b03d7733dec064454f6f68456a695eee43"},{"target_id":"sameCreatorsCarousel4","account_id":null,"product_id":"e0e118655848494c5b310233e388f908e260ec77307fd6eab8d063b4dfddea79"},{"target_id":"sameCreatorsCarousel5","account_id":null,"product_id":"347980ce00408fa280fd756cb50789574857cfc4c8d2d261a07e6779ada5e5bc"},{"target_id":"sameCreatorsCarousel6","account_id":null,"product_id":"e5a965adb081219592f391f576cedea964fc2162ec9eaca95319a58817476fed"},{"target_id":"sameCreatorsCarousel7","account_id":null,"product_id":"b883471f6ad9953dc96eac3702b3122778ee87f417df25dc24a2f31c59f1f7db"},{"target_id":"sameCreatorsCarousel8","account_id":null,"product_id":"3157907574c5fdddebc836279bb80a0a044c2ffd163f3530e889333c1aa4e325"},{"target_id":"sameCreatorsCarousel9","account_id":null,"product_id":"8b0d1408b1d4998390524f5655729eb1a19e53c49826b0fbc041f88a2f48d1f9"}]</script> 
+     </section> <!-- 最近見た本 --> 
+     <section id="visitingCarousel" class="whg o-shelf -async -bottom-border whg_empty" data-hashkey="518/547/efce73260497a6fbf6fb8ee7c78ae7af0c4eebc579de430ae77cbf21c616423b"></section> <!-- $出版社$のおすすめ本 --> 
+     <section id="recommendPublisher" class="whg_ssr o-shelf whg_empty -bottom-border whg_done" data-hashkey="882/205/9e6f2fe283fbbcf5baaacbc97cf5cce4a8189262ac143703cf2cc27c426920a8"> 
+      <header class="o-shelf__header"> 
+       <h2 class="o-shelf__title">EVOパブリッシングのおすすめ本</h2> 
+       <div class="o-shelf__more"> <a class="a-more" href="javascript:openSearchPageWithSafeSearch('/search/?c=2d2dd41e8f3b68b8eeddfb8e74dba7082a03b705e1e95639088b3c88329a399f&amp;s=sort_new,sort_seriespopweek')">もっと見る</a> 
+       </div> 
+      </header> 
+      <div class="o-shelf__body"> 
+       <div class="m-shelf-carousel js-shelf-carousel"> 
+        <div class="carousel__slide slide"> 
+         <ul class="carousel__list"> 
+          <li id="recommendPublisherCarousel0" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/160/801/06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="宰相補佐様の偏愛、初恋につき1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">宰相補佐様の偏愛、初恋につき1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel1" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/dbfe060f0d7e9ceddd4a5ec0ad568fcb9015b98a4c6ee94ab741dac0578c43f5/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/999/517/dbfe060f0d7e9ceddd4a5ec0ad568fcb9015b98a4c6ee94ab741dac0578c43f5/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="フェンリル王子は私を番にしました1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">フェンリル王子は私を番にしました1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel2" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/552/728/6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="ループ4回目、もうあなたを選ばないと決めたのに1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">ループ4回目、もうあなたを選ばないと決めたのに1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel3" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/12ef41f0f2fbcd707bd666f3c7baac533c035916c5d704fc88f1331402a2aa9d/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/872/400/12ef41f0f2fbcd707bd666f3c7baac533c035916c5d704fc88f1331402a2aa9d/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="男装令嬢が性別を隠して士官学校に入学したら、王子様と騎士様が執着してきます1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">男装令嬢が性別を隠して士官学校に入学したら、王子様と騎士様が執着してきます1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel4" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/811b9190e135c3d91a0b175a4f174b5780d1a759e0ef61ecb2586d52309196dd/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/600/145/811b9190e135c3d91a0b175a4f174b5780d1a759e0ef61ecb2586d52309196dd/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="今度こそ幸せになりたくて離婚を決意したところ、無表情な旦那様が「愛してる」と言ってきました。【電子限定特典付き】1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">今度こそ幸せになりたくて離婚を決意したところ、無表情な旦那様が「愛してる」と言ってきました。【電子限定特典付き】1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥726</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel5" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/2b354c79f4f51b0d1e4415d5d3c59e6476ce27cf7cb23c60c2d553b117d3857b/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/273/949/2b354c79f4f51b0d1e4415d5d3c59e6476ce27cf7cb23c60c2d553b117d3857b/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="今度こそ幸せになりたくて離婚を決意したところ、無表情な旦那様が「愛してる」と言ってきました。1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">今度こそ幸せになりたくて離婚を決意したところ、無表情な旦那様が「愛してる」と言ってきました。1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel6" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/59589e9413b17d899d454bb2a28149025d95d5ebdd20c2d8197fd4581da3160f/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/988/113/59589e9413b17d899d454bb2a28149025d95d5ebdd20c2d8197fd4581da3160f/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="魔王の息子だけど…勇者パーティでヒーラーやってます。1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">魔王の息子だけど…勇者パーティでヒーラーやってます。1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥220</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel7" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/1628f467187342dd0f4755caad4c03468feb6589acd9580992088e2e722e88ba/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/759/941/1628f467187342dd0f4755caad4c03468feb6589acd9580992088e2e722e88ba/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="婚約破棄された悪役令嬢は魔王に求婚されています1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">婚約破棄された悪役令嬢は魔王に求婚されています1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel8" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/dd3b8e9336d6849134b87148a70c90f0579ec4bbf6f5c216a73b0469df9b0e20/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/859/305/dd3b8e9336d6849134b87148a70c90f0579ec4bbf6f5c216a73b0469df9b0e20/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="こじらせ兄（※夫）が再プロポーズ！？ ～あの日助けた幼い兄妹が、怒濤の勢いで恩返ししてきます～【電子限定特典付き】1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">こじらせ兄（※夫）が再プロポーズ！？ ～あの日助けた幼い兄妹が、怒濤の勢いで恩返ししてきます～【電子限定特典付き】1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥726</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendPublisherCarousel9" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/6d2b5add96e33b4c10cc36aff24ff2e7160afc1b6a5a34efb1f98580a7e7b560/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/853/252/6d2b5add96e33b4c10cc36aff24ff2e7160afc1b6a5a34efb1f98580a7e7b560/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="伯爵令嬢の婚約者はいつも塩対応、うんざりしたので塩対応返し始めます1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">伯爵令嬢の婚約者はいつも塩対応、うんざりしたので塩対応返し始めます1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥198</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+         </ul> 
+        </div> 
+        <div class="carousel__prev prev"></div> 
+        <div class="carousel__next next on"></div> 
+        <div class="carousel__scrollbar scrollbar"> <span class="scrollbar-thumb"></span> 
+        </div> 
+       </div> 
+      </div> 
+      <script id="bookDetailContentDecorationrRecommendPublisherJson" type="application/json">[{"target_id":"recommendPublisherCarousel0","account_id":null,"product_id":"06b7d9e0fb919fa1f5844ffe0edc2050b67b130c1a136c4897a1dbb844fdf682"},{"target_id":"recommendPublisherCarousel1","account_id":null,"product_id":"dbfe060f0d7e9ceddd4a5ec0ad568fcb9015b98a4c6ee94ab741dac0578c43f5"},{"target_id":"recommendPublisherCarousel2","account_id":null,"product_id":"6f269d10f9393450d6e00306421434063b98f3f99aa2d9b66301bcfc8ab81697"},{"target_id":"recommendPublisherCarousel3","account_id":null,"product_id":"12ef41f0f2fbcd707bd666f3c7baac533c035916c5d704fc88f1331402a2aa9d"},{"target_id":"recommendPublisherCarousel4","account_id":null,"product_id":"811b9190e135c3d91a0b175a4f174b5780d1a759e0ef61ecb2586d52309196dd"},{"target_id":"recommendPublisherCarousel5","account_id":null,"product_id":"2b354c79f4f51b0d1e4415d5d3c59e6476ce27cf7cb23c60c2d553b117d3857b"},{"target_id":"recommendPublisherCarousel6","account_id":null,"product_id":"59589e9413b17d899d454bb2a28149025d95d5ebdd20c2d8197fd4581da3160f"},{"target_id":"recommendPublisherCarousel7","account_id":null,"product_id":"1628f467187342dd0f4755caad4c03468feb6589acd9580992088e2e722e88ba"},{"target_id":"recommendPublisherCarousel8","account_id":null,"product_id":"dd3b8e9336d6849134b87148a70c90f0579ec4bbf6f5c216a73b0469df9b0e20"},{"target_id":"recommendPublisherCarousel9","account_id":null,"product_id":"6d2b5add96e33b4c10cc36aff24ff2e7160afc1b6a5a34efb1f98580a7e7b560"}]</script> 
+     </section> <!-- $ジャンル$のおすすめ本 --> 
+     <section id="recommendGenre" class="whg_ssr o-shelf whg_empty -bottom-border whg_done" data-hashkey="977/889/263c25891c51d881ef57a9d4e78fc11c921aca634b95a77c0fb417f7310b73de"> 
+      <header class="o-shelf__header"> 
+       <h2 class="o-shelf__title">少女マンガのおすすめ本</h2> 
+       <div class="o-shelf__more"> <a class="a-more" href="javascript:openSearchPageWithSafeSearch('/search/?g=a58a50dc432b8a7b735143ebd4ddd070143bf1b78f7341d111e708fcae380843&amp;s=sort_new,sort_seriespopweek')">もっと見る</a> 
+       </div> 
+      </header> 
+      <div class="o-shelf__body"> 
+       <div class="m-shelf-carousel js-shelf-carousel"> 
+        <div class="carousel__slide slide"> 
+         <ul class="carousel__list"> 
+          <li id="recommendGenreCarousel0" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/87153f9df5c76de18011ce4a7e954f2588c29e4061210e1872552162100bdb3e/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/701/713/87153f9df5c76de18011ce4a7e954f2588c29e4061210e1872552162100bdb3e/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="皇帝陛下のお世話係～女官暮らしが幸せすぎて後宮から出られません～（コミック） 1巻【特典付き】" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">皇帝陛下のお世話係～女官暮らしが幸せすぎて後宮から出られません～（コミック） 1巻【特典付き】</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥660</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel1" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/29c5dce5f1ca2b265fbf7d6de7a5aab16a042a02ec488a084991f74d54ccb99c/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/997/374/29c5dce5f1ca2b265fbf7d6de7a5aab16a042a02ec488a084991f74d54ccb99c/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="私の束縛大家さん　1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">私の束縛大家さん　1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥165</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel2" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/287abb58b871b5117b4abc2fbc1cf7edec219b39d517bad1f0f2acae59775446/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/992/665/287abb58b871b5117b4abc2fbc1cf7edec219b39d517bad1f0f2acae59775446/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="婚約破棄されたが、そもそも婚約した覚えはない 巻き込まれ令嬢は歌って暮らしたい 1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">婚約破棄されたが、そもそも婚約した覚えはない 巻き込まれ令嬢は歌って暮らしたい 1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥770</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel3" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/40217881d0d4be50ab247de78bb23941dd93ae226b69414cb1a9aa287f8198fa/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/361/280/40217881d0d4be50ab247de78bb23941dd93ae226b69414cb1a9aa287f8198fa/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="推しから溺愛される義妹に転生しました 1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">推しから溺愛される義妹に転生しました 1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥770</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel4" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/6177085688defa37d6e57f7c51899ba742b1d2c5268a638051d8c0d4f0ea4aec/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/870/423/6177085688defa37d6e57f7c51899ba742b1d2c5268a638051d8c0d4f0ea4aec/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="ライバルアライバル【分冊版】　1" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">ライバルアライバル【分冊版】　1</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥0</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel5" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/bc441824a86e965308cfedf367987a29294cce039df8403e64083ac09f2ff303/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/236/731/bc441824a86e965308cfedf367987a29294cce039df8403e64083ac09f2ff303/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="毒恋の花嫁　1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">毒恋の花嫁　1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥143</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel6" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/6945c185490a734e9a19065715515be94f8418e6389ff6475f3a2d0e62bf7f4a/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/205/646/6945c185490a734e9a19065715515be94f8418e6389ff6475f3a2d0e62bf7f4a/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="30歳になるまで待てない話 1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">30歳になるまで待てない話 1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥165</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel7" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/8f2576430ce1e766c8007ddae23062d60f5d2b42fc6cb35733fea38f4bb9801a/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/995/430/8f2576430ce1e766c8007ddae23062d60f5d2b42fc6cb35733fea38f4bb9801a/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="男装姫は愛愛愛シンドバッドとの結婚を見極めたい　1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">男装姫は愛愛愛シンドバッドとの結婚を見極めたい　1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥165</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel8" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/42ebd3e0d307cddd97eccef3280e2912e0c958232779ceb94314f2536fbe1ad9/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/456/029/42ebd3e0d307cddd97eccef3280e2912e0c958232779ceb94314f2536fbe1ad9/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="しょうゆさしの食いしん本おかわり【特典ペーパー付き】 (1)" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">しょうゆさしの食いしん本おかわり【特典ペーパー付き】 (1)</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥1,210</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+          <li id="recommendGenreCarousel9" class="carousel__item item p-contents"> 
+           <div class="carousel__item-thumbnail"> 
+            <div class="carousel__item-img"> <a href="/item/1ffeaa7b724b34420417fd1e510c9a8900ba9b6f67d0dfd217c91afa5099aae9/2000/"> <img src="https://mw-cds.akamaized.net/MW-Product/483/202/1ffeaa7b724b34420417fd1e510c9a8900ba9b6f67d0dfd217c91afa5099aae9/RS4A/thumbnail/cover.jpg?ivm=true" referrerpolicy="no-referrer-when-downgrade" alt="後宮のお問い合わせ窓口 ～元社畜の私が皇帝の相談相手になりました！？～ 1巻" class="cd-cover image"> </a> 
+            </div> 
+           </div> 
+           <div class="carousel__item-data"> 
+            <p class="carousel__item-title">後宮のお問い合わせ窓口 ～元社畜の私が皇帝の相談相手になりました！？～ 1巻</p> 
+            <p class="carousel__item-price cd-price_wrapper">￥770</p> 
+            <p class="carousel__item-purchased -hidden">購入済み</p> 
+           </div> 
+           <div class="carousel__label cd-label_decoration_wrapper"></div> </li> 
+         </ul> 
+        </div> 
+        <div class="carousel__prev prev"></div> 
+        <div class="carousel__next next on"></div> 
+        <div class="carousel__scrollbar scrollbar"> <span class="scrollbar-thumb"></span> 
+        </div> 
+       </div> 
+      </div> 
+      <script id="bookDetailContentDecorationRecommendGenreJson" type="application/json">[{"target_id":"recommendGenreCarousel0","account_id":null,"product_id":"87153f9df5c76de18011ce4a7e954f2588c29e4061210e1872552162100bdb3e"},{"target_id":"recommendGenreCarousel1","account_id":null,"product_id":"29c5dce5f1ca2b265fbf7d6de7a5aab16a042a02ec488a084991f74d54ccb99c"},{"target_id":"recommendGenreCarousel2","account_id":null,"product_id":"287abb58b871b5117b4abc2fbc1cf7edec219b39d517bad1f0f2acae59775446"},{"target_id":"recommendGenreCarousel3","account_id":null,"product_id":"40217881d0d4be50ab247de78bb23941dd93ae226b69414cb1a9aa287f8198fa"},{"target_id":"recommendGenreCarousel4","account_id":null,"product_id":"6177085688defa37d6e57f7c51899ba742b1d2c5268a638051d8c0d4f0ea4aec"},{"target_id":"recommendGenreCarousel5","account_id":null,"product_id":"bc441824a86e965308cfedf367987a29294cce039df8403e64083ac09f2ff303"},{"target_id":"recommendGenreCarousel6","account_id":null,"product_id":"6945c185490a734e9a19065715515be94f8418e6389ff6475f3a2d0e62bf7f4a"},{"target_id":"recommendGenreCarousel7","account_id":null,"product_id":"8f2576430ce1e766c8007ddae23062d60f5d2b42fc6cb35733fea38f4bb9801a"},{"target_id":"recommendGenreCarousel8","account_id":null,"product_id":"42ebd3e0d307cddd97eccef3280e2912e0c958232779ceb94314f2536fbe1ad9"},{"target_id":"recommendGenreCarousel9","account_id":null,"product_id":"1ffeaa7b724b34420417fd1e510c9a8900ba9b6f67d0dfd217c91afa5099aae9"}]</script> 
+     </section> <!-- 特集パネル（おすすめ） --> <!-- data-hashkey="987/452/a532cd43a5dfbc9c00607e1bd20c9a72b9f325a65c65ce7f0d602f3e4c289aa5" --> 
+     <section id="recommendPanel" class="whg o-detail-recommend -border -skeleton" data-wh-render="overwrite" data-hashkey="987/452/a532cd43a5dfbc9c00607e1bd20c9a72b9f325a65c65ce7f0d602f3e4c289aa5"> 
+      <div class="o-detail-recommend__body"> 
+       <ul class="m-square-icon-link-list"> 
+        <li><a href="" class="m-square-icon-link-list__item"></a></li> 
+        <li><a href="" class="m-square-icon-link-list__item"></a></li> 
+        <li><a href="" class="m-square-icon-link-list__item"></a></li> 
+        <li><a href="" class="m-square-icon-link-list__item"></a></li> 
+       </ul> 
+      </div> 
+     </section> <!-- パンくず --> <!-- data-hashkey="484/892/47a7680c52998194ec71bd700a7d04b2a40fc5ec0675ca121b2dd6c6ccba43e6" --> 
+     <div id="breadcrumbList" class="whg o-breadcrumb -full -skeleton" data-wh-render="overwrite" data-hashkey="484/892/47a7680c52998194ec71bd700a7d04b2a40fc5ec0675ca121b2dd6c6ccba43e6"> 
+      <div class="o-breadcrumb"> 
+       <ul class="o-breadcrumb__list"> 
+        <li></li> 
+       </ul> 
+      </div> 
+     </div> <!-- アプリダウンロード1 --> <!-- data-hashkey="296/616/a6dc63b03d4c1a303b64232f8bc57eaadc7846e6a9bd090a2ba8aa8b338301a5" --> 
+     <div id="app_dl" class="o-app-download -full-narrow -skeleton whg" data-wh-render="overwrite" data-hashkey="296/616/a6dc63b03d4c1a303b64232f8bc57eaadc7846e6a9bd090a2ba8aa8b338301a5"></div> 
+    </div> 
+   </main> <!-- フッター --> 
+   <footer class="o-footer"> 
+    <div class="o-footer__inner"> <!-- dマーケットからのおすすめ --> <!-- data-hashkey="368/013/579489b07b1fa74d3a5c3d3d15484762110a744a17a3c9a55994d2072bb5b985" --> 
+     <div id="dmkt_recommend" class="whg" data-wh-render="overwrite" data-hashkey="368/013/579489b07b1fa74d3a5c3d3d15484762110a744a17a3c9a55994d2072bb5b985"> 
+      <div class="o-dmkt-recommend -skeleton"> 
+       <h2 class="o-dmkt-recommend__title"></h2> 
+       <ul class="o-dmkt-recommend__list"> 
+        <li> <a href="" class="o-dmkt-recommend__item"> 
+          <div class="o-dmkt-recommend__item-thumbnail"></div> 
+          <div class="o-dmkt-recommend__item-data"> 
+           <p class="o-dmkt-recommend__item-category"></p> 
+           <p class="o-dmkt-recommend__item-title"></p> 
+           <p class="o-dmkt-recommend__item-comment"></p> 
+          </div> </a> </li> 
+        <li> <a href="" class="o-dmkt-recommend__item"> 
+          <div class="o-dmkt-recommend__item-thumbnail"></div> 
+          <div class="o-dmkt-recommend__item-data"> 
+           <p class="o-dmkt-recommend__item-category"></p> 
+           <p class="o-dmkt-recommend__item-title"></p> 
+           <p class="o-dmkt-recommend__item-comment"></p> 
+          </div> </a> </li> 
+        <li> <a href="" class="o-dmkt-recommend__item"> 
+          <div class="o-dmkt-recommend__item-thumbnail"></div> 
+          <div class="o-dmkt-recommend__item-data"> 
+           <p class="o-dmkt-recommend__item-category"></p> 
+           <p class="o-dmkt-recommend__item-title"></p> 
+           <p class="o-dmkt-recommend__item-comment"></p> 
+          </div> </a> </li> 
+        <li> <a href="" class="o-dmkt-recommend__item"> 
+          <div class="o-dmkt-recommend__item-thumbnail"></div> 
+          <div class="o-dmkt-recommend__item-data"> 
+           <p class="o-dmkt-recommend__item-category"></p> 
+           <p class="o-dmkt-recommend__item-title"></p> 
+           <p class="o-dmkt-recommend__item-comment"></p> 
+          </div> </a> </li> 
+       </ul> 
+       <div class="o-dmkt-recommend__more"> <a href="" class="a-more"></a> 
+       </div> 
+      </div> 
+      <div class="o-dmkt-navigation -skeleton"> 
+       <p class="o-dmkt-navigation__title"></p> 
+       <ul class="o-dmkt-navigation__list"> 
+        <li> <a href="" class="o-dmkt-navigation__item -shopping"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -game"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -fashion"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -travel"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -music"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -car-share"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -mealkit"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -app-review"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -tv"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -tvch"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -magazine"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -hits"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -photo"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -anime"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -health"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+        <li> <a href="" class="o-dmkt-navigation__item -enjoy-pass"> <span class="o-dmkt-navigation__name"></span> </a> </li> 
+       </ul> 
+      </div> 
+     </div> <!-- アプリダウンロード2 --> <!-- data-hashkey="674/083/e4d17aaab8d0baebba49347875cfc15689e390f3aa10b0842c5656017dfa5d5b" --> 
+     <div id="app_dl2" class="o-footer-app-download -skeleton whg" data-wh-render="overwrite" data-hashkey="674/083/e4d17aaab8d0baebba49347875cfc15689e390f3aa10b0842c5656017dfa5d5b"> 
+      <p class="o-footer-app-download__title"></p> 
+      <ul class="o-footer-app-download__link-list"> 
+       <li> <a href=""></a> </li> 
+       <li> <a href=""></a> </li> 
+      </ul> 
+      <div class="o-footer-app-download__annotation"> 
+       <ul class="m-text-list"> 
+        <li class="m-text-list__item--annotation"></li> 
+        <li class="m-text-list__item--annotation"></li> 
+       </ul> 
+      </div> 
+     </div> <!-- ヘルプメニュー --> <!-- data-hashkey="469/290/ad1735cd17d2a3228e27cc5e8d7b4b329c4ed5cde2caa87ed6d5188507831498" --> 
+     <div id="help_menu" class="o-footer__navigation-group -skeleton whg" data-wh-render="overwrite" data-hashkey="469/290/ad1735cd17d2a3228e27cc5e8d7b4b329c4ed5cde2caa87ed6d5188507831498"> 
+      <div class="o-footer__navigation"> 
+       <p class="o-footer__navigation-title"></p> 
+       <ul class="o-footer__navigation-list"> 
+        <li> <a href="" class="o-footer__navigation-item"> <span class="a-icon -beginner"></span> </a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+       </ul> 
+      </div> 
+      <div class="o-footer__navigation"> 
+       <p class="o-footer__navigation-title"></p> 
+       <ul class="o-footer__navigation-list"> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+        <li> <a href="" class="o-footer__navigation-item"></a> </li> 
+       </ul> 
+      </div> 
+     </div> <!-- ABJマーク他 --> <!-- data-hashkey="420/841/4e6b1464d6625649a4d57f51b19d28a8fe741c2d98738b80f6ee35d8c93bb753" --> 
+     <div id="ABJ_mark" class="o-footer__end -skeleton whg" data-wh-render="overwrite" data-hashkey="420/841/4e6b1464d6625649a4d57f51b19d28a8fe741c2d98738b80f6ee35d8c93bb753"> 
+      <div class="o-footer__abj"> 
+       <figure class="o-footer__abj-image"></figure> 
+       <p class="o-footer__abj-text"></p> 
+      </div> 
+      <ul class="o-footer__banner"> 
+       <li> <a href=""></a> </li> 
+      </ul> 
+      <ul class="o-footer__link"> 
+       <li> <a href=""></a> </li> 
+       <li> <a href=""></a> </li> 
+      </ul> 
+      <div class="o-footer__page-top"> <a href="" class="a-basic-button -up-arrow">ページトップへ</a> <a href="" class="a-page-top-button"></a> 
+      </div> 
+      <p class="o-footer__copyright">(c) NTT DOCOMO</p> 
+     </div> 
+    </div> 
+   </footer> <!-- フロートボタン --> 
+   <div class="o-float-action" id="js-sticky-action"> 
+    <div class="o-float-action__button" id="float-action-button-for-content-decoration"> <a class="a-round-basic-button--outline -bold -ico -ico-add-to-cart--primary-dark add_to_cart -hidden" onclick="onClickAddCart();">カートへ</a> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-read--white trial_reading_increase -hidden" onclick="onClickTrialReading();">増量試し読み<span class="trial_reading_increase_caption_float elem_empty"></span></a> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-full-trial--white trial_reading_full -hidden" onclick="onClickTrialReading();">無料で読む<span class="trial_reading_full_caption_float elem_empty"></span></a> <a class="a-round-basic-button--fill-primary -bold -ico -ico-en--white buy_now -hidden" onclick="onClickPurchasePaymentV2();">今すぐ買う</a> <a class="a-round-basic-button--fill-secondary -bold -ico -ico-book-free--white read_priceless -hidden" onclick="onClickPurchaseFree();">購入して読む</a> <a class="a-round-basic-button--outline -bold -ico -ico-smartphone read_app -hidden" onclick="onClickReadApp();">アプリで読む</a> <a class="a-round-basic-button--fill-primary -bold -ico -ico-read--white read_now -hidden" onclick="onClickReadNow();">今すぐ読む</a> 
+    </div> 
+   </div> <!-- スナックバー --> 
+   <div class="p-snackbar" id="js-sticky-action__snackbar"> 
+    <div class="o-snackbar checklist"> <span class="o-snackbar__text">チェックリストに追加しました</span> 
+    </div> 
+    <div class="o-snackbar clipboard"> <span class="o-snackbar__text">クリップボードにURLをコピーしました</span> 
+    </div> 
+    <div class="o-snackbar cart"> <span class="o-snackbar__text">カートに追加しました</span> 
+    </div> 
+    <div class="o-snackbar favorite"> <span class="o-snackbar__text">お気に入りに登録しました</span> 
+    </div> 
+    <div class="o-snackbar creator"> <span class="o-snackbar__text">作者をフォローしました</span> 
+    </div> 
+   </div> <!-- ポイント詳細モーダル --> 
+   <div class="o-point-modal t-round-modal" id="point-modal-for-content-decoration"> 
+    <div class="t-round-modal__window"> 
+     <div class="t-round-modal__header"> 
+      <p class="t-round-modal__title"> <span class="t-round-modal__title-text">ポイント詳細</span> </p> 
+     </div> 
+     <div class="t-round-modal__body"> 
+      <div class="t-round-modal__section"> 
+       <ul class="o-point-modal__list"> 
+        <li> 
+         <div class="o-point-modal__point"> 
+          <p class="o-point-modal__name">通常ポイント</p> 
+          <p class="o-point-modal__num-group"> <span class="o-point-modal__num cd-point"></span> <span class="o-point-modal__unit">pt</span> </p> 
+         </div> <p class="o-point-modal__text">ご購入額に応じて、dポイントを還元いたします。還元するdポイント数はご購入代金100円(税抜)につき1ポイントです。</p> </li> 
+       </ul> 
+      </div> 
+      <div class="t-round-modal__section"> 
+       <div class="o-point-modal__information"> 
+        <p class="o-point-modal__information-title">【dカードならさらにおトク！】</p> 
+        <p class="o-point-modal__information-body">さらにdカードをご利用の場合、ご購入代金100円(税込)につき2ポイントを加算し還元いたします。</p> 
+        <ul class="m-text-list -narrow"> 
+         <li class="m-text-list__item--annotation">dポイントによるお支払いはポイント進呈の対象外となります。</li> 
+         <li class="m-text-list__item--annotation">開催中のキャンペーンにより、還元されるdポイント数は変動いたします。</li> 
+        </ul> <a href="https://dcard.docomo.ne.jp/std/campaigns/dbook/cpn-dbook.html" class="a-external-link">dカードのお申込みはこちら</a> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="t-round-modal__close" onclick="closePointModal()"></div> 
+    </div> 
+   </div> <!-- ログインモーダル・ヘルプモーダル --> 
+   <div class="o-login-modal t-round-modal"> 
+    <div class="t-round-modal__window"> 
+     <div class="t-round-modal__header"> 
+      <p class="t-round-modal__title"> <!-- チェック、フォロー、お気に入りでメッセージを変更 --> <span class="t-round-modal__title-text" id="login-modal-title-text"></span> </p> 
+     </div> 
+     <div class="t-round-modal__body"> 
+      <div class="t-round-modal__section"> 
+       <p class="t-round-modal__text">お手数ですが、ログイン後に再度登録をお試しください</p> 
+       <div class="t-round-modal__button"> <a class="a-round-basic-button--outline" onclick="toLoginPage()">ログイン画面へ</a> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="t-round-modal__close" onclick="closeLoginModal()"></div> 
+    </div> 
+   </div> 
+  </div> <!-- モーダル表示時の背景制御 --> 
+  <div class="a-overlay"></div> 
+  <input type="hidden" id="accountId" value="">  
+ </body>
+</html>

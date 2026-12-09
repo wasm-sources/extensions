@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.mangalivreto",
+    "name": "Manga Livre.to",
+    "lang": "pt",
+    "versionCode": 64,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 1281902081932329042,
+      "name": "Manga Livre.to",
+      "lang": "pt-BR",
+      "baseUrl": "https://mangalivre.to",
+      "chapterDateSelector": ".chapter-date",
+      "chapterListSelector": ".listing-chapters-wrap .chapter-box",
+      "chapterDateFormat": "dd 'de' MMMM 'de' yyyy",
+      "chapterDateLocale": "pt",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "all"
+      },
+      "quirks": [
+        "rateLimited"
+      ]
+    }
+  ]
+}

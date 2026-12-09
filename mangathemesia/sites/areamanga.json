@@ -1,0 +1,33 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ar.areamanga",
+    "name": "Area Manga",
+    "lang": "ar",
+    "versionCode": 5,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 8112280317896333809,
+      "name": "أريا مانجا",
+      "lang": "ar",
+      "baseUrl": "https://ar.kenmanga.com",
+      "datePattern": "yyyy/MM/dd",
+      "seriesDetailsSelector": "div.legendary-single-page",
+      "seriesTitleSelector": ".manga-title-large",
+      "seriesThumbnailSelector": ".manga-poster img",
+      "seriesDescriptionSelector": "div.story-text",
+      "seriesGenreSelector": "div.filter-tags a",
+      "seriesStatusSelector": ".info-label:contains(الحالة) + span",
+      "seriesAuthorSelector": ".info-label:contains(المؤلف) + span",
+      "seriesArtistSelector": ".info-label:contains(الرسام) + span",
+      "searchMangaSelector": ".listupd .manga-card-v",
+      "chapterListSelector": "#chapters-list-container .ch-item",
+      "quirks": [
+        "titleFromCard",
+        "areaChapterFields",
+        "areaChapterApi"
+      ]
+    }
+  ]
+}

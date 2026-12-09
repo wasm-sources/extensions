@@ -1,0 +1,50 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.tr.kazescans",
+    "name": "KazeScans",
+    "lang": "tr",
+    "versionCode": 20,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 8948534014820087218,
+      "name": "KazeScans",
+      "lang": "tr",
+      "baseUrl": "https://www.kazescans.com",
+      "mangaDetailsSelector": ".series-container",
+      "mangaDetailsSelectorThumbnail": ".series-cover img",
+      "mangaDetailsSelectorDescription": ".series-summary p",
+      "mangaDetailsSelectorGenres": ".series-tags .series-tag",
+      "chapterCategory": "Bölüm",
+      "scriptSelector": "script:containsData(loadChapterGrid)",
+      "chapterFeedRegex": "loadChapterGrid\\([\"'](.*?)[\"']\\)",
+      "statusOnGoingList": [
+        "ongoing",
+        "en curso",
+        "en emisión",
+        "em lançamento",
+        "activo",
+        "ativo",
+        "lançando",
+        "مستمر",
+        "مستمرة",
+        "devam ediyor"
+      ],
+      "statusCompletedList": [
+        "completed",
+        "completo",
+        "finalizado",
+        "مكتمل",
+        "مكتملة",
+        "tamamlandı",
+        "tamamlandi"
+      ],
+      "quirks": [
+        "linkedPopularCards",
+        "turkishMetaDetails",
+        "skipPreviewPages"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.vi.jellycomics",
+    "name": "Jelly Comics",
+    "lang": "vi",
+    "versionCode": 62,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 4660543217906056734,
+      "name": "Jelly Comics",
+      "lang": "vi",
+      "baseUrl": "https://jellycomics.online",
+      "mangaSubString": "truyen",
+      "genreDirectory": "the-loai",
+      "archiveSelector": ".comic-list-item",
+      "archiveUrlSelector": "a.comic-block-link",
+      "archiveTitleSelector": "h3.comic-block-title",
+      "mangaDetailsSelectorTitle": "h2.comic-title",
+      "mangaDetailsSelectorThumbnail": ".comic-desc-img",
+      "mangaDetailsSelectorStatus": "li:has(strong:containsOwn(Trạng thái))",
+      "mangaDetailsSelectorGenre": "li:has(strong:containsOwn(Thể loại)) a",
+      "mangaDetailsSelectorTag": "li:has(strong:containsOwn(Thẻ)) a",
+      "altNameSelector": "li:has(strong:containsOwn(Tên khác))",
+      "chapterListSelector": "li.wp-manga-chapter, div.chapter-item",
+      "chapterNameSelector": "p.chapter-title",
+      "chapterDateSelector": "span.chapter-release-date, p.chapter-meta i:last-child",
+      "supportsPostId": false,
+      "chapterMode": "mangaPage",
+      "chapterDateFormat": "MM/dd/yyyy",
+      "quirks": [
+        "backgroundImages",
+        "plainPageImages"
+      ],
+      "pageListParseSelector": ".reading-content img.manga-page",
+      "mangaDetailsSelectorAuthor": "li:has(strong:containsOwn(Tác giả))"
+    }
+  ]
+}

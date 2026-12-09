@@ -1,0 +1,3880 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Library - MGKOMIK</title>
+    <meta name="description"
+        content="Baca manga, manhua, manhwa online di MGKOMIK. Koleksi komik terbesar dengan update harian.">
+    <meta name="keywords" content="manga, manhua, manhwa, komik, baca manga, manga online, komik online">
+    <link rel="icon"
+        href="https://id.mgkomik.cc/wp-content/uploads/2021/04/cropped-Retina-Logo-e1667188792992-1-32x32.png"
+        sizes="32x32">
+    <link rel="icon"
+        href="https://id.mgkomik.cc/wp-content/uploads/2021/04/cropped-Retina-Logo-e1667188792992-1-192x192.png"
+        sizes="192x192">
+    <link rel="apple-touch-icon"
+        href="https://id.mgkomik.cc/wp-content/uploads/2021/04/cropped-Retina-Logo-e1667188792992-1-180x180.png">
+    <meta name="msapplication-TileImage"
+        content="https://id.mgkomik.cc/wp-content/uploads/2021/04/cropped-Retina-Logo-e1667188792992-1-270x270.png">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {
+            // Theme
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            if (!isDark) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+
+            // Accent
+            const accent = localStorage.getItem('accent_color');
+            if (accent) document.documentElement.style.setProperty('--accent', accent);
+
+            // Background color
+            const bg = localStorage.getItem('bg_color');
+            if (bg) {
+                document.documentElement.style.setProperty('--bg-primary', bg);
+                document.documentElement.style.setProperty('--bg-secondary', bg);
+            }
+
+            // Card mode & color
+            if (localStorage.getItem('card_mode') === 'custom') {
+                const cardColor = localStorage.getItem('custom_card_color');
+                if (cardColor) document.documentElement.style.setProperty('--custom-card-bg', cardColor);
+            }
+
+            // Blur
+            if (localStorage.getItem('blur_effect') === 'true') {
+                document.documentElement.style.setProperty('--card-blur', 'blur(8px)');
+            }
+
+            // Background image
+            const bgImg = localStorage.getItem('bg_image_url');
+            if (bgImg && bgImg.trim()) {
+                const opacity = (localStorage.getItem('bg_image_opacity') || 20) / 100;
+                document.documentElement.style.setProperty('--bg-image-url', `url('${bgImg}')`);
+                document.documentElement.style.setProperty('--bg-opacity', opacity);
+                document.documentElement.classList.add('has-bg-image');
+            }
+        })();
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+            transition: background 0.2s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+            filter: brightness(0.9);
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--border);
+        }
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #0f0f0f;
+            --bg-card: rgba(26, 26, 26, 0.3);
+            --bg-card-hover: rgba(34, 34, 34, 0.5);
+            --accent: #e50914;
+            --text-primary: #ffffff;
+            --text-secondary: #aaaaaa;
+            --border: rgba(255, 255, 255, 0.1);
+            --chapter-bg: #2a2a2a;
+            --star-active: #ffc107;
+            --star-inactive: #4a4a4a;
+            --status-ongoing: #22c55e;
+            --status-completed: #3b82f6;
+            --status-hiatus: #f59e0b;
+            --search-bg: #121212;
+            --search-border: #303030;
+            --hover-bg: #272727;
+            --card-blur: blur(0px);
+            --custom-card-bg: transparent;
+            --sidebar-width: 280px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f0f0f0;
+            --bg-secondary: #f0f0f0;
+            --bg-card: rgba(255, 255, 255, 0.3);
+            --bg-card-hover: rgba(255, 255, 255, 0.5);
+            --text-primary: #1a1a1a;
+            --text-secondary: #6c757d;
+            --border: rgba(0, 0, 0, 0.1);
+            --chapter-bg: #f0f0f0;
+            --star-inactive: #e0e0e0;
+            --search-bg: #f8f9fa;
+            --search-border: #e0e0e0;
+            --hover-bg: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.2s ease, color 0.2s ease;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body.has-bg-image::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .header-start {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .header-center {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .header-center {
+                display: none;
+            }
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-form {
+            display: flex;
+            width: 100%;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-radius: 40px 0 0 40px;
+            padding: 0 0 0 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 0;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-clear {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 8px;
+            display: none;
+            align-items: center;
+        }
+
+        .search-clear:hover {
+            color: var(--accent);
+        }
+
+        .search-btn {
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-left: none;
+            border-radius: 0 40px 40px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: var(--hover-bg);
+        }
+
+        .header-end {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--hover-bg);
+        }
+
+        .mobile-search-btn {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-search-btn {
+                display: flex;
+            }
+        }
+
+        .tools-dropdown {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem;
+            z-index: 1002;
+            display: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            min-width: 280px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .tools-dropdown.active {
+            display: block;
+        }
+
+        .tools-section {
+            margin-bottom: 1.25rem;
+        }
+
+        .tools-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.05);
+            border-color: white;
+        }
+
+        .custom-color-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .custom-color-row input {
+            flex: 1;
+            background: var(--search-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .custom-color-row button {
+            background: var(--accent);
+            border: none;
+            border-radius: 24px;
+            padding: 8px 16px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .card-mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-mode-btn {
+            flex: 1;
+            background: var(--hover-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 6px 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .card-mode-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .bg-image-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .bg-image-row input {
+            flex: 2;
+            background: var(--search-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            outline: none;
+        }
+
+        .bg-image-row button {
+            background: var(--accent);
+            border: none;
+            border-radius: 24px;
+            padding: 8px 16px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .bg-opacity-control {
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bg-opacity-control label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .bg-opacity-control input {
+            flex: 1;
+            height: 4px;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .blur-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            padding: 8px 0;
+        }
+
+        .blur-toggle label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .blur-toggle input {
+            width: 40px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .tools-reset-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 6px;
+            background: var(--hover-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.2s;
+        }
+
+        .tools-reset-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .mobile-search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            z-index: 3000;
+            padding: 6px;
+            border-bottom: 1px solid var(--border);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-search-modal.active {
+            transform: translateY(0);
+        }
+
+        .mobile-search-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-search-back {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-search-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .mobile-search-form {
+            display: flex;
+            width: 100%;
+        }
+
+        .mobile-search-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-radius: 40px 0 0 40px;
+            padding: 0 0 0 16px;
+        }
+
+        .mobile-search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 0;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .mobile-search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .mobile-search-clear {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 8px;
+            display: none;
+            align-items: center;
+        }
+
+        .mobile-search-submit {
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-left: none;
+            border-radius: 0 40px 40px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            display: none;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-primary);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            padding: 1rem 1.5rem 2rem;
+            box-shadow: -2px 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-item:hover {
+            color: var(--accent);
+        }
+
+        .mobile-nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .filter-sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            background: var(--bg-primary);
+            backdrop-filter: var(--card-blur);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .filter-sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-sidebar-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .clear-all-filters {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .clear-all-filters:hover {
+            color: var(--accent);
+        }
+
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .status-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .status-option:hover {
+            background: var(--bg-primary);
+        }
+
+        .status-option input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .status-option label {
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .status-badge-small {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-badge-small.ongoing {
+            background: var(--status-ongoing);
+        }
+
+        .status-badge-small.completed {
+            background: var(--status-completed);
+        }
+
+        .status-badge-small.hiatus {
+            background: var(--status-hiatus);
+        }
+
+        .filter-search {
+            margin-bottom: 0.75rem;
+        }
+
+        .filter-search-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.7rem;
+            outline: none;
+        }
+
+        .filter-search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .filter-options-scroll {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .filter-option:hover {
+            background: var(--bg-primary);
+        }
+
+        .filter-option input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .filter-option label {
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .order-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-btn {
+            padding: 0.35rem 0.7rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .order-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .operator-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .operator-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .operator-option input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .operator-option label {
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .library-header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .mobile-filter-btn {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-badge {
+            background: var(--accent);
+            border-radius: 1rem;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.65rem;
+            margin-left: 0.25rem;
+        }
+
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .active-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.7rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+        }
+
+        .active-chip .remove {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .active-chip .remove:hover {
+            opacity: 0.8;
+        }
+
+        .search-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-info p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .manga-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--card-blur);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            text-decoration: none;
+            transition: transform 0.3s, border-color 0.3s, background 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .manga-card.custom-card-color {
+            background: var(--custom-card-bg);
+        }
+
+        .manga-card.custom-card-color:hover {
+            background: var(--custom-card-bg);
+            filter: brightness(0.95);
+        }
+
+        .manga-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card-cover {
+            position: relative;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+        }
+
+        .manga-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .manga-card:hover .manga-cover {
+            transform: scale(1.05);
+        }
+
+        .type-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .status-ongoing {
+            background: var(--status-ongoing);
+            color: white;
+        }
+
+        .status-completed {
+            background: var(--status-completed);
+            color: white;
+        }
+
+        .status-hiatus {
+            background: var(--status-hiatus);
+            color: white;
+        }
+
+        .card-info {
+            padding: 0.875rem;
+        }
+
+        .manga-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        .rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .star {
+            color: #ffc107;
+            font-size: 0.7rem;
+        }
+
+        .star-empty {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+        }
+
+        .rating-value {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        .chapter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .chapter-capsule {
+            display: inline-block;
+            background: var(--chapter-bg);
+            padding: 0.25rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chapter-capsule:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .chapter-date {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .page-link {
+            padding: 0.5rem 1rem;
+            min-width: 40px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: var(--bg-card);
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-secondary);
+            grid-column: 1/-1;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1999;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--border);
+            height: 4px;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        @media (max-width: 1024px) {
+            .main-layout {
+                flex-direction: column;
+            }
+
+            .filter-sidebar {
+                position: fixed;
+                left: -100%;
+                background: var(--bg-primary);
+                width: 85%;
+                max-width: 320px;
+                height: 100vh;
+                z-index: 2000;
+                top: 14px;
+                transition: left 0.3s ease;
+                margin: 0;
+                border-radius: 1rem;
+            }
+
+            .filter-sidebar.active {
+                left: 0;
+            }
+
+            .mobile-filter-btn {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                padding: 0.5rem;
+            }
+
+            .manga-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .manga-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chapter-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+
+            .chapter-capsule {
+                width: 100%;
+                text-align: left;
+            }
+
+            .chapter-date {
+                margin-left: 0;
+                font-size: 0.55rem;
+            }
+        }
+
+
+        .flag-badge {
+            position: absolute;
+            top: 0.55rem;
+            right: 0.55rem;
+            border-radius: 10%;
+            overflow: hidden;
+            box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.6);
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flag-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .flag-badge {
+                top: 0.4rem;
+                right: 0.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flag-badge {
+                top: 0.3rem;
+                right: 0.3rem;
+            }
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 50px;
+            margin-bottom: 0.25rem;
+        }
+
+        .mobile-nav-item:hover {
+            background: var(--hover-bg);
+            color: var(--accent);
+        }
+
+        .mobile-nav-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chapter-bg);
+            border-radius: 12px;
+        }
+
+        .mobile-nav-item:hover .mobile-nav-icon {
+            background: var(--accent);
+        }
+
+        .mobile-nav-item:hover .mobile-nav-icon svg {
+            stroke: white;
+        }
+
+        .mobile-nav-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-secondary);
+        }
+        
+        body.animations-off .manga-card,
+        body.animations-off .project-card,
+        body.animations-off .manga-card:hover,
+        body.animations-off .project-card:hover {
+            transform: none !important;
+            transition: none !important;
+        }
+
+        body.animations-off .manga-cover,
+        body.animations-off .project-cover,
+        body.animations-off .manga-card:hover .manga-cover,
+        body.animations-off .project-card:hover .project-cover {
+            transform: none !important;
+            transition: none !important;
+        }
+
+        body.animations-off .manga-card,
+        body.animations-off .project-card,
+        body.animations-off .sidebar-widget,
+        body.animations-off .tools-dropdown,
+        body.animations-off #floating_ads_bottom {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        body.animations-off html {
+            scroll-behavior: auto !important;
+        }
+
+        body.animations-off img {
+            opacity: 1 !important;
+            transition: none !important;
+        }
+
+        body.animations-off a,
+        body.animations-off a:hover {
+            transition: none !important;
+        }
+
+        body.animations-off .chapter-scroll-box,
+        body.animations-off .chapter-list-container,
+        body.animations-off .trending-list,
+        body.animations-off .search-suggestions,
+        body.animations-off .mobile-search-suggestions,
+        body.animations-off .tools-dropdown {
+            scroll-behavior: auto !important;
+        }
+
+        body.animations-off .jump-modal-content {
+            animation: none !important;
+        }
+    </style>
+</head>
+
+<body class="animations-off">
+    <script>
+        
+        (function () {
+            'use strict';
+            document.addEventListener('DOMContentLoaded', function () {
+                var toggle = document.getElementById('disableAnimationsToggle');
+                if (!toggle) {
+                    console.warn('Toggle tidak ditemukan');
+                    return;
+                }
+
+                var savedState = localStorage.getItem('animations_disabled');
+                console.log('State saved:', savedState);
+
+                if (savedState === null) {
+                    savedState = 'true';
+                    localStorage.setItem('animations_disabled', 'true');
+                }
+
+                function applyState(disabled) {
+                    if (disabled) {
+                        document.body.classList.add('animations-off');
+                        toggle.checked = true;
+                        localStorage.setItem('animations_disabled', 'true');
+                        console.log('Animasi MATI');
+                    } else {
+                        document.body.classList.remove('animations-off');
+                        toggle.checked = false;
+                        localStorage.setItem('animations_disabled', 'false');
+                        console.log('Animasi NYALA');
+                    }
+                }
+
+                if (savedState === 'true') {
+                    applyState(true);
+                } else {
+                    applyState(false);
+                }
+
+                toggle.addEventListener('change', function (e) {
+                    applyState(e.target.checked);
+                });
+            });
+        })();
+    </script>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-start">
+                <a href="/" class="logo">
+                    <span class="logo-text">MG<span>KOMIK</span></span>
+                </a>
+            </div>
+
+            <div class="header-center">
+                <div class="search-container">
+                    <form class="search-form" method="GET" action="/search/" id="desktopSearchForm">
+                        <div class="search-input-wrapper">
+                            <input type="text" name="q" class="search-input" placeholder="Cari komik..."
+                                autocomplete="off" value=""
+                                id="desktopSearchInput">
+                            <button type="button" class="search-clear" id="desktopSearchClear">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="submit" class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="header-end">
+                <button class="icon-btn mobile-search-btn" id="mobileSearchBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+
+                <div class="tools-dropdown" id="toolsDropdown">
+                    <div class="tools-section">
+                        <div class="tools-title">Accent</div>
+                        <div class="color-grid">
+                            <div class="color-swatch" style="background: #e50914;" data-accent="#e50914"></div>
+                            <div class="color-swatch" style="background: #ff4444;" data-accent="#ff4444"></div>
+                            <div class="color-swatch" style="background: #cc0000;" data-accent="#cc0000"></div>
+                            <div class="color-swatch" style="background: #b20710;" data-accent="#b20710"></div>
+                            <div class="color-swatch" style="background: #990000;" data-accent="#990000"></div>
+                            <div class="color-swatch" style="background: #660000;" data-accent="#660000"></div>
+                            <div class="color-swatch" style="background: #ff6b6b;" data-accent="#ff6b6b"></div>
+                            <div class="color-swatch" style="background: #c0392b;" data-accent="#c0392b"></div>
+                            <div class="color-swatch" style="background: #dc143c;" data-accent="#dc143c"></div>
+                            <div class="color-swatch" style="background: #8b0000;" data-accent="#8b0000"></div>
+                        </div>
+                        <div class="custom-color-row">
+                            <input type="color" id="customAccentColor" value="#e50914">
+                            <button id="applyAccentColor">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-title">Card</div>
+                        <div class="card-mode-toggle">
+                            <button class="card-mode-btn" id="cardModeAuto">Original</button>
+                            <button class="card-mode-btn" id="cardModeCustom">Custom</button>
+                        </div>
+                        <div id="customCardOptions" style="display: none;">
+                            <div class="color-grid">
+                                <div class="color-swatch" style="background: #1a1a1a;" data-card-bg="#1a1a1a"></div>
+                                <div class="color-swatch" style="background: #222222;" data-card-bg="#222222"></div>
+                                <div class="color-swatch" style="background: #2a2a2a;" data-card-bg="#2a2a2a"></div>
+                                <div class="color-swatch" style="background: #333333;" data-card-bg="#333333"></div>
+                                <div class="color-swatch" style="background: #1e2a3a;" data-card-bg="#1e2a3a"></div>
+                                <div class="color-swatch" style="background: #2d1b4e;" data-card-bg="#2d1b4e"></div>
+                                <div class="color-swatch" style="background: #1a3a2a;" data-card-bg="#1a3a2a"></div>
+                                <div class="color-swatch" style="background: #3a1a1a;" data-card-bg="#3a1a1a"></div>
+                                <div class="color-swatch" style="background: #2a2a3a;" data-card-bg="#2a2a3a"></div>
+                                <div class="color-swatch" style="background: #3a2a1a;" data-card-bg="#3a2a1a"></div>
+                            </div>
+                            <div class="custom-color-row">
+                                <input type="color" id="customCardColor" value="#1a1a1a">
+                                <button id="applyCardColor">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blur-toggle">
+                        <label>Blur Card</label>
+                        <input type="checkbox" id="blurToggle">
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-title">Background</div>
+                        <div class="color-grid">
+                            <div class="color-swatch" style="background: #ffffff;" data-bg="#ffffff"></div>
+                            <div class="color-swatch" style="background: #f5f5f5;" data-bg="#f5f5f5"></div>
+                            <div class="color-swatch" style="background: #e8e8e8;" data-bg="#e8e8e8"></div>
+                            <div class="color-swatch" style="background: #d4d4d4;" data-bg="#d4d4d4"></div>
+                            <div class="color-swatch" style="background: #c0c0c0;" data-bg="#c0c0c0"></div>
+                            <div class="color-swatch" style="background: #0f0f0f;" data-bg="#0f0f0f"></div>
+                            <div class="color-swatch" style="background: #1a1a1a;" data-bg="#1a1a1a"></div>
+                            <div class="color-swatch" style="background: #262626;" data-bg="#262626"></div>
+                            <div class="color-swatch" style="background: #2d2d2d;" data-bg="#2d2d2d"></div>
+                            <div class="color-swatch" style="background: #000000;" data-bg="#000000"></div>
+                        </div>
+                        <div class="custom-color-row">
+                            <input type="color" id="customBgColor" value="#0f0f0f">
+                            <button id="applyBgColor">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-title">Background Gambar</div>
+                        <div class="bg-image-row">
+                            <input type="text" id="bgImageUrl" placeholder="URL gambar...">
+                            <button id="applyBgImage">Apply</button>
+                        </div>
+                        <div class="bg-image-row">
+                            <button id="removeBgImage">Hapus Gambar</button>
+                        </div>
+                        <div class="bg-opacity-control">
+                            <label>Opacity:</label>
+                            <input type="range" id="bgOpacity" min="0" max="50" value="20">
+                            <span id="opacityValue" style="font-size: 0.7rem;">20%</span>
+                        </div>
+                    </div>
+
+                    <div class="blur-toggle" style="justify-content: space-between; margin-top: 0.75rem;">
+                        <label for="hideFloatingButtonsToggle">Sembunyikan Tombol Naik</label>
+                        <input type="checkbox" id="hideFloatingButtonsToggle">
+                    </div>
+                    
+                    <div class="tools-section">
+                        <div class="tools-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="4 4 20 20" />
+                                <polyline points="20 4 4 20" />
+                            </svg>
+                            Performa
+                        </div>
+                        <div class="blur-toggle" style="justify-content: space-between;">
+                            <label for="disableAnimationsToggle">Matikan Animasi</label>
+                            <input type="checkbox" id="disableAnimationsToggle" checked>
+                        </div>
+                        <p style="font-size: 0.6rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                            Supaya web lebih ringan
+                        </p>
+                    </div>
+                    <button class="tools-reset-btn" id="resetAllColors">Reset Semua</button>
+                </div>
+
+                <button class="icon-btn" id="toolsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+
+                <button class="icon-btn" id="themeToggle">
+                    <svg class="dark-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <svg class="light-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" style="display:none">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="burgerBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-search-modal" id="mobileSearchModal">
+        <div class="mobile-search-header">
+            <button class="mobile-search-back" id="closeMobileSearch">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+            <div class="mobile-search-container">
+                <form class="mobile-search-form" action="/search/" method="GET" id="mobileSearchForm">
+                    <div class="mobile-search-input-wrapper">
+                        <input type="text" name="q" class="mobile-search-input" placeholder="Cari komik..."
+                            autocomplete="off" id="mobileSearchInput" value="">
+                        <button type="button" class="mobile-search-clear" id="mobileSearchClear">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit" class="mobile-search-submit">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-nav-links">
+            <a href="/" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-5v-7H9v7H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                </span>
+                Beranda
+            </a>
+
+            <a href="/search/" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="18" rx="2" ry="2" />
+                        <line x1="8" y1="9" x2="16" y2="9" />
+                        <line x1="8" y1="13" x2="16" y2="13" />
+                        <line x1="8" y1="17" x2="12" y2="17" />
+                    </svg>
+                </span>
+                Library
+            </a>
+
+            <a href="/komik/?filter=&order_by=latest&page=1" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                </span>
+                Terbaru
+            </a>
+
+            <a href="/komik/?filter=&order_by=trending&page=1" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </span>
+                Populer
+            </a>
+
+            <a href="/komik/?completed=1&order_by=latest&page=1" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                </span>
+                Completed
+            </a>
+
+            <a href="/search/?status=on-going" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                </span>
+                Ongoing
+            </a>
+
+            <a href="/komik/?project=1&order_by=latest&page=1" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                    </svg>
+                </span>
+                Project
+            </a>
+
+            <div class="mobile-nav-dropdown">
+                <div class="mobile-nav-dropdown-header" id="typeDropdownBtn">
+                    <span class="mobile-nav-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                    </span>
+                    <span>Type</span>
+                    <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </div>
+                <div class="mobile-nav-dropdown-content" id="typeDropdownContent">
+                    <a href="/komik/?filter=manga&order_by=latest&page=1" class="mobile-nav-subitem">
+                        <span class="mobile-nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <circle cx="12" cy="12" r="11" />
+                                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                            </svg>
+                        </span>
+                        Manga
+                    </a>
+                    <a href="/komik/?filter=manhua&order_by=latest&page=1" class="mobile-nav-subitem">
+                        <span class="mobile-nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path
+                                    d="M32 2C15.432 2 2 15.432 2 32s13.432 30 30 30s30-13.432 30-30S48.568 2 32 2m3.179 7.383l1.425 1.734l2.17-.829l-1.301 1.887l1.41 1.72l-2.27-.513l-1.342 1.9l-.054-2.239l-2.234-.551l2.204-.846l-.008-2.263m-5.113 24.584l-7.9-5.535l-7.901 5.535l2.983-9.004l-7.866-5.746h9.833l2.95-8.85l3.039 8.85h9.745l-7.866 5.746l2.983 9.004m8.707 4.011l-2.182-.813l-1.412 1.719l.008-2.264l-2.204-.848l2.234-.549l.056-2.239l1.34 1.899l2.27-.512l-1.423 1.734l1.313 1.873m1.829-8.225L40.121 32l-.955-2.144l-2.25.175l1.682-1.505l-.903-2.142l1.955 1.203l1.729-1.487l-.483 2.268l1.922 1.187l-2.216.198m-.049-8.796l-.72 2.193l-.676-2.233l-2.241-.077l1.821-1.319l-.642-2.27l1.814 1.435l1.795-1.294l-.688 2.17l1.799 1.425l-2.262-.03" />
+                            </svg>
+                        </span>
+                        Manhua
+                    </a>
+                    <a href="/komik/?filter=manhwa&order_by=latest&page=1" class="mobile-nav-subitem">
+                        <span class="mobile-nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path
+                                    d="M32 2C15.432 2 2 15.432 2 32s13.432 30 30 30s30-13.432 30-30S48.568 2 32 2zm0 58C16.561 60 4 47.439 4 32S16.561 4 32 4s28 12.561 28 28s-12.561 28-28 28z" />
+                                <path
+                                    d="M32 18.841c-7.256 0-13.158 5.903-13.158 13.159c0 7.256 5.902 13.159 13.158 13.159S45.158 39.256 45.158 32c0-7.256-5.902-13.159-13.158-13.159m8.438 11.472A6.084 6.084 0 0 0 32 32a6.087 6.087 0 0 1-8.439 1.688a6.058 6.058 0 0 1-2.536-3.644c.929-5.222 5.491-9.203 10.976-9.203c6.152 0 11.158 5.006 11.158 11.159c0 .67-.069 1.323-.184 1.961a6.052 6.052 0 0 0-2.537-3.648" />
+                            </svg>
+                        </span>
+                        Manhwa
+                    </a>
+                </div>
+            </div>
+
+            <a href="/dashboard/" class="mobile-nav-item">
+                <span class="mobile-nav-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </span>
+                Dashboard
+            </a>
+        </div>
+    </div>
+    <style>
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-primary);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            padding: 1rem 0 2rem 0;
+            box-shadow: -2px 0 20px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .mobile-nav-dropdown {
+            margin-bottom: 0.25rem;
+        }
+
+        .mobile-nav-dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mobile-nav-dropdown-header:hover {
+            background: var(--hover-bg);
+            color: var(--accent);
+        }
+
+        .mobile-nav-dropdown-header .dropdown-arrow {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-nav-dropdown-header.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .mobile-nav-dropdown-content {
+            display: none;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-left: 1.5rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid var(--accent);
+            overflow: hidden;
+        }
+
+        .mobile-nav-dropdown-content.show {
+            display: flex;
+        }
+
+        .mobile-nav-subitem {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.6rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            border-radius: 50px;
+            transition: all 0.2s;
+        }
+
+        .mobile-nav-subitem:hover {
+            background: var(--hover-bg);
+            color: var(--accent);
+        }
+
+        .mobile-nav-subitem .mobile-nav-icon {
+            width: 24px;
+            height: 24px;
+            background: transparent;
+        }
+
+        .mobile-menu::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .mobile-menu::-webkit-scrollbar-track {
+            background: var(--border);
+        }
+
+        .mobile-menu::-webkit-scrollbar-thumb {
+            background: var(--accent);
+        }
+    </style>
+    <script>
+        // ========== MOBILE MENU TYPE DROPDOWN ==========
+        const typeDropdownBtn = document.getElementById('typeDropdownBtn');
+        const typeDropdownContent = document.getElementById('typeDropdownContent');
+
+        if (typeDropdownBtn && typeDropdownContent) {
+            typeDropdownBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                typeDropdownContent.classList.toggle('show');
+            });
+        }
+
+        const originalCloseMenu = closeMenu;
+        window.closeMenu = function () {
+            if (typeof originalCloseMenu === 'function') originalCloseMenu();
+            if (typeDropdownBtn && typeDropdownContent) {
+                typeDropdownBtn.classList.remove('active');
+                typeDropdownContent.classList.remove('show');
+            }
+        };
+        closeMenu = window.closeMenu;
+    </script>
+    <div class="main-layout">
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-sidebar-header">
+                <h3>Filter</h3>
+                <button class="clear-all-filters" id="clearAllFiltersBtn">Clear all</button>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-section-title">Urutkan</div>
+                <div class="order-options">
+                    <button class="order-btn "
+                        data-order="relevance">Relevance</button>
+                    <button class="order-btn "
+                        data-order="latest">Latest</button>
+                    <button class="order-btn "
+                        data-order="alphabet">A-Z</button>
+                    <!--
+                    <button class="order-btn " data-order="rating">Rating</button> -->
+                    <button class="order-btn "
+                        data-order="views">Most Views</button>
+                    <button class="order-btn "
+                        data-order="new">New</button>
+                </div>
+                <div class="filter-section-title">Cocokan</div>
+                <div class="operator-options">
+                    <div class="operator-option">
+                        <input type="radio" name="op" value="" id="op_or" checked>
+                        <label for="op_or">Match ANY</label>
+                    </div>
+                    <div class="operator-option">
+                        <input type="radio" name="op" value="1" id="op_and" >
+                        <label for="op_and">Match ALL</label>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-section">
+                <div class="filter-section-title">Status</div>
+                <div class="status-options">
+                    <div class="status-option">
+                        <input type="radio" name="status" value="on-going" id="status_ongoing" >
+                        <label for="status_ongoing">Ongoing</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" name="status" value="end" id="status_completed" >
+                        <label for="status_completed">Completed</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" name="status" value="on-hold" id="status_hiatus" >
+                        <label for="status_hiatus">Hiatus</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" name="status" value="" id="status_all" checked>
+                        <label for="status_all">All Status</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-section-title">Tipe</div>
+                <div class="filter-options-scroll">
+                    <div class="filter-option">
+                        <input type="checkbox" class="type-checkbox" value="manga" id="type_manga" >
+                        <label for="type_manga">Manga</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" class="type-checkbox" value="manhua" id="type_manhua" >
+                        <label for="type_manhua">Manhua</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" class="type-checkbox" value="manhwa" id="type_manhwa" >
+                        <label for="type_manhwa">Manhwa</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-section-title">Genre</div>
+                <div class="filter-search">
+                    <input type="text" class="filter-search-input" id="searchGenre" placeholder="Cari genre...">
+                </div>
+                <div class="filter-options-scroll" id="genresList">
+                                            <div class="filter-option" data-name="4-koma">
+                            <input type="checkbox" class="genre-checkbox" value="4-koma"
+                                id="genre_4-koma" >
+                            <label for="genre_4-koma">4-Koma</label>
+                        </div>
+                                            <div class="filter-option" data-name="action">
+                            <input type="checkbox" class="genre-checkbox" value="action"
+                                id="genre_action" >
+                            <label for="genre_action">Action</label>
+                        </div>
+                                            <div class="filter-option" data-name="adaptation">
+                            <input type="checkbox" class="genre-checkbox" value="adaptation"
+                                id="genre_adaptation" >
+                            <label for="genre_adaptation">Adaptation</label>
+                        </div>
+                                            <div class="filter-option" data-name="adult">
+                            <input type="checkbox" class="genre-checkbox" value="adult"
+                                id="genre_adult" >
+                            <label for="genre_adult">Adult</label>
+                        </div>
+                                            <div class="filter-option" data-name="adventure">
+                            <input type="checkbox" class="genre-checkbox" value="adventure"
+                                id="genre_adventure" >
+                            <label for="genre_adventure">Adventure</label>
+                        </div>
+                                            <div class="filter-option" data-name="animals">
+                            <input type="checkbox" class="genre-checkbox" value="animals"
+                                id="genre_animals" >
+                            <label for="genre_animals">Animals</label>
+                        </div>
+                                            <div class="filter-option" data-name="apocalypse">
+                            <input type="checkbox" class="genre-checkbox" value="apocalypse"
+                                id="genre_apocalypse" >
+                            <label for="genre_apocalypse">Apocalypse</label>
+                        </div>
+                                            <div class="filter-option" data-name="childhood friends">
+                            <input type="checkbox" class="genre-checkbox" value="childhood-friends"
+                                id="genre_childhood-friends" >
+                            <label for="genre_childhood-friends">Childhood Friends</label>
+                        </div>
+                                            <div class="filter-option" data-name="comedy">
+                            <input type="checkbox" class="genre-checkbox" value="comedy"
+                                id="genre_comedy" >
+                            <label for="genre_comedy">Comedy</label>
+                        </div>
+                                            <div class="filter-option" data-name="cooking">
+                            <input type="checkbox" class="genre-checkbox" value="cooking"
+                                id="genre_cooking" >
+                            <label for="genre_cooking">Cooking</label>
+                        </div>
+                                            <div class="filter-option" data-name="crime">
+                            <input type="checkbox" class="genre-checkbox" value="crime"
+                                id="genre_crime" >
+                            <label for="genre_crime">Crime</label>
+                        </div>
+                                            <div class="filter-option" data-name="demon">
+                            <input type="checkbox" class="genre-checkbox" value="demon"
+                                id="genre_demon" >
+                            <label for="genre_demon">Demon</label>
+                        </div>
+                                            <div class="filter-option" data-name="demons">
+                            <input type="checkbox" class="genre-checkbox" value="demons"
+                                id="genre_demons" >
+                            <label for="genre_demons">Demons</label>
+                        </div>
+                                            <div class="filter-option" data-name="drama">
+                            <input type="checkbox" class="genre-checkbox" value="drama"
+                                id="genre_drama" >
+                            <label for="genre_drama">Drama</label>
+                        </div>
+                                            <div class="filter-option" data-name="dungeons">
+                            <input type="checkbox" class="genre-checkbox" value="dungeons"
+                                id="genre_dungeons" >
+                            <label for="genre_dungeons">Dungeons</label>
+                        </div>
+                                            <div class="filter-option" data-name="ecchi">
+                            <input type="checkbox" class="genre-checkbox" value="ecchi"
+                                id="genre_ecchi" >
+                            <label for="genre_ecchi">Ecchi</label>
+                        </div>
+                                            <div class="filter-option" data-name="fantasy">
+                            <input type="checkbox" class="genre-checkbox" value="fantasy"
+                                id="genre_fantasy" >
+                            <label for="genre_fantasy">Fantasy</label>
+                        </div>
+                                            <div class="filter-option" data-name="fight">
+                            <input type="checkbox" class="genre-checkbox" value="fight"
+                                id="genre_fight" >
+                            <label for="genre_fight">Fight</label>
+                        </div>
+                                            <div class="filter-option" data-name="fighting">
+                            <input type="checkbox" class="genre-checkbox" value="fighting"
+                                id="genre_fighting" >
+                            <label for="genre_fighting">Fighting</label>
+                        </div>
+                                            <div class="filter-option" data-name="full color">
+                            <input type="checkbox" class="genre-checkbox" value="full-color"
+                                id="genre_full-color" >
+                            <label for="genre_full-color">Full Color</label>
+                        </div>
+                                            <div class="filter-option" data-name="game">
+                            <input type="checkbox" class="genre-checkbox" value="game"
+                                id="genre_game" >
+                            <label for="genre_game">Game</label>
+                        </div>
+                                            <div class="filter-option" data-name="gender bender">
+                            <input type="checkbox" class="genre-checkbox" value="gender-bender"
+                                id="genre_gender-bender" >
+                            <label for="genre_gender-bender">Gender Bender</label>
+                        </div>
+                                            <div class="filter-option" data-name="gore">
+                            <input type="checkbox" class="genre-checkbox" value="gore"
+                                id="genre_gore" >
+                            <label for="genre_gore">Gore</label>
+                        </div>
+                                            <div class="filter-option" data-name="harem">
+                            <input type="checkbox" class="genre-checkbox" value="harem"
+                                id="genre_harem" >
+                            <label for="genre_harem">Harem</label>
+                        </div>
+                                            <div class="filter-option" data-name="historical">
+                            <input type="checkbox" class="genre-checkbox" value="historical"
+                                id="genre_historical" >
+                            <label for="genre_historical">Historical</label>
+                        </div>
+                                            <div class="filter-option" data-name="horror">
+                            <input type="checkbox" class="genre-checkbox" value="horror"
+                                id="genre_horror" >
+                            <label for="genre_horror">Horror</label>
+                        </div>
+                                            <div class="filter-option" data-name="isekai">
+                            <input type="checkbox" class="genre-checkbox" value="isekai"
+                                id="genre_isekai" >
+                            <label for="genre_isekai">Isekai</label>
+                        </div>
+                                            <div class="filter-option" data-name="josei">
+                            <input type="checkbox" class="genre-checkbox" value="josei"
+                                id="genre_josei" >
+                            <label for="genre_josei">Josei</label>
+                        </div>
+                                            <div class="filter-option" data-name="josei(w)">
+                            <input type="checkbox" class="genre-checkbox" value="joseiw"
+                                id="genre_joseiw" >
+                            <label for="genre_joseiw">Josei(W)</label>
+                        </div>
+                                            <div class="filter-option" data-name="kids">
+                            <input type="checkbox" class="genre-checkbox" value="kids"
+                                id="genre_kids" >
+                            <label for="genre_kids">Kids</label>
+                        </div>
+                                            <div class="filter-option" data-name="magic">
+                            <input type="checkbox" class="genre-checkbox" value="magic"
+                                id="genre_magic" >
+                            <label for="genre_magic">Magic</label>
+                        </div>
+                                            <div class="filter-option" data-name="manga">
+                            <input type="checkbox" class="genre-checkbox" value="manga"
+                                id="genre_manga" >
+                            <label for="genre_manga">Manga</label>
+                        </div>
+                                            <div class="filter-option" data-name="mangatoon">
+                            <input type="checkbox" class="genre-checkbox" value="mangatoon"
+                                id="genre_mangatoon" >
+                            <label for="genre_mangatoon">Mangatoon</label>
+                        </div>
+                                            <div class="filter-option" data-name="manhua">
+                            <input type="checkbox" class="genre-checkbox" value="manhua"
+                                id="genre_manhua" >
+                            <label for="genre_manhua">Manhua</label>
+                        </div>
+                                            <div class="filter-option" data-name="manhwa">
+                            <input type="checkbox" class="genre-checkbox" value="manhwa"
+                                id="genre_manhwa" >
+                            <label for="genre_manhwa">Manhwa</label>
+                        </div>
+                                            <div class="filter-option" data-name="martial arts">
+                            <input type="checkbox" class="genre-checkbox" value="martial-arts"
+                                id="genre_martial-arts" >
+                            <label for="genre_martial-arts">Martial Arts</label>
+                        </div>
+                                            <div class="filter-option" data-name="mature">
+                            <input type="checkbox" class="genre-checkbox" value="mature"
+                                id="genre_mature" >
+                            <label for="genre_mature">Mature</label>
+                        </div>
+                                            <div class="filter-option" data-name="mecha">
+                            <input type="checkbox" class="genre-checkbox" value="mecha"
+                                id="genre_mecha" >
+                            <label for="genre_mecha">Mecha</label>
+                        </div>
+                                            <div class="filter-option" data-name="medical">
+                            <input type="checkbox" class="genre-checkbox" value="medical"
+                                id="genre_medical" >
+                            <label for="genre_medical">Medical</label>
+                        </div>
+                                            <div class="filter-option" data-name="military">
+                            <input type="checkbox" class="genre-checkbox" value="military"
+                                id="genre_military" >
+                            <label for="genre_military">Military</label>
+                        </div>
+                                            <div class="filter-option" data-name="modern">
+                            <input type="checkbox" class="genre-checkbox" value="modern"
+                                id="genre_modern" >
+                            <label for="genre_modern">Modern</label>
+                        </div>
+                                            <div class="filter-option" data-name="monsters">
+                            <input type="checkbox" class="genre-checkbox" value="monsters"
+                                id="genre_monsters" >
+                            <label for="genre_monsters">Monsters</label>
+                        </div>
+                                            <div class="filter-option" data-name="murim">
+                            <input type="checkbox" class="genre-checkbox" value="murim"
+                                id="genre_murim" >
+                            <label for="genre_murim">Murim</label>
+                        </div>
+                                            <div class="filter-option" data-name="music">
+                            <input type="checkbox" class="genre-checkbox" value="music"
+                                id="genre_music" >
+                            <label for="genre_music">Music</label>
+                        </div>
+                                            <div class="filter-option" data-name="mystery">
+                            <input type="checkbox" class="genre-checkbox" value="mystery"
+                                id="genre_mystery" >
+                            <label for="genre_mystery">Mystery</label>
+                        </div>
+                                            <div class="filter-option" data-name="office workers">
+                            <input type="checkbox" class="genre-checkbox" value="office-workers"
+                                id="genre_office-workers" >
+                            <label for="genre_office-workers">Office Workers</label>
+                        </div>
+                                            <div class="filter-option" data-name="one-shot">
+                            <input type="checkbox" class="genre-checkbox" value="one-shot"
+                                id="genre_one-shot" >
+                            <label for="genre_one-shot">One-Shot</label>
+                        </div>
+                                            <div class="filter-option" data-name="overpowered">
+                            <input type="checkbox" class="genre-checkbox" value="overpowered"
+                                id="genre_overpowered" >
+                            <label for="genre_overpowered">Overpowered</label>
+                        </div>
+                                            <div class="filter-option" data-name="police">
+                            <input type="checkbox" class="genre-checkbox" value="police"
+                                id="genre_police" >
+                            <label for="genre_police">Police</label>
+                        </div>
+                                            <div class="filter-option" data-name="psychological">
+                            <input type="checkbox" class="genre-checkbox" value="psychological"
+                                id="genre_psychological" >
+                            <label for="genre_psychological">Psychological</label>
+                        </div>
+                                            <div class="filter-option" data-name="regression">
+                            <input type="checkbox" class="genre-checkbox" value="regression"
+                                id="genre_regression" >
+                            <label for="genre_regression">Regression</label>
+                        </div>
+                                            <div class="filter-option" data-name="reincarnation">
+                            <input type="checkbox" class="genre-checkbox" value="reincarnation"
+                                id="genre_reincarnation" >
+                            <label for="genre_reincarnation">Reincarnation</label>
+                        </div>
+                                            <div class="filter-option" data-name="revenge">
+                            <input type="checkbox" class="genre-checkbox" value="revenge"
+                                id="genre_revenge" >
+                            <label for="genre_revenge">Revenge</label>
+                        </div>
+                                            <div class="filter-option" data-name="reverse harem">
+                            <input type="checkbox" class="genre-checkbox" value="reverse-harem"
+                                id="genre_reverse-harem" >
+                            <label for="genre_reverse-harem">Reverse Harem</label>
+                        </div>
+                                            <div class="filter-option" data-name="rofan">
+                            <input type="checkbox" class="genre-checkbox" value="rofan"
+                                id="genre_rofan" >
+                            <label for="genre_rofan">Rofan</label>
+                        </div>
+                                            <div class="filter-option" data-name="romance">
+                            <input type="checkbox" class="genre-checkbox" value="romance"
+                                id="genre_romance" >
+                            <label for="genre_romance">Romance</label>
+                        </div>
+                                            <div class="filter-option" data-name="royal family">
+                            <input type="checkbox" class="genre-checkbox" value="royal-family"
+                                id="genre_royal-family" >
+                            <label for="genre_royal-family">Royal family</label>
+                        </div>
+                                            <div class="filter-option" data-name="school">
+                            <input type="checkbox" class="genre-checkbox" value="school"
+                                id="genre_school" >
+                            <label for="genre_school">School</label>
+                        </div>
+                                            <div class="filter-option" data-name="school life">
+                            <input type="checkbox" class="genre-checkbox" value="school-life"
+                                id="genre_school-life" >
+                            <label for="genre_school-life">School Life</label>
+                        </div>
+                                            <div class="filter-option" data-name="sci-fi">
+                            <input type="checkbox" class="genre-checkbox" value="sci-fi"
+                                id="genre_sci-fi" >
+                            <label for="genre_sci-fi">Sci-fi</label>
+                        </div>
+                                            <div class="filter-option" data-name="seinen">
+                            <input type="checkbox" class="genre-checkbox" value="seinen"
+                                id="genre_seinen" >
+                            <label for="genre_seinen">Seinen</label>
+                        </div>
+                                            <div class="filter-option" data-name="shoujo">
+                            <input type="checkbox" class="genre-checkbox" value="shoujo"
+                                id="genre_shoujo" >
+                            <label for="genre_shoujo">Shoujo</label>
+                        </div>
+                                            <div class="filter-option" data-name="shoujo ai">
+                            <input type="checkbox" class="genre-checkbox" value="shouai"
+                                id="genre_shouai" >
+                            <label for="genre_shouai">Shoujo AI</label>
+                        </div>
+                                            <div class="filter-option" data-name="shoujo ai">
+                            <input type="checkbox" class="genre-checkbox" value="shoujo-ai"
+                                id="genre_shoujo-ai" >
+                            <label for="genre_shoujo-ai">Shoujo Ai</label>
+                        </div>
+                                            <div class="filter-option" data-name="shoujo(g)">
+                            <input type="checkbox" class="genre-checkbox" value="shoujog"
+                                id="genre_shoujog" >
+                            <label for="genre_shoujog">Shoujo(G)</label>
+                        </div>
+                                            <div class="filter-option" data-name="shounen">
+                            <input type="checkbox" class="genre-checkbox" value="shounen"
+                                id="genre_shounen" >
+                            <label for="genre_shounen">Shounen</label>
+                        </div>
+                                            <div class="filter-option" data-name="slice of life">
+                            <input type="checkbox" class="genre-checkbox" value="slice-of-life"
+                                id="genre_slice-of-life" >
+                            <label for="genre_slice-of-life">Slice of Life</label>
+                        </div>
+                                            <div class="filter-option" data-name="smut">
+                            <input type="checkbox" class="genre-checkbox" value="smut"
+                                id="genre_smut" >
+                            <label for="genre_smut">Smut</label>
+                        </div>
+                                            <div class="filter-option" data-name="sports">
+                            <input type="checkbox" class="genre-checkbox" value="sports"
+                                id="genre_sports" >
+                            <label for="genre_sports">Sports</label>
+                        </div>
+                                            <div class="filter-option" data-name="super power">
+                            <input type="checkbox" class="genre-checkbox" value="super-power"
+                                id="genre_super-power" >
+                            <label for="genre_super-power">Super Power</label>
+                        </div>
+                                            <div class="filter-option" data-name="superhero">
+                            <input type="checkbox" class="genre-checkbox" value="superhero"
+                                id="genre_superhero" >
+                            <label for="genre_superhero">Superhero</label>
+                        </div>
+                                            <div class="filter-option" data-name="supernatural">
+                            <input type="checkbox" class="genre-checkbox" value="supernatural"
+                                id="genre_supernatural" >
+                            <label for="genre_supernatural">Supernatural</label>
+                        </div>
+                                            <div class="filter-option" data-name="survival">
+                            <input type="checkbox" class="genre-checkbox" value="survival"
+                                id="genre_survival" >
+                            <label for="genre_survival">Survival</label>
+                        </div>
+                                            <div class="filter-option" data-name="system">
+                            <input type="checkbox" class="genre-checkbox" value="system"
+                                id="genre_system" >
+                            <label for="genre_system">System</label>
+                        </div>
+                                            <div class="filter-option" data-name="thriller">
+                            <input type="checkbox" class="genre-checkbox" value="thriller"
+                                id="genre_thriller" >
+                            <label for="genre_thriller">Thriller</label>
+                        </div>
+                                            <div class="filter-option" data-name="time travel">
+                            <input type="checkbox" class="genre-checkbox" value="time-travel"
+                                id="genre_time-travel" >
+                            <label for="genre_time-travel">Time Travel</label>
+                        </div>
+                                            <div class="filter-option" data-name="tower">
+                            <input type="checkbox" class="genre-checkbox" value="tower"
+                                id="genre_tower" >
+                            <label for="genre_tower">Tower</label>
+                        </div>
+                                            <div class="filter-option" data-name="tragedy">
+                            <input type="checkbox" class="genre-checkbox" value="tragedy"
+                                id="genre_tragedy" >
+                            <label for="genre_tragedy">Tragedy</label>
+                        </div>
+                                            <div class="filter-option" data-name="transmigration">
+                            <input type="checkbox" class="genre-checkbox" value="transmigration"
+                                id="genre_transmigration" >
+                            <label for="genre_transmigration">Transmigration</label>
+                        </div>
+                                            <div class="filter-option" data-name="vampire">
+                            <input type="checkbox" class="genre-checkbox" value="vampire"
+                                id="genre_vampire" >
+                            <label for="genre_vampire">Vampire</label>
+                        </div>
+                                            <div class="filter-option" data-name="villainess">
+                            <input type="checkbox" class="genre-checkbox" value="villainess"
+                                id="genre_villainess" >
+                            <label for="genre_villainess">Villainess</label>
+                        </div>
+                                            <div class="filter-option" data-name="violence">
+                            <input type="checkbox" class="genre-checkbox" value="violence"
+                                id="genre_violence" >
+                            <label for="genre_violence">Violence</label>
+                        </div>
+                                            <div class="filter-option" data-name="war">
+                            <input type="checkbox" class="genre-checkbox" value="war"
+                                id="genre_war" >
+                            <label for="genre_war">War</label>
+                        </div>
+                                            <div class="filter-option" data-name="webtoon">
+                            <input type="checkbox" class="genre-checkbox" value="webtoon"
+                                id="genre_webtoon" >
+                            <label for="genre_webtoon">Webtoon</label>
+                        </div>
+                                            <div class="filter-option" data-name="webtoons">
+                            <input type="checkbox" class="genre-checkbox" value="webtoons"
+                                id="genre_webtoons" >
+                            <label for="genre_webtoons">Webtoons</label>
+                        </div>
+                                            <div class="filter-option" data-name="wuxia">
+                            <input type="checkbox" class="genre-checkbox" value="wuxia"
+                                id="genre_wuxia" >
+                            <label for="genre_wuxia">Wuxia</label>
+                        </div>
+                                            <div class="filter-option" data-name="yuri">
+                            <input type="checkbox" class="genre-checkbox" value="yuri"
+                                id="genre_yuri" >
+                            <label for="genre_yuri">Yuri</label>
+                        </div>
+                                    </div>
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="content-area">
+            <div class="library-header">
+                <h1 id="pageTitle">Library</h1>
+                <button class="mobile-filter-btn" id="mobileFilterBtn">
+                    Filter
+                    <span id="filterBadge" class="filter-badge"
+                        style="">
+                        1                    </span>
+                </button>
+            </div>
+
+            <div class="active-filters" id="activeFilters">
+                
+                
+                
+                                    <span class="active-chip" data-type="order" data-value="new">
+                        Urutkan: New                        <span class="remove" data-type="order" data-value="new">×</span>
+                    </span>
+                
+                            </div>
+
+            <div class="search-info">
+                <p>5901 komik ditemukan</p>
+            </div>
+
+            <div class="manga-grid" id="mangaGrid">
+                                                            <a href="/komik/yane-no-shita-no-artemis/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/090afacba5/cover-manga-2c92d3ac034f.webp"
+                                    alt="Yane no Shita no Artemis" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Yane no Shita no Artemis</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/yane-no-shita-no-artemis/chapter-10/"
+                                        data-slug="yane-no-shita-no-artemis">
+                                        Chapter 10                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/isekai-gourmet-de-nariagari-musou-yama-ni-tsuihou-sareta-node-nonbiri-camp-o-tanoshindeitara-itsunomanika-tsuyoku-natteite-oukou-kizoku-ya-jitsuryokusha-tachi-ga-ore-o-houtte-oitekuremasen-ippou-ore-o/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/5a2fd6ca0c/cover-manga-dad66c343947.webp"
+                                    alt="Isekai Gourmet de Nariagari Musou: Yama ni Tsuihou Sareta node, Nonbiri Camp o Tanoshindeitara Itsunomanika Tsuyoku Natteite, Oukou Kizoku ya Jitsuryokusha-tachi ga Ore o Houtte Oitekuremasen. Ippou, Ore o Tsuihou Shita Kizoku-tachi wa Hametsu ga Hajimaru" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Isekai Gourmet de Nariagari Musou: Yama ni Tsuihou Sareta node, Nonbiri Camp o Tanoshindeitara Itsunomanika Tsuyoku Natteite, Oukou Kizoku ya Jitsuryokusha-tachi ga Ore o Houtte Oitekuremasen. Ippou, Ore o Tsuihou Shita Kizoku-tachi wa Hametsu ga Hajimaru</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/isekai-gourmet-de-nariagari-musou-yama-ni-tsuihou-sareta-node-nonbiri-camp-o-tanoshindeitara-itsunomanika-tsuyoku-natteite-oukou-kizoku-ya-jitsuryokusha-tachi-ga-ore-o-houtte-oitekuremasen-ippou-ore-o/chapter-12/"
+                                        data-slug="isekai-gourmet-de-nariagari-musou-yama-ni-tsuihou-sareta-node-nonbiri-camp-o-tanoshindeitara-itsunomanika-tsuyoku-natteite-oukou-kizoku-ya-jitsuryokusha-tachi-ga-ore-o-houtte-oitekuremasen-ippou-ore-o">
+                                        Chapter 12                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/kokou-no-ou-to-hidamari-no-hanayome-ga-saikou-no-fuufu-ni-naru-made/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/62accee484/cover-manga-77f6267d17c5.webp"
+                                    alt="Kokou no Ou to Hidamari no Hanayome ga Saikou no Fuufu ni Naru made" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Kokou no Ou to Hidamari no Hanayome ga Saikou no Fuufu ni Naru made</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/kokou-no-ou-to-hidamari-no-hanayome-ga-saikou-no-fuufu-ni-naru-made/chapter-13/"
+                                        data-slug="kokou-no-ou-to-hidamari-no-hanayome-ga-saikou-no-fuufu-ni-naru-made">
+                                        Chapter 13                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-life-o-ouka-suru-ore-wa-buki-dake-ja-naku-arayuru-mono-ni-kyouka-point-o-fuyo-dekiru-shi-ore-no-ishi-de-itsudemo-kouka-o-kaijo-dekiru-kedo-noko/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/77380a542e/cover-manga-5eb790a897d5.webp"
+                                    alt="Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life o Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni “Kyouka Point” o Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka o Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life o Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni “Kyouka Point” o Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka o Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-life-o-ouka-suru-ore-wa-buki-dake-ja-naku-arayuru-mono-ni-kyouka-point-o-fuyo-dekiru-shi-ore-no-ishi-de-itsudemo-kouka-o-kaijo-dekiru-kedo-noko/chapter-13/"
+                                        data-slug="tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-life-o-ouka-suru-ore-wa-buki-dake-ja-naku-arayuru-mono-ni-kyouka-point-o-fuyo-dekiru-shi-ore-no-ishi-de-itsudemo-kouka-o-kaijo-dekiru-kedo-noko">
+                                        Chapter 13                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/strategic-lovers/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/d1daf5826e/cover-manga-8ea911e62839.webp"
+                                    alt="Strategic Lovers" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Strategic Lovers</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/strategic-lovers/chapter-37/"
+                                        data-slug="strategic-lovers">
+                                        Chapter 37                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/joudan-de-onna-yuusha-tachi-wo-kudoita-daimaou-sarawarete-kyousei-shinkon-seikatsu/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/f53b99a035/cover-manga-fe3e5fc91551.webp"
+                                    alt="Joudan de Onna Yuusha-tachi wo Kudoita Daimaou, Sarawarete Kyousei Shinkon Seikatsu" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Joudan de Onna Yuusha-tachi wo Kudoita Daimaou, Sarawarete Kyousei Shinkon Seikatsu</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/joudan-de-onna-yuusha-tachi-wo-kudoita-daimaou-sarawarete-kyousei-shinkon-seikatsu/chapter-05/"
+                                        data-slug="joudan-de-onna-yuusha-tachi-wo-kudoita-daimaou-sarawarete-kyousei-shinkon-seikatsu">
+                                        Chapter 05                                    </span>
+                                    <span class="chapter-date">12 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/man-of-the-aftermath/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/bc0b0e190a/cover-manga-9ca1f53642b5.webp"
+                                    alt="Man Of The Aftermath" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manhwa (Korea)">
+                                        <img src="https://flagcdn.com/w40/kr.png" alt="Korea">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Man Of The Aftermath</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/man-of-the-aftermath/chapter-06/"
+                                        data-slug="man-of-the-aftermath">
+                                        Chapter 06                                    </span>
+                                    <span class="chapter-date">16 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/surviving-on-the-northern-front-with-gukbap/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/77d13a599f/cover-manga-f9f845cabcc8.webp"
+                                    alt="Surviving On The Northern Front With Gukbap" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manhwa (Korea)">
+                                        <img src="https://flagcdn.com/w40/kr.png" alt="Korea">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Surviving On The Northern Front With Gukbap</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/surviving-on-the-northern-front-with-gukbap/chapter-06/"
+                                        data-slug="surviving-on-the-northern-front-with-gukbap">
+                                        Chapter 06                                    </span>
+                                    <span class="chapter-date">18 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/king-mu/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/36ce75f51b/cover-manga-73a89ddc5e74.webp"
+                                    alt="King MU" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manhwa (Korea)">
+                                        <img src="https://flagcdn.com/w40/kr.png" alt="Korea">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">King MU</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/king-mu/chapter-06/"
+                                        data-slug="king-mu">
+                                        Chapter 06                                    </span>
+                                    <span class="chapter-date">3 days ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/surviving-as-a-fourth-class-extra-in-a-ruined-world/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/cover-manga/metsubou-shita-sekai-de-4-kyu-ningen-to-shite-ikinokoru-houhou-52228e.webp"
+                                    alt="Surviving as a Fourth-Class Extra in a Ruined World" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Surviving as a Fourth-Class Extra in a Ruined World</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/surviving-as-a-fourth-class-extra-in-a-ruined-world/chapter-21/"
+                                        data-slug="surviving-as-a-fourth-class-extra-in-a-ruined-world">
+                                        Chapter 21                                    </span>
+                                    <span class="chapter-date">1 day ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/noumin-kanren-no-skill-bakka-agetetara-naze-ka-tsuyoku-natta/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/2271fee802/cover-manga-2a893e5a3b03.webp"
+                                    alt="Noumin Kanren no Skill bakka Agetetara Naze ka Tsuyoku Natta" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Noumin Kanren no Skill bakka Agetetara Naze ka Tsuyoku Natta</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/noumin-kanren-no-skill-bakka-agetetara-naze-ka-tsuyoku-natta/chapter-50/"
+                                        data-slug="noumin-kanren-no-skill-bakka-agetetara-naze-ka-tsuyoku-natta">
+                                        Chapter 50                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/watashi-kumo-na-monster-wo-tame-shitanode/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/af13763bd4/cover-manga-804337ec182c.webp"
+                                    alt="Watashi Kumo na Monster wo Tame Shitanode" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Watashi Kumo na Monster wo Tame Shitanode</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/watashi-kumo-na-monster-wo-tame-shitanode/chapter-12/"
+                                        data-slug="watashi-kumo-na-monster-wo-tame-shitanode">
+                                        Chapter 12                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/the-invincible-returnee/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/fe1b1cec54/cover-manga-74eb9c82031c.webp"
+                                    alt="The Invincible Returnee" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manhua (China)">
+                                        <img src="https://flagcdn.com/w40/cn.png" alt="China">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">The Invincible Returnee</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/the-invincible-returnee/chapter-03/"
+                                        data-slug="the-invincible-returnee">
+                                        Chapter 03                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/tensei-bonjin-no-eiyuu-sakusei-kyoushitsu-mihanasareta-shoujotachi/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/ed051e301d/cover-manga-0f0dc33d6bf1.webp"
+                                    alt="Tensei Bonjin no Eiyuu Sakusei Kyoushitsu – Mihanasareta Shoujotachi" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Tensei Bonjin no Eiyuu Sakusei Kyoushitsu – Mihanasareta Shoujotachi</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/tensei-bonjin-no-eiyuu-sakusei-kyoushitsu-mihanasareta-shoujotachi/chapter-02/"
+                                        data-slug="tensei-bonjin-no-eiyuu-sakusei-kyoushitsu-mihanasareta-shoujotachi">
+                                        Chapter 02                                    </span>
+                                    <span class="chapter-date">4 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/gakunen-ichi-no-kinpatsu-hekigan-bishoujo-ni-benkyou-wo-oshieru-koto-ni-narimashita/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/a156293b22/cover-manga-d7e36528bd34.webp"
+                                    alt="Gakunen Ichi no Kinpatsu Hekigan Bishoujo ni Benkyou wo Oshieru Koto ni Narimashita" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Gakunen Ichi no Kinpatsu Hekigan Bishoujo ni Benkyou wo Oshieru Koto ni Narimashita</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/gakunen-ichi-no-kinpatsu-hekigan-bishoujo-ni-benkyou-wo-oshieru-koto-ni-narimashita/chapter-03/"
+                                        data-slug="gakunen-ichi-no-kinpatsu-hekigan-bishoujo-ni-benkyou-wo-oshieru-koto-ni-narimashita">
+                                        Chapter 03                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/nekomimi-shoujo-wa-mori-de-slow-life-wo-okuritai-mofumofu-wa-shomou-shimashita-ga-seijo-to-ka-ouji-sama-to-ka-wa-chuumongai-desu/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/3601c64b59/cover-manga-d5049b71762e.webp"
+                                    alt="Nekomimi Shoujo wa Mori de Slow Life wo Okuritai: Mofumofu wa Shomou Shimashita ga, Seijo to ka Ouji-sama to ka wa Chuumongai desu" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Nekomimi Shoujo wa Mori de Slow Life wo Okuritai: Mofumofu wa Shomou Shimashita ga, Seijo to ka Ouji-sama to ka wa Chuumongai desu</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/nekomimi-shoujo-wa-mori-de-slow-life-wo-okuritai-mofumofu-wa-shomou-shimashita-ga-seijo-to-ka-ouji-sama-to-ka-wa-chuumongai-desu/chapter-17/"
+                                        data-slug="nekomimi-shoujo-wa-mori-de-slow-life-wo-okuritai-mofumofu-wa-shomou-shimashita-ga-seijo-to-ka-ouji-sama-to-ka-wa-chuumongai-desu">
+                                        Chapter 17                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/dungeon-gakuen-no-teihen-ni-tensei-shita-kedo-naze-ka-ore-ni-wa-kouryaku-hon-ga-aru/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/20022c3199/cover-manga-120abbc8d2cd.webp"
+                                    alt="Dungeon Gakuen no Teihen ni Tensei Shita kedo, Naze ka Ore ni wa Kouryaku Hon ga Aru" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Dungeon Gakuen no Teihen ni Tensei Shita kedo, Naze ka Ore ni wa Kouryaku Hon ga Aru</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/dungeon-gakuen-no-teihen-ni-tensei-shita-kedo-naze-ka-ore-ni-wa-kouryaku-hon-ga-aru/chapter-05/"
+                                        data-slug="dungeon-gakuen-no-teihen-ni-tensei-shita-kedo-naze-ka-ore-ni-wa-kouryaku-hon-ga-aru">
+                                        Chapter 05                                    </span>
+                                    <span class="chapter-date">7 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/killing-romance/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/82c5bbe431/cover-manga-e5063caebeb4.webp"
+                                    alt="Killing Romance" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Killing Romance</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/killing-romance/chapter-01/"
+                                        data-slug="killing-romance">
+                                        Chapter 01                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/the-terror-incident-at-samguk-peace-high-school/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/b539f7cdcb/cover-manga-71974e8fabc4.webp"
+                                    alt="The Terror Incident at Samguk Peace High School" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">The Terror Incident at Samguk Peace High School</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/the-terror-incident-at-samguk-peace-high-school/chapter-06/"
+                                        data-slug="the-terror-incident-at-samguk-peace-high-school">
+                                        Chapter 06                                    </span>
+                                    <span class="chapter-date">1 week ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                            <a href="/komik/haitoku-onee-san-no-yuuwaku-ni-kimi-wa-kateru-ka/" class="manga-card">
+                            <div class="card-cover">
+                                <img src="https://id.mgkomik.cc/wp-content/uploads/thumbs/e69af5637a/cover-manga-1835af6a8de4.webp"
+                                    alt="Haitoku Onee-san no Yuuwaku ni Kimi wa Kateru ka?" class="manga-cover" loading="lazy"
+                                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 450\'%3E%3Crect width=\'300\' height=\'450\' fill=\'%23222\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' fill=\'%23666\' font-size=\'14\'%3ENo Cover%3C/text%3E%3C/svg%3E'">
+
+                                                                    <div class="flag-badge" title="Manga (Jepang)">
+                                        <img src="https://flagcdn.com/w40/jp.png" alt="Jepang">
+                                    </div>
+                                
+                                                                    <span class="manga-status-badge ongoing">Ongoing</span>
+                                                            </div>
+                            <div class="card-info">
+                                <div class="manga-title">Haitoku Onee-san no Yuuwaku ni Kimi wa Kateru ka?</div>
+
+                                <div class="chapter-row">
+                                    <span class="chapter-capsule"
+                                        data-url="/komik/haitoku-onee-san-no-yuuwaku-ni-kimi-wa-kateru-ka/chapter-08/"
+                                        data-slug="haitoku-onee-san-no-yuuwaku-ni-kimi-wa-kateru-ka">
+                                        Chapter 08                                    </span>
+                                    <span class="chapter-date">18 hours ago</span>
+                                </div>
+                            </div>
+                        </a>
+                                                </div>
+
+                            <div class="pagination">
+                    
+                                            <a href="?order_by=new&page=1"
+                            class="page-link active">1</a>
+                                            <a href="?order_by=new&page=2"
+                            class="page-link ">2</a>
+                    
+                                            <a href="?order_by=new&page=2"
+                            class="page-link">Next</a>
+                                    </div>
+                    </div>
+    </div>
+
+    <style>
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent);
+            filter: brightness(0.9);
+        }
+
+        .scroll-top-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            stroke-width: 2;
+        }
+
+        @media (max-width: 768px) {
+            .scroll-top-btn {
+                width: 44px;
+                height: 44px;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .scroll-top-btn svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        .scroll-top-btn.hide-button,
+        .auto-scroll-toggle.hide-button {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+    </style>
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Naik ke Atas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+    <script>
+
+        // ========== SCROLL TO TOP BUTTON ==========
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        function toggleScrollTopBtn() {
+            if (!scrollTopBtn) return;
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        if (scrollTopBtn) {
+            scrollTopBtn.addEventListener('click', scrollToTop);
+            window.addEventListener('scroll', toggleScrollTopBtn);
+            toggleScrollTopBtn();
+        }
+        // ========== HIDE FLOATING BUTTONS SETTINGS ==========
+        const hideButtonsToggle = document.getElementById('hideFloatingButtonsToggle');
+        const scrollTopBtnGlobal = document.getElementById('scrollTopBtn');
+        const autoScrollToggleBtnGlobal = document.getElementById('autoScrollToggleBtn');
+
+        function updateFloatingButtonsState(hide) {
+            if (hide) {
+                if (scrollTopBtnGlobal) scrollTopBtnGlobal.classList.add('hide-button');
+                if (autoScrollToggleBtnGlobal) autoScrollToggleBtnGlobal.classList.add('hide-button');
+                localStorage.setItem('hide_floating_buttons', 'true');
+                if (hideButtonsToggle) hideButtonsToggle.checked = true;
+            } else {
+                if (scrollTopBtnGlobal) scrollTopBtnGlobal.classList.remove('hide-button');
+                if (autoScrollToggleBtnGlobal) autoScrollToggleBtnGlobal.classList.remove('hide-button');
+                localStorage.setItem('hide_floating_buttons', 'false');
+                if (hideButtonsToggle) hideButtonsToggle.checked = false;
+            }
+        }
+
+        const savedHideState = localStorage.getItem('hide_floating_buttons') === 'true';
+        updateFloatingButtonsState(savedHideState);
+
+        if (hideButtonsToggle) {
+            hideButtonsToggle.addEventListener('change', function (e) {
+                updateFloatingButtonsState(e.target.checked);
+            });
+        }
+
+    </script>
+    <style>
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-radius: 20px 20px 0px 0px;
+        padding: 0.5rem 0 0.75rem 0;
+        z-index: 9999;
+        backdrop-filter: var(--card-blur);
+        box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .bottom-nav.hidden {
+        transform: translateY(100%);
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.15rem;
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.6rem;
+        font-weight: 500;
+        padding: 0.25rem 1rem;
+        transition: all 0.2s ease;
+        position: relative;
+        cursor: pointer;
+        background: none;
+        border: none;
+        min-width: 60px;
+    }
+
+    .bottom-nav-item .nav-icon {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .bottom-nav-item .nav-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--text-secondary);
+        stroke-width: 1.8;
+        fill: none;
+        transition: all 0.2s ease;
+    }
+
+    .bottom-nav-item .nav-label {
+        font-size: 0.55rem;
+        letter-spacing: 0.3px;
+        opacity: 0.8;
+    }
+
+    .bottom-nav-item.active {
+        color: var(--accent);
+    }
+
+    .bottom-nav-item.active .nav-icon svg {
+        stroke: var(--accent);
+        stroke-width: 2.5;
+        fill: var(--accent);
+        fill-opacity: 0.1;
+    }
+
+    .bottom-nav-item.active .nav-label {
+        opacity: 1;
+        font-weight: 600;
+    }
+
+    .bottom-nav-item .badge {
+        position: absolute;
+        top: -2px;
+        right: 4px;
+        background: var(--accent);
+        color: white;
+        font-size: 0.5rem;
+        font-weight: 700;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+    }
+
+    .bottom-nav-item:hover:not(.active) .nav-icon svg {
+        stroke: var(--text-primary);
+    }
+
+    @media (max-width: 768px) {
+        .bottom-nav {
+            padding: 0.35rem 0 0.6rem 0;
+            display: flex !important;
+        }
+
+        .bottom-nav-item {
+            padding: 0.15rem 0.5rem;
+            min-width: 50px;
+        }
+
+        .bottom-nav-item .nav-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .bottom-nav-item .nav-label {
+            font-size: 0.5rem;
+        }
+
+        body {
+            padding-bottom: 70px !important;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .bottom-nav {
+            display: none !important;
+        }
+
+        body {
+            padding-bottom: 0 !important;
+        }
+    }
+</style>
+
+<nav class="bottom-nav" id="bottomNav">
+    <!-- Home -->
+    <a href="/" class="bottom-nav-item" data-page="home">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1m-2 0h2"/>
+            </svg>
+        </span>
+        <span class="nav-label">Home</span>
+    </a>
+
+    <!-- Chat -->
+    <a href="https://komentar.mgkomik.cc/group/" class="bottom-nav-item" data-page="chat" target="_blank">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+        </span>
+        <span class="nav-label">Chat</span>
+        <span class="badge" id="chatBadge" style="display:none;">0</span>
+    </a>
+
+    <!-- Library -->
+    <a href="/search/" class="bottom-nav-item" data-page="library">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
+                <line x1="8" y1="9" x2="16" y2="9"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="12" y2="17"/>
+            </svg>
+        </span>
+        <span class="nav-label">Library</span>
+        <span class="badge" id="libraryBadge" style="display:none;">0</span>
+    </a>
+
+    <!-- Populer -->
+    <a href="/komik/?filter=&order_by=trending&page=1" class="bottom-nav-item" data-page="trending">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+        </span>
+        <span class="nav-label">Populer</span>
+    </a>
+
+    <!-- Profile -->
+    <a href="/dashboard/" class="bottom-nav-item" data-page="profile">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </span>
+        <span class="nav-label">Dashboard</span>
+    </a>
+</nav>
+
+<script>
+(function () {
+    const navItems = document.querySelectorAll('.bottom-nav-item');
+    const bottomNav = document.getElementById('bottomNav');
+    const currentPath = window.location.pathname;
+    let lastScrollY = window.scrollY;
+    let isHidden = false;
+    let ticking = false;
+
+    navItems.forEach(item => {
+        const href = item.getAttribute('href');
+        if (href) {
+            if (href === currentPath || (href === '/' && currentPath === '/')) {
+                item.classList.add('active');
+            }
+            if (href.includes('komentar.mgkomik.cc')) {
+                item.setAttribute('target', '_blank');
+            }
+        }
+    });
+    function handleScroll() {
+        const currentScrollY = window.scrollY;
+
+        if (currentScrollY > 80) {
+            if (currentScrollY > lastScrollY && !isHidden) {
+                bottomNav.classList.add('hidden');
+                isHidden = true;
+            } else if (currentScrollY < lastScrollY && isHidden) {
+                bottomNav.classList.remove('hidden');
+                isHidden = false;
+            }
+        } else {
+            if (isHidden) {
+                bottomNav.classList.remove('hidden');
+                isHidden = false;
+            }
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            window.requestAnimationFrame(function () {
+                handleScroll();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    updateLibraryBadge();
+    document.addEventListener('bookmarksUpdated', updateLibraryBadge);
+    navItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+            navItems.forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+})();
+</script>
+    <footer class="footer">
+        <p>© 2026 MGKOMIK. Baca komik online gratis bahasa Indonesia.</p>
+
+        <!-- Histats.com  START  (aync)-->
+        <script type="text/javascript">var _Hasync = _Hasync || [];
+            _Hasync.push(['Histats.start', '1,4776749,4,0,0,0,00010000']);
+            _Hasync.push(['Histats.fasi', '1']);
+            _Hasync.push(['Histats.track_hits', '']);
+            (function () {
+                var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+                hs.src = ('//s10.histats.com/js15_as.js');
+                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+            })();</script>
+        <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4776749&101" alt=""
+                    border="0"></a></noscript>
+        <!-- Histats.com  END  -->
+
+    </footer>
+
+    <script>
+        function extractChapterNum(url) {
+            const match = url.match(/chapter-(\d+)/);
+            return match ? match[1] : null;
+        }
+
+        function goToChapter(url, slug) {
+            if (url && url.includes('chapter-')) {
+                window.location.href = url;
+            } else if (slug) {
+                window.location.href = '/komik/' + encodeURIComponent(slug) + '/';
+            }
+        }
+
+        document.querySelectorAll('.chapter-capsule').forEach(el => {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const url = this.getAttribute('data-url');
+                const slug = this.getAttribute('data-slug');
+                if (url) goToChapter(url, slug);
+            });
+        });
+
+        // ========== FILTER FUNCTIONS ==========
+        function applyFilters() {
+            let params = new URLSearchParams();
+
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput && searchInput.value.trim()) {
+                params.set('q', searchInput.value.trim());
+            }
+
+            const selectedStatus = document.querySelector('input[name="status"]:checked');
+            if (selectedStatus && selectedStatus.value) {
+                params.set('status', selectedStatus.value);
+            }
+
+            document.querySelectorAll('.type-checkbox:checked').forEach(cb => {
+                params.append('types[]', cb.value);
+            });
+
+            document.querySelectorAll('.genre-checkbox:checked').forEach(cb => {
+                params.append('genres[]', cb.value);
+            });
+
+            const activeOrder = document.querySelector('.order-btn.active');
+            if (activeOrder && activeOrder.dataset.order && activeOrder.dataset.order !== 'relevance') {
+                params.set('order_by', activeOrder.dataset.order);
+            }
+
+            const selectedOp = document.querySelector('input[name="op"]:checked');
+            if (selectedOp && selectedOp.value === '1') {
+                params.set('op', '1');
+            }
+
+            window.location.href = '/search/?' + params.toString();
+        }
+
+        document.querySelectorAll('.status-option input').forEach(el => {
+            el.addEventListener('change', applyFilters);
+        });
+
+        document.querySelectorAll('.type-checkbox').forEach(el => {
+            el.addEventListener('change', applyFilters);
+        });
+
+        document.querySelectorAll('.genre-checkbox').forEach(el => {
+            el.addEventListener('change', applyFilters);
+        });
+
+        document.querySelectorAll('input[name="op"]').forEach(el => {
+            el.addEventListener('change', applyFilters);
+        });
+
+        document.querySelectorAll('.order-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelectorAll('.order-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            const removeBtn = e.target.closest('.active-chip .remove');
+            if (!removeBtn) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const chip = removeBtn.closest('.active-chip');
+            if (!chip) return;
+
+            const type = chip.getAttribute('data-type');
+            const value = chip.getAttribute('data-value');
+
+            console.log('Removing:', type, value); // debug
+
+            if (type === 'status') {
+                const statusAll = document.getElementById('status_all');
+                if (statusAll) statusAll.checked = true;
+                applyFilters();
+            } else if (type === 'type') {
+                const checkbox = document.getElementById('type_' + value);
+                if (checkbox) {
+                    checkbox.checked = false;
+                    applyFilters();
+                }
+            } else if (type === 'genre') {
+                const checkbox = document.getElementById('genre_' + value);
+                if (checkbox) {
+                    checkbox.checked = false;
+                    applyFilters();
+                }
+            } else if (type === 'order') {
+                const relevanceBtn = document.querySelector('.order-btn[data-order="relevance"]');
+                if (relevanceBtn) {
+                    document.querySelectorAll('.order-btn').forEach(b => b.classList.remove('active'));
+                    relevanceBtn.classList.add('active');
+                    applyFilters();
+                }
+            } else if (type === 'op') {
+                const radioOr = document.getElementById('op_or');
+                if (radioOr) radioOr.checked = true;
+                applyFilters();
+            }
+        });
+
+        const clearAllBtn = document.getElementById('clearAllFiltersBtn');
+        if (clearAllBtn) {
+            clearAllBtn.addEventListener('click', function () {
+                window.location.href = '/search/';
+            });
+        }
+
+        // ========== TOOLS & THEME ==========
+        const toolsBtn = document.getElementById('toolsBtn');
+        const toolsDropdown = document.getElementById('toolsDropdown');
+
+        if (toolsBtn) {
+            toolsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toolsDropdown.classList.toggle('active');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (toolsBtn && !toolsBtn.contains(e.target) && toolsDropdown && !toolsDropdown.contains(e.target)) {
+                toolsDropdown.classList.remove('active');
+            }
+        });
+
+        function setAccentColor(color) {
+            document.documentElement.style.setProperty('--accent', color);
+            localStorage.setItem('accent_color', color);
+        }
+
+        const savedAccent = localStorage.getItem('accent_color');
+        if (savedAccent) {
+            document.documentElement.style.setProperty('--accent', savedAccent);
+        }
+
+        document.querySelectorAll('[data-accent]').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                setAccentColor(swatch.getAttribute('data-accent'));
+            });
+        });
+
+        document.getElementById('applyAccentColor')?.addEventListener('click', () => {
+            setAccentColor(document.getElementById('customAccentColor').value);
+        });
+
+        let cardMode = localStorage.getItem('card_mode') || 'auto';
+        let customCardColor = localStorage.getItem('custom_card_color') || '#1a1a1a';
+
+        function applyCardMode() {
+            const cards = document.querySelectorAll('.manga-card');
+            if (cardMode === 'auto') {
+                cards.forEach(card => {
+                    card.classList.remove('custom-card-color');
+                    card.style.removeProperty('background');
+                });
+                document.documentElement.style.removeProperty('--custom-card-bg');
+            } else {
+                cards.forEach(card => {
+                    card.classList.add('custom-card-color');
+                });
+                document.documentElement.style.setProperty('--custom-card-bg', customCardColor);
+            }
+
+            const autoBtn = document.getElementById('cardModeAuto');
+            const customBtn = document.getElementById('cardModeCustom');
+            const customOptions = document.getElementById('customCardOptions');
+
+            if (autoBtn && customBtn) {
+                if (cardMode === 'auto') {
+                    autoBtn.classList.add('active');
+                    customBtn.classList.remove('active');
+                    if (customOptions) customOptions.style.display = 'none';
+                } else {
+                    autoBtn.classList.remove('active');
+                    customBtn.classList.add('active');
+                    if (customOptions) customOptions.style.display = 'block';
+                }
+            }
+        }
+
+        function setCardColor(color) {
+            customCardColor = color;
+            localStorage.setItem('custom_card_color', color);
+            if (cardMode === 'custom') {
+                document.documentElement.style.setProperty('--custom-card-bg', color);
+            }
+        }
+
+        function setCardMode(mode) {
+            cardMode = mode;
+            localStorage.setItem('card_mode', mode);
+            applyCardMode();
+        }
+
+        document.getElementById('cardModeAuto')?.addEventListener('click', () => setCardMode('auto'));
+        document.getElementById('cardModeCustom')?.addEventListener('click', () => setCardMode('custom'));
+
+        document.querySelectorAll('[data-card-bg]').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                setCardColor(swatch.getAttribute('data-card-bg'));
+            });
+        });
+
+        document.getElementById('applyCardColor')?.addEventListener('click', () => {
+            setCardColor(document.getElementById('customCardColor').value);
+        });
+
+        applyCardMode();
+
+        function setBackgroundColor(color) {
+            document.documentElement.style.setProperty('--bg-primary', color);
+            document.documentElement.style.setProperty('--bg-secondary', color);
+            localStorage.setItem('bg_color', color);
+        }
+
+        const savedBg = localStorage.getItem('bg_color');
+        if (savedBg) {
+            document.documentElement.style.setProperty('--bg-primary', savedBg);
+            document.documentElement.style.setProperty('--bg-secondary', savedBg);
+        }
+
+        document.querySelectorAll('[data-bg]').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                setBackgroundColor(swatch.getAttribute('data-bg'));
+            });
+        });
+
+        document.getElementById('applyBgColor')?.addEventListener('click', () => {
+            setBackgroundColor(document.getElementById('customBgColor').value);
+        });
+
+        const blurToggle = document.getElementById('blurToggle');
+        const savedBlur = localStorage.getItem('blur_effect') === 'true';
+
+        if (savedBlur) {
+            document.documentElement.style.setProperty('--card-blur', 'blur(8px)');
+            if (blurToggle) blurToggle.checked = true;
+        }
+
+        if (blurToggle) {
+            blurToggle.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    document.documentElement.style.setProperty('--card-blur', 'blur(8px)');
+                    localStorage.setItem('blur_effect', 'true');
+                } else {
+                    document.documentElement.style.setProperty('--card-blur', 'blur(0px)');
+                    localStorage.setItem('blur_effect', 'false');
+                }
+            });
+        }
+
+        function setBackgroundImage(url, opacity) {
+            if (!url || url.trim() === '') {
+                removeBackgroundImage();
+                return;
+            }
+            const body = document.body;
+            body.classList.add('has-bg-image');
+            let style = document.getElementById('bg-image-style');
+            if (!style) {
+                style = document.createElement('style');
+                style.id = 'bg-image-style';
+                document.head.appendChild(style);
+            }
+            const opacityValue = (opacity || 20) / 100;
+            style.textContent = `body.has-bg-image::before { background-image: url('${url}'); opacity: ${opacityValue}; }`;
+            localStorage.setItem('bg_image_url', url);
+            localStorage.setItem('bg_image_opacity', opacity || 20);
+        }
+
+        function removeBackgroundImage() {
+            document.body.classList.remove('has-bg-image');
+            const style = document.getElementById('bg-image-style');
+            if (style) style.remove();
+            localStorage.removeItem('bg_image_url');
+            localStorage.removeItem('bg_image_opacity');
+        }
+
+        function updateBgOpacity(opacity) {
+            const url = localStorage.getItem('bg_image_url');
+            if (url) setBackgroundImage(url, opacity);
+            document.getElementById('opacityValue').textContent = opacity + '%';
+        }
+
+        const savedBgImage = localStorage.getItem('bg_image_url');
+        const savedBgOpacity = localStorage.getItem('bg_image_opacity');
+        if (savedBgImage) {
+            setBackgroundImage(savedBgImage, savedBgOpacity || 20);
+            const opacitySlider = document.getElementById('bgOpacity');
+            if (opacitySlider) opacitySlider.value = savedBgOpacity || 20;
+            document.getElementById('opacityValue').textContent = (savedBgOpacity || 20) + '%';
+        }
+
+        document.getElementById('applyBgImage')?.addEventListener('click', () => {
+            const url = document.getElementById('bgImageUrl').value.trim();
+            if (url) {
+                setBackgroundImage(url, document.getElementById('bgOpacity').value);
+            } else {
+                alert('Masukkan URL gambar terlebih dahulu!');
+            }
+        });
+
+        document.getElementById('removeBgImage')?.addEventListener('click', () => {
+            removeBackgroundImage();
+            document.getElementById('bgImageUrl').value = '';
+        });
+
+        document.getElementById('bgOpacity')?.addEventListener('input', (e) => {
+            updateBgOpacity(e.target.value);
+        });
+
+        document.getElementById('resetAllColors')?.addEventListener('click', () => {
+            document.documentElement.style.removeProperty('--accent');
+            localStorage.removeItem('accent_color');
+            document.documentElement.style.removeProperty('--bg-primary');
+            document.documentElement.style.removeProperty('--bg-secondary');
+            localStorage.removeItem('bg_color');
+            setCardMode('auto');
+            setCardColor('#1a1a1a');
+            if (document.getElementById('customCardColor')) document.getElementById('customCardColor').value = '#1a1a1a';
+            removeBackgroundImage();
+            if (document.getElementById('bgImageUrl')) document.getElementById('bgImageUrl').value = '';
+            if (document.getElementById('bgOpacity')) document.getElementById('bgOpacity').value = 20;
+            if (document.getElementById('opacityValue')) document.getElementById('opacityValue').textContent = '20%';
+            if (blurToggle) {
+                blurToggle.checked = false;
+                document.documentElement.style.setProperty('--card-blur', 'blur(0px)');
+                localStorage.setItem('blur_effect', 'false');
+            }
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                const darkIcon = document.querySelector('#themeToggle .dark-icon');
+                const lightIcon = document.querySelector('#themeToggle .light-icon');
+                if (darkIcon && lightIcon) {
+                    darkIcon.style.display = 'block';
+                    lightIcon.style.display = 'none';
+                }
+            }
+            if (toolsDropdown) toolsDropdown.classList.remove('active');
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const darkIcon = themeToggle?.querySelector('.dark-icon');
+        const lightIcon = themeToggle?.querySelector('.light-icon');
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            if (darkIcon && lightIcon) {
+                darkIcon.style.display = 'none';
+                lightIcon.style.display = 'block';
+            }
+        }
+
+        themeToggle?.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                if (darkIcon && lightIcon) {
+                    darkIcon.style.display = 'block';
+                    lightIcon.style.display = 'none';
+                }
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                if (darkIcon && lightIcon) {
+                    darkIcon.style.display = 'none';
+                    lightIcon.style.display = 'block';
+                }
+            }
+        });
+
+        const desktopSearchInput = document.getElementById('desktopSearchInput');
+        const desktopSearchClear = document.getElementById('desktopSearchClear');
+
+        if (desktopSearchInput && desktopSearchClear) {
+            desktopSearchInput.addEventListener('input', function () {
+                desktopSearchClear.style.display = this.value.trim().length > 0 ? 'flex' : 'none';
+            });
+            desktopSearchClear.addEventListener('click', function () {
+                desktopSearchInput.value = '';
+                desktopSearchClear.style.display = 'none';
+                desktopSearchInput.focus();
+            });
+        }
+
+        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+        const mobileSearchModal = document.getElementById('mobileSearchModal');
+        const closeMobileSearch = document.getElementById('closeMobileSearch');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        const mobileSearchClear = document.getElementById('mobileSearchClear');
+        const mobileSearchForm = document.getElementById('mobileSearchForm');
+
+        if (mobileSearchBtn && mobileSearchModal) {
+            mobileSearchBtn.addEventListener('click', () => {
+                mobileSearchModal.classList.add('active');
+                setTimeout(() => mobileSearchInput?.focus(), 100);
+            });
+        }
+
+        if (closeMobileSearch && mobileSearchModal) {
+            closeMobileSearch.addEventListener('click', () => {
+                mobileSearchModal.classList.remove('active');
+            });
+        }
+
+        if (mobileSearchInput && mobileSearchClear) {
+            mobileSearchInput.addEventListener('input', function () {
+                mobileSearchClear.style.display = this.value.trim().length > 0 ? 'flex' : 'none';
+            });
+            mobileSearchClear.addEventListener('click', function () {
+                mobileSearchInput.value = '';
+                mobileSearchClear.style.display = 'none';
+                mobileSearchInput.focus();
+            });
+        }
+
+        if (mobileSearchForm) {
+            mobileSearchForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const query = mobileSearchInput?.value.trim();
+                if (query) window.location.href = '/search/?q=' + encodeURIComponent(query);
+            });
+        }
+
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        function closeMenu() {
+            mobileMenu?.classList.remove('active');
+            mobileOverlay?.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        burgerBtn?.addEventListener('click', () => {
+            if (mobileMenu?.classList.contains('active')) {
+                closeMenu();
+            } else {
+                mobileMenu?.classList.add('active');
+                mobileOverlay?.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        mobileOverlay?.addEventListener('click', closeMenu);
+        document.querySelectorAll('.mobile-nav-item').forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+        const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+        const filterSidebar = document.getElementById('filterSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        if (mobileFilterBtn && filterSidebar && sidebarOverlay) {
+            mobileFilterBtn.addEventListener('click', () => {
+                filterSidebar.classList.add('active');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            sidebarOverlay.addEventListener('click', () => {
+                filterSidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        const searchGenre = document.getElementById('searchGenre');
+        if (searchGenre) {
+            searchGenre.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                document.querySelectorAll('#genresList .filter-option').forEach(option => {
+                    const name = option.getAttribute('data-name');
+                    option.style.display = (name && name.includes(term)) ? 'flex' : 'none';
+                });
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65dc5aafa953d99',t:'MTc5NjU4NjEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65dc5aafa953d99',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b904c15ef45b4996ba9cb3458ad74dd0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

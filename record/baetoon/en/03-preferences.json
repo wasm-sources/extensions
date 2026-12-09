@@ -1,0 +1,55 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 6907136690809864188
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "pref_chapter_list",
+   "title": "Chapter list",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "group",
+   "default": "group",
+   "entries": [
+    "One per source",
+    "All uploads, like the site's list",
+    "One per chapter"
+   ],
+   "entryValues": [
+    "group",
+    "all",
+    "chapter"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_preferred_groups",
+   "title": "Preferred sources",
+   "summary": "Source names, comma-separated, as shown on each chapter. One per chapter shows the first listed source that has the chapter, otherwise the one the site opens. Default: none",
+   "visible": true,
+   "enabled": false,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Preferred sources",
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_blocked_groups",
+   "title": "Blocked sources",
+   "summary": "Source names, comma-separated. Their uploads are left out of the chapter list",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Blocked sources",
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1796585059979
+}

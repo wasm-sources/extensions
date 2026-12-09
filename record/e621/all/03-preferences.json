@@ -1,0 +1,178 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 3580576879040377475
+ },
+ "result": [
+  {
+   "type": "SwitchPreference",
+   "key": "first_end",
+   "title": "Enable Full Image Resolutions",
+   "summary": "Loads images at their full resolution. Full images often have absurd resolutions. Disabling this will speed up image loading at the tradeoff of image quality (usually not noticeable).",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "better_details",
+   "title": "Enable Better Manga Details",
+   "summary": "Improves Manga Details by adding authors, tags, and chapter detection. Disabling this will load manga details and chapter lists faster, and reduce API calls.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "split_chapters2",
+   "title": "Split chapters by",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "chapters",
+   "default": "chapters",
+   "entries": [
+    "Individual posts",
+    "Individual chapters (slower)",
+    "Merged chapters"
+   ],
+   "entryValues": [
+    "posts",
+    "chapters",
+    "merged"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "username",
+   "title": "Username",
+   "summary": "Optional: e621 account username for authenticated requests",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "api_key",
+   "title": "API key",
+   "summary": "Optional: e621 account API key",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "account_blacklist",
+   "title": "Hide posts with your account's blocked tags",
+   "summary": "Shows a placeholder for pages with tags blocked in your e621 account",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "tag_mode_enable",
+   "title": "Enable Tag Mode for Popular and Latest",
+   "summary": "Order Popular by score and improve results for Latest (can result in duplicate pools). When disabled, Popular is ordered by number of posts rather than popularity.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": true,
+   "default": true
+  },
+  {
+   "type": "ListPreference",
+   "key": "popular_mode",
+   "title": "Filter Popular by (Tag Mode)",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "order:score date:year",
+   "default": "order:score date:year",
+   "entries": [
+    "Hot",
+    "Week",
+    "Month",
+    "Year",
+    "All Time"
+   ],
+   "entryValues": [
+    "order:hot",
+    "order:score date:week",
+    "order:score date:month",
+    "order:score date:year",
+    "order:score"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "blacklist",
+   "title": "Blocked tags",
+   "summary": "Space separated tags to leave out of searches. Not every match gets filtered (Tag Search Mode only)",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "( gore necrophilia ) ( gore sex ) mutilation snuff torture gore_focus character_prepared_as_food castration feces urine diaper fart burp_cloud",
+   "default": "( gore necrophilia ) ( gore sex ) mutilation snuff torture gore_focus character_prepared_as_food castration feces urine diaper fart burp_cloud",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "whitelist",
+   "title": "Required tags",
+   "summary": "Space separated tags every search result must match (Tag Search Mode only)",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "score:>10",
+   "default": "score:>10",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "score_thresh",
+   "title": "Score Threshold for Latest",
+   "summary": "Filter out posts below this threshold in the Latest category (Tag Search Mode only)",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "20",
+   "default": "20",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "ListPreference",
+   "key": "category_filter",
+   "title": "Pool category filter for Popular and Latest (No Tag Mode)",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "series",
+   "default": "series",
+   "entries": [
+    "Series only",
+    "Collections only",
+    "Both"
+   ],
+   "entryValues": [
+    "series",
+    "collection",
+    ""
+   ]
+  }
+ ],
+ "recordedAt": 1796617899338
+}

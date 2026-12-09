@@ -1,0 +1,27 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.mangadistrict",
+    "name": "Manga District",
+    "lang": "en",
+    "versionCode": 80,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 2964723819258267786,
+      "name": "Manga District",
+      "lang": "en",
+      "baseUrl": "https://mangadistrict.com",
+      "mangaSubString": "series",
+      "genreDirectory": "publication-genre",
+      "nextPageSelector": ".wp-pagenavi a.last",
+      "chapterDateSelector": ".chapter-release-date .timediff",
+      "pageListParseSelector": "div.page-break img:not(noscript img):not(#image-99999)",
+      "quirks": [
+        "htmlArchive",
+        "imageQualityPreference",
+        "originalWpfcImage"
+      ]
+    }
+  ]
+}

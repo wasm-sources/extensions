@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <meta name="robots" content="noarchive" />
+
+ <meta name="viewport" content="width=device-width">
+
+
+ <link rel="stylesheet" href="/css/common.css.php" media="screen">
+ <script type="text/javascript" src="/js/jquery-3.6.0.min.js"></script>
+
+ 
+
+<style type="text/css" media="screen">
+/* ヘッダ：検索窓 */
+.common-header .search_icon {
+	text-align: right;
+	vertical-align: middle;
+	padding-right:10px;
+}
+.common-header .search_icon img {
+	width:20%;
+	max-width: 30px;
+}
+@media screen and (max-width: 767px) {
+	.common-header .search_icon img {
+		max-width: 23px;
+		margin-top:12px;
+	}
+}
+
+.common-header .search_box {
+	display: none;
+	background-color: initial;
+	margin: 0;
+	padding: 2px 10px 0px 5px;
+	vertical-align: top;
+}
+
+.common-header .search {
+	width:100%;
+	/*margin-top: 10px;*/
+	position:relative;
+}
+.common-header .search-input-box {
+	height:34px;
+	width: 100%;
+	padding: 0 30px;
+	border: solid 1px #D5D4D5;
+	border-radius:3px 0 0 3px;
+}
+.common-header .search-button{
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/icon-search-gray.png') no-repeat 0 0;
+	background-position: center;
+	background-size:25px auto;
+	position:absolute;
+	top:2px;
+	left:2px;
+	cursor : pointer;
+}
+.common-header .search-close-button {
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/close.png') no-repeat 0 0;
+	background-position: center;
+	background-size:16px auto;
+	position:absolute;
+	top:2px;
+	right:2px;
+	cursor : pointer;
+}
+</style>
+<script type="text/javascript">
+$(function() {
+	$('.common-header .search_icon').on('click', function() {
+		var h = $('.common-header .parent').height();
+		$('.common-header .parent').height(h);
+		$('.common-header-logo').css('display', 'none');
+		$('.common-header .search_icon').css('display', 'none');
+		$('.common-header .search_box').css('display', 'table-cell');
+		$('.common-header .search-input-box').focus();
+	});
+	$('.common-header .search-close-button').on('click', function() {
+		$('.common-header .search_box').css('display', 'none');
+		$('.common-header-logo').css('display', 'table-cell');
+		$('.common-header .search_icon').css('display', 'table-cell');
+	});
+});
+</script>
+
+
+<link rel="apple-touch-icon" href="/img/common/web_icon.png">
+
+<title>グルメ のマンガ一覧｜マンガほっとWEB</title>
+
+<meta property="fb:app_id" content="1668188140098602" />
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="グルメ のマンガ一覧｜マンガほっとWEB"/>
+<meta property="og:description" content="" />
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mangahot_jp">
+<meta name="twitter:title" content="グルメ のマンガ一覧｜マンガほっとWEB">
+<meta name="twitter:description" content="">
+<meta property="og:url" content="http://web.mangahot.jp/" />
+<meta name="twitter:url" content="http://web.mangahot.jp/" />	
+
+
+</head>
+
+
+<body>
+
+<header class="common-header">
+	<div class="parent">
+		<div class="child common-header-logo">
+			<a href="/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'logo','value': '1'});"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a>
+		</div>
+		<div class="child search_icon">
+			<a href="javascript:void(0);"><img src="/img/common/search_icon_white.png" alt="マンガほっと 検索"></a>
+		</div>
+		<div class="child100 search_box">
+			<form action="/search/" method="get">
+				<div class="search">
+					<input type="text" name="keyword" class="search-input-box" value="" placeholder="作品名、作家名で検索" maxlength="50" required="required">
+					<input class="search-button" type="submit" value="">
+					<div class="search-close-button"></div>
+				</div>
+			</form>
+		</div>
+	</div><!-- .parent -->
+	<div class="menu-link">
+
+
+		
+		<a href="/login.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'login','value': '1'});">ログイン</a>
+		<a href="/ranking/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'ranking','value': '1'});">ランキング</a>
+		<a href="/zenon/list.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'zenon','value': '1'});">ゼノン</a>
+
+
+
+	</div>
+</header>
+
+<style type="text/css" media="screen">
+
+/*----------------------------------------------*/
+.content {
+	width:  100%;
+}
+.box {
+	margin-bottom: 0;
+}
+
+.content .title {
+	background-color: #FCE7E6;
+	font-weight: bold;
+	font-size: 110%;
+	color: #000;
+	padding: 15px;
+	text-align: left;
+}
+
+
+/* --------------*/
+/*    ジャンル     */
+/* --------------*/
+.list_box1 {
+	padding: 10px;
+}
+.genre {
+	/*display: none;*/
+}
+.genre .work_name {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top:10px;
+}
+
+
+/* -------------*/
+/*  リストタイプ1   */
+/* -------------*/
+.list_box1 {
+	background-color: #fff;
+	padding:10px;
+}
+.list_box1 a {
+	color: #000;
+}
+
+.list_box1 .parent {
+	#border-top: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .end {
+	border-bottom: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .child30,
+.list_box1 .child35 {
+	vertical-align: top;
+	padding-top:0px;
+}
+.list_box1 .child30 img,
+.list_box1 .child35 img {
+	width: 100%;
+	padding:4px 0;
+}
+.list_box1 .child70,
+.list_box1 .child65 {
+	padding: 5px 0px 5px 10px;
+	vertical-align: top;
+}
+.list_box1 .work_name {
+	font-weight: bold;
+	font-size: 100%;
+	font-size:16px;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.list_box1 .catchphrase {
+	font-size: 13px;
+	line-height:120%;
+	margin-top:5px;
+}
+.list_box1 .author {
+	margin-top: 5px;
+	font-size: 85%;
+
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ellipsis {
+	position: relative;
+	/*
+	height: 28px;
+	line-height: 14px;
+	*/
+	height: 24px;
+	line-height: 12px;
+	overflow: hidden;
+}
+
+.ellipsis:before, .ellipsis:after {
+	position: absolute;
+	background: #fff;
+}
+
+.ellipsis:before {
+	content: "…";
+	bottom: 0;
+	right: 11px;
+}
+
+.ellipsis:after {
+	content: "";
+	width: 100%;
+	height: 100%;
+}
+
+/* for webkit */
+.ellipsis2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+</style>
+
+<div class="content">
+	<div class="title">
+		グルメのマンガ一覧
+	</div>
+		<div class="list_box1 box genre">			<a href="/works/detail.php?work_code=z_R0208" class="parent">
+				<div class="child30">
+					<img src="/app_img/397/banner_medium_1746776581.909.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #fff; margin-top:-8px;"></div>
+					<div class="work_name">猫と紳士のティールーム</div>
+					<div class="catchphrase ellipsis2">あなたに合う紅茶お出しします♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0055" class="parent">
+				<div class="child30">
+					<img src="/app_img/36/banner_medium_1560756815.8061.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ワカコ酒</div>
+					<div class="catchphrase ellipsis2">おひとり様仕様の呑兵衛ショート♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0085" class="parent">
+				<div class="child30">
+					<img src="/app_img/34/banner_medium_1693200190.5925.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">めしぬま。</div>
+					<div class="catchphrase ellipsis2">恍惚なる喰い顔、誘惑系グルメ漫画♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0249" class="parent">
+				<div class="child30">
+					<img src="/app_img/493/banner_medium_1756963785.2404.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">くじらの料理人</div>
+					<div class="catchphrase ellipsis2">海の中でも飯はうまい。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0018" class="parent">
+				<div class="child30">
+					<img src="/app_img/466/banner_medium_1728260813.5358.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">毎日めしぬま。ガッツリ食いまくり編</div>
+					<div class="catchphrase ellipsis2">注意！空腹時に読むと「沼」ります。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0010" class="parent">
+				<div class="child30">
+					<img src="/app_img/272/banner_medium_1601874156.7108.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">毎日ワカコ酒 ビールセレクション パート②</div>
+					<div class="catchphrase ellipsis2">秋もビールでぷしゅ〜！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0009" class="parent">
+				<div class="child30">
+					<img src="/app_img/267/banner_medium_1596432901.7555.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">毎日ワカコ酒 ビールセレクション パート①</div>
+					<div class="catchphrase ellipsis2">やっぱり夏はビールでぷしゅ〜！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=c_R0019" class="parent">
+				<div class="child30">
+					<img src="/app_img/151/banner_medium_1524554785.1051.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">プルコギ</div>
+					<div class="catchphrase ellipsis2">真の焼肉道を極める、プルコギ食堂開店!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0007" class="parent">
+				<div class="child30">
+					<img src="/app_img/205/banner_medium_1606445652.452.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">つくおき生活 週末まとめて作り置きレシピ</div>
+					<div class="catchphrase ellipsis2">忙しい現代人に贈る 週末つくりおきレシピ♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0132" class="parent">
+				<div class="child30">
+					<img src="/app_img/166/banner_medium_1610435132.7783.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ハルとアオのお弁当箱</div>
+					<div class="catchphrase ellipsis2">誰かが作ってくれたお弁当は温かい。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0010" class="parent">
+				<div class="child30">
+					<img src="/app_img/17/banner_medium_1537925089.6624.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">おとりよせ王子 飯田好実</div>
+					<div class="catchphrase ellipsis2">思わずポチる☆ 美味しいおうちご飯♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0008" class="parent">
+				<div class="child30">
+					<img src="/app_img/52/banner_medium_1520904538.8609.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">いぶり暮らし</div>
+					<div class="catchphrase ellipsis2">燻製グルメ漫画☆</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0148" class="parent">
+				<div class="child30">
+					<img src="/app_img/225/banner_medium_1589794417.7206.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">大衆酒場ワカオ ワカコ酒別店</div>
+					<div class="catchphrase ellipsis2">「ワカコ酒」初のスピンオフ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0102" class="parent">
+				<div class="child30">
+					<img src="/app_img/56/banner_medium_1555051303.0691.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">パンと僕のモモちゃん</div>
+					<div class="catchphrase ellipsis2">パンは美味しい。甥っ子はかわいい。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0003" class="parent">
+				<div class="child30">
+					<img src="/app_img/240/banner_medium_1575250431.5704.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">毎日ワカコ酒 日本酒セレクション</div>
+					<div class="catchphrase ellipsis2">寒い冬は熱燗でぷしゅ～</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0168" class="parent">
+				<div class="child30">
+					<img src="/app_img/295/banner_medium_1614132139.197.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">土曜日のランチメイト</div>
+					<div class="catchphrase ellipsis2">90年代、健気女子の放課後ランチストーリー。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0077" class="parent">
+				<div class="child30">
+					<img src="/app_img/37/banner_medium_1564546329.2673.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">鳴沢くんはおいしい顔に恋してる</div>
+					<div class="catchphrase ellipsis2">不機嫌男子×美女の異色料理コメディ♪</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0020" class="parent">
+				<div class="child30">
+					<img src="/app_img/264/banner_medium_1596163396.6987.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">あるはずさ、胸の奥に、心のパンが。</div>
+					<div class="catchphrase ellipsis2">その少年は────パンと人間のハーフだった。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0007" class="parent">
+				<div class="child30">
+					<img src="/app_img/249/banner_medium_1581653539.7485.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">めしぬま。おやつ特集</div>
+					<div class="catchphrase ellipsis2">3時だよ全員集合！甘さたっぷりおやつ特集！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0006" class="parent">
+				<div class="child30">
+					<img src="/app_img/248/banner_medium_1581555055.8209.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">毎日ワカコ酒 洋酒セレクション</div>
+					<div class="catchphrase ellipsis2">たまにはビールや日本酒を離れて…ぷしゅ～</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0127" class="parent">
+				<div class="child30">
+					<img src="/app_img/140/banner_medium_1520417063.6409.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">伊能栞の明治大正洋食記</div>
+					<div class="catchphrase ellipsis2">NHK朝ドラ「わろてんか」初のコミカライズ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=s_R0002" class="parent">
+				<div class="child30">
+					<img src="/app_img/137/banner_medium_1518661164.5018.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">世界のワカコ酒</div>
+					<div class="catchphrase ellipsis2">世界の「ワカコ」たちと、お酒でほっと暖まろう☆</div>
+				</div>
+			</a>
+	</div><!-- .list_box1 -->
+</div><!-- .content -->
+
+<footer class="common-footer">
+	<div><a href="/"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a></div>
+	
+	<div class="link">
+		<a href="/ranking/">ランキング</a>
+		<a href="/zenon/list.php">月刊コミックゼノン</a><br>
+		<a href="/contract/">利用規約</a>
+		<a href="/contract/privacy.php">プライバシーポリシー</a><br>
+		<a href="/inquiry/">お問い合わせ</a>
+		<a href="/faq/">よくあるご質問</a>
+		<a href="/environment/">推奨環境</a><br>
+		<a href="/contract/transaction.php">特定商取引法に基づく表示</a>
+		<a href="/contract/fund_settlement.php">資金決済法に基づく表示</a><br>
+
+
+
+		<div style="height:5px;"></div>
+		<a href="https://mangahot.jp/koreyomo/" target="_blank">コレヨモ</a>
+		<a href="https://mangahot.jp/new_page.php?hash=Dfi44tZtqT" target="_blank">LINEスタンプ</a>
+		<a href="https://twitter.com/mangahot_jp" target="_blank">Twitter</a>
+		<div style="height:30px;"></div>
+		
+		<div class="copyright">
+			©Coamix Inc.<br>
+			©Imagineer Co., Ltd.
+		</div>
+	</div>
+</footer>
+</body>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9YVB992D8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X9YVB992D8');
+</script>
+
+
+</html>

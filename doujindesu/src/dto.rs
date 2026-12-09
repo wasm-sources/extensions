@@ -1,0 +1,198 @@
+use std::collections::BTreeMap;
+
+use ext_common::api::{SChapter, SManga};
+use serde::Deserialize;
+
+use crate::description::build_description;
+
+pub const UNKNOWN: &str = "Tidak Diketahui";
+const ONGOING: i32 = 1;
+const COMPLETED: i32 = 2;
+const ON_HIATUS: i32 = 3;
+
+#[derive(Deserialize)]
+pub struct TermsResult {
+    pub terms: Vec<Term>,
+}
+
+#[derive(Deserialize)]
+pub struct Term {
+    pub slug: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TaxonomyMangas {
+    pub manga_list: Vec<MangaItem>,
+    pub pagination: Pagination,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Pagination {
+    pub page: i32,
+    pub total_pages: i32,
+}
+
+#[derive(Deserialize)]
+pub struct MangaItem {
+    pub title: String,
+    pub slug: String,
+    pub description: Option<String>,
+    pub author: Option<String>,
+    pub status: String,
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub chapters: Vec<Chapter>,
+    #[expect(dead_code, reason = "the original DTO parses it without using it")]
+    #[serde(rename = "created_at")]
+    pub created_at: String,
+    #[serde(rename = "alt_titles")]
+    pub alt_titles: Option<String>,
+    #[serde(rename = "term_list")]
+    pub term_list: Option<String>,
+    #[serde(rename = "cover_url")]
+    pub cover_url: String,
+}
+
+#[derive(Deserialize)]
+pub struct Chapter {
+    pub id: String,
+    #[serde(rename = "chapter_number")]
+    pub number: f32,
+    #[serde(rename = "created_at")]
+    pub created_at: String,
+    #[expect(dead_code, reason = "the original DTO parses it without using it")]
+    pub title: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct PageList {
+    #[serde(rename = "content_urls")]
+    pub pages: Vec<String>,
+    #[serde(rename = "manga_slug")]
+    pub manga_slug: Option<String>,
+}
+
+impl MangaItem {
+    pub fn is_completed(&self) -> bool {
+        matches!(
+            self.status.to_lowercase().as_str(),
+            "completed" | "finished"
+        )
+    }
+
+    pub fn term_map(&self) -> BTreeMap<String, Vec<String>> {
+        let mut map: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let Some(term_list) = self.term_list.as_deref() else {
+            return map;
+        };
+        for entry in term_list.split('|') {
+            let parts: Vec<&str> = entry.split(':').collect();
+            if parts.len() == 3 {
+                map.entry(parts[1].to_owned())
+                    .or_default()
+                    .push(parts[0].to_owned());
+            }
+        }
+        map
+    }
+
+    pub fn to_smanga(&self, base_url: &str) -> SManga {
+        let term_map = self.term_map();
+        let author = self
+            .author
+            .as_deref()
+            .filter(|author| !author.trim().is_empty() && !author.eq_ignore_ascii_case("N/A"))
+            .map(str::to_owned)
+            .or_else(|| {
+                ["author", "artist", "author_artist", "creator"]
+                    .into_iter()
+                    .find_map(|key| or_null(term_map.get(key)))
+            })
+            .or_else(|| or_null(term_map.get("group")));
+        let status = match self.status.to_lowercase().as_str() {
+            "ongoing" | "publishing" => ONGOING,
+            "hiatus" => ON_HIATUS,
+            _ if self.is_completed() => COMPLETED,
+            _ => 0,
+        };
+        let genre = term_map.get("genre").map(|genres| {
+            let mut sorted = genres.clone();
+            sorted.sort_by_key(|genre| genre.to_lowercase());
+            sorted
+                .iter()
+                .map(|genre| title_case(genre))
+                .collect::<Vec<_>>()
+                .join(", ")
+        });
+        SManga {
+            url: format!("/manga/{}/", self.slug),
+            title: Some(self.title.clone()),
+            thumbnail_url: Some(if self.cover_url.starts_with('/') {
+                format!("{base_url}{}", self.cover_url)
+            } else {
+                self.cover_url.clone()
+            }),
+            author,
+            description: Some(build_description(self, &term_map)),
+            genre,
+            status,
+            ..SManga::default()
+        }
+    }
+}
+
+impl Chapter {
+    pub fn to_schapter(&self, is_last: bool) -> SChapter {
+        let number = format_number(self.number);
+        SChapter {
+            url: self.id.clone(),
+            name: format!("Chapter {number}{}", if is_last { " END" } else { "" }),
+            chapter_number: self.number,
+            date_upload: crate::parse_instant(&self.created_at),
+            ..SChapter::default()
+        }
+    }
+}
+
+fn format_number(number: f32) -> String {
+    let text = number.to_string();
+    text.strip_suffix(".0").unwrap_or(&text).to_owned()
+}
+
+fn title_case(value: &str) -> String {
+    let lowered = value.to_lowercase();
+    crate::description::split_whitespace(&lowered)
+        .into_iter()
+        .filter(|word| !word.is_empty())
+        .map(|word| {
+            let mut chars = word.chars();
+            chars.next().map_or_else(String::new, |first| {
+                first.to_uppercase().collect::<String>() + chars.as_str()
+            })
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn cleaned(names: &[String]) -> Option<Vec<String>> {
+    let kept: Vec<String> = names
+        .iter()
+        .map(|name| name.trim().to_owned())
+        .filter(|name| !name.is_empty() && !name.eq_ignore_ascii_case("N/A"))
+        .collect();
+    (!kept.is_empty()).then_some(kept)
+}
+
+pub fn or_unknown(names: Option<&Vec<String>>) -> String {
+    names
+        .and_then(|names| cleaned(names))
+        .map_or_else(|| UNKNOWN.to_owned(), |names| names.join(", "))
+}
+
+pub fn or_null(names: Option<&Vec<String>>) -> Option<String> {
+    names
+        .and_then(|names| cleaned(names))
+        .map(|names| names.join(", "))
+}

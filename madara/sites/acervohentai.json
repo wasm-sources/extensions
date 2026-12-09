@@ -1,0 +1,31 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.acervohentai",
+    "name": "Acervo Hentai",
+    "lang": "pt",
+    "versionCode": 63,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 381670977542268077,
+      "name": "Acervo Hentai",
+      "lang": "pt-BR",
+      "baseUrl": "https://acervohentai.com",
+      "chapterMode": "mangaAjax",
+      "mangaDetailsSelectorStatus": "div.post-status .summary-heading:contains(Status) + .summary-content",
+      "mangaSubString": "manhwa",
+      "genreDirectory": "tag-manhwa",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "rateLimited",
+        "reverseChapters"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="font-awesome.min.css">
+<title>AGC Reader</title>
+<link rel="icon" href="favicon.png" />
+<link href="fonts.css" rel="stylesheet">
+<link href="stile2.css" rel="stylesheet" type="text/css">
+<script>
+function myFunction() {
+    var x = document.getElementById("myTopnav");
+    if (x.className === "topnav") {
+        x.className += " responsive";
+    } else {
+        x.className = "topnav";
+    }
+}
+</script>
+
+<script src="jquery/jquery.min.js" type="text/javascript"></script><script>
+jQuery(document).ready(function() {
+widthw = $(window).width(); //larghezza schermo
+heightw = $(window).height(); //altezza schermo
+
+// effetto diminuzione altezza del benvenuto
+var lastScrollTop = 0;
+var heightiniziale = $(".grandeimg").height();
+var docheight = $(document).height()
+var posin = 0;
+if ( widthw < heightw ) {
+heightbenv = $(".benveutiscritta").height();
+heightpul = $(".pulsantoni").height();
+heightfinalosa = (heightw - (heightbenv + heightpul + 250))/2;
+$( ".benveutiscritta" ).css("margin-top", heightfinalosa + "px" );
+}
+$(window).scroll(function(event){
+if ( widthw > heightw ) {
+   var st = $(this).scrollTop();
+   if (st > lastScrollTop){
+       	height1 = $(".grandeimg").height();
+	heightfinale = heightiniziale - st;
+  	$( ".grandeimg" ).css("height", heightfinale + "px" );
+	opacity = $(".benveutiscritta").css('opacity');
+//alert ("1 - (" + st + "-" + posin + ")/( 500-" + posin + ")");
+	opacityfinalech = 1 - ((st - posin)/(500 - posin));
+	$( ".benveutiscritta" ).css("opacity", opacityfinalech );
+	$( ".pulsantoni" ).css("opacity", opacityfinalech );
+   } else {
+	if (st < heightw ) {
+       	height1 = $(".grandeimg").height();
+	var lol = lastScrollTop - st;
+	heightfinale = height1 + lol;
+  	$( ".grandeimg" ).css("height", heightfinale + "px" );
+	opacity = $(".benveutiscritta").css('opacity');
+	opacityfinalech = 1 - ((st - posin)/(500 - posin));
+	$( ".benveutiscritta" ).css("opacity", opacityfinalech );
+	$( ".pulsantoni" ).css("opacity", opacityfinalech );
+	heightw = $(window).height();
+		if (st == 0)
+		{ $( ".grandeimg" ).css("height", heightw - 149.2 + "px" ); }
+   }}}
+
+//effetto che fa apparire sfondo 1 e 2
+   var st = $(window).scrollTop();
+if (st > 100)
+{
+$( ".riga1" ).css("background-position", "-71px top" );
+}
+
+if (st > 755)
+{
+$( ".riga2" ).css("background-position", "right bottom" );
+}
+
+if (st > 1400)
+{
+$( ".riga4" ).css("background-position", "-350px top" );
+}
+
+//effetto barre che caricano:
+if (st > 800)
+{
+$( ".containerbarraserie" ).css("width", "100%" );
+}
+
+   lastScrollTop = st;
+});
+
+});
+</script>
+</head>
+<body>
+<header>
+<div class="logo"><a href="index.php"><img src="img/logoreader.png"></a></div>
+<div class="topnav" id="myTopnav">
+  <a href="#" class="active">Home</a>
+  <a href="serie.php">Serie</a>
+  <a href="newsletter.php">Newsletter</a>
+  <a href="https://animegdrclub.forumfree.it/?t=79036614" target="_blank" >Cercasi Staff!</a>
+  <a href="https://animegdrclub.forumfree.it/" target="_blank" >Forum</a>
+  <a href="dona.php">Dona</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+</header>
+<div class="container">
+	<div class="grandeimg">
+		<div class="benveutiscritta"><span>BENVENUTI SUL READER DI <br> ANIME/GDR CLUB!</span></div>
+		<div class="pulsantoni">
+			<a class="a01" href="serie.php" >PROGETTI</a>
+			<a class="a02" href="https://discord.gg/6BRFSAJ3GC" target="_blank" >DISCORD</a>
+		</div>
+	</div>
+        <div class="riga1">
+		<div class="containerriga1">
+			<div class="titolone" ><span>L'amore per il fumetto</span></div>
+			<div class="contenutoriga1">
+<span class="titolocolonna">Cos'è il reader di AGC?</span><br>
+<span class="testocolonna">Lo staff vi da il benvenuto sul reader online di Anime/GDR Club! che nasce come forum di ritrovo per gli appassionati di opere nipponiche, e che nel tempo ha deciso di aprire un progetto di Scanlation. Il reader nasce quindi per raccogliere e catalogare le serie da noi realizzate, ma sopratutto per offrire un servizio personalizzato ed efficace, che speriamo tutti possano apprezzare! Se non ci conosci, leggi subito uno dei nuovi capitoli online, e innamorati dei mondi fantastici in cui ti possono trasportare con la fantasia!  </span>
+			</div>
+			</div>
+		</div>
+	</div>
+	<div class="riga15">
+<div class="titolone">Ultime Release</div>
+<div class="containernews">
+<a href='http://www.agcscanlation.it/reader.php?nome=mushoku&numcap=97&nomecompleto=Mushoku_Tensei_-_Isekai_Ittara_Honki_Dasu'>
+						<span class='titolo'>Mushoku Tensei - Isekai Ittara Honki Dasu</span>
+						<img src='img/mangaimg/mushoku.jpg'>
+						<span class='date'>10-07-2024</span> 
+						<span class='numcap'>Capitolo 97</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=slow&numcap=43&nomecompleto=Isekai_de_slow_life_wo_ganbou'>
+						<span class='titolo'>Isekai de slow life wo ganbou</span>
+						<img src='img/mangaimg/slow.jpg'>
+						<span class='date'>05-07-2024</span> 
+						<span class='numcap'>Capitolo 43</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=sentouin&numcap=43&nomecompleto=Sentouin,_Hakenshimasu!'>
+						<span class='titolo'>Sentouin, Hakenshimasu!</span>
+						<img src='img/mangaimg/sentouin.jpg'>
+						<span class='date'>13-06-2024</span> 
+						<span class='numcap'>Capitolo 43</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=skeleton&numcap=54&nomecompleto=Gaikotsu_Kishi-sama,_Tadaima_Isekai_e_Odekake-chuu'>
+						<span class='titolo'>Gaikotsu Kishi-sama, Tadaima Isekai e Odekake-chuu</span>
+						<img src='img/mangaimg/skeleton.jpg'>
+						<span class='date'>08-06-2024</span> 
+						<span class='numcap'>Capitolo 54</span>
+						</a><br/><a href='http://www.agcscanlation.it/reader.php?nome=slow&numcap=42&nomecompleto=Isekai_de_slow_life_wo_ganbou'>
+						<span class='titolo'>Isekai de slow life wo ganbou</span>
+						<img src='img/mangaimg/slow.jpg'>
+						<span class='date'>04-06-2024</span> 
+						<span class='numcap'>Capitolo 42</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=houseki&numcap=108&nomecompleto=Houseki_No_Kuni_-_Il_regno_delle_gemme'>
+						<span class='titolo'>Houseki No Kuni - Il regno delle gemme</span>
+						<img src='img/mangaimg/houseki.jpg'>
+						<span class='date'>02-06-2024</span> 
+						<span class='numcap'>Capitolo 108</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=houseki&numcap=107&nomecompleto=Houseki_No_Kuni_-_Il_regno_delle_gemme'>
+						<span class='titolo'>Houseki No Kuni - Il regno delle gemme</span>
+						<img src='img/mangaimg/houseki.jpg'>
+						<span class='date'>02-06-2024</span> 
+						<span class='numcap'>Capitolo 107</span>
+						</a><a href='http://www.agcscanlation.it/reader.php?nome=houseki&numcap=106&nomecompleto=Houseki_No_Kuni_-_Il_regno_delle_gemme'>
+						<span class='titolo'>Houseki No Kuni - Il regno delle gemme</span>
+						<img src='img/mangaimg/houseki.jpg'>
+						<span class='date'>02-06-2024</span> 
+						<span class='numcap'>Capitolo 106</span>
+						</a></div>
+	</div>
+        <div class="riga2">
+		<div class="containerriga2">
+			<div class="titolone" ><span>Statistiche</span></div>
+			<div class="colonna1">
+<span class="titolocolonna">Serie del Mese</span>
+<div class="containerseriemese">
+<a class='serie serie1' href='http://www.agcscanlation.it/progetto.php?nome=mushoku' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=mushoku' class='divimg'><img src='img/mangaimg/mushoku.jpg'></div><div class='contbarra'><span>#1 Mushoku Tensei - Isekai Ittara Honki Dasu</span><div class='containerbarraserie'><div class='barraserie' style='width: 100%' ></div></div></div><span class='numeroserie'>11628</span>
+</a><a class='serie serie2' href='http://www.agcscanlation.it/progetto.php?nome=houseki' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=houseki' class='divimg'><img src='img/mangaimg/houseki.jpg'></div><div class='contbarra'><span>#2 Houseki No Kuni - Il regno delle gemme</span><div class='containerbarraserie'><div class='barraserie' style='width: 93.816649466804%' ></div></div></div><span class='numeroserie'>10909</span>
+</a><a class='serie serie3' href='http://www.agcscanlation.it/progetto.php?nome=march' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=march' class='divimg'><img src='img/mangaimg/march.jpg'></div><div class='contbarra'><span>#3 Death March kara Hajimaru Isekai Kyousoukyoku</span><div class='containerbarraserie'><div class='barraserie' style='width: 92.03646370829%' ></div></div></div><span class='numeroserie'>10702</span>
+</a><a class='serie serie4' href='http://www.agcscanlation.it/progetto.php?nome=Gate' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=Gate' class='divimg'><img src='img/mangaimg/Gate.jpg'></div><div class='contbarra'><span>#4 Gate Jietai Kare no Chi nite, Kaku Tatakaeri</span><div class='containerbarraserie'><div class='barraserie' style='width: 75.558995528036%' ></div></div></div><span class='numeroserie'>8786</span>
+</a><a class='serie serie5' href='http://www.agcscanlation.it/progetto.php?nome=saga' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=saga' class='divimg'><img src='img/mangaimg/saga.jpg'></div><div class='contbarra'><span>#5 Tsuyokute New Saga</span><div class='containerbarraserie'><div class='barraserie' style='width: 74.449604403165%' ></div></div></div><span class='numeroserie'>8657</span>
+</a><a class='serie serie6' href='http://www.agcscanlation.it/progetto.php?nome=singularity' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=singularity' class='divimg'><img src='img/mangaimg/singularity.jpg'></div><div class='contbarra'><span>#6 Ptolemy&#39;s Singularity</span><div class='containerbarraserie'><div class='barraserie' style='width: 68.378052975576%' ></div></div></div><span class='numeroserie'>7951</span>
+</a><a class='serie serie7' href='http://www.agcscanlation.it/progetto.php?nome=slayer' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=slayer' class='divimg'><img src='img/mangaimg/slayer.jpg'></div><div class='contbarra'><span>#7 Goblin Slayer!</span><div class='containerbarraserie'><div class='barraserie' style='width: 67.483660130719%' ></div></div></div><span class='numeroserie'>7847</span>
+</a><a class='serie serie8' href='http://www.agcscanlation.it/progetto.php?nome=Tsuki' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=Tsuki' class='divimg'><img src='img/mangaimg/Tsuki.jpg'></div><div class='contbarra'><span>#8 Tsuki ga Michibiku Isekai Douchuu</span><div class='containerbarraserie'><div class='barraserie' style='width: 64.920880632955%' ></div></div></div><span class='numeroserie'>7549</span>
+</a><a class='serie serie9' href='http://www.agcscanlation.it/progetto.php?nome=dagashi' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=dagashi' class='divimg'><img src='img/mangaimg/dagashi.jpg'></div><div class='contbarra'><span>#9 Dagashi Kashi</span><div class='containerbarraserie'><div class='barraserie' style='width: 53.508771929825%' ></div></div></div><span class='numeroserie'>6222</span>
+</a><a class='serie serie10' href='http://www.agcscanlation.it/progetto.php?nome=skeleton' >
+<div href='http://www.agcscanlation.it/progetto.php?nome=skeleton' class='divimg'><img src='img/mangaimg/skeleton.jpg'></div><div class='contbarra'><span>#10 Gaikotsu Kishi-sama, Tadaima Isekai e Odekake-chuu</span><div class='containerbarraserie'><div class='barraserie' style='width: 52.03818369453%' ></div></div></div><span class='numeroserie'>6051</span>
+</a></div>
+			</div>
+			<div class="colonna2">
+<span class="titolocolonna">Tante serie da scoprire!</span><br>
+<span class="testocolonna">Il Forum di Anime/GDR Club! ha come obbiettivo quello di portare alla ribalta in Italia tutte quelle serie scartate o non considerate dagli editori nostrani, ma che noi invece riteniamo di valore. Sul sito potrete quindi appassionarvi a tanti manga diversi, che siano di fantascienza, fantasy, o romantici. Cerchiamo sempre di trattare più generi possibili per non scontentare mai nessuno!  </span>
+			</div>
+		</div>
+	</div>
+	<div class="riga3">
+		<div class="containerriga3">
+			<div class="titolone">TUTTI I GENERI</div>
+			<div class="containergenrei">
+<a href="http://www.agcscanlation.it/listone.php?genere=Avventura" class="Avventura">Avventura</a> <a href="http://www.agcscanlation.it/listone.php?genere=Azione" class="Azione">Azione</a> <a href="http://www.agcscanlation.it/listone.php?genere=Comico" class="Comico">Comico</a> <a href="http://www.agcscanlation.it/listone.php?genere=Commedia" class="Commedia">Commedia</a> <a href="http://www.agcscanlation.it/listone.php?genere=Drammatico" class="Drammatico">Drammatico</a> <a href="http://www.agcscanlation.it/listone.php?genere=Ecchi" class="Ecchi">Ecchi</a> <a href="http://www.agcscanlation.it/listone.php?genere=Fantascienza" class="Fantascienza">Fantascienza</a> <a href="http://www.agcscanlation.it/listone.php?genere=Fantasy" class="Fantasy">Fantasy</a> <a href="http://www.agcscanlation.it/listone.php?genere=Guerra" class="Guerra">Guerra</a> <a href="http://www.agcscanlation.it/listone.php?genere=Harem" class="Harem">Harem</a> <a href="http://www.agcscanlation.it/listone.php?genere=Horror" class="Horror">Horror</a> <a href="http://www.agcscanlation.it/listone.php?genere=Isekai" class="Isekai">Isekai</a> <a href="http://www.agcscanlation.it/listone.php?genere=Mecha" class="Mecha">Mecha</a> <a href="http://www.agcscanlation.it/listone.php?genere=Mistero" class="Mistero">Mistero</a> <a href="http://www.agcscanlation.it/listone.php?genere=Musica" class="Musica">Musica</a> <a href="http://www.agcscanlation.it/listone.php?genere=Psicologico" class="Psicologico">Psicologico</a> <a href="http://www.agcscanlation.it/listone.php?genere=Scolastico" class="Scolastico">Scolastico</a> <a href="http://www.agcscanlation.it/listone.php?genere=Sentimentale" class="Sentimentale">Sentimentale</a> <a href="http://www.agcscanlation.it/listone.php?genere=Slice of Life" class="Slice">Slice of Life</a> <a href="http://www.agcscanlation.it/listone.php?genere=Sovrannaturale" class="Sovrannaturale">Sovrannaturale</a> <a href="http://www.agcscanlation.it/listone.php?genere=Sperimentale" class="Sperimentale">Sperimentale</a> <a href="http://www.agcscanlation.it/listone.php?genere=Storico" class="Storico">Storico</a> <a href="http://www.agcscanlation.it/listone.php?genere=Thriller" class="Thriller">Thriller</a> 
+			</div>
+		</div>
+	</div>
+	<div class="riga4">
+		<div class="containerriga4">
+			<div class="titolone" ><span>One-Shot & Dōjinshi</span></div>
+			<div class="colonna1">
+				<span class="titolocolonna">Dōjinshi Week e tanto altro!</span><br>
+				<span class="testocolonna">Anime/GDR Club ha deciso di dare spazio a questa forma di arte che molti altri forum Italiani non trattano, scartano a priori perché poco interessante (per l'utenza media), e perché c'è chi lo ritiene del lavoro sprecato. Noi staffer, invece, ci siam messi di buona lena per trovarvi le migliori Doujinshi, e farvele leggere tradotte in italiano. Alcune di queste riguarderanno manga che abbiamo sul nostro sito, altre no, ma speriamo comunque che vi piacerà leggerle, e che creerà in voi una curiosità anche verso questo tipo di materiale.  </span>
+			</div>
+			<div class="colonna2">
+				<span class="titolocolonna">Leggi una Dōjinshi!</span><br>
+<a href="http://www.agcscanlation.it/progetto.php?nome=bossdj">
+						<img src="img/mangaimg/bossdj.jpg">
+						<span class="titolo">Boss Battle</span>
+						<span class="trama">Un&#39;epica battaglia contro il boss del dungeon... Con qualche problemino di stomaco...</span>
+						</a>
+			</div>
+		</div>
+	</div>
+        <div class="riga5">
+		<div class="containerriga5">
+			<div><span>Supportaci</span></div>
+			<div class="containerbotton">
+<a class="af01" href="https://animegdrclubrebirth.forumfree.it/" target="_blank" >FORUM</a>
+<a class="af03" href="https://t.me/animegdrclub" target="_blank" >TELEGRAM</a><br/>
+<a class="af01" href="https://animegdrclub.forumfree.it/?t=69935785" target="_blank" >CERCASI STAFF</a>
+<a class="af01" href="dona.php">DONAZIONI</a>
+<a class="af03" href="https://discord.gg/6BRFSAJ3GC" target="_blank" >DISCORD</a>
+			</div>
+		</div>
+	</div>
+</div>
+<footer>
+Leggi il nostro <a href="disclaimer.php">Disclaimer</a>
+</footer>
+</body>
+</html>

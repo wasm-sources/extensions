@@ -1,0 +1,569 @@
+                <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>日常漫画-我爱漫画</title>
+
+    <link rel="stylesheet" type="text/css" href="/static/css/reset.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/mstyle.css">
+    
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/index.js"></script>
+<script>
+var _czc = _czc || [];
+(function () {
+	var um = document.createElement("script");
+	um.src = "https://v1.cnzz.com/z.js?id=1281365233&async=1";
+	var s = document.getElementsByTagName("script")[0];
+	s.parentNode.insertBefore(um, s);
+})();
+</script>
+
+
+</head>
+
+<body class="bg-gray" style="padding-top: 0px; zoom: 1;">
+
+<div class="normal-top">
+    <a href="/tag">
+        <img class="normal-top-back" src="/static/images/normal-top-back.png" alt="后退">
+    </a>
+    <span class="normal-top-title">日常</span>
+    <div class="normal-top-right"> <a href="/search/">
+        <img class="normal-top-right-search" src="/static/images/top-right-search.png"></a>
+        <a href="/ucenter/">
+            <img class="normal-top-right-avatar" src="/static/images/mmrtx.gif">
+        </a>
+    </div>
+</div>
+<div class="manga-list-bar" id="end">
+    <a class="manga-list-bar-item active" onclick="active(this)" data-val="-1" last-val="-1">全部</a>
+    <a class="manga-list-bar-item " onclick="active(this)" data-val="-1" last-val="1">最新</a>
+    <a class="manga-list-bar-item " onclick="active(this)" data-val="0" last-val="-1">连载中</a>
+    <a class="manga-list-bar-item " onclick="active(this)" data-val="1" last-val="-1">已完结</a>
+    <a class="manga-list-bar-right " id="manga-list-bar-right">地区</a>
+    <div class="manga-list-bar-right-down" id="manga-list-bar-right-down" style="display:none;">
+        <a class="manga-list-bar-right-down-item active" onclick="active(this)" data-val="-1">全部</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="1">国产漫画</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="2">日本漫画</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="3">韩国漫画</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="5">欧美漫画</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="7">其他漫画</a>
+                <a class="manga-list-bar-right-down-item " onclick="active(this)" data-val="8">日韩小说</a>
+            </div>
+</div>
+
+<script>
+    function active(item) {
+        $(item).siblings().removeClass('active');
+        $(item).addClass('active');
+        var end = $('#end a.active').attr('data-val');
+        var area = $('#manga-list-bar-right-down a.active').attr('data-val');
+        var last = $('#end a.active').attr('last-val');
+        location.href = '/booklist?tag=日常'+'&area='+area+'&end='+end+'&last='+last;
+    }
+</script>
+<div class="manga-list" style="border:none;background-color:#f8f8f8;padding-top: 87px;">
+    <ul class="manga-list-2">
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11747">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11747/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11747">我要终结这场附身</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11747">已更新 13话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11746">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11746/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11746">反派公爵家的萌芽宝宝</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11746">已更新 30话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11744">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11744/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11744">丈夫明明是圣骑士</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11744">已更新 21话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11743">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11743/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11743">制造丑闻的那个人回来了</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11743">已更新 36话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11742">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11742/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11742">和皇帝秘密恋爱中，但我却不知道！</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11742">已更新 24话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11741">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11741/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11741">被遗忘的原野</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11741">已更新 25话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11740">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11740/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11740">只需要公爵的孩子</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11740">已更新 20话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11739">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11739/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11739">隐藏力量，享受安宁的女仆生活</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11739">已更新 39话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11736">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11736/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11736">穿越成恶女的最爱</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11736">已更新 48话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11734">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11734/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11734">萌宝驯养恶棍</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11734">已更新 49话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11733">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11733/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11733">和男主们被困在了孤岛上</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11733">已更新 40话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11730">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11730/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11730">破碎玻璃鞋的碎片</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11730">已更新 35话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11728">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11728/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11728">拯救恶女姐姐的勇敢小狗</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11728">已更新 41话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11726">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11726/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11726">和恶棍舅舅一起生活</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11726">已更新 40话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11725">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11725/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11725">男主执着于我的健康</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11725">已更新 26话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11724">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11724/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11724">找寻新丈夫</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11724">已更新 45话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11723">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11723/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11723">货车骑士泰格白</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11723">已更新 39话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11721">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11721/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11721">不道德绯闻</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11721">已更新 82话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11720">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11720/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11720">独占小公主宠爱之后，所有人都开始对我着迷</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11720">已更新 58话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11719">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11719/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11719">基层公务员想晋升</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11719">已更新 52话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11718">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11718/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11718">为了小反派的幸福结局</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11718">已更新 41话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11717">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11717/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11717">我欣赏了一出好戏</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11717">已更新 61话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11715">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11715/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11715">请跪下，大公大人！</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11715">已更新 58话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11713">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11713/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11713">小鸡班猎人正在尽孝！</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11713">已更新 88话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11712">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11712/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11712">最强者哥哥失忆了</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11712">已更新 35话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11711">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11711/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11711">黑豹家族的雪豹宝宝</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11711">已更新 49话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11710">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11710/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11710">有了不在领养计划里的家人</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11710">已更新 50话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11709">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11709/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11709">奇怪但有效的恶女生活</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11709">已更新 40话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11706">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11706/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11706">爸爸隐藏了力量</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11706">已更新 96话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11705">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11705/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11705">变成了拯救反派的松鼠</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11705">已更新 75话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11704">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11704/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11704">致背德的其他人</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11704">已更新 72话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11702">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11702/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11702">恶棍家族的新成员</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11702">已更新 64话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11701">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11701/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11701">违背伦理的公爵家需要家庭教育</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11701">已更新 76话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11700">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11700/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11700">碰巧的救了你但我不负责</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11700">已更新 75话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11698">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11698/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11698">我养大了一个恶棍</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11698">已更新 45话</a>
+            </p>
+        </li>
+                <li>
+            <div class="manga-list-2-cover">
+                <a href="/book/mh11697">
+                                        <img class="manga-list-2-cover-img lazy" data-original="https://tu.petatt.cn/book/11697/cover.jpg/0" src="/static/images/zwfm.jpg">
+                                    </a>
+            </div>
+            <p class="manga-list-2-title">
+                <a href="/book/mh11697">居然用执念报答养育之恩</a>
+            </p>
+            <p class="manga-list-2-tip">
+                <a href="/book/mh11697">已更新 40话</a>
+            </p>
+        </li>
+            </ul>
+    <div class="pagination"> <a class='paginate-disabled-btn' href='#'> < </a>  <a class='paginate-btn' href='/booklist?tag=%E6%97%A5%E5%B8%B8&area=-1&end=-1&page=2' title='下一页'> > </a>  </div></div>
+<script>
+    $(function () {
+        $("#manga-list-bar-right").click(function () {
+            if ($("#manga-list-bar-right-down").is(":hidden")) {
+                $("#manga-list-bar-right-down").show();
+            }
+            else {
+                $("#manga-list-bar-right-down").hide();
+            }
+        });
+    });
+</script>
+
+
+<script src="/static/js/jquery.lazyload.min.js"></script>
+<script>
+    $("img.lazy")
+        .lazyload({
+            event: "lazyload",
+            effect: "fadeIn",
+            effectspeed: 2000
+        })
+        .trigger("lazyload");
+</script>
+
+</body>
+
+</html>

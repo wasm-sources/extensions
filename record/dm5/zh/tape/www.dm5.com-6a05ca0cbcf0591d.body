@@ -1,0 +1,761 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+       <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>love漫画_漫画搜索_动漫屋</title>
+    <meta content="动漫屋是漫画搜索、在线漫画为一体的平台，同时提供多得多在线阅读、我们将会为您提供最新最全的love漫画。" name="Description" />
+    <meta content="love,love漫画,在线漫画" name="keywords" />
+    <meta content="动漫屋:好漫画,为看漫画的人而生、dm5.com" name="Author" />
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/style.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/userinfo-vendor.css">
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/dm5_style.css" />
+    <link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/account.css" />
+    <link rel="shortcut icon" href="https://css122us.cdndm5.com/v202609180933/dm5/images/dm5.ico" />
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/vendor.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/search.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/login.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/scripts.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/jquery.cookie.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/comics-dm5v3.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/comm.js"></script>
+    <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/newyb.js"></script>
+    <script type="text/javascript" src="https://css122us.cdndm5.com/v202609180933/dm5/js/ad-common.min.js"></script>
+    <script type="text/javascript">
+        var isVip = false;        var isSupportPhoneRegister = false;    </script>
+</head>
+<body class="white">
+    <!-- 页面头部 -->
+    <header  class="header container-fluid ">
+        <div class="container">
+            <!-- 左侧logo -->
+            <a href="/">
+                <img class="header-logo" src="https://css122us.cdndm5.com/v202609180933/dm5/images/header-logo.png" />
+            </a>
+            <!-- 左侧菜单标题 -->
+            <ul class="header-title">
+                <li><a href="/" >首页</a></li>
+                <li><a href="/manhua-new/" >更新</a></li>
+                <li><a href="/manhua-rank/" >排行</a></li>
+                <li><a href="/manhua-jp/"  >日漫</a></li>
+                <li><a href="/manhua-list/" ><i class="icon icon-cat" style="font-size:19px;vertical-align: sub;"></i></a></li>
+            </ul>
+            <!-- 搜索栏 -->
+            <div class="header-search">
+                <!--<input id="txtKeywords" type="text" placeholder="山海逆战" data-default="山海逆战" data-isnew="1">
+                <div class="header-search-list" style="display: none">
+                </div>
+                <a id="btnSearch" href="javascript:newsearch(1);">搜索</a>-->
+            </div>
+            <!-- 右侧菜单选项 -->
+            <ul class="header-bar" style="margin-left: 50px;">
+                <li class="vip">
+                    <a href="/vipindex/" >
+                        <div class="header-vip"></div>
+                        <p>VIP</p>
+                    </a>
+                </li>
+                <li class="hover">
+                    <a href="/comichistory/" data-isload="0" onmouseover="getreadhistorys(this)"target="_blank">
+                        <i class="icon icon-clock"></i>
+                        <p>历史</p>
+                    </a>
+                    <div class="hover-list">
+                        <div class="block">
+                            <p class="title">我看过的<a href="javascript:removereads(0);">清除记录</a></p>
+                            <p class="login-title">登录后可同步云端阅读历史<a href="/login/" class="red">点击登录</a></p>
+                            <ul>
+                            </ul>
+                            <a href="/comichistory/" class="bottom">全部历史(0)</a>
+                        </div>
+                        <div class="block">
+                            <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/readhistory-empty.png" />
+                        </div>
+                    </div>
+                </li>
+                <li class="hover">
+                    <a href="/bookmarker/" data-isload="0" target="_blank">
+                        <i class="icon icon-fav"></i>
+                        <p>收藏</p>
+                        <span class="red-sign"></span>
+                    </a>
+                </li>
+                <li class="download">
+                    <a href="/download/">
+                        <i class="icon icon-down"></i>
+                        <p>下载APP</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" onclick="$('#lb-win').show().trigger('show:change');$('body').css('overflow', 'hidden');">
+                        <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/top-lb.png" style="width: 18px;" />
+                        <p>礼包</p>
+                    </a>
+                </li>
+            </ul>
+            <!-- 登录头像 -->
+            <div class="header_login hover">
+                <a href="javascript:void(0);" class="js_header_login_btn">
+                <img data-isload="0" class="header-avatar" src="https://css122us.cdndm5.com/dm5/images/mrtx.gif" ></a>
+            </div>
+        </div>
+    </header>
+    <div style="position: fixed;height: 100%;width: 100%;left: 0;top: 0;background-color: rgba(0,0,0,0.5);z-index:9999999999;display: none;" id="lb-win">
+        <div class="lb-win-con" style="position:absolute;width: 100%;height: 100%;top: 0;left: 0;">
+            <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/dm5_gift.png" style="position: absolute;width: 100%;bottom: 0;left: 0;" onerror="$('#lb-win').hide();$('body').css('overflow', 'auto');" />
+            <a href="javascript:void(0);" onclick="$('#lb-win').hide();$('body').css('overflow', 'auto');"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/top-lb-cross-pc.png" style="position: absolute;width: 3%;bottom: 0;right: 8.4%;margin-bottom: 36.2%;" /></a>
+        </div>
+    </div>
+    <script type="text/javascript">
+        function resizeLbWin(w, h){            if(window.innerHeight/window.innerWidth<h/w){                $('.lb-win-con').css('width', w*window.innerHeight/h + 'px');                $('.lb-win-con').css('left', (window.innerWidth-w*window.innerHeight/h)/2 + 'px');            }            else{                $('.lb-win-con').css('width', '100%');                $('.lb-win-con').css('left', '0px');            }        }        resizeLbWin(1440, 600);        $(window).resize(function(){            resizeLbWin(1440, 600);        });    </script>
+    <div class="new-search-banner">
+        <div class="container">
+            <div class="new-search-input-form">
+                <input id="txtKeywords" type="search" placeholder="山海逆战" data-default="山海逆战" value="love" autocomplete="off" />
+                <a id="btnSearch" class="new-search-input-form-btn-1" href="/search?title=love&language=1" target="_self" title="搜索">搜索</a>
+                <a id="btnSoman" class="new-search-input-form-btn-2" href="https://www.hisoman.com/search.html?keyword=love" target="soman"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/soman.png" class="new-search-btn-logo" title="全网搜" />全网搜</a>
+                <div class="new-search-list" style="display:none;">
+                </div>
+            </div>
+            <p class="new-search-font">搜漫引擎提供全网搜索服务</p>
+        </div>
+    </div>
+<link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/share.css">
+<section class="container-fluid bg-gray" style="overflow: visible;">
+    <div class="container" style="overflow: visible;">
+        <section class="box container pb20 overflow-Show">
+            <header class="box-header">
+                <h1>
+                    <span class='small'>
+                        “<span class='color-main'>
+love                        </span>”相近搜索结果（440）                    </span>
+                </h1>
+            </header>
+            <div class="box-body">
+                <section class="mt70">
+                    <div class="banner_detail_form">
+                        <div class="cover">
+                            <img src="https://mhfm2us.cdndm5.com/56/55921/20191216153916_180x240_27.jpg">
+                        </div>
+                        <div class="info">
+                            <p class="title">
+                                <a href="/manhua-love-love-love/" title="LOVE+LOVE+LOVE＝？" style="color: #252525;">LOVE+LOVE+LOVE＝？</a>
+                                <span class="right">
+                                    <span class="score">6.1分</span>
+                                    <span class="star active"></span>
+                                    <span class="star active"></span>
+                                    <span class="star active"></span>
+                                    <span class="star"></span>
+                                    <span class="star"></span>
+                                </span>
+                            </p>
+                            <p class="subtitle">
+                                作者：<a href="/search?title=%e9%a6%99%e5%9d%82%e3%81%82%e3%81%8d%e3%81%bb&language=1&f=2" target="_blank">香坂あきほ</a>&nbsp;&nbsp;                            </p>
+                            <p class="tip">
+                                <span class="block">状态<span>已完结</span></span>
+                            </p>
+                            <p class="content">
+                                欢迎观看LOVE+LOVE+LOVE＝？漫画                            </p>
+                            <div class="bottom" style="position:relative;">
+                                <a href="javascript:void(0);" onclick="SetBookmarker(0, 55921, 0, 0)" class="btn-1 btn_collection" id="btn_collection55921" mid="55921" ><i class="icon icon-fav2"></i>收藏</a>
+                                <a href="/m945768/" title="后篇" onclick="GetFirstChapterUrl(55921,this)" class="btn-2">开始阅读</a>
+                                <a href="#" class="btn-3">
+                                    手机上查看                                    <span class="code">
+                                        <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/manhua_pc_code_1.png">
+                                        <p>扫码在手机上阅读</p>
+                                    </span>
+                                </a>
+                                <a id="share" href="javascript:void(0);" class="btn-4" onclick="$('#shareForm').toggle();">分享</a>
+                                <span id="shareForm" class="shareDetail">
+                                    <a href="http://service.weibo.com/share/share.php?url=http%3a%2f%2fwww.dm5.com%2fmanhua-love-love-love%2f&title=LOVE%2bLOVE%2bLOVE%ef%bc%9d%ef%bc%9f|%e6%ac%a2%e8%bf%8e%e8%a7%82%e7%9c%8bLOVE%2bLOVE%2bLOVE%ef%bc%9d%ef%bc%9f...&pic=https://css122us.cdndm5.com/dm5/img/nopic.jpg" target="_blank"><img src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/detail_share_1.png" alt="微博"></a>
+                                    <a href="javascript:$('.weixin_div').show();$('.mask').show();"><img src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/detail_share_2.png" alt="微信"></a>
+                                    <a href="http://connect.qq.com/widget/shareqq/index.html?url=http%3a%2f%2fwww.dm5.com%2fmanhua-love-love-love%2f&title=LOVE%2bLOVE%2bLOVE%ef%bc%9d%ef%bc%9f&summary=%e6%ac%a2%e8%bf%8e%e8%a7%82%e7%9c%8bLOVE%2bLOVE%2bLOVE%ef%bc%9d%ef%bc%9f...&pics=https://css122us.cdndm5.com/dm5/img/nopic.jpg" target="_blank"><img src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/detail_share_3.png" alt="QQ"></a>
+                                    <a href="http://www.douban.com/recommend/?url=http%3a%2f%2fwww.dm5.com%2fmanhua-love-love-love%2f&title=LOVE%2bLOVE%2bLOVE%ef%bc%9d%ef%bc%9f" target="_blank"><img src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/detail_share_4.png" alt="豆瓣"></a>
+                                    <span></span>
+                                    <em></em>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <footer></footer>
+        </section>
+    </div>
+</section>
+<section class="box container  pb40 overflow-Show ">
+    <div class="box-body">
+        <ul class="mh-list col7">
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm4us.cdndm5.com/77/76629/20220326104357_180x240_25.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-love-love1/" title="LOVE LOVE LOVE">LOVE LOVE LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-2"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1252133/" title="LOVE LOVE LOVE 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="76629" uk="manhua-love-love-love1" tc="https://mhfm2us.cdndm5.com/77/76629/20220326104428_480x369_58.jpg" ts="2"                         tt="LOVE LOVE LOVE" lu="m1252133" te="LOVE LOVE LOVE 第1话" tus="完结"                          tn="第1话 " au="SEA STAR-SEA+STAR," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm9us.cdndm5.com/51/50271/20190520112320_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-love/" title="Love Love">Love Love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m823269/" title="Love Love 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="50271" uk="manhua-love-love" tc="https://mhfm9us.cdndm5.com/51/50271/20190520112356_480x369_44.jpg" ts="3"                         tt="[二宮悅巳×菅野彰]Love Love（單行本）" lu="m823269" te="Love Love 第1话" tus="完结"                          tn="第1话 " au="二宫悦巳-%e4%ba%8c%e5%ae%ab%e6%82%a6%e5%b7%b3,菅野彰-%e8%8f%85%e9%87%8e%e5%bd%b0," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm3us.cdndm5.com/51/50844/20190608222619_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-love-red/" title="love love red">love love red</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m832698/" title="love love red 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="50844" uk="manhua-love-love-red" tc="https://mhfm7us.cdndm5.com/51/50844/20190608222649_480x369_78.jpg" ts="3"                         tt="小小面包房的小小店主~面对店里来了的瘟神~到底会发生出什..." lu="m832698" te="love love red 第1话" tus="完结"                          tn="第1话 " au="杉原チャコ-%e6%9d%89%e5%8e%9f%e3%83%81%e3%83%a3%e3%82%b3," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm5us.cdndm5.com/35/34407/20170818163943_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-is-love/" title="Love is Love">Love is Love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>最新</span><a href="/m437162/" title="Love is Love 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="34407" uk="manhua-love-is-love" tc="https://mhfm2us.cdndm5.com/35/34407/20161229111556_480x369_244.png" ts="3"                         tt="欢迎观看Love is Love漫画：该本由DC和IDW联合出版，作者来..." lu="m437162" te="Love is Love 第1话" tus="最新"                          tn="第1话 " au="DC-DC,IDW-IDW," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm4us.cdndm5.com/48/47813/20190203142425_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love--love/" title="LOVE ❤ LOVE">LOVE ❤ LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m771524/" title="LOVE ❤ LOVE 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="47813" uk="manhua-love--love" tc="https://mhfm6us.cdndm5.com/48/47813/20190203142444_480x369_58.jpg" ts="3"                         tt="欢迎观看LOVE ? LOVE" lu="m771524" te="LOVE ❤ LOVE 第1话" tus="完结"                          tn="第1话 " au="佚名-%e4%bd%9a%e5%90%8d," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm5us.cdndm5.com/42/41641/20180416230300_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love/" title="love">love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m601896/" title="狐狸" target="_blank">狐狸 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="41641" uk="manhua-love" tc="https://mhfm9us.cdndm5.com/42/41641/20181206114115_480x369_69.jpg" ts="3"                         tt="love漫画 ，Magnetic Press出品的love系列漫画" lu="m601896" te="狐狸" tus="完结"                          tn="狐狸 " au="magnetic Press -magnetic+Press+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm7us.cdndm5.com/47/46962/20190921113657_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-legal-love/" title="LEGAL LOVE">LEGAL LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>最新</span><a href="/m1002233/" title="LEGAL LOVE 第16话" target="_blank">第16话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="46962" uk="manhua-legal-love" tc="https://mhfm5us.cdndm5.com/47/46962/20190921113720_480x369_65.jpg" ts="3"                         tt="被起诉婚外情的OL*恋爱否定主义的律师，他们能擦出爱情的火..." lu="m1002233" te="LEGAL LOVE 第16话" tus="最新"                          tn="第16话 " au="安竹子(安タケコ) -%e5%ae%89%e7%ab%b9%e5%ad%90(%e5%ae%89%e3%82%bf%e3%82%b1%e3%82%b3)+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm3us.cdndm5.com/57/56555/20200112132659_180x240_13.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-boys-love/" title="BOYS LOVE">BOYS LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m958864/" title="BOYS LOVE 第1卷" target="_blank">第1卷 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="56555" uk="manhua-boys-love" tc="https://mhfm5us.cdndm5.com/57/56555/20200112132733_480x369_47.jpg" ts="3"                         tt="电影BOYS LOVE漫画化！" lu="m958864" te="BOYS LOVE 第1卷" tus="完结"                          tn="第1卷 " au="橘皆无-%e6%a9%98%e7%9a%86%e6%97%a0," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm9us.cdndm5.com/36/35343/20170227104046_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-dester/" title="LOVE DESTER">LOVE DESTER</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>最新</span><a href="/m556261/" title="LOVE DESTER 第10话" target="_blank">第10话 与你之间的距离</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="35343" uk="manhua-love-dester" tc="https://mhfm2us.cdndm5.com/36/35343/20170227104145_480x369_68.jpg" ts="3"                         tt="LOVE DESTER" lu="m556261" te="LOVE DESTER 第10话" tus="最新"                          tn="第10话 与你之间的距离" au="榊健滋-%e6%a6%8a%e5%81%a5%e6%bb%8b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm1us.cdndm5.com/55/54723/20191111170517_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-girls/" title="Love Girls">Love Girls</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m931072/" title="Love Girls 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="54723" uk="manhua-love-girls" tc="https://mhfm3us.cdndm5.com/55/54723/20191111170619_480x369_73.jpg" ts="3"                         tt="如果有什么可以被给予的东西的话
+也别无所求，只是可以一..." lu="m931072" te="Love Girls 第1话" tus="完结"                          tn="第1话 " au="ヘラダミツル(ヤゴの穴) -%e3%83%98%e3%83%a9%e3%83%80%e3%83%9f%e3%83%84%e3%83%ab(%e3%83%a4%e3%82%b4%e3%81%ae%e7%a9%b4)+," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm4us.cdndm5.com/67/66807/20210218202406_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-second-love/" title="Second Love">Second Love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1111251/" title="Second Love 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="66807" uk="manhua-second-love" tc="https://mhfm8us.cdndm5.com/67/66807/20210218202429_480x369_44.jpg" ts="3"                         tt="欢迎观看Second Love漫画" lu="m1111251" te="Second Love 第1话" tus="完结"                          tn="第1话 " au="ブンセー-%e3%83%96%e3%83%b3%e3%82%bb%e3%83%bc," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm6us.cdndm5.com/70/69417/20210604170003_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-advent/" title="LOVE ADVENT">LOVE ADVENT</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1147833/" title="LOVE ADVENT 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="69417" uk="manhua-love-advent" tc="https://mhfm9us.cdndm5.com/70/69417/20210604170021_480x369_88.jpg" ts="3"                         tt="欢迎观看空想舟(くらげもどき)的漫画LOVE ADVENT" lu="m1147833" te="LOVE ADVENT 第1话" tus="完结"                          tn="第1话 " au="空想舟(くらげもどき)-%e7%a9%ba%e6%83%b3%e8%88%9f(%e3%81%8f%e3%82%89%e3%81%92%e3%82%82%e3%81%a9%e3%81%8d)," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm1us.cdndm5.com/19/18121/20190723154126_180x240_19.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-mode/" title="Love Mode">Love Mode</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m198815/" title="Love Mode 第12卷" target="_blank">第12卷 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="18121" uk="manhua-love-mode" tc="https://mhfm8us.cdndm5.com/19/18121/20190723154145_480x369_55.jpg" ts="3"                         tt="和泉被误认成高级约会俱乐部『B&B』的应召男，糊里糊涂陪一..." lu="m198815" te="Love Mode 第12卷" tus="完结"                          tn="第12卷 " au="志水雪-%e5%bf%97%e6%b0%b4%e9%9b%aa," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm2us.cdndm5.com/73/72369/20211001142035_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-guilty-love1/" title="GUILTY LOVE">GUILTY LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-2"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1191684/" title="GUILTY LOVE 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="72369" uk="manhua-guilty-love1" tc="https://mhfm8us.cdndm5.com/73/72369/20211001142058_480x369_66.jpg" ts="2"                         tt="欢迎观看GUILTY LOVE" lu="m1191684" te="GUILTY LOVE 第1话" tus="完结"                          tn="第1话 " au="空想舟-%e7%a9%ba%e6%83%b3%e8%88%9f," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm2us.cdndm5.com/43/42398/20180530145330_180x240_14.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-sick/" title="Love Sick">Love Sick</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m617035/" title="Love Sick 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="42398" uk="manhua-love-sick" tc="https://mhfm4us.cdndm5.com/43/42398/20180530145416_480x369_57.jpg" ts="3"                         tt="[反逆的鲁鲁修][朱雀×鲁鲁]所以说这篇只是【哔——】和【哔..." lu="m617035" te="Love Sick 第1话" tus="完结"                          tn="第1话 " au="ashes to ashes-ashes+to+ashes," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm5us.cdndm5.com/62/61318/20200714155157_180x240_28.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-love-lover-librarian/" title="LOVE LOVE LOVER Librarian!">LOVE LOVE LOVER Librarian!</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1032033/" title="LOVE LOVE LOVER Librarian! 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="61318" uk="manhua-love-love-lover-librarian" tc="https://mhfm6us.cdndm5.com/62/61318/20200714155436_480x369_82.jpg" ts="3"                         tt="欢迎观看LOVE LOVE LOVER Librarian!漫画" lu="m1032033" te="LOVE LOVE LOVER Librarian! 第1话" tus="完结"                          tn="第1话 " au="悠久机関车-%e6%82%a0%e4%b9%85%e6%9c%ba%e9%96%a2%e8%bd%a6," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm9us.cdndm5.com/71/70924/20210807090504_180x240_16.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-first-love/" title="FIRST LOVE">FIRST LOVE</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-2"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m1170423/" title="FIRST LOVE 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="70924" uk="manhua-first-love" tc="https://mhfm9us.cdndm5.com/71/70924/20210807090550_480x369_40.jpg" ts="2"                         tt="欢迎观看FIRST LOVE" lu="m1170423" te="FIRST LOVE 第1话" tus="完结"                          tn="第1话 " au="たまつー-%e3%81%9f%e3%81%be%e3%81%a4%e3%83%bc," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm7us.cdndm5.com/11/10773/20190721213730_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-true-love/" title="True Love">True Love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-4"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m191776/" title="True Love 外传：5" target="_blank">外传：5 番外4</a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="10773" uk="manhua-true-love" tc="https://mhfm8us.cdndm5.com/11/10773/20170808105557_480x369_85.jpg" ts="4"                         tt="新年礼物，杉山美和子超大型新连载……「True Love」。感情..." lu="m191776" te="True Love 外传：5" tus="完结"                          tn="外传：5 番外4" au="杉山美和子-%e6%9d%89%e5%b1%b1%e7%be%8e%e5%92%8c%e5%ad%90," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm1us.cdndm5.com/22/21841/20160216091724_180x240_18.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-phantom/" title="LOVE PHANTOM">LOVE PHANTOM</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m239391/" title="LOVE PHANTOM 第1话" target="_blank">第1话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="21841" uk="manhua-love-phantom" tc="https://mhfm2us.cdndm5.com/22/21841/20160216091905_480x369_62.jpg" ts="3"                         tt="LOVE PHANTOM漫画 ，舰娘们各种大破的故事！" lu="m239391" te="LOVE PHANTOM 第1话" tus="完结"                          tn="第1话 " au="あいぷろ屋-%e3%81%82%e3%81%84%e3%81%b7%e3%82%8d%e5%b1%8b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm1us.cdndm5.com/7/6281/20190621155203_180x240_20.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-bonze-love/" title="Bonze-Love">Bonze-Love</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>最新</span><a href="/m72598/" title="Bonze-Love 第6话" target="_blank">第6话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="6281" uk="manhua-bonze-love" tc="https://mhfm9us.cdndm5.com/7/6281/20190621155233_480x369_73.jpg" ts="3"                         tt="看缩写虽然是bl，但是秉承松本友一贯轻松搞怪的风格，随着..." lu="m72598" te="Bonze-Love 第6话" tus="最新"                          tn="第6话 " au="松本友-%e6%9d%be%e6%9c%ac%e5%8f%8b," lt="">
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="mh-item mh-card-wrap">
+                    <p class="mh-cover "                       style="background-image: url(https://mhfm3us.cdndm5.com/28/27869/20200530171437_180x240_23.jpg)">
+                    </p>
+                    <div class="mh-item-detali">
+                        <h2 class="title">
+                            <a href="/manhua-love-rush/" title="LOVE RUSH">LOVE RUSH</a>
+                        </h2>
+                        <p class="zl">
+                            <span>评分:</span><span class="mh-star-line star-3"></span>
+                        </p>
+                        <p class="chapter" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            <span>完结</span><a href="/m436045/" title="LOVE RUSH 第13话" target="_blank">第13话 </a>
+                        </p>
+                    </div>
+                    <div class="manga-info" style="display:none" id="27869" uk="manhua-love-rush" tc="https://mhfm5us.cdndm5.com/28/27869/20160715104715_480x369_67.jpg" ts="3"                         tt="LOVE RUSH漫画 ，拥有奇怪体质的我能吸引一大堆七里八怪的..." lu="m436045" te="LOVE RUSH 第13话" tus="完结"                          tn="第13话 " au="山本亮平-%e5%b1%b1%e6%9c%ac%e4%ba%ae%e5%b9%b3," lt="">
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <footer>
+        <div class="page-pagination pull-right mt20">
+            <ul>
+                <li><a href="/search?title=love&language=1&page=1" class="active">1</a></li>
+                <li><a href="/search?title=love&language=1&page=2" >2</a></li>
+                <li><a href="/search?title=love&language=1&page=3" >3</a></li>
+                <li><a href="/search?title=love&language=1&page=4" >4</a></li>
+                <li><a href="/search?title=love&language=1&page=5" >5</a></li>
+                <li><a href="/search?title=love&language=1&page=6" >6</a></li>
+                <li><a href="/search?title=love&language=1&page=7" >7</a></li>
+                <li><a href="/search?title=love&language=1&page=8" >8</a></li>
+                <li><a href="/search?title=love&language=1&page=9" >9</a></li>
+                <li><a href="/search?title=love&language=1&page=10" >10</a></li>
+                <li><a href="/search?title=love&language=1&page=2"> > </a></li>
+            </ul>
+        </div>
+    </footer>
+</section>
+<!--微信分享-->
+<div class="mask"></div>
+<div class="weixin_div">
+    <img class="weixin_bak" src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/weixin.png">
+    <img class="weixin_code" src="/qrc.ashx?codetext=http%3a%2f%2fwww.dm5.com%2fmanhua-love-love-love%2f" width="155" height="151">
+    <a href="javascript:$('.weixin_div').hide();$('.mask').hide();"><img class="weixin_cross" src="http://css122us.cdndm5.com/v202609180933/dm5/images/new/weixin_cross.png"></a>
+</div>
+<ul class="index-right-float bottom">
+    <!--<li><a href="javascript:void(0);" class="index-side-code"><img class="index-float-code" src="https://css122us.cdndm5.com/v202609180933/dm5/images/manhua_pc_code_1.png"></a></li>-->
+    <li><a href="javascript:void(0);" class="index-side-code" onclick="$('.index-float-code').removeClass('show');"><div class="index-float-code show" style="width: 130px;height: auto;"><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/manhua_dm5_code_2.png" style="width: 100%;"><p style="font-size: 12px;margin-top: 5px;color: #989898;">扫码下载APP</p><p style="color: #F73B3B;font-size: 12px;margin-top: 3px;">领取7天VIP(限时)</p></div></a></li>
+    <li><a href="https://i.manben.com" target="_blank">上传<br>漫画</a></li>
+    <li><a href="javascript:slide();" class="index-right-float-top"></a></li>
+</ul>
+<section class="modal-wrap" style="display: none;background-color:rgba(0,0,0,.75)">
+    <div class="modal">
+        <div class="modal-body login-modal" style="width:460px;padding:20px 30px;">
+            <span class="close"><i class="icon icon-close"></i></span>
+            <h1>登录</h1>
+            <div class="account-login-form">
+                <div class="form-wrap">
+                    <p class="tip color-main"></p>
+                    <p><input name="txt_name" type="text" autocomplete="off" value="" placeholder="您的手机号／邮箱／用户名" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p style="margin-bottom:15px;"><input name="txt_password" type="password" autocomplete="off" value="" placeholder="密码" onblur="$(this).css({outlineWidth: 5, outlineColor: '#93b5ec'});"></p>
+                    <p class="verify">
+                        <div style="width:400px;padding:0;overflow:hidden;margin-bottom:10px;font-size:14px;display:block;">
+                            <div style="color:#555;height:16px;line-height:16px;margin:0 1px 8px;position:relative">
+                                <label style="font-size:14px;opacity:1;position:absolute;transform:translate(0px, 0px);transition:all 0.25s ease-out 0s;vertical-align:baseline">请点击下方图片，旋转至正确方向</label>
+                                <a class="rotate-refresh" style="background-position: 0% -76px;cursor:pointer;position:absolute;right:0;top:0;color:#1a66b3;text-decoration:none">换一组</a>
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: 0px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -76px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -152px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                            <div class="rotate-background" style="cursor:pointer;float:left; background-position: -228px 0px;background-repeat:no-repeat;margin:0 1px 0;height:76px;width:76px;display:block;">
+                                <input type="hidden" value="0" />
+                            </div>
+                        </div>
+                        <input type="hidden" name="txt_code"  />
+                    </p>
+                    <p style="font-size:12px;color:#2e2d2d;margin-top:15px;">登录即代表您同意<a href="/serviceprotocol/" target="_blank" style="color:#2c58ff;">用户协议</a>和<a href="/yhxz-ysxy/" target="_blank" style="color:#2c58ff;">隐私政策</a></p>
+                    <p>
+                        <button id="btnLogin" class="button">立即登录</button>
+                    </p>
+                    <p class="options">
+                        <label><input name="remember" type="checkbox" value="1">自动登录</label>
+                        <span class="find-pwd"><a href="/back/">忘记密码？</a></span>
+                        <span class="tabs-link pull-right"><a class="" href="/register/" target="_blank">去注册</a></span>
+                    </p>
+                </div>
+                <dl class="three" style="display:none">
+                    <dt>其他账号登录</dt>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-facebook.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-vk.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-ok.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-instagram.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-twitter.png" alt=""></span></dd>
+                    <dd><span><img src="https://css122us.cdndm5.com/v202609180933/dm5/images/account-icon-rss.png" alt=""></span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer container-fluid">
+    <section class="container">
+        <div class="footer-left">
+            <p class="footer-logo">
+                <a href="/">
+                    <img src="https://css122us.cdndm5.com/v202609180933/dm5/images/logo-big.png" alt="">
+                </a>
+            </p>
+            <p class="link">
+                <span><a href="/about/" target="_blank">关于我们</a></span>
+                <span><a href="/help/" target="_blank">建议与投诉</a></span>
+                <span><a href="/mianze/" target="_blank">版权声明</a></span>
+            </p>
+            <p>
+Copyright (C) 2005-2022 www.dm5.com 动漫屋  All rights reserved            </p>
+            <p>
+            </p>
+        </div>
+        <div class="footer-rigth">
+            <ul class="qrcode-list">
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/dm5/images/down-qrcode-2.png" alt="">
+                    <span>手机APP</span>
+                </li>
+                <li>
+                    <img width="100" height="100" src="https://css122us.cdndm5.com/v202609180933/dm5/images/weibo.png" alt="">
+                    <span>新浪微博</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+</footer>
+<div class="alertTop_1" style="display: none;"><p id="alertTop_1"></p></div>
+<div style="display:none">
+    <script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = "//hm.baidu.com/hm.js?fa0ea664baca46780244c3019bbfa951";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+</script>
+<script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src =('https:' == document.location.protocol ? 'https://' : 'http://') + "w.cnzz.com/c.php?id=30089965";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();//1277928702
+    </script><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MP98J9MJ9J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MP98J9MJ9J');
+</script><script type="text/javascript">
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://')+"w.cnzz.com/c.php?id=30090267";
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();//1277928762
+    </script><script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "//hm.baidu.com/hm.js?6580fa76366dd7bfcf663327c0bcfbe2";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script><script type="text/javascript">
+var doubtfuluid=0;
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src ='https://css122us.cdndm5.com/v202609180933/dm5/js/u-fp.min.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script></div>
+<script src="https://css122us.cdndm5.com/v202609180933/dm5/js/mangatip.min.js"></script>
+<script type="text/javascript">
+    var isPhone = false;</script>
+<link rel="stylesheet" href="https://css122us.cdndm5.com/v202609180933/dm5/css/qr-dialog.css">
+ <script src="https://css122us.cdndm5.com/v202609180933/dm5/js/qr-dialog.min.js"></script>
+</body>
+</html>
+<script src="https://css122us.cdndm5.com/v202609180933/dm5/js/comm.js"></script>
+<script type="text/javascript">
+    $(function () {        $("body").click(function (event) {            if (event.target.id != "shareForm" && event.target.id != "share") {                $("#shareForm").hide();            }        });    });</script>

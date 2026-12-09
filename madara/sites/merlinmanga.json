@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.tr.merlinmanga",
+    "name": "Merlin Manga",
+    "lang": "tr",
+    "versionCode": 62,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 896733953724376427,
+      "name": "Merlin Manga",
+      "lang": "tr",
+      "baseUrl": "https://merlinmanga.com",
+      "genreDirectory": "genre",
+      "archiveUrlSelector": ".mm-card__title a",
+      "mangaDetailsSelectorAuthor": "div.author-content > a:not([href$='/merlinmanga/'])",
+      "mangaDetailsSelectorArtist": "div.artist-content > a:not([href$='/merlinmanga/'])",
+      "chapterMode": "mangaAjax",
+      "quirks": [
+        "originalThumbnails",
+        "isoChapterDates",
+        "noticeForLoginRequired",
+        "excludeSeriesTypeGenre",
+        "normalizeChapterDeeplink"
+      ]
+    }
+  ]
+}

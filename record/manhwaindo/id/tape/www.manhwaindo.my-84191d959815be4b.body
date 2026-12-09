@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script id="agc-anti-mirror">
+(function (cfg) {
+    function isAllowed(h) {
+        h = String(h || '').toLowerCase().replace(/\.$/, '');
+        return cfg.hosts.indexOf(h) !== -1 || cfg.wild.some(function (suffix) {
+            return h.slice(-suffix.length) === suffix;
+        });
+    }
+
+    var host = location.hostname.toLowerCase().replace(/\.$/, '');
+    var allowed = isAllowed(host);
+
+    // URL navigasi asli dari performance entry (proxy kadang mengubah location lewat history API), cadangan location.
+    var url = location;
+    try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav && nav.name) { url = new URL(nav.name); }
+    } catch (e) {}
+
+    var path = url.pathname;
+    var proxied = false;
+    [cfg.home, cfg.home.indexOf('www.') === 0 ? cfg.home.slice(4) : 'www.' + cfg.home].forEach(function (h) {
+        ['/_cdn/' + h, '/' + h].forEach(function (p) {
+            if (path.toLowerCase().indexOf(p) === 0 && (path.length === p.length || path.charAt(p.length) === '/')) {
+                path = path.slice(p.length) || '/';
+                proxied = true;
+            }
+        });
+    });
+
+    // Dipasang dalam iframe oleh domain yang tidak diizinkan? (induk lintas origin tidak bisa dibaca → pakai ancestorOrigins)
+    var framer = '';
+    if (window.top !== window.self) {
+        try {
+            framer = window.top.location.hostname;
+        } catch (e) {
+            try { framer = new URL(location.ancestorOrigins[0]).hostname; } catch (e2) { framer = '?'; }
+        }
+    }
+    var framed = framer !== '' && framer !== location.hostname && !isAllowed(framer);
+
+    if (allowed && !proxied && !framed) { return; }
+
+    var target = cfg.origin + path + url.search + url.hash;
+    var report = !allowed ? host : (framed && framer !== '?' ? framer : '');
+    try {
+        if (report && navigator.sendBeacon) {
+            var data = new FormData();
+            data.append('host', report);
+            navigator.sendBeacon(cfg.report, data);
+        }
+    } catch (e) {}
+
+    if (framed) {
+        try { window.top.location.replace(target); return; } catch (e) {}
+        document.documentElement.style.display = 'none';
+        return;
+    }
+    location.replace(target);
+})({"home":"www.manhwaindo.my","origin":"https://www.manhwaindo.my","hosts":["www.manhwaindo.my","manhwaindo.my"],"wild":[".translate.goog"],"report":"https://www.manhwaindo.my/wp-admin/admin-ajax.php?action=agc_am_report"});
+</script>
+    <title>Eleceed Chapter Terbaru — Baca Online di ManhwaIndo</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="description" content="Baca Eleceed bahasa Indonesia lengkap. Update chapter terbaru komik Action gratis di ManhwaIndo. Baca sekarang, gratis.">
+<meta name="agc-trace" content="7257dd7ff3db">
+<script id="agc-slow-connection-boot">
+window.agcSlowConnection = window.agcSlowConnection || function () {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+
+    if (! c) {
+        return false;
+    }
+
+    if (c.saveData) {
+        return true;
+    }
+
+    return c.effectiveType === 'slow-2g' || c.effectiveType === '2g' || c.effectiveType === '3g';
+};
+</script>
+    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//i.88cdn.cloud' />
+<link rel='dns-prefetch' href='//v7.kiryuu.to' />
+<link rel='dns-prefetch' href='//cvr.voratoon.id' />
+<link rel='dns-prefetch' href='//klik.top' />
+<link rel='dns-prefetch' href='//aksesin.top' />
+<link rel='dns-prefetch' href='//gacor.zone' />
+<link rel='dns-prefetch' href='//mamba.top-vip.online' />
+<link rel='dns-prefetch' href='//kps.link-mantap.ink' />
+<link rel='dns-prefetch' href='//wongso.top-vip.online' />
+<link rel='dns-prefetch' href='//cek.to' />
+<link rel='preconnect' href="https://imgx-id.gmbr.pro" />
+<link rel='preconnect' href='https://imgx-id.gmbr.pro' />
+<link rel='preconnect' href='https://upload.gmbr.pro' />
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Feed" href="https://www.manhwaindo.my/feed/" />
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Comments Feed" href="https://www.manhwaindo.my/comments/feed/" />
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ManhwaIndo">
+<meta property="og:title" content="Eleceed — Baca Online di ManhwaIndo">
+<meta property="og:description" content="Baca Eleceed bahasa Indonesia lengkap. Update chapter terbaru komik Action gratis di ManhwaIndo. Baca sekarang, gratis.">
+<meta property="og:url" content="https://www.manhwaindo.my/series/eleceed/">
+<meta property="article:published_time" content="2026-09-26T08:05:50+07:00">
+<meta property="article:modified_time" content="2026-12-01T23:50:04+07:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eleceed — Baca Online di ManhwaIndo">
+<meta name="twitter:description" content="Baca Eleceed bahasa Indonesia lengkap. Update chapter terbaru komik Action gratis di ManhwaIndo. Baca sekarang, gratis.">
+<link rel="preload" as="image" href="https://imgx-id.gmbr.pro/uploads/manga-images/e/eleceed/thumbnail.jpg" fetchpriority="high">
+<!-- agc-link: https://www.manhwaindo.my/series/eleceed/ -->
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Eleceed Comments Feed" href="https://www.manhwaindo.my/series/eleceed/feed/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BookSeries","@id":"https://www.manhwaindo.my/series/eleceed/#series","name":"Eleceed","url":"https://www.manhwaindo.my/series/eleceed/","description":"Baca Eleceed bahasa Indonesia lengkap. Update chapter terbaru komik Action gratis di ManhwaIndo. Baca sekarang, gratis.","inLanguage":"id-ID","alternateName":"بذور الكهرباء, تجاوز الكهرباء, 일렉시드, 觉醒吧，铲屎官！","author":{"@type":"Person","name":"Son Jeho"},"artist":{"@type":"Person","name":"JHS Studio Zhena"},"image":"http://imgx-id.gmbr.pro/uploads/manga-images/e/eleceed/thumbnail.jpg","genre":["Action","Adventure","Comedy","Fantasy","Shounen","Supernatural"],"aggregateRating":{"@type":"AggregateRating","ratingValue":5,"ratingCount":6,"bestRating":5,"worstRating":1}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.manhwaindo.my/"},{"@type":"ListItem","position":2,"name":"Eleceed"}]}]}</script>
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.manhwaindo.my/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.manhwaindo.my/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F&#038;format=xml" />
+    <script id="agc-image-fallback">
+    (function () {
+        document.addEventListener('error', function (event) {
+            var img = event.target;
+            if (!img || img.tagName !== 'IMG' || img.dataset.agcFallback) return;
+            // 1.28.0: Mode Hemat sedang mencoba proxy berikutnya / gambar asli untuk gambar ini (hemat.js). Dulu kotak
+            // "gagal dimuat" langsung menggantikan <img>, jadi janji "otomatis kembali ke gambar asli" tidak jalan.
+            if (img.dataset.agcHemat === '1' && img.dataset.agcProxy !== 'original') return;
+            img.dataset.agcFallback = '1';
+
+            var original = img.currentSrc || img.src;
+            var fallback = document.createElement('div');
+            fallback.className = 'agc-img-fallback' + (img.className ? ' ' + img.className : '');
+            fallback.setAttribute('role', 'img');
+            fallback.setAttribute('aria-label', 'Gambar gagal dimuat');
+            fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><line x1="13.5" x2="6" y1="13.5" y2="21"/><line x1="18" x2="21" y1="12" y2="15"/><path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/></svg><span>Gambar gagal dimuat. Klik untuk coba lagi.</span>';
+
+            fallback.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                img.dataset.agcFallback = '';
+                img.src = original + (original.indexOf('?') === -1 ? '?' : '&') + 'agc_retry=' + Date.now();
+                if (fallback.parentNode) {
+                    fallback.parentNode.replaceChild(img, fallback);
+                }
+            });
+
+            if (img.parentNode) {
+                img.parentNode.replaceChild(fallback, img);
+            }
+        }, true);
+    })();
+    </script>
+    <style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style type="text/css">@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+<link rel='stylesheet' id='agc-child-ui-base-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui-base.css?ver=1.28.0' media='all' />
+<link rel='stylesheet' id='agc-child-ui-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui.css?ver=1.28.0' media='all' />
+<link rel='stylesheet' id='agc-child-ui-reader-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui-reader.css?ver=1.28.0' media='all' />
+<script id="agc-chapter-list-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/chapter-list.js?ver=1.28.0"></script>
+<link rel="https://api.w.org/" href="https://www.manhwaindo.my/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.manhwaindo.my/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel="canonical" href="https://www.manhwaindo.my/series/eleceed/" />
+<link rel='shortlink' href='https://www.manhwaindo.my/?p=13' />
+
+<!-- FIFU:meta:begin:image -->
+<meta property="og:image" content="https://assets.shngm.id/thumbnail/image/08d8cb84-973a-4995-8b3e-bdfd9e305174.jpg" />
+<!-- FIFU:meta:end:image --><!-- FIFU:meta:begin:twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Eleceed" />
+<meta name="twitter:description" content="" />
+<meta name="twitter:image" content="https://assets.shngm.id/thumbnail/image/08d8cb84-973a-4995-8b3e-bdfd9e305174.jpg" />
+<!-- FIFU:meta:end:twitter --><style id="bacamanga-vip-badge">.bm-vip-name,.bm-vip-name a{color:#f59e0b!important;font-weight:700}.bm-vip-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1.5;vertical-align:middle;background:linear-gradient(90deg,#f59e0b,#f97316);color:#1c1003}</style>
+<link rel="icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-270x270.png" />
+	<meta name="d2984f7e3822dfdfd7af82ed0f5a10281850c3b6" content="d2984f7e3822dfdfd7af82ed0f5a10281850c3b6" />	<link rel="preload" as="image" href="https://assets.shngm.id/thumbnail/cover/banner_1789126343198_nchftb.png"><link rel="preload" as="image" href="https://assets.shngm.id/thumbnail/cover/banner_1786604991316_vkzesp.webp"></head>
+
+
+<body class="wp-singular manga-template-default single single-manga postid-13 wp-embed-responsive wp-theme-manhwaindo-v11 wp-child-theme-manhwaindo-child bm-has-bottomnav">
+    <a class="agc-skip" href="#agc-content">Langsung ke konten</a>
+    <div class="bm-app">
+	<header class="bm-header" x-data="{ showUserMenu: false }">
+	<div class="bm-header__bar" x-data="mangaSearchComponent()" @click.outside="query = ''; showRecent = false" @keydown.escape="showSearch = false">
+		<button type="button" class="bm-icon-btn bm-only-mobile" data-agc-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+		<a class="bm-logo" href="https://www.manhwaindo.my/" rel="home">
+							<span>ManhwaIndo</span>
+					</a>
+					<nav class="bm-nav" aria-label="Menu utama">
+				<ul id="menu-menu-atas" class="bm-nav__list"><li id="menu-item-3083" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-3083"><a href="https://www.manhwaindo.my">Home</a></li>
+<li id="menu-item-13451" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13451"><a href="https://www.manhwaindo.my/explore/">Explore</a></li>
+<li id="menu-item-13452" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13452"><a href="https://www.manhwaindo.my/history/">History</a></li>
+<li id="menu-item-13453" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13453"><a href="https://www.manhwaindo.my/bookmark/">Bookmark</a></li>
+<li id="menu-item-13454" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13454"><a href="https://www.manhwaindo.my/a-z/">A-Z</a></li>
+<li id="menu-item-86870" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86870"><a href="https://www.manhwaindo.my/request/">Request</a></li>
+</ul>			</nav>
+				<div class="bm-header__tools">
+			<a href="https://www.manhwaindo.my/?agc_random=1" class="bm-icon-btn bm-hide-mobile-alt" title="Series acak" aria-label="Buka series acak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></a>
+			<button type="button" class="bm-icon-btn bm-only-mobile" @click="toggleSearch()" :aria-expanded="showSearch ? 'true' : 'false'" aria-controls="bm-search" aria-label="Cari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+			<div id="bm-search" class="bm-search" :class="showSearch ? 'is-open' : ''">
+				<form role="search" method="get" class="bm-search__form" action="https://www.manhwaindo.my/" @submit="remember(query)">
+					<label class="bm-sr" for="bm-search-input">Cari judul series</label>
+					<span class="bm-search__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+					<input id="bm-search-input" type="search" name="s" class="bm-search__input" placeholder="Cari judul series..." value=""
+						x-model="query" x-ref="searchInput" @focus="showRecent = true" autocomplete="off"
+						@keydown.arrow-down.prevent="moveActive(1)" @keydown.arrow-up.prevent="moveActive(-1)" @keydown.enter="openActive($event)">
+				</form>
+				<div class="bm-search__results" x-show="results.length || query.length > 0 || (showRecent && recent.length > 0)" x-cloak aria-live="polite">
+					<template x-if="showRecent && query.length === 0 && recent.length > 0">
+						<div>
+							<p class="bm-search__msg">Pencarian terakhir</p>
+							<template x-for="term in recent" :key="term">
+								<button type="button" class="bm-search__recent" @click="query = term; showRecent = false"><span x-text="term"></span></button>
+							</template>
+						</div>
+					</template>
+					<template x-if="query.length > 0 && query.length < 2"><p class="bm-search__msg">Ketik minimal 2 karakter untuk mencari.</p></template>
+					<template x-if="loading">
+						<div class="bm-search__msg" style="display:grid;gap:8px"><div class="bm-skel" style="height:44px"></div><div class="bm-skel" style="height:44px"></div><div class="bm-skel" style="height:44px"></div></div>
+					</template>
+					<template x-if="!loading && error && query.length > 1">
+						<div class="bm-search__msg" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Gagal memuat. Coba lagi.</span><button type="button" class="bm-btn bm-btn--secondary bm-btn--sm" @click="fetchResults()">Coba Lagi</button></div>
+					</template>
+					<template x-if="!loading && !error && results.length === 0 && query.length > 1">
+						<div class="bm-search__msg bm-search__empty">
+							<p>Tidak ada hasil untuk <b x-text="query"></b>.</p>
+							<div class="bm-search__empty-actions">
+																	<a class="bm-btn bm-btn--primary bm-btn--sm" :href="'https://www.manhwaindo.my/?s=' + encodeURIComponent(query) + '#agc-request'" @click="remember(query)">Request Series</a>
+																									<a class="bm-btn bm-btn--secondary bm-btn--sm" href="https://manhwaland.io/" target="_blank" rel="nofollow noopener">Cek di ManhwaLand</a>
+															</div>
+						</div>
+					</template>
+					<div role="listbox" aria-label="Hasil pencarian" x-show="results.length">
+						<template x-for="(item, index) in results" :key="item.url">
+							<a :href="item.url" role="option" class="bm-search__item" :class="index === activeIndex ? 'is-active' : ''" :aria-selected="index === activeIndex ? 'true' : 'false'" @click="remember(query); $event.stopPropagation()">
+								<img :src="item.thumbnail || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2736%27 height=%2754%27/%3E'" alt="" width="36" height="54" loading="lazy">
+								<span style="flex:1;min-width:0;font-size:14px;font-weight:600" x-text="item.title"></span>
+								<span class="bm-badge bm-badge--sm" x-show="item.chapter" x-text="'Ch. ' + item.chapter"></span>
+							</a>
+						</template>
+					</div>
+				</div>
+			</div>
+							<a href="https://www.manhwaindo.my/login/" class="bm-login">Login</a>
+					</div>
+	</div>
+	<nav id="site-navigation" class="bm-menu-panel" aria-label="Menu utama HP">
+					<ul id="menu-menu-atas-1" class="menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-3083"><a href="https://www.manhwaindo.my">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13451"><a href="https://www.manhwaindo.my/explore/">Explore</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13452"><a href="https://www.manhwaindo.my/history/">History</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13453"><a href="https://www.manhwaindo.my/bookmark/">Bookmark</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13454"><a href="https://www.manhwaindo.my/a-z/">A-Z</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86870"><a href="https://www.manhwaindo.my/request/">Request</a></li>
+</ul>			</nav>
+</header>
+<span id="agc-content" tabindex="-1"></span>
+
+<script>
+function mangaSearchComponent() {
+    return {
+        query: '',
+        results: [],
+        loading: false,
+        error: false,
+        activeIndex: -1,
+        recent: [],
+        showRecent: false,
+        showSearch: false,
+        timeout: null,
+		showResults: false,
+
+        loadRecent() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('agc_recent_search') || '[]');
+                this.recent = Array.isArray(saved) ? saved : [];
+            } catch (e) {
+                this.recent = [];
+            }
+        },
+
+        remember(term) {
+            term = (term || '').trim();
+
+            if (term.length < 2) {
+                return;
+            }
+
+            this.recent = [term].concat(this.recent.filter(item => item !== term)).slice(0, 5);
+
+            try {
+                localStorage.setItem('agc_recent_search', JSON.stringify(this.recent));
+            } catch (e) {
+                // abaikan bila localStorage tidak tersedia
+            }
+        },
+
+        toggleSearch() {
+            this.showSearch = !this.showSearch;
+
+            if (this.showSearch) {
+                this.$nextTick(() => {
+                    if (this.$refs.searchInput) {
+                        this.$refs.searchInput.focus();
+                    }
+                });
+            }
+        },
+
+        moveActive(delta) {
+            if (!this.results.length) {
+                return;
+            }
+
+            this.activeIndex = (this.activeIndex + delta + this.results.length) % this.results.length;
+        },
+
+        openActive(event) {
+            const item = this.results[this.activeIndex];
+
+            if (item && item.url) {
+                if (event) {
+                    event.preventDefault();
+                }
+
+                window.location.href = item.url;
+                return true;
+            }
+
+            // Tanpa pilihan aktif: biarkan Enter melakukan submit form pencarian.
+            return false;
+        },
+
+        async fetchResults() {
+            if (this.query.length < 2) {
+                this.results = [];
+                this.error = false;
+                this.loading = false; // F15: spinner tidak macet saat input dipendekkan.
+                this.activeIndex = -1;
+                return;
+            }
+
+            const query = this.query;
+            this.loading = true;
+            this.error = false;
+
+            try {
+                const response = await fetch(`https://www.manhwaindo.my/wp-admin/admin-ajax.php?action=manga_search&q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = Array.isArray(data) ? data : [];
+            } catch (e) {
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = [];
+                this.error = true;
+            } finally {
+                if (query === this.query) {
+                    this.loading = false;
+                    this.activeIndex = -1;
+                }
+            }
+        },
+
+        init() {
+            this.loadRecent();
+
+            this.$watch('query', value => {
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => {
+                    this.fetchResults();
+                }, 300);
+            });
+        }
+    }
+}
+</script>
+	<main id="main" class="bm-container bm-series">
+								<!-- Satu continueReading untuk tombol "Lanjut Chapter" dan kartu "Chapter terakhir kamu baca". -->
+			<div class="bm-series__body" x-data="continueReading(13)">
+
+			<section class="bm-series__hero" x-data="bookmarkComponent(13)">
+				<div class="bm-series__top">
+					<div class="bm-series__cover">
+						<img src="http://imgx-id.gmbr.pro/uploads/manga-images/e/eleceed/thumbnail.jpg" alt="Eleceed"
+							width="200" height="300" loading="eager" decoding="async" fetchpriority="high">
+					</div>
+					<div class="bm-series__info">
+						<div class="bm-series__badges">
+							<span class="bm-badge bm-badge--manhwa">Manhwa</span>															<span class="bm-badge bm-badge--status is-ongoing">Ongoing</span>
+													</div>
+						<h1 class="bm-series__title">Eleceed</h1>
+													<p class="bm-series__alt">بذور الكهرباء, تجاوز الكهرباء, 일렉시드, 觉醒吧，铲屎官！</p>
+												<dl class="bm-series__stats">
+															<div><dt>skor</dt><dd>8</dd></div>
+														<div><dt>dilihat</dt><dd>109.366</dd></div>
+							<div><dt>disimpan</dt><dd x-text="new Intl.NumberFormat('id-ID').format(count)">0</dd></div>
+						</dl>
+					</div>
+				</div>
+
+				<div class="bm-series__actions">
+											<a x-show="!last" href="https://www.manhwaindo.my/eleceed-chapter-1/" class="bm-btn bm-btn--primary bm-btn--lg bm-series__read">
+							Mulai Baca
+						</a>
+						<template x-if="last">
+							<a :href="'https://www.manhwaindo.my/?p=' + last.id" class="bm-btn bm-btn--primary bm-btn--lg bm-series__read" x-text="continueLabel"></a>
+						</template>
+										<button type="button" class="bm-btn bm-btn--secondary bm-btn--lg bm-series__save"
+						:class="isBookmarked ? 'is-on' : ''"
+						:aria-pressed="isBookmarked ? 'true' : 'false'"
+						:disabled="pending"
+						@click="toggleBookmark()">
+						<span class="agc-spinner" x-show="pending" x-cloak></span>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+						<span x-text="isBookmarked ? 'Tersimpan' : 'Simpan'">Simpan</span>
+					</button>
+				</div>
+
+														<div class="bm-rating"
+						x-data="ratingWidget(13, 5, 6, 0)">
+						<p class="bm-rating__text">
+							<span>Rating pengguna:</span>
+							<b x-text="count > 0 ? avg.toFixed(1) + ' / 5 (' + count + ' suara)' : 'Belum ada rating'">5.0 / 5 (6 suara)</b>
+															<a href="https://www.manhwaindo.my/login/" class="bm-rating__login">Masuk untuk memberi rating</a>
+													</p>
+						<div class="bm-rating__stars" role="group" aria-label="Beri rating">
+							<template x-for="star in [1, 2, 3, 4, 5]" :key="star">
+								<button type="button" class="bm-rating__star" :disabled="pending"
+									:class="star <= (user || Math.round(avg)) ? (user ? 'is-on is-mine' : 'is-on') : ''"
+									:aria-pressed="star <= user ? 'true' : 'false'"
+									@click="submit(star)" :aria-label="'Beri ' + star + ' bintang'">
+									<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+								</button>
+							</template>
+						</div>
+					</div>
+							</section>
+
+						
+			<section class="bm-synopsis" x-data="{ open: false }">
+				<h2 class="bm-series__h2">Sinopsis</h2>
+				<div class="bm-synopsis__body page-content" :class="open ? 'is-open' : ''" data-long="1">
+					<p>Manhwa Eleceed yang dibuat oleh komikus bernama Son Jae-Ho ini bercerita tentang Kaiden: Pengguna kemampuan misterius yang bersembunyi di dalam tubuh kucing jalanan. Dia kemudian dijemput oleh Jiwoo setelah terluka setelah bertengkar dengan pengguna kemampuan lain. Dia memiliki kepribadian yang keras kepala dan suka memerintah. Jiwoo: seorang siswa SMA yang energik dan banyak bicara yang menyukai kucing. Dia sangat baik dan sepertinya memiliki kemampuan khusus.</p>
+				</div>
+									<button type="button" class="bm-synopsis__more" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" x-text="open ? 'Sembunyikan' : 'Selengkapnya'">Selengkapnya</button>
+							</section>
+
+						<dl class="bm-meta">
+									<div><dt>Penulis</dt><dd>Son Jeho</dd></div>
+									<div><dt>Artist</dt><dd>JHS Studio Zhena</dd></div>
+									<div><dt>Tahun Rilis</dt><dd>2018</dd></div>
+									<div><dt>Chapter Terbaru</dt><dd><a href="https://www.manhwaindo.my/eleceed-chapter-429/">Chapter 429</a></dd></div>
+									<div><dt>Ditambahkan</dt><dd>September 26, 2026</dd></div>
+									<div><dt>Terakhir Update</dt><dd>December 1, 2026</dd></div>
+							</dl>
+
+							<div class="bm-chips" aria-label="Genre">
+																								<a href="https://www.manhwaindo.my/genres/action/" class="bm-chip">Action</a>
+																														<a href="https://www.manhwaindo.my/genres/adventure/" class="bm-chip">Adventure</a>
+																														<a href="https://www.manhwaindo.my/genres/comedy/" class="bm-chip">Comedy</a>
+																														<a href="https://www.manhwaindo.my/genres/fantasy/" class="bm-chip">Fantasy</a>
+																														<a href="https://www.manhwaindo.my/genres/shounen/" class="bm-chip">Shounen</a>
+																														<a href="https://www.manhwaindo.my/genres/supernatural/" class="bm-chip">Supernatural</a>
+															</div>
+			
+			<div class="bm-share">
+    <span class="bm-share__label">Bagikan</span>
+            <a class="bm-share__btn is-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F" target="_blank" rel="noopener" aria-label="Bagikan ke Facebook" title="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>
+        </a>
+            <a class="bm-share__btn is-twitter" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F&#038;text=Eleceed" target="_blank" rel="noopener" aria-label="Bagikan ke Twitter" title="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+        </a>
+            <a class="bm-share__btn is-whatsapp" href="https://api.whatsapp.com/send?text=Eleceed%20https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp" title="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        </a>
+            <a class="bm-share__btn is-pinterest" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F&#038;media=http%3A%2F%2Fimgx-id.gmbr.pro%2Fuploads%2Fmanga-images%2Fe%2Feleceed%2Fthumbnail.jpg&#038;description=Eleceed" target="_blank" rel="noopener" aria-label="Bagikan ke Pinterest" title="Pinterest">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M204 6.5C101.4 6.5 0 74.9 0 185.6 0 256 39.6 296 63.6 296c9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8C384 71.3 298.2 6.5 204 6.5z"/></svg>
+        </a>
+            <a class="bm-share__btn is-telegram" href="https://t.me/share/url?url=https%3A%2F%2Fwww.manhwaindo.my%2Fseries%2Feleceed%2F&#038;text=Eleceed" target="_blank" rel="noopener" aria-label="Bagikan ke Telegram" title="Telegram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z"/></svg>
+        </a>
+        </div>
+
+			<div class="bm-slot" data-slot="klan_series_top_chapters" style="--bm-slot-h:250px;--bm-slot-h-lg:250px"><span class="bm-slot__label">Iklan · <a class="bm-slot__vip" href="https://www.manhwaindo.my/vip/">Hilangkan iklan</a></span><div class="klan">    <script async data-cfasync="false" data-clbaid="" src="//earmuffpostnasalrisotto.com/bn.js"></script>
+    <div data-cl-spot="2150247"></div>
+</div></div>
+			<a class="bm-resume" x-show="last" x-cloak :href="'https://www.manhwaindo.my/?p=' + (last ? last.id : '')">
+				<span class="bm-resume__text"><span class="bm-resume__label">Chapter terakhir kamu baca:</span> <b x-text="lastChapterLabel || 'Lanjut baca'"></b> <span class="bm-muted" x-show="lastReadTime" x-text="'· ' + lastReadTime"></span></span>
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18l6-6-6-6"/></svg>			</a>
+
+			<script>
+window.agcChapterListConfig = {
+  seriesId: 13,
+  total: 424,
+  current: 0,
+  version: "c1-dde07b2e31399e60ea8f7e45214f7f2fc14e6415dfc5e3bf69699b56d14a5461",
+  endpoint: "https:\/\/www.manhwaindo.my\/wp-json\/agc\/v1\/chapters"};
+window.agcInitialChapters = [{"id":546180,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-429\/","chapter":"429","time":"5 days lalu","date":1796143804},{"id":544001,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-428\/","chapter":"428","time":"2 weeks lalu","date":1795543203},{"id":541088,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-427\/","chapter":"427","time":"3 weeks lalu","date":1794933301},{"id":533170,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-426\/","chapter":"426","time":"4 weeks lalu","date":1794359401},{"id":521778,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-425\/","chapter":"425","time":"1 month lalu","date":1793724601},{"id":505708,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-424\/","chapter":"424","time":"1 month lalu","date":1793142902},{"id":489027,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-423\/","chapter":"423","time":"2 months lalu","date":1792511702},{"id":467282,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-422\/","chapter":"422","time":"2 months lalu","date":1791908404},{"id":112849,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-421\/","chapter":"421","time":"2 months lalu","date":1791304503},{"id":51155,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-420\/","chapter":"420","time":"2 months lalu","date":1790704374},{"id":436,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-419\/","chapter":"419","time":"2 months lalu","date":1791271441},{"id":435,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-418\/","chapter":"418","time":"2 months lalu","date":1790388003},{"id":434,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-417\/","chapter":"417","time":"2 months lalu","date":1790388003},{"id":401,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-416\/","chapter":"416","time":"2 months lalu","date":1790387709},{"id":400,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-415\/","chapter":"415","time":"2 months lalu","date":1790387709},{"id":399,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-414\/","chapter":"414","time":"2 months lalu","date":1790387709},{"id":398,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-413\/","chapter":"413","time":"2 months lalu","date":1790387709},{"id":397,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-412\/","chapter":"412","time":"2 months lalu","date":1790387709},{"id":396,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-411\/","chapter":"411","time":"2 months lalu","date":1790387709},{"id":433,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-410\/","chapter":"410","time":"2 months lalu","date":1790388003},{"id":395,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-409\/","chapter":"409","time":"2 months lalu","date":1790387709},{"id":432,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-405\/","chapter":"405","time":"2 months lalu","date":1790388003},{"id":387,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-400\/","chapter":"400","time":"2 months lalu","date":1790387708},{"id":431,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-399\/","chapter":"399","time":"2 months lalu","date":1790388003},{"id":386,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-398\/","chapter":"398","time":"2 months lalu","date":1790387708},{"id":430,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-397\/","chapter":"397","time":"2 months lalu","date":1790388003},{"id":385,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-396\/","chapter":"396","time":"2 months lalu","date":1790387708},{"id":429,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-395\/","chapter":"395","time":"2 months lalu","date":1790388003},{"id":384,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-394\/","chapter":"394","time":"2 months lalu","date":1790387708},{"id":383,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-393\/","chapter":"393","time":"2 months lalu","date":1790387708},{"id":382,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-392\/","chapter":"392","time":"2 months lalu","date":1790387708},{"id":381,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-391\/","chapter":"391","time":"2 months lalu","date":1790387708},{"id":380,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-390\/","chapter":"390","time":"2 months lalu","date":1790387708},{"id":379,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-389\/","chapter":"389","time":"2 months lalu","date":1790387708},{"id":378,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-388\/","chapter":"388","time":"2 months lalu","date":1790387708},{"id":377,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-387\/","chapter":"387","time":"2 months lalu","date":1790387708},{"id":428,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-386\/","chapter":"386","time":"2 months lalu","date":1790388003},{"id":427,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-385\/","chapter":"385","time":"2 months lalu","date":1790388003},{"id":376,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-384\/","chapter":"384","time":"2 months lalu","date":1790387708},{"id":426,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-383\/","chapter":"383","time":"2 months lalu","date":1790388003},{"id":375,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-382\/","chapter":"382","time":"2 months lalu","date":1790387708},{"id":425,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-381\/","chapter":"381","time":"2 months lalu","date":1790388003},{"id":374,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-380\/","chapter":"380","time":"2 months lalu","date":1790387708},{"id":373,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-379\/","chapter":"379","time":"2 months lalu","date":1790387708},{"id":424,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-378\/","chapter":"378","time":"2 months lalu","date":1790388003},{"id":372,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-377\/","chapter":"377","time":"2 months lalu","date":1790387708},{"id":371,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-376\/","chapter":"376","time":"2 months lalu","date":1790387708},{"id":423,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-375\/","chapter":"375","time":"2 months lalu","date":1790388002},{"id":370,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-374\/","chapter":"374","time":"2 months lalu","date":1790387708},{"id":422,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-373\/","chapter":"373","time":"2 months lalu","date":1790388002},{"id":369,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-372\/","chapter":"372","time":"2 months lalu","date":1790387708},{"id":421,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-371\/","chapter":"371","time":"2 months lalu","date":1790388002},{"id":368,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-370\/","chapter":"370","time":"2 months lalu","date":1790387708},{"id":420,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-369\/","chapter":"369","time":"2 months lalu","date":1790388002},{"id":419,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-368\/","chapter":"368","time":"2 months lalu","date":1790388002},{"id":418,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-367\/","chapter":"367","time":"2 months lalu","date":1790388002},{"id":417,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-366\/","chapter":"366","time":"2 months lalu","date":1790388002},{"id":416,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-365\/","chapter":"365","time":"2 months lalu","date":1790388002},{"id":415,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-364\/","chapter":"364","time":"2 months lalu","date":1790388002},{"id":414,"url":"https:\/\/www.manhwaindo.my\/eleceed-chapter-363\/","chapter":"363","time":"2 months lalu","date":1790388002}];
+</script>
+
+<section class="bm-chl" aria-labelledby="agc-chl-title"
+    x-data="chapterListData(window.agcInitialChapters, window.agcData ? agcData.read('read_chapters') : JSON.parse(localStorage.getItem('read_chapters') || '[]'))">
+        <div class="bm-chl__head">
+        <h2 class="bm-chl__title" id="agc-chl-title">
+            <em>Daftar</em> Chapter
+            <span class="bm-chl__count" x-text="chapterCountLabel">424 chapter</span>
+        </h2>
+        <div class="bm-chl__tools">
+            <button type="button" class="bm-icon-btn" @click="toggleSort"
+                :class="sortAsc ? 'is-asc' : ''"
+                :title="sortAsc ? 'Urutkan menurun' : 'Urutkan menaik'"
+                :aria-label="sortAsc ? 'Urutkan menurun' : 'Urutkan menaik'" aria-label="Urutkan menaik">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+            </button>
+                    </div>
+    </div>
+
+    <label class="bm-chl__search" for="agc-ch-search">
+        <span class="bm-sr">Cari chapter</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>        <input id="agc-ch-search" x-model="search" type="search" inputmode="decimal" autocomplete="off"
+            @keydown.enter.prevent="openSearchMatch()"
+            placeholder="Cari chapter (angka + Enter untuk buka)...">
+    </label>
+
+    <p class="bm-chl__note" x-show="loadingAll" x-cloak>Memuat daftar lengkap…</p>
+    <p class="bm-chl__note is-warn" x-show="loadError" x-cloak>Daftar chapter belum dapat diperbarui. Data terakhir tetap ditampilkan.</p>
+
+                    <ul class="bm-chlist bm-chl__list bm-chl__ssr" x-show="false">
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-429/"><span class="bm-chitem__name"><span>Chapter 429</span></span><span class="bm-chitem__time">5 days lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-428/"><span class="bm-chitem__name"><span>Chapter 428</span></span><span class="bm-chitem__time">2 weeks lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-427/"><span class="bm-chitem__name"><span>Chapter 427</span></span><span class="bm-chitem__time">3 weeks lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-426/"><span class="bm-chitem__name"><span>Chapter 426</span></span><span class="bm-chitem__time">4 weeks lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-425/"><span class="bm-chitem__name"><span>Chapter 425</span></span><span class="bm-chitem__time">1 month lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-424/"><span class="bm-chitem__name"><span>Chapter 424</span></span><span class="bm-chitem__time">1 month lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-423/"><span class="bm-chitem__name"><span>Chapter 423</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-422/"><span class="bm-chitem__name"><span>Chapter 422</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-421/"><span class="bm-chitem__name"><span>Chapter 421</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-420/"><span class="bm-chitem__name"><span>Chapter 420</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-419/"><span class="bm-chitem__name"><span>Chapter 419</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-418/"><span class="bm-chitem__name"><span>Chapter 418</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-417/"><span class="bm-chitem__name"><span>Chapter 417</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-416/"><span class="bm-chitem__name"><span>Chapter 416</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-415/"><span class="bm-chitem__name"><span>Chapter 415</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-414/"><span class="bm-chitem__name"><span>Chapter 414</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-413/"><span class="bm-chitem__name"><span>Chapter 413</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-412/"><span class="bm-chitem__name"><span>Chapter 412</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-411/"><span class="bm-chitem__name"><span>Chapter 411</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-410/"><span class="bm-chitem__name"><span>Chapter 410</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-409/"><span class="bm-chitem__name"><span>Chapter 409</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-405/"><span class="bm-chitem__name"><span>Chapter 405</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-400/"><span class="bm-chitem__name"><span>Chapter 400</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-399/"><span class="bm-chitem__name"><span>Chapter 399</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-398/"><span class="bm-chitem__name"><span>Chapter 398</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-397/"><span class="bm-chitem__name"><span>Chapter 397</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-396/"><span class="bm-chitem__name"><span>Chapter 396</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-395/"><span class="bm-chitem__name"><span>Chapter 395</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-394/"><span class="bm-chitem__name"><span>Chapter 394</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-393/"><span class="bm-chitem__name"><span>Chapter 393</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-392/"><span class="bm-chitem__name"><span>Chapter 392</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-391/"><span class="bm-chitem__name"><span>Chapter 391</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-390/"><span class="bm-chitem__name"><span>Chapter 390</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-389/"><span class="bm-chitem__name"><span>Chapter 389</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-388/"><span class="bm-chitem__name"><span>Chapter 388</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-387/"><span class="bm-chitem__name"><span>Chapter 387</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-386/"><span class="bm-chitem__name"><span>Chapter 386</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-385/"><span class="bm-chitem__name"><span>Chapter 385</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-384/"><span class="bm-chitem__name"><span>Chapter 384</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-383/"><span class="bm-chitem__name"><span>Chapter 383</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-382/"><span class="bm-chitem__name"><span>Chapter 382</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-381/"><span class="bm-chitem__name"><span>Chapter 381</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-380/"><span class="bm-chitem__name"><span>Chapter 380</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-379/"><span class="bm-chitem__name"><span>Chapter 379</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-378/"><span class="bm-chitem__name"><span>Chapter 378</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-377/"><span class="bm-chitem__name"><span>Chapter 377</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-376/"><span class="bm-chitem__name"><span>Chapter 376</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-375/"><span class="bm-chitem__name"><span>Chapter 375</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-374/"><span class="bm-chitem__name"><span>Chapter 374</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-373/"><span class="bm-chitem__name"><span>Chapter 373</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-372/"><span class="bm-chitem__name"><span>Chapter 372</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-371/"><span class="bm-chitem__name"><span>Chapter 371</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-370/"><span class="bm-chitem__name"><span>Chapter 370</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-369/"><span class="bm-chitem__name"><span>Chapter 369</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-368/"><span class="bm-chitem__name"><span>Chapter 368</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-367/"><span class="bm-chitem__name"><span>Chapter 367</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-366/"><span class="bm-chitem__name"><span>Chapter 366</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-365/"><span class="bm-chitem__name"><span>Chapter 365</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-364/"><span class="bm-chitem__name"><span>Chapter 364</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                            <li><a class="bm-chitem" href="https://www.manhwaindo.my/eleceed-chapter-363/"><span class="bm-chitem__name"><span>Chapter 363</span></span><span class="bm-chitem__time">2 months lalu</span></a></li>
+                    </ul>
+        <template x-if="filtered.length > 0">
+        <ul class="bm-chlist bm-chl__list">
+            <template x-for="(chapter, index) in paginated" :key="`${chapter.id}-${index}`">
+                <li>
+                    <a class="bm-chitem" :class="itemClass(chapter)" :id="'agc-ch-' + chapter.id" :href="chapter.url"
+                        :aria-current="isCurrent(chapter) ? 'page' : null">
+                        <span class="bm-chitem__name">
+                            <span>Chapter <span x-text="chapter.chapter"></span></span>
+                            <span class="bm-badge bm-badge--xs bm-badge--new" x-show="isNew(chapter)">BARU</span>
+                            <span class="bm-chitem__flag" x-show="isCurrent(chapter)">sedang dibaca</span>
+                            <span class="bm-chitem__flag" x-show="!isCurrent(chapter) && isLast(chapter)">terakhir dibaca</span>
+                        </span>
+                        <span class="bm-chitem__time" x-text="chapter.time"></span>
+                    </a>
+                </li>
+            </template>
+        </ul>
+    </template>
+
+    <template x-if="filtered.length === 0">
+        <p class="bm-empty">Chapter tidak ditemukan.</p>
+    </template>
+
+    <nav class="bm-pager" aria-label="Halaman chapter" x-show="totalPages > 1" x-cloak>
+        <a href="#" x-show="page > 1" @click.prevent="prevPage()" aria-label="Halaman sebelumnya">‹</a>
+        <span class="is-disabled" x-show="page <= 1" aria-hidden="true">‹</span>
+        <a href="#" @click.prevent="page = 1" :aria-current="page === 1 ? 'page' : null">1</a>
+        <span class="dots" x-show="page > 3">…</span>
+        <template x-for="p in [page - 1, page, page + 1]" :key="p">
+            <a href="#" x-show="p > 1 && p < totalPages" @click.prevent="page = p" :aria-current="page === p ? 'page' : null" x-text="p"></a>
+        </template>
+        <span class="dots" x-show="page < totalPages - 2">…</span>
+        <a href="#" @click.prevent="page = totalPages" :aria-current="page === totalPages ? 'page' : null" x-text="totalPages"></a>
+        <a href="#" x-show="page < totalPages" @click.prevent="nextPage()" aria-label="Halaman berikutnya">›</a>
+        <span class="is-disabled" x-show="page >= totalPages" aria-hidden="true">›</span>
+    </nav>
+</section>
+
+			</div>
+
+										<section class="bm-section bm-series__related">
+					<h2 class="bm-series__h2"><em>Series</em> Serupa</h2>
+					<ul class="bm-grid">
+													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/kamudo-kaze-no-kamudo/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/k/kamudo-kaze-no-kamudo/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">KAMUDO &#8211; Kaze no Kamudo</span>
+            </a>
+    </li>
+    													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/otome-game-no-akuyaku-kizoku-ni-tensei-shita-node-kane-no-chikara-de-main-heroine-o-kattemita/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/o/otome-game-no-akuyaku-kizoku-ni-tensei-shita-node-kane-no-chikara-de-main-heroine-o-kattemita/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">Otome Game no Akuyaku Kizoku ni Tensei Shita node, Kane no Chikara de Main Heroine o Kattemita.</span>
+            </a>
+    </li>
+    													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/the-invincible-returnee/">
+        <span class="bm-cover">
+                            <img src="https://www.manhwaindo.my/wp-content/uploads/2026/11/2026-11-21-08-25-41-1795292741751-225x300.png" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 05</span>            <span class="bm-badge bm-badge--manhua bm-badge--sm bm-cover__br">Manhua</span>        </span>
+        <span class="bm-card__title">The Invincible Returnee</span>
+                    <span class="bm-card__meta"><span>59 minutes lalu</span></span>
+            </a>
+    </li>
+    													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/dawn-of-vengeance/">
+        <span class="bm-cover">
+                            <img post-id="182935" fifu-featured="1" src="https://assets.shngm.id/thumbnail/cover/banner_1789126343198_nchftb.png" alt="Dawn of Vengeance" title="Dawn of Vengeance" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 75</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Dawn of Vengeance</span>
+                    <span class="bm-card__meta"><span>1 hour lalu</span></span>
+            </a>
+    </li>
+    													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/i-will-become-the-villains-poison-taster/">
+        <span class="bm-cover">
+                            <img post-id="182937" fifu-featured="1" src="https://assets.shngm.id/thumbnail/cover/banner_1786604991316_vkzesp.webp" alt="I Will Become the Villain’s Poison Taster" title="I Will Become the Villain’s Poison Taster" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 124</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">I Will Become the Villain’s Poison Taster</span>
+                    <span class="bm-card__meta"><span>1 hour lalu</span></span>
+            </a>
+    </li>
+    													    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/executioner/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/e/executioner/thumbnail.jpg" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 84</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Executioner</span>
+                    <span class="bm-card__meta"><span>1 hour lalu</span></span>
+            </a>
+    </li>
+    											</ul>
+				</section>
+			
+							<div class="bm-series__comments">
+					
+<div id="comments" class="mt-10">
+
+            <h2 class="text-lg lg:text-xl font-semibold text-indigo-400 mb-5 border-b-2 border-zinc-700 border-dashed pb-4">
+			Diskusi (1)
+        </h2>
+
+        <ol class="space-y-5">
+						<li id="comment-110" class="comment even thread-even depth-1 border border-zinc-700 rounded-md p-3 ">
+					<div class="flex items-start gap-4">
+						<div class="shrink-0">
+							<img alt='' src='https://secure.gravatar.com/avatar/15a76074850a15b091bc7e02795f872a42348215cb2506cbda05bfff9d3b4693?s=48&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/15a76074850a15b091bc7e02795f872a42348215cb2506cbda05bfff9d3b4693?s=96&#038;d=mm&#038;r=g 2x' class='avatar avatar-48 photo rounded-full' height='48' width='48' decoding='async'/>						</div>
+						<div class="flex-1">
+							<div class="flex justify-between items-center">
+								<h5 class="font-medium text-white">Dani</h5>
+								<time class="text-sm text-zinc-400 italic">
+									October 7, 2026 pukul 1:00 am								</time>
+							</div>
+
+							
+							<div class="text-zinc-300 mt-2"><p>Bjir cepet bener habis nya</p>
+</div>
+
+							<div class="mt-3 text-sm text-indigo-400">
+								<a rel="nofollow" class="comment-reply-link" href="https://www.manhwaindo.my/series/eleceed/?replytocom=110#respond" data-commentid="110" data-postid="13" data-belowelement="comment-110" data-respondelement="respond" data-replyto="Reply to Dani" aria-label="Reply to Dani">↪ Balas</a>							</div>
+						</div>
+					</div>
+				</li>
+				</li><!-- #comment-## -->
+	</ol>
+
+
+	
+    
+            <div id="respond" class="mt-10">
+            <h3 class="text-lg font-semibold text-indigo-400 mb-4">Tulis Komentar</h3>
+            	<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title"> <small><a rel="nofollow" id="cancel-comment-reply-link" href="/series/eleceed/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://www.manhwaindo.my/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="mb-4">
+                    <label for="comment" class="mb-2 block text-sm font-medium text-zinc-200">Komentar</label>
+                    <textarea id="comment" name="comment" rows="4" placeholder="Tulis pendapatmu di sini..." class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
+                </div><div class="mb-4">
+                        <label for="author" class="mb-2 block text-sm font-medium text-zinc-200">Nama</label>
+                        <input id="author" name="author" type="text" class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" value="" required>
+                    </div>
+<div class="mb-4">
+                        <label for="email" class="mb-2 block text-sm font-medium text-zinc-200">Email</label>
+                        <input id="email" name="email" type="email" class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" value="" required>
+                    </div>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="btn-primary px-3 py-2" value="Kirim Komentar" /> <input type='hidden' name='comment_post_ID' value='13' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p></form>	</div><!-- #respond -->
+	        </div>
+    </div>
+				</div>
+			
+			</main>
+
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('bookmarkComponent', (postId) => ({
+        postId,
+        isBookmarked: false,
+        count: 0,
+        pending: false,
+        isLoggedIn: false,
+
+        async init() {
+            await agcData.ready;
+            this.fetchCount();
+            if (!this.isLoggedIn) {
+                const bookmarks = agcData.read('manga_bookmarks');
+                this.isBookmarked = bookmarks.includes(this.postId);
+            } else {
+                this.fetchStatus();
+            }
+        },
+
+        fetchCount() {
+            fetch('https://www.manhwaindo.my/wp-admin/admin-ajax.php' + '?action=get_manga_bookmark_count&post_id=' + this.postId)
+                .then(res => { if (!res.ok) { throw new Error('http ' + res.status); } return res.json(); })
+                .then(res => {
+                    this.count = res.data?.count || 0;
+                })
+                .catch(() => {}); // 1.28.0: galat/HTML dari WAF tidak lagi jadi unhandled rejection; jumlah tetap 0
+        },
+
+        fetchStatus() {
+            if (!this.isLoggedIn) {
+                console.warn('User is not logged in, using localStorage for bookmark status');
+                let bookmarks = agcData.read('manga_bookmarks');
+                this.isBookmarked = bookmarks.includes(this.postId);
+                return;
+            } else {
+                fetch('https://www.manhwaindo.my/wp-admin/admin-ajax.php' + '?action=get_user_manga_bookmarks')
+                .then(res => res.json())
+                .then(res => {
+                    const ids = Array.isArray(res.data) ? res.data.map(Number) : [];
+                    agcData.write('manga_bookmarks', ids);
+                    this.isBookmarked = ids?.includes(this.postId);
+                });
+            }
+        },
+
+        async toggleBookmark() {
+            if (this.pending) return;
+            if (!await agcData.ready) { agcToast('Sinkronisasi belum selesai. Muat ulang dan coba lagi.', 'error'); return; }
+            if (!this.isLoggedIn) {
+                console.warn('User is not logged in, using localStorage for bookmarks');
+                let bookmarks = agcData.read('manga_bookmarks');
+                if (bookmarks.includes(this.postId)) {
+                    bookmarks = bookmarks.filter(id => id !== this.postId);
+                    this.isBookmarked = false;
+                    this.count--;
+                } else {
+                    bookmarks.push(this.postId);
+                    this.isBookmarked = true;
+                    this.count++;
+                }
+                agcData.write('manga_bookmarks', bookmarks);
+                return;
+            } else {
+                this.pending = true;
+                fetch('https://www.manhwaindo.my/wp-admin/admin-ajax.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'toggle_manga_bookmark',
+                        nonce: (window.agcUser && agcUser.bookmarkNonce) || '',
+                        post_id: this.postId
+                    })
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (!res.success || !Array.isArray(res.data.bookmarks)) throw new Error('bookmark_failed');
+                    agcData.write('manga_bookmarks', res.data.bookmarks);
+                    this.isBookmarked = res.data.bookmarks.includes(this.postId);
+                    this.fetchCount();
+                })
+                .catch(() => agcToast('Gagal menyimpan. Coba lagi.', 'error'))
+                .finally(() => {
+                    this.pending = false;
+                });
+            }
+        }
+    }));
+});
+
+document.addEventListener('alpine:init', () => {
+    Alpine.data('continueReading', (seriesId) => ({
+        seriesId,
+        last: null,
+
+        async init() {
+            await agcData.ready;
+            const history = agcData.read('read_chapters');
+            const items = history.filter(item => parseInt(item.series_id) === parseInt(this.seriesId));
+
+            if (!items.length) {
+                return;
+            }
+
+            items.sort((a, b) => new Date(b.date) - new Date(a.date));
+            this.last = items[0];
+        },
+
+        get continueLabel() {
+            if (!this.last) {
+                return 'Lanjut Baca';
+            }
+
+            let chapter = this.last.chapter || '';
+
+            if (!chapter) {
+                const parts = (this.last.title || '').split(' - Chapter ');
+                chapter = parts.length > 1 ? parts.pop() : '';
+            }
+
+            return chapter ? 'Lanjut Chapter ' + chapter : 'Lanjut Baca';
+        },
+
+        get lastChapterLabel() {
+            if (!this.last) {
+                return '';
+            }
+
+            let chapter = this.last.chapter || '';
+
+            if (!chapter) {
+                const parts = (this.last.title || '').split(' - Chapter ');
+                chapter = parts.length > 1 ? parts.pop() : '';
+            }
+
+            return chapter ? 'Chapter ' + chapter : '';
+        },
+
+        get lastReadTime() {
+            if (!this.last || !this.last.date) {
+                return '';
+            }
+
+            const diff = Date.now() - new Date(this.last.date).getTime();
+
+            if (!isFinite(diff) || diff < 0) {
+                return '';
+            }
+
+            const minutes = Math.floor(diff / 60000);
+
+            if (minutes < 1) {
+                return 'baru saja';
+            }
+
+            if (minutes < 60) {
+                return minutes + ' menit lalu';
+            }
+
+            const hours = Math.floor(minutes / 60);
+
+            if (hours < 24) {
+                return hours + ' jam lalu';
+            }
+
+            const days = Math.floor(hours / 24);
+
+            if (days < 30) {
+                return days + ' hari lalu';
+            }
+
+            const months = Math.floor(days / 30);
+
+            return months < 12 ? months + ' bulan lalu' : Math.floor(months / 12) + ' tahun lalu';
+        }
+    }));
+
+    Alpine.data('ratingWidget', (seriesId, initialAvg, initialCount, initialUser) => ({
+        seriesId,
+        avg: initialAvg,
+        count: initialCount,
+        user: initialUser,
+        pending: false,
+
+        async submit(score) {
+            if (!window.agcUser || !window.agcUser.loggedIn) {
+                window.location.href = 'https://www.manhwaindo.my/login/';
+                return;
+            }
+
+            if (this.pending) {
+                return;
+            }
+
+            this.pending = true;
+
+            try {
+                const response = await fetch(window.agcUser.ajaxUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        action: 'agc_rate_series',
+                        nonce: window.agcUser.rateNonce,
+                        series_id: this.seriesId,
+                        score: score
+                    })
+                });
+                const result = await response.json();
+
+                if (result && result.success) {
+                    this.avg = result.data.avg;
+                    this.count = result.data.count;
+                    this.user = result.data.user;
+                    agcToast(result.data.user ? 'Rating tersimpan.' : 'Rating dihapus.');
+                } else {
+                    agcToast('Gagal menyimpan rating.', 'error');
+                }
+            } catch (e) {
+                agcToast('Gagal menyimpan rating.', 'error');
+            }
+
+            this.pending = false;
+        }
+    }));
+});
+</script>
+
+
+	<footer class="bm-footer">
+	<div class="bm-footer__inner">
+							<nav class="bm-footer__nav" aria-label="Informasi situs">
+									<a href="https://www.manhwaindo.my/kontak/?topik=dmca">DMCA</a>
+									<a href="https://www.manhwaindo.my/kontak/">Kontak</a>
+							</nav>
+						<span class="bm-footer__copy">Copyright &copy; 2026 <a href="https://www.manhwaindo.my/" rel="home">ManhwaIndo</a>. Seluruh hak cipta dilindungi.</span>
+	</div>
+</footer>
+</div>
+
+	<div class="bm-float klan-float-bottom" data-slot="klan_floating_bottom" style="--bm-slot-h:50px;--bm-slot-h-lg:90px" x-data="{ show: true }" x-show="show">
+		<div class="bm-float__inner">
+			<span class="bm-slot__label">Iklan</span>
+			<div class="klan"><a href="https://tapme.ink/VIPmanhwaindo"><img alt="Iklan" src="https://kacu.gmbr.pro/ID/mizu.gif" width="550" height="68" loading="lazy"></a>
+
+<a href="https://gacor.zone/mwinodkko"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/BBW5KHUZQqRS/banner-iklan-koko88_20261001_201621_381.gif" width="550" height="68" loading="lazy"></a></div>
+			<button type="button" class="bm-float__close" aria-label="Tutup iklan" title="Tutup iklan" @click="show = false">
+				<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+			</button>
+		</div>
+	</div>
+
+<nav class="bm-bottomnav" aria-label="Navigasi bawah">
+			<a href="https://www.manhwaindo.my/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+			<a href="https://www.manhwaindo.my/explore/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Daftar Komik</a>
+			<a href="https://www.manhwaindo.my/bookmark/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Bookmark</a>
+			<a href="https://www.manhwaindo.my/history/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+	</nav>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/manhwaindo-child/*","/wp-content/themes/manhwaindo-v1.1/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="agc-child-user-data-js-before">
+window.agcUser = {"loggedIn":false,"id":0,"nonce":"","rateNonce":"","historyNonce":"","bookmarkNonce":"","ajaxUrl":"https:\/\/www.manhwaindo.my\/wp-admin\/admin-ajax.php"};
+//# sourceURL=agc-child-user-data-js-before
+</script>
+<script id="agc-child-user-data-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/user-data.js?ver=1.28.0"></script>
+<script id="agc-child-site-js-before">
+window.agcSite = {"fadeImages":true};
+//# sourceURL=agc-child-site-js-before
+</script>
+<script data-wp-strategy="defer" defer id="agc-child-site-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/site.js?ver=1.28.0"></script>
+<script data-wp-strategy="defer" defer id="alpine-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-v1.1/js/alpine-js.min.js"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://www.manhwaindo.my/wp-includes/js/comment-reply.min.js?ver=7.1.5"></script>
+<script id="agc-child-slot-js-before">
+window.agcSlot = {"collapse":false,"wait":4000,"margin":200,"cta":{"url":"https://www.manhwaindo.my/vip/","text":"Baca tanpa iklan dengan VIP"}};
+//# sourceURL=agc-child-slot-js-before
+</script>
+<script data-wp-strategy="defer" defer id="agc-child-slot-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/slot.js?ver=1.28.0"></script>
+    <script id="agc-lazy-ads">
+    (function () {
+        var frames = document.querySelectorAll('.klan iframe, .klan-float-bottom iframe');
+        if (!frames.length || !('IntersectionObserver' in window)) return;
+        var placeholders = [];
+        frames.forEach(function (frame) {
+            if (!frame.getAttribute('src')) return;
+            var ph = document.createElement('div');
+            ph.className = 'agc-lazy-ad' + (frame.className ? ' ' + frame.className : '');
+            ph.style.minHeight = (parseInt(frame.getAttribute('height'), 10) || 90) + 'px';
+            ph._agcFrame = frame;
+            frame.parentNode.replaceChild(ph, frame);
+            placeholders.push(ph);
+        });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var ph = entry.target;
+                var frame = ph._agcFrame;
+                if (!frame) return;
+                // Kembalikan iframe asli agar atribut ukuran/kelas ikut dipertahankan.
+                frame.setAttribute('loading', 'lazy');
+                frame.setAttribute('title', 'Iklan');
+                ph.parentNode.replaceChild(frame, ph);
+                observer.unobserve(ph);
+            });
+        }, { rootMargin: '300px 0px' });
+        placeholders.forEach(function (ph) { observer.observe(ph); });
+    })();
+    </script>
+    <script>(function(){try{var u="https:\/\/www.manhwaindo.my\/wp-json\/bacamanga\/v1\/view",b=new URLSearchParams({id:13});if(navigator.sendBeacon){navigator.sendBeacon(u,b)}else{fetch(u,{method:"POST",body:b,keepalive:true})}}catch(e){}})();</script>
+    <div class="agc-toast-wrap" id="agc-toast-wrap" role="status" aria-live="polite"></div>
+    <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4494601,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4494601&101" alt="free geoip" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+
+
+<script type="text/javascript">
+var puShown1 = false;
+var PopWidth1 = 200;
+var PopHeight1 = 100;
+var PopFocus1 = 0;
+var _Top = null;
+
+function GetWindowHeight1() {
+    var myHeight = 0;
+
+    if (typeof (_Top.window.innerHeight) == 'number') {
+        myHeight = _Top.window.innerHeight;
+    } else if (_Top.document.documentElement && _Top.document.documentElement.clientHeight) {
+        myHeight = _Top.document.documentElement.clientHeight;
+    } else if (_Top.document.body && _Top.document.body.clientHeight) {
+        myHeight = _Top.document.body.clientHeight;
+    }
+
+    return myHeight;
+}
+
+function GetWindowWidth1() {
+    var myWidth = 0;
+
+    if (typeof (_Top.window.innerWidth) == 'number') {
+        myWidth = _Top.window.innerWidth;
+    } else if (_Top.document.documentElement && _Top.document.documentElement.clientWidth) {
+        myWidth = _Top.document.documentElement.clientWidth;
+    } else if (_Top.document.body && _Top.document.body.clientWidth) {
+        myWidth = _Top.document.body.clientWidth;
+    }
+
+    return myWidth;
+}
+
+function GetWindowTop1() {
+    return (_Top.window.screenTop != undefined)
+        ? _Top.window.screenTop
+        : _Top.window.screenY;
+}
+
+function GetWindowLeft1() {
+    return (_Top.window.screenLeft != undefined)
+        ? _Top.window.screenLeft
+        : _Top.window.screenX;
+}
+
+function doOpen1(url) {
+    var popURL = "about:blank";
+    var popID = "ad_" + Math.floor(89999999 * Math.random() + 10000000);
+
+    var pxLeft = (
+        GetWindowLeft1() +
+        (GetWindowWidth1() / 1) -
+        (PopWidth1 / 2)
+    );
+
+    var pxTop = (
+        GetWindowTop1() +
+        (GetWindowHeight1() / 1) -
+        (PopHeight1 / 2)
+    );
+
+    if (puShown1 == true) {
+        return true;
+    }
+
+    var PopWin = _Top.window.open(
+        popURL,
+        popID,
+        'toolbar=0,scrollbars=1,location=1,statusbar=1,menubar=0,resizable=1,' +
+        'top=' + pxTop +
+        ',left=' + pxLeft +
+        ',width=' + PopWidth1 +
+        ',height=' + PopHeight1
+    );
+
+    if (PopWin) {
+        puShown1 = true;
+
+        if (PopFocus1 == 0) {
+            PopWin.blur();
+
+            if (navigator.userAgent.toLowerCase().indexOf("applewebkit") > -1) {
+                _Top.window.blur();
+                _Top.window.focus();
+            }
+        }
+
+        PopWin.Init = function (e) {
+            with (e) {
+                Params = e.Params;
+
+                Main = function () {
+                    if (typeof window.mozPaintCount != "undefined") {
+                        var x = window.open("about:blank");
+                        x.close();
+                    }
+
+                    var popURL = Params.PopURL;
+
+                    try {
+                        opener.window.focus();
+                    } catch (err) {}
+
+                    window.location = popURL;
+                }
+
+                Main();
+            }
+        };
+
+        PopWin.Params = {
+            PopURL: url
+        };
+
+        PopWin.Init(PopWin);
+    }
+
+    return PopWin;
+}
+
+function setCookie1(name, value, time) {
+    var expires = new Date();
+    expires.setTime(expires.getTime() + time);
+
+    document.cookie =
+        name + '=' + value +
+        '; path=/;' +
+        ' expires=' + expires.toGMTString();
+}
+
+function getCookie1(name) {
+    var cookies = document.cookie.toString().split('; ');
+
+    for (var n = 0; n < cookies.length; n++) {
+        var cookie = cookies[n].split('=');
+        var c_name = cookie[0];
+        var c_value = cookie[1];
+
+        if (c_name == name) {
+            return c_value;
+        }
+    }
+
+    return null;
+}
+
+/* URL TUJUAN POPUNDER */
+function generateURL1() {
+    var URLs = [
+        "https://linkfast.vip/babe88?utm_medium=ADS&utm_source=MHI&utm_campaign=popads"
+    ];
+
+    return URLs[Math.floor(Math.random() * URLs.length)];
+}
+
+function initPu1() {
+    _Top = self;
+
+    if (top != self) {
+        try {
+            if (top.document.location.toString()) {
+                _Top = top;
+            }
+        } catch (err) {}
+    }
+
+    if (document.attachEvent) {
+        document.attachEvent('onclick', checkTarget);
+    } else if (document.addEventListener) {
+        document.addEventListener('click', checkTarget, false);
+    }
+}
+
+function checkTarget(e) {
+    /* Jangan tampilkan lagi jika cookie masih aktif */
+    if (getCookie1('popundr1')) return;
+
+    var event = e || window.event;
+    var target = event.target || event.srcElement;
+
+    /* Telusuri parent sampai menemukan tag <a> */
+    while (target && target.tagName !== 'A') {
+        target = target.parentNode;
+    }
+
+    if (!target || target.tagName !== 'A') return;
+
+    var link = target.getAttribute('href');
+
+    if (!link) return;
+
+    /*
+     * Hanya jalankan popunder untuk link internal:
+     * - URL mengandung hostname yang sama
+     * - atau merupakan relative URL
+     */
+    var isInternal =
+        link.indexOf(location.hostname) !== -1 ||
+        link.indexOf('http') !== 0;
+
+    if (isInternal) {
+        doOpen1(generateURL1());
+
+        /* Batasi popunder satu kali setiap 15 menit */
+        setCookie1(
+            'popundr1',
+            1,
+            15 * 60 * 1000
+        );
+    }
+}
+
+initPu1();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a464afe439d02',t:'MTc5NjU0OTQ1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a464afe439d02',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+<!-- Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com -->

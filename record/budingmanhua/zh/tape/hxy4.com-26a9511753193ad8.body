@@ -1,0 +1,600 @@
+        <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>漫画分类-布丁漫画</title>
+
+    
+<!-- 结构化数据 -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "布丁漫画",
+    "url": "https://hxy4.com",
+    "description": "免费漫画在线阅读",
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hxy4.com/search?keyword={search_term_string}",
+        "query-input": "required name=search_term_string"
+    }
+}
+</script>
+    
+    <!-- Open Graph 标签 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="布丁漫画">
+    <meta property="og:locale" content="zh_CN">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    
+    <link rel="stylesheet" type="text/css" href="/static/css/reset.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/mstyle.css">
+    
+    <link rel="preload" href="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js" as="script">
+    <link rel="preload" href="https://lib.baomitu.com/vue/2.7.16/vue.min.js" as="script">
+    <script src="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com.ij0.cc/jquery/2.7.16/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com/vue/2.7.16/vue.min.js"></script>
+    <script src="https://lib.baomitu.com/axios/1.6.8/axios.min.js"></script>
+    <script src="https://cdn.bootcss.com/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+    <script src="/static/js/index.js"></script>
+</head>
+
+<body class="bg-gray">
+
+<div class="normal-top">
+    <a href="/">
+        <img class="normal-top-back" src="/static/images/normal-top-back.png" alt="后退">
+    </a>
+    <span class="normal-top-title">布丁漫画</span>
+    <div class="normal-top-right"> <a href="/search/">
+        <img class="normal-top-right-search" src="/static/images/top-right-search.png"></a>
+        <a href="/ucenter">
+            <img class="normal-top-right-avatar" src="/static/images/mmrtx.gif">
+        </a>
+    </div>
+</div>
+<script src="https://js.fuchajia.com/js/dp-cpm.js" type="text/javascript"></script>
+<div id="app">
+    <div class="manga-list-bar">
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=3&end=-1" onclick="active(this)" class="manga-list-bar-item">韩漫</a>
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=2&end=-1" onclick="active(this)" class="manga-list-bar-item">日漫</a>
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=1&end=-1" onclick="active(this)" class="manga-list-bar-item">国漫</a>
+        <a class="manga-list-bar-right " id="manga-list-bar-right">分类</a>
+        <div class="manga-list-bar-right-down" id="manga-list-bar-right-down" style="display:none;overflow-y: scroll;">
+            <a class="manga-list-bar-right-down-item " onclick="active2(this)"
+               data-val="全部">全部</a>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="dfbd&quot;&gt;&lt;u&gt;fhj&lt;/u&gt;">dfbd&quot;&gt;&lt;u&gt;fhj&lt;/u&gt;</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="恐怖">恐怖</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="科幻">科幻</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="悬疑">悬疑</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="真人">真人</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="穿越">穿越</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="战争">战争</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="后宫">后宫</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item active"
+                   onclick="active2(this)" data-val="霸总">霸总</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="搞笑">搞笑</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="生活">生活</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="恋爱">恋爱</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="校园">校园</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="修真">修真</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="玄幻">玄幻</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="热血">热血</a>
+            </div>
+                    </div>
+    </div>
+    <div class="manga-list" style="border:none;background-color:#f8f8f8;padding-top: 87px;">
+        <ul class="manga-list-2">
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/125960" title="沉迷于你无法自拔">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/8b7ac63c4c02f47172f0a3fff03fe661.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/125960" title="沉迷于你无法自拔">沉迷于你无法自拔</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    充满动物冷知识的恋爱喜剧！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/125541" title="彩纯对蕾丝风俗大有兴趣！">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/e5a09aee7e98ef712b672dd0c4c2f598.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/125541" title="彩纯对蕾丝风俗大有兴趣！">彩纯对蕾丝风俗大有兴趣！</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    因为是温柔的鬼，所以叫做鬼优（&ldquo;优&rdquo;对应日语的&rdquo;优しい&rdquo;亚撒西）。鬼优和软绵绵的狛犬小狛踏上了寻找小狛双亲的旅程。据说鬼是由人类的怨念诞生的。但是鬼优没有作为人类的记忆。据说鬼的力量由怨念的深度决定。而鬼优非常强。鬼优，非常的温柔。鬼优，非常的强。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127309" title="鵺正~外界生活">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44931/5fd7395f0ada77c1cd27a2f128d9ee2c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127309" title="鵺正~外界生活">鵺正~外界生活</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    はづき老师的夜梨本                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/123323" title="社恐魔王伐子">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimhcn.com/cover/shekongmowangfazi-wuwandu.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/123323" title="社恐魔王伐子">社恐魔王伐子</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    上中学的神野伐子没有朋友，没有胆量，也没有一点长处，是个标准的阴暗角色。
+和平常一样做完了同学强行推来的教室值日任务，跑到了一个鲜有人迹的神社祈愿「阳角去死」和「平淡生活」的伐子，却突然遭遇一群妖怪要夺走她的性命!?                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127285" title="99级冒险者的首次领地经营">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44907/b960bc9b84c59411a7681398e07dd677.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127285" title="99级冒险者的首次领地经营">99级冒险者的首次领地经营</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    严格遵循魔王宝典，并以首席身分毕业的魔王最后竟惨死在勇者的刀下？在重生之后，魔王决定不再遵守那个垃圾宝典的规定、不按牌理出牌，决定让大家知道怎样才能变成最强的魔王！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127215" title="雌小鬼邪神">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44369/1d7fc31786431ea6a480a3044ad19aee.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127215" title="雌小鬼邪神">雌小鬼邪神</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    &ldquo;我脸凶，眼神更凶。便利店、餐厅、快递站，每份兼职都撑不过一周。客人说怕我，老板说影响生意。我都习惯了。&rdquo;直到深山先生把我留下，说&ldquo;你看起来会好好干活&rdquo;。后来他开始给我带饭、加班时陪我盘货、在我被客人刁难时站到我前面。我以为他有女友，决定保持距离。可他某天把我堵在货架前，说：&ldquo;我没有女友。但你躲我，我挺不高兴的。&rdquo;&ldquo;他以为自己终于找到了能留下的地方，结果发现&mdash;&mdash;那个地方，还有一个人在等他。&rdquo;                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/122246" title="星期三的杂念">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimh.com/cover/xingqisandezanian-minamolizi.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/122246" title="星期三的杂念">星期三的杂念</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    喜欢就大胆说出来！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/112333" title="后宫之花披上虚伪华衣">
+                        <img class="manga-list-2-cover-img" src="https://res1.xiaoqinre.com/images/cover/202203/1646645382kSKNGcOy2rnjhC3k.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/112333" title="后宫之花披上虚伪华衣">后宫之花披上虚伪华衣</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    秘密如若暴露，国家将会灭亡&mdash;&mdash;女强人女官和新皇帝的双胞胎弟弟，作为替身契约结婚！令人无法抗拒的中华风后宫奇幻物语就此开幕！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127267" title="砂糖般的恋爱不太甘甜">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44865/5e821516496b36b2e73baefa6e4c78b4.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127267" title="砂糖般的恋爱不太甘甜">砂糖般的恋爱不太甘甜</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    韩国作者HB（@HB_091/@hardbears）在X上发布的短篇漫画，一只想要成为冒险者的小哥布林的故事。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127264" title="出轨、不行！绝对！！">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44850/51cc1dfef436f9c19c104cff02e9e851.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127264" title="出轨、不行！绝对！！">出轨、不行！绝对！！</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    被称为地表最强男人的崔贤硕，本以为自己会转生成为称霸异世界的SSS级勇者，睁眼却发现&hellip;他是魔王军团的奴隶？而且这里到处都是转生过来的勇者？在这个勇者泛滥的世界，就算有精灵及系统的帮助，状况依然难以预料&hellip;。既然如此，不如在魔王军团里寻找出路，想尽办法实践当初的转生之梦&mdash;&mdash;称霸异世界，名利双收，抱得美                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126061" title="雪女想要被冷淡对待">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/9dd2a5c1516dfbd2aada83355ff77625.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126061" title="雪女想要被冷淡对待">雪女想要被冷淡对待</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    樱花之歌-安达哲                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124346" title="逆转再见命运之轮">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40556/03a714b800c68cefd4ed5d5046bea61b.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124346" title="逆转再见命运之轮">逆转再见命运之轮</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    我爱上的人，是霸凌者的妈妈&mdash;&mdash;。从小形成的强弱关系根深蒂固，在这座令人窒息的小镇「穗山」，「真」被人嘲笑是青蛙，日复一日在工厂打工，早已放弃追逐梦想。他唯一的慰藉，是发小一哉的妈妈「美由纪」。和她聊天总能治愈自己，可她却是市长的妻子，而一哉正是欺负真的始作俑者。某天，离小镇的一哉回来了，日                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/121896" title="神人萨莉">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimh.com/cover/shenrensali-merryweatherey.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/121896" title="神人萨莉">神人萨莉</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    萨莉来了，网络太平了！萨莉来了！这辈子有了！在网上，萨莉只办三件事，抽象！抽象！还是他妈的抽象！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127228" title="关于件的那件事">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/37019/b91c3cc4f3443e910381168db918b1ac.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127228" title="关于件的那件事">关于件的那件事</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    「攻略」这个世界的BOSS，「攻略」一切的不讲理吧！睁眼时，男人已转生到了大型RPG游戏『精灵大战地下城魔法』的世界中。然而，他不是主角，甚至连路人都不是。能力平庸，性能差劲，口头禅是「嘿哈&mdash;&mdash;」。他转生成了命中注定要死在新手教程中的臭杂鱼底层BOSS！不用说，他知道DeadEnd正在不久的                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/121105" title="异形：收割者">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimh.com/cover/yixingshougezhe-marvelcomics.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/121105" title="异形：收割者">异形：收割者</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    异形也有被狩猎的一天...                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124726" title="祭尸忌鲤">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40584/b9569fb9cfeb66ece56f0d72f5d0b3c2.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124726" title="祭尸忌鲤">祭尸忌鲤</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    曾是美术教师的主人公?徐智奥，在一场突如其来的火灾中丧生后，被卷入一幅肖像画中，从此?化作了画中人?。在画中世界，智奥获得了足以?创造生命?、甚至能启?次元之门?的全能之力。智奥运用自己这份力量与无数人相遇，试图为他们化解所陷的困境。然而，穿梭次元、解决诸多事件的过程中，他也一步步逼近自己                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126499" title="坊主DAYS">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/43310/792f3049132494f02f7347d3435f31ed.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126499" title="坊主DAYS">坊主DAYS</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    高中休学在家时，美术少年海老名慧生活的动力，就是每天欣赏画师SHONO发布的作品。在同人与他见面后，慧走出阴影并成功入职SHONO所在的游戏公司，却发现他好像变了个人&hellip;&hellip;！？                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126981" title="燥热的身体与真挚的心意">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44142/67ef0366f26e485097cc5d1f05ab2672.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126981" title="燥热的身体与真挚的心意">燥热的身体与真挚的心意</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    佐伯莞尔（32岁）是一名辞去都市工作、回到偏远乡下继承祖先土地并独自务农的脱サラ（脱离上班族生活）单身汉。某天深夜，正当他准备喝啤酒放松时，家门突然被剧烈敲响。门后，眼前竟然站著一位身穿全身重甲、留著金发的18岁美少女。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124475" title="(C106)未花、成为女仆了。">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40483/7b0c8a1426aef7ef703909d1977262f5.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124475" title="(C106)未花、成为女仆了。">(C106)未花、成为女仆了。</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    「看得见」声音的号角手少年．琉加，隶属于佣兵团却厌恶战争，梦想著成为乐师，只为演奏而活，却连乐谱也没能看懂。然而某日，随著被称为「枝灵凭依」的力量觉醒，他的命运将大幅改变－－可视音色化作指挥讯号，奇幻设定的军事战术作品，堂堂幕！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/121866" title="蜘蛛侠与金刚狼">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimh.com/cover/zhizhuxiayujinganglang-marvelcomics.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/121866" title="蜘蛛侠与金刚狼">蜘蛛侠与金刚狼</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    彼得帕克的约会叕被打断了。一份记载着各位双面间谍行动记录的绝密档案面临着被曝光风险，这让金刚狼不得不找上蜘蛛侠帮忙&mdash;&mdash;因爲蜘蛛侠是个书呆子。他们打算破译档案并销燬掉。 然而整个过程并不顺利，他们在现场遭遇了克莱文，红色欧米茄以及神秘客的攻击，这还远远不够，因爲彼得发现了一个足以杀了金刚狼的秘密。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127193" title="不会输的杂鱼将军">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/43101/08fe1bed630ddc6b601ba542c8b5252c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127193" title="不会输的杂鱼将军">不会输的杂鱼将军</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    蒂根&middot;哈格洛夫几乎无所不能：在法学院名列前茅、兼顾繁重的实习工作，还一手包办了死党的婚礼筹备&mdash;&mdash;同时还要承受出身名门望族的种种压力。唯独有一件事，她怎么也应付不来：糟糕的床事。在甩掉那个「性」趣缺缺的前男友后，蒂根被迫独自面对整个婚礼季&mdash;&mdash;而她社交圈里唯一单身的人，正是她的青梅竹马希斯&middot;雷诺斯。更                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127192" title="(C106) 不吃咲夜的内裤就出不去的房间">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40931/bf6203ef088b9d53c3eb1013d23a91e5.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127192" title="(C106) 不吃咲夜的内裤就出不去的房间">(C106) 不吃咲夜的内裤就出不去的房间</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    术师少女杜雅嫁入了鹿石村当家小祝家。她的婚姻对象朽远，被奉为「神子」而备受尊崇，身体却自出生起被诅咒侵蚀殆尽。在这座深山中残留著古老旧习的村落里，雅是否能够拯救朽远&mdash;&mdash;&mdash;「我的幸福婚约」作者颚木あくみ，推出的漫画版先行瞩目之作!!                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124990" title="谈场地图上没有的恋爱">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/41094/27e8d0e3aa765c0b224347c04a31aa51.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124990" title="谈场地图上没有的恋爱">谈场地图上没有的恋爱</a>
+                </p>
+                <p class="manga-list-2-tip">
+                                    </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127174" title="pom vrc小短篇">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44572/824dca24782dba007357d7518d139156.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127174" title="pom vrc小短篇">pom vrc小短篇</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    我转生到了美少女游戏世界里的路人入谷聪身上，不知为何，女主角们全都崇拜起我来了！？而且，她们每个人都相当病态&hellip;&hellip;&ldquo;对不起。不要丢下我，不要讨厌我。&rdquo;&ldquo;&hellip;&hellip;我的眼里已经只有你了。我们要一直在一起，好吗？&rdquo;明明还有正统路线的男主在，大家为什么都要来逼近我呢？――话说回来，我的【日记本】跑到                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124850" title="装备仔">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40647/ee294d2280ba6ea1777325afdb2ea979.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124850" title="装备仔">装备仔</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    完全没有艳遇机会的兽斗士「兔」&mdash;&mdash;稻叶初，简直想看「那里」想疯了！于是，她决定去色色的店里上班&hellip;&hellip;！？《牙斗兽娘》的兔娘&middot;稻叶小姐，探求各种兽人「那里」的前所未闻外传故事，正式幕！！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127162" title="荒原农场">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/36784/486b0a110f6b2fadc77fd9afb081b270.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127162" title="荒原农场">荒原农场</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    JK?杀手                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/125017" title="圣骑士大人，差不多可以放开我了!～用完即弃的圣女被自己养大的英雄执著不放～">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/41114/97e3a9d310755036b028cf5e4d32c3e8.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/125017" title="圣骑士大人，差不多可以放开我了!～用完即弃的圣女被自己养大的英雄执著不放～">圣骑士大人，差不多可以放开我了!～用完即弃的圣女被自己养大的英雄执著不放～</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    时隔8000年重新找回味觉的话，最想先吃什么？辉夜大吃特吃，把各种美食通通吃个遍！描绘&ldquo;可喜可贺&rdquo;之后故事的《超辉夜姬！》官方衍生美食喜剧                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/119814" title="想把成田君狠狠推倒！">
+                        <img class="manga-list-2-cover-img" src="https://static-tw.baozimh.com/cover/xiangbachengtianjunhenhentuidao-hequanmio.jpg?w=285&amp;amp;h=375&amp;amp;q=100">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/119814" title="想把成田君狠狠推倒！">想把成田君狠狠推倒！</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    想把成田君狠狠推倒！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127139" title="酒、樱花、蓝天">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44337/b76f7f03eab6076b5c0286723b087850.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127139" title="酒、樱花、蓝天">酒、樱花、蓝天</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    以己心为刃而战的次世代运动&mdash;&mdash;刃魂演义。青年&middot;桐野夜刃因为某个理由放下了剑，作为一名民间警备员过著平凡的日子&hellip;&hellip;某天在执行勤务时，他遇见了被寄予厚望的年轻选手&middot;齐门寺雾华&mdash;&mdash;                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124472" title="噬谎者">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/dc0a500d96132ac1cc56d626d44ee643.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124472" title="噬谎者">噬谎者</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    在异世界买土地辟农场-冈沢六十四细雪纯                </p>
+            </li>
+                    </ul>
+    </div>
+    <ul class="pagination">
+                <li class="paginate_button page-item">
+            <a href="javascript:;" class="page-link">«</a>
+        </li>
+                <li class="paginate_button page-item active">
+            <a href="/booklist?page=1&amp;cate=霸总"  class="page-link">1</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=2&amp;cate=霸总"  class="page-link">2</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=3&amp;cate=霸总"  class="page-link">3</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=4&amp;cate=霸总"  class="page-link">4</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=5&amp;cate=霸总"  class="page-link">5</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=2&amp;cate=霸总" class="page-link">»</a>
+        </li>
+                    </ul>
+</div>
+
+<div class="toast" style="display:none;"></div>
+<script>
+    $(function () {
+        $("#manga-list-bar-right").click(function () {
+            if ($("#manga-list-bar-right-down").is(":hidden")) {
+                $("#manga-list-bar-right-down").show();
+            } else {
+                $("#manga-list-bar-right-down").hide();
+            }
+        });
+    });
+
+    function active(item) {
+        $(item).siblings().removeClass('active');
+        $(item).addClass('active');
+        var cate = $('#manga-list-bar-right-down a.active').attr('data-val');
+        var end = $('a.manga-list-bar-item.active').attr('data-val');
+
+        location.href = '/booklist?cate=' + cate + '&end=' + end;
+    }
+
+    function active2(item) {
+        var list = $('.manga-list-bar-right-down-item');
+        list.each(function () {
+            $(this).removeClass('active');
+        })
+        $(item).addClass('active');
+        var cate = $('#manga-list-bar-right-down a.active').attr('data-val');
+        var end = $('a.manga-list-bar-item.active').attr('data-val');
+
+        location.href = '/booklist?cate=' + cate + '&end=' + end;
+    }
+</script>
+<a href="javascript:void(0);" onclick="$('html, body').animate({ scrollTop:0},500);">
+    <img class="return-top" src="/static/images/return-top.png">
+</a>
+<script type="text/javascript">
+    $(window).scroll(function () {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+        if (scrollTop > 300) {
+            $(".return-top").fadeIn();
+        } else {
+            $(".return-top").fadeOut();
+        }
+    });
+</script>
+
+<script>
+    $("img.lazy")
+        .lazyload({
+            event: "lazyload",
+            effect: "fadeIn",
+            effectspeed: 2000
+        })
+        .trigger("lazyload");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SEPHPYS7T1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SEPHPYS7T1');
+</script>
+<script src="https://js.fuchajia.com/js/cpa.js" type="text/javascript"></script>
+<script src="https://js.fuchajia.com/js/tj.js" type="text/javascript"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1711e30c5a53478b8a94703bf1c55973","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

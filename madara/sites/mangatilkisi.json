@@ -1,0 +1,28 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.tr.mangatilkisi",
+    "name": "MangaTilkisi",
+    "lang": "tr",
+    "versionCode": 66,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 1820900722595855271,
+      "name": "MangaTilkisi",
+      "lang": "tr",
+      "baseUrl": "https://www.tilkiscans.com",
+      "chapterMode": "mangaAjax",
+      "mangaDetailsSelectorTitle": "#mgcr-series-title",
+      "mangaDetailsSelectorStatus": "div.mgcr-modern-card__fact:contains(Durum) strong",
+      "mangaDetailsSelectorThumbnail": ".mgcr-modern-card__cover img",
+      "mangaDetailsSelectorGenre": ".mgcr-modern-card__genres a",
+      "altNameSelector": ".mgcr-modern-manga__alternative",
+      "chapterUrlSelector": "a:not(.chapter-thumbnail)",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "quirks": [
+        "postVerifiedChapter"
+      ]
+    }
+  ]
+}

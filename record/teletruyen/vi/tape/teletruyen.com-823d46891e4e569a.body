@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg?v=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
+    <style>
+    .footer-tools-bar #turn-light {
+        background: transparent; border: 0; padding: 0; color: inherit; cursor: pointer;
+    }
+    .tt-chapter-tools .auto-scroll-container {
+        display: flex; justify-content: center; align-items: center; gap: 4px; min-height: 48px;
+    }
+    .tt-chapter-tools .tt-tool {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px; margin: 0; color: inherit;
+    }
+    .tt-chapter-tools .tt-tool[aria-disabled="true"] { opacity: .55; }
+    .tt-chapter-tools .tt-tool:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+</style>
+<style>
+    .navbar-header .tt-inner-logo { display: block; float: left; width: 120px; margin: 0; line-height: 44px; text-indent: -9999px; background: url('/logo.jpeg') left center / contain no-repeat; }
+    .navbar-fixed-top .tt-inner-logo { width: 125px; }
+    .navbar-header button.search-icon { border: 0; padding: 0; }
+    .navbar-header .tt-genre-menu { min-width: 300px; padding: 8px; background: var(--dark-bg-2, #fff); }
+    .navbar-header .tt-genre-menu > li { min-width: 0; }
+    .navbar-header .tt-genre-menu > li > a { display: block; padding: 8px 10px; margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; white-space: normal; color: var(--dark-default-color, #334155); }
+    .navbar-header .tt-genre-menu > li > a:hover, .navbar-header .tt-genre-menu > li > a:focus { color: var(--dark-default-color, #23527c); background: var(--dark-bg-3, #eef4f9); }
+    .navbar-header .tt-genre-menu .tt-genre-all { grid-column: 1 / -1; border-top: 1px solid var(--dark-bg-3, #dce4eb); }
+    .navbar-header .tt-genre-menu .tt-genre-all > a { font-weight: 700; }
+    .navbar-header .open > .tt-genre-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tt-mobile-menu-search { display: flex; gap: 6px; margin: 10px 0 4px; }
+    .tt-mobile-menu-search input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #8795a1; border-radius: 6px; color: inherit; background: var(--dark-bg-2, #fff); }
+    .tt-mobile-menu-search button { border: 0; border-radius: 6px; padding: 8px 14px; background: #337ab7; color: #fff; }
+    @media (max-width: 767px) {
+        .navbar-header .tt-genre-caption { padding: 7px 10px 3px; font-weight: 700; color: var(--dark-default-color, #334155); }
+        .navbar-header .tt-genre-menu { position: static; float: none; min-width: 0; width: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 2px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+        .navbar-header .tt-genre-menu > li > a { padding-top: 10px; padding-bottom: 10px; }
+        .navbar-header .tt-genre-menu .tt-genre-all { border: 0; }
+    }
+</style>
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/bootstrap3_4.min.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/style_theme.css">
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/animate.min.css">
+    <link id="dark-mode-css" rel="stylesheet" href="">
+    <style type="text/css">
+        :root {
+            --theme-color: #337ab7;
+            --theme-opacity-color: rgba(249, 120, 146, 0);
+            --blur-0-1-color: #337ab7;
+            --blur-0-2-color: #337ab7;
+            --blur-1-color: #337ab7;
+            --blur-2-color: #337ab7;
+            --blur-3-color: #fff;
+            --link-color: #337ab7;
+        }
+
+        .aesthetic-light {
+            background-image: var(--wpr-bg-939d9c24-e8ce-40a9-8a77-24303544972e);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .ambient-eff {
+            background-image: var(--wpr-bg-2dc2a6ff-683c-4ce8-802f-251fd2814aa8);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .firefly {
+            background-image: var(--wpr-bg-a9d32e2f-87ed-45a7-9aa6-8539b2002106);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .glitter-stars {
+            background-image: var(--wpr-bg-b25c5302-3f4e-4b1f-a109-d5437b347cf2);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .flying-stars {
+            background-image: var(--wpr-bg-9770c6ad-0e4c-44ad-999b-dd57face6e8a);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .light-ball {
+            background-image: var(--wpr-bg-7c6631c8-ee51-49dd-9e5b-aae8f1a6a669);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .falling-stars {
+            background-image: var(--wpr-bg-38689c7e-6b81-4ebf-b636-b9d99976e9f9);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .red-circle {
+            background-image: var(--wpr-bg-97426ecc-6267-481a-b1bf-68522e97a077);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .lasers-light {
+            background-image: var(--wpr-bg-77e21c67-1c38-4925-b00e-672b844a68c1);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-circle {
+            background-image: var(--wpr-bg-1dad380d-edbd-400b-931f-718cef0e14bc);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-line {
+            background-image: var(--wpr-bg-62719848-3402-4dfc-bd5e-7931f8b6b5a8);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .rainbow-background {
+            background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-animation: rainbow 18s ease infinite;
+            animation: rainbow 18s ease infinite;
+        }
+
+        @-webkit-keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+        
+        .search-icon span, .login-icon span{
+        	color: white;
+        }
+    </style>
+    <style>h1.logo{--wpr-bg-ae426506-d218-489e-b4bf-a5371b3173d7: url('/logo.jpeg');width: 120px}</style>
+    <style id="wpr-lazyload-bg-exclusion">
+        /*.carousel-block {*/
+        /*    --wpr-bg-535b27ad-ab37-4d44-9789-9d0da9a59672: url('/assets/images/pink-luxury.jpg');*/
+        /*}*/
+    </style>
+        <link rel="canonical" href="https://teletruyen.com/tim-kiem-nang-cao?keyword=love">
+<meta property="og:url" content="https://teletruyen.com/tim-kiem-nang-cao?keyword=love">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://teletruyen.com/tim-kiem-nang-cao?keyword=love&page=1"}</script>
+                                    <title>Kết quả tìm kiếm cho “love”</title>
+            <meta property="og:title" content="Kết quả tìm kiếm cho “love”">
+                <meta property="robots" content="noindex, nofollow">
+            <script>
+        var urlSearch = 'https://teletruyen.com/apiSearch';
+        var csrf_token = 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb';
+        var urlRegister = 'https://teletruyen.com/auth-register';
+        var urlLogin = 'https://teletruyen.com/auth-login';
+    </script>
+    <link rel="stylesheet" href="https://teletruyen.com/assets/css/site-fanpage-link-v1.css">
+</head>
+
+<body>
+        <header class="navbar navbar-inverse index-navbar-shadow">
+    <div class="container header-container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#tt-primary-menu" aria-controls="tt-primary-menu" aria-expanded="false"> <span class="sr-only">Menu chính</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            <a class="logo-link" href="/">
+                                    <h1 class="logo">TeleTruyen</h1>
+                            </a>
+            <div class="navbar-right navbar-icons">
+                <div class="search-container">
+                    <button type="button" class="search-icon" aria-label="Tìm kiếm truyện" aria-controls="tt-quick-search" aria-expanded="false"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></button>
+		            <form id="tt-quick-search" class="navbar-form search-form hidden" action="https://teletruyen.com/tim-kiem-nang-cao" method="get" role="search" aria-label="Tìm truyện nhanh">
+				        <div class="form-group search-wrapper">
+                        <input type="text" name="keyword" value="love" placeholder="Tìm kiếm truyện..." class="search-txt" aria-label="Tên truyện" autocomplete="off">
+                        <button type="button" class="search-btn turn-search-off" aria-label="Đóng tìm kiếm"><i class="glyphicon glyphicon-remove" aria-hidden="true"></i></button>
+                            <input type="submit" style="display: none">
+                            <div id="search-result" class="">
+                                <ul class="most-views text-left"></ul>
+                            </div>
+				        </div>
+				    </form>
+				</div>
+                <div class="noti-mobile login-icon">
+                                        <span class="glyphicon glyphicon-log-in log-in-btn" data-toggle="modal" data-target="#info-modal" title="Đăng nhập"></span>
+                                    </div>
+            </div>
+            <div class="clearfix visible-xs"></div>
+            <nav id="tt-primary-menu" class="navbar-right navbar-collapse collapse" aria-label="Menu chính">
+                <div class="visible-xs-block">
+                    <form class="tt-mobile-menu-search" action="https://teletruyen.com/tim-kiem-nang-cao" method="get" role="search" aria-label="Tìm truyện trong menu">
+                        <label for="tt-mobile-keyword" class="sr-only">Tên truyện</label>
+                        <input id="tt-mobile-keyword" type="search" name="keyword" value="love" placeholder="Tìm kiếm truyện" autocomplete="off">
+                        <button type="submit">Tìm</button>
+                    </form>
+                </div>
+                <ul class="nav navbar-nav">
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom  menu-item-home menu-item-4115"><a href="/"><span class="glyphicon glyphicon-home"></span> Trang Chủ</a></li>
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home dropdown">
+                        <a href="https://teletruyen.com/the-loai" class="dropdown-toggle hidden-xs" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-list" aria-hidden="true"></span> Thể loại</a>
+                        <span class="visible-xs-block tt-genre-caption">Thể loại được đọc nhiều</span>
+                                                <ul class="dropdown-menu tt-genre-menu" aria-label="Thể loại được đọc nhiều">
+                                                            <li><a href="https://teletruyen.com/the-loai/manhwa">Manhwa</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/18">18+</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/adult">Adult</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/ngon-tinh">Ngôn Tình</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/hien-dai">Hiện Đại</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/smut">Smut</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/romance">Romance</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/drama">Drama</a></li>
+                                                        <li class="tt-genre-all"><a href="https://teletruyen.com/the-loai">Tất cả thể loại <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item current_page_item">
+                        <a href="https://teletruyen.com/tim-kiem-nang-cao">Danh Sách Truyện</a>
+                    </li>
+                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home"><a href="https://teletruyen.com/random">Ngẫu nhiên</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('tt-quick-search');
+        const opener = document.querySelector('[aria-controls="tt-quick-search"]');
+        const closer = form.querySelector('.turn-search-off');
+        opener.addEventListener('click', () => {
+            opener.setAttribute('aria-expanded', 'true');
+            form.querySelector('input[name="keyword"]').focus();
+        });
+        closer.addEventListener('click', () => {
+            opener.setAttribute('aria-expanded', 'false');
+            opener.focus();
+        });
+        form.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closer.click();
+            }
+        });
+    });
+</script>
+
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-xs" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Đăng Nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form name="loginform" id="loginform"><p class="login-username">
+				<label for="user_login">Địa chỉ email</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" placeholder="Email">
+			</p><p class="login-password">
+				<label for="user_pass">Mật khẩu</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" placeholder="Mật khẩu">
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever"> Tự động đăng nhập</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Đăng nhập">
+			</p></form>            </div>
+            <div class="modal-footer">
+                <p class="help-block text-left"><a href="https://teletruyen.com/dang-ky">Bạn chưa có tài khoản?</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+    <section class="container">
+    <div class="breadcrumb-scroller-container">
+        <ul class="breadcrumb dragscroll breadcrumb-scroller">
+            <li><a href="https://teletruyen.com"><i class="glyphicon glyphicon-home"></i> Trang Chủ</a></li>
+            <li class="active"><a href="https://teletruyen.com/tim-kiem-nang-cao?keyword=love">Kết quả tìm kiếm</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-md-9">
+            <div class="none-box m-b-30">
+                                    <h2 class="blue-title" style="overflow-wrap:anywhere">Kết quả tìm kiếm cho <span style="text-transform:none">“love”</span> (16)</h2>
+                                                                    <form action="https://teletruyen.com/tim-kiem-nang-cao" method="get" class="m-b-15" role="search" aria-label="Tìm trong danh sách truyện">
+                        <label for="tt-results-keyword" class="sr-only">Tên truyện</label>
+                        <div class="input-group">
+                            <input id="tt-results-keyword" class="form-control" type="search" name="keyword" value="love" placeholder="Tìm kiếm truyện">
+                            <span class="input-group-btn"><button class="btn btn-default" type="submit">Tìm</button></span>
+                        </div>
+                    </form>
+                                <div class="comic-list-page">
+                                        <div class="tags">
+                        <a href="https://teletruyen.com/danh-sach/truyen-hot"><span class="glyphicon glyphicon-fire"></span> Hot Nhất</a>
+                        <a href="https://teletruyen.com/danh-sach/xem-nhieu"><span class="glyphicon glyphicon-stats"></span> Xem<span class="hidden-xs"> Nhiều</span></a>
+                        <a class="owl-tag" href="https://teletruyen.com/danh-sach/tron-bo"><span class="glyphicon glyphicon-ok"></span> Trọn Bộ</a>
+                    </div>
+                                        <div class="comic-list-page m-t-15">
+                                                <div class="comic-list m-b-0">
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/lovezero" title="Love:Zero" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/lovezero.jpg" alt="Love:Zero" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/lovezero" title="Love:Zero">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Love:Zero
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/lovezero/chuong-chap-32">Chap Chap 32</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="70.3K">70.3K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="29">29</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/nguoi-tinh-cua-con-no" title="Người Tình Của Con Nợ" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/nguoi-tinh-cua-con-no.jpg" alt="Người Tình Của Con Nợ" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/nguoi-tinh-cua-con-no" title="Người Tình Của Con Nợ">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Người Tình Của Con Nợ
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/nguoi-tinh-cua-con-no/chuong-nguoi-tinh-cua-con-chap-18">Chap Người Tình Của Con [...] – Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="4.5K">4.5K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="4">4</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/novel-lovezero" title="[Novel] Love:Zero" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/novel-lovezero.jpg" alt="[Novel] Love:Zero" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/novel-lovezero" title="[Novel] Love:Zero">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [Novel] Love:Zero
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/novel-lovezero/chuong-178">Chap 178</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="71.3K">71.3K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="4">4</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/nhung-ngay-co-ba-la" title="Những Ngày Cỏ Ba Lá" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="" alt="Những Ngày Cỏ Ba Lá" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/nhung-ngay-co-ba-la" title="Những Ngày Cỏ Ba Lá">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Những Ngày Cỏ Ba Lá
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/nhung-ngay-co-ba-la/chuong-11">Chap 11</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="382">382</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="0">0</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/act-like-you-love-me" title="Act Like You Love Me" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/act-like-you-love-me.jpg" alt="Act Like You Love Me" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/act-like-you-love-me" title="Act Like You Love Me">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Act Like You Love Me
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/act-like-you-love-me/chuong-act-like-you-love-chap-49">Chap Act Like You Love [...] – Chap 49</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="7.8K">7.8K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="1">1</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/benh-yeu" title="Bệnh Yêu" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/benh-yeu.jpg" alt="Bệnh Yêu" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/benh-yeu" title="Bệnh Yêu">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Bệnh Yêu
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/benh-yeu/chuong-146">Chap 146</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="13.2K">13.2K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="2">2</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/chuyen-tinh-cua-ke-khac" title="Chuyện Tình Của Kẻ Khác" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/chuyen-tinh-cua-ke-khac.jpg" alt="Chuyện Tình Của Kẻ Khác" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/chuyen-tinh-cua-ke-khac" title="Chuyện Tình Của Kẻ Khác">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Chuyện Tình Của Kẻ Khác
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/chuyen-tinh-cua-ke-khac/chuong-chuyen-tinh-cua-ke-chap-37">Chap Chuyện Tình Của Kẻ [...] – Chap 37</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="3.9K">3.9K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="0">0</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/cong-anh-ma-chay" title="Cõng Anh Mà Chạy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/cong-anh-ma-chay.jpg" alt="Cõng Anh Mà Chạy" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/cong-anh-ma-chay" title="Cõng Anh Mà Chạy">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Cõng Anh Mà Chạy
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/cong-anh-ma-chay/chuong-81">Chap 81</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="13.5K">13.5K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="4">4</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/18-khoai-lac-khong-ten" title="[18+] Khoái Lạc Không Tên" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/18-khoai-lac-khong-ten.jpg" alt="[18+] Khoái Lạc Không Tên" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/18-khoai-lac-khong-ten" title="[18+] Khoái Lạc Không Tên">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [18+] Khoái Lạc Không Tên
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/18-khoai-lac-khong-ten/chuong-18">Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="6.4K">6.4K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="4">4</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/soi-chi-tinh-yeu" title="Sợi Chỉ Tình Yêu" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/soi-chi-tinh-yeu.jpg" alt="Sợi Chỉ Tình Yêu" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/soi-chi-tinh-yeu" title="Sợi Chỉ Tình Yêu">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Sợi Chỉ Tình Yêu
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/soi-chi-tinh-yeu/chuong-79">Chap 79</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="8.7K">8.7K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="2">2</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/seasons-of-lovesome" title="Seasons of Lovesome" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/seasons-of-lovesome.jpg" alt="Seasons of Lovesome" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/seasons-of-lovesome" title="Seasons of Lovesome">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Seasons of Lovesome
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/seasons-of-lovesome/chuong-80">Chap 80</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="16.2K">16.2K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="7">7</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/18-love-kitsch-crunch" title="[18+] Love Kitsch Crunch" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/18-love-kitsch-crunch.jpg" alt="[18+] Love Kitsch Crunch" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/18-love-kitsch-crunch" title="[18+] Love Kitsch Crunch">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [18+] Love Kitsch Crunch
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/18-love-kitsch-crunch/chuong-18">Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="3.8K">3.8K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="8">8</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/kill-me-love-me" title="kill me love me" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/kill-me-love-me.jpg" alt="kill me love me" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/kill-me-love-me" title="kill me love me">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    kill me love me
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/kill-me-love-me/chuong-16">Chap 16</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="13.7K">13.7K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="3">3</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                3 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/nang-tien-oc-dang-yeu-cua-toi" title="Nàng Tiên Ốc Đáng Yêu Của Tôi" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/nang-tien-oc-dang-yeu-cua-toi.jpg" alt="Nàng Tiên Ốc Đáng Yêu Của Tôi" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/nang-tien-oc-dang-yeu-cua-toi" title="Nàng Tiên Ốc Đáng Yêu Của Tôi">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Nàng Tiên Ốc Đáng Yêu Của Tôi
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/nang-tien-oc-dang-yeu-cua-toi/chuong-33">Chap 33</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="37.4K">37.4K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="28">28</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                3 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/love-game-ty-so-bang-khong.jpg" alt="Love Game: Tỷ Số Bằng Không" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Love Game: Tỷ Số Bằng Không
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/love-game-ty-so-bang-khong/chuong-31">Chap 31</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="18.8K">18.8K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="9">9</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                3 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://teletruyen.com/bua-an-dang-yeu" title="Bữa ăn đáng yêu" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/bua-an-dang-yeu.jpg" alt="Bữa ăn đáng yêu" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://teletruyen.com/bua-an-dang-yeu" title="Bữa ăn đáng yêu">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Bữa ăn đáng yêu
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://teletruyen.com/bua-an-dang-yeu/chuong-4">Chap 4</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="98">98</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="0">0</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                    </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="sidebar col-md-3">
+            <div class="widget">
+                <h3 class="blue-title margin-bottom-15px">Bảng Xếp Hạng</h3>
+                <div>
+                    <ul class="nav nav-tabs margin-bottom-15px">
+                        <li role="presentation" class="active"><a href="#day-charts" aria-controls="day-charts" role="tab" data-toggle="tab">Ngày</a></li>
+                        <li role="presentation"><a href="#week-charts" aria-controls="week-charts" role="tab" data-toggle="tab">Tuần</a></li>
+                        <li role="presentation"><a href="#month-charts" aria-controls="month-charts" role="tab" data-toggle="tab">Tháng</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="day-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/hoa-la-moi-nhu.jpg" alt="Hoa Là Mồi Nhử" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/hoa-la-moi-nhu" title="Hoa Là Mồi Nhử">Hoa Là Mồi Nhử</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="3.9K"></span> 3.9K</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/khong-che-an-tinh-noi-vuon-cay-an-qua.jpg" alt="[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/khong-che-an-tinh-noi-vuon-cay-an-qua" title="[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả">[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="3.2K"></span> 3.2K</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/ke-hoach-trao-doi-me.jpg" alt="Kế Hoạch Trao Đổi Mẹ" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/ke-hoach-trao-doi-me" title="Kế Hoạch Trao Đổi Mẹ">Kế Hoạch Trao Đổi Mẹ</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="3.2K"></span> 3.2K</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18-manh-thu-trong-phong-nhan-giong.jpg" alt="[18+] Mãnh Thú Trong Phòng Nhân Giống" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/18-manh-thu-trong-phong-nhan-giong" title="[18+] Mãnh Thú Trong Phòng Nhân Giống">[18+] Mãnh Thú Trong Phòng Nhân Giống</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="2.4K"></span> 2.4K</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/lop-hoc-bi-mat-secret-class.jpg" alt="Lớp Học Bí Mật - Secret Class" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/lop-hoc-bi-mat-secret-class" title="Lớp Học Bí Mật - Secret Class">Lớp Học Bí Mật - Secret Class</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.8K"></span> 1.8K</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/phuc-hop-ban-thoi-tho-au.jpg" alt="Phức hợp bạn thời thơ ấu" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/phuc-hop-ban-thoi-tho-au" title="Phức hợp bạn thời thơ ấu">Phức hợp bạn thời thơ ấu</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.6K"></span> 1.6K</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/no-luc-cua-gia-su.jpg" alt="Nỗ Lực Của Gia Sư" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/no-luc-cua-gia-su" title="Nỗ Lực Của Gia Sư">Nỗ Lực Của Gia Sư</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.5K"></span> 1.5K</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18-tuyen-tap-truyen-sech-ngan-sieu-hot.jpg" alt="[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/18-tuyen-tap-truyen-sech-ngan-sieu-hot" title="[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT">[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.5K"></span> 1.5K</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/sextoy-ket-noi-khong-day.jpg" alt="Sextoy Kết Nối Không Dây" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/sextoy-ket-noi-khong-day" title="Sextoy Kết Nối Không Dây">Sextoy Kết Nối Không Dây</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.3K"></span> 1.3K</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/cuoc-hon-nhan-bi-cuop-doat.jpg" alt="Cuộc Hôn Nhân Bị Cướp Đoạt" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/cuoc-hon-nhan-bi-cuop-doat" title="Cuộc Hôn Nhân Bị Cướp Đoạt">Cuộc Hôn Nhân Bị Cướp Đoạt</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="1.1K"></span> 1.1K</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                        <div role="tabpanel" class="tab-pane " id="week-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="" alt="Khi trai đẹp hẹn hò" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/khi-trai-dep-hen-ho" title="Khi trai đẹp hẹn hò">Khi trai đẹp hẹn hò</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="240"></span> 240</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="" alt="Trước Khi Cái Chết Chia Lìa Đôi Ta" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/truoc-khi-cai-chet-chia-lia-doi-ta" title="Trước Khi Cái Chết Chia Lìa Đôi Ta">Trước Khi Cái Chết Chia Lìa Đôi Ta</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="223"></span> 223</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/ke-phan-dien-si-tinh.jpg" alt="Kẻ Phản Diện Si Tình" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/ke-phan-dien-si-tinh" title="Kẻ Phản Diện Si Tình">Kẻ Phản Diện Si Tình</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="209"></span> 209</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/ao-to-haru-sac-xanh-thanh-xuan.jpg" alt="Ao to haru - Sắc xanh thanh xuân" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/ao-to-haru-sac-xanh-thanh-xuan" title="Ao to haru - Sắc xanh thanh xuân">Ao to haru - Sắc xanh thanh xuân</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="176"></span> 176</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/dung-treu-choc-doc-nu-trong-sinh-chi-vi-bao-thu.jpg" alt="Đừng Trêu Chọc! Độc Nữ Trọng Sinh Chỉ Vì Báo Thù" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/dung-treu-choc-doc-nu-trong-sinh-chi-vi-bao-thu" title="Đừng Trêu Chọc! Độc Nữ Trọng Sinh Chỉ Vì Báo Thù">Đừng Trêu Chọc! Độc Nữ Trọng Sinh Chỉ Vì Báo Thù</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="175"></span> 175</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="" alt="Hình Phạt Để Kết Thúc" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/hinh-phat-de-ket-thuc" title="Hình Phạt Để Kết Thúc">Hình Phạt Để Kết Thúc</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="160"></span> 160</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/nguoi-dan-ong-cua-ke-khac.jpg" alt="Người Đàn Ông Của Kẻ Khác" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/nguoi-dan-ong-cua-ke-khac" title="Người Đàn Ông Của Kẻ Khác">Người Đàn Ông Của Kẻ Khác</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="157"></span> 157</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/gia-su-bi-mat-cua-ngai-preston.jpg" alt="Gia sư bí mật của ngài Preston" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/gia-su-bi-mat-cua-ngai-preston" title="Gia sư bí mật của ngài Preston">Gia sư bí mật của ngài Preston</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="151"></span> 151</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="" alt="[Novel] Hoạ Sĩ Vẽ Nên Hầm Ngục" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/novel-hoa-si-ve-nen-ham-nguc" title="[Novel] Hoạ Sĩ Vẽ Nên Hầm Ngục">[Novel] Hoạ Sĩ Vẽ Nên Hầm Ngục</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="145"></span> 145</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="" alt="Ngọn Lửa Ẩn Giấu" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/ngon-lua-an-giau" title="Ngọn Lửa Ẩn Giấu">Ngọn Lửa Ẩn Giấu</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="137"></span> 137</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                        <div role="tabpanel" class="tab-pane " id="month-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/ke-hoach-trao-doi-me.jpg" alt="Kế Hoạch Trao Đổi Mẹ" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/ke-hoach-trao-doi-me" title="Kế Hoạch Trao Đổi Mẹ">Kế Hoạch Trao Đổi Mẹ</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="71.4K"></span> 71.4K</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/khong-che-an-tinh-noi-vuon-cay-an-qua.jpg" alt="[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/khong-che-an-tinh-noi-vuon-cay-an-qua" title="[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả">[KHÔNG CHE] Ẩn Tình Nơi Vườn Cây Ăn Quả</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="61.4K"></span> 61.4K</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/hoa-la-moi-nhu.jpg" alt="Hoa Là Mồi Nhử" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/hoa-la-moi-nhu" title="Hoa Là Mồi Nhử">Hoa Là Mồi Nhử</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="51.6K"></span> 51.6K</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18-manh-thu-trong-phong-nhan-giong.jpg" alt="[18+] Mãnh Thú Trong Phòng Nhân Giống" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/18-manh-thu-trong-phong-nhan-giong" title="[18+] Mãnh Thú Trong Phòng Nhân Giống">[18+] Mãnh Thú Trong Phòng Nhân Giống</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="47.7K"></span> 47.7K</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/sextoy-ket-noi-khong-day.jpg" alt="Sextoy Kết Nối Không Dây" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/sextoy-ket-noi-khong-day" title="Sextoy Kết Nối Không Dây">Sextoy Kết Nối Không Dây</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="38.7K"></span> 38.7K</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/lop-hoc-bi-mat-secret-class.jpg" alt="Lớp Học Bí Mật - Secret Class" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/lop-hoc-bi-mat-secret-class" title="Lớp Học Bí Mật - Secret Class">Lớp Học Bí Mật - Secret Class</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="28.4K"></span> 28.4K</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/phuc-hop-ban-thoi-tho-au.jpg" alt="Phức hợp bạn thời thơ ấu" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/phuc-hop-ban-thoi-tho-au" title="Phức hợp bạn thời thơ ấu">Phức hợp bạn thời thơ ấu</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="27.9K"></span> 27.9K</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://teletruyen.com/storage/thumbnails/no-luc-cua-gia-su.jpg" alt="Nỗ Lực Của Gia Sư" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/no-luc-cua-gia-su" title="Nỗ Lực Của Gia Sư">Nỗ Lực Của Gia Sư</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="25.6K"></span> 25.6K</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18-tuyen-tap-truyen-sech-ngan-sieu-hot.jpg" alt="[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/18-tuyen-tap-truyen-sech-ngan-sieu-hot" title="[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT">[18+] Tuyển Tập Truyện Sếch Ngắn Siêu HOT</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="24.8K"></span> 24.8K</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/cuoc-hon-nhan-bi-cuop-doat.jpg" alt="Cuộc Hôn Nhân Bị Cướp Đoạt" src="/assets/images/thumb-default.jpg" onerror="this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://teletruyen.com/cuoc-hon-nhan-bi-cuop-doat" title="Cuộc Hôn Nhân Bị Cướp Đoạt">Cuộc Hôn Nhân Bị Cướp Đoạt</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="19.7K"></span> 19.7K</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                    </div>
+                </div>
+                <hr class="margin-bottom-15px">
+            </div>
+        </div>
+    </div>
+</section>
+    <style>
+.tt-site-footer {
+    --tt-footer-blue: var(--theme-color, #337ab7);
+    --tt-footer-link: var(--dark-default-color, var(--tt-footer-blue));
+    --tt-footer-emphasis: var(--dark-default-color, #23527c);
+    --tt-footer-line: var(--dark-bg-3, #dce4eb);
+    margin-top: 28px;
+    border-top: 1px solid var(--tt-footer-line);
+    background-color: var(--dark-bg-2, var(--blur-3-color, #fff));
+    color: var(--dark-default-color, var(--default-color, #525666));
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+    .tt-site-footer {
+        --tt-footer-link: color-mix(in srgb, var(--tt-footer-blue) 35%, var(--dark-default-color, var(--tt-footer-blue)));
+    }
+}
+
+.tt-site-footer .tt-footer-inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1230px;
+    margin: 0 auto;
+    padding-right: 28px;
+    padding-left: 28px;
+}
+
+.tt-site-footer .tt-footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr) minmax(0, .55fr);
+    gap: 48px;
+    padding-top: 28px;
+    padding-bottom: 26px;
+}
+
+.tt-site-footer a {
+    color: var(--tt-footer-link);
+    text-decoration: none;
+}
+
+.tt-site-footer a:hover,
+.tt-site-footer a:focus-visible {
+    color: var(--tt-footer-emphasis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tt-site-footer a:focus-visible {
+    outline: 2px solid var(--tt-footer-link);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.tt-site-footer a.tt-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    color: var(--tt-footer-link);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.tt-site-footer .tt-footer-spark {
+    font-size: .66em;
+}
+
+.tt-site-footer .tt-footer-description {
+    max-width: 48ch;
+    margin: 14px 0 0;
+    color: inherit;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer .tt-footer-heading {
+    margin: 1px 0 10px;
+    padding-left: 9px;
+    border-left: 3px solid var(--tt-footer-link);
+    color: var(--tt-footer-emphasis);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+.tt-site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tt-site-footer .tt-footer-directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+}
+
+.tt-site-footer .tt-footer-directory a,
+.tt-site-footer .tt-footer-policy a:not([data-fanpage-link]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer a.tt-footer-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 6px 13px 6px 7px;
+    border-radius: 12px;
+    background-color: var(--dark-bg-color, #edf4fa);
+    color: var(--tt-footer-emphasis);
+    overflow-wrap: anywhere;
+}
+
+.tt-site-footer a.tt-footer-contact:hover,
+.tt-site-footer a.tt-footer-contact:focus-visible {
+    background-color: var(--dark-bg-3, #deecf7);
+}
+
+.tt-site-footer .tt-footer-contact-icon {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background-color: var(--tt-footer-blue);
+    color: #fff;
+    font-size: 14px;
+}
+
+.tt-site-footer .tt-footer-contact-copy {
+    display: grid;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.tt-site-footer .tt-footer-contact-copy small {
+    color: var(--dark-default-color, var(--default-color, #525666));
+    font-size: 11px;
+}
+
+.tt-site-footer .tt-footer-contact-copy strong {
+    font-size: 13px;
+}
+
+.tt-site-footer .tt-footer-bar {
+    border-top: 1px solid var(--tt-footer-line);
+    background-color: var(--dark-bg-color, var(--blur-3-color, #fff));
+}
+
+.tt-site-footer .tt-footer-bar-inner,
+.tt-site-footer .tt-footer-policy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tt-site-footer .tt-footer-bar-inner {
+    justify-content: space-between;
+    gap: 6px 26px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 13px;
+}
+
+.tt-site-footer .tt-footer-copyright {
+    margin: 0;
+}
+
+.tt-site-footer .tt-footer-policy {
+    gap: 0 16px;
+}
+
+@media (max-width: 900px) {
+    .tt-site-footer .tt-footer-main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px 36px;
+    }
+
+    .tt-site-footer .tt-footer-intro {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .tt-site-footer .tt-footer-inner {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .tt-site-footer .tt-footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 21px;
+        padding-top: 23px;
+        padding-bottom: 23px;
+    }
+
+    .tt-site-footer .tt-footer-description {
+        margin-top: 8px;
+    }
+
+    .tt-site-footer .tt-footer-directory a,
+    .tt-site-footer .tt-footer-policy a:not([data-fanpage-link]) {
+        min-height: 36px;
+    }
+
+    .tt-site-footer .tt-footer-bar-inner {
+        display: grid;
+        gap: 4px;
+        padding-top: 14px;
+        padding-bottom: 16px;
+    }
+}
+</style>
+<footer class="tt-site-footer" aria-label="Chân trang">
+    <div class="tt-footer-inner tt-footer-main">
+        <div class="tt-footer-intro">
+            <a class="tt-footer-brand" href="https://teletruyen.com">
+                <span class="tt-footer-spark" aria-hidden="true">✦</span>
+                <span>TeleTruyen</span>
+            </a>
+            <p class="tt-footer-description">Đọc truyện tranh tiếng Việt trên TeleTruyen. Khám phá bộ truyện mới, theo dõi những chương vừa cập nhật và quay lại đọc tiếp bộ truyện bạn yêu thích.</p>
+        </div>
+        <nav aria-labelledby="tt-footer-directory-heading">
+            <h2 class="tt-footer-heading" id="tt-footer-directory-heading">Danh mục</h2>
+            <ul class="tt-footer-directory">
+                                    <li><a href="/">Trang chủ</a></li>
+                                    <li><a href="/danh-sach/truyen-moi-cap-nhat">Mới cập nhật</a></li>
+                                    <li><a href="/danh-sach/truyen-tranh-moi">Truyện mới</a></li>
+                                    <li><a href="/#day-charts">Bảng xếp hạng</a></li>
+                                    <li><a href="/tim-kiem-nang-cao">Danh sách truyện</a></li>
+                                    <li><a href="/random">Truyện ngẫu nhiên</a></li>
+                            </ul>
+        </nav>
+        <div>
+            <h2 class="tt-footer-heading">Liên hệ</h2>
+                    </div>
+    </div>
+    <div class="tt-footer-bar">
+        <div class="tt-footer-inner tt-footer-bar-inner">
+            <p class="tt-footer-copyright">© 2026 TeleTruyen</p>
+            <nav aria-label="Thông tin và chính sách">
+                <ul class="tt-footer-policy">
+                                            <li><a href="https://teletruyen.com/thong-tin/gioi-thieu">Giới thiệu</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/dieu-khoan">Điều khoản</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/chinh-sach-bao-mat">Bảo mật</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/dmca">DMCA</a></li>
+                                            <li><a href="https://teletruyen.com/thong-tin/lien-he">Liên hệ</a></li>
+                                        <li><a class="site-fanpage-link"
+   data-fanpage-link href="https://www.facebook.com/profile.php?id=61596706397012">
+    <span class="site-fanpage-link__icon" aria-hidden="true">f</span>
+    <span class="site-fanpage-link__label">Facebook</span>
+</a>
+</li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+                    <!-- managed-footer-links -->
+                <div style="display:none" class="col-md-3">
+                            <a href="https://keoworldcup2026.tv">kèo bóng đá</a>
+                            <a href="https://adidas-fifa.com">soi kèo bóng đá</a>
+                            <a href="https://zhi.in.net/">go88</a>
+                            <a href="https://tylebongda.biz">tỷ lệ bóng đá</a>
+                            <a href="https://sunwin.spot/">https://sunwin.spot/</a>
+                            <a href="https://xocdia38.com/">https://xocdia38.com/</a>
+                            <a href="https://go88w.com">go88</a>
+                            <a href="https://sunwin22.com">SUNWIN</a>
+                            <a href="https://tinsoikeo1.com">keonhacai5</a>
+                            <a href="https://u888vip.org/">u888vip</a>
+                            <a href="https://nowgoal.ing/">nowgoal</a>
+                            <a href="https://experts-univers.com/">truc tiep bong da xoilac</a>
+                            <a href="https://www.mobilehci09.org/">ดูบอล</a>
+                            <a href="https://kqbd39.com/">https://kqbd39.com/</a>
+                            <a href="https://alahlyg.sa.com/">https://alahlyg.sa.com/</a>
+                            <a href="https://sunwinmobile.com/">sunwinmobile</a>
+                            <a href="https://hitclub247.jp.net/">hitclub</a>
+                            <a href="https://nettruyenbb.com/">nettruyen</a>
+                            <a href="https://nowgoal.wales/">nowgoal</a>
+                            <a href="https://tylekeo24h.club/">kèo nhà cái</a>
+                            <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
+                            <a href="https://kqbd24h.site/">kqbd</a>
+                            <a href="https://b52clubs.golf/">B52 club</a>
+                            <a href="https://go88me.net">GO88</a>
+                            <a href="https://xoso66io.com/">https://xoso66io.com/</a>
+                            <a href="https://xoso66c.com/">xoso66c.com</a>
+                            <a href="https://xoso66.courses/">https://xoso66.courses/</a>
+                            <a href="https://qh88alf.com/">https://qh88alf.com/</a>
+                            <a href="https://sunwinf.jp.net/">sunwin</a>
+                            <a href="https://hello88.com.vc/">HELLO88</a>
+                            <a href="https://xocdia88.com.vc">xocdia88</a>
+                            <a href="https://8kbet.mov">8kbet</a>
+                            <a href="https://fb68.com.vc">fb68</a>
+                            <a href="https://sunwin69.net/">sunwinmobile</a>
+                            <a href="https://phimmoic.cc">phimmoi</a>
+                            <a href="https://ketquabongda.kim/">kqbd</a>
+                            <a href="https://ok365.ru.com/">ok365</a>
+                            <a href="https://tt88casino.bet/">TT88</a>
+                            <a href="https://hello88tv.com/">hello88</a>
+                            <a href="https://allianzi.co.uk/">hello88</a>
+                            <a href="https://888new.football/">888new</a>
+                            <a href="https://888bb.ing/">888B</a>
+                            <a href="https://good8898.com/">good88</a>
+                            <a href="https://uu88.bz/">uu88</a>
+                            <a href="https://23winlv.com/">23win</a>
+                            <a href="https://78win.soccer/">78win</a>
+                            <a href="https://358winvn.win/">358win</a>
+                            <a href="https://motchillwe.org/">motchill</a>
+                            <a href="https://cakhiatvc.io/">Cakhia</a>
+                            <a href="https://cakhiatvc.live/">CakhiaTV</a>
+                            <a href="https://gavangtv.chat/">GavangTV</a>
+                            <a href="https://sutbongtv.channel/">SutbongTV</a>
+                    </div>
+    </footer>
+    <div id="tt-page-tools" role="navigation" aria-label="Thanh điều khiển trang" class="footer-tools-bar text-center hidden ">
+        <div class="container">
+            <div class="auto-scroll-container">
+                <a class="tt-tool" href="https://teletruyen.com" aria-label="Về trang chủ" title="Về trang chủ"><span class="glyphicon glyphicon-home" aria-hidden="true"></span></a>
+                <span class="divide-bar"></span>
+                                <button type="button" id="turn-light" class="tt-tool fas fa-lightbulb" aria-label="Chế độ tối" aria-pressed="false" title="Chuyển sang sáng/tối"></button>
+            </div>
+        </div>
+    </div>
+    <div id="go-to-top" class="back-to-top" style="display: none;"><span class="glyphicon glyphicon-chevron-up" title="Trở lên trên"></span></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.min.js" integrity="sha512-VMl48m6saA54JWGUPVnSqp9gDFdJ1XPIKHAI+SP05D93n+Ma5T8osuxhTnxNvFfc5zVF+bWbxmCCj4EbsWUVyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+        });
+    </script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" id="jquery-js"></script>
+    <script src="https://teletruyen.com/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script>
+        $('#loginform').submit(function(e){
+            e.preventDefault();
+            var email = $('#user_login').val();
+            var password = $('#user_pass').val();
+            $.ajax({
+                url: "https://teletruyen.com/auth-login",
+                type: "POST",
+                data: {
+                    email: email,
+                    password: password,
+                    _token: "iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb"
+                },
+                success: function(data){
+                    if(data.status == 'success'){
+                        window.location.href = "/";
+                    }else{
+                        alert(data.message);
+                    }
+                }
+            });
+        });
+        $('.navbar-user-avatar').click(function(){
+            $('.user-info-container').toggleClass('hidden');
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const toolbar = document.querySelector('.footer-tools-bar');
+            if (!toolbar) return;
+            let previousY = window.scrollY;
+            window.addEventListener('scroll', function () {
+                const y = window.scrollY;
+                if (!toolbar.querySelector(':focus-visible')) {
+                    toolbar.classList.toggle('hidden', !(y > 50 && y < previousY));
+                }
+                previousY = y;
+            }, {passive: true});
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const button = document.getElementById('turn-light');
+            const stylesheet = document.getElementById('dark-mode-css');
+            if (!button || !stylesheet) return;
+            const icon = button.querySelector('.fas') || button;
+            let dark = false;
+            try { dark = localStorage.getItem('theme') === 'dark'; } catch {}
+            function applyTheme() {
+                if (dark) stylesheet.href = '/assets/css/dark-v1.1.3.min.css';
+                else stylesheet.removeAttribute('href');
+                icon.classList.toggle('fa-moon', dark);
+                icon.classList.toggle('fa-lightbulb', !dark);
+                button.setAttribute('aria-pressed', String(dark));
+            }
+            applyTheme();
+            button.addEventListener('click', function () {
+                dark = !dark;
+                applyTheme();
+                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+            });
+        });
+    </script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const o=document.getElementById("go-to-top");window.addEventListener("scroll",(function(){window.scrollY>100?o.style.display="block":o.style.display="none"})),o.addEventListener("click",(function(){window.scrollTo({top:0,behavior:"smooth"})}))}));</script>
+    <script>let debounceTimer;$(".search-icon").click((function(){$(".search-form").toggleClass("hidden"),$(".navbar-nav").toggleClass("hidden"),$(".noti-mobile").toggleClass("hidden"),$(window).width()<768&&($(".search-form").toggleClass("right-search"),$(".logo-link").toggleClass("hidden")),$(this).toggleClass("hidden")})),$(".turn-search-off").click((function(){$(".search-form").toggleClass("hidden"),$(".navbar-nav").toggleClass("hidden"),$(".noti-mobile").toggleClass("hidden"),$(".search-icon").toggleClass("hidden"),$(window).width()<768&&($(".search-form").toggleClass("right-search"),$(".logo-link").toggleClass("hidden"))})),$(".search-txt").keyup((function(){const e=$(this).val();clearTimeout(debounceTimer),debounceTimer=setTimeout((function(){e.length>0?($("#search-result").addClass("search-result"),$.ajax({url:urlSearch,type:"POST",data:{keyword:e,_token:csrf_token},success:function(e){$("#search-result ul").html(e)}})):($("#search-result ul").html(""),$("#search-result").removeClass("search-result"))}),300)}));</script>
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"60b0af7ceeed4dc0a3ce26b297968595","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

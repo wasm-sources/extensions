@@ -1,0 +1,152 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 7537715367149829912
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "preferred_mirror",
+   "title": "Preferred Mirror",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "0",
+   "default": "0",
+   "entries": [
+    "comix.to",
+    "comix.ws"
+   ],
+   "entryValues": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "type": "ListPreference",
+   "key": "pref_content_rating",
+   "title": "Content rating",
+   "summary": "Maximum content rating shown in popular, latest, and search results. The Content rating filter in search overrides this. Current: %s.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "suggestive",
+   "default": "suggestive",
+   "entries": [
+    "Show all",
+    "Safe only",
+    "Up to Suggestive",
+    "Up to Erotica",
+    "Up to Pornographic"
+   ],
+   "entryValues": [
+    "",
+    "safe",
+    "suggestive",
+    "erotica",
+    "pornographic"
+   ]
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "pref_blocked_genres",
+   "title": "Blocked genres",
+   "summary": "Genres always excluded from results. The search filter can still include a blocked genre as a one-off override.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [
+    "Action",
+    "Adult",
+    "Adventure",
+    "Boys Love",
+    "Comedy",
+    "Crime",
+    "Drama",
+    "Ecchi",
+    "Fantasy",
+    "Girls Love",
+    "Harem",
+    "Hentai",
+    "Historical",
+    "Horror",
+    "Isekai",
+    "Magical Girls",
+    "Mature",
+    "Mecha",
+    "Medical",
+    "Mystery",
+    "Philosophical",
+    "Psychological",
+    "Romance",
+    "Sci-Fi",
+    "Slice of Life",
+    "Smut",
+    "Sports",
+    "Superhero",
+    "Thriller",
+    "Tragedy",
+    "Wuxia"
+   ],
+   "entryValues": [
+    "6",
+    "87264",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "87265",
+    "12",
+    "13",
+    "40",
+    "87266",
+    "14",
+    "15",
+    "16",
+    "17",
+    "87267",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "87268",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_deduplicate_chapters",
+   "title": "Deduplicate Chapters",
+   "summary": "Remove duplicate chapters from the chapter list.\nOfficial chapters (Comix-marked) are preferred, followed by the highest-voted or most recent.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_scanlator_blacklist",
+   "title": "Blocked groups",
+   "summary": "Hide chapters from these groups. Comma-separated group names or group IDs (e.g., 'Violet Scans, 307').",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Blocked groups",
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1796442672597
+}

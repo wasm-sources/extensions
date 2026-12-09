@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<title>Sequential Art</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<style>
+body {font-family: "Raleway", sans-serif}
+body, html {height:100%;min-height:400px;min-width:540px;}
+.bg {
+  background-color: white;
+  min-height: 100%;
+}
+</style>
+<script>
+// Left Right keyboard binding
+document.onkeyup = function(e) {
+  var key = e.which || e.keyCode;
+  if (document.activeElement.tagName == "INPUT") {
+    //Inside an input, do nothing
+  }
+  else if (key == 37) {
+    document.getElementById("backOne").click();
+  }
+  else if (key == 39) {
+    document.getElementById("forwardOne").click();
+  }
+};
+// Touch device left/right swipe start
+var start = null;
+window.addEventListener(
+  "touchstart",
+  function(event) {
+    if (event.touches.length === 1) {
+      //only one finger touch
+      start = event.touches.item(0).clientX;
+    }
+    else {
+      //more than one finger touch - reset
+      start = null;
+    }
+  }
+);
+// Touch device left/right swipe stop
+window.addEventListener(
+  "touchend",function(event) {
+    var offset = 100;
+    if (start) {
+      //the only finger that hit the screen left it
+      var end = event.changedTouches.item(0).clientX;
+      if (end > start + offset) {
+        document.getElementById("backOne").click();
+        }
+      if (end < start - offset ) {
+        document.getElementById("forwardOne").click();
+      }
+    }
+  }
+);
+</script>
+
+<body>
+<div class="bg w3-display-container w3-text-black">
+
+<div class="w3-display-topleft w3-padding-large"><a href="\index.html"><img title="Click to go home" id="logo" src="CC_New_Sequential_art_Button.jpg" /></a></div>
+
+<div class="w3-display-topright w3-padding-large">Last updated: 28th November 2026</div>
+
+<div class="w3-display-middle" style="width:75%;text-align:center">
+    <img class="w3-image" src="SA_1290_small.jpg" />
+  <div class="w3-bar w3-grey" style="margin:0;text-align:center"><a href="/sequentialart.php?s=1"><img src="Nav_First.gif" title="First" /></a><a href="/sequentialart.php?s=1280"><img src="Nav_BackTen.gif" title="Back 10" /></a><a id="backOne" href="/sequentialart.php?s=1289"><img src="Nav_BackOne.gif" title="Back one" /></a><form style="display:inline;" method="post" action="/sequentialart.php"><input class="w3-round" style="width:4em;text-align:center;" type="text" name="s" value="1290" onKeyPress="return submitonenter(this,event)" title="Jump to number" /></form><img src="Nav_Blank.gif" /><img src="Nav_Blank.gif" /><img src="Nav_Blank.gif" />
+  </div>
+</div>
+<div class="w3-display-bottomleft w3-padding-large">
+<p class="">All material is copyright &copy; 2026 Phillip M Jackson</p>
+<p class="w3-small">Comic viewer by B3tard, <a href="http://b3ta.com/users/profile.php?id=771">Andy_control</a></p>
+</div>
+</body>
+</html>

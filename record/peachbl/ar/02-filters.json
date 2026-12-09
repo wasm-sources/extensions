@@ -1,0 +1,88 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1091157818486681267
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "الترتيب",
+   "values": [
+    "آخر تحديث",
+    "أحدث إضافة",
+    "الأكثر مشاهدة",
+    "الأعلى تقييماً",
+    "الأكثر فصولاً",
+    "أبجدياً",
+    "عشوائي"
+   ],
+   "default": 2
+  },
+  {
+   "type": "Select",
+   "name": "المحتوى",
+   "values": [
+    "الكل",
+    "آمن",
+    "للكبار +18"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "النوع",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "comic",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "manha",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "manhwa",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "الحالة",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "stopped",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "اضغط على 'إعادة تعيين' لتحميل الفلاتر"
+  }
+ ],
+ "recordedAt": 1796597692301
+}

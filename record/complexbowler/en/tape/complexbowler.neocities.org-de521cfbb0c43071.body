@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/gj35sYFS/icon.png">
+    <title>Captain Tsubasa Chapter 109</title>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+            background-color: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: transparent;
+            border-radius: 4px;
+        }
+
+        body:hover::-webkit-scrollbar-thumb {
+            background-color: rgba(128, 128, 128, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            transition: background-color 0.3s ease-in-out;
+        }
+        body {
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            transition: top 0.3s;
+        }
+        
+        .controls.hide {
+            top: -50px;
+        }
+
+        .controls button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .merged-image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 100%;
+            max-height: 100%;
+            overflow: visible;
+            position: relative;
+        }
+
+        .merged-image-container img {
+            max-width: 100%;
+            max-height: calc(100vh);
+            display: block;
+            object-fit: contain;
+            flex-grow: 1;
+        }
+
+        .double {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            gap: 0px;
+        }
+
+        .double .merged-image-container {
+            max-width: 50%;
+        }
+
+        a {
+          color: #76a9ff;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+ 
+        a:visited {
+          color: #b07bff;
+        }
+ 
+        a:hover {
+          color: #ffcc00;
+          text-decoration: underline;
+        }
+ 
+        a:active {
+          color: #ff5733;
+        }
+        footer {
+          text-align: center;
+          margin-top: 5px;
+          padding-top: 5px;
+          font-size: 0.9em;
+          color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button id="homePage" onclick="window.location.href='https://complexbowler.neocities.org'">📂</button>
+        <button id="layoutToggle">📖</button>
+        <button id="fitToggle">↔️</button>
+        <button id="coffee" onclick="window.open('https://buymeacoffee.com/complex_bowler', '_blank')">☕</button>
+        <button id="prev" onclick="window.location.href = 'rsf108'">⬅️</button>
+        <button id="next" onclick="window.location.href = 'rsf110'">➡️</button>
+    </div>
+    <div class="container" id="mangaContainer"></div>
+    <script>
+        const input_images = [
+"https://cdn.imgchest.com/files/8d9ac0c6fd82.png",
+"https://cdn.imgchest.com/files/f99912ce4afc.png",
+"https://cdn.imgchest.com/files/8c724f1976db.png",
+"https://cdn.imgchest.com/files/0effb269fcbe.png",
+"https://cdn.imgchest.com/files/a9c9eff02ec0.png",
+"https://cdn.imgchest.com/files/921a8cb6ff30.png",
+"https://cdn.imgchest.com/files/c6d00631e0d2.png",
+"https://cdn.imgchest.com/files/972b9a05b3ba.png",
+"https://cdn.imgchest.com/files/0284c07d755a.png",
+"https://cdn.imgchest.com/files/a7be07237351.png",
+"https://cdn.imgchest.com/files/094b05214011.png",
+"https://cdn.imgchest.com/files/998bdb553dca.png",
+"https://cdn.imgchest.com/files/85b5224a2b5b.png",
+"https://cdn.imgchest.com/files/15a33298deda.png",
+"https://cdn.imgchest.com/files/ffc58e8914f3.png",
+"https://cdn.imgchest.com/files/a100c5cea25e.png",
+"https://cdn.imgchest.com/files/ba02b90b20a3.png",
+"https://cdn.imgchest.com/files/0e8cd640f967.png",
+"https://cdn.imgchest.com/files/9106069c8106.png",
+"https://cdn.imgchest.com/files/56af6ef4e0de.png",
+"https://cdn.imgchest.com/files/e8e3c642b088.png",
+"https://cdn.imgchest.com/files/d5cf046ae237.png",
+"https://cdn.imgchest.com/files/16d9e5ec7e3e.png",
+"https://cdn.imgchest.com/files/148ffa33248d.png",
+"https://cdn.imgchest.com/files/98df54342070.png",
+"https://cdn.imgchest.com/files/1503a8f3b2e6.png",
+"https://cdn.imgchest.com/files/c5830203a338.png"
+        ];
+        let darkMode = true;
+        let doublePage = false;
+        let currentIndex = 0;
+        const subImagesPerContainer = 1;
+        const forcedDoublePageIndices = [];
+        const container = document.getElementById("mangaContainer");
+        let fitWidth = false;
+
+        function createMergedImage(startIndex, count) {
+            if (startIndex < input_images.length) {
+                const mergedContainer = document.createElement("div");
+                mergedContainer.className = "merged-image-container";
+                for (let i = 0; i < count; i++) {
+                    const index = startIndex + i;
+                    if (index < input_images.length) {
+                        const img = document.createElement("img");
+                        img.src = input_images[index];
+                        img.style.maxHeight = fitWidth ? '100%' : `calc(100vh / ${count})`;
+                        img.style.maxWidth = fitWidth ? '100%' : '';
+                        img.style.objectFit = fitWidth ? 'contain' : 'contain';
+                        mergedContainer.appendChild(img);
+                    }
+                }
+                return mergedContainer;
+            }
+            return null;
+        }
+
+        function renderPages() {
+            container.innerHTML = "";
+            let i = 0;
+            let forcedIndex = 0;
+            while (i < input_images.length) {
+                const row = document.createElement("div");
+                row.className = "row";
+                row.dataset.index = Math.floor(i / subImagesPerContainer);
+                const currentForcedStart = forcedDoublePageIndices[forcedIndex];
+                const numberOfForced = subImagesPerContainer * 2;
+                if (forcedIndex < forcedDoublePageIndices.length && i === currentForcedStart && i + numberOfForced <= input_images.length) {
+                    row.classList.add("double");
+                    // First container
+                    const mergedImage1 = createMergedImage(i, subImagesPerContainer);
+                    if (mergedImage1) {
+                        row.appendChild(mergedImage1);
+                    }
+                    // Second container
+                    const mergedImage2 = createMergedImage(i + subImagesPerContainer, subImagesPerContainer);
+                    if (mergedImage2) {
+                        row.appendChild(mergedImage2);
+                    }
+                    container.appendChild(row);
+                    i += numberOfForced;
+                    forcedIndex++;
+                    continue;
+                }
+                const createRegularMergedImageRow = (startIndex, count) => {
+                    const mergedImage = createMergedImage(startIndex, count);
+                    if (mergedImage) {
+                        row.appendChild(mergedImage);
+                        container.appendChild(row);
+                        return true;
+                    }
+                    return false;
+                };
+                if (doublePage) {
+                    const isForced = forcedDoublePageIndices.some(start => i >= start && i < start + numberOfForced);
+                    if (!isForced) {
+                        row.classList.add("double");
+                        const mergedImage1 = createMergedImage(i, subImagesPerContainer);
+                        if (mergedImage1) {
+                            row.appendChild(mergedImage1);
+                            i += subImagesPerContainer;
+                        }
+                        if (i < input_images.length && !forcedDoublePageIndices.some(start => i >= start && i < start + numberOfForced)) {
+                            const mergedImage2 = createMergedImage(i, subImagesPerContainer);
+                            if (mergedImage2) {
+                                row.appendChild(mergedImage2);
+                                i += subImagesPerContainer;
+                            }
+                        }
+                        container.appendChild(row);
+                    } else {
+                        i += subImagesPerContainer;
+                    }
+                } else {
+                    const isForced = forcedDoublePageIndices.some(start => i >= start && i < start + numberOfForced);
+                    if (!isForced) {
+                        if (createRegularMergedImageRow(i, subImagesPerContainer)) {
+                            i += subImagesPerContainer;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        i += subImagesPerContainer;
+                    }
+                }
+            }
+        }
+
+        function scrollToPage(index) {
+            const rows = document.querySelectorAll(".row");
+            if (index >= 0 && index < rows.length) {
+                currentIndex = index;
+                rows[index].scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }
+        document.getElementById("fitToggle").addEventListener("click", () =>{
+            fitWidth = !fitWidth;
+            renderPages();
+        })
+        document.getElementById("layoutToggle").addEventListener("click", () => {
+            doublePage = !doublePage;
+            renderPages();
+            currentIndex = 0;
+            scrollToPage(currentIndex);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+                scrollToPage(currentIndex + 1);
+            } else if (e.key === "ArrowLeft") {
+                scrollToPage(currentIndex - 1);
+            }
+        });
+        let lastScrollTop = 0;
+        const controls = document.querySelector('.controls');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                // Scroll down
+                controls.classList.add('hide');
+            } else {
+                // Scroll up
+                controls.classList.remove('hide');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+        
+        renderPages();
+    </script>
+    <footer>
+      <a href="https://evadereprimand.com/k1tdwtcz3?key=2f249f218ab7b7f1b73714cd311cdc07" target="_blank">
+        <img src="https://complexbowler.neocities.org/ad.png" alt="Advertisement" style="max-width: 100%; max-height: 25vh;">
+      </a>
+    </footer>
+</body>
+</html>

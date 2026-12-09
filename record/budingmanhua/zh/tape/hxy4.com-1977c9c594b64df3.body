@@ -1,0 +1,599 @@
+        <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>漫画分类-布丁漫画</title>
+
+    
+<!-- 结构化数据 -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "布丁漫画",
+    "url": "https://hxy4.com",
+    "description": "免费漫画在线阅读",
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hxy4.com/search?keyword={search_term_string}",
+        "query-input": "required name=search_term_string"
+    }
+}
+</script>
+    
+    <!-- Open Graph 标签 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="布丁漫画">
+    <meta property="og:locale" content="zh_CN">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    
+    <link rel="stylesheet" type="text/css" href="/static/css/reset.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/mstyle.css">
+    
+    <link rel="preload" href="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js" as="script">
+    <link rel="preload" href="https://lib.baomitu.com/vue/2.7.16/vue.min.js" as="script">
+    <script src="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com.ij0.cc/jquery/2.7.16/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com/vue/2.7.16/vue.min.js"></script>
+    <script src="https://lib.baomitu.com/axios/1.6.8/axios.min.js"></script>
+    <script src="https://cdn.bootcss.com/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+    <script src="/static/js/index.js"></script>
+</head>
+
+<body class="bg-gray">
+
+<div class="normal-top">
+    <a href="/">
+        <img class="normal-top-back" src="/static/images/normal-top-back.png" alt="后退">
+    </a>
+    <span class="normal-top-title">布丁漫画</span>
+    <div class="normal-top-right"> <a href="/search/">
+        <img class="normal-top-right-search" src="/static/images/top-right-search.png"></a>
+        <a href="/ucenter">
+            <img class="normal-top-right-avatar" src="/static/images/mmrtx.gif">
+        </a>
+    </div>
+</div>
+<script src="https://js.fuchajia.com/js/dp-cpm.js" type="text/javascript"></script>
+<div id="app">
+    <div class="manga-list-bar">
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=3&end=-1" onclick="active(this)" class="manga-list-bar-item">韩漫</a>
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=2&end=-1" onclick="active(this)" class="manga-list-bar-item">日漫</a>
+        <a href="/booklist?cate=%E5%85%A8%E9%83%A8&area=1&end=-1" onclick="active(this)" class="manga-list-bar-item">国漫</a>
+        <a class="manga-list-bar-right " id="manga-list-bar-right">分类</a>
+        <div class="manga-list-bar-right-down" id="manga-list-bar-right-down" style="display:none;overflow-y: scroll;">
+            <a class="manga-list-bar-right-down-item " onclick="active2(this)"
+               data-val="全部">全部</a>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="dfbd&quot;&gt;&lt;u&gt;fhj&lt;/u&gt;">dfbd&quot;&gt;&lt;u&gt;fhj&lt;/u&gt;</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="恐怖">恐怖</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="科幻">科幻</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="悬疑">悬疑</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="真人">真人</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="穿越">穿越</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="战争">战争</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item active"
+                   onclick="active2(this)" data-val="后宫">后宫</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="霸总">霸总</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="搞笑">搞笑</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="生活">生活</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="恋爱">恋爱</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="校园">校园</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="修真">修真</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="玄幻">玄幻</a>
+            </div>
+                        <div>
+                <a class="manga-list-bar-right-down-item "
+                   onclick="active2(this)" data-val="热血">热血</a>
+            </div>
+                    </div>
+    </div>
+    <div class="manga-list" style="border:none;background-color:#f8f8f8;padding-top: 87px;">
+        <ul class="manga-list-2">
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127329" title="两百年契约">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/43508/9df7f520e6737ff52b8f725c8d7ebb93.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127329" title="两百年契约">两百年契约</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    他们是一群恶棍、怪咖和有问题的家伙：彼得&middot;奎尔,又名星爵，毁灭者德拉克斯，卡魔拉，火箭浣熊和格鲁特，他们起初只关注自身的利益，但随后发现当宇宙面临危机时，他们无法袖手旁观.他们虽然没有官方管辖权，但如果你在银河系里遇到了麻烦（或者得知了一桩大买卖）,那么你都可以呼叫银河护卫队！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126863" title="废萌萝莉大首领和她的大叔部下">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/9ec49825d325340426e2876d299102b9.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126863" title="废萌萝莉大首领和她的大叔部下">废萌萝莉大首领和她的大叔部下</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    新的学期，男子高中生阿比仓升到了高二。担任他们班主任的是有著&ldquo;惹到就会被诅咒&rdquo;这一传言，人称&ldquo;可怕老师&rdquo;的鶸村日和老师。在某天放学后，阿比仓目击到了这位&ldquo;可怕老师&rdquo;不为人知的另一面&hellip;&hellip;遇到了意想不到的反差！会激起保护欲的弱弱恋爱喜剧！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127301" title="异界魔王与召唤少女的隶属魔术">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/5fce750b66a81f7868a0ba76657e19d6.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127301" title="异界魔王与召唤少女的隶属魔术">异界魔王与召唤少女的隶属魔术</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    野乃子同学的女朋友君-蜂若丸                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127295" title="博丽灵梦大感谢祭">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44807/72815c7fd084f7c18d99c1eaba2a9419.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127295" title="博丽灵梦大感谢祭">博丽灵梦大感谢祭</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    朔风将至                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126684" title="本应被弃的恶毒妻子，竟被冷冽侯爵万般宠溺">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/37401/4dc1b4d2c620b5baf9d5c104d4aebcf8.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126684" title="本应被弃的恶毒妻子，竟被冷冽侯爵万般宠溺">本应被弃的恶毒妻子，竟被冷冽侯爵万般宠溺</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    身为二孩母亲的卡秋娅，在养育孩子的同时兼职做著冒险者行李搬运工的工作。正当她每日奔波于育儿与工作之间时，某天竟获得女神赐予技能，从此启全新冒险生涯！令人好奇的武器竟是...「长勺」与「锅盖」！？新手妈妈冒险者启「悠闲无双」模式！轻松愉快的冒险谭，就此拉帷幕！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127255" title="那就这样">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44862/8f57c439532af8a6929eaa5e382fd99c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127255" title="那就这样">那就这样</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    讲述习惯使用成人玩具自慰的上班族水泽，意外得知自己的声音被隔壁邻居山口听见，随后两人之间的一段恋爱故事。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124287" title="伊吹大小姐的迷弟执事">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/36884/5634d5113a6abe00e93c10494a06581c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124287" title="伊吹大小姐的迷弟执事">伊吹大小姐的迷弟执事</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    无论是疾病时，还是健康时。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127238" title="野蛮人的奇幻生存记">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44723/86e1819ef3d40ce73cc04b257ce9796b.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127238" title="野蛮人的奇幻生存记">野蛮人的奇幻生存记</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    本该早已被勇者打倒的魔王，在现代复活了。作为勇者之子、背负厚望的阿尔弗利特，实力却只是&ldquo;一般&rdquo;。为了保护他，国家选拔出了三名少女担任护卫。可她们无一例外，都盯著&ldquo;勇者的正妻&rdquo;的位子&hellip;&hellip;？与比魔王更难缠的美女们同行的后宫冒险谭，就此幕&mdash;&mdash;！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127235" title="寂静之战">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44836/cac7a409d8cff68fa363d06a510ea30c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127235" title="寂静之战">寂静之战</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    将零花钱都快花光了的善子还是抽不到最新的梨梨UR，为此她想借梨子的手来帮自己抽卡，没想到两人竟意外的进入了AS的世界...                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127080" title="雪豹丁真">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44071/c0de303195451314f1a20557e4883658.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127080" title="雪豹丁真">雪豹丁真</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    暑假晒得黝黑的同桌，目光总是不自觉落在雪白的他身上，燥热夏日里即将启的第二学期，还能一如往常吗？                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127221" title="最强勇者幸雄穿越异世界开启第二人生">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44498/c9e54da26425a0393585d0a82464269c.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127221" title="最强勇者幸雄穿越异世界开启第二人生">最强勇者幸雄穿越异世界开启第二人生</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    人类变成「兽」的灾害&mdash;&mdash;???（兽病）?肆虐首尔。一个格外敏锐的少年，独自照顾著唯一的家人、生病的弟弟。某天医院里发生了不明事件，想守住弟弟的少年，在人与兽的边界上再次睁了眼。「我保证&mdash;&mdash;一定会把你找回来。哪怕变成兽。」                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127219" title="超自研与超能力者">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/b4b1cc19d9857c076fc125f2bfcb0d6d.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127219" title="超自研与超能力者">超自研与超能力者</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    伊东纪理，社会人第三年。堆积的提神饮料，工作不顺，性骚扰职场与PUA人渣男友。怀抱著「想要成为对他人有所帮助的人」的心愿，在艰难的日子里，一封信悄然而至。那宣示著她自由生活的权利。25岁，单方面奉献的生活即将结束。而人生最大最终的复仇即将始！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124558" title="王牌与四棒">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/1fdf7ee27d2967604aeeea07141c6e61.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124558" title="王牌与四棒">王牌与四棒</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    大俞为了替皇帝挡灾，立了位男皇后。没想到男后野心太大，最后被皇帝亲手斩杀。与男后同名同姓的大学生苑君欢感叹其不知足，却没想到有天晕倒，醒来后竟发现自己&mdash;&mdash;居然真的穿到男后身上了！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/125026" title="缠人的后辈酱总是引诱我">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/59af62c3745b82059c389cee1c32b9b6.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/125026" title="缠人的后辈酱总是引诱我">缠人的后辈酱总是引诱我</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    「这份恋情如同火箭那般升上天空」木之嶋宇宙火箭研究部随手上传了一段点火试验记录视频，结果爆炸的不仅是承载著宇航梦想的混合式引擎，还有偶然入镜的引擎班学生「惑菖蒲」的可爱模样。因自己的「可爱」在世间爆红感到困扰的「惑菖蒲」，其实更希望某人能认为她可爱&hellip;&hellip;《疑似后宫》作者齐藤佑新作，始于一段视频的青春[]春BUZZ恋爱喜剧[-折叠]                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126589" title="Neuro4koma">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/2065a5464315d8911ad19fb945a13359.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126589" title="Neuro4koma">Neuro4koma</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    在ABO世界挣扎的失忆分化人迪耶戈，拥有致命的超能力与伴随的剧烈痛苦。为守护偷出的关键数据包，他不断浴血战斗，躲避&ldquo;哈蒙德&middot;斯&rdquo;企业的致命追杀。失落的记忆、身体的极限与神秘搭档纳因的羁绊，交织于这座暮光之城的阴影之下...                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124303" title="直到那天成为童话">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40625/d139311e7003ec0be469e495d9e7ce42.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124303" title="直到那天成为童话">直到那天成为童话</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    品性高洁、容貌端丽的风纪委员长&middot;想井巡。她虽绝不容忍风纪紊乱，实际上却是一位对略带情色的青春恋爱喜剧《不思议☆校园》情有独钟的御宅族&hellip;&hellip;！某天，巡与转校生&middot;深之濑相遇，两人因对心爱的《咪啦☆校园》产生解读分歧而突然爆发冲突&hellip;&hellip;！？怀揣无法言说秘密的御宅族，与比任何人都更了解《不思议☆校园》的转校生，                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127026" title="魔理沙和爱丽丝的回忆往事">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44022/0fab9ebaca62ddeb08c1580764c0bda5.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127026" title="魔理沙和爱丽丝的回忆往事">魔理沙和爱丽丝的回忆往事</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    【明明两情相悦却无法触碰！既感人又可爱的、虚幻恋爱喜剧！！】某天，死去的女友突然回来了！还来不及高兴，我一碰到她，那个部位就会成佛消失，身体的一部分就这样不见了&mdash;&mdash;。「无论如何都想碰你」的幽灵女友，与「不能碰也没关系，只要在一起就好」的活人男友。不能牵手，不能拥抱，也不能接吻。但还是                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127175" title="轻松软绵监禁生活">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44573/a34a0bb336fbc9aeb0cdc42c4b28d419.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127175" title="轻松软绵监禁生活">轻松软绵监禁生活</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    《StarSavior》（星之救援者）官方四格漫画                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127195" title="志贵做了和谁的春梦呀">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44464/fd1111c12c601381d7b3b0a20b394662.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127195" title="志贵做了和谁的春梦呀">志贵做了和谁的春梦呀</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    在佐久名公主击败大龙后，时光流转。众神所居住的天界，再次架起了天浮桥。描绘人类的全新旅程&mdash;&mdash;《天穗之咲稻姬》外传?后日谈隆重登场！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/125009" title="玛丽&middot;简-承认吧,老虎特刊">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/41112/830b89c6725687295bbaf153c6eb4446.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/125009" title="玛丽&middot;简-承认吧,老虎特刊">玛丽&middot;简-承认吧,老虎特刊</a>
+                </p>
+                <p class="manga-list-2-tip">
+                                    </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127066" title="为你闪耀">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44179/b0016c9cb2ae5e3d45479cbbb13b879b.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127066" title="为你闪耀">为你闪耀</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    &ldquo;他们第一次越界时，谁都没说话。第二天早上，帕皮先开口：&lsquo;定个规则吧。&rsquo;哈里点头，青景没有反对。规则写得很清楚：不嫉妒、不隐瞒、不单独行动。可规则这种东西，写下来就是为了被打破的。&rdquo;帕皮开始偷偷准备留学材料，哈里开始在意青景看谁更多一眼。暑假前最后一次争吵后，三个人都没说再见。可新学期第一天，他们又在同一间宿舍门口碰见了。&ldquo;他们以为规则能守住关系，最后发现&mdash;&mdash;最先碎掉的，就是规则本身。&rdquo;                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127123" title="英雄少女与被诅咒的银姬">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/06f0e445ff01811188f27b6d6f440944.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127123" title="英雄少女与被诅咒的银姬">英雄少女与被诅咒的银姬</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    成为我喜欢的人吧！                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126810" title="(C107) 超级偶像杂志 花耶VS七囚人">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/2aa42158c8aefde94af10a189b59a04a.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126810" title="(C107) 超级偶像杂志 花耶VS七囚人">(C107) 超级偶像杂志 花耶VS七囚人</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    校园里备受瞩目的完美女神三岛幸，竟然主动接近了毫不起眼、几乎没人认识的高二男生小野寺大和。没有轰轰烈烈的，也没有戏剧化的告白，只有两个「第一次谈恋爱」的人，笨拙又真诚地慢慢靠近。这是一段平凡却温柔、青涩又让人心动的青春恋爱故事。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126724" title="那具尸体坠入爱河">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/fc1c4fd7a877242dc377f082ff243a48.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126724" title="那具尸体坠入爱河">那具尸体坠入爱河</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    沼泽怪物初次登场：一项能改写植物命运的机密配方，竟让科学家在沼泽中化身怪异怪物，爱人惨死、好友误解，而古堡中神秘目光的凝视，更让这场黑暗起源的真相迷雾重重。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127161" title="和财阀家的小儿子XXplay">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/ca63b6aa9b374e45507cd2292c1b7775.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127161" title="和财阀家的小儿子XXplay">和财阀家的小儿子XXplay</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    终末的塔，尽头的少女                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/127127" title="DC特辑系列">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/44330/0f25b178225a9ad94ae3480b6eefdc49.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/127127" title="DC特辑系列">DC特辑系列</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    故事发生在架空韩国。宪法法院出台新规&mdash;&mdash;所有曾经堕过胎的女性，都要接受刑事处罚；强制推行IAT堕胎检测，1939年后出生的韩国女性全部必须接受筛查，检测阳性即追责。故事围绕卢家三姐弟一家人。                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/124664" title="女孩遇见女孩">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/40722/0a28f6a0d2288210e77d65c715ec8abe.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/124664" title="女孩遇见女孩">女孩遇见女孩</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    46岁，初中毕业，靠打零工、按自己的节奏工作的田村。回到家，有漂亮的妻子、帅气的儿子和毛茸茸的狗狗等著他。虽然不算张扬，但田村过著充实的生活&mdash;&mdash;然而，他还有另一副面孔：一名超一流的杀手。以儿子成年为契机，田村决心金盆洗手，脱离杀手行当。而组织的老大却给他出了一个极为苛刻的条件&mdash;&mdash;。最强杀手老爹，最                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126611" title="Dear my memories,and...">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/43444/6a8a66c4f86fa3d8b67084bf74ee6762.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126611" title="Dear my memories,and...">Dear my memories,and...</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    被嘲笑为无能者的青年男爵&mdash;&mdash;塔克希尔，只能眼睁睁看著深爱的家人逝去，自己却无能为力。然而在临死之际，他突然受到时空魔法的作用，带著「前前世」的记忆逆行回到了幼年时期！？「&mdash;&mdash;这次我一定要拯救我的家人！」凭借著第一世的现代知识与第二世的记忆，在「事不过三」的第三次人生中，他挺身迎战即将降临在家族                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126768" title="沙之都">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/a6d43bc6c2a378f4c20bf3f2e3e4ef46.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126768" title="沙之都">沙之都</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    在天使的微笑背后，被小恶魔的真身戏耍也未必是件坏事&hellip;？                </p>
+            </li>
+                        <li>
+                <div class="manga-list-2-cover">
+                    <a href="/manhua/126652" title="药物手账">
+                        <img class="manga-list-2-cover-img" src="https://img.ddmhjpg.top/xinhmg/cover/22eaae64708a3d8e6b455e191c6ddfa0.jpg">
+                    </a>
+                </div>
+                <p class="manga-list-2-title">
+                    <a href="/manhua/126652" title="药物手账">药物手账</a>
+                </p>
+                <p class="manga-list-2-tip">
+                    红线缠绕下少女们的恋情，抉择命运的是红线，还是自己&mdash;&mdash;。                </p>
+            </li>
+                    </ul>
+    </div>
+    <ul class="pagination">
+                <li class="paginate_button page-item">
+            <a href="javascript:;" class="page-link">«</a>
+        </li>
+                <li class="paginate_button page-item active">
+            <a href="/booklist?page=1&amp;cate=后宫"  class="page-link">1</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=2&amp;cate=后宫"  class="page-link">2</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=3&amp;cate=后宫"  class="page-link">3</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=4&amp;cate=后宫"  class="page-link">4</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=5&amp;cate=后宫"  class="page-link">5</a>
+        </li>
+                <li class="paginate_button page-item">
+            <a href="/booklist?page=2&amp;cate=后宫" class="page-link">»</a>
+        </li>
+                    </ul>
+</div>
+
+<div class="toast" style="display:none;"></div>
+<script>
+    $(function () {
+        $("#manga-list-bar-right").click(function () {
+            if ($("#manga-list-bar-right-down").is(":hidden")) {
+                $("#manga-list-bar-right-down").show();
+            } else {
+                $("#manga-list-bar-right-down").hide();
+            }
+        });
+    });
+
+    function active(item) {
+        $(item).siblings().removeClass('active');
+        $(item).addClass('active');
+        var cate = $('#manga-list-bar-right-down a.active').attr('data-val');
+        var end = $('a.manga-list-bar-item.active').attr('data-val');
+
+        location.href = '/booklist?cate=' + cate + '&end=' + end;
+    }
+
+    function active2(item) {
+        var list = $('.manga-list-bar-right-down-item');
+        list.each(function () {
+            $(this).removeClass('active');
+        })
+        $(item).addClass('active');
+        var cate = $('#manga-list-bar-right-down a.active').attr('data-val');
+        var end = $('a.manga-list-bar-item.active').attr('data-val');
+
+        location.href = '/booklist?cate=' + cate + '&end=' + end;
+    }
+</script>
+<a href="javascript:void(0);" onclick="$('html, body').animate({ scrollTop:0},500);">
+    <img class="return-top" src="/static/images/return-top.png">
+</a>
+<script type="text/javascript">
+    $(window).scroll(function () {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+        if (scrollTop > 300) {
+            $(".return-top").fadeIn();
+        } else {
+            $(".return-top").fadeOut();
+        }
+    });
+</script>
+
+<script>
+    $("img.lazy")
+        .lazyload({
+            event: "lazyload",
+            effect: "fadeIn",
+            effectspeed: 2000
+        })
+        .trigger("lazyload");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SEPHPYS7T1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SEPHPYS7T1');
+</script>
+<script src="https://js.fuchajia.com/js/cpa.js" type="text/javascript"></script>
+<script src="https://js.fuchajia.com/js/tj.js" type="text/javascript"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1711e30c5a53478b8a94703bf1c55973","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

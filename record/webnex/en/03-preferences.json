@@ -1,0 +1,77 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 319678837350572744
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "pref_rating",
+   "title": "Content rating",
+   "summary": "Used for popular and search. The Content rating filter overrides it.\nCurrent: %s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "entries": [
+    "Default (Suggestive)",
+    "Up to Safe",
+    "Up to Suggestive",
+    "Up to Erotica",
+    "Up to Pornographic (18+)"
+   ],
+   "entryValues": [
+    "",
+    "safe",
+    "suggestive",
+    "erotica",
+    "pornographic"
+   ]
+  },
+  {
+   "type": "ListPreference",
+   "key": "pref_chapter_list",
+   "title": "Chapter list",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "group",
+   "default": "group",
+   "entries": [
+    "One per group, like the site's list",
+    "One per chapter, the site's Best source"
+   ],
+   "entryValues": [
+    "group",
+    "chapter"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_preferred_groups",
+   "title": "Preferred groups",
+   "summary": "Group names, comma-separated. One per chapter shows the first listed group that has an upload without the site's warning mark, otherwise the site's Best source",
+   "visible": true,
+   "enabled": false,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Preferred groups",
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_hidden_groups",
+   "title": "Hidden groups",
+   "summary": "Group names, comma-separated. Their uploads are left out of the chapter list",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Hidden groups",
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1796613340838
+}

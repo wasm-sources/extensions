@@ -1,0 +1,33 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.frierenonline",
+    "name": "Frieren Online",
+    "lang": "en",
+    "versionCode": 62,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 27704135061035291,
+      "name": "Frieren Online",
+      "lang": "en",
+      "baseUrl": "https://www.frieren.online",
+      "mangaDetailsSelectorTitle": ".about h1",
+      "mangaDetailsSelectorAuthor": "h5:contains(Author) + h4",
+      "mangaDetailsSelectorArtist": "h5:contains(Artist) + h4",
+      "mangaDetailsSelectorStatus": "h5:contains(Status) + h4",
+      "mangaDetailsSelectorDescription": ".synopsis",
+      "mangaDetailsSelectorThumbnail": ".cover_managa img",
+      "mangaDetailsSelectorGenre": ".tags a[rel=tag]",
+      "chapterListSelector": "li.m-chapter",
+      "chapterUrlSelector": "a:has(.chapter-content)",
+      "supportsLatest": false,
+      "supportsFilterFetching": false,
+      "supportsRelatedMangas": false,
+      "quirks": [
+        "emptyFilters",
+        "prependChapterDirectory"
+      ]
+    }
+  ]
+}

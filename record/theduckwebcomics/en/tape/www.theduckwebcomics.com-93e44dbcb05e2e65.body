@@ -1,0 +1,1577 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+<title>Search for Webcomics on Drunk Duck!</title>
+
+<link rel="stylesheet" href="/static/CACHE/css/cc32d00b9648.css" type="text/css" />
+<link href='https://fonts.googleapis.com/css?family=Yanone+Kaffeesatz' rel='stylesheet' type='text/css' />
+<!--[if lte IE 7]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie7dd.css" />
+<![endif]-->
+<!--[if IE 8]>
+<link rel="stylesheet" type="text/css" href="/static/css/ie8dd.css" />
+<![endif]-->
+<!--<script type="text/JavaScript" src="/static/js/curvycorners/curvycorners.src.js"></script>-->
+<!-- JQUERY -->
+<script type="text/javascript" src="/static/js/jquery/jquery-1.4.2.min.js"></script>
+
+<!-- JQUERY UI (JQUERY) -->
+<link href="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.css" type="text/css" rel="stylesheet" />
+<script type="text/javascript" src="/static/js/jquery/jquery-ui/jquery-ui-1.8.6.custom.min.js"></script>
+
+<!-- JQUERY FORM (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.form.js"></script>
+
+<!-- JQUERY IMAGE PREVIEW (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/jquery.imagepreview.js"></script>
+
+<!-- JQUERY VALIDATION (JQUERY) -->
+<script type="text/javascript" src="/static/js/jquery/validation/jquery.validate.min.js"></script>
+<script type="text/javascript" src="/static/js/jquery/validation/additional-methods.min.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+
+	$('.like-button').click(function(){
+		
+		alert('you must be logged in to like this comic.');
+		
+	});
+	$.validator.addMethod("alphanumspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z\s\d]+$/);
+	}, "This field may only contain letters, numbers and spaces.");
+	$.validator.addMethod("alphanumunderspaces", function(string, element) {
+		return this.optional(element) || string.match(/^[a-zA-Z_\s\d]+$/);
+	}, "This field may only contain letters, numbers, underscores and spaces.");
+});
+</script>
+
+
+
+
+
+<link rel="shortcut icon" href="/static/images/favicon.ico" />
+
+
+
+  <meta name="description" content="We have thousands of webcomics that you can search through here on Drunk Duck, by title, rating, genre, and style.">
+
+</head>
+
+<body>
+
+
+
+
+
+
+<div class="mainDiv">
+
+
+
+<div style="height:20px;"></div>
+<div>
+  <div id="header-top">
+    <div style="float:left;margin-left:20px;margin-top:-10px;">
+      <a style="position:absolute;" href="/"><img src="/static/images/egg-logo.png"/></a>
+    </div>
+    <div id="top_ad_holder" class="duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1yBzB7zOf_YIhgJYbWSHTt3DnejufAnjeMv8zRNaBJj8/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/474/" target="_blank"><img src="/media/duckad/CaptainTempestL.png"></a>
+
+
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div id="header-bottom">
+    <div id="searchDiv">
+      <form method="get" action="/search/">
+        <input class="headersearch" style="background-color:#ffefa6;color:#000;" type="text" name="search" value=""
+               maxlength="50"/>
+        <input class="headersearchbutton" type="image" src="/static/images/magnifingglass.png"/>
+      </form>
+    </div>
+    
+
+
+
+
+<ul id="topmenu" class="blue">
+  <li><a href="/search/">comics</a></li>
+  <li><a href="/news/">news</a></li>
+  <li><a href="/tutorial/">tutorials</a></li>
+  <li><a href="/forum/">forums</a></li>
+  <li><a href="/quackcast/">quackcast</a></li>
+  
+</ul>
+
+  </div>
+  <div class="clear"></div>
+</div>
+<div style="height:10px;"></div>
+
+<div id="leftSide">
+<div id="maincontent"  style="min-height:2000px;">
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$('#deselect_all').click(function(){
+		$('input[type=checkbox]').attr('checked', false);
+	});
+	$('#select_all').click(function(){
+		$('input[type=checkbox]').attr('checked', true);
+	});
+});
+</script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.ratings').mouseenter(function(event){
+		var position = $(this).position();
+		$('#ratings-popup').css('left', position.left - 170).css('top', position.top + 15);
+		$('#ratings-popup').show();
+	});
+	$('.ratings').mouseleave(function(event){
+		$('#ratings-popup').hide();
+	});
+});
+</script>
+<style type="text/css">
+#ratings-popup {
+	z-index:2;
+}	
+</style>
+<div id="ratings-popup" class="hide absolute">
+    <img src="/static/images/ratings-popup.png" />	
+</div>
+
+<div class="title"> 
+    <div>
+        <img class="comicsearch" src="/static/images/title-comicssearch.png" />
+    </div>
+</div>
+<div class="left push24 lift3">
+  <a class="button" href="/search/users/?search=love">switch to user search</a>
+</div>
+<form id="comicsearches" method="GET" class="blue bold size12">
+<div id="searchcomicsbutton">
+  	  <div>
+  	  	<input class="search_page_searchbar span26 pull6" type="text" name="search" maxlength="255" value="love" onclick="this.value=''" />
+<input class="headersearchbutton" style="margin:5px 0 0 -25px !important;" type="image" src="/static/images/magnifyingglass-white.png" />
+      </div>
+  </div>
+<div class="yellow-box passpage">
+  <div class="topcomicsearch">
+    <fieldset id="typecomicsearch">
+  	  <label style="margin-left:25px;">type of comic</label>
+  	  <ul>
+<li><label for="id_type_0"><input type="checkbox" name="type" value="0" id="id_type_0" /> Comic Strip</label></li>
+<li><label for="id_type_1"><input type="checkbox" name="type" value="1" id="id_type_1" /> Comic Book/Story</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="tonesearch">
+      <label style="margin-left:25px;">tone</label>
+      <ul>
+<li><label for="id_tone_0"><input type="checkbox" name="tone" value="0" id="id_tone_0" /> Comedy</label></li>
+<li><label for="id_tone_1"><input type="checkbox" name="tone" value="1" id="id_tone_1" /> Drama</label></li>
+<li><label for="id_tone_2"><input type="checkbox" name="tone" value="3" id="id_tone_2" /> Other</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="genresearch">
+      <label style="margin-left:25px;">genre</label> 
+      <ul>
+<li><label for="id_genre_0"><input type="checkbox" name="genre" value="0" id="id_genre_0" /> Fantasy</label></li>
+<li><label for="id_genre_1"><input type="checkbox" name="genre" value="1" id="id_genre_1" /> Parody</label></li>
+<li><label for="id_genre_2"><input type="checkbox" name="genre" value="2" id="id_genre_2" /> Real Life</label></li>
+<li><label for="id_genre_3"><input type="checkbox" name="genre" value="4" id="id_genre_3" /> Sci-Fi</label></li>
+<li><label for="id_genre_4"><input type="checkbox" name="genre" value="5" id="id_genre_4" /> Horror</label></li>
+<li><label for="id_genre_5"><input type="checkbox" name="genre" value="6" id="id_genre_5" /> Abstract</label></li>
+<li><label for="id_genre_6"><input type="checkbox" name="genre" value="8" id="id_genre_6" /> Adventure</label></li>
+<li><label for="id_genre_7"><input type="checkbox" name="genre" value="9" id="id_genre_7" /> Noir</label></li>
+<li><label for="id_genre_8"><input type="checkbox" name="genre" value="12" id="id_genre_8" /> Political</label></li>
+<li><label for="id_genre_9"><input type="checkbox" name="genre" value="13" id="id_genre_9" /> Spiritual</label></li>
+<li><label for="id_genre_10"><input type="checkbox" name="genre" value="14" id="id_genre_10" /> Romance</label></li>
+<li><label for="id_genre_11"><input type="checkbox" name="genre" value="15" id="id_genre_11" /> Superhero</label></li>
+<li><label for="id_genre_12"><input type="checkbox" name="genre" value="16" id="id_genre_12" /> Western</label></li>
+<li><label for="id_genre_13"><input type="checkbox" name="genre" value="17" id="id_genre_13" /> Mystery</label></li>
+<li><label for="id_genre_14"><input type="checkbox" name="genre" value="18" id="id_genre_14" /> War</label></li>
+<li><label for="id_genre_15"><input type="checkbox" name="genre" value="19" id="id_genre_15" /> Tribute</label></li>
+</ul>
+    </fieldset>
+  </div>
+  <div class="bottomcomicsearch">
+    <fieldset id="artstylessearch">
+      <label style="margin-left:36px;">art style</label>
+      <ul>
+<li><label for="id_style_0"><input type="checkbox" name="style" value="0" id="id_style_0" /> Cartoon</label></li>
+<li><label for="id_style_1"><input type="checkbox" name="style" value="1" id="id_style_1" /> American</label></li>
+<li><label for="id_style_2"><input type="checkbox" name="style" value="2" id="id_style_2" /> Manga</label></li>
+<li><label for="id_style_3"><input type="checkbox" name="style" value="3" id="id_style_3" /> Realism</label></li>
+<li><label for="id_style_4"><input type="checkbox" name="style" value="4" id="id_style_4" /> Sprite</label></li>
+<li><label for="id_style_5"><input type="checkbox" name="style" value="5" id="id_style_5" /> Sketch</label></li>
+<li><label for="id_style_6"><input type="checkbox" name="style" value="6" id="id_style_6" /> Experimental</label></li>
+<li><label for="id_style_7"><input type="checkbox" name="style" value="7" id="id_style_7" /> Photographic</label></li>
+<li><label for="id_style_8"><input type="checkbox" name="style" value="8" id="id_style_8" /> Stick Figure</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="ratingsearch">
+      <label class="ratings" style="margin-left:26px;">rating</label>
+      <ul>
+<li><label for="id_rating_0"><input type="checkbox" name="rating" value="E" id="id_rating_0" /> Everyone</label></li>
+<li><label for="id_rating_1"><input type="checkbox" name="rating" value="T" id="id_rating_1" /> Teen</label></li>
+<li><label for="id_rating_2"><input type="checkbox" name="rating" value="M" id="id_rating_2" /> Mature</label></li>
+<li><label for="id_rating_3"><input type="checkbox" name="rating" value="A" id="id_rating_3" /> Adult</label></li>
+</ul>
+    </fieldset>
+    <fieldset id="updatesearch">
+      <label style="margin-left:15px;">last update</label>
+      <ul>
+<li><label for="id_last_update_0"><input checked="checked" type="radio" id="id_last_update_0" value="" name="last_update" /> any</label></li>
+<li><label for="id_last_update_1"><input type="radio" id="id_last_update_1" value="today" name="last_update" /> today</label></li>
+<li><label for="id_last_update_2"><input type="radio" id="id_last_update_2" value="week" name="last_update" /> last week</label></li>
+<li><label for="id_last_update_3"><input type="radio" id="id_last_update_3" value="month" name="last_update" /> last month</label></li>
+</ul>
+    </fieldset>
+    
+  </div>
+  <div>
+    <ul id="advancedsearchbuttons" class="push8">
+      <li><input type="button" id="select_all" value="select all" /></li>
+      <li><input type="button" id="deselect_all" value="deselect all" /></li>
+      <li><input type="submit" value="search" /></li>
+    </ul>
+  </div>
+</div>
+</form>
+<div class="clear"></div>
+
+<div class="yellow-box passpage breadcrumb"><p class="breadcrumbs blue bold size12">1,207 comics matched your search criteria.</p></div>
+
+<div class="clear"></div>
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/100_Reasons_Why_I_Will_Not_Fall_In_Love/">
+        <img src="/media/users/insanelysane/comics/100_Reasons_Why_I_Will_Not_Fall_In_Love/thumb/thumb_2.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/100_Reasons_Why_I_Will_Not_Fall_In_Love/">100 Reasons Why ...</a> by <a class="blue size18" href="/user/insanelysane/">insanelysane</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 3 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Jin sets out to find 100 reasons why she will not fall in love. A manga with a satirical perspective on modern day love and relationships.  </p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="43901">5</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/25_Things_Every_Girl_Should_Do/">
+        <img src="/media/users/LadyBoo/comics/25_Things_Every_Girl_Should_Do/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/25_Things_Every_Girl_Should_Do/">25 Things Every ...</a> by <a class="blue size18" href="/user/LadyBoo/">LadyBoo</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 2 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Its a story about a list. And psuedo-pirates. And love. And a brick. And a fish monger. Currently on arc 1. Filler until my scanner is less broken.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15334">1</span> <span class="blue size12">like!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/2_Feet_Off_The_Ground/">
+        <img src="/media/users/Shawn_Perry/comics/2_Feet_Off_The_Ground/thumb/teeth.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/2_Feet_Off_The_Ground/">2 Feet Off ...</a> by <a class="blue size18" href="/user/Shawn_Perry/">Shawn_Perry</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 2 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Sydney Coen's life is going great. She has a job she loves, good friends, and she's engaged to the guy of her dreams&#8230;the only problem is that she's being stalked by a bloodthirsty vampire.  2 Feet Off The Ground is a horror/rom-com that should update weekly (as my schedule allows).</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="53596">4</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/2_stupid_people/">
+        <img src="/media/users/ColinLovesTacita/comics/2_stupid_people/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/2_stupid_people/">2 stupid people</a> by <a class="blue size18" href="/user/ColinLovesTacita/">ColinLovesTacita</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 1 page</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">2 people that are stupid</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15313">2</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/2_Worlds/">
+        <img src="/media/users/YOI/comics/2_Worlds/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/2_Worlds/">2 Worlds</a> by <a class="blue size18" href="/user/YOI/">YOI</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 30 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Meeting between 2 cat lovers' discovery about each other's passion for cats. There is just 1 problem, Junko is a obsessed with computer yet Kiyoshi(guy); the edgy/cool lookin guy, is a techno baka!</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35755">6</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/3_stoires/">
+        <img src="/static/images/avatar-generic-comic.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/3_stoires/">3 stoires</a> by <a class="blue size18" href="/user/Jquang/">Jquang</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 22 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">The story is about three slide stories of three childhood friends Nike, Trois and Spike.They made a promise to go the same university, but live in different campuses. However being mature is a difficult things, they learn education, love and friends.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15352">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/4_fit/">
+        <img src="/static/images/avatar-generic-comic.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/4_fit/">4 fit</a> by <a class="blue size18" href="/user/Jajabla/">Jajabla</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 1 page</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Dante, Dana, Ashleh, and Tina are all in love&#8230;with each other! These four college students must deal with school, time traveling pimps and other such silly characters all while trying to keep their relationship healthy, fresh and spicy! </p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15368">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/6toast/">
+        <img src="/media/users/6toast Studios/comics/6toast/thumb/thumb_bG7KRaq.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/6toast/">6toast</a> by <a class="blue size18" href="/user/6toast Studios/">6toast Studios</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 1 page</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A funny, Smart comic that you'll love.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="47114">1</span> <span class="blue size12">like!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/819/">
+        <img src="/media/users/Renee Katz/comics/819/thumb/thumb.gif" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/819/">819</a> by <a class="blue size18" href="/user/Renee Katz/">Renee Katz</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 4 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">When an anemic girl meets a mopey, glow-in-the-dark vampire, it's love at first sight, maybe.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="45055">5</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/8_Year_Anniversery/">
+        <img src="/static/images/avatar-generic-comic.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/8_Year_Anniversery/">8 Year Anniversery</a> by <a class="blue size18" href="/user/Overlord Bob/">Overlord Bob</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 5 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">This is a gift to my wife to tell the world how much I love her.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35801">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Abacus_and_Abel/">
+        <img src="/static/images/avatar-generic-comic.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Abacus_and_Abel/">Abacus and Abel</a> by <a class="blue size18" href="/user/x_boba_/">x_boba_</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 2 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A temporary &ldquo;comic&rdquo; that requires no dialogue whatsoever and revolves around cliche humor and love. And if that's not your thing then tough.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35935">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Bit_Cheesy/">
+        <img src="/media/users/Fitz/comics/A_Bit_Cheesy/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Bit_Cheesy/">A Bit Cheesy</a> by <a class="blue size18" href="/user/Fitz/">Fitz</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 46 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A bit cheesy comic, you might say. On top of always being beaten down by Ryan, now Mick has fallen in love with a girl. Quite the tragedy for the shy guy that he is. But THAT is not his biggest problem. There's&#8230; something else&#8230;</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15424">4</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Bottle_Of_Spirits/">
+        <img src="/media/users/Kaylove/comics/A_Bottle_Of_Spirits/thumb/thumb.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Bottle_Of_Spirits/">A Bottle Of ...</a> by <a class="blue size18" href="/user/Kaylove/">Kaylove</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 5 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A Bottle of Spirits is a modern-day fantasy story, following the exploits of the seemingly ordinary and slightly cynical Stanley and his new-found friends- Tabitha, a perky little well of magical power who has a habit of turning into a cat; and Reggie, the ghost of a wizard prince from another realm who possesses a hat. They have to work together to recapture a host of escaped spirits with dangerous, terrifying and sometimes ridiculous powers.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="42852">4</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Accidentally_Falling_in_Love/">
+        <img src="/media/users/VitaMin/comics/Accidentally_Falling_in_Love/thumb/thumb.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Accidentally_Falling_in_Love/">Accidentally Falling in ...</a> by <a class="blue size18" href="/user/VitaMin/">VitaMin</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 5 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">One shot Manga</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="45374">1</span> <span class="blue size12">like!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_couple_sandwiches_short_of_a_picnic/">
+        <img src="/media/users/martylove/comics/A_couple_sandwiches_short_of_a_picnic/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_couple_sandwiches_short_of_a_picnic/">A couple sandwiches ...</a> by <a class="blue size18" href="/user/martylove/">martylove</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 43 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">This is a stick figure comic that I started. It's going to feature the jokes that don't exactly fit in the Bukkake Brothers. No Story line just a bunch of Jokes.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15457">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Acquired_Taste/">
+        <img src="/media/users/WingNut/comics/Acquired_Taste/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Acquired_Taste/">Acquired Taste</a> by <a class="blue size18" href="/user/WingNut/">WingNut</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 39 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">It's crude, twisted, and sick. With gaming humor, and colorful pictures, there's tons to love. <br/><br/>But for some, it's an Acquired Taste.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35963">4</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Crazy_Kinda_Love/">
+        <img src="/media/users/seedyk/comics/A_Crazy_Kinda_Love/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Crazy_Kinda_Love/">A Crazy Kinda ...</a> by <a class="blue size18" href="/user/seedyk/">seedyk</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 5 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">The first real chapter of Seedy K written way back in 2004. Featuring K, Cord (who's name was Twiggy back then) and Diane.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35821">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Adams_Fall/">
+        <img src="/media/users/gymnofrater/comics/Adams_Fall/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Adams_Fall/">Adams Fall</a> by <a class="blue size18" href="/user/gymnofrater/">gymnofrater</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Mature, 1 page</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Adam's Fall, a myth of redemption and transfiguration, tells the story of Adam Davidson, a quietly gay Episcopal priest whose fall from grace allows his awakening to a universe of love, joy, power and freedom beyond his wildest dreams.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15670">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Day_at_the_Beach/">
+        <img src="/static/images/avatar-generic-comic-A.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Day_at_the_Beach/">A Day at ...</a> by <a class="blue size18" href="/user/Kakeiro/">Kakeiro</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Adult, 8 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Yet ANOTHER spin off idea from Kakeiro, this one more closely based on the original manga. It's based off of a fan fiction that is later in Luke and Kakeiro's very love and hate relationship. Please join them in enjoying their day at the beach (and more!)</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15462">2</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Addison/">
+        <img src="/media/users/piercedfox/comics/Addison/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Addison/">Addison</a> by <a class="blue size18" href="/user/piercedfox/">piercedfox</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 1 page</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Fate has never laid a kind hand upon Addison; from birth he was exiled, and upon a raid of his village, he was stolen away to become the blubbering jester of Alistair Castle. However, when love trickles into his life, what will he do to fight for it?</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35977">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Different_Life/">
+        <img src="/media/users/daous/comics/A_Different_Life/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Different_Life/">A Different Life</a> by <a class="blue size18" href="/user/daous/">daous</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 3 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">A Love Hina fan comic of a Love Hina fan fic<br/><br/>Fan Comic by daous (deviantart.com)(Enigma-Nemesis on fanfiction.net)<br/>Fan Fic by crosseyedbutterfly (fanfiction.net) <br/>Original Work of Love Hina by Ken Akamatsu</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="15481">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/AD_Love/">
+        <img src="/static/images/avatar-generic-comic.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/AD_Love/">AD Love</a> by <a class="blue size18" href="/user/Shun_ukiya/">Shun_ukiya</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 2 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">It's about Yumi Cruz, who suddenly meets her guardian angel. Perfect as heaven? eh&#8230; no, this stalk&ndash; i mean angel, promised to follow and protect her&#8230; and when he does, he AlWAYS does&#8230; See how this weird relationship will turn out&#8230; XD<br/><br/>Girl meet</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35971">1</span> <span class="blue size12">like!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/A_Dream_is_a_Dream/">
+        <img src="/media/users/The9mmBeretta/comics/A_Dream_is_a_Dream/thumb/thumb.jpg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/A_Dream_is_a_Dream/">A Dream is ...</a> by <a class="blue size18" href="/user/The9mmBeretta/">The9mmBeretta</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Everyone, 5 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">Speculation on a love lost.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="35834">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Adventitious_Kiss/">
+        <img src="/media/users/LoliGen/comics/Adventitious_Kiss/thumb/duckavaar.jpeg" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Adventitious_Kiss/">Adventitious Kiss</a> by <a class="blue size18" href="/user/LoliGen/">LoliGen</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 177 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">When college student Coa Podder failed to get his own apartment, he had to move in with his parents just in time to get new neighbors. He thinks nothing of it until the neighbor's daughter, 5th grader Nila Flora, accidentally trips and kisses him on the lips! What was supposed to be a freak accident may have triggered feelings within them that they perhaps never knew they had.<br/><br/>This is Adventitious Kiss, a story about the youthful lives of Coa and Nila who will soon learn about what it means to be a part of a family, the true value of friends, the struggles of independence, and most importantly, what does it mean to fall in love.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="51634">5</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div style="width:580px;float:left;margin:20px 0 0 20px;">
+  <div style="float:left;margin-right:10px;">
+    
+	<a href="/Adventure_Awaits_in_Medicivitate/">
+        <img src="/media/users/The Slinky Kid/comics/Adventure_Awaits_in_Medicivitate/thumb/thumb_WH56G58.png" width="80px" height="100px"/>
+    </a>
+
+  </div>
+  <div style="float:left;width:470px;">
+  	<div style="float:left;">
+  	  <a class="size24 yanone blue" href="/Adventure_Awaits_in_Medicivitate/">Adventure Awaits in ...</a> by <a class="blue size18" href="/user/The Slinky Kid/">The Slinky Kid</a>
+  	</div>
+  	<div style="float:right;margin-top:8px;">
+  	  
+  	  <span class="size10 bold darkgray">Teen, 30 pages</span>	
+  	  
+  	</div>
+  	<div class="clear"></div>
+  	<div>
+  	  <p class="comicdescparagraphs">In a world full of magic, monsters and strange worlds, we follow the Strixson family. A family consisting of the head leader, Tamatha (Tammy) an ice witch, Gina, a feisty human, Jerry a cowardly bird, live their lives as a bounty hunters on an island nation known as Medicivitate. They work under their stern and cynical boss, Chief Rokko. Gina works alongside her love interest of the optimistic Melody. Their home life consists of trying to teach their half brother Marion the ways of magic, and familiar issues whenever their dad returns.</p>
+  	</div>
+  	<div>
+      
+  	    
+<div style="float:left;">
+  
+  <div style="float:left;margin-top:10px;">
+  	
+    <span class="like-number blue size12" object="comic" objectid="47849">0</span> <span class="blue size12">likes!</span>
+    
+  </div>
+</div>
+<div class="clear"></div>
+
+  	  
+  	</div>
+  </div>
+</div>
+<div class="clear"></div>
+
+
+
+
+
+<div class="pagination">
+    
+        <span class="disabled prev">&lsaquo;&lsaquo; previous</span>
+    
+    
+        
+            
+                <span class="current page">1</span>
+            
+        
+    
+        
+            
+                <a href="?page=2&amp;search=love&amp;last_update=" class="page">2</a>
+            
+        
+    
+        
+            
+                <a href="?page=3&amp;search=love&amp;last_update=" class="page">3</a>
+            
+        
+    
+        
+            
+                <a href="?page=4&amp;search=love&amp;last_update=" class="page">4</a>
+            
+        
+    
+        
+            ...
+        
+    
+        
+            
+                <a href="?page=46&amp;search=love&amp;last_update=" class="page">46</a>
+            
+        
+    
+        
+            
+                <a href="?page=47&amp;search=love&amp;last_update=" class="page">47</a>
+            
+        
+    
+        
+            
+                <a href="?page=48&amp;search=love&amp;last_update=" class="page">48</a>
+            
+        
+    
+        
+            
+                <a href="?page=49&amp;search=love&amp;last_update=" class="page">49</a>
+            
+        
+    
+    
+        <a href="?page=2&amp;search=love&amp;last_update=" class="next">next &rsaquo;&rsaquo;</a>
+    
+</div>
+
+
+
+
+</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){
+	$('.toggle_comics').click(function(){
+		var comics = $('#my_comics')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_comics_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_comics_label').html('open');
+		}
+	});
+	$('.toggle_favorites').click(function(){
+		var comics = $('#my_favorites')
+		if (comics.css('display') == 'none') {
+			comics.slideDown();
+			$('#toggle_favorites_label').html('close');
+		} else {
+			comics.slideUp();
+			$('#toggle_favorites_label').html('open');
+		}
+	});
+	$('#favorites_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/favorites-list/?sort='+value, function(data) {
+  			$('#favorites_list').html(data);
+		});
+	});
+	$('#comics_list_sort').change(function(){
+		var value = $(this).val();
+		$.get('/ajax/side-panel/comics-list/?sort='+value, function(data) {
+  			$('#comics_list').html(data);
+		});
+	});
+});
+</script>
+<div id="rightSide">
+<div style="height:10px;"></div>
+  <div class="addBox duckad">
+    
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1NZLCWcFwzi4OTvEu_gXfoFdX0WcUYB5H8CBFgPAZD2c/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/473/" target="_blank"><img src="/media/duckad/killerApeTheoryR.gif"></a>
+
+
+    
+  </div>
+  <div class="sideModule">
+    <ul class="sideTop">
+      
+      <li><a class="blue size10" href="/user/signup/">REGISTER</a></li>
+      
+      <li class="blue size10"> | </li>
+      <li><a class="blue size10" href="https://sites.google.com/site/theduckhelp/"> HELP</a></li>
+    </ul>
+    <div style="clear:both;"></div>
+    <div class="sideBody"> 
+        <a href="/user/signup/"><img src="/static/images/hi.png" /></a>
+        <form id="login_box" class="login" method="post" action="/login/">
+          <div style='display:none'><input type='hidden' name='csrfmiddlewaretoken' value='0lnLdE1oXIJ7cctHCabcQk0CTzPDj2lL' /></div>
+          <label>username:</label>
+          <input type="text" name="username" />
+          <br />
+          <label>password:</label>
+          <input type="password" name="password" />
+          <br />
+          <input type="submit" name="login" value="login" />
+        </form>
+        <br />
+        <a class="size12 blue" href="/user/forgot_password/">Forgot Password</a>  </div>
+    </div>
+    <div class="addColumn duckad">
+      
+
+<div><a href="https://docs.google.com/spreadsheets/d/1y2i4ddEfya9q1uZ_yf6GFLizfSj-1oQt_I339-d-GDk/edit?usp=drivesdk" target="_blank">Your ad here, right now</a></div>
+<a href="/duckad/399/" target="_blank"><img src="/media/duckad/DDS3_jORahBY.jpg"></a>
+
+
+    </div>
+    
+</div>
+  <div class="clear"></div>
+  <div id="footer">
+    <ul class="footerinfo blue">
+    <li><a href="/about/">contact/about</a></li>
+    <li><a href="/privacy/">policies</a></li>
+    <!-- <li><a href="#">advertise</a></li> -->
+    </ul>
+  <ul id="footermenu" class="blue">
+    <li><a href="/search/">Comics</a></li>
+    <li><a href="/comics/create/">Create</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/tutorial/">Tutorials</a></li>
+    <li><a href="/video/">Videos</a></li>
+    <li><a href="/forum/">Forums</a></li>
+    <li><a href="/quackcast/">quackcast</a></li>
+    <li><a href="javascript:alert('The store is not currently available.');">Store</a></li>
+  </ul>
+ </div>
+ <div class="clear"></div>
+ <div style="margin-left:30px;">
+    <span class="white size10">&#169;2011 WOWIO, Inc. All Rights Reserved <a rel="me" href="https://mastodon.art/@drunkduck">Mastodon</a></span>
+   </div>
+</div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-116281039-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-116281039-1');
+</script>
+
+<!-- Quantcast Tag -->
+<script type="text/javascript">
+var _qevents = _qevents || [];
+
+(function() {
+var elem = document.createElement('script');
+elem.src = (document.location.protocol == "https:" ? "https://secure" : "http://edge") + ".quantserve.com/quant.js";
+elem.async = true;
+elem.type = "text/javascript";
+var scpt = document.getElementsByTagName('script')[0];
+scpt.parentNode.insertBefore(elem, scpt);
+})();
+
+_qevents.push({
+qacct:"p-28IPstd_ItGEg"
+});
+</script>
+
+<noscript>
+<div style="display:none;">
+<img src="//pixel.quantserve.com/pixel/p-28IPstd_ItGEg.gif" border="0" height="1" width="1" alt="Quantcast"/>
+</div>
+</noscript>
+<!-- End Quantcast tag -->
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cec3452ee95c41b1abf7edab1f7ddb5b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html xmlns="//www.w3.org/1999/xhtml" lang="th" prefix="og: //ogp.me/ns# fb: //ogp.me/ns/fb#">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",(e=>{this.persisted=e.persisted})),window.addEventListener("DOMContentLoaded",(()=>{this._preconnect3rdParties()})),this.delayedScripts={normal:[],async:[],defer:[]},this.allJQueries=[]}_addUserInteractionListener(e){document.hidden?e._triggerListener():(this.triggerEvents.forEach((t=>window.addEventListener(t,e.userEventHandler,{passive:!0}))),window.addEventListener("touchstart",e.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",e.touchStartHandler),document.addEventListener("visibilitychange",e.userEventHandler))}_removeUserInteractionListener(){this.triggerEvents.forEach((e=>window.removeEventListener(e,this.userEventHandler,{passive:!0}))),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(e){"HTML"!==e.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),e.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"onclick","rocket-onclick"))}_onTouchMove(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick")}_onTouchEnd(e){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(e){e.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(e.target,"rocket-onclick","onclick"),this.interceptedClicks.push(e),e.preventDefault(),e.stopPropagation(),e.stopImmediatePropagation()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach((e=>{e.target.dispatchEvent(new MouseEvent("click",{view:e.view,bubbles:!0,cancelable:!0}))}))}_renameDOMAttribute(e,t,n){e.hasAttribute&&e.hasAttribute(t)&&(event.target.setAttribute(n,event.target.getAttribute(t)),event.target.removeAttribute(t))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let e=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((t=>{if(t.hasAttribute("src")){const n=new URL(t.src).origin;n!==location.origin&&e.push({src:n,crossOrigin:t.crossOrigin||"module"===t.getAttribute("data-rocket-type")})}})),e=[...new Map(e.map((e=>[JSON.stringify(e),e]))).values()],this._batchInjectResourceHints(e,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(e){}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._replayClicks()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach((e=>{e.hasAttribute("src")?e.hasAttribute("async")&&!1!==e.async?this.delayedScripts.async.push(e):e.hasAttribute("defer")&&!1!==e.defer||"module"===e.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(e):this.delayedScripts.normal.push(e):this.delayedScripts.normal.push(e)}))}async _transformScript(e){return await this._littleBreath(),new Promise((t=>{const n=document.createElement("script");[...e.attributes].forEach((e=>{let t=e.nodeName;"type"!==t&&("data-rocket-type"===t&&(t="type"),n.setAttribute(t,e.nodeValue))})),e.hasAttribute("src")?(n.addEventListener("load",t),n.addEventListener("error",t)):(n.text=e.text,t());try{e.parentNode.replaceChild(n,e)}catch(e){t()}}))}async _loadScriptsFromList(e){const t=e.shift();return t?(await this._transformScript(t),this._loadScriptsFromList(e)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(e,t){var n=document.createDocumentFragment();e.forEach((e=>{if(e.src){const i=document.createElement("link");i.href=e.src,i.rel=t,"preconnect"!==t&&(i.as="script"),e.getAttribute&&"module"===e.getAttribute("data-rocket-type")&&(i.crossOrigin=!0),e.crossOrigin&&(i.crossOrigin=e.crossOrigin),n.appendChild(i)}})),document.head.appendChild(n)}_delayEventListeners(){let e={};function t(t,n){!function(t){function n(n){return e[t].eventsToRewrite.indexOf(n)>=0?"rocket-"+n:n}e[t]||(e[t]={originalFunctions:{add:t.addEventListener,remove:t.removeEventListener},eventsToRewrite:[]},t.addEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.add.apply(t,arguments)},t.removeEventListener=function(){arguments[0]=n(arguments[0]),e[t].originalFunctions.remove.apply(t,arguments)})}(t),e[t].eventsToRewrite.push(n)}function n(e,t){let n=e[t];Object.defineProperty(e,t,{get:()=>n||function(){},set(i){e["rocket"+t]=n=i}})}t(document,"DOMContentLoaded"),t(window,"DOMContentLoaded"),t(window,"load"),t(window,"pageshow"),t(document,"readystatechange"),n(document,"onreadystatechange"),n(window,"onload"),n(window,"onpageshow")}_delayJQueryReady(e){let t=window.jQuery;Object.defineProperty(window,"jQuery",{get:()=>t,set(n){if(n&&n.fn&&!e.allJQueries.includes(n)){n.fn.ready=n.fn.init.prototype.ready=function(t){e.domReadyFired?t.bind(document)(n):document.addEventListener("rocket-DOMContentLoaded",(()=>t.bind(document)(n)))};const t=n.fn.on;n.fn.on=n.fn.init.prototype.on=function(){if(this[0]===window){function e(e){return e.split(" ").map((e=>"load"===e||0===e.indexOf("load.")?"rocket-jquery-load":e)).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=e(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach((t=>{delete Object.assign(arguments[0],{[e(t)]:arguments[0][t]})[t]}))}return t.apply(this,arguments),this},e.allJQueries.push(n)}t=n}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach((e=>e(window).trigger("rocket-jquery-load"))),await this._littleBreath();const e=new Event("rocket-pageshow");e.persisted=this.persisted,window.dispatchEvent(e),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){const e=new Map;document.write=document.writeln=function(t){const n=document.currentScript,i=document.createRange(),r=n.parentElement;let o=e.get(n);void 0===o&&(o=n.nextSibling,e.set(n,o));const s=document.createDocumentFragment();i.setStart(s,0),s.appendChild(i.createContextualFragment(t)),r.insertBefore(s,o)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise((e=>setTimeout(e))):new Promise((e=>requestAnimationFrame(e)))}static run(){const e=new RocketLazyLoadScripts;e._addUserInteractionListener(e)}}RocketLazyLoadScripts.run();</script>
+	
+	<title>KingsManga อ่านการ์ตูนออนไลน์ มังงะ Doujin โดจินแปลไทย ล่าสุดก่อนใครที่นี่</title>
+	<meta name="description" content="เว็บอ่านการ์ตูนออนไลน์ การ์ตูนแปลไทย Doujin โดจินแปลไทย Manga มังงะแปลไทย Manhwa มังฮวาแปลไทย อัพเดทรวดเร็วทันใจ"/>
+	<meta name="viewport" content="width=1120" />
+	<meta name="keywords" content="การ์ตูน, อ่านการ์ตูน, อ่านการ์ตูนออนไลน์, เว็บอ่านการ์ตูนแปลไทย, มังงะ, มังฮวา, manga, manhwa, อ่านบนเว็บ, IPAD, IPhone, Andriod, IOS"/>
+	<meta property="article:publisher" content="https://www.facebook.com/kingsmanga.net/"/>
+	<meta property="fb:app_id" content="4946423538803161"/>
+		<meta content="document" name="resource-type"/>
+	<meta content="all" name="audience"/>
+	<meta content="general" name="rating"/>
+	<meta content="all" name="robots"/>
+	<meta content="index, follow" name="robots"/>
+	<meta content="th" http-equiv="content-language"/>
+	<meta content="th" name="geo.country"/>
+	<meta content="global" name="distribution"/>
+	<meta content="1 days" name="revisit-after"/>
+	<meta name="author" content="Kingsmanga">
+	<meta http-equiv="last-modified" content="2026-12-07 06:06:05"/>
+	<meta content="Thailand" name="geo.placename"/>
+
+	<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//www.kingsmanga.net' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link data-minify="1" rel='stylesheet' id='wp-pagenavi-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='wordpress-popular-posts-css-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/wordpress-popular-posts/assets/css/wpp.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='bootstrap-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/css/bootstrap.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='bootstrap-theme-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/css/bootstrap-theme.css?ver=1796623496' type='text/css' media='all' />
+<link data-minify="1" rel='stylesheet' id='kingsmanga-style-css'  href='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/style.css?ver=1796623496' type='text/css' media='all' />
+<script type='application/json' id='wpp-json'>
+{"sampling_active":1,"sampling_rate":50,"ajax_url":"https:\/\/www.kingsmanga.net\/wp-json\/wordpress-popular-posts\/v1\/popular-posts","api_url":"https:\/\/www.kingsmanga.net\/wp-json\/wordpress-popular-posts","ID":0,"token":"2c328292e8","lang":0,"debug":0}
+</script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/plugins/wordpress-popular-posts/assets/js/wpp.min.js?ver=6.0.3' id='wpp-js-js' defer></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.kingsmanga.net/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://www.kingsmanga.net/wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 5.8.20" />
+            <style id="wpp-loading-animation-styles">@-webkit-keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}@keyframes bgslide{from{background-position-x:0}to{background-position-x:-200%}}.wpp-widget-placeholder,.wpp-widget-block-placeholder{margin:0 auto;width:60px;height:3px;background:#dd3737;background:linear-gradient(90deg,#dd3737 0%,#571313 10%,#dd3737 100%);background-size:200% auto;border-radius:3px;-webkit-animation:bgslide 1s infinite linear;animation:bgslide 1s infinite linear}</style>
+            	<link rel="icon" href="//www.kingsmanga.net/favicon.ico">
+<style>
+	* {
+		cursor: auto !important;
+	}
+	
+	a, a:-webkit-any-link, a:link, .home-box, .link-homepage {
+		cursor: pointer !important;
+	}
+	
+	a > img {
+		cursor: pointer !important;
+	}
+	
+	html, body {
+    opacity: unset !important;
+	}
+	#__admvnlb_modal_container {
+		display: none !important;
+	}
+	.panel {
+	  background-color: inherit;
+	}
+	.list-group-item {
+	  background-color: inherit;
+	}
+	.nav-tabs>li.active>a, .nav-tabs>li.active>a:hover, .nav-tabs>li.active>a:focus {
+	  background-color: #d9534f;
+	}
+</style>
+<style type="text/css" media="print">
+body {display:none;visibility:hidden;}
+</style>
+
+</head>
+<body data-rsssl=1>
+
+	<div id="fb-root"></div>
+<script type="rocketlazyloadscript" async defer crossorigin="anonymous" src="https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v14.0&appId=4946423538803161&autoLogAppEvents=1" nonce="8XJzl8Z9"></script>
+	<div id="wrapper">
+		<div id="header">
+			<div class="kingsmanga-logo">
+				<a class="display-block text-center" href="//www.kingsmanga.net">
+					<img width="997" height="262" alt="Kingsmanga" src="https://www.kingsmanga.net/wp-content/uploads/2019/12/KingsLogo.png" style="width: 400px;height: 110px;">
+<!-- 					<div style="margin: 0 auto;width: 400px;height: 110px;display:block;background-image: url('https://www.kingsmanga.net/wp-content/uploads/2019/12/KingsLogo.png');background-size: 100% auto;background-repeat: no-repeat;"></div> -->
+				</a>
+			</div>
+			<div class="sec-memu">
+				<div class="main-menu">
+	<ul>
+		<li><a href="https://www.kingsmanga.net">หน้าแรก</a></li>
+		<li><a href="https://www.kingsmanga.net/manga-directory/">รายชื่อการ์ตูน</a></li>
+		<li><a href="https://www.kingsmanga.net/h-manga-update/">การ์ตูน 18+</a></li>
+		<li><a href="https://www.kingsmanga.net/novel/" target="_blank">นิยาย</a></li>
+		<li><a href="https://www.kingsmanga.net/hot-manga/">ยอดนิยม</a></li>
+		<li><a href="https://www.kingsmanga.net/favorite-manga/">เรื่องโปรด</a></li>
+	</ul>
+</div>			</div>
+		</div>
+		<div class="new-kingsmanga-section">
+						<div class="col-md-12 text-center padding-top-15 new-widget-width">
+	<div class="clearfix"></div>
+</div>
+		</div>
+		<div class="clearfix"></div>
+			<div class="col-xs-12" id="main">
+				<div class="col-xs-12"><h1 class="entry-title">เว็บไซต์อ่านการ์ตูนออนไลน์ แปลไทย อัพเดทการ์ตูนให้อ่านรวดเร็วทันใจ</h1></div>
+		<br/>
+<br/>
+		<div class="col-xs-12"><h2 style="border-bottom:2px #FFF solid">อัพเดทการ์ตูนล่าสุด</h2></div>
+		<br/><br/>
+				<div class="main-content">
+							<div class="col-xs-3 post-body-alignment" id="post-443046">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/apricot-fuzz-18/" title="อ่านการ์ตูน Apricot Fuzz 18" target="_blank">Apricot Fuzz 18</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/apricot-fuzz-18/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/e8/b3/Upload--Apricot-Fuzz-18-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/apricot-fuzz/">Apricot Fuzz</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443045">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/apricot-fuzz-17/" title="อ่านการ์ตูน Apricot Fuzz 17" target="_blank">Apricot Fuzz 17</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/apricot-fuzz-17/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/b4/00/Upload--Apricot-Fuzz-17-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/apricot-fuzz/">Apricot Fuzz</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443044">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/mitame-to-urahara-6/" title="อ่านการ์ตูน Mitame to Urahara 6" target="_blank">Mitame to Urahara 6</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/mitame-to-urahara-6/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/c1/5b/Upload--Mitame-to-Urahara-6-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/mitame-to-urahara/">Mitame to Urahara</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443043">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/mitame-to-urahara-5/" title="อ่านการ์ตูน Mitame to Urahara 5" target="_blank">Mitame to Urahara 5</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/mitame-to-urahara-5/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/11/ec/Upload--Mitame-to-Urahara-5-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/mitame-to-urahara/">Mitame to Urahara</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443042">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/mitame-to-urahara-4/" title="อ่านการ์ตูน Mitame to Urahara 4" target="_blank">Mitame to Urahara 4</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/mitame-to-urahara-4/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/35/b1/Upload--Mitame-to-Urahara-4-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/mitame-to-urahara/">Mitame to Urahara</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443041">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/mitame-to-urahara-3/" title="อ่านการ์ตูน Mitame to Urahara 3" target="_blank">Mitame to Urahara 3</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/mitame-to-urahara-3/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/ff/50/Upload--Mitame-to-Urahara-3-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/mitame-to-urahara/">Mitame to Urahara</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443040">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/mitame-to-urahara-2/" title="อ่านการ์ตูน Mitame to Urahara 2" target="_blank">Mitame to Urahara 2</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/mitame-to-urahara-2/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/7c/b3/Upload--Mitame-to-Urahara-2-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/mitame-to-urahara/">Mitame to Urahara</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443039">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/ougon-no-keikenchi-30/" title="อ่านการ์ตูน Ougon no Keikenchi 30" target="_blank">Ougon no Keikenchi 30</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/ougon-no-keikenchi-30/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/17/1f/Upload--Ougon-no-Keikenchi-30-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/ougon-no-keikenchi/">Ougon no Keikenchi</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443038">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/ougon-no-keikenchi-29/" title="อ่านการ์ตูน Ougon no Keikenchi 29" target="_blank">Ougon no Keikenchi 29</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/ougon-no-keikenchi-29/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/77/30/Upload--Ougon-no-Keikenchi-29-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/ougon-no-keikenchi/">Ougon no Keikenchi</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443037">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/love-quest-42/" title="อ่านการ์ตูน Love Quest 42" target="_blank">Love Quest 42</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/love-quest-42/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/a4/17/Upload--Love-Quest-42-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/love-quest/">Love Quest</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443036">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/love-quest-41/" title="อ่านการ์ตูน Love Quest 41" target="_blank">Love Quest 41</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/love-quest-41/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/1d/18/Upload--Love-Quest-41-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/love-quest/">Love Quest</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443035">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-22/" title="อ่านการ์ตูน Osoraku Kanojo wa Ore no Aniki wo Neratteru 22" target="_blank">Osoraku Kanojo wa Ore no Aniki wo Ne...22</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-22/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/6c/2f/Upload--Osoraku-Kanojo-wa-Ore-no-Aniki-wo-Neratteru-22-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru/">Osoraku Kanojo wa Or...</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443034">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-21/" title="อ่านการ์ตูน Osoraku Kanojo wa Ore no Aniki wo Neratteru 21" target="_blank">Osoraku Kanojo wa Ore no Aniki wo Ne...21</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-21/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/06/11/Upload--Osoraku-Kanojo-wa-Ore-no-Aniki-wo-Neratteru-21-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru/">Osoraku Kanojo wa Or...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443033">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-20/" title="อ่านการ์ตูน Osoraku Kanojo wa Ore no Aniki wo Neratteru 20" target="_blank">Osoraku Kanojo wa Ore no Aniki wo Ne...20</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru-20/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/10/e8/Upload--Osoraku-Kanojo-wa-Ore-no-Aniki-wo-Neratteru-20-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/osoraku-kanojo-wa-ore-no-aniki-wo-neratteru/">Osoraku Kanojo wa Or...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443032">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/one-piece-1201/" title="อ่านการ์ตูน One Piece 1201" target="_blank">One Piece 1201</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/one-piece-1201/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image7.kingsmanga.net/00/0a/Cover-One-Piece.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/one-piece-%e0%b8%a7%e0%b8%b1%e0%b8%99%e0%b8%9e%e0%b8%b5%e0%b8%8a/">One Piece</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443031">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/spy-x-family-145/" title="อ่านการ์ตูน Spy X Family 145" target="_blank">Spy X Family 145</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/spy-x-family-145/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/cc/11/Upload--Spy-X-Family-145-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/spy-x-family/">Spy X Family</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443030">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/kagurabachi-142/" title="อ่านการ์ตูน Kagurabachi 142" target="_blank">Kagurabachi 142</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/kagurabachi-142/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/56/47/Upload--Kagurabachi-142-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/kagurabachi/">Kagurabachi</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443029">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/kagurabachi-141/" title="อ่านการ์ตูน Kagurabachi 141" target="_blank">Kagurabachi 141</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/kagurabachi-141/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/89/84/Upload--Kagurabachi-141-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/kagurabachi/">Kagurabachi</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443028">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/taming-my-stepsister-38/" title="อ่านการ์ตูน Taming My Stepsister 38" target="_blank">Taming My Stepsister 38</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/taming-my-stepsister-38/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/d8/dd/Upload--Taming-My-Stepsister-38-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/taming-my-stepsister/">Taming My Stepsister</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443027">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/taming-my-stepsister-37/" title="อ่านการ์ตูน Taming My Stepsister 37" target="_blank">Taming My Stepsister 37</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/taming-my-stepsister-37/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/82/f3/Upload--Taming-My-Stepsister-37-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/taming-my-stepsister/">Taming My Stepsister</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443026">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/taming-my-stepsister-36/" title="อ่านการ์ตูน Taming My Stepsister 36" target="_blank">Taming My Stepsister 36</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/taming-my-stepsister-36/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/fa/99/Upload--Taming-My-Stepsister-36-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/taming-my-stepsister/">Taming My Stepsister</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443025">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/taming-my-stepsister-35/" title="อ่านการ์ตูน Taming My Stepsister 35" target="_blank">Taming My Stepsister 35</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/taming-my-stepsister-35/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/1f/8e/Upload--Taming-My-Stepsister-35-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/taming-my-stepsister/">Taming My Stepsister</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443024">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/taming-my-stepsister-34/" title="อ่านการ์ตูน Taming My Stepsister 34" target="_blank">Taming My Stepsister 34</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/taming-my-stepsister-34/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/76/46/Upload--Taming-My-Stepsister-34-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/taming-my-stepsister/">Taming My Stepsister</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443023">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/watashi-no-kanojo-wa-sekai-ichi-kawaii-1/" title="อ่านการ์ตูน Watashi no Kanojo wa Sekai-ichi Kawaii 1" target="_blank">Watashi no Kanojo wa Sekai-ichi Kawaii 1</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/watashi-no-kanojo-wa-sekai-ichi-kawaii-1/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/0f/42/Upload--Watashi-no-Kanojo-wa-Sekaiichi-Kawaii-1-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/watashi-no-kanojo-wa-sekai-ichi-kawaii/">Watashi no Kanojo wa...</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443022">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/kamiina-botan-yoeru-sugata-wa-yuri-no-hana-15/" title="อ่านการ์ตูน Kamiina Botan, Yoeru Sugata wa Yuri no Hana 15" target="_blank">Kamiina Botan, Yoeru Sugata wa Yuri ...15</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/kamiina-botan-yoeru-sugata-wa-yuri-no-hana-15/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/18/c0/Upload--Kamiina-Botan-Yoeru-Sugata-wa-Yuri-no-Hana-15-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/kamiina-botan-yoeru-sugata-wa-yuri-no-hana/">Kamiina Botan, Yoeru...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443021">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/kamiina-botan-yoeru-sugata-wa-yuri-no-hana-14/" title="อ่านการ์ตูน Kamiina Botan, Yoeru Sugata wa Yuri no Hana 14" target="_blank">Kamiina Botan, Yoeru Sugata wa Yuri ...14</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/kamiina-botan-yoeru-sugata-wa-yuri-no-hana-14/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/85/13/Upload--Kamiina-Botan-Yoeru-Sugata-wa-Yuri-no-Hana-14-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/kamiina-botan-yoeru-sugata-wa-yuri-no-hana/">Kamiina Botan, Yoeru...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443020">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-77/" title="อ่านการ์ตูน Tsuiraku JK to Haijin Kyoushi 77" target="_blank">Tsuiraku JK to Haijin Kyoushi 77</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-77/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/b0/af/Upload--Tsuiraku-JK-to-Haijin-Kyoushi-77-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/tsuiraku-jk-to-haijin-kyoushi/">Tsuiraku JK to Haiji...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443019">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-76/" title="อ่านการ์ตูน Tsuiraku JK to Haijin Kyoushi 76" target="_blank">Tsuiraku JK to Haijin Kyoushi 76</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-76/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/a8/2a/Upload--Tsuiraku-JK-to-Haijin-Kyoushi-76-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/tsuiraku-jk-to-haijin-kyoushi/">Tsuiraku JK to Haiji...</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443018">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-75/" title="อ่านการ์ตูน Tsuiraku JK to Haijin Kyoushi 75" target="_blank">Tsuiraku JK to Haijin Kyoushi 75</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/tsuiraku-jk-to-haijin-kyoushi-75/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/ab/d8/Upload--Tsuiraku-JK-to-Haijin-Kyoushi-75-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/tsuiraku-jk-to-haijin-kyoushi/">Tsuiraku JK to Haiji...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443017">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-13/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 13" target="_blank">Gevaudan to iu Kemono -Rougoku de On...13</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-13/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/b7/6d/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-13-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443016">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-12/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 12" target="_blank">Gevaudan to iu Kemono -Rougoku de On...12</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-12/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/7c/3b/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-12-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443015">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-11/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 11" target="_blank">Gevaudan to iu Kemono -Rougoku de On...11</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-11/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/5c/43/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-11-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443014">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-10/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 10" target="_blank">Gevaudan to iu Kemono -Rougoku de On...10</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-10/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/6b/03/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-10-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443013">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-9/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 9" target="_blank">Gevaudan to iu Kemono -Rougoku de On...9</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-9/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/55/71/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-9-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443012">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-8/" title="อ่านการ์ตูน Gevaudan to iu Kemono -Rougoku de Onna wo Musaboru Moto Ningen no Saikyou Monster wa, Fukushuu no Prison Break wo Kuwadateru- 8" target="_blank">Gevaudan to iu Kemono -Rougoku de On...8</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru-8/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/5e/18/Upload--Gevaudan-to-iu-Kemono-Rougoku-de-Onna-wo-Musaboru-Moto-Ningen-no-Saikyou-Monster-wa-Fukushuu-no-Prison-Break-wo-Kuwadateru-8-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/gevaudan-to-iu-kemono-rougoku-de-onna-wo-musaboru-moto-ningen-no-saikyou-monster-wa-fukushuu-no-prison-break-wo-kuwadateru/">Gevaudan to iu Kemon...</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443011">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/ts-medics-battlefield-diary-5-5/" title="อ่านการ์ตูน TS Medic&#8217;s Battlefield Diary 5.5" target="_blank">TS Medic&#8217;s Battlefield Diary 5.5</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/ts-medics-battlefield-diary-5-5/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/57/14/Upload--TS-Medics-Battlefield-Diary-5.5-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/ts-medics-battlefield-diary/">TS Medic&#039;s Battlefie...</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443010">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-637/" title="อ่านการ์ตูน Release That Witch 637" target="_blank">Release That Witch 637</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-637/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/98/a1/Upload--Release-That-Witch-637-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443009">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-636/" title="อ่านการ์ตูน Release That Witch 636" target="_blank">Release That Witch 636</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-636/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/6e/39/Upload--Release-That-Witch-636-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443008">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-635/" title="อ่านการ์ตูน Release That Witch 635" target="_blank">Release That Witch 635</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-635/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/4c/31/Upload--Release-That-Witch-635-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443007">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-634/" title="อ่านการ์ตูน Release That Witch 634" target="_blank">Release That Witch 634</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-634/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/e5/42/Upload--Release-That-Witch-634-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443006">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-633/" title="อ่านการ์ตูน Release That Witch 633" target="_blank">Release That Witch 633</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-633/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/a7/85/Upload--Release-That-Witch-633-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443005">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-632/" title="อ่านการ์ตูน Release That Witch 632" target="_blank">Release That Witch 632</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-632/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/7e/3c/Upload--Release-That-Witch-632-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443004">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-631/" title="อ่านการ์ตูน Release That Witch 631" target="_blank">Release That Witch 631</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-631/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/92/a2/Upload--Release-That-Witch-631-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443003">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-630/" title="อ่านการ์ตูน Release That Witch 630" target="_blank">Release That Witch 630</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-630/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/20/0a/Upload--Release-That-Witch-630-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-443002">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-629/" title="อ่านการ์ตูน Release That Witch 629" target="_blank">Release That Witch 629</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-629/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/d8/cf/Upload--Release-That-Witch-629-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443001">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-628/" title="อ่านการ์ตูน Release That Witch 628" target="_blank">Release That Witch 628</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-628/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/91/0d/Upload--Release-That-Witch-628-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-443000">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-627-5/" title="อ่านการ์ตูน Release That Witch 627.5" target="_blank">Release That Witch 627.5</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-627-5/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/77/e0/Upload--Release-That-Witch-627.5-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442999">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/release-that-witch-627/" title="อ่านการ์ตูน Release That Witch 627" target="_blank">Release That Witch 627</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/release-that-witch-627/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/56/38/Upload--Release-That-Witch-627-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/release-that-witch/">Release That Witch</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-442998">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-181/" title="อ่านการ์ตูน Yani Neko 181" target="_blank">Yani Neko 181</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-181/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/14/b9/Upload--Yani-Neko-181-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442997">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-180/" title="อ่านการ์ตูน Yani Neko 180" target="_blank">Yani Neko 180</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-180/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/b3/06/Upload--Yani-Neko-180-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442996">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-179/" title="อ่านการ์ตูน Yani Neko 179" target="_blank">Yani Neko 179</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-179/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/2a/2b/Upload--Yani-Neko-179-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442995">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-178/" title="อ่านการ์ตูน Yani Neko 178" target="_blank">Yani Neko 178</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-178/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/7b/e4/Upload--Yani-Neko-178-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-442994">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-177/" title="อ่านการ์ตูน Yani Neko 177" target="_blank">Yani Neko 177</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-177/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/ac/76/Upload--Yani-Neko-177-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442993">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-176/" title="อ่านการ์ตูน Yani Neko 176" target="_blank">Yani Neko 176</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-176/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/6a/06/Upload--Yani-Neko-176-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442992">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-175/" title="อ่านการ์ตูน Yani Neko 175" target="_blank">Yani Neko 175</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-175/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/bc/c5/Upload--Yani-Neko-175-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442991">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-174/" title="อ่านการ์ตูน Yani Neko 174" target="_blank">Yani Neko 174</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-174/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/2f/93/Upload--Yani-Neko-174-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+			<div class="clearfix"></div>				<div class="col-xs-3 post-body-alignment" id="post-442990">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-173/" title="อ่านการ์ตูน Yani Neko 173" target="_blank">Yani Neko 173</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-173/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/75/13/Upload--Yani-Neko-173-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442989">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-172/" title="อ่านการ์ตูน Yani Neko 172" target="_blank">Yani Neko 172</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-172/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/e6/55/Upload--Yani-Neko-172-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442988">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-171/" title="อ่านการ์ตูน Yani Neko 171" target="_blank">Yani Neko 171</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-171/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/41/4e/Upload--Yani-Neko-171-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+							<div class="col-xs-3 post-body-alignment" id="post-442987">
+					<div class="post-body">
+												<span class="entry-title">
+							<a href="https://www.kingsmanga.net/yani-neko-170/" title="อ่านการ์ตูน Yani Neko 170" target="_blank">Yani Neko 170</a>
+						</span>
+						<div class="post-content">
+							<div class="fusion-post-content-container"><a href="https://www.kingsmanga.net/yani-neko-170/" class="link-homepage" target="_blank"><div class="home-box lazy" data-bg="url(https://i0.wp.com/image9.kingsmanga.net/4a/9b/Upload--Yani-Neko-170-1.jpg?resize=178,200)"></div></a></div>						</div>
+						<div class="category-table"><a class="post-footer-category" target="_blank" href="https://www.kingsmanga.net/manga/yani-neko/">Yani Neko</a></div>					</div>
+				</div>
+			<div class="clearfix"></div><div class="clearfix"></div>			<div style="float:left;margin:20px auto;width: 100%;text-align: center;">
+				<div>
+					<div class='wp-pagenavi' role='navigation'>
+<span class='pages'>Page 1 of 3,794</span><span aria-current='page' class='current'>1</span><a class="page larger" title="Page 2" href="https://www.kingsmanga.net/page/2/">2</a><a class="page larger" title="Page 3" href="https://www.kingsmanga.net/page/3/">3</a><a class="page larger" title="Page 4" href="https://www.kingsmanga.net/page/4/">4</a><a class="page larger" title="Page 5" href="https://www.kingsmanga.net/page/5/">5</a><span class='extend'>...</span><a class="larger page" title="Page 10" href="https://www.kingsmanga.net/page/10/">10</a><a class="larger page" title="Page 20" href="https://www.kingsmanga.net/page/20/">20</a><a class="larger page" title="Page 30" href="https://www.kingsmanga.net/page/30/">30</a><span class='extend'>...</span><a class="nextpostslink" rel="next" href="https://www.kingsmanga.net/page/2/">»</a><a class="last" href="https://www.kingsmanga.net/page/3794/">Last »</a>
+</div>				</div>
+			</div>
+		</div>
+		<div class="sidebar-content">
+			<!--<div id="text-100" class="widget widget_text">
+   <div class="textwidget">
+      <div class="text-center" style="text-align:center">
+         <a href="https://bit.ly/3p5WmGX" target="_blank" rel="dofollow noopener" title="โปรโมชัน">
+         <img referrerpolicy="no-referrer" alt="register" src="https://image7.kingsmanga.net/00/00/QQ882.gif" style="width:300px; height:250px">
+         </a>
+      </div>
+   </div>
+</div>-->
+
+<!--<div class="widget widget_novel">
+	<h3 class="widget-title">อัพเดทนิยาย
+		<a class="btn btn-danger btn-xs pull-right" href="https://www.kingsmanga.net/novel">View All</a>
+	</h3>
+	<div class="textwidget padding-10">
+		<div class="col-xs-12 no-padding">
+										<div class="col-xs-12 no-padding">
+								<div class="col-xs-3 no-padding">
+					<a href="https://www.kingsmanga.net/novel/ep-412-%e0%b8%aa%e0%b8%b1%e0%b8%87%e0%b8%ab%e0%b8%b2%e0%b8%a3%e0%b8%a3%e0%b8%ad%e0%b8%87%e0%b8%82%e0%b8%b8%e0%b8%99%e0%b8%99%e0%b8%b2%e0%b8%87/" class="thumbnail margin-bottom-5" title="Ep.412 - สังหารรองขุนนาง">
+				    	<img width="200" height="200" class="lazy" src="https://www.kingsmanga.net/wp-content/uploads/2020/03/Infinity-3.1s-200px3.png" data-src="https://image7.kingsmanga.net/00/00/e85c6498f738ea17182a690cb0b22242.jpg" alt="Ep.412 - สังหารรองขุนนาง" style="height: 90px;width: 64px;">
+				    </a>
+			    </div>
+			    <div class="col-xs-9 no-padding-right">
+			    	<h5><a href="https://www.kingsmanga.net/novel/ep-412-%e0%b8%aa%e0%b8%b1%e0%b8%87%e0%b8%ab%e0%b8%b2%e0%b8%a3%e0%b8%a3%e0%b8%ad%e0%b8%87%e0%b8%82%e0%b8%b8%e0%b8%99%e0%b8%99%e0%b8%b2%e0%b8%87/" title="Ep.412 - สังหารรองขุนนาง">Ep.412 - สังหารรองขุนนาง</a></h5>
+			    	<span class="font-size-12"><i class="glyphicon glyphicon-time"></i> 2023-10-24 02:29:30</span>
+			    </div>
+			</div>
+						<div class="col-xs-12 no-padding">
+								<div class="col-xs-3 no-padding">
+					<a href="https://www.kingsmanga.net/novel/ep-411-%e0%b8%aa%e0%b8%a3%e0%b9%89%e0%b8%b2%e0%b8%87%e0%b8%84%e0%b8%a7%e0%b8%b2%e0%b8%a1%e0%b9%82%e0%b8%81%e0%b8%a5%e0%b8%b2%e0%b8%ab%e0%b8%a5/" class="thumbnail margin-bottom-5" title="Ep.411 - สร้างความโกลาหล">
+				    	<img width="200" height="200" class="lazy" src="https://www.kingsmanga.net/wp-content/uploads/2020/03/Infinity-3.1s-200px3.png" data-src="https://image7.kingsmanga.net/00/00/e85c6498f738ea17182a690cb0b22242.jpg" alt="Ep.411 - สร้างความโกลาหล" style="height: 90px;width: 64px;">
+				    </a>
+			    </div>
+			    <div class="col-xs-9 no-padding-right">
+			    	<h5><a href="https://www.kingsmanga.net/novel/ep-411-%e0%b8%aa%e0%b8%a3%e0%b9%89%e0%b8%b2%e0%b8%87%e0%b8%84%e0%b8%a7%e0%b8%b2%e0%b8%a1%e0%b9%82%e0%b8%81%e0%b8%a5%e0%b8%b2%e0%b8%ab%e0%b8%a5/" title="Ep.411 - สร้างความโกลาหล">Ep.411 - สร้างความโกลาหล</a></h5>
+			    	<span class="font-size-12"><i class="glyphicon glyphicon-time"></i> 2023-10-20 14:50:40</span>
+			    </div>
+			</div>
+						<div class="col-xs-12 no-padding">
+								<div class="col-xs-3 no-padding">
+					<a href="https://www.kingsmanga.net/novel/ep-410-%e0%b8%9a%e0%b8%b8%e0%b8%81%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b9%80%e0%b8%a1%e0%b8%b7%e0%b8%ad%e0%b8%87%e0%b8%a3%e0%b8%b1%e0%b8%87%e0%b8%ad%e0%b8%b4%e0%b8%99%e0%b8%97%e0%b8%a3/" class="thumbnail margin-bottom-5" title="Ep.410 - บุกโจมตีเมืองรังอินทรีย์">
+				    	<img width="200" height="200" class="lazy" src="https://www.kingsmanga.net/wp-content/uploads/2020/03/Infinity-3.1s-200px3.png" data-src="https://image7.kingsmanga.net/00/00/e85c6498f738ea17182a690cb0b22242.jpg" alt="Ep.410 - บุกโจมตีเมืองรังอินทรีย์" style="height: 90px;width: 64px;">
+				    </a>
+			    </div>
+			    <div class="col-xs-9 no-padding-right">
+			    	<h5><a href="https://www.kingsmanga.net/novel/ep-410-%e0%b8%9a%e0%b8%b8%e0%b8%81%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b9%80%e0%b8%a1%e0%b8%b7%e0%b8%ad%e0%b8%87%e0%b8%a3%e0%b8%b1%e0%b8%87%e0%b8%ad%e0%b8%b4%e0%b8%99%e0%b8%97%e0%b8%a3/" title="Ep.410 - บุกโจมตีเมืองรังอินทรีย์">Ep.410 - บุกโจมตีเมืองรังอินทรีย์</a></h5>
+			    	<span class="font-size-12"><i class="glyphicon glyphicon-time"></i> 2023-10-20 01:48:59</span>
+			    </div>
+			</div>
+						<div class="col-xs-12 no-padding">
+								<div class="col-xs-3 no-padding">
+					<a href="https://www.kingsmanga.net/novel/ep-409-%e0%b8%a8%e0%b8%b1%e0%b8%95%e0%b8%a3%e0%b8%b9%e0%b8%9c%e0%b8%b9%e0%b9%89%e0%b8%a2%e0%b8%b4%e0%b9%88%e0%b8%87%e0%b9%83%e0%b8%ab%e0%b8%8d%e0%b9%88/" class="thumbnail margin-bottom-5" title="Ep.409 - ศัตรูผู้ยิ่งใหญ่">
+				    	<img width="200" height="200" class="lazy" src="https://www.kingsmanga.net/wp-content/uploads/2020/03/Infinity-3.1s-200px3.png" data-src="https://image7.kingsmanga.net/00/00/e85c6498f738ea17182a690cb0b22242.jpg" alt="Ep.409 - ศัตรูผู้ยิ่งใหญ่" style="height: 90px;width: 64px;">
+				    </a>
+			    </div>
+			    <div class="col-xs-9 no-padding-right">
+			    	<h5><a href="https://www.kingsmanga.net/novel/ep-409-%e0%b8%a8%e0%b8%b1%e0%b8%95%e0%b8%a3%e0%b8%b9%e0%b8%9c%e0%b8%b9%e0%b9%89%e0%b8%a2%e0%b8%b4%e0%b9%88%e0%b8%87%e0%b9%83%e0%b8%ab%e0%b8%8d%e0%b9%88/" title="Ep.409 - ศัตรูผู้ยิ่งใหญ่">Ep.409 - ศัตรูผู้ยิ่งใหญ่</a></h5>
+			    	<span class="font-size-12"><i class="glyphicon glyphicon-time"></i> 2023-10-17 19:34:05</span>
+			    </div>
+			</div>
+						<div class="col-xs-12 no-padding">
+								<div class="col-xs-3 no-padding">
+					<a href="https://www.kingsmanga.net/novel/ep-408-%e0%b8%84%e0%b8%a7%e0%b8%b2%e0%b8%a1%e0%b8%aa%e0%b8%87%e0%b8%9a%e0%b8%81%e0%b9%88%e0%b8%ad%e0%b8%99%e0%b8%9e%e0%b8%b2%e0%b8%a2%e0%b8%b8%e0%b9%80%e0%b8%81%e0%b8%b4%e0%b8%94/" class="thumbnail margin-bottom-5" title="Ep.408 - ความสงบก่อนพายุเกิด">
+				    	<img width="200" height="200" class="lazy" src="https://www.kingsmanga.net/wp-content/uploads/2020/03/Infinity-3.1s-200px3.png" data-src="https://image7.kingsmanga.net/00/00/e85c6498f738ea17182a690cb0b22242.jpg" alt="Ep.408 - ความสงบก่อนพายุเกิด" style="height: 90px;width: 64px;">
+				    </a>
+			    </div>
+			    <div class="col-xs-9 no-padding-right">
+			    	<h5><a href="https://www.kingsmanga.net/novel/ep-408-%e0%b8%84%e0%b8%a7%e0%b8%b2%e0%b8%a1%e0%b8%aa%e0%b8%87%e0%b8%9a%e0%b8%81%e0%b9%88%e0%b8%ad%e0%b8%99%e0%b8%9e%e0%b8%b2%e0%b8%a2%e0%b8%b8%e0%b9%80%e0%b8%81%e0%b8%b4%e0%b8%94/" title="Ep.408 - ความสงบก่อนพายุเกิด">Ep.408 - ความสงบก่อนพายุเกิด</a></h5>
+			    	<span class="font-size-12"><i class="glyphicon glyphicon-time"></i> 2023-10-15 15:41:43</span>
+			    </div>
+			</div>
+							</div>
+		<div class="clearfix"></div>
+	</div>
+</div>--!>
+
+<!--
+<div id="text-101" class="widget widget_text">
+   <div class="textwidget">
+      <div class="text-center" style="text-align:center">
+         <a href="https://bit.ly/3Qup284" target="_blank" rel="dofollow noopener" title="กีฬา">
+         <img referrerpolicy="no-referrer" alt="กีฬา" src="https://image7.kingsmanga.net/00/00/QQ724.gif" style="width:300px; height:250px">
+         </a>
+      </div>
+   </div>
+</div>
+-->
+
+<!--
+<div id="text-101" class="widget widget_text">
+   <div class="textwidget">
+      <div class="text-center" style="text-align:center">
+         <a href="mailto:kingsmanga@protonmail.com" target="_blank" rel="dofollow noopener" title="โฆษณา">
+         <img referrerpolicy="no-referrer" alt="กีฬา" src="https://image7.kingsmanga.net/00/00/300x250.gif" style="width:300px; height:250px">
+         </a>
+      </div>
+   </div>
+</div>
+-->
+
+<div id="text-21" class="widget widget_text"><h3 class="widget-title">เทรนด์วันนี้</h3>			<div class="textwidget">
+
+
+<ul class="wpp-list">
+<li> <a href="https://www.kingsmanga.net/ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki-52/" class="wpp-post-title" target="_self" rel="noopener">Ore dake Fuguu Skill no Isekai Shoukan Hangyakuki 52</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/blue-archive-kusoge-hunter-kei-by-donkubota-1/" class="wpp-post-title" target="_self" rel="noopener">Blue Archive Kusoge Hunter Kei By donkubota 1</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/isekai-yurutto-survival-seikatsu-gakkou-no-minna-to-isekai-no-mujintou-ni-tenishitakedo-ore-dake-rakushou-desu-9/" class="wpp-post-title" target="_self" rel="noopener">Isekai Yurutto Survival Seikatsu: Gakkou no Minna to Isekai no Mujintou ni Tenishitakedo Ore Dake Rakushou desu 9</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/seduce-the-villains-father-16/" class="wpp-post-title" target="_self" rel="noopener">Seduce the Villain&#8217;s Father 16</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/im-a-vampire-48/" class="wpp-post-title" target="_self" rel="noopener">I&#8217;m a Vampire 48</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/black-kokka-wo-tsuihou-sareta-kedo-zenjidou-eirei-shoukan-ga-aru-kara-nani-mo-komaranai-1/" class="wpp-post-title" target="_self" rel="noopener">BLACK Kokka wo Tsuihou Sareta Kedo [Zenjidou Eirei Shoukan] ga Aru Kara Nani mo Komaranai 1</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/tensei-daiseijo-no-isekai-no-nonbiri-kikou-17-1/" class="wpp-post-title" target="_self" rel="noopener">Tensei Daiseijo no Isekai no Nonbiri Kikou 17.1</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/futari-bus-42/" class="wpp-post-title" target="_self" rel="noopener">Futari Bus 42</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/yuusha-ni-haiboku-shita-maou-sama-wa-kaerizaku-tame-ni-mamono-guild-wo-tsukuru-koto-ni-shimashita-57/" class="wpp-post-title" target="_self" rel="noopener">Yuusha ni Haiboku shita Maou-sama wa Kaerizaku Tame ni Mamono Guild wo Tsukuru Koto ni Shimashita 57</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/magic-emperor-828/" class="wpp-post-title" target="_self" rel="noopener">Magic Emperor 828</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/ryuu-to-ayumu-nariagari-boukensha-dou-11/" class="wpp-post-title" target="_self" rel="noopener">Ryuu to Ayumu Nariagari Boukensha-dou 11</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/ruri-dragon-9/" class="wpp-post-title" target="_self" rel="noopener">Ruri Dragon 9</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/magic-emperor-864/" class="wpp-post-title" target="_self" rel="noopener">Magic Emperor 864</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/one-piece-1200/" class="wpp-post-title" target="_self" rel="noopener">One Piece 1200</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/records-of-the-swordsman-scholar-31/" class="wpp-post-title" target="_self" rel="noopener">Records of the Swordsman Scholar 31</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/ijimete-ijirarete-2/" class="wpp-post-title" target="_self" rel="noopener">Ijimete Ijirarete 2</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/records-of-the-swordsman-scholar-32/" class="wpp-post-title" target="_self" rel="noopener">Records of the Swordsman Scholar 32</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/the-hole-diary-107/" class="wpp-post-title" target="_self" rel="noopener">The Hole Diary 107</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki-43/" class="wpp-post-title" target="_self" rel="noopener">Ore dake Fuguu Skill no Isekai Shoukan Hangyakuki 43</a> <span class="wpp-meta post-stats"></span></li>
+<li> <a href="https://www.kingsmanga.net/teachers-efforts-110/" class="wpp-post-title" target="_self" rel="noopener">Teacher&#8217;s Efforts 110</a> <span class="wpp-meta post-stats"></span></li>
+
+</ul>
+
+</div>
+		</div><div id="text-12" class="widget widget_text"><h3 class="widget-title">Manga Directory Menu</h3>			<div class="textwidget"><div class="text-center">
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('1')">#</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('2')">$</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('A')">A</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('B')">B</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('C')">C</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('D')">D</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('E')">E</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('F')">F</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('G')">G</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('H')">H</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('I')">I</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('J')">J</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('K')">K</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('L')">L</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('M')">M</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('N')">N</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('O')">O</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('P')">P</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('Q')">Q</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('R')">R</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('S')">S</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('T')">T</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('U')">U</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('V')">V</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('W')">W</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('X')">X</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('Y')">Y</div>
+<div class="btn btn-danger wording-manga-directory" onclick="getlist('Z')">Z</div>
+</div></div>
+		</div><div id="text-13" class="widget widget_text"><h3 class="widget-title">Manga Directory</h3>			<div class="textwidget"><ul id="mangaList">
+<li>โปรดเลือกหมวดหมู่</li>
+</ul></div>
+		</div>
+<!--
+<div id="text-101" class="widget widget_text">
+   <div class="textwidget">
+      <div class="text-center" style="text-align:center">
+         <a href="https://bit.ly/3Qup284" target="_blank" rel="dofollow noopener" title="กีฬา">
+         <img referrerpolicy="no-referrer" alt="กีฬา" src="https://image7.kingsmanga.net/00/00/QQ724.gif" style="width:300px; height:250px">
+         </a>
+      </div>
+   </div>
+</div>
+-->
+
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+	var kingsmangaDirectoryCache = {};
+	var kingsmangaDirectoryAjaxUrl = "https:\/\/www.kingsmanga.net\/wp-admin\/admin-ajax.php?action=kingsmanga_directory_list";
+
+	function getlist(word) {
+		var menulist = document.getElementById("mangaList");
+		if (!menulist) {
+			return;
+		}
+
+		if (kingsmangaDirectoryCache[word]) {
+			menulist.innerHTML = kingsmangaDirectoryCache[word];
+			return;
+		}
+
+		menulist.innerHTML = '<li>Loading...</li>';
+
+		var xhr = new XMLHttpRequest();
+		xhr.open('GET', kingsmangaDirectoryAjaxUrl + '&letter=' + encodeURIComponent(word));
+		xhr.onload = function() {
+			if (xhr.status !== 200) {
+				menulist.innerHTML = '<li>ไม่สามารถโหลดได้</li>';
+				return;
+			}
+
+			var response = JSON.parse(xhr.responseText);
+			var html = (response.data && response.data.html) ? response.data.html : '<li>ไม่มีมังงะในหมวดหมู่นี้</li>';
+			kingsmangaDirectoryCache[word] = html;
+			menulist.innerHTML = html;
+		};
+		xhr.onerror = function() {
+			menulist.innerHTML = '<li>ไม่สามารถโหลดได้</li>';
+		};
+		xhr.send();
+	}
+</script>
+
+<!--<div id="text-102" class="widget widget_text">
+   <div class="textwidget">
+      <div class="text-center" style="text-align:center">
+         <a href="https://bit.ly/3Aa4bl6" target="_blank" rel="dofollow noopener" title="สมัคร">
+         <img referrerpolicy="no-referrer" alt="register" src="https://image7.kingsmanga.net/00/00/QQ808.gif" style="width:300px; height:250px">
+		 <video width="300px" height="250px" autoplay muted loop playsinline> <source src="https://www.kingsmanga.net/wp-content/uploads/2022/09/QQ808.mp4" type="video/mp4"></video>
+         </a>
+      </div>
+   </div>
+</div>-->		</div>
+	</div>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/jquery.min.js?ver=3.6.0' id='jquery-core-js'></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/jquery/ui/core.min.js?ver=1.12.1' id='jquery-ui-core-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' id='twa-dark-js-js-before'>
+window.TWA_DARK={"endpoint":"https:\/\/www.kingsmanga.net\/wp-json\/twa\/v1\/track","token":"mOjfXXZKRiZT3u5pEDhpVxCUIR5ZkfIl","pid":443046,"ptype":"post","cats":"apricot-fuzz","status":200,"logged":0,"role":""};
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/plugins/tiny-wp-analytics-pro-darkB/assets/twa-dark.js?ver=1796623496' id='twa-dark-js-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/jquery.timeago.js?ver=1796623496' id='timeago-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/core.js?ver=1796623496' id='corekingsmanga-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/bootstrap.min.js' id='bootstrapjs-js' defer></script>
+<script type="rocketlazyloadscript" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/mobile-detect.min.js' id='mobiledetect-js' defer></script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-type='text/javascript' src='https://www.kingsmanga.net/wp-content/cache/min/1/wp-content/themes/kingsmangaV2/js/jquery.cookie.js?ver=1796623496' id='jquerycookie-js' defer></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-content/themes/kingsmangaV2/js/lazyload.min.js' id='lazyloading-js'></script>
+<script type='text/javascript' src='https://www.kingsmanga.net/wp-includes/js/wp-embed.min.js?ver=5.8.20' id='wp-embed-js' defer></script>
+		<div class="col-xs-12 footer">
+			<div class="text-center">
+				<a href="#TOP"><img width="64" height="64" referrerpolicy="no-referrer" src="https://www.kingsmanga.net/wp-content/uploads/2026/05/Upload-up-CM85D-By-KingZer.png" style="height: 64px;width: 64px;" alt="Scroll to top"/></a><br /><br />
+			</div>
+			<div class="footer-copyright-area">
+				<div class="copyright-content">
+					<div class="copyright-notice" style="padding-bottom: 0px;">
+						<div class="pull-left">
+							ติดต่อแอดมิน <a href="/cdn-cgi/l/email-protection#7c1715121b0f111d121b1d3c0c0e13081312111d1510521f1311"><span class="__cf_email__" data-cfemail="f09b999e97839d919e9791b080829f849f9e9d91999cde939f9d">[email&#160;protected]</span></a>
+						</div>
+						<div class="pull-right">
+							<a href="https://www.kingsmanga.net" title="Kingsmanga">Kingsmanga</a> 
+							<a href="https://www.kingsmanga.net" title="การ์ตูน">อ่านการ์ตูน Kingsmanga</a><br/>
+							 การ์ตูน <a href="https://www.kingsmanga.net">อ่านการ์ตูน</a> อ่านการ์ตูนออนไลน์ เว็บอ่านการ์ตูน มังงะแปลไทย
+							<a href="https://www.kingsmanga.net">อ่านมังงะ</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+jQuery(document).ready(function($){
+	var myLazyLoad = new LazyLoad({
+		elements_selector: ".lazy"
+	});
+});
+</script>
+<div>
+	<div id="10448"></div>
+	<div id="BD63293C"></div>
+	<div id="FD42EC42"></div>
+</div>
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">tb_closeImage = "https://www.kingsmanga.net/wp-includes/js/thickbox/tb-close3.png";</script>
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4726913,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4726913&101" alt="hidden hit counter" border="0"></a></noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c5dc5a5809fd4d4989b443ce79f002cb","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html><!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+Retrieved 4745 objects (1 MB) from Redis using Predis (v1.1.10).
+-->
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1796623565 -->

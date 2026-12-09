@@ -1,0 +1,87 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8778000927023046626
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Autor",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Artista",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Ano de lançamento",
+   "default": ""
+  },
+  {
+   "type": "Group",
+   "name": "Estado",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Completo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Em andamento",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Cancelado",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pausado",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Em breve",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Ordenar por",
+   "values": [
+    "Relevância",
+    "Recentes",
+    "A-Z",
+    "Avaliação",
+    "Tendência",
+    "Visualizações",
+    "Novos"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Conteúdo adulto",
+   "values": [
+    "Indiferente",
+    "Nenhum",
+    "Somente"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Toque em 'Redefinir' para carregar os filtros"
+  }
+ ],
+ "recordedAt": 1796498822521
+}

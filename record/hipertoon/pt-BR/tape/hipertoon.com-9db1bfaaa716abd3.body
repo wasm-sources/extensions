@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <meta name="profiton-domain-verification" content="414262ea6666567bd26d315240b3049868292f8eb67c32565616a4c97a2f77c9" />
+    <title>Leia Mangá Manhwa e Manhua Online | Hipertoon</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/fonts/inter.css" />
+    <script type="module" crossorigin src="/assets/index-CuuR3Hec.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CARaGFn4.css">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- whos.amung.us tracker — mesmo formato do comix.to -->
+    <script>
+      (function() {
+        var lastUrl = '';
+        var siteBase = 'https://hipertoon.com/';
+
+        function sendPing() {
+          var currentUrl = window.location.href;
+          if (currentUrl === lastUrl) return;
+          lastUrl = currentUrl;
+          var r = Math.floor(Math.random() * 99999);
+          var s = document.createElement('script');
+          s.async = true;
+          s.onerror = function() {};
+          s.src = 'https://whos.amung.us/pingjs/?k=v8ommiagb5&c=s&x=' +
+            encodeURIComponent(siteBase) +
+            '&v=29&r=' + r +
+            '&t=' + encodeURIComponent(currentUrl);
+          try { document.head.appendChild(s); } catch(e) {}
+        }
+
+        // Polling a cada 500ms — detecta qualquer mudança de URL no SPA
+        setInterval(sendPing, 500);
+
+        // Ping inicial
+        setTimeout(sendPing, 600);
+      })();
+    </script>
+  </body>
+</html>

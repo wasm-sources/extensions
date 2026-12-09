@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <meta name="robots" content="noarchive" />
+
+ <meta name="viewport" content="width=device-width">
+
+
+ <link rel="stylesheet" href="/css/common.css.php" media="screen">
+ <script type="text/javascript" src="/js/jquery-3.6.0.min.js"></script>
+
+ 
+
+<style type="text/css" media="screen">
+/* ヘッダ：検索窓 */
+.common-header .search_icon {
+	text-align: right;
+	vertical-align: middle;
+	padding-right:10px;
+}
+.common-header .search_icon img {
+	width:20%;
+	max-width: 30px;
+}
+@media screen and (max-width: 767px) {
+	.common-header .search_icon img {
+		max-width: 23px;
+		margin-top:12px;
+	}
+}
+
+.common-header .search_box {
+	display: none;
+	background-color: initial;
+	margin: 0;
+	padding: 2px 10px 0px 5px;
+	vertical-align: top;
+}
+
+.common-header .search {
+	width:100%;
+	/*margin-top: 10px;*/
+	position:relative;
+}
+.common-header .search-input-box {
+	height:34px;
+	width: 100%;
+	padding: 0 30px;
+	border: solid 1px #D5D4D5;
+	border-radius:3px 0 0 3px;
+}
+.common-header .search-button{
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/icon-search-gray.png') no-repeat 0 0;
+	background-position: center;
+	background-size:25px auto;
+	position:absolute;
+	top:2px;
+	left:2px;
+	cursor : pointer;
+}
+.common-header .search-close-button {
+	display:block;
+	height:30px;
+	width:30px;
+	padding:0;
+	margin:0;
+	border:none;
+	border-radius:0 3px 3px 0;
+	background:#FFF url('/img/common/close.png') no-repeat 0 0;
+	background-position: center;
+	background-size:16px auto;
+	position:absolute;
+	top:2px;
+	right:2px;
+	cursor : pointer;
+}
+</style>
+<script type="text/javascript">
+$(function() {
+	$('.common-header .search_icon').on('click', function() {
+		var h = $('.common-header .parent').height();
+		$('.common-header .parent').height(h);
+		$('.common-header-logo').css('display', 'none');
+		$('.common-header .search_icon').css('display', 'none');
+		$('.common-header .search_box').css('display', 'table-cell');
+		$('.common-header .search-input-box').focus();
+	});
+	$('.common-header .search-close-button').on('click', function() {
+		$('.common-header .search_box').css('display', 'none');
+		$('.common-header-logo').css('display', 'table-cell');
+		$('.common-header .search_icon').css('display', 'table-cell');
+	});
+});
+</script>
+
+
+<link rel="apple-touch-icon" href="/img/common/web_icon.png">
+
+<title>ファンタジー のマンガ一覧｜マンガほっとWEB</title>
+
+<meta property="fb:app_id" content="1668188140098602" />
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="ファンタジー のマンガ一覧｜マンガほっとWEB"/>
+<meta property="og:description" content="" />
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mangahot_jp">
+<meta name="twitter:title" content="ファンタジー のマンガ一覧｜マンガほっとWEB">
+<meta name="twitter:description" content="">
+<meta property="og:url" content="http://web.mangahot.jp/" />
+<meta name="twitter:url" content="http://web.mangahot.jp/" />	
+
+
+</head>
+
+
+<body>
+
+<header class="common-header">
+	<div class="parent">
+		<div class="child common-header-logo">
+			<a href="/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'logo','value': '1'});"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a>
+		</div>
+		<div class="child search_icon">
+			<a href="javascript:void(0);"><img src="/img/common/search_icon_white.png" alt="マンガほっと 検索"></a>
+		</div>
+		<div class="child100 search_box">
+			<form action="/search/" method="get">
+				<div class="search">
+					<input type="text" name="keyword" class="search-input-box" value="" placeholder="作品名、作家名で検索" maxlength="50" required="required">
+					<input class="search-button" type="submit" value="">
+					<div class="search-close-button"></div>
+				</div>
+			</form>
+		</div>
+	</div><!-- .parent -->
+	<div class="menu-link">
+
+
+		
+		<a href="/login.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'login','value': '1'});">ログイン</a>
+		<a href="/ranking/" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'ranking','value': '1'});">ランキング</a>
+		<a href="/zenon/list.php" onclick="gtag('event', 'click', {'event_category': 'header','event_label': 'zenon','value': '1'});">ゼノン</a>
+
+
+
+	</div>
+</header>
+
+<style type="text/css" media="screen">
+
+/*----------------------------------------------*/
+.content {
+	width:  100%;
+}
+.box {
+	margin-bottom: 0;
+}
+
+.content .title {
+	background-color: #FCE7E6;
+	font-weight: bold;
+	font-size: 110%;
+	color: #000;
+	padding: 15px;
+	text-align: left;
+}
+
+
+/* --------------*/
+/*    ジャンル     */
+/* --------------*/
+.list_box1 {
+	padding: 10px;
+}
+.genre {
+	/*display: none;*/
+}
+.genre .work_name {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top:10px;
+}
+
+
+/* -------------*/
+/*  リストタイプ1   */
+/* -------------*/
+.list_box1 {
+	background-color: #fff;
+	padding:10px;
+}
+.list_box1 a {
+	color: #000;
+}
+
+.list_box1 .parent {
+	#border-top: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .end {
+	border-bottom: solid 1px rgb(221, 221, 221);
+}
+.list_box1 .child30,
+.list_box1 .child35 {
+	vertical-align: top;
+	padding-top:0px;
+}
+.list_box1 .child30 img,
+.list_box1 .child35 img {
+	width: 100%;
+	padding:4px 0;
+}
+.list_box1 .child70,
+.list_box1 .child65 {
+	padding: 5px 0px 5px 10px;
+	vertical-align: top;
+}
+.list_box1 .work_name {
+	font-weight: bold;
+	font-size: 100%;
+	font-size:16px;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.list_box1 .catchphrase {
+	font-size: 13px;
+	line-height:120%;
+	margin-top:5px;
+}
+.list_box1 .author {
+	margin-top: 5px;
+	font-size: 85%;
+
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ellipsis {
+	position: relative;
+	/*
+	height: 28px;
+	line-height: 14px;
+	*/
+	height: 24px;
+	line-height: 12px;
+	overflow: hidden;
+}
+
+.ellipsis:before, .ellipsis:after {
+	position: absolute;
+	background: #fff;
+}
+
+.ellipsis:before {
+	content: "…";
+	bottom: 0;
+	right: 11px;
+}
+
+.ellipsis:after {
+	content: "";
+	width: 100%;
+	height: 100%;
+}
+
+/* for webkit */
+.ellipsis2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+</style>
+
+<div class="content">
+	<div class="title">
+		ファンタジーのマンガ一覧
+	</div>
+		<div class="list_box1 box genre">			<a href="/works/detail.php?work_code=z_R0185" class="parent">
+				<div class="child30">
+					<img src="/app_img/332/banner_medium_1696410291.4473.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #fff; margin-top:-8px;"></div>
+					<div class="work_name">豚の復讐</div>
+					<div class="catchphrase ellipsis2">同級生どもは鏖だ。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0123" class="parent">
+				<div class="child30">
+					<img src="/app_img/133/banner_medium_1758095262.3625.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">終末のワルキューレ</div>
+					<div class="catchphrase ellipsis2">最新話をマンガほっとで読もう！毎月27日8時に配信予定!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0183" class="parent">
+				<div class="child30">
+					<img src="/app_img/329/banner_medium_1697014891.7788.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">異世界領地改革～土魔法で始める公共事業～</div>
+					<div class="catchphrase ellipsis2">土魔法で始める暮らし方改革!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0260" class="parent">
+				<div class="child30">
+					<img src="/app_img/487/banner_medium_1756963664.0133.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">落ちこぼれ転移者、全てを奪うハッキングスキルで最強に成り上がる ～最強ステータスも最強スキルも、触れただけで俺のものです～</div>
+					<div class="catchphrase ellipsis2">チート級スキルで、世界を見返す物語。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0228" class="parent">
+				<div class="child30">
+					<img src="/app_img/422/banner_medium_1701833406.5172.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">異世界仕立て屋ソフィア 貧乏令嬢、現代知識で服を作ってみんなの暮らしを豊かにします</div>
+					<div class="catchphrase ellipsis2">“服”の魔法で世界を変える！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0173" class="parent">
+				<div class="child30">
+					<img src="/app_img/312/banner_medium_1728011206.0085.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">夜分に吸血失礼します。</div>
+					<div class="catchphrase ellipsis2">40歳・童貞、吸血鬼になる。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0171" class="parent">
+				<div class="child30">
+					<img src="/app_img/302/banner_medium_1704955678.5528.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">魔女大戦 32人の異才の魔女は殺し合う</div>
+					<div class="catchphrase ellipsis2">最新話をマンガほっとで読もう！毎月27日8時に配信予定!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0111" class="parent">
+				<div class="child30">
+					<img src="/app_img/88/banner_medium_1698136262.2352.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">今日からCITY HUNTER</div>
+					<div class="catchphrase ellipsis2">転生したらシティーハンターの世界でした。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0261" class="parent">
+				<div class="child30">
+					<img src="/app_img/497/banner_medium_1759483695.2023.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">異世界では現代コスメが無敵でした</div>
+					<div class="catchphrase ellipsis2">コスメオタクが異世界無双!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0254" class="parent">
+				<div class="child30">
+					<img src="/app_img/494/banner_medium_1754271658.1686.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">聖印の乙女〜元薬学研究員だった侯爵令嬢は婚約辞退してハイヒーラーを目指します～</div>
+					<div class="catchphrase ellipsis2">元薬学研究員の私が、最強ヒーラーに!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0225" class="parent">
+				<div class="child30">
+					<img src="/app_img/429/banner_medium_1709725600.5151.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">常識知らずの最強魔導師</div>
+					<div class="catchphrase ellipsis2">田舎者のド底辺。だけど、実力は最強。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0253" class="parent">
+				<div class="child30">
+					<img src="/app_img/501/banner_medium_1764058627.6232.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">棄てられ王子の最強イカダ国家 〜お前はゴミだと追放されたので、無駄スキル【リサイクル】を使ってゴミ扱いされたモノたちで海上都市を築きます〜</div>
+					<div class="catchphrase ellipsis2">再利用(リサイクル)の力を使って海上スローライフ!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0247" class="parent">
+				<div class="child30">
+					<img src="/app_img/481/banner_medium_1746583941.8095.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">妖精戦士アミュレージュのサポーターになりまして</div>
+					<div class="catchphrase ellipsis2">君の応援（サポート）で、私たちは強くなる！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0006" class="parent">
+				<div class="child30">
+					<img src="/app_img/191/banner_medium_1547692471.7653.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ブラック・テラー</div>
+					<div class="catchphrase ellipsis2">悲劇と喜劇が溶け合うショート・ストーリーズ。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0146" class="parent">
+				<div class="child30">
+					<img src="/app_img/213/banner_medium_1555468133.2557.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">魔王さまはかきんちゅう！</div>
+					<div class="catchphrase ellipsis2">魔王さまは……ヒモニート!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0181" class="parent">
+				<div class="child30">
+					<img src="/app_img/330/banner_medium_1657594915.8932.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">かみがみ～最も弱き反逆者、異世界チート勇者を討つ～</div>
+					<div class="catchphrase ellipsis2">最弱の魔物による最底辺からの復讐譚!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0192" class="parent">
+				<div class="child30">
+					<img src="/app_img/344/banner_medium_1647227243.8177.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ワルハラ 電脳自衛隊 MMORPGへ進軍す</div>
+					<div class="catchphrase ellipsis2">最強高校生、電脳自衛隊に入隊!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0019" class="parent">
+				<div class="child30">
+					<img src="/app_img/118/banner_medium_1555048476.6411.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">クロスバトラーズ ～Cyber Blue the Last Stand～</div>
+					<div class="catchphrase ellipsis2">地球はもはや人類のものではなかった。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0230" class="parent">
+				<div class="child30">
+					<img src="/app_img/445/banner_medium_1720139701.3623.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">嫌われ者の悪役令嬢アリーシャ・リブラはまげられない</div>
+					<div class="catchphrase ellipsis2">悪役令嬢、現実世界に逆転生!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0188" class="parent">
+				<div class="child30">
+					<img src="/app_img/345/banner_medium_1647227532.7656.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">異世界から勇者を召喚したら猫でした</div>
+					<div class="catchphrase ellipsis2">勇者様がもふもふで可愛すぎる…。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0010" class="parent">
+				<div class="child30">
+					<img src="/app_img/224/banner_medium_1581989283.3383.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">アザミの城の魔女</div>
+					<div class="catchphrase ellipsis2">麗しの魔女、最厄の少年、これは新たな魔法の物語。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0117" class="parent">
+				<div class="child30">
+					<img src="/app_img/207/banner_medium_1552881608.6837.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">Tomorrows アンアンたちの革命</div>
+					<div class="catchphrase ellipsis2">悲しくも熱きサバイバルアクション始動!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0229" class="parent">
+				<div class="child30">
+					<img src="/app_img/437/banner_medium_1717654505.4089.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">デミルカ様はごりつよ悪役令嬢 メンタル最強お嬢様は王子からの婚約破棄をぶっ潰します！</div>
+					<div class="catchphrase ellipsis2">比類なき最強メンタル悪役令嬢!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0106" class="parent">
+				<div class="child30">
+					<img src="/app_img/67/banner_medium_1523599443.9439.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">アーサーブライト</div>
+					<div class="catchphrase ellipsis2">戦国武将・木村重成がアーサー王の時代に転生</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0040" class="parent">
+				<div class="child30">
+					<img src="/app_img/11/banner_medium_1496311636.447.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ドードーマ</div>
+					<div class="catchphrase ellipsis2">圧倒的世界観で描くダークファンタジー!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=e_R0023" class="parent">
+				<div class="child30">
+					<img src="/app_img/430/banner_medium_1708308960.594.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">Revenge of the Pig  English version</div>
+					<div class="catchphrase ellipsis2">All my classmates must die!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0078" class="parent">
+				<div class="child30">
+					<img src="/app_img/123/banner_medium_1547519309.4056.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">夜さん</div>
+					<div class="catchphrase ellipsis2">これは僕の温かで不思議な災難―。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0080" class="parent">
+				<div class="child30">
+					<img src="/app_img/23/banner_medium_1526964124.7941.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">零の神域</div>
+					<div class="catchphrase ellipsis2">生きるか死ぬかのオンラインゲーム!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0090" class="parent">
+				<div class="child30">
+					<img src="/app_img/21/banner_medium_1532406115.2726.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">瘴気のガスマスカレイド</div>
+					<div class="catchphrase ellipsis2">デストピア・ダーク・ファンタジー!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0223" class="parent">
+				<div class="child30">
+					<img src="/app_img/424/banner_medium_1704418092.2105.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">この終末に恋をした</div>
+					<div class="catchphrase ellipsis2">地球滅亡から始まる超特急ラブコメ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0025" class="parent">
+				<div class="child30">
+					<img src="/app_img/76/banner_medium_1533282051.1174.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">サイバーブルー 失われた子供たち</div>
+					<div class="catchphrase ellipsis2">原哲夫渾身のSFが今蘇る!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0115" class="parent">
+				<div class="child30">
+					<img src="/app_img/103/banner_medium_1507895891.2087.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">死神にだって、愛はある。</div>
+					<div class="catchphrase ellipsis2">30分30秒の奇跡をあなたに。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0131" class="parent">
+				<div class="child30">
+					<img src="/app_img/161/banner_medium_1645166604.9368.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">魍魎少女</div>
+					<div class="catchphrase ellipsis2">魍魎をバッサバッサと斬る奇妙痛快冒険譚！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0045" class="parent">
+				<div class="child30">
+					<img src="/app_img/84/banner_medium_1561957199.815.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">花鬼扉の境目屋さん</div>
+					<div class="catchphrase ellipsis2">一生懸命な妖怪はいつだって切ない。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0009" class="parent">
+				<div class="child30">
+					<img src="/app_img/216/banner_medium_1557720801.2053.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">魔法の天使 クリィミーマミ 不機嫌なお姫様</div>
+					<div class="catchphrase ellipsis2">ライバルは、魔法の天使。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=t_R0004" class="parent">
+				<div class="child30">
+					<img src="/app_img/187/banner_medium_1544764575.1966.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">異邦のオズワルド</div>
+					<div class="catchphrase ellipsis2">宇宙の探求、神秘の討究──。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0067" class="parent">
+				<div class="child30">
+					<img src="/app_img/148/banner_medium_1523513550.7127.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">人魚の王子さま</div>
+					<div class="catchphrase ellipsis2">美しい人魚(♀)は人間の男(♂)になりました。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0018" class="parent">
+				<div class="child30">
+					<img src="/app_img/41/banner_medium_1533177163.1976.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">グレンデル</div>
+					<div class="catchphrase ellipsis2">泣き虫の大罪人、竜の仔を預かる。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0053" class="parent">
+				<div class="child30">
+					<img src="/app_img/97/banner_medium_1537492361.5514.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">疫病神とバカ女神</div>
+					<div class="catchphrase ellipsis2">敵は全世界73億人!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0144" class="parent">
+				<div class="child30">
+					<img src="/app_img/209/banner_medium_1676263889.0207.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">送魂の少女と葬礼の旅</div>
+					<div class="catchphrase ellipsis2">穢れ、痛み、刃を振るう、幻想葬礼紀行録</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0200" class="parent">
+				<div class="child30">
+					<img src="/app_img/395/banner_medium_1685597826.5386.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">紅茶の魔女の優雅なる宮廷生活 チートをひた隠す最弱魔導師の窓際ライフ</div>
+					<div class="catchphrase ellipsis2">最弱魔導師は最強だった!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0203" class="parent">
+				<div class="child30">
+					<img src="/app_img/392/banner_medium_1686010032.5593.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">勇者パーティーを引退して田舎で米と魔王の娘を育てます</div>
+					<div class="catchphrase ellipsis2">異世界で理想のファミリーライフ！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=e_R0015" class="parent">
+				<div class="child30">
+					<img src="/app_img/391/banner_medium_1670215622.6682.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">The War of Greedy Witches English version</div>
+					<div class="catchphrase ellipsis2">Walpurgis Night has begun! Whose wish will be granted?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0204" class="parent">
+				<div class="child30">
+					<img src="/app_img/390/banner_medium_1697013932.7647.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">いじめられっ子の悪役令嬢転生記 第2の人生も不幸だなんて冗談じゃないです！</div>
+					<div class="catchphrase ellipsis2">転生先は乙女ゲームの世界!?</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0196" class="parent">
+				<div class="child30">
+					<img src="/app_img/364/banner_medium_1657070100.6683.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">刀剣乱舞 外伝 あやかし譚</div>
+					<div class="catchphrase ellipsis2">妖しく美しい、刀剣男士の怪異譚。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0190" class="parent">
+				<div class="child30">
+					<img src="/app_img/346/banner_medium_1671413269.164.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">北斗の拳外伝 天才アミバの異世界覇王伝説</div>
+					<div class="catchphrase ellipsis2">主役はアミバ!! 異世界に行く!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0110" class="parent">
+				<div class="child30">
+					<img src="/app_img/80/banner_medium_1521538062.9847.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">芭蕉と曾良と○○と</div>
+					<div class="catchphrase ellipsis2">この松尾芭蕉── 子どもである!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0176" class="parent">
+				<div class="child30">
+					<img src="/app_img/331/banner_medium_1671413367.6203.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">明かせぬ正体 最強の糸使いは復讐の死神になる</div>
+					<div class="catchphrase ellipsis2">“最強”の不遇職による爽快復讐劇！</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=m_R0001" class="parent">
+				<div class="child30">
+					<img src="/app_img/328/banner_medium_1639127090.6201.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">森の戦士ボノロン</div>
+					<div class="catchphrase ellipsis2">『北斗の拳』の原哲夫プロデュースの読み聞かせ絵物語</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0043" class="parent">
+				<div class="child30">
+					<img src="/app_img/136/banner_medium_1518513217.1686.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">バックトゥザヒーロー</div>
+					<div class="catchphrase ellipsis2">笑いと涙のタイムスリップ・ストーリー☆</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0001" class="parent">
+				<div class="child30">
+					<img src="/app_img/152/banner_medium_1525931939.4265.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ARAGAMI</div>
+					<div class="catchphrase ellipsis2">“九柱の荒神”が日本を破滅に導く―。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0030" class="parent">
+				<div class="child30">
+					<img src="/app_img/274/banner_medium_1602477542.2387.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">双覚醒のノヴァ</div>
+					<div class="catchphrase ellipsis2">双子で生まれたのは、呪いか、絆か。</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0073" class="parent">
+				<div class="child30">
+					<img src="/app_img/154/banner_medium_1526520584.5158.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">箱庭とパピヨン</div>
+					<div class="catchphrase ellipsis2">残酷なる転生が紡ぐ、せつなすぎる幻想譚!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=h_R0001" class="parent">
+				<div class="child30">
+					<img src="/app_img/185/banner_medium_1543302108.0541.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">終末のワルキューレ ネーム大公開！</div>
+					<div class="catchphrase ellipsis2">“超話題作”誕生の瞬間を見逃すな!!</div>
+				</div>
+			</a>
+			<a href="/works/detail.php?work_code=z_R0032" class="parent">
+				<div class="child30">
+					<img src="/app_img/38/banner_medium_1585557077.33.jpg">
+				</div>
+				<div class="child70">
+					<div style="border-top:1px solid #ccc; margin-top:-8px;"></div>
+					<div class="work_name">ソマリと森の神様</div>
+					<div class="catchphrase ellipsis2">少女と異類異形の絆を描いた御伽物語。</div>
+				</div>
+			</a>
+	</div><!-- .list_box1 -->
+</div><!-- .content -->
+
+<footer class="common-footer">
+	<div><a href="/"><img src="/img/common/logo.png" class="logo" alt="マンガほっと"></a></div>
+	
+	<div class="link">
+		<a href="/ranking/">ランキング</a>
+		<a href="/zenon/list.php">月刊コミックゼノン</a><br>
+		<a href="/contract/">利用規約</a>
+		<a href="/contract/privacy.php">プライバシーポリシー</a><br>
+		<a href="/inquiry/">お問い合わせ</a>
+		<a href="/faq/">よくあるご質問</a>
+		<a href="/environment/">推奨環境</a><br>
+		<a href="/contract/transaction.php">特定商取引法に基づく表示</a>
+		<a href="/contract/fund_settlement.php">資金決済法に基づく表示</a><br>
+
+
+
+		<div style="height:5px;"></div>
+		<a href="https://mangahot.jp/koreyomo/" target="_blank">コレヨモ</a>
+		<a href="https://mangahot.jp/new_page.php?hash=Dfi44tZtqT" target="_blank">LINEスタンプ</a>
+		<a href="https://twitter.com/mangahot_jp" target="_blank">Twitter</a>
+		<div style="height:30px;"></div>
+		
+		<div class="copyright">
+			©Coamix Inc.<br>
+			©Imagineer Co., Ltd.
+		</div>
+	</div>
+</footer>
+</body>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9YVB992D8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X9YVB992D8');
+</script>
+
+
+</html>

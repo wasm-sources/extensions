@@ -1,0 +1,55 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 8965918600406781666
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "ps-default-search-mode",
+   "title": "Default search mode",
+   "summary": "Select which Search Mode to use by default. Can be useful for global searches. Smart is recommended.\n - Smart: Searches for books that have chapters using Unicode ICU Collation and utilities, should work for queries in all languages.\n - Simple: Ideally the same as Smart. Necessary for Android API < 24. MIGHT make searches faster. Might be unreliable for non-english characters.\n - Full Site: Executes a /search web query on the website. Might return non-relevant results without chapters.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "Smart",
+   "default": "Smart",
+   "entries": [
+    "Smart",
+    "Simple",
+    "Full Site"
+   ],
+   "entryValues": [
+    "Smart",
+    "Simple",
+    "Full Site"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "ps-languages-whitelist",
+   "title": "Whitelisted languages",
+   "summary": "NOTE: You will need to refresh comics that have already been fetched!! (drag down in the comic page in tachiyomi)\n\nWhen empty will allow all languages (see blacklisting).\nIt will match the string present in the \"Language\" column of the chapter (NOT case sensitive).\nChapters that do not have a \"Language\" column, will be listed as \"unknown\", which is always whitelisted (see blacklisting).",
+   "visible": true,
+   "enabled": true,
+   "currentValue": null,
+   "default": null,
+   "dialogTitle": "Include chapters in the following languages:",
+   "dialogMessage": "Enter the languages you want to include by separating them with a comma ',' (e.g. \"English, SPANISH, gReEk\", without quotes (\")).",
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "ps-languages-blacklist",
+   "title": "Blacklisted languages",
+   "summary": "NOTE: You will need to refresh comics that have already been fetched!! (drag down in the comic page in tachiyomi)\n\nWhen a language is in BOTH whitelist and blacklist, it will be EXCLUDED.\nIt will match the string present in the \"Language\" column of the chapter (NOT case sensitive).\nChapters that do not have a \"Language\" column, will be listed as \"unknown\", you can exclude them by adding \"unknown\" to the list (e.g. \"Chinese, unknown, Alienese\").",
+   "visible": true,
+   "enabled": true,
+   "currentValue": null,
+   "default": null,
+   "dialogTitle": "Exclude chapters in the following languages:",
+   "dialogMessage": "Enter the languages you want to exclude by separating them with a comma ',' (e.g. \"English, SPANISH, gReEk\", without quotes (\")).",
+   "text": null
+  }
+ ],
+ "recordedAt": 1796596922026
+}

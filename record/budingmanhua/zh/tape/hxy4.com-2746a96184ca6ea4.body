@@ -1,0 +1,479 @@
+        <!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>漫画搜索-布丁漫画</title>
+
+    
+<!-- 结构化数据 -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "布丁漫画",
+    "url": "https://hxy4.com",
+    "description": "免费漫画在线阅读",
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hxy4.com/search?keyword={search_term_string}",
+        "query-input": "required name=search_term_string"
+    }
+}
+</script>
+    
+    <!-- Open Graph 标签 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="布丁漫画">
+    <meta property="og:locale" content="zh_CN">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    
+    <link rel="stylesheet" type="text/css" href="/static/css/reset.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/mstyle.css">
+    
+    <link rel="preload" href="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js" as="script">
+    <link rel="preload" href="https://lib.baomitu.com/vue/2.7.16/vue.min.js" as="script">
+    <script src="https://lib.baomitu.com/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com.ij0.cc/jquery/2.7.16/jquery.min.js"></script>
+    <script src="https://lib.baomitu.com/vue/2.7.16/vue.min.js"></script>
+    <script src="https://lib.baomitu.com/axios/1.6.8/axios.min.js"></script>
+    <script src="https://cdn.bootcss.com/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+    <script src="/static/js/index.js"></script>
+</head>
+
+<body class="bg-gray">
+
+<div class="search-top">
+    <a href="javascript:history.back();">
+        <img class="search-top-back" src="/static/images/search-top-back.png">
+    </a>
+    <div class="search-top-input">
+        <input type="text" id="searchtxt" placeholder="请输入漫画名或作者名">
+    </div>
+    <a href="javascript:void(0);" onclick="doSearch();" class="search-top-right">搜索</a>
+</div>
+
+<p class="search-title">热门搜索</p>
+
+<div class="search-label">
+    </div>
+
+<ul class="book-list">
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/124879" title="LOVE部位">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/772b4b7786fb6f2a2b2e835a43c36db4.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="LOVE部位">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/124879">
+                <p class="book-list-info-title">LOVE部位</p>
+                <p class="book-list-info-desc">「你愿意跟我结婚吗？以商业合作...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：RukaKirato...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/120132" title="偶像大师百万现场：Blooming Clover encore">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/ouxiangdashibaimoxianchangbloomingcloverencore-daoshanjueye.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="偶像大师百万现场：Blooming Clover encore">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/120132">
+                <p class="book-list-info-title">偶像大师百万现场：Blooming Clover encore</p>
+                <p class="book-list-info-desc">在本篇中活跃的矢吹可奈等人的故...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：稻山觉也...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/126861" title="Love Drug">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/43651/d5c5373ac42603711fe4161f232f09f5.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="Love Drug">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/126861">
+                <p class="book-list-info-title">Love Drug</p>
+                <p class="book-list-info-desc">刘伊琳在公园厕所里...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：佚名...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/126695" title="T.T Lovers。-乒乓恋人-">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/7dc17be17d85875cb5c404e09d5d3e5c.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="T.T Lovers。-乒乓恋人-">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/126695">
+                <p class="book-list-info-title">T.T Lovers。-乒乓恋人-</p>
+                <p class="book-list-info-desc">为了拯救世界而拔出圣剑的勇者阿...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：福冈太郎...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/126016" title="笨拙的I Love you">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/37692/8e0741ade0a3c2b5fbf5779d6a90e46d.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="笨拙的I Love you">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/126016">
+                <p class="book-list-info-title">笨拙的I Love you</p>
+                <p class="book-list-info-desc">欢迎观看地雷格力高漫画...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：青崎有吾...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/124269" title="宫下朝香的Glad to MEET you ＆ love you">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/39329/dfdd16ddb7310e1b768a022fd8d16fac.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="宫下朝香的Glad to MEET you ＆ love you">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/124269">
+                <p class="book-list-info-title">宫下朝香的Glad to MEET you ＆ love you</p>
+                <p class="book-list-info-desc">荣获「江户川乱步奖」的超人气话...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：野宫有...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/126383" title="微热 My LOVE">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/40502/bed3972cbdd78f8201a638b880795e97.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="微热 My LOVE">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/126383">
+                <p class="book-list-info-title">微热 My LOVE</p>
+                <p class="book-list-info-desc">「妨碍我们的家伙，只有被践踏的...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：天水...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/125146" title="real love dog/昼夜契约">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/hmg/cover/49fb83b591d68978e56a3128a549fb7b.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="real love dog/昼夜契约">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/125146">
+                <p class="book-list-info-title">real love dog/昼夜契约</p>
+                <p class="book-list-info-desc">很久以前有一位孝心深厚的年轻书...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：easxxe...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/124844" title="lovelive电影版 第二章 随性考察四格">
+                <img class="book-list-cover-img lazy" data-original="https://img.ddmhjpg.top/xinhmg/cover/40898/2fd794e4a69295684229165621106318.jpg" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="lovelive电影版 第二章 随性考察四格">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/124844">
+                <p class="book-list-info-title">lovelive电影版 第二章 随性考察四格</p>
+                <p class="book-list-info-desc">《漫威聚光灯》是漫威漫画于19...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：MarvelComi...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/123401" title="外星人洋洋得意-First Love！">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimhcn.com/cover/waixingrenyangyangdeyifirstlove-hasimotomitu.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="外星人洋洋得意-First Love！">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/123401">
+                <p class="book-list-info-title">外星人洋洋得意-First Love！</p>
+                <p class="book-list-info-desc">高中生暖，因为外表而被误会成不...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：ハシモトミツ...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122583" title="love house">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/lovehouse-yiming.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="love house">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122583">
+                <p class="book-list-info-title">love house</p>
+                <p class="book-list-info-desc">love house...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：佚名...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122547" title="I LOVE HER～我爱她～">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/iloveherwoaita-yujiangling.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="I LOVE HER～我爱她～">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122547">
+                <p class="book-list-info-title">I LOVE HER～我爱她～</p>
+                <p class="book-list-info-desc">小花由于双亲离异而面临了必须转...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：育江绫...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122465" title="Love Live! Days 系列杂誌">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/lovelivedaysxiliezazhi-kadokawa.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="Love Live! Days 系列杂誌">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122465">
+                <p class="book-list-info-title">Love Live! Days 系列杂誌</p>
+                <p class="book-list-info-desc">《LoveLive! Days...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：KADOKAWA...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122248" title="Ready Shoot, For Love">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/readyshootforlove-miji.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="Ready Shoot, For Love">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122248">
+                <p class="book-list-info-title">Ready Shoot, For Love</p>
+                <p class="book-list-info-desc">老天爷，真的谢谢您。 我真的会...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：미지...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122036" title="Endless Love～初心～">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/endlesslovechuxin-sukai.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="Endless Love～初心～">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122036">
+                <p class="book-list-info-title">Endless Love～初心～</p>
+                <p class="book-list-info-desc">和学姐一起吃巧克力~...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：スカイ...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/122032" title="3XLOVE">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/3xlove-.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="3XLOVE">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/122032">
+                <p class="book-list-info-title">3XLOVE</p>
+                <p class="book-list-info-desc">胖胖的，很安静，连名字都会让人...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：??...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/121587" title="ZERO LOVER">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/zerolover-hiroharuyosi.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="ZERO LOVER">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/121587">
+                <p class="book-list-info-title">ZERO LOVER</p>
+                <p class="book-list-info-desc">本质是阿宅的牛郎和肌肉男网黄谈...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：ヒロハルヨシ...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/121117" title="BALACLOVER">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/balaclover-yadu.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="BALACLOVER">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/121117">
+                <p class="book-list-info-title">BALACLOVER</p>
+                <p class="book-list-info-desc">绑架了一个非同一般的女人呢&hellip;&hellip;...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：ヤヅ...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/120766" title="I Love Need You!!">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/iloveneedyou-maritani.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="I Love Need You!!">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/120766">
+                <p class="book-list-info-title">I Love Need You!!</p>
+                <p class="book-list-info-desc">萌萌的画风，甜甜的剧情，结尾也...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：まりたに...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+        <li>
+        <div class="book-list-cover">
+            <a href="/manhua/120597" title="ASPHERICAL LOVE">
+                <img class="book-list-cover-img lazy" data-original="https://static-tw.baozimh.com/cover/asphericallove-zhiritihiro.jpg?w=285&amp;amp;h=375&amp;amp;q=100" src="https://p.pstatp.com/origin/ffa400036691f82c85e5" alt="ASPHERICAL LOVE">
+            </a>
+        </div>
+        <div class="book-list-info">
+            <a href="/manhua/120597">
+                <p class="book-list-info-title">ASPHERICAL LOVE</p>
+                <p class="book-list-info-desc">这本是织日老师在C105上发售...</p>
+            </a>
+            <p class="book-list-info-bottom">
+                <a href="#" style="color:#666;">
+                    <span class="book-list-info-bottom-item">作者：织日ちひろ...</span>
+                </a>
+                                <span class='book-list-info-bottom-right-font'>连载中</span>
+                            </p>
+        </div>
+    </li>
+    </ul>
+<script>
+    function doSearch() {
+        var keyword = $('#searchtxt').val();
+        location.href = '/search?keyword=' + keyword;
+    }
+</script>
+
+<script>
+    $("img.lazy")
+        .lazyload({
+            event: "lazyload",
+            effect: "fadeIn",
+            effectspeed: 2000
+        })
+        .trigger("lazyload");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SEPHPYS7T1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SEPHPYS7T1');
+</script>
+<script src="https://js.fuchajia.com/js/cpa.js" type="text/javascript"></script>
+<script src="https://js.fuchajia.com/js/tj.js" type="text/javascript"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1711e30c5a53478b8a94703bf1c55973","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

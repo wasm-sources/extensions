@@ -1,0 +1,80 @@
+use std::sync::Mutex;
+
+use ext_common::api::{PrefValue, Preference};
+use url::Url;
+
+pub const PREF_KEY: &str = "overrideBaseUrl";
+
+pub struct Settings {
+    default_base_url: String,
+    custom_base_url: Mutex<String>,
+}
+
+impl Settings {
+    pub fn new(default_base_url: &str) -> Self {
+        Self {
+            default_base_url: default_base_url.to_owned(),
+            custom_base_url: Mutex::new(default_base_url.to_owned()),
+        }
+    }
+
+    pub fn base_url(&self) -> String {
+        self.custom_base_url
+            .lock()
+            .map_or_else(|_| self.default_base_url.clone(), |url| url.clone())
+    }
+
+    pub fn set(&self, position: usize, value: PrefValue) {
+        let (0, PrefValue::Text(text)) = (position, value) else {
+            return;
+        };
+        let sanitized = if text.trim().is_empty() {
+            Some(self.default_base_url.clone())
+        } else {
+            http_url(&text).map(|parsed| parsed.origin().ascii_serialization())
+        };
+        if let Some(next) = sanitized
+            && let Ok(mut guard) = self.custom_base_url.lock()
+        {
+            *guard = next;
+        }
+    }
+
+    pub fn preferences(&self) -> Vec<Preference> {
+        let current = self.base_url();
+        vec![Preference::EditTextPreference {
+            key: Some(PREF_KEY.to_owned()),
+            title: Some("Custom Base URL".to_owned()),
+            summary: Some(current.clone()),
+            visible: true,
+            enabled: true,
+            current_value: Some(current),
+            default: Some(self.default_base_url.clone()),
+            dialog_title: Some("Custom Base URL".to_owned()),
+            dialog_message: Some("Leave blank to use the default URL.".to_owned()),
+            text: None,
+        }]
+    }
+}
+
+fn http_url(value: &str) -> Option<Url> {
+    let url = Url::parse(value.trim()).ok()?;
+    matches!(url.scheme(), "http" | "https").then_some(url)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn blank_text_restores_the_default_url() {
+        let settings = Settings::new("https://bato1.co.uk");
+        assert_eq!(settings.base_url(), "https://bato1.co.uk");
+        settings.set(0, PrefValue::Text("https://bbato.com/manga".to_owned()));
+        assert_eq!(settings.base_url(), "https://bbato.com");
+        settings.set(0, PrefValue::Text("  ".to_owned()));
+        assert_eq!(settings.base_url(), "https://bato1.co.uk");
+        settings.set(0, PrefValue::Text("ftp://nope".to_owned()));
+        assert_eq!(settings.base_url(), "https://bato1.co.uk");
+    }
+}

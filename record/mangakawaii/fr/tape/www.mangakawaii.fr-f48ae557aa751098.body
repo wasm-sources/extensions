@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="fr" class="scroll-smooth  ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="EkQlNRDQXvLiJxF0uCYS82OFXPOEqgYorPbZa2tv">
+        <script>
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('mk-theme-preview');
+            if (! raw) { return; }
+            const p = JSON.parse(raw);
+            if (! p.classes || Date.now() > p.expires) { sessionStorage.removeItem('mk-theme-preview'); return; }
+            const html = document.documentElement;
+            html.className = html.className.split(' ').filter(c => c && ! c.startsWith('theme-') && c !== 'dark').join(' ');
+            p.classes.split(' ').forEach(c => c && html.classList.add(c));
+            // Thème clair essayé par un membre en mode sombre : sa préférence est conservée
+            // (un thème conçu sombre porte déjà « dark » dans ses classes).
+            if (! html.classList.contains('dark') && document.cookie.includes('mk_dark=1')) { html.classList.add('dark'); }
+            window.mkThemePreviewActive = p;
+        } catch (e) {}
+    })();
+</script>
+    <title>Page introuvable · MangaKawaii</title>
+    <meta name="description" content="MangaKawaii — Lisez vos mangas, manhwas, manhuas et webtoons préférés en ligne, en français (VF) et gratuitement.">
+<link rel="canonical" href="https://www.mangakawaii.fr/manga/zzzz-missing">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:site_name" content="MangaKawaii">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page introuvable · MangaKawaii">
+<meta property="og:description" content="MangaKawaii — Lisez vos mangas, manhwas, manhuas et webtoons préférés en ligne, en français (VF) et gratuitement.">
+<meta property="og:url" content="https://www.mangakawaii.fr/manga/zzzz-missing">
+<meta property="og:image" content="https://www.mangakawaii.fr/assets/img/logo.png">
+<meta property="og:image:alt" content="Page introuvable · MangaKawaii">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page introuvable · MangaKawaii">
+<meta name="twitter:description" content="MangaKawaii — Lisez vos mangas, manhwas, manhuas et webtoons préférés en ligne, en français (VF) et gratuitement.">
+<meta name="twitter:image" content="https://www.mangakawaii.fr/assets/img/logo.png">
+    <link rel="icon" href="https://www.mangakawaii.fr/assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="https://www.mangakawaii.fr/assets/img/pwa/mk-apple-touch-180.png">
+    <link rel="manifest" href="https://www.mangakawaii.fr/manifest.webmanifest" crossorigin="use-credentials">
+    <meta name="application-name" content="MangaKawaii">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MangaKawaii">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <meta name="theme-color" content="#000000">
+    
+    <link rel="preconnect" href="https://cdn.mangakawaii.fr">
+    
+    <style>[x-cloak]{display:none!important}</style>
+
+    <link rel="preload" as="font" href="https://www.mangakawaii.fr/build/assets/barlow-400-normal-qiz4-Cze.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="https://www.mangakawaii.fr/build/assets/barlow-900-normal-JU8sfp_B.woff2" type="font/woff2" crossorigin="anonymous" />
+<style>
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/barlow-400-normal-qiz4-Cze.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/build/assets/barlow-500-normal-BPAOfeC8.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/build/assets/barlow-700-normal-A9pxMQ4z.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/build/assets/barlow-900-normal-JU8sfp_B.woff2") format("woff2");
+}
+
+.font-barlow {
+  font-family: var(--font-barlow);
+}
+
+:root {
+  --font-barlow: "Barlow", "Barlow fallback";
+}
+</style>
+    <link rel="preload" as="style" href="https://www.mangakawaii.fr/build/assets/app-DmSifZs9.css" /><link rel="modulepreload" as="script" href="https://www.mangakawaii.fr/build/assets/app-DE_gOdnE.js" /><link rel="stylesheet" href="https://www.mangakawaii.fr/build/assets/app-DmSifZs9.css" data-navigate-track="reload" /><script type="module" src="https://www.mangakawaii.fr/build/assets/app-DE_gOdnE.js" data-navigate-track="reload"></script>    </head>
+<body class="min-h-screen">
+        <div x-data="mk">
+
+<main class="min-h-screen relative grid place-items-center px-4 text-center overflow-hidden"><div class="absolute inset-0 flex blur-sm scale-110 opacity-40"><template x-for="j in 8" :key="j"><img :src="mkCover(`e${j}`)" class="h-full flex-1 object-cover" alt=""></template></div><div class="relative"><span class="mk-display text-white inline-block px-6 rounded-2xl" style="font-size:110px;background:linear-gradient(135deg,var(--mk-orange-2),var(--mk-gold))">404</span><h1 class="mk-display text-3xl mt-4">Ce chapitre n’a pas encore été traduit 😅</h1><p class="text-stone-500 mt-2 mb-6">La page demandée est introuvable.</p><div class="flex flex-wrap gap-3 justify-center"><a href="hub-final.html" class="mk-btn h-12 px-6"><i class="fas fa-house"></i> Accueil</a><a href="mlist1.html" class="mk-card h-12 px-6 rounded-lg font-bold inline-flex items-center gap-2 text-ink"><i class="fas fa-book text-brand"></i> Catalogue</a></div></div></main><footer class="mk-footer mt-12"><div class="max-w-7xl mx-auto px-4 py-6 text-center text-xs opacity-70">© 2026 MangaKawaii</div></footer>
+
+</div>
+
+    <div id="mk-theme-preview-bar" hidden class="fixed bottom-4 inset-x-0 z-[70] flex justify-center px-4 pointer-events-none">
+    <div class="mk-card shadow-2xl rounded-full h-12 px-4 sm:px-5 flex items-center gap-2 sm:gap-3 pointer-events-auto max-w-full min-w-0">
+        <i class="fas fa-palette text-brand shrink-0"></i>
+        <span class="text-sm font-bold text-ink truncate min-w-0"><span class="hidden sm:inline">Aperçu : </span><span id="mk-theme-preview-name"></span></span>
+                    <a href="https://www.mangakawaii.fr" class="mk-pill text-xs whitespace-nowrap shrink-0"><i class="fas fa-house text-[10px]"></i> Voir l'accueil</a>
+                <button type="button" onclick="mkThemePreviewStop()" class="mk-btn h-8 px-3 sm:px-4 text-xs whitespace-nowrap shrink-0">Quitter</button>
+    </div>
+</div>
+<script>
+    function mkThemeApply(classes) {
+        const html = document.documentElement;
+        html.className = html.className.split(' ').filter(c => c && ! c.startsWith('theme-') && c !== 'dark').join(' ');
+        classes.split(' ').forEach(c => c && html.classList.add(c));
+        // Même règle que les layouts : le cookie sombre vaut sous un thème clair.
+        if (! html.classList.contains('dark') && document.cookie.includes('mk_dark=1')) { html.classList.add('dark'); }
+    }
+    function mkThemePreview(classes, name) {
+        try { sessionStorage.setItem('mk-theme-preview', JSON.stringify({ classes: classes, name: name, expires: Date.now() + 10 * 60 * 1000 })); } catch (e) {}
+        mkThemeApply(classes);
+        mkThemeShowBar(name);
+    }
+    function mkThemeShowBar(name) {
+        const bar = document.getElementById('mk-theme-preview-bar');
+        if (! bar) { return; }
+        document.getElementById('mk-theme-preview-name').textContent = name;
+        bar.hidden = false;
+    }
+    function mkThemePreviewStop() {
+        try { sessionStorage.removeItem('mk-theme-preview'); } catch (e) {}
+        location.reload();
+    }
+    if (window.mkThemePreviewActive) { mkThemeShowBar(window.mkThemePreviewActive.name); }
+</script>
+
+    
+<script>window.MK_COVERS=["https://cdn.mangakawaii.fr/uploads/manga/admission-sous-contrat/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/akagami-no-shirayukihime/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/battle-through-the-heavens/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/bleach/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/boku-ni-hana-no-melancholy/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/boruto-naruto-next-generations/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/chainsaw-man/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/cyber-blue-the-lost-children/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/ddiver/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/dead-tube/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/denpa-kyoushi/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/dr-slump-remake-anime-comic/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/esper-mami/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/everyday-host/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/filipino-kaisen-fanmade-spinoff/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/fugue-across-worlds/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/gintama/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/hatsukoirail-trip/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/holiday-yasumis-twitter-shorts/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/i-live-in-isekai/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/immortal-hounds/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/Isekai-Cheat-Magician/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/isekai-ryouridou/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/isekai-yakkyoku/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/i-who-transmigrated-as-the-vicious-cannon-fodder-was-forced-to-enter-the-shura-field/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/kanojo-no-ude-wa-tsukamenai/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/koiseyo-kimono-otome/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/lavocat-qui-voit-les-mes/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/ldk/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/le-plus-fort-des-enfers-ma-geumgang/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/lookism/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/magi-craft-meister/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/martial-peak/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/monkey-peak-the-rock/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/mousou-sensei/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/my-dear-lass/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/my-favorite-mistake/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/my-hero-academia/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/new-kamen-rider-adventure-king-version/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/nightmare-funk/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/nito-no-taidana-isekai-shoukougun-saijaku-shoku-healer-nano-ni-saikyou-wa-cheat-desu-ka/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/oneiric/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/one-piece/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/one-punch-man/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/ore-no-koto-suki-da-to-omotteta-noni/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/player/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/please-take-my-brother-away/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/rebirth-of-the-urban-immortal-cultivator/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/sakura-san-goshimei-desu-yo/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/slayers-super-explosive-demon-story/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/solo-leveling/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/soul-land/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/sugar-meets-girl/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/tales-of-demons-and-gods/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/teto-x-egen/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/the-detective-is-not-working-today-today-is-for-you/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/the-gamer/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/the-legendary-moonlight-sculptor/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/the-new-gate/cover/cover_250x350.jpg","https://cdn.mangakawaii.fr/uploads/manga/this-bug-wont-leave-me-alone/cover/cover_250x350.jpg"];window.mkCover=function(k){k=String(k);var h=0;for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))>>>0;}return window.MK_COVERS[h%window.MK_COVERS.length];};</script>
+<script>document.addEventListener("alpine:init",()=>{Alpine.data("mk",()=>({mobileNav:false,tab:0}))})</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d96c11364a54a668c5de17f001b66ec","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65c74ac9bb8fce4',t:'MTc5NjU3MjMyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65c74ac9bb8fce4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

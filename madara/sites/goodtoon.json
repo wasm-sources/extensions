@@ -1,0 +1,41 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ko.goodtoon",
+    "name": "GoodToon",
+    "lang": "ko",
+    "versionCode": 66,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 2738031143723682744,
+      "name": "GoodToon",
+      "lang": "ko",
+      "baseUrl": "https://www.goodtoon010.com",
+      "searchQueryParameter": "q",
+      "mangaDetailsSelectorTitle": "h1.summary-title, div.post-title h3, div.post-title h1, #manga-title > h1",
+      "mangaDetailsSelectorAuthor": "div.manga-summary-author .author-text, div.manga-summary-author",
+      "mangaDetailsSelectorStatus": "div.summary-meta-row .meta-value",
+      "mangaDetailsSelectorDescription": "div.manga-summary-desc",
+      "mangaDetailsSelectorThumbnail": "div.manga-summary-cover img",
+      "nextPageSelector": "div.pagination a.page-numbers:containsOwn(다음)",
+      "supportsPostId": false,
+      "sendViewCount": false,
+      "chapterMode": "mangaAjax",
+      "chapterDateFormat": "yy.MM.dd",
+      "chapterDateLocale": "ko",
+      "quirks": [
+        "htmlArchive",
+        "recommendationArchive",
+        "emptyFilters",
+        "plainPageImages"
+      ],
+      "customBaseUrl": true,
+      "archiveSelector": "a.card[href*='/manga/']",
+      "archiveUrlSelector": "a.card",
+      "archiveTitleSelector": "div.subject",
+      "mangaDetailsSelectorGenre": ".manga-summary-genres a",
+      "pageListParseSelector": "div.reading-content img"
+    }
+  ]
+}

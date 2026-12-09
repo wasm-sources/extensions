@@ -1,0 +1,66 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8715899195746116471
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Search Mode",
+   "values": [
+    "Creators",
+    "Posts"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Sort",
+   "name": "Sort by",
+   "values": [
+    "Popularity",
+    "Date Indexed",
+    "Date Updated",
+    "Alphabetical Order",
+    "Service",
+    "Date Favorited"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Types",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "OnlyFans",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Fansly",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "CandFans",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Favorites",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Favorites Only",
+     "default": "IGNORE"
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796496447702
+}

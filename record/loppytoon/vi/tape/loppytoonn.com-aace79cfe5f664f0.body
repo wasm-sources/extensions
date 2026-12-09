@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script>
+    (function() {
+        var theme = localStorage.getItem('site_theme') || 'light';
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+            document.documentElement.style.background = '#121212';
+        }
+    })();
+    </script>
+    <!-- Basic Meta -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<!-- Google Verification -->
+<meta name="google-site-verification" content="67tn0v4LMzkSyHISZMLpqjszxdu4vK20JuLlGrUhtXc" />
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3S8KD0TBEE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+
+function gtag() {
+    dataLayer.push(arguments);
+}
+gtag('js', new Date());
+gtag('config', 'G-3S8KD0TBEE');
+</script>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="https://loppytoonn.com/storage/site/jh6Q0zMHbTpmeXzVOQCZzkJMouO4nUl01JIQDZ5t.png" />
+<link rel="apple-touch-icon" href="https://loppytoonn.com/storage/site/jh6Q0zMHbTpmeXzVOQCZzkJMouO4nUl01JIQDZ5t.png" />
+
+<!-- Canonical -->
+<link rel="canonical" href="https://loppytoonn.com/the-loai" />
+
+<!-- Open Graph (Dynamic) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="LoppyToon">
+<meta property="og:title" content="LoppyToon">
+<meta property="og:description" content="LoppyToon">
+<meta property="og:url" content="https://loppytoonn.com/the-loai">
+<meta property="og:image" content="https://loppytoonn.com/storage/site/jh6Q0zMHbTpmeXzVOQCZzkJMouO4nUl01JIQDZ5t.png">
+<meta property="og:image:width" content="620">
+<meta property="og:image:height" content="800">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LoppyToon">
+<meta name="twitter:description" content="LoppyToon">
+<meta name="twitter:image" content="https://loppytoonn.com/storage/site/jh6Q0zMHbTpmeXzVOQCZzkJMouO4nUl01JIQDZ5t.png">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LoppyToon",
+    "url": "https://loppytoonn.com",
+    "logo": "https://loppytoonn.com/storage/site/jh6Q0zMHbTpmeXzVOQCZzkJMouO4nUl01JIQDZ5t.png"
+}
+</script>
+</script>
+
+<!-- Styles -->
+<link rel="stylesheet" href="https://loppytoonn.com/anime/assets/css/fonts.css">
+<link rel="stylesheet" href="https://loppytoonn.com/anime/assets/css/style.css?v=1796586389">
+<link rel="stylesheet" href="https://loppytoonn.com/anime/assets/css/icons.css">
+<link rel="stylesheet" href="https://loppytoonn.com/custom/custom.css?v=1796586389">
+
+<!-- Extention -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">        <title>Tìm truyện theo thể loại - LoppyToon</title>
+    <meta name="description" content="Lọc và tìm truyện tranh, truyện chữ theo thể loại, bối cảnh, mối quan hệ tại LoppyToon.">
+    <meta property="og:title" content="Tìm truyện theo thể loại - LoppyToon">
+    <meta property="og:description" content="Lọc và tìm truyện tranh, truyện chữ theo thể loại, bối cảnh, mối quan hệ tại LoppyToon.">
+    <meta property="og:url" content="https://loppytoonn.com/the-loai">
+        <link rel="stylesheet" href="https://loppytoonn.com/anime/assets/css/style.css?version=1796586389">
+    <style>
+        .genre-filter-wrap{ max-width:1080px; margin:0 auto; padding:32px 16px 0; }
+        .genre-filter-wrap h1{ font-size:24px; font-weight:800; margin:0 0 22px; }
+        .type-tabs{ display:grid; grid-template-columns:1fr 1fr; }
+        .type-tab{ padding:12px 2px 14px; font-size:16px; font-weight:600; color:#6B7076; cursor:pointer; text-decoration:none; display:block; text-align:center; }
+        .type-tab.active{ color:#191C22; font-weight:800; border-bottom:2.5px solid #191C22; margin-bottom:-3px; padding-bottom:11.5px; }
+        .filter-table{ border-top:2px solid #191C22; }
+        .frow{ display:flex; align-items:stretch; border-bottom:1px solid #EBEBEE; position:relative; }
+        .flabel{ width:150px; flex-shrink:0; padding:10px 8px 10px 20px; font-size:14.5px; font-weight:700; color:#191C22; display:flex; align-items:center; background:#F5F5F6; }
+        .fchips{ flex:1; padding:12px 20px; display:flex; flex-wrap:nowrap; gap:8px; align-items:center; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -ms-overflow-style:none; }
+        .fchips::-webkit-scrollbar{ display:none; }
+        .gchip{ font-size:15px; padding:6px 16px; border-radius:6px; border:none; background:none; color:#3A3D42; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; text-decoration:none; display:inline-block; transition:background-color .12s, color .12s; }
+        .gchip:hover{ color:#34A1FA; }
+        .gchip.selected{ background:#34A1FA; color:#fff; }
+        .selected-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:20px 0 30px; min-height:20px; }
+        .selected-pill{ display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:#34A1FA; background:#E0F5FF; border-radius:6px; padding:8px 10px 8px 16px; text-decoration:none; }
+        .clear-all{ font-size:13.5px; color:#6B7076; text-decoration:none; padding:7px 4px; font-weight:600; }
+        .clear-all:hover{ color:#191C22; }
+        .empty-hint{ font-size:13.5px; color:#A0A3A8; }
+        .result-row{ display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid #EBEBEE; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+        .sort-select{ font-size:14px; padding:8px 20px 8px 4px; border:none; background:#fff; color:#191C22; font-weight:600; cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23191C22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 2px center; }
+        .toggle-label{ display:flex; align-items:center; gap:7px; font-size:13.5px; color:#6B7076; cursor:pointer; }
+
+        .story-result-list{ display:flex; flex-direction:column; }
+        .story-result-item{ display:flex; gap:20px; padding:24px 0; border-bottom:1px solid #EBEBEE; }
+        .story-result-cover{ flex-shrink:0; width:100px; height:140px; border-radius:4px; overflow:hidden; display:block; }
+        .story-result-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+        .story-result-body{ flex:1; min-width:0; }
+        .story-result-title{ font-size:17px; font-weight:700; color:#191C22; text-decoration:none; display:block; margin-bottom:4px; }
+        .story-result-alt{ font-size:13px; color:#9A9DA3; margin-bottom:6px; }
+        .story-result-meta{ font-size:13px; color:#6B7076; margin-bottom:10px; }
+        .story-result-desc{ font-size:13.5px; color:#3D4149; line-height:1.6; margin:0 0 12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .story-result-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+        .story-result-tags .tag-pill{ font-size:12px; padding:5px 10px; border-radius:6px; background:#F5F5F6; color:#6B7076; }
+        .story-result-tags .tag-pill.on{ background:#E0F5FF; color:#34A1FA; font-weight:600; }
+        @media(max-width:640px){
+            .story-result-cover{ width:76px; height:106px; }
+            .story-result-item{ padding:16px 0; gap:14px; }
+            .story-result-title{ font-size:15px; margin-bottom:2px; }
+            .story-result-alt{ font-size:12px; margin-bottom:4px; }
+            .story-result-meta{ font-size:12px; margin-bottom:8px; }
+            .story-result-desc{ display:none; }
+            .story-result-tags .tag-pill{ font-size:11px; padding:4px 8px; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://loppytoonn.com/anime/assets/css/dark-mode.css?v=1794985397">
+</head>
+
+<body>
+        <header>
+    <div class="header container">
+        <div class="header-left">
+            <div class="logo">
+                <a href="https://loppytoonn.com">
+                    <h1>Loppy</h1>
+                </a>
+            </div>
+            
+            <nav class="nav-menu mobile-hidden">
+                                                <a href="https://loppytoonn.com/danh-sach-truyen/truyen-tranh" class="nav-link" >Truyện Tranh</a>
+                                <a href="https://loppytoonn.com/danh-sach-truyen/tieu-thuyet" class="nav-link" >Tiểu thuyết</a>
+                                <a href="/the-loai" class="nav-link" >Thể Loại</a>
+                                            </nav>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Chuyen che do sang/toi">
+                <svg id="iconSun" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M15 5V2H17V5H15ZM20.634 5.97381L22.134 3.37573L23.8661 4.37573L22.3661 6.97381L20.634 5.97381ZM16 23C19.866 23 23 19.866 23 16C23 12.134 19.866 9 16 9C12.134 9 9 12.134 9 16C9 19.866 12.134 23 16 23ZM16 25C20.9706 25 25 20.9706 25 16C25 11.0294 20.9706 7 16 7C11.0294 7 7 11.0294 7 16C7 20.9706 11.0294 25 16 25ZM27 15H30V17H27V15ZM27.6243 8.13397L25.0263 9.63397L26.0263 11.366L28.6243 9.86603L27.6243 8.13397ZM8.13397 4.37573L9.63397 6.97381L11.366 5.97381L9.86603 3.37573L8.13397 4.37573ZM5.97375 11.366L3.37567 9.86603L4.37567 8.13397L6.97375 9.63397L5.97375 11.366ZM15 27V30H17V27H15ZM5 15H2V17H5V15ZM3.37562 22.134L5.97369 20.634L6.97369 22.366L4.37562 23.866L3.37562 22.134ZM9.63404 25.0264L8.13404 27.6244L9.86609 28.6244L11.3661 26.0264L9.63404 25.0264ZM22.134 28.6244L20.634 26.0264L22.366 25.0264L23.866 27.6244L22.134 28.6244ZM25.0263 22.366L27.6244 23.866L28.6244 22.134L26.0263 20.634L25.0263 22.366Z" fill="#535862" />
+                </svg>
+                <svg id="iconMoon" width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;color:#ffffff;">
+                    <path d="M7.5 7C7.5 7.27614 7.27614 7.5 7 7.5C6.72386 7.5 6.5 7.27614 6.5 7C6.5 6.72386 6.72386 6.5 7 6.5C7.27614 6.5 7.5 6.72386 7.5 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 12.5V11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10.89 10.8899L10.18 10.1799" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12.5 7H11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10.89 3.11011L10.18 3.82011" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 1.5V2.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.10999 3.11011L3.81999 3.82011" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.5 7H2.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.10999 10.8899L3.81999 10.1799" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+            </button>
+            <button class="search-btn" id="searchBtn" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
+                        stroke="#535862" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <style id="sr-thumb-fix">.search-popup .search-result-item{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:6px;margin-top:0;margin-bottom:0}.search-popup .search-result-item .result-thumb{width:44px;min-width:44px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0;aspect-ratio:auto}.search-popup .search-result-item .result-info{min-width:0;flex:1}@media(max-width:768px){.search-popup #searchInput{font-size:16px!important}}</style>
+            <!-- Search Popup Overlay -->
+            <div id="searchPopup" class="search-popup">
+                <div class="search-popup-overlay"></div>
+                <div class="search-popup-container">
+                    <div class="search-popup-header">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
+                                    stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <input id="searchInput" type="text" placeholder="Nhập tên truyện cần tìm..." autocomplete="off">
+                            <button class="search-clear-btn" id="searchClearBtn" type="button" style="display:none;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M18 6L6 18M6 6L18 18" stroke="#888" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="search-close-btn" id="searchCloseBtn" type="button">Đóng</button>
+                    </div>
+                    <div class="search-popup-body">
+                        <div id="searchResults" class="search-results"></div>
+                        <div id="searchEmpty" class="search-empty">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" opacity="0.3">
+                                <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
+                                    stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <p>Hãy nhập tên truyện để bắt đầu tìm kiếm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                (function() {
+                    const searchBtn = document.getElementById('searchBtn');
+                    const searchPopup = document.getElementById('searchPopup');
+                    const searchOverlay = searchPopup.querySelector('.search-popup-overlay');
+                    const searchInput = document.getElementById('searchInput');
+                    const searchResults = document.getElementById('searchResults');
+                    const searchEmpty = document.getElementById('searchEmpty');
+                    const searchCloseBtn = document.getElementById('searchCloseBtn');
+                    const searchClearBtn = document.getElementById('searchClearBtn');
+                    let searchTimeout = null;
+                    let lastResults = [];
+
+                    function openPopup() {
+                        searchPopup.classList.add('active');
+                        document.body.classList.add('search-popup-open');
+                        setTimeout(() => searchInput.focus(), 100);
+                    }
+
+                    function closePopup() {
+                        searchPopup.classList.remove('active');
+                        document.body.classList.remove('search-popup-open');
+                        searchInput.value = '';
+                        searchResults.innerHTML = '';
+                        searchEmpty.style.display = 'flex';
+                        searchClearBtn.style.display = 'none';
+                        lastResults = [];
+                    }
+
+                    searchBtn.addEventListener('click', openPopup);
+                    searchCloseBtn.addEventListener('click', closePopup);
+                    searchOverlay.addEventListener('click', closePopup);
+
+                    searchClearBtn.addEventListener('click', function() {
+                        searchInput.value = '';
+                        searchInput.focus();
+                        searchResults.innerHTML = '';
+                        searchEmpty.style.display = 'flex';
+                        searchClearBtn.style.display = 'none';
+                        lastResults = [];
+                    });
+
+                    // ESC để đóng, Enter để vào truyện đầu tiên
+                    document.addEventListener('keydown', function(e) {
+                        if (!searchPopup.classList.contains('active')) return;
+                        if (e.key === 'Escape') {
+                            closePopup();
+                        }
+                        if (e.key === 'Enter' && document.activeElement === searchInput && lastResults.length > 0) {
+                            window.location.href = '/truyen/' + lastResults[0].slug;
+                        }
+                    });
+
+                    // Live search
+                    searchInput.addEventListener('input', function() {
+                        clearTimeout(searchTimeout);
+                        const keyword = this.value.trim();
+
+                        searchClearBtn.style.display = keyword ? 'flex' : 'none';
+
+                        if (!keyword) {
+                            searchResults.innerHTML = '';
+                            searchEmpty.style.display = 'flex';
+                            lastResults = [];
+                            return;
+                        }
+
+                        searchEmpty.style.display = 'none';
+                        searchResults.innerHTML = '<div class="search-loading">Đang tìm kiếm...</div>';
+
+                        searchTimeout = setTimeout(() => {
+                            fetch(`/api/search-story?keyword=${encodeURIComponent(keyword)}`)
+                                .then(res => res.json())
+                                .then(data => {
+                                    lastResults = data || [];
+                                    if (lastResults.length > 0) {
+                                        searchResults.innerHTML = `
+    <div class="search-section-title">Tác phẩm</div>
+    ${lastResults.map(story => {
+        const cover = story.cover && (story.cover.startsWith('http://') || story.cover.startsWith('https://'))
+            ? story.cover
+            : (story.cover ? '/storage/' + story.cover : '/assets/images/ducvong.png');
+        const author = story.author ? `<span class="result-sub">${story.author}</span>` : '';
+        return `
+            <a href="/truyen/${story.slug}" class="search-result-item">
+                <img class="result-thumb" src="${cover}" alt="${story.title}" onerror="this.src='/assets/images/ducvong.png'">
+                <div class="result-info">
+                    <div class="result-title">${story.title}</div>
+                    ${author}
+                </div>
+            </a>
+        `;
+    }).join('')}
+`;
+                                    } else {
+                                        searchResults.innerHTML = '<div class="search-no-result">Không tìm thấy truyện nào phù hợp</div>';
+                                    }
+                                })
+                                .catch(() => {
+                                    searchResults.innerHTML = '<div class="search-no-result">Đã có lỗi xảy ra. Vui lòng thử lại.</div>';
+                                });
+                        }, 250);
+                    });
+                })();
+            </script>
+
+            <style>
+.hm-btn{position:relative}
+.hm-dot{position:absolute;top:1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#e53935;box-shadow:0 0 0 1.5px #fff}
+.hm-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.4)}
+.hm-overlay.active{display:flex}
+.header-right .hm-overlay button{width:auto;height:auto;padding:0;margin:0;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.hm-card{position:relative;width:100%;background:#fff;color:#181D27;border-radius:8px;max-height:calc(100vh - 32px);overflow-y:auto}
+.hm-guest{max-width:460px;padding:64px 48px 48px;text-align:center}
+.header-right .hm-overlay .hm-x{position:absolute;display:flex}
+.hm-x--right{top:20px;right:20px}
+.hm-title{margin:0 0 28px;font-weight:500;font-size:16px}
+.hm-auth{display:flex;align-items:center;background:#f0f0f0;border-radius:6px;padding:14px 0}
+.hm-auth a{flex:1;color:#181D27;text-decoration:none;font-weight:500}
+.hm-auth a+a{border-left:1px solid #d5d5d5}
+.hm-user{max-width:420px;padding:24px}
+.hm-profile{padding:8px 0 16px;text-align:center}
+.hm-head{position:relative;font-weight:600;font-size:16px;margin-bottom:20px}
+.header-right .hm-overlay .hm-x--left{left:0;top:50%;transform:translateY(-50%)}
+.hm-avatar{display:block;width:160px;height:160px;margin:0 auto;border-radius:50%;overflow:hidden;background:#e9eaeb}
+.hm-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-name{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-weight:700}
+.hm-edit{display:flex;color:#A4A7AE}
+.hm-email{margin-top:-1px;font-size:14px;color:#A4A7AE;word-break:break-all}
+.hm-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.hm-stats b{display:block;font-size:20px}
+.hm-stats span{font-size:13px;color:#888}
+.hm-menu{margin-top:28px}
+.hm-menu a{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#181D27;text-decoration:none}
+.hm-dot-inline{position:absolute;left:6px;top:10px;width:6px;height:6px;border-radius:50%;background:#e53935}
+.hm-logout{margin-top:8px;padding-top:16px;border-top:1px solid #eee}
+.header-right .hm-overlay .hm-logout button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:4px 16px;color:#C62828;font-size:16px}
+html.dark-mode .hm-card{background:#121212;color:#e6e6e6}
+
+html.dark-mode .hm-auth{background:#2b2d31}
+html.dark-mode .hm-auth a,html.dark-mode .hm-menu a{color:#e6e6e6}
+html.dark-mode .hm-auth a+a{border-left-color:#444}
+html.dark-mode .hm-logout{border-top-color:#2a2a2a}
+html.dark-mode .hm-dot{box-shadow:0 0 0 1.5px #121212}
+@media(max-width:768px){.hm-overlay--user{padding:0;background:none}.hm-overlay--user .hm-user{max-width:none;height:100%;max-height:none;border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}.hm-guest{padding:56px 24px 36px}}
+@media(min-width:769px){.hm-overlay--user{background:none;padding:0}.hm-overlay--user.active{display:block}.hm-overlay--user .hm-user{position:fixed;width:340px;max-width:340px;padding:16px;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);max-height:calc(100vh - 90px)}.hm-overlay--user .hm-profile{padding:4px 0 12px}.hm-overlay--user .hm-head{margin-bottom:12px;font-size:15px}.hm-overlay--user .hm-avatar{width:88px;height:88px}.hm-overlay--user .hm-name{margin-top:10px;font-size:15px}.hm-overlay--user .hm-email{font-size:13px}.hm-overlay--user .hm-stats{margin-top:14px}.hm-overlay--user .hm-stats b{font-size:17px}.hm-overlay--user .hm-stats span{font-size:12px}.hm-overlay--user .hm-menu{margin-top:12px}.hm-overlay--user .hm-menu a{padding:10px 12px;font-size:15px}.hm-overlay--user .hm-dot-inline{left:2px}.header-right .hm-overlay--user .hm-logout button{padding:4px 12px;font-size:15px}.header-right .hm-overlay--user .hm-x--left{display:none}html.dark-mode .hm-overlay--user .hm-user{box-shadow:0 8px 32px rgba(0,0,0,.6)}}
+</style>
+<button type="button" class="hm-btn" id="hmBtn" aria-label="Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H21M3 6H21M3 18H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#535862"/></svg>
+    </button>
+<div class="hm-overlay" id="hmPanel">
+    <div class="hm-card hm-guest">
+        <button type="button" class="hm-x hm-x--right" data-hm-close aria-label="Đóng"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="hm-title">Đăng nhập để làm nhiệm vụ hệ thống nè!</p>
+        <div class="hm-auth">
+            <a href="https://loppytoonn.com/dang-nhap">Đăng nhập</a>
+            <a href="https://loppytoonn.com/dang-ky">Đăng ký</a>
+        </div>
+    </div>
+</div>
+<script>
+(function(){var b=document.getElementById('hmBtn'),p=document.getElementById('hmPanel');if(!b||!p)return;var c=p.querySelector('.hm-user'),mq=window.matchMedia('(min-width:769px)');function place(){if(!c)return;if(mq.matches){var r=b.getBoundingClientRect();c.style.top=(r.bottom+8)+'px';c.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+'px'}else{c.style.top='';c.style.right=''}}function o(){place();p.classList.add('active');if(!(c&&mq.matches))document.body.style.overflow='hidden'}function x(){p.classList.remove('active');document.body.style.overflow=''}b.addEventListener('click',o);p.addEventListener('click',function(e){if(e.target===p||e.target.closest('[data-hm-close]'))x()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('active'))x()});window.addEventListener('resize',function(){if(p.classList.contains('active')){place();document.body.style.overflow=(c&&mq.matches)?'':'hidden'}})})();
+</script>
+
+        </div>
+    </div>
+    <div class="container mobile-visible">
+        <nav class="nav-menu">
+                                    <a href="https://loppytoonn.com/danh-sach-truyen/truyen-tranh" class="nav-link" >Truyện Tranh</a>
+                        <a href="https://loppytoonn.com/danh-sach-truyen/tieu-thuyet" class="nav-link" >Tiểu thuyết</a>
+                        <a href="/the-loai" class="nav-link" >Thể Loại</a>
+                                </nav>
+    </div>
+    <hr class="space-line mobile-hidden">
+    <script>
+        (function() {
+            var btn = document.getElementById('themeToggleBtn');
+            var iconSun = document.getElementById('iconSun');
+            var iconMoon = document.getElementById('iconMoon');
+
+            function updateIcons() {
+                var isDark = document.documentElement.classList.contains('dark-mode');
+                iconSun.style.display = isDark ? 'none' : 'block';
+                iconMoon.style.display = isDark ? 'block' : 'none';
+            }
+
+            updateIcons();
+
+            btn.addEventListener('click', function() {
+                var isDark = document.documentElement.classList.toggle('dark-mode');
+                localStorage.setItem('site_theme', isDark ? 'dark' : 'light');
+                updateIcons();
+            });
+        })();
+    </script>
+</header>
+    <main>
+    <div class="genre-filter-wrap">
+        <h1>Tìm truyện theo thể loại</h1>
+
+        <div class="type-tabs">
+            <a href="https://loppytoonn.com/the-loai?sort=views&amp;page=2&amp;type=1" class="type-tab active">Truyện tranh</a>
+            <a href="https://loppytoonn.com/the-loai?sort=views&amp;page=2&amp;type=2" class="type-tab ">Tiểu thuyết</a>
+        </div>
+
+        <form method="GET" action="https://loppytoonn.com/the-loai" id="genreForm">
+            <input type="hidden" name="genres" id="genresInput" value="">
+            <input type="hidden" name="type" value="1">
+            <div class="filter-table">
+                                    <div class="frow">
+                        <div class="flabel">Phân Loại</div>
+                        <div class="fchips">
+                                                            <div class="gchip "
+                                     data-id="3">18+</div>
+                                                            <div class="gchip "
+                                     data-id="4">19+</div>
+                                                            <div class="gchip "
+                                     data-id="5">21+</div>
+                                                            <div class="gchip "
+                                     data-id="7">Manhwa</div>
+                                                            <div class="gchip "
+                                     data-id="8">Manga</div>
+                                                            <div class="gchip "
+                                     data-id="9">Manhua</div>
+                                                            <div class="gchip "
+                                     data-id="10">Oneshot</div>
+                                                            <div class="gchip "
+                                     data-id="23">Chuyển Thể</div>
+                                                            <div class="gchip "
+                                     data-id="53">Light Novel</div>
+                                                            <div class="gchip "
+                                     data-id="60">Novel</div>
+                                                            <div class="gchip "
+                                     data-id="84">Truyện Ngắn</div>
+                                                            <div class="gchip "
+                                     data-id="87">Webtoon</div>
+                                                            <div class="gchip "
+                                     data-id="90">Chuyển Thể Từ Novel</div>
+                                                            <div class="gchip "
+                                     data-id="91">Không Che</div>
+                                                            <div class="gchip "
+                                     data-id="112">Nặng Đô</div>
+                                                            <div class="gchip "
+                                     data-id="120">15+</div>
+                                                            <div class="gchip "
+                                     data-id="142">Tuyển Tập</div>
+                                                            <div class="gchip "
+                                     data-id="153">NSFW</div>
+                                                    </div>
+                    </div>
+                                    <div class="frow">
+                        <div class="flabel">Thể Loại Chính</div>
+                        <div class="fchips">
+                                                            <div class="gchip "
+                                     data-id="13">Action</div>
+                                                            <div class="gchip "
+                                     data-id="19">Bi Kịch</div>
+                                                            <div class="gchip "
+                                     data-id="26">Comedy</div>
+                                                            <div class="gchip "
+                                     data-id="31">Drama</div>
+                                                            <div class="gchip "
+                                     data-id="32">Fantasy</div>
+                                                            <div class="gchip "
+                                     data-id="33">Giả Tưởng</div>
+                                                            <div class="gchip "
+                                     data-id="35">Giật Gân</div>
+                                                            <div class="gchip "
+                                     data-id="40">Hài Hước</div>
+                                                            <div class="gchip "
+                                     data-id="47">Horror</div>
+                                                            <div class="gchip "
+                                     data-id="51">Kinh Dị</div>
+                                                            <div class="gchip "
+                                     data-id="52">Lãng Mạn</div>
+                                                            <div class="gchip "
+                                     data-id="55">Ngôn Tình</div>
+                                                            <div class="gchip "
+                                     data-id="66">Romance</div>
+                                                            <div class="gchip "
+                                     data-id="67">Romcom</div>
+                                                            <div class="gchip "
+                                     data-id="68">Shoujo</div>
+                                                            <div class="gchip "
+                                     data-id="70">Slice Of Life</div>
+                                                            <div class="gchip "
+                                     data-id="78">Tình Cảm</div>
+                                                            <div class="gchip "
+                                     data-id="80">Trinh Thám</div>
+                                                            <div class="gchip "
+                                     data-id="86">Viễn Tưởng</div>
+                                                            <div class="gchip "
+                                     data-id="101">Kịch Tính</div>
+                                                            <div class="gchip "
+                                     data-id="104">Chính Kịch</div>
+                                                            <div class="gchip "
+                                     data-id="108">Hài Lãng Mạn</div>
+                                                            <div class="gchip "
+                                     data-id="134">Thể Thao</div>
+                                                            <div class="gchip "
+                                     data-id="145">Rùng Rợn</div>
+                                                    </div>
+                    </div>
+                                    <div class="frow">
+                        <div class="flabel">Bối Cảnh</div>
+                        <div class="fchips">
+                                                            <div class="gchip "
+                                     data-id="6">Học Đường</div>
+                                                            <div class="gchip "
+                                     data-id="14">Âu Cổ</div>
+                                                            <div class="gchip "
+                                     data-id="22">Chuyển Sinh</div>
+                                                            <div class="gchip "
+                                     data-id="24">Cổ Đại</div>
+                                                            <div class="gchip "
+                                     data-id="25">Cổ Trang</div>
+                                                            <div class="gchip "
+                                     data-id="27">Công Sở</div>
+                                                            <div class="gchip "
+                                     data-id="29">Đô Thị</div>
+                                                            <div class="gchip "
+                                     data-id="30">Động Vật</div>
+                                                            <div class="gchip "
+                                     data-id="37">Giới Giải Trí</div>
+                                                            <div class="gchip "
+                                     data-id="43">Hệ Thống</div>
+                                                            <div class="gchip "
+                                     data-id="44">Hiện Đại</div>
+                                                            <div class="gchip "
+                                     data-id="45">Hoàng Gia/Quý Tộc</div>
+                                                            <div class="gchip "
+                                     data-id="48">Huyền Bí</div>
+                                                            <div class="gchip "
+                                     data-id="50">Isekai</div>
+                                                            <div class="gchip "
+                                     data-id="54">Magic</div>
+                                                            <div class="gchip "
+                                     data-id="58">Người Thú</div>
+                                                            <div class="gchip "
+                                     data-id="59">Nhân Thú</div>
+                                                            <div class="gchip "
+                                     data-id="63">Phép Thuật</div>
+                                                            <div class="gchip "
+                                     data-id="64">Phù Thủy</div>
+                                                            <div class="gchip "
+                                     data-id="69">Showbiz</div>
+                                                            <div class="gchip "
+                                     data-id="73">Tái Sinh</div>
+                                                            <div class="gchip "
+                                     data-id="76">Thanh Xuân Vườn Trường</div>
+                                                            <div class="gchip "
+                                     data-id="77">Tiên Cá</div>
+                                                            <div class="gchip "
+                                     data-id="81">Trọng Sinh</div>
+                                                            <div class="gchip "
+                                     data-id="85">Văn Phòng</div>
+                                                            <div class="gchip "
+                                     data-id="88">Xuyên Không</div>
+                                                            <div class="gchip "
+                                     data-id="99">Thế Giới Ngầm</div>
+                                                            <div class="gchip "
+                                     data-id="115">Bối Cảnh Phương Tây</div>
+                                                            <div class="gchip "
+                                     data-id="122">Zombie</div>
+                                                            <div class="gchip "
+                                     data-id="123">Ma Cà Rồng</div>
+                                                            <div class="gchip "
+                                     data-id="124">Vampire</div>
+                                                            <div class="gchip "
+                                     data-id="130">Siêu Năng Lực</div>
+                                                            <div class="gchip "
+                                     data-id="138">Gia Đình</div>
+                                                            <div class="gchip "
+                                     data-id="139">Trùng Sinh</div>
+                                                            <div class="gchip "
+                                     data-id="143">Quái Vật</div>
+                                                            <div class="gchip "
+                                     data-id="155">Huyền Ảo</div>
+                                                            <div class="gchip "
+                                     data-id="161">Giới Luật Pháp / Ngành Luật</div>
+                                                            <div class="gchip "
+                                     data-id="162">Thần Thoại</div>
+                                                    </div>
+                    </div>
+                                    <div class="frow">
+                        <div class="flabel">Thiết Lập Nhân Vật</div>
+                        <div class="fchips">
+                                                            <div class="gchip "
+                                     data-id="15">Bad Boy</div>
+                                                            <div class="gchip "
+                                     data-id="20">Chaebol</div>
+                                                            <div class="gchip "
+                                     data-id="38">Good Boy</div>
+                                                            <div class="gchip "
+                                     data-id="49">Idol</div>
+                                                            <div class="gchip "
+                                     data-id="62">Nữ Cường</div>
+                                                            <div class="gchip "
+                                     data-id="65">Quân Nhân</div>
+                                                            <div class="gchip "
+                                     data-id="72">Tài Phiệt</div>
+                                                            <div class="gchip "
+                                     data-id="79">Tội Phạm</div>
+                                                            <div class="gchip "
+                                     data-id="89">Yandere</div>
+                                                            <div class="gchip "
+                                     data-id="97">Trinh Nữ</div>
+                                                            <div class="gchip "
+                                     data-id="100">Mafia</div>
+                                                            <div class="gchip "
+                                     data-id="107">Trai Ngoan</div>
+                                                            <div class="gchip "
+                                     data-id="135">Lọ Lem</div>
+                                                            <div class="gchip "
+                                     data-id="140">Gangster</div>
+                                                            <div class="gchip "
+                                     data-id="148">Kỵ Sĩ</div>
+                                                            <div class="gchip "
+                                     data-id="150">Thánh Nữ</div>
+                                                            <div class="gchip "
+                                     data-id="154">Tsundere</div>
+                                                            <div class="gchip "
+                                     data-id="156">Nữ Phản Diện</div>
+                                                    </div>
+                    </div>
+                                    <div class="frow">
+                        <div class="flabel">Cốt Truyện</div>
+                        <div class="fchips">
+                                                            <div class="gchip "
+                                     data-id="11">1x1</div>
+                                                            <div class="gchip "
+                                     data-id="12">3P</div>
+                                                            <div class="gchip "
+                                     data-id="16">Bạn Thời Thơ Ấu</div>
+                                                            <div class="gchip "
+                                     data-id="17">Bạo Lực Học Đường</div>
+                                                            <div class="gchip "
+                                     data-id="18">BDSM</div>
+                                                            <div class="gchip "
+                                     data-id="21">Chữa Lành</div>
+                                                            <div class="gchip "
+                                     data-id="28">Cưới Trước Yêu Sau</div>
+                                                            <div class="gchip "
+                                     data-id="34">Giam Cầm</div>
+                                                            <div class="gchip "
+                                     data-id="36">Giết Người</div>
+                                                            <div class="gchip "
+                                     data-id="39">Gương Vỡ Lại Lành</div>
+                                                            <div class="gchip "
+                                     data-id="41">Harem</div>
+                                                            <div class="gchip "
+                                     data-id="46">Hôn Nhân Hợp Đồng</div>
+                                                            <div class="gchip "
+                                     data-id="56">Ngọt</div>
+                                                            <div class="gchip "
+                                     data-id="61">NTR</div>
+                                                            <div class="gchip "
+                                     data-id="71">Sủng</div>
+                                                            <div class="gchip "
+                                     data-id="74">Tâm Lý</div>
+                                                            <div class="gchip "
+                                     data-id="75">Thanh Mai Trúc Mã</div>
+                                                            <div class="gchip "
+                                     data-id="82">Trưởng Thành</div>
+                                                            <div class="gchip "
+                                     data-id="83">Truy Thê</div>
+                                                            <div class="gchip "
+                                     data-id="92">Chiếm Hữu</div>
+                                                            <div class="gchip "
+                                     data-id="93">Mối Tình Tay Ba</div>
+                                                            <div class="gchip "
+                                     data-id="94">Mối Tình Đầu</div>
+                                                            <div class="gchip "
+                                     data-id="95">Bạn Bè &gt; Người Yêu</div>
+                                                            <div class="gchip "
+                                     data-id="96">Dirty Talk</div>
+                                                            <div class="gchip "
+                                     data-id="98">Báo Thù</div>
+                                                            <div class="gchip "
+                                     data-id="102">Sâu Lắng</div>
+                                                            <div class="gchip "
+                                     data-id="103">Yêu Hận Tình Thù</div>
+                                                            <div class="gchip "
+                                     data-id="105">Cảm Xúc</div>
+                                                            <div class="gchip "
+                                     data-id="106">Dark Romance</div>
+                                                            <div class="gchip "
+                                     data-id="109">Hợp Đồng Hẹn Hò</div>
+                                                            <div class="gchip "
+                                     data-id="110">Phi Công Trẻ Lái Máy Bay Bà Già</div>
+                                                            <div class="gchip "
+                                     data-id="111">Gây Sốc</div>
+                                                            <div class="gchip "
+                                     data-id="113">Ghét Trước Yêu Sau</div>
+                                                            <div class="gchip "
+                                     data-id="114">Vibe</div>
+                                                            <div class="gchip "
+                                     data-id="116">Trả Thù</div>
+                                                            <div class="gchip "
+                                     data-id="117">Hiểu Lầm</div>
+                                                            <div class="gchip "
+                                     data-id="118">Mối Quan Hệ Hợp Đồng</div>
+                                                            <div class="gchip "
+                                     data-id="119">Yêu Đơn Phương</div>
+                                                            <div class="gchip "
+                                     data-id="121">Cứu Rỗi</div>
+                                                            <div class="gchip "
+                                     data-id="125">Hàng Xóm</div>
+                                                            <div class="gchip "
+                                     data-id="126">Khoảng Cách Tuổi Tác</div>
+                                                            <div class="gchip "
+                                     data-id="127">Ghét Của Nào Trời Trao Của Nấy</div>
+                                                            <div class="gchip "
+                                     data-id="128">Cơ Thể &gt; Tim</div>
+                                                            <div class="gchip "
+                                     data-id="129">Sống Chung</div>
+                                                            <div class="gchip "
+                                     data-id="131">Mất Trí Nhớ</div>
+                                                            <div class="gchip "
+                                     data-id="132">Yêu Hận Đan Xen</div>
+                                                            <div class="gchip "
+                                     data-id="133">Mối Quan Hệ Tình Cảm Phức Tạp</div>
+                                                            <div class="gchip "
+                                     data-id="136">Hôn Nhân Chính Trị</div>
+                                                            <div class="gchip "
+                                     data-id="137">Phi Đạo Đức</div>
+                                                            <div class="gchip "
+                                     data-id="141">Cưỡng Bức</div>
+                                                            <div class="gchip "
+                                     data-id="144">Ngược</div>
+                                                            <div class="gchip "
+                                     data-id="146">Tình Yêu Cấm Đoán</div>
+                                                            <div class="gchip "
+                                     data-id="147">Ghen Tuông</div>
+                                                            <div class="gchip "
+                                     data-id="149">Xung Đột</div>
+                                                            <div class="gchip "
+                                     data-id="151">Nữ x Nữ</div>
+                                                            <div class="gchip "
+                                     data-id="152">FWB</div>
+                                                            <div class="gchip "
+                                     data-id="157">Đối Thủ</div>
+                                                            <div class="gchip "
+                                     data-id="158">Vận Mệnh</div>
+                                                            <div class="gchip "
+                                     data-id="159">Tình Cảm Thầy Trò</div>
+                                                            <div class="gchip "
+                                     data-id="160">Khác Biệt Giai Cấp</div>
+                                                    </div>
+                    </div>
+                            </div>
+
+            <div class="selected-bar" id="selectedBar">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <span class="empty-hint">Hãy thử tìm kiếm truyện bạn muốn thông qua tìm kiếm từ khóa.</span>
+                            </div>
+
+            <div class="result-row">
+                <div></div>
+                <div style="display:flex;align-items:center;gap:20px;">
+                    <select class="sort-select" name="sort" onchange="document.getElementById('genreForm').submit()">
+                        <option value="newest" >Mới nhất</option>
+                        <option value="views" selected>Xem nhiều nhất</option>
+                    </select>
+                    <label class="toggle-label">
+                        <input type="checkbox" name="exclude_adult" value="1"  onchange="document.getElementById('genreForm').submit()">
+                        Loại trừ 19+
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <section class="content-section">
+        <div class="container" style="max-width:1080px; margin:0 auto; padding-left:16px; padding-right:16px;">
+                            <div class="story-result-list">
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/chuyen-di-dem" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/J5Q6qgr9RK5VaoctlOrpljiaynA2ETgHcK8fbKwO.jpg"
+                                    alt="Chuyến Đi Đêm">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/chuyen-di-dem" class="story-result-title">Chuyến Đi Đêm</a>
+                                                                    <div class="story-result-alt">야행(夜行)</div>
+                                                                <div class="story-result-meta">
+                                    LoppyToon
+                                    · Tổng 72 chương
+                                    · 1,299,292 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện “Chuyến Đi Đêm” được việt hóa bởi LoppyToon. Theo dõi fanpage của Loppy để được cập nhật chap mới nhanh nhất nhé!
+
+※ Nội dung:
+Một bộ truyện lãng mạn phương Đông xoay qua...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#19+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Cổ Trang</span>
+                                                                            <span class="tag-pill ">#Cưới Trước Yêu Sau</span>
+                                                                            <span class="tag-pill ">#Hoàng Gia/Quý Tộc</span>
+                                                                            <span class="tag-pill ">#Lãng Mạn</span>
+                                                                            <span class="tag-pill ">#Chuyển Thể Từ Novel</span>
+                                                                            <span class="tag-pill ">#Chiếm Hữu</span>
+                                                                            <span class="tag-pill ">#Mối Tình Đầu</span>
+                                                                            <span class="tag-pill ">#Hôn Nhân Chính Trị</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/khong-che-khong-tinh-tao" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/QxibUTj1wWyQg2Nk1IlH2ztun22W6Q6GMBgieXRc.jpg"
+                                    alt="[KHÔNG CHE] Không Tỉnh Táo">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/khong-che-khong-tinh-tao" class="story-result-title">[KHÔNG CHE] Không Tỉnh Táo</a>
+                                                                    <div class="story-result-alt">낫 소버</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo
+                                    · Tổng 16 chương
+                                    · 1,297,276 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện “[KHÔNG CHE] Không Tỉnh Táo” được việt hóa bởi Dũng Sĩ Diệt Cáo. Tham gia Discord của Loppy để được cập nhật chap mới nhanh nhất nhé!
+
+※ Nội dung:
+Ngay từ ấn tượng đầu ti...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiểu Lầm</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/cuoc-hon-nhan-bi-cuop-doat" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/3v41fP2WDC7OiV7C0REyCKxVOXn94pe2mXtnI8D8.jpg"
+                                    alt="Cuộc Hôn Nhân Bị Cướp Đoạt">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/cuoc-hon-nhan-bi-cuop-doat" class="story-result-title">Cuộc Hôn Nhân Bị Cướp Đoạt</a>
+                                                                    <div class="story-result-alt">약탈혼</div>
+                                                                <div class="story-result-meta">
+                                    LoppyToon
+                                    · Tổng 104 chương
+                                    · 1,142,766 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện &amp;ldquo;Cuộc H&amp;ocirc;n Nh&amp;acirc;n Bị Cướp Đoạt&amp;rdquo; được việt h&amp;oacute;a bởi LoppyToon. Tham gia Discord của Loppy để được cập nhật chap mới nhanh nhất nh&amp;eacute;!
+
+🏆 [T...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hoàng Gia/Quý Tộc</span>
+                                                                            <span class="tag-pill ">#Lãng Mạn</span>
+                                                                            <span class="tag-pill ">#Ngọt</span>
+                                                                            <span class="tag-pill ">#Chuyển Thể Từ Novel</span>
+                                                                            <span class="tag-pill ">#Mối Tình Đầu</span>
+                                                                            <span class="tag-pill ">#Huyền Ảo</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/toi-co-the-cham-vao-khong" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/PcKYvN6XKS9iO6h5fcbLzQT2aqgfAw7pMPDMVwDr.jpg"
+                                    alt="Tôi Có Thể Chạm Vào Không?">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/toi-co-the-cham-vao-khong" class="story-result-title">Tôi Có Thể Chạm Vào Không?</a>
+                                                                    <div class="story-result-alt">만져도 돼?</div>
+                                                                <div class="story-result-meta">
+                                    Đang Cập Nhật
+                                    · Tổng 37 chương
+                                    · 1,078,621 lượt xem
+                                </div>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/bo-oi-hom-nay-con-cung-muon-om" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/4vv0D1qamb1jDSGts4tExfF3kFzxNfQqA4AQnRUh.jpg"
+                                    alt="Bố Ơi, Hôm Nay Con Cũng Muốn Ôm">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/bo-oi-hom-nay-con-cung-muon-om" class="story-result-title">Bố Ơi, Hôm Nay Con Cũng Muốn Ôm</a>
+                                                                    <div class="story-result-alt">아빠는 오늘도 안고 싶다</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo
+                                    · Tổng 36 chương
+                                    · 1,060,670 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">TRUYỆN ĐƯỢC BÊN TUER ROMANTIQUE CHO PHÉP ĐĂNG TẢI 1-&amp;gt;24, TỪ CHAP 25 SẼ DO DSDC ĐẢM NHẬN
+
+Trên đường về nhà, Sang ah bị bắt cóc và sát hại.
+
+Qua ánh mắt đắm chìm, cô thấy chi...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Romance</span>
+                                                                            <span class="tag-pill ">#Khoảng Cách Tuổi Tác</span>
+                                                                            <span class="tag-pill ">#Mối Quan Hệ Tình Cảm Phức Tạp</span>
+                                                                            <span class="tag-pill ">#3P</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/tai-sao-dieu-nay-lai-dung" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/d0x6vq9bR1ETxYUg5mRQEUAx0XTJRYlHYavO63RP.jpg"
+                                    alt="Tại Sao Điều Này Lại Đúng?">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/tai-sao-dieu-nay-lai-dung" class="story-result-title">Tại Sao Điều Này Lại Đúng?</a>
+                                                                    <div class="story-result-alt">이게 왜 실화?</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo
+                                    · Tổng 66 chương
+                                    · 1,039,165 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">TRUYỆN ĐƯỢC BÊN TUER ROMANTIQUE CHO PHÉP ĐĂNG TẢI , VỀ SAU SẼ DO DSDC ĐẢM NHẬN
+
+Ưu đãi cuối tuần đặc biệt: Omakase câu chuyện có thật được cô đọng cao độ! Chúng tôi mời bạn đến v...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#NTR</span>
+                                                                            <span class="tag-pill ">#Mối Tình Tay Ba</span>
+                                                                            <span class="tag-pill ">#Kịch Tính</span>
+                                                                            <span class="tag-pill ">#Mối Quan Hệ Tình Cảm Phức Tạp</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/18-ban-thoi-tho-au-thit-toi-trong-luc-thoi-mien" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/w2gX7aNfRZP6qfW7cWmwmHoTtdo9DemjqmoWs2Xm.webp"
+                                    alt="Bạn Thời Thơ Ấu Thịt Tôi Trong Lúc Thôi Miên">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/18-ban-thoi-tho-au-thit-toi-trong-luc-thoi-mien" class="story-result-title">Bạn Thời Thơ Ấu Thịt Tôi Trong Lúc Thôi Miên</a>
+                                                                    <div class="story-result-alt">소꿉친구는 최면 중에 나를 ♥한다</div>
+                                                                <div class="story-result-meta">
+                                    Đang Cập Nhật
+                                    · Tổng 20 chương
+                                    · 1,011,625 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">&amp;ldquo;T&amp;ocirc;i sẽ l&amp;agrave;m theo những g&amp;igrave; cậu muốn. D&amp;ugrave; l&amp;agrave; chuyện g&amp;igrave; đi nữa.&amp;rdquo;
+Yoo Eun-seo vừa ra trường, trượt kỳ tuyển dụng v&amp;agrave;o đ&amp;agrav...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Bạn Thời Thơ Ấu</span>
+                                                                            <span class="tag-pill ">#Giả Tưởng</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/ngon-den-biet-vien-khong-bao-gio-tat" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/8AwftLRXfUtvj8meoAZa5HSn4PcvtP5RwId1JsIH.webp"
+                                    alt="Ngọn Đèn Biệt Viện Không Bao Giờ Tắt">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/ngon-den-biet-vien-khong-bao-gio-tat" class="story-result-title">Ngọn Đèn Biệt Viện Không Bao Giờ Tắt</a>
+                                                                    <div class="story-result-alt">별채에는 불이 꺼지지 않는다</div>
+                                                                <div class="story-result-meta">
+                                    Hành Tinh Zui Zẻ x Mồn Lèo Biết Bay
+                                    · Tổng 23 chương
+                                    · 954,556 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Con g&amp;aacute;i của t&amp;agrave;i xế ri&amp;ecirc;ng nh&amp;agrave; họ GK Group l&amp;agrave; Yi Seo
+đang rối bời v&amp;igrave; Tae Gyeom &amp;mdash; con trai của chủ tịch tập đo&amp;agrave;n v&amp;agrave; cũng...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                            <span class="tag-pill ">#Tài Phiệt</span>
+                                                                            <span class="tag-pill ">#Chuyển Thể Từ Novel</span>
+                                                                            <span class="tag-pill ">#Dirty Talk</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/lau-dai-hoang-da" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/HFJuiiETbgXucv7Sfb4H9JelYw9bFZHnhIh1PuUN.webp"
+                                    alt="Lâu Đài Hoang Dã">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/lau-dai-hoang-da" class="story-result-title">Lâu Đài Hoang Dã</a>
+                                                                    <div class="story-result-alt">새비지 캐슬</div>
+                                                                <div class="story-result-meta">
+                                    Đang Cập Nhật
+                                    · Tổng 47 chương
+                                    · 917,897 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Else von Roatte chưa từng nhận được t&amp;igrave;nh y&amp;ecirc;u thương từ bất kỳ ai. Ch&amp;iacute;nh v&amp;igrave; thế, khi người hầu Ian trở th&amp;agrave;nh người đầu ti&amp;ecirc;n đối xử dịu d&amp;agra...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Âu Cổ</span>
+                                                                            <span class="tag-pill ">#Drama</span>
+                                                                            <span class="tag-pill ">#Giam Cầm</span>
+                                                                            <span class="tag-pill ">#Hoàng Gia/Quý Tộc</span>
+                                                                            <span class="tag-pill ">#Tâm Lý</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/cuoc-san-daddy" class="story-result-cover">
+                                <img src="https://sv1.loppytoonn.com/uploads/Sugar-Daddy/bia-truyen-Sugar-Daddy/02.webp"
+                                    alt="Cuộc Săn &quot;Daddy&quot;">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/cuoc-san-daddy" class="story-result-title">Cuộc Săn &quot;Daddy&quot;</a>
+                                                                    <div class="story-result-alt">파파카츠</div>
+                                                                <div class="story-result-meta">
+                                    CM
+                                    · Tổng 27 chương
+                                    · 902,724 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">“Ông già, nghe nói ông có cả đống tiền đúng không? Hay là chia cho tôi một ít đi?”</p>
+                                                                <div class="story-result-tags">
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/greedy1" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/UL9OyevV1XwBi5SigFg9osLw1P7i8YcG8JDBxFV8.webp"
+                                    alt="Greedy">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/greedy1" class="story-result-title">Greedy</a>
+                                                                    <div class="story-result-alt">그리디</div>
+                                                                <div class="story-result-meta">
+                                    LoppyToon
+                                    · Tổng 29 chương
+                                    · 897,845 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện &amp;ldquo;Greedy&amp;rdquo; được việt h&amp;oacute;a bởi LoppyToon. Theo d&amp;otilde;i fanpage của Loppy để được cập nhật chap mới nhanh nhất nh&amp;eacute;!
+
+※ Nội dung:
+H&amp;ocirc;n ước đ&amp;a...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Lãng Mạn</span>
+                                                                            <span class="tag-pill ">#Tâm Lý</span>
+                                                                            <span class="tag-pill ">#Tình Cảm</span>
+                                                                            <span class="tag-pill ">#Kịch Tính</span>
+                                                                            <span class="tag-pill ">#Cứu Rỗi</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/nam-chinh-benh-hoan-am-anh-voi-suc-khoe-cua-toi" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/BoyD8kWJNdyhcVhRJYNfcZpg9FkOtME9q9Fdxvgp.jpg"
+                                    alt="Nam Chính Bệnh Hoạn Ám Ảnh Với Sức Khoẻ Của Tôi">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/nam-chinh-benh-hoan-am-anh-voi-suc-khoe-cua-toi" class="story-result-title">Nam Chính Bệnh Hoạn Ám Ảnh Với Sức Khoẻ Của Tôi</a>
+                                                                    <div class="story-result-alt">남주가 제 건강에 집착합니다</div>
+                                                                <div class="story-result-meta">
+                                    Thỏ Ham Ngủ
+                                    · Tổng 89 chương
+                                    · 895,507 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">T&amp;ocirc;i đ&amp;atilde; được t&amp;aacute;i sinh th&amp;agrave;nh một diễn vi&amp;ecirc;n quần ch&amp;uacute;ng. Người bạn thời thơ ấu bị l&amp;atilde;ng qu&amp;ecirc;n của nam ch&amp;iacute;nh, diễn vi&amp;ecirc;n q...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Âu Cổ</span>
+                                                                            <span class="tag-pill ">#Hoàng Gia/Quý Tộc</span>
+                                                                            <span class="tag-pill ">#Lãng Mạn</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/truyen-thuyet-dueokshini" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/yZp3vDT6vkJ8LK0mt1SR9ygLFbkK7Eoxl5TkHhZe.png"
+                                    alt="Truyền thuyết Dueokshini">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/truyen-thuyet-dueokshini" class="story-result-title">Truyền thuyết Dueokshini</a>
+                                                                    <div class="story-result-alt">두억시니전</div>
+                                                                <div class="story-result-meta">
+                                    Đang Cập Nhật
+                                    · Tổng 25 chương
+                                    · 881,055 lượt xem
+                                </div>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/danh-cho-cac-nu-than-danh-cho-daphne1" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/O1X2Ne3z6BTjF6EeD5h9gknlBj9iMwFbDbZzh1zb.jpg"
+                                    alt="Dành Cho Các Nữ Thần: Dành Cho Daphne">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/danh-cho-cac-nu-than-danh-cho-daphne1" class="story-result-title">Dành Cho Các Nữ Thần: Dành Cho Daphne</a>
+                                                                    <div class="story-result-alt">여신들을 위하여 : 다프네를 위하여</div>
+                                                                <div class="story-result-meta">
+                                    LoppyToon
+                                    · Tổng 51 chương
+                                    · 875,523 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện &amp;ldquo;D&amp;agrave;nh Cho C&amp;aacute;c Nữ Thần: D&amp;agrave;nh Cho Daphne&amp;rdquo; được việt h&amp;oacute;a bởi LoppyToon. Theo d&amp;otilde;i fanpage của Loppy để được cập nhật chap mới nhan...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#19+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/tieu-thu-tich-tien-di-bui" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/fBPqr72yZqHQEK0cjbGj30fj6XbcPRpdcuxrzFNp.jpg"
+                                    alt="Tiểu Thư Tích Tiền Đi Bụi">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/tieu-thu-tich-tien-di-bui" class="story-result-title">Tiểu Thư Tích Tiền Đi Bụi</a>
+                                                                    <div class="story-result-alt">아기님 캐시로 로판 달린다</div>
+                                                                <div class="story-result-meta">
+                                    Góc Truyện
+                                    · Tổng 137 chương
+                                    · 862,531 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Tôi đã sống trong một hoàn cảnh không có nhà cửa, cha mẹ và phải chịu cái chết trong đau khổ. Nhưng đã có một thiên thần xuất hiện và đề nghị với tôi.
+
+“Cô, một người hiểu biết s...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hệ Thống</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                            <span class="tag-pill ">#Tình Cảm</span>
+                                                                            <span class="tag-pill ">#Xuyên Không</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/be-ca-voi-sat-thu-phan-dien" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/AIRiSugeY4qSfMnFtJpKTLfgCKTIBOfreUrIPCCq.jpg"
+                                    alt="Bé Cá Voi Sát Thủ Phản Diện">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/be-ca-voi-sat-thu-phan-dien" class="story-result-title">Bé Cá Voi Sát Thủ Phản Diện</a>
+                                                                    <div class="story-result-alt">흑막 범고래 아기님</div>
+                                                                <div class="story-result-meta">
+                                    Góc Truyện
+                                    · Tổng 116 chương
+                                    · 847,580 lượt xem
+                                </div>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Ngôn Tình</span>
+                                                                            <span class="tag-pill ">#Xuyên Không</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/an-tinh-noi-vuon-cay-an-qua" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/ZmL4I7MaC3HPRSX4LC8xFF5vAbuoOzBgNO3gJ9Gw.jpg"
+                                    alt="Ẩn Tình Nơi Vườn Cây Ăn Quả">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/an-tinh-noi-vuon-cay-an-qua" class="story-result-title">Ẩn Tình Nơi Vườn Cây Ăn Quả</a>
+                                                                    <div class="story-result-alt">과수원의 사정</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo x LoppyToon
+                                    · Tổng 22 chương
+                                    · 831,182 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Truyện &amp;ldquo;Ẩn T&amp;igrave;nh Nơi Vườn C&amp;acirc;y được việt h&amp;oacute;a bởi LoppyToon x Dũng Sĩ Diệt C&amp;aacute;o. Theo d&amp;otilde;i fanpage của Loppy để được cập nhật chap mới nhanh nhất...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#19+</span>
+                                                                            <span class="tag-pill ">#Bạn Thời Thơ Ấu</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#Lãng Mạn</span>
+                                                                            <span class="tag-pill ">#Truyện Ngắn</span>
+                                                                            <span class="tag-pill ">#Mối Tình Đầu</span>
+                                                                            <span class="tag-pill ">#Yêu Đơn Phương</span>
+                                                                            <span class="tag-pill ">#Sống Chung</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/khong-che-toy-daddy" class="story-result-cover">
+                                <img src="https://i.ibb.co/rK7NHycZ/toy-daddy-raw.jpg"
+                                    alt="[KHÔNG CHE] Toy Daddy">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/khong-che-toy-daddy" class="story-result-title">[KHÔNG CHE] Toy Daddy</a>
+                                                                    <div class="story-result-alt">토이 대디</div>
+                                                                <div class="story-result-meta">
+                                    Ku Hằm
+                                    · Tổng 33 chương
+                                    · 811,623 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">[Lịch phát hành: Ra 5 tuần, nghỉ 1 tuần]Một ngày nọ khi trở về nhà, Rosa tận mắt chứng kiến cảnh mẹ mình đang ân ái cùng một người đàn ông trẻ tuổi.Người đàn ông chỉ hơn cô vỏn vẹn...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#18+</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#BDSM</span>
+                                                                            <span class="tag-pill ">#Nặng Đô</span>
+                                                                            <span class="tag-pill ">#Sống Chung</span>
+                                                                            <span class="tag-pill ">#Yêu Hận Đan Xen</span>
+                                                                            <span class="tag-pill ">#Mối Quan Hệ Tình Cảm Phức Tạp</span>
+                                                                            <span class="tag-pill ">#Không Che</span>
+                                                                            <span class="tag-pill ">#Mối Tình Đầu</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/yeu-tinh" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/IiazyXMhE3aBWM3boQmLWwJiar3jL5ED4zQGMQzh.png"
+                                    alt="Yêu Tinh">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/yeu-tinh" class="story-result-title">Yêu Tinh</a>
+                                                                    <div class="story-result-alt">도깨비</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo
+                                    · Tổng 20 chương
+                                    · 808,629 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">Ji Hye, người có khả năng nhìn thấy những yêu tinh cấm kỵ từ thời thơ ấu, vẫn sống một cuộc đời bấp bênh khi làm việc ở tuổi trưởng thành, không bao giờ biết khi nào mình có thể gặ...</p>
+                                                                <div class="story-result-tags">
+                                                                    </div>
+                            </div>
+                        </div>
+                                            <div class="story-result-item">
+                            <a href="https://loppytoonn.com/truyen/tai-khoan-bi-mat-cua-nu-giao-su" class="story-result-cover">
+                                <img src="https://loppytoonn.com/storage/story_avatars/uc1ohU05Togx5VUOHqpdljzHIWnDGsYh5wcVUZdx.jpg"
+                                    alt="Tài Khoản Bí Mật Của Nữ Giáo Sư">
+                            </a>
+                            <div class="story-result-body">
+                                <a href="https://loppytoonn.com/truyen/tai-khoan-bi-mat-cua-nu-giao-su" class="story-result-title">Tài Khoản Bí Mật Của Nữ Giáo Sư</a>
+                                                                    <div class="story-result-alt">여교수의 비밀계정</div>
+                                                                <div class="story-result-meta">
+                                    Dũng Sĩ Diệt Cáo
+                                    · Tổng 30 chương
+                                    · 808,277 lượt xem
+                                </div>
+                                                                    <p class="story-result-desc">TRUYỆN ĐƯỢC BÊN TUER ROMANTIQUE CHO PHÉP ĐĂNG TẢI , VỀ SAU SẼ DO DSDC ĐẢM NHẬN
+
+Sau khi xuất ngũ, Ji Woo quay lại trường học và sống cuộc sống sinh viên bình thường.&amp;nbsp;
+
+Tro...</p>
+                                                                <div class="story-result-tags">
+                                                                            <span class="tag-pill ">#19+</span>
+                                                                            <span class="tag-pill ">#Học Đường</span>
+                                                                            <span class="tag-pill ">#Manhwa</span>
+                                                                            <span class="tag-pill ">#Hiện Đại</span>
+                                                                            <span class="tag-pill ">#NTR</span>
+                                                                            <span class="tag-pill ">#Mối Tình Tay Ba</span>
+                                                                            <span class="tag-pill ">#Mối Quan Hệ Tình Cảm Phức Tạp</span>
+                                                                    </div>
+                            </div>
+                        </div>
+                                    </div>
+                <div style="margin-top:24px;"><nav role="navigation" aria-label="Pagination Navigation" class="flex items-center justify-between">
+        <div class="flex justify-between flex-1 sm:hidden">
+                            <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=1" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-500 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300">
+                    &laquo; Previous
+                </a>
+            
+                            <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=3" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-500 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300">
+                    Next &raquo;
+                </a>
+                    </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-400">
+                    Showing
+                                            <span class="font-medium">21</span>
+                        to
+                        <span class="font-medium">40</span>
+                                        of
+                    <span class="font-medium">604</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="relative z-0 inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+                    
+                                            <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=1" rel="prev" class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-md leading-5 hover:text-gray-400 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="&amp;laquo; Previous">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=1" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 1">
+                                        1
+                                    </a>
+                                                                                                                                <span aria-current="page">
+                                        <span class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default leading-5 dark:bg-gray-800 dark:border-gray-600">2</span>
+                                    </span>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=3" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 3">
+                                        3
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=4" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 4">
+                                        4
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=5" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 5">
+                                        5
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=6" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 6">
+                                        6
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=7" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 7">
+                                        7
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=8" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 8">
+                                        8
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=9" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 9">
+                                        9
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=10" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 10">
+                                        10
+                                    </a>
+                                                                                                                                
+                                                    <span aria-disabled="true">
+                                <span class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 cursor-default leading-5 dark:bg-gray-800 dark:border-gray-600">...</span>
+                            </span>
+                        
+                        
+                                                                    
+                        
+                        
+                                                                                                                        <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=30" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 30">
+                                        30
+                                    </a>
+                                                                                                                                <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=31" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 31">
+                                        31
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="https://loppytoonn.com/the-loai?type=1&amp;sort=views&amp;page=3" rel="next" class="relative inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+</div>
+                    </div>
+    </section>
+</main>
+
+<script>
+document.querySelectorAll('.gchip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        const id = chip.dataset.id;
+        const input = document.getElementById('genresInput');
+        let ids = input.value ? input.value.split(',').filter(Boolean) : [];
+        if (ids.includes(id)) {
+            ids = ids.filter(x => x !== id);
+        } else {
+            ids.push(id);
+        }
+        input.value = ids.join(',');
+        document.getElementById('genreForm').submit();
+    });
+});
+document.querySelectorAll('.remove-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const input = document.getElementById('genresInput');
+        let ids = input.value ? input.value.split(',').filter(Boolean) : [];
+        ids = ids.filter(x => x !== id);
+        input.value = ids.join(',');
+        document.getElementById('genreForm').submit();
+    });
+});
+</script>
+
+    <footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">
+                                            <img src="https://loppytoonn.com/storage/site/SYTvTBoRvsvIDojCEFnviWAJlmpxpDGzprbuEbX0.png" alt="logo" style="max-height:60px;">
+                                    </div>
+                <div class="footer-email">
+                    <i class="fas fa-envelope"></i>
+                    <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1975766969606d76767737767f7f7a707875597e74787075377a7674">[email&#160;protected]</a></span>
+                </div>
+            </div>
+            
+        </div>
+        <div class="footer-bottom">
+             <div class="copyright desktop">
+                Copyright © 2025 LoppyToon. All rights reserved.
+            </div>
+            <div class="copyright mobile">
+                Copyright © 2025 LoppyToon
+            </div>
+            <div class="social-media">
+                <a href="https://www.facebook.com/loppytoon2"><img src="https://loppytoonn.com/anime/assets/images/FacebookLogo.png" alt="fb-icon"></a>
+                <a href=""><img src="https://loppytoonn.com/anime/assets/images/InstagramLogo.png" alt="ins-icon"></a>
+                <a href=""><img src="https://loppytoonn.com/anime/assets/images/tiktokLogo.png" alt="x-icon"></a>
+                <a href=""><img src="https://loppytoonn.com/anime/assets/images/telegramLogo.png" alt="dc-icon"></a>
+            </div>
+        </div>
+        <div>
+                                                                        <a class="link-footer-hidden" href="https://tylekeonhacai.you">kèo nhà cái</a>
+                                            <a class="link-footer-hidden" href="https://rophim9.online">rổ phim</a>
+                                            <a class="link-footer-hidden" href="http://mashrouleila.com">xem xôi lạc</a>
+                                            <a class="link-footer-hidden" href="http://thealbanyproject.com">link xem trực tiếp bóng đá</a>
+                                            <a class="link-footer-hidden" href="https://stlouiscinemas.com">xem da bong truc tiep</a>
+                                            <a class="link-footer-hidden" href="https://8kbet0.com/">8kbet</a>
+                                            <a class="link-footer-hidden" href="https://8kbet9a.com/">8kbet</a>
+                                            <a class="link-footer-hidden" href="https://zero-gpt.io/">kết quả bóng đá</a>
+                                            <a class="link-footer-hidden" href="https://taixiu38.com/">https://taixiu38.com/</a>
+                                            <a class="link-footer-hidden" href="https://bongdalu.us.com/">bongdalu</a>
+                                            <a class="link-footer-hidden" href="https://7m7cn.com">7M</a>
+                                            <a class="link-footer-hidden" href="https://sunwin79.health">sunwin</a>
+                                            <a class="link-footer-hidden" href="https://789club.jp.net">789club</a>
+                                            <a class="link-footer-hidden" href="https://ceinhmes74.za.com">https://ceinhmes74.za.com</a>
+                                            <a class="link-footer-hidden" href="https://keonhacai68.com.mx/">kèo nhà cái hôm nay</a>
+                                            <a class="link-footer-hidden" href="https://kqbdlu.top/">kqbd</a>
+                                            <a class="link-footer-hidden" href="https://go88.net/">https://go88.net/</a>
+                                            <a class="link-footer-hidden" href="https://www.tttoken.io/">https://www.tttoken.io/</a>
+                                            <a class="link-footer-hidden" href="https://nettruyen.co.com/">https://nettruyen.co.com/</a>
+                                            <a class="link-footer-hidden" href="https://taisunwin.me/">Sunwin</a>
+                                            <a class="link-footer-hidden" href="https://nadur8k.com/">8kbet</a>
+                                            <a class="link-footer-hidden" href="https://bongdalu.buzz/">bongdalu</a>
+                                            <a class="link-footer-hidden" href="https://bongdalu.soccer/">bongdalu</a>
+                                            <a class="link-footer-hidden" href="http://jgzl.cn.com/">zomclub</a>
+                                            <a class="link-footer-hidden" href="https://go88en.com/">Game Go88</a>
+                                            <a class="link-footer-hidden" href="https://7m-cn.io">kết quả bóng đá 7m</a>
+                                            <a class="link-footer-hidden" href="https://tylekeonhacai.co.com/">tỷ lệ kèo hôm nay</a>
+                                            <a class="link-footer-hidden" href="https://keonhacai18.asia/">kèo nhà cái 5</a>
+                                            <a class="link-footer-hidden" href="https://hay-88.org/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://hay88.press/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://hay88.pics/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://hay88app.com/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://hay88-com.com/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://viphay88.com/">Hay88</a>
+                                            <a class="link-footer-hidden" href="https://ae888.maison/">AE888</a>
+                                            <a class="link-footer-hidden" href="https://ae3658386.com/">AE888</a>
+                                            <a class="link-footer-hidden" href="https://www.hay88w.com/">HAY88</a>
+                                            <a class="link-footer-hidden" href="https://northernlightsccs.com">trưc tiep bong da</a>
+                                            <a class="link-footer-hidden" href="https://kqbd24h.site/">kqbd</a>
+                                            <a class="link-footer-hidden" href="https://w88s.store/">https://w88s.store/</a>
+                                            <a class="link-footer-hidden" href="https://tylebongda.de.com/">ty le bong da</a>
+                                            <a class="link-footer-hidden" href="https://789club.jp.net/">789club</a>
+                                            <a class="link-footer-hidden" href="https://ceinhmes74.za.com/">https://ceinhmes74.za.com/</a>
+                                            <a class="link-footer-hidden" href="https://top-hitclubs.net/">tải hitclub</a>
+                                            <a class="link-footer-hidden" href="https://nettruyen.co.com/">https://nettruyen.co.com/</a>
+                                            <a class="link-footer-hidden" href="https://qh88qg.com/">QH88</a>
+                                            <a class="link-footer-hidden" href="https://mm99fjp.cn.com/">MM99</a>
+                                            <a class="link-footer-hidden" href="https://hitclub.gay">hitclub</a>
+                                            <a class="link-footer-hidden" href="https://sunwinsg.com/">https://sunwinsg.com/</a>
+                                            <a class="link-footer-hidden" href="https://web.sunwin.live/">https://web.sunwin.live/</a>
+                                            <a class="link-footer-hidden" href="https://ketquabong123.net/">kqbd</a>
+                                            <a class="link-footer-hidden" href="https://kubet.llc/">kubet</a>
+                                            <a class="link-footer-hidden" href="https://febetcasino.com/">febet</a>
+                                            <a class="link-footer-hidden" href="https://phimmoic.cc">phimmoi</a>
+                                            <a class="link-footer-hidden" href="https://soikeonhacai.mobi/">kèo nhà cái 5</a>
+                                            <a class="link-footer-hidden" href="https://zbetvn.info/">zbet</a>
+                                            <a class="link-footer-hidden" href="https://five88.email/">five88</a>
+                                            <a class="link-footer-hidden" href="https://tylekeonhacai.in/">tỷ lệ kèo</a>
+                                            <a class="link-footer-hidden" href="https://ketquabongda.cv/">kết quả bóng đá</a>
+                                            <a class="link-footer-hidden" href="https://sunwinr.in.net/">sunwin</a>
+                                            <a class="link-footer-hidden" href="https://sunwin7.it.com/">sunwin</a>
+                                            <a class="link-footer-hidden" href="https://resurgence-game.io/">https://resurgence-game.io/</a>
+                                            <a class="link-footer-hidden" href="https://zhi.in.net/">go 88</a>
+                                            <a class="link-footer-hidden" href="https://motchillwe.org/">motchill</a>
+                                                        </div>
+    </div>
+</footer>
+
+        
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false">!function(){"use strict";for(var t=decodeURI("wd%60andp%5EjZd%5CZZQP_%5DQYUNURVWGLIECONDPP?MCIL:BI;%3C65?%3C/6:0%3Eq%3C,3-%25160-+-%7D%20%20%7Dyyut#t%20v$v!ryz!nQ%7BkrvhrmabcAkh%5Bbfkjaie%5EUbPZYUY%5D%5DIUIJ%5EIIQOOSMP%3CAS%3E%3E9D886=3;=05/-5*(/)'/+1)#%7C%20(yzzvzzv)yp%25x%7Brkj%7Cltfeffggvonih%5D%5C%5Bcba%5CZk%5BSRcW_dPSa%60MN%5DLWKMJITWOJAAKKK:=v?vCB%3E@@o8%22+;604,C2$+%25%222#1)%7C-!&$CBQTedSPj33H76o4EEEEEEEEEEEEEEEEEEEEEEEEEEKKKKKKKKKKKKKKKKKKKKKKKKKK__________3&%3Cv16#'m,%25).,T%3C~xPO9ls96I3ej5%2262=1/%5E+($%3CX)%22%5Cgdr%5Eb%7BN%20%7CC%5DbOS/_MUZTRWQVCGQQ=MN8H:7A@@#10@@0AnA10.:,3.862%227-%7Co!'~'!,#s%5CVVoasp%7B%7Dnnzfekrvesedlmh%5Cn_gickYaV%60bR%5DY%5B%5D.NX%5BNTVLGOT@@RFKIa0AEhf%5COYIgdVISw+,p5:*0Kb10+#%7B0%20--vux!ttuv%22%22%22~txptvifpVvpr%60ebdonik1%25$WYSdi%5DQTQ_%3ERUL%60TRH1GFRCQ@@%3CN:d23ut!%25vOZCA2Wa/)39*").replace(/((\x40){2})/g,"$2").split("").map(((t,n)=>{const r=t.charCodeAt(0)-32;return r>=0&&r<95?String.fromCharCode(32+(r+n)%95):t})).join(""),n=[0,9,16,23,29,35,41,47,53,59,65,71,75,79,80,81,91,104,107,110,112,115,123,126,131,134,141,143,149,155,161,174,178,180,181,187,188,190,192,194,197,200,204,208,213,219,226,234,241,250,251,251,257,265,267,268,273,275,279,280,281,343,357,358,359,362,368,384,396,397,407,419,421,426,429,431,437,441,446,468,469,472,478,486,492,502,513,537,542,549,556,562,574,582,589,606,611,612,613,619,620,625,630],r=0;r<n.length-1;r++)n[r]=t.substring(n[r],n[r+1]);var o=[n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8],n[9],n[10]];o.push(o[1]+n[11]);var e=window,s=e.Math,i=e.Error,c=e.RegExp,u=e.document,l=e.navigator,h=e.Uint8Array;r=[n[12],o[7],n[13]+o[8],n[14]+o[8],n[15],n[16],n[17],n[18],n[19],n[20],n[21]];const a=n[22]+o[10],f={2:a+n[23],15:a+n[23],9:a+o[4],16:a+o[4],10:a+o[3],17:a+o[3],19:a+n[24],20:a+n[24],21:a+n[24]},E=n[25]+o[10],d={2:o[2],15:o[2],9:o[4],16:o[4],10:o[3],17:o[3],5:n[26],7:n[26],19:n[24],20:n[24],21:n[24]},v={15:n[27],16:n[28],17:n[29],19:o[6],20:o[6],21:o[6]},K=n[30],C=K+n[31],w=K+o[7],p=n[32]+o[1]+n[33],g=n[34],B=g+(o[1]+n[35]),_=g+o[11],D=g+(o[11]+n[36]),I=[n[37],n[38],n[39],n[40],n[41],n[42],n[43],n[44],n[45],n[46]],S={0:n[47],1:n[48]};class y extends i{constructor(t,o=0,s){super(t+(s?n[49]+s:n[50])),this[r[0]]=S[o],e.Object.setPrototypeOf(this,y.prototype)}}function P(t,r,o){try{return n[51],t()}catch(t){if(r)return r(t)}}const Q=t=>{const[o]=t.split(n[53]);let[e,s,i]=((t,n)=>{let[r,o,...e]=t.split(n);return o=[o,...e].join(n),[r,o,!!e.length]})(t,n[54]);i&&P((()=>{throw new y(n[55])}),typeof handleException===n[52]?t=>{null===handleException||void 0===handleException||handleException(t)}:undefined);const u=new c(n[56]+o+n[57],n[58]),[l,...h]=e.replace(u,n[50]).split(n[59]);return{protocol:o,origin:e,[r[1]]:l,path:h.join(n[59]),search:s}},b=n[60],x=[[97,122],[65,90],[48,57]],A=n[61],N=(t,n)=>s.floor(s.random()*(n-t+1))+t;function O(t){let r=n[50];for(let n=0;n<t;n++)r+=b.charAt(s.floor(s.random()*b.length));return r}const R=()=>{const t=I[N(0,I.length-1)],r=N(0,1)?N(1,999999):(t=>{let r=n[50];for(let n=0;n<t;n++)r+=e.String.fromCharCode(N(97,122));return r})(N(2,6));return t+n[62]+r},V=(t,r)=>(null==t?void 0:t.length)?t.split(n[63]).map((t=>{const o=t.indexOf(n[62])+1,e=t.slice(0,o),s=t.slice(o);return e+r(s)})).join(n[63]):n[50],k=(t,r)=>{const{search:o,origin:i}=Q(t),c=o?o.split(n[63]):[],[u,l]=((t,n)=>{const r=[],o=[];return t.forEach((t=>{t.indexOf(n)>-1?o.push(t):r.push(t)})),[r,o]})(c,K);if(!u.length)return t;const h=((t,n)=>{const r=[],o=N(t,n);for(let t=0;t<o;t++)r.push(R());return r})(...c.length>4?[0,2]:[5,9]),a=n[64]+r;u.indexOf(a)<0&&u.push(a);const f=(t=>{const n=[...t];let r=n.length;for(;0!==r;){const t=s.floor(s.random()*r);r--,[n[r],n[t]]=[n[t],n[r]]}return n})([...u,...h]);let E=((t,r)=>{const o=(t=>{let n=t%71387;return()=>n=(23251*n+12345)%71387})((t=>t.split(n[50]).reduce(((t,n)=>31*t+n.charCodeAt(0)&33554431),19))(t)),s=(i=r,V(i,e.decodeURIComponent)).split(n[50]).map((t=>((t,n)=>{const r=t.charCodeAt(0);for(const t of x){const[o,s]=t;if(r>=o&&r<=s){const t=s-o+1,i=o+(r-o+n())%t;return e.String.fromCharCode(i)}}return t})(t,o))).join(n[50]);var i;return t+n[63]+(t=>V(t,e.encodeURIComponent))(s)})(O(N(2,6))+n[62]+O(N(2,6)),f.join(n[63]));return l.length>0&&(E+=n[63]+l.join(n[63])),i+n[54]+E},m=()=>{const t=new c(C+n[65]).exec(e.location.href),r=t?+t[1]:null;return null!=r?r:e.Date.now()},M=new c(n[67]);function T(t){const r=function(){const t=new c(w+n[66]).exec(e.location.href);return t&&t[1]?t[1]:null}();return r?t.replace(M,n[68]+r+n[59]):t}function U(){if(l){const t=/Mac/.test(l.userAgent)&&l[A]>2,n=/iPhone|iPad|iPod/.test(l.userAgent);return t||n}return!1}function z(){return l&&/android/i.test(l.userAgent)}const W=o[0];function Y(){return n[71]+o[9]in e||n[72]+o[9]in e||n[73]+o[9]+n[74]in e||P((()=>!!(e[W]||l[W]||u.documentElement.getAttribute(W))),(()=>!1))||n[75]in e||n[76]in e||n[77]in e||n[78]in e||n[32]+o[0]+n[79]+o[5]+n[80]in u||(U()||z())&&l&&/Mobi/i.test(l.userAgent)&&!function(){try{return u.createEvent(n[69]),n[70]in u.documentElement}catch(t){return!1}}()||function(){var t;const r=n[81],o=n[82],s=n[83],i=n[84],u=n[85];let h=!1;var a,f;return l&&e[r]&&(z()||U())&&(h=l[A]<2&&new c(n[86]).test(l[o]),U()&&(h=h&&(a=null!==(t=l[s])&&void 0!==t?t:n[50],f=n[87],!(a.indexOf(f)>-1))&&e[r][i]<32&&!!e[r][u])),h}()}const Z=n[89];function $(){if((t=>{const[o]=(t=>{let o;try{if(o=e[t],!o)return[!1,o];const s=n[32]+t+n[88];return o[r[2]](s,s),o[r[3]](s)!==s?[!1,o]:(o[r[4]](s),[!0])}catch(t){return[!1,o,t]}})(t);return o})(n[91]))try{const t=localStorage[r[3]](Z);return[t?e.JSON.parse(t):null,!1]}catch(t){return[null,!0]}return[null,!0]}function j(t,r,o){let e=(/https?:\/\//.test(t)?n[50]:n[92])+t;return r&&(e+=n[59]+r),o&&(e+=n[54]+o),e}const L=(()=>{var t;const[o,s]=$();if(!s){const s=null!==(t=function(t){if(!t)return null;const r={};return e.Object.keys(t).forEach((o=>{const s=t[o];(function(t){const r=null==t?void 0:t[0],o=null==t?void 0:t[1];return typeof r===n[90]&&e.isFinite(+o)&&o>e.Date.now()})(s)&&(r[o]=s)})),r}(o))&&void 0!==t?t:{};localStorage[r[2]](Z,e.JSON.stringify(s))}return{get:t=>{const[n]=$();return null==n?void 0:n[t]},set:(t,n,o)=>{const i=[n,e.Date.now()+1e3*o],[c]=$(),u=null!=c?c:{};u[t]=i,s||localStorage[r[2]](Z,e.JSON.stringify(u))}}})(),G=(H=L,(t,n)=>{const{[r[1]]:o,path:e,search:s}=Q(t),i=H.get(o);if(i)return[j(i[0],e,s),!1];if((null==n?void 0:n[r[5]])&&n[r[6]]){const{[r[1]]:t}=Q(n[r[5]]);if(t!==o)return H.set(o,n[r[5]],n[r[6]]),[j(n[r[5]],e,s),!0]}return[t,!1]});var H;const J=[1,3,6,5,8,9,10,11,12,13,14,18,22],F=n[93],X=n[94];class q{constructor(t,n,o){this.t=t,this.o=n,this.i=o,this.u=u.currentScript,this.l=t=>this.h.then((n=>n&&n[r[7]](this.v(t)))),this.K=t=>h.from(e.atob(t),(t=>t.charCodeAt(0))),this.C=t=>0!=+t,this.h=this.p(),this[r[8]]=this.B(),e[p]=this[r[8]],e[D]=k}in(t){!this.C(t)||e[E+d[t]]||e[f[t]]||this._(t)}_(t){this.l(t).then((r=>{e[_+d[t]]=this.o;const s=this.D(),c=v[t],l=G(T(r))[0];if(c){const r=n[95]+c,e=u.querySelector(o[5]+n[96]+r+n[97]);if(!e)throw new i(n[98]+t);const l=e.getAttribute(r).trim();e.removeAttribute(r),s.setAttribute(r,l)}s.src=l,u.head.appendChild(s)}))}B(){return e[B]={},e.Promise[r[9]](J.map((t=>this.l(t).then((n=>{e[B][t]=n?T(n):void 0}))))).then((()=>!0))}v(t){const r=l?l.userAgent:n[50],o=e.location.hostname||n[50],s=e.innerHeight,i=e.innerWidth,c=sessionStorage?1:0,h=u.cookie?u.cookie.length:0,a=this.I(),f=Y()?1:0;return[s,i,c,m(),0,t,o.slice(0,100),h,a,r.slice(0,15),f].join(n[99])}I(){const t=(new e.Date)[X]();return!t||t>720||t<-720?0:720+t}p(){const t=e.WebAssembly&&e.WebAssembly.instantiate;return t?t(this.K(this.t),{}).then((({[r[10]]:t})=>{const{memory:o,[r[7]]:s}=t.exports,i=new e.TextEncoder,c=new e.TextDecoder(n[100]);return{[r[7]]:t=>{const n=i.encode(t),r=new h(o.buffer,0,n.length);r.set(n);const e=r.byteOffset+n.length,u=s(r,n.length,e),l=new h(o.buffer,e,u);return c.decode(l)}}})):e.Promise.resolve(null)}D(){const t=u.createElement(o[5]);return e.Object.assign(t.dataset,{[F]:n[101]},this.u?this.u.dataset:{}),t.async=!0,t}}const tt=(t,n,r,o)=>{const s=new q(t,n,r);e[o]=t=>s.in(t)};tt("AGFzbQEAAAABHAVgAAF/YAN/f38Bf2ADf39/AX5gAX8AYAF/AX8DCQgAAQIBAAMEAAQFAXABAQEFBgEBgAKAAgYJAX8BQdCIwAILB2cHBm1lbW9yeQIAA3VybAADGV9faW5kaXJlY3RfZnVuY3Rpb25fdGFibGUBABBfX2Vycm5vX2xvY2F0aW9uAAcJc3RhY2tTYXZlAAQMc3RhY2tSZXN0b3JlAAUKc3RhY2tBbGxvYwAGCuMICCEBAX9BwAhBwAgoAgBBE2xBoRxqQYfC1y9wIgA2AgAgAAuTAQEFfxAAIAEgAGtBAWpwIABqIgQEQEEAIQBBAyEBA0AgAUEDIABBA3AiBhshARAAIgVBFHBBkAhqLQAAIQMCfyAHQQAgBhtFBEBBACAFIAFwDQEaIAVBBnBBgwhqLQAAIQMLQQELIQcgACACaiADQbQILQAAazoAACABQQFrIQEgAEEBaiIAIARJDQALCyACIARqC3ECA38CfgJAIAFBAEwNAANAIARBAWohAyACIAUgACAEai0AAEEsRmoiBUYEQCABIANMDQIDQCAAIANqMAAAIgdCLFENAyAGQgp+IAd8QjB9IQYgA0EBaiIDIAFHDQALDAILIAMhBCABIANKDQALCyAGC5QGAgN+B38gACABQQMQAiEDIAAgAUEFEAIhBUGwCCgCACIGQQZsIQggBkEBdCIKQQRqIQkgACABQQgQAiEEIAZBMmoiByAHbEHoB2whByAAIAFBChACQgFRBEAgAyAGQQJqIAZBCGtuIAdsrX0hAwsgCCAJbCEBIAZBBGshCQJAIANCgMDiwsczWgRAQYCAgBBBgICACCAEIAGtgqcgCiAGQfn///8HamxuIgBBCUZBGHQgAEEDRhsgAEERRhtBACADIAetgCAJrYAiBELjggVSQRZ0IARCs4MFURtyIQBBASEKDAELQYCAgAIhAEEAIQogA0KAkIjarzN9Qv/3wL8XVg0AIAQgAa2CpyIBIAggBkEHa2wiCG4iC0F9cUEBRyEAIAtBBUYEfyABIAhBA25uIABqBSAAC0EXdEGAgIACciEAC0HACCADQbgIKQMAIgQgAyAEVBsgB62AIgQgBkEOaiILIAkgA0KAgPHtxzBUIgkbrYCnQQAgACADQoCQzKf2MVQiDBtyNgIAEAAaEAAaIAJC6OjRg7fOzpcvNwAAQQdBCkEIIANCgNDFl4MyVBsgA0KAlqKd5TBUIgYbQQtBDCAGGyACQQhqEAEhASMAQRBrIgAkACABQS46AAAgAEHj3rUDNgIEIABBgggtAAA6AAIgAEGACC8AADsBACAAIAA2AgwgACAAQQRqNgIIIAFBAWohB0EAIQEgAEEIaiAKQQJ0aigCACIKLQAAIggEQANAIAEgB2ogCDoAACAKIAFBAWoiAWotAAAiCA0ACwsgAEEQaiQAIAEgB2ohABAAGkHACCAEIAutgCAFQhuGQgBCgICAIEKAgIAwQoCAgAhCgICAGCAFQghRG0KAgIASQoCAwA0gA0KAiJfarDJUGyAMGyADQoCYxq7PMVQbIAYbIAkbhIQ+AgAQABpBAkEEQQUgA0KAkOqA0zJUIgEbEABBA3AiBhshB0EFQQggARshCEEAIQEDQCAAQS86AAAgASAGRiEJIAcgCCAAQQFqEAEhACABQQFqIQEgCUUNAAsgACACawsEACMACwYAIAAkAAsQACMAIABrQXBxIgAkACAACwUAQcQICwtJAgBBgAgLLmluAJ6ipqyytgAAAAAAAACfoKGjpKWnqKmqq62ur7Cxs7S1t21ucG9ycXRzdnUAQbAICw4KAAAAPQAAAP+/U+KeAQ==","13","1.1.53-st","vrockrhg")}();</script>
+<script data-cfasync="false" data-clocid="2115366" async src="//endlesshandbaglinked.com/on.js" onerror="vrockrhg(15)" onload="vrockrhg(15)"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9126d00bc5c49f9a3cc733fdcdadc54","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

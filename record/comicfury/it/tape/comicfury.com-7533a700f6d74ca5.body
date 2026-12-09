@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		
+		<meta charset="utf-8">
+	  	<meta name="description" content="Comic Fury is a free, easy-to-use, advertisement free host for your webcomic(s). You can put up your own comics and get a website dedicated to them. " />
+		<meta name="keywords" content="webcomic hosting,webcomic host,webcomic hosts,free webcomic hosts,free webcomic host,free webcomic hosting,comic hosting,free comic hosting,webcomics" />
+        <meta name="robots" content="noai, noimageai">
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+        
+        
+		
+  		<title>270 | Il vero volto | Comic Fury - Comic Fury Webcomic Hosting</title>
+		<link rel="stylesheet" type="text/css" href="/css/cfcss.min.css?71" />
+  		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer.min.css?4" />
+  		
+            <link rel="stylesheet" type="text/css" href="/css/page/min/darkmode.min.css?43" />
+      		<link rel="stylesheet" type="text/css" href="/css/page/min/webcomic-viewer-dark.min.css?1" />
+        
+        <script language="javascript" type="text/javascript" src="/scripts/vendor/intersectionobserver-polyfill.min.js"></script>
+        <script language="javascript" type="text/javascript" src="/scripts/misc-polyfills.js"></script>
+        
+            <link rel="alternate" type="application/rss+xml" title="Il vero volto | Comic Fury" href="/read/verovolto/rss" />
+        
+        <script type="text/javascript" src="/scripts/vendor/es6-promise.min.js"></script>
+        <script type="text/javascript" src="/scripts/vendor/fetch.min.js"></script>
+        <script type="text/javascript" src="/scripts/min/comicfury.min.js?19"></script>
+        <script type="text/javascript" src="/scripts/comicfury-constants.js.php?2"></script>
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <style id="script-only-style">.script-only { display:none !important; }</style>
+        <script type="text/javascript">
+            comicfury.TOKEN = 280692487;
+            comicfury.darkMode = true;
+            comicfury.loggedIn = false;
+            (function() {
+                var style = document.getElementById('script-only-style');
+                style.parentNode.removeChild(style);
+            }).call();
+        </script>
+	</head>
+	<body>
+		
+		<div id="wrapper">
+            <header>
+			    <div id="header">
+    				<div id="bnanner-wrap"><a href="/index.php" id="bnanner"><img src="/images/cftransp2.png" alt="Comic Fury webcomic hosting" class="bnannerimg" /></a></div>
+				    <div id="searchbar">
+					    <form method="get" action="/search.php"><div>
+						    <div id="topsearchwrap">
+                                <input type="hidden" name="vr" value="1" />
+                                <input type="text" name="combinedquery" value="" id="topsearch" placeholder="Search for Webcomics" />
+						        <input type="submit" id="topsearchsubmit" value="" />
+                            </div>
+					    </div></form>
+				    </div>
+                    <nav>
+				        <ul id="menu1">
+                            
+					        <li class="main-button"><a href="/index.php">Main</a></li>
+					        <li>
+                                <a href="/notifications.php">
+					                
+                                    <b>My Updates</b>
+                                </a>
+                            </li>
+					        <li><a href="/forum/index.php"><b>Forum</b></a></li>
+					        <li><a href="/contact.php">Contact us</a></li>
+					        <li><a href="/search.php">Browse</a></li>
+				        </ul>
+                    </nav>
+			    </div>
+			    <div id="menubar">
+                    <nav>
+				        <ul id="menu2">
+					        
+					        <li><a href="/register.php"><b>Register</b></a></li>
+					        <li class="big-menu-only"><a href="/moreinfo.php">More info</a></li>
+					        <li><a href="/login.php">Log in</a></li>
+					        
+				        </ul>
+                    </nav>
+
+				    <nav id="loginbox" class="loginbox loginbox-guest">
+					    
+
+					    
+                            You are not logged in.
+                            <span class="login-register-right">
+                                <a href="/login.php">Log in</a>
+                                <a href="/register.php">Register</a>
+                            </span>
+                        
+				    </nav>
+				    <div class="clear"></div>
+
+			    </div>
+            </header>
+			<div id="content">
+				<div id="infinitescroll-pagecontent">
+
+
+
+
+
+
+<style id="sticky-sidebar-style">
+@media (min-width:1350px) {
+    @supports (position: sticky) {
+        .webcomic-sidebar {
+            position:sticky;
+            margin-left:calc(-230px - 10px); /*the 10px are from #infinitescroll-pagecontent's padding-left*/
+        }
+
+        .webcomic-sidebar {
+            height:100vh;
+        }
+
+        #scroll-content {
+             /*could also float the sidebar instead, but the clears in comments mess with it, and I don't want to float the scroll content*/
+            margin-top:-100vh;
+        }
+
+
+        header {
+            padding-left:0;
+        }
+    }
+}
+</style>
+
+<noscript>
+    <style>
+
+        .final-next-page-link-container {
+            display:block;
+        }
+
+        .webcomic-title-content-inner {
+            display:none;
+        }
+
+        .bottom-nav-wrap, .top-nav-buffer, .top-nav-wrap, .right-sidebar {
+            display:none;
+        }
+        .comic-meta {
+            display:none;
+        }
+
+        .preloaded-chunk div:first-of-type .comic-meta {
+            display:block;
+        }
+        .sidebar-webcomic-meta {
+            justify-content:center;
+        }
+
+        /*TODO media query to make this work on small screens too*/
+        @media (min-width:950px) {
+
+            body, html {
+                background-color:#cdd7e3;
+            }
+
+            .is--comic-content,
+            .is--comic-comments,
+            .final-next-page-link-container,
+            .webcomic-title-content-inner,
+            .webcomic-title-subtext
+            {
+                    background-color: #e8e8e8;
+            }
+
+            
+                body, html {
+                    background-color: #37404c;
+                }
+
+                .is--comic-content,
+                .is--comic-comments,
+                .final-next-page-link-container,
+                .webcomic-title-content-inner,
+                .webcomic-title-subtext
+                {
+                    background-color:#34333b;
+                }
+
+            
+
+            .comic-meta {
+                float:left;
+                display:inline-block;
+                width:220px;
+                padding-top:20px;
+                padding-right: 10px;
+                position:sticky;
+                top:0;
+                left:0;
+            }
+
+            .is--comic-comments .clear {
+                /*this is to fix a firefox bug, where the position sticky will inconsistently increase comment size while scrolling, etc (and then it randomly pops back)*/
+                display:none;
+                clear:none;
+
+            }
+
+            .is--comment-box {
+                min-height:65px; /*because i had to get rid of the clear because of a FF bug with position:sticky, stretching out comments and then randomly unstretching them again*/
+            }
+
+            .is--comment-avatar img,.is--comment-avatar {
+                max-height:50px;
+                max-width:50px;
+                width:auto !important;
+                height:auto !important;
+            }
+
+            .is--comic-comments {
+                max-width:none !important; /*since we want the background to be consistent*/
+
+            }
+
+
+            
+                .is--comic-page,
+                .final-next-page-link-container,
+                .webcomic-title-content-inner,
+                .webcomic-title-subtext
+                {
+                    margin-left:230px;
+                    margin-bottom:0;
+                    max-width:1100px;
+                }
+            
+
+            #scroll-content {
+                background-color: transparent;
+                
+                border-bottom:0;
+                min-height:100vh;
+            }
+
+            .comic-chunk {
+                border-bottom:0;
+            }
+
+            
+            .webcomic-title-content-inner {
+                display:block;
+            }
+
+            header {
+                position:relative;
+                z-index:11112; /*to have the shadow be above the sidebar*/
+            }
+
+            .is--comic-content, .is--comic-comments {
+                padding-left:15px;
+                padding-right:15px;
+            }
+
+            .is--title {
+                font-size:1.2rem;
+            }
+
+            .sidebar-webcomic-meta {
+                justify-content:left;
+            }
+            .preloaded-chunk {
+                margin-top:-25px; /*this is to undo the padding-top on the is--comic-content above for the first comic*/
+            }
+
+        }
+
+        #scroll-content {
+            max-width:1340px;
+        }
+
+        .is--anchor {
+            position:static;
+            top:auto;
+        }
+
+        header {
+            display:block;
+            padding-left:0;
+        }
+
+        #infinitescroll-pagecontent {
+            padding-left:10px;
+            padding-right:10px;
+        }
+
+        
+            #scroll-content {
+                margin-top:0;
+            }
+        
+
+        .is--comic-content {
+            padding-top:30px;
+        }
+
+
+    </style>
+</noscript>
+
+<div style="display:none;">
+    <img src="/images/icons/star-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-white.svg" width=0 height=0 />
+    <img src="/images/icons/heart-green.svg" width=0 height=0 />
+    <img src="/images/icons/savebookmark-green.svg" width=0 height=0 />
+    <img src="/images/icons/first-gray.svg" width=0 height=0 />
+    <img src="/images/icons/last-gray.svg" width=0 height=0 />
+
+    <div id="share-prototype">
+        <div class="share-link">
+            <a href="#" class="facebook-link">
+                <span class="share-logo"><img src="/images/share/facebook.png" height="45"></span>
+                Share on Facebook
+            </a>
+        </div>
+        <div class="share-link">
+            <a href="#" class="twitter-link">
+                <span class="share-logo"><img src="/images/share/twitter.svg" height="45"></span>
+                Share on Twitter
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<!-- SIDEBAR -->
+
+<div class="webcomic-sidebar script-only">
+    <div class="sidebar-top">
+        <div class="sidebar-webcomic-meta">
+            
+                <div class="sidebar-avatar-container"><img src="/comicavatars/395/44364_1750605512b70536c150d150f1148293729.webp" class="webcomic-avatar"></div>
+            
+            <div class="sidebar-webcomic-title">
+                <a href="/comicprofile.php?url=verovolto">
+                    Il vero volto
+                </a>
+            </div>
+            
+        </div>
+
+        
+            <div class="sidebar-labelled-icon centered-sidebar-icon sidebar-subscribe">
+                <a href="/comic.php?action=addsubscription&amp;url=verovolto" class="webcomic-subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                    <span class="webcomic-nav-subscribe-label" data-success-label="Subscribed!" data-active-label="Subscribe">
+                        
+                            Subscribe
+                        
+                        
+                    </span>
+                </a>
+                <a href="/read/verovolto/rss">
+                    <img src="/images/icons/rss-white.svg" title="RSS Feed" height=30>
+                </a>
+            </div>
+        
+
+        <div class="sidebar-comicnav">
+            <div class="sidebar-comicnav-arrows">
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/verovolto/comics/first" class="comic-nav-first-link" title="First Comic">
+                        <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+                    <div class="sidebar-comicnav-icon">
+                        <a href="#" class="comic-nav-prev-link" title="Previous Comic">
+                            <img src="/images/icons/prev-white.svg" class="nav-icon--prev" data-inactive-src="/images/icons/prev-gray.svg" data-active-src="/images/icons/prev-white.svg" height=30>
+                        </a>
+                    </div>
+                
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/verovolto/archive" class="comic-nav-archive-link" title="Archive">
+                        <img src="/images/icons/archive-white.svg" height=30>
+                    </a>
+                </div>
+
+                
+                    <div class="sidebar-comicnav-icon">
+                        <a href="#" class="comic-nav-next-link" title="Next Comic">
+                            <img src="/images/icons/next-gray.svg" class="nav-icon--next" data-inactive-src="/images/icons/next-gray.svg" data-active-src="/images/icons/next-white.svg" height=30>
+                        </a>
+                    </div>
+                
+
+
+                <div class="sidebar-comicnav-icon">
+                    <a href="/read/verovolto/comics/last" class="comic-nav-last-link" title="Last Comic">
+                        <img src="/images/icons/last-gray.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-arrow-note">or use arrow keys</div>
+        </div>
+
+        <div class="sidebar-comic-meta">
+            <div class="comic-nav-page-title" id="sidebar-page-title">270</div>
+            <div class="sidebar-chapter">in <a href="/read/verovolto/archive/chapter/70936" class="comic-chapter-elem">Epilogo</a></div>
+        </div>
+
+
+        
+            <div class="sidebar-labelled-icon centered-sidebar-icon">
+                <a href="#" class="comic-nav-saveplace-link">
+                    <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                    Save Place
+                </a>
+            </div>
+        
+
+    </div>
+    <div class="sidebar-bottom">
+
+        
+            <div class="sidebar-labelled-icon">
+                <a href="https://verovolto.the-comic.org/" class="website-view-link" target="_blank" rel="noopener noreferrer">
+                    <img src="/images/icons/web-white.svg" height=30>
+                    Website View
+                </a>
+            </div>
+        
+
+        <div class="sidebar-labelled-icon">
+            <a href="/read/verovolto/loadplace" class="comic-nav-loadplace-link">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+                Load Place
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- RIGHT SIDEBAR  -->
+
+    <div class="right-sidebar">
+
+        <div class="comic-nav-icon">
+            <a href="#" class="webcomic-nav-top" title="Go to Top">
+                <img src="/images/icons/top-white.svg" height=30>
+            </a>
+        </div>
+
+        <div class="comic-nav-icon">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+    </div>
+
+
+
+
+<!-- TOP NAV -->
+
+<div id="top-nav-sentinel"></div>
+<div class="top-nav-buffer script-only">Tap Screen to Show Menus</div>
+<div class="top-nav-wrap script-only">
+    <div class="webcomic-top-nav-bar" id="webcomic-top-nav-bar">
+        <div class="top-nav-cf-link">
+            <a href="/comicprofile.php?url=verovolto" title="Comic Fury">
+                <img src="/images/gator-60-white.png" height=30>
+            </a>
+        </div>
+        <div class="top-nav-icon">
+            <a href="/read/verovolto/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+        <div class="top-nav-title">
+            <div>Il vero volto</div>
+            <div class="comic-chapter-elem">Epilogo</div>
+        </div>
+        
+            <div class="top-nav-icon">
+                <a href="/comic.php?action=addsubscription&amp;url=verovolto" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+        <div class="top-nav-icon top-nav-icon-more">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- BOTTOM NAV -->
+
+
+<div class="bottom-nav-wrap">
+    <div class="comic-nav-bar script-only" id="comic-nav-bar">
+
+        <div id="bn-more" class="comic-nav-icon comic-nav-unified-only">
+            <a href="#" class="webcomic-nav-more" title="More">
+                <img src="/images/icons/more-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-archive" class="comic-nav-icon comic-nav-unified-only">
+            <a href="/read/verovolto/archive" id="webcomic-top-nav-archive" title="Archive">
+                <img src="/images/icons/archive-white.svg" height=30>
+            </a>
+        </div>
+
+        
+            <div id="bn-subscribe" class="comic-nav-icon comic-nav-unified-only" >
+                <a href="/comic.php?action=addsubscription&amp;url=verovolto" class="webcomic-subscribe" title="Subscribe">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                </a>
+            </div>
+        
+
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer1"></div>
+
+        <div id="bn-first" class="comic-nav-icon">
+            <a href="/read/verovolto/comics/first" class="comic-nav-first-link" title="First Comic">
+                <img src="/images/icons/first-white.svg" class="nav-icon--first" data-inactive-src="/images/icons/first-gray.svg" data-active-src="/images/icons/first-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-last" class="comic-nav-icon">
+            <a href="/read/verovolto/comics/last" class="comic-nav-last-link" title="Last Comic">
+                <img src="/images/icons/last-white.svg" class="nav-icon--last" data-inactive-src="/images/icons/last-gray.svg" data-active-src="/images/icons/last-white.svg" height=30>
+            </a>
+        </div>
+        <div id="bn-loadplace" class="comic-nav-icon">
+            <a href="/read/verovolto/loadplace" class="comic-nav-loadplace-link" title="Load Place">
+                <img src="/images/icons/loadbookmark-gray.svg" class="nav-icon--loadbookmark" data-inactive-src="/images/icons/loadbookmark-gray.svg" data-active-src="/images/icons/loadbookmark-white.svg" height=30>
+            </a>
+        </div>
+        <div class="comic-nav-page-title " id="bottom-nav-page-title">270</div>
+        <div class="comic-nav-page-unified-spacer" id="bn-spacer2"></div>
+        
+            <div id="bn-saveplace" class="comic-nav-icon">
+                <a href="#" class="comic-nav-saveplace-link" title="Save Place">
+                    <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                </a>
+            </div>
+            <div id="bn-previous" class="comic-nav-icon">
+                <a href="#" class="comic-nav-prev-link" title="Previous Comic">
+                    <img src="/images/icons/prev-white.svg" class="nav-icon--prev" data-inactive-src="/images/icons/prev-gray.svg" data-active-src="/images/icons/prev-white.svg" height=30>
+                </a>
+            </div>
+            <div id="bn-next" class="comic-nav-icon">
+                <a href="#" class="comic-nav-next-link" title="Next Comic">
+                    <img src="/images/icons/next-gray.svg" class="nav-icon--next" data-inactive-src="/images/icons/next-gray.svg" data-active-src="/images/icons/next-white.svg" height=30>
+                </a>
+            </div>
+        
+    </div>
+</div>
+
+
+<!-- MORE MENU -->
+
+<div class="more-menu" id="more-menu">
+
+    
+
+    
+        
+            <div class="more-link">
+                <a href="#" class="more-stay-on-right-click webcomic-nav-share">
+                    <div class="more-icon"><img src="/images/icons/share-white.svg" height=30 class="more-stay-on-right-click"></div>
+                    Share
+                </a>
+            </div>
+        
+
+        <div class="more-link more-small-medium-only">
+            <a href="/read/verovolto/rss" class="more-stay-on-right-click">
+                <div class="more-icon"><img src="/images/icons/rss-white.svg" title="RSS Feed" height=30 class="more-stay-on-right-click"></div>
+                RSS Feed
+            </a>
+        </div>
+    
+
+    
+        <div class="more-link">
+            <a href="#" class="more-stay-on-right-click webcomic-nav-toggle-infinite">
+                <div class="more-icon">
+                    <img
+                        src="/images/icons/infinite-off-white.svg"
+                        data-off-src="/images/icons/infinite-off-white.svg"
+                        data-on-src="/images/icons/infinite-on-white.svg"
+                        title="Toggle Infinite Mode" height=30 class="more-stay-on-right-click nav-icon--toggleinfinite">
+                </div>
+                <span class="webcomic-nav-toggleinfinite-label more-stay-on-right-click" data-off-label="Disable Infinite Mode" data-on-label="Enable Infinite Mode">
+                    Disable Infinite Mode
+                </span>
+            </a>
+        </div>
+    
+
+
+    
+        <div class="more-link more-small-medium-only">
+            <a href="https://verovolto.the-comic.org/" class="website-view-link more-stay-on-right-click" target="_blank" rel="noopener noreferrer">
+                <div class="more-icon"><img src="/images/icons/web-white.svg" height=30 class="more-stay-on-right-click"></div>
+                Website View
+            </a>
+        </div>
+    
+
+    <div class="more-link more-small-medium-only">
+        <a href="https://verovolto.the-comic.org/"  class="webcomic-nav-top more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/icons/top-white.svg" height=30 class="more-stay-on-right-click"></div>
+            Go to Top
+        </a>
+    </div>
+
+    <div class="more-link more-medium-only">
+        <a href="/comicprofile.php?url=verovolto" title="Comic Fury" class="more-stay-on-right-click">
+            <div class="more-icon"><img src="/images/gator-60-white.png" title="Comic Fury" height=30 class="more-stay-on-right-click"></div> Comic Fury
+        </a>
+    </div>
+</div>
+
+
+<script>
+    var thisWebcomic = {
+        'webcomicid' : 44364,
+        'title' : "Il vero volto",
+        'url' : "verovolto",
+        'fullUrl' : "https:\/\/verovolto.the-comic.org",
+        'subscribed' : false,
+        'bookmark' : false,
+    };
+</script>
+
+<script language="javascript" type="text/javascript" src="/scripts/min/comicfury-webcomic-viewer-basis.min.js?1"></script>
+
+
+
+
+
+<!-- CONTENT START -->
+
+<div id="scroll-content">
+
+    
+
+
+
+    <h2 class="webcomic-title-content-inner">Il vero volto</h2>
+    <div class="webcomic-title-subtext">Starting from Comic #270: 270</div>
+
+    <div class="comic-chunk preloaded-chunk" id="preloaded-chunk">
+        
+    <div>
+        <noscript>
+            <div class="comic-meta">
+
+                <div class="sidebar-webcomic-meta">
+                    
+                        <div class="sidebar-avatar-container"><img src="/comicavatars/395/44364_1750605512b70536c150d150f1148293729.webp" class="webcomic-avatar"></div>
+                    
+                    <div class="sidebar-webcomic-title"><a href="/comicprofile.php?url=verovolto">Il vero volto</a></div>
+                    
+                </div>
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon sidebar-subscribe">
+                    <a href="/comic.php?action=addsubscription&amp;url=verovolto"  class="webcomic-subscribe">
+                        <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                        
+                            Subscribe
+                        
+                        
+                    </a>
+                    <a href="/read/verovolto/rss">
+                        <img src="/images/icons/rss-white.svg" title="RSS Feed" height=30>
+                    </a>
+                </div>
+
+                <div class="sidebar-comicnav">
+                    <div class="sidebar-comicnav-arrows">
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/verovolto/comics/first" class="comic-nav-first-link">
+                                <img class="nav-icon--first"  src="/images/icons/first-white.svg" height=30>
+                            </a>
+                        </div>
+
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/verovolto/comics/1812574" class="comic-nav-prev-link">
+                                <img class="nav-icon--prev"  src="/images/icons/prev-white.svg" height=30>
+                            </a>
+                        </div>
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/verovolto/archive" class="comic-nav-archive-link">
+                                <img src="/images/icons/archive-white.svg" height=30>
+                            </a>
+                        </div>
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="" class="comic-nav-next-link">
+                                <img class="nav-icon--next" src="/images/icons/next-gray.svg"  height=30>
+                            </a>
+                        </div>
+
+
+                        <div class="sidebar-comicnav-icon">
+                            <a href="/read/verovolto/comics/last" class="comic-nav-last-link">
+                                <img class="nav-icon--last" src="/images/icons/last-gray.svg"  height=30>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="sidebar-comic-meta">
+                    <div class="comic-nav-page-title" id="sidebar-page-title">270</div>
+                    <div class="sidebar-chapter">in <a href="/read/verovolto/archive/chapter/70936">Epilogo</a></div>
+                </div>
+
+
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="/read/verovolto/saveplace/1819950" class="comic-nav-saveplace-link">
+                        <img src="/images/icons/savebookmark-white.svg" class="nav-icon--savebookmark" data-inactive-src="/images/icons/savebookmark-gray.svg" data-success-src="/images/icons/savebookmark-green.svg" data-active-src="/images/icons/savebookmark-white.svg" height=30>
+                        Save Place
+                    </a>
+                </div>
+
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="https://verovolto.the-comic.org/comics/pl/1819950/">
+                        <img src="/images/icons/web-white.svg" height=30>
+                        Website View
+                    </a>
+                </div>
+
+                <div class="sidebar-labelled-icon centered-sidebar-icon">
+                    <a href="/read/verovolto/loadplace" class="comic-nav-loadplace-link">
+                        <img class="nav-icon--loadbookmark" src="/images/icons/loadbookmark-gray.svg"  height=30>
+                        Load Place
+                    </a>
+                </div>
+
+                <div class="sidebar-noscript-seperator"></div>
+
+            </div>
+        </noscript>
+        <div class="is--anchor" id="pl-1819950"></div>
+        <div class="is--comic-page" id="comic-1819950" data-comicid="1819950" data-prev-comicid="1812574" data-next-comicid="-1" data-chapter-id="70936" data-chapter-name="Epilogo" data-website-view-url="https://verovolto.the-comic.org/comics/pl/1819950/">
+            <div class="is--comic-content">
+
+                <div class="is--title" style="max-width:800px; min-width:300px;">270</div>
+
+                
+
+                <div class="is--image-segments">
+                    
+                        <div class="is--image-segment" style="max-width:800px;" title=""><div style="position:relative; height:0; padding-top:calc(1131 / 800 * 100%);"><img src="https://img.comicfury.com/comics/283/44364a1684674662b70536f887969571.jpg" width="800" height="1131" style="position:absolute; top:0; left:0; max-width:100%; height:auto; width:auto;" loading="lazy" /></div></div>
+                    
+
+                    
+                </div>
+
+            </div>
+            <div class="is--comic-comments" style="max-width:800px; min-width:300px;" id="comic-comments-1819950">
+                
+                    <div class="is--author-notes">
+                        
+
+	                        <div class="is--comment-box" id="comment-3155481">
+
+
+                                
+                                    <div class="is--comment-avatar" style="width:125px;">
+                                        <img src="/avatars/447/70536_1780990972b70536f260044538.webp" alt="" width="125" height="125" style="float:left; max-width:100%; height:auto;" />
+                                        <div style="padding-top:calc(125 / 125 * 100%);"></div>
+                                    </div>
+                                
+
+                                <div class="is--comment-box-top">
+                                    <span class="is--comment-box-metadata">
+
+                                        <img src="/images/pen.gif" width="16" height="16" alt="" />
+
+                                        
+                                            <a href="/profile.php?username=marcorossi" class="is--comment-author">marcorossi</a>,
+                                        
+                                        
+
+                                        <span class="is--comment-time">21st May 2023</span>
+                                    </span>
+
+                                    
+                                </div>
+
+
+                                
+
+                                <div class="is--comment-content">
+                                    WHEEE! Finalmente la fine!<br />
+<br />
+è una soddisfazione ma anche un po&#039; malinconico, anche per questo ci ho messo molto a disegnare l&#039;ultima pagina e l&#039;ultima vignetta.<br />
+<br />
+Non ho fatto il conto ma ad occhio penso di averci messo sette anni a disegnare questa storia: è tanto tempo!<br />
+<br />
+Nell&#039;insieme ne sono molto soddisfatto, anche se naturalmente ci sono cose che col senno di poi farei in maniera diversa.<br />
+<br />
+E così, con una lacrimuccia sul viso, vi saluto e vi dico di rimanere su questi schermi, perché tra breve (qualche settimana) inizierò il mio prossimo fumetto.<br />
+Si chiamerà &quot;Killer Ape Theory&quot; e sarà una storia di fantascienza: Nel futuro della colonizzazione del sistema solare, per un esperimento sociale dei neonati vengono inviati in una base spaziale autosufficiente e cresciuti da robot in modo da non essere mai educati alla violenza. 100 anni dopo una nave dal mondo esterno arriva per portare un ricambio alla base e scopre che tipo di civiltà ne è venuta fuori.<br />
+<br />
+Stay tuned! O altrimenti potremmo beccarci a qualche fiera del fumetto: io e Roberto Fabris saremo alla fiera del fumetto di Grazzano Visconti, il 26 o il 27 agosto (non so ancora quale giorno dei due).<br />
+<br />
+Ciao a tutti,<br />
+Marco
+                                </div>
+
+
+                                <div class="is--comment-options">
+
+                                </div>
+
+                                <div class="clear"></div>
+
+
+                            </div>
+                        
+                    </div>
+                
+                
+                    <h3>Reader Comments</h3>
+                    <div class="is--user-comments">
+                        
+
+
+	                        <div class="is--comment-box " id="comment-3155495">
+
+
+                                
+                                    <div class="is--comment-avatar" style="width:125px;">
+                                        <img src="/avatars/96531_897588642.jpg" alt="" width="125" height="125" style="float:left; max-width:100%; height:auto;" />
+                                        <div style="padding-top:calc(125 / 125 * 100%);"></div>
+                                    </div>
+                                
+
+
+                                <div class="is--comment-box-top">
+                                    <span class="is--comment-box-metadata">
+
+                                        
+
+                                        
+                                            <a href="/profile.php?username=RobertoFabris" class="is--comment-author">RobertoFabris</a>,
+                                        
+                                        
+
+                                        <span class="is--comment-time">21st May 2023</span>
+                                    </span>
+                                    
+                                </div>
+
+
+                                
+
+                                <div class="is--comment-content is--comment-content-line-clamped">
+                                    Come ho già scritto nella versione inglese questa lunga storia mi è molto piaciuta e spero di vederla completa su carta prima o dopo. Attenzione nel quarto riquadro, c’è scritto biosogna anziché bisogna. 😁<br />
+Aspetto con ansia il nuovo fumetto
+                                </div>
+
+
+                                <div class="is--comment-options">
+
+                                </div>
+
+                                <div class="clear"></div>
+
+
+                            </div>
+
+                        
+
+
+	                        <div class="is--comment-box " id="comment-3156456">
+
+
+                                
+                                    <div class="is--comment-avatar" style="width:125px;">
+                                        <img src="/avatars/97895_166324638.jpg" alt="" width="125" height="125" style="float:left; max-width:100%; height:auto;" />
+                                        <div style="padding-top:calc(125 / 125 * 100%);"></div>
+                                    </div>
+                                
+
+
+                                <div class="is--comment-box-top">
+                                    <span class="is--comment-box-metadata">
+
+                                        
+
+                                        
+                                            <a href="/profile.php?username=Chtorrian" class="is--comment-author">Chtorrian</a>,
+                                        
+                                        
+
+                                        <span class="is--comment-time">22nd May 2023</span>
+                                    </span>
+                                    
+                                </div>
+
+
+                                
+
+                                <div class="is--comment-content is--comment-content-line-clamped">
+                                    Sette anni per questa storia...<br />
+Dai, non è male: in fondo, per arrivare alla conclusione ci hai messo un anno in meno de &quot;Il trono di spade&quot; (<i>senza citare il fatto che G.R.R. Martin non è nemmeno in vista dello striscione &quot;Ultimo Km&quot; per terminare la scrittura del ciclo...</i>).<br />
+<br />
+Mi rimane tuttavia una curiosità (<i>puramente accademica: so che non ci sarebbe né tempo né spazio per rispondere, a meno di impegnarsi per qualche decennio ancora</i>)...<br />
+Qui vediamo l&#039;epilogo della storia di Pumpu e Tefari che hanno ricostituito un piccolo accampamento (così pare) con altri sopravvissuti dove vivere in tranquillità, ma mi domando: che ne è stato in seguito dei Rahase e dei Ture? Dopo anni di guerre, saccheggi, schiavitù, inconciliabili divergenze religiose ed altre amenità del genere, davvero è bastato andarsene tutti da Tar-Thus dicendosi solo: &quot;Beh, è stato bello finché è durato: arrivederci e grazie!&quot;?<br />
+<br />
+<br />
+...Ah, segnalo anch&#039;io una svista: nella 3a vignetta c&#039;è un &quot;potevo potevo&quot;
+                                </div>
+
+
+                                <div class="is--comment-options">
+
+                                </div>
+
+                                <div class="clear"></div>
+
+
+                            </div>
+
+                        
+                        <a href="/read/verovolto/comments/1819950">View All Comments (15)</a>
+                    </div>
+                
+                
+                    <form class="is--inline-comment-form script-only" onsubmit="comicfury.onsiteViewer.commentSubmitHandler(event);" data-comicid="1819950">
+                        <div class="is--comment-form-left">
+                            <textarea name="comment" class="is--comment-textarea-f"></textarea>
+                            <textarea name="message" class="is--comment-textarea-f"></textarea>
+                            <textarea name="avct" placeholder="Leave a Comment!" class="is--comment-textarea"></textarea>
+
+                            
+                        </div>
+
+                        <input type="submit" class="is--comment-button" value="Post Comment!" />
+                    </form>
+                
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+
+
+    </div>
+
+    
+        <div class="is--feed-end">
+    <div class="is--feed-end-notice">
+        You've reached the end of what's uploaded so far!
+        
+            Why not subscribe to be alerted of future updates?
+        
+    </div>
+
+    <div class="is--feed-end-links">
+        
+            <div class="is--feed-end-icon">
+                <a href="/comic.php?action=addsubscription&amp;url=verovolto" class="webcomic-subscribe" onclick="comicfury.onsiteViewer.subscribeHandler(event);">
+                    <img src="/images/icons/heart-white.svg" class="nav-icon--subscribe" data-active-src="/images/icons/heart-white.svg" data-success-src="/images/icons/heart-green.svg" height=30>
+                    <span class="webcomic-nav-subscribe-label" data-success-label="Subscribed!" data-active-label="Subscribe">
+                        
+                            Subscribe
+                        
+                        
+                    </span>
+                </a>
+            </div>
+        
+
+        <div class="is--feed-end-icon">
+            <a href="/read/verovolto/comics/first" class="comic-nav-first-link">
+                <img src="/images/icons/first-white.svg" height=30>
+                Start reading from the beginning
+            </a>
+        </div>
+
+        
+            
+                <div class="is--feed-end-icon">
+                    <a href="/read/verovolto/chapter/70936">
+                        <img src="/images/icons/prev-chapter-white.svg" height=30>
+                        Go to Start of Chapter
+                    </a>
+                </div>
+            
+        
+
+        <div class="is--feed-end-icon">
+            <a href="/index.php">
+                <img src="/images/gator-60-white.png" height=30>
+                Back to Comic Fury
+            </a>
+        </div>
+    </div>
+</div>
+
+
+    
+
+
+    <div id="scroll-tombstone-top"></div>
+    <div id="between-tombstones"></div>
+    <div id="scroll-tombstone-bottom"></div>
+</div>
+
+<div class="sentinel sentinel-bottom" id="sentinel-bottom"></div>
+
+
+
+<script>
+    var tplData = {
+        'lastComicId' : 1819950,
+        'hasMoreComics' : false,
+        'pageTitle' : "Il vero volto | Comic Fury",
+        'infiniteModeDisabled' : false,
+        'webRoot' : "\/",
+    };
+</script>
+
+
+<script language="javascript" type="text/javascript" src="/scripts/min/comicfury-webcomic-viewer.min.js?2"></script>
+
+                    <div class="bottom-nav-buffer script-only"></div>
+
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,118 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 5218550345649535189
+ },
+ "result": [
+  {
+   "type": "Group",
+   "name": "الأصل",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "عربية",
+     "default": "INCLUDE"
+    },
+    {
+     "type": "TriState",
+     "name": "إنجليزي",
+     "default": "INCLUDE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "ونشوت؟",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "نعم",
+     "default": "EXCLUDE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "حالة القصة",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "مستمرة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "منتهية",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "حالة الترجمة",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "منتهية",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "مستمرة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "متوقفة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "غير مترجمة",
+     "default": "EXCLUDE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "عدد الفصول",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "على الأقل",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "على الأكثر",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "تاريخ النشر",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "(yyyy/MM/dd) تاريخ النشر)",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "(yyyy/MM/dd) تاريخ الإنتهاء)",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "اضغط على 'إعادة تعيين' لتحميل الفلاتر"
+  }
+ ],
+ "recordedAt": 1796587701959
+}

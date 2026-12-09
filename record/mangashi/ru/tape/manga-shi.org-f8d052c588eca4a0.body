@@ -1,0 +1,3140 @@
+
+<!DOCTYPE html>
+<html lang="ru" class="light-v2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Синяя тюрьма: Блю лок / Blue lock: главы, страница 25 — Mangashi</title>
+    <link rel="icon" type="image/png" href="/static/manga/brand/favicon.fd848e198867.png">
+    
+    <link id="canonical-url" rel="canonical" href="https://manga-shi.org/manga/bluelock/chapters/?page=25">
+    
+    
+    
+    <meta id="meta-robots" name="robots" content="index,follow">
+
+    
+    
+    
+    <meta id="og-url" property="og:url" content="https://manga-shi.org/manga/bluelock/chapters/">
+    
+    
+    <meta id="og-type" property="og:type" content="website">
+    
+    
+    <meta property="og:site_name" content="Mangashi">
+    <meta property="og:locale" content="ru_RU">
+    
+    
+    
+    
+    
+    <meta id="twitter-card" name="twitter:card" content="summary">
+    
+    
+    
+    
+    
+    
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" id="theme-color-meta" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mangashi">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/manga/brand/apple-touch-icon-180.9b36b7bbea12.png">
+    <script id="theme-bootstrap">
+        (() => {
+            const storageKey = 'mangashi.theme';
+            const root = document.documentElement;
+            // Аккаунт SHI: тема из аккаунта (data-user-theme) общая для трёх сайтов.
+            const userTheme = root.dataset.userTheme;
+            const fromAccount = userTheme === 'light' || userTheme === 'dark';
+            if (fromAccount) localStorage.setItem(storageKey, userTheme);
+            const saved = fromAccount ? userTheme : localStorage.getItem(storageKey);
+            const prefersLight = window.matchMedia
+                && window.matchMedia('(prefers-color-scheme: light)').matches;
+            const theme = saved || (prefersLight ? 'light' : 'dark');
+            root.dataset.theme = theme;
+            if (theme === 'light') {
+                root.classList.add('theme-light');
+            }
+            const meta = document.querySelector('#theme-color-meta');
+            if (meta) meta.content = theme === 'light' ? '#f3f4f6' : '#000000';
+        })();
+    </script>
+    <script id="announce-bootstrap">
+        // Не больше одного анонса за визит: cookie, онбординг, баннеры Telegram
+        // и установки приложения, панель push, анонсы на главной. Визит кончается
+        // после 30 минут без переходов. Кто первым заявился, тот и показывается,
+        // force (cookie, онбординг, действие самого читателя) показывается всегда.
+        (() => {
+            const KEY = 'ms.announce.v1';
+            const GAP = 30 * 60 * 1000;
+            const read = () => {
+                try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+            };
+            const write = (value) => {
+                try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (e) { /* приватный режим */ }
+            };
+            const current = () => {
+                const now = Date.now();
+                const state = read();
+                if (!state || now - (state.t || 0) > GAP) return { n: '', t: now };
+                state.t = now;
+                return state;
+            };
+            write(current());
+            document.addEventListener('htmx:afterSettle', () => write(current()));
+            window.msAnnounce = {
+                claim(name, force) {
+                    const state = current();
+                    if (state.n && state.n !== name && !force) {
+                        write(state);
+                        return false;
+                    }
+                    write({ n: name, t: state.t });
+                    return true;
+                },
+            };
+        })();
+    </script>
+    <!-- Preconnect — saves DNS+TLS handshake (~200-400ms per origin) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firsts3.ru" crossorigin>
+    <!-- Compiled Tailwind CSS — critical, loaded first -->
+    <link rel="stylesheet" href="/static/css/tailwind.min.5612f9a5bd58.css">
+    <!-- Phosphor Icons: regular, fill, bold (self-hosted) -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/css/vendor/phosphor/regular/Phosphor.f6a11bf889f3.woff2">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/regular/style.272fd93dc5df.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/fill/style.32d8199a3b8f.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/bold/style.6e2c08597f2b.css" media="print" onload="this.media='all'">
+    <!-- HTMX (self-hosted) -->
+    <script id="htmx-lib" src="/static/js/vendor/htmx-1.9.10.min.7e9c374d75c2.js" defer></script>
+    
+    <!-- Subclasses override to load page-specific scripts like Chart.js -->
+    
+    
+    
+    <!-- Флаг авторизации для клиента: перенос гостевого прогресса чтения при входе -->
+    <script>window.__mangashiAuth = false;</script>
+    <script>
+    /* Наши окна поверх плавающей рекламы (владелец, 24.11.2026, как на ranobe): пока открыто окно
+       из WINDOWS (после нажатия, клавиши или htmx-подмены), закреплённая реклама с z-index выше
+       10000 скрыта, потом возвращается. Постоянные полосы (cookie, тосты, «Читать») не окна. */
+    window.msOverAds = window.msOverAds || (function () {
+        var WINDOWS = '.pm-modal-overlay, #adult-warning-modal, [aria-modal="true"], .reader-chapters-panel, .crm-bar, #profile-unsaved-modal, [data-over-ads], [data-no-ads]';
+        /* свои элементы выше рекламы: их не прятать */
+        var OURS = '.asf, .sp-backdrop, .sp-sheet, .rr-marker, .rr-toasts, .rr-chat-btn, .rr-bubbles, .rr-backdrop, .rr-sheet, .folders-sheet, .folders-sheet-backdrop, .folders-toast, .library-select-bar';
+        var hidden = [], timer = null;
+        function shown(el) {
+            /* страница без рекламы (вход, регистрация): баннер с прошлой страницы прячем, пока она открыта */
+            if (el.hasAttribute('data-no-ads')) { return true; }
+            var s = getComputedStyle(el), r = el.getBoundingClientRect();
+            /* закрытая шторка может стоять за краем экрана (translate): она не открыта */
+            return s.position === 'fixed' && s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0
+                && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+        }
+        function off() {
+            clearInterval(timer); timer = null;
+            hidden.forEach(function (h) { h[0].style.removeProperty('display'); if (h[1]) { h[0].style.setProperty('display', h[1], h[2]); } });
+            hidden = [];
+        }
+        function scan() {
+            var found = [].filter.call(document.querySelectorAll(WINDOWS), shown);
+            if (!found.length) { off(); return; }
+            if (!timer) { timer = setInterval(scan, 1000); }
+            document.querySelectorAll('body > *, [class*="adfinity"], [id*="adfinity"], [id^="wrap_"]').forEach(function (el) {
+                if (found.some(function (o) { return o.contains(el) || el.contains(o); }) || hidden.some(function (h) { return h[0] === el; })) { return; }
+                if (el.matches(OURS)) { return; }
+                var s = getComputedStyle(el);
+                if (s.position === 'fixed' && (parseInt(s.zIndex, 10) || 0) > 10000) {
+                    hidden.push([el, el.style.getPropertyValue('display'), el.style.getPropertyPriority('display')]);
+                    el.style.setProperty('display', 'none', 'important');
+                }
+            });
+        }
+        function soon() { setTimeout(scan, 0); setTimeout(scan, 400); }
+        document.addEventListener('click', soon, true);
+        document.addEventListener('keyup', soon, true);
+        document.addEventListener('htmx:afterSettle', soon);
+        document.addEventListener('DOMContentLoaded', soon);
+        return scan;
+    })();
+    </script>
+    <!-- App JS — must load before Alpine so x-data functions are registered -->
+    <!-- Минифицированная сборка: npm run build:js (исходник — js/mangashi.js) -->
+    <script src="/static/js/mangashi.min.0b509e43493e.js" defer></script>
+    
+    
+<script src="/static/js/team-forms.3a3a0f2d5779.js?v=20260723-alt-required" defer></script>
+
+    
+    <script src="/static/manga/pwa/sw-register.942e9dad3582.js?v=20260429-01" defer></script>
+    
+    
+    <!-- Alpine Plugins (self-hosted) -->
+    <script id="alpine-collapse" src="/static/js/vendor/alpinejs-collapse-3.13.3.min.b8e0a2dbc4a0.js" defer></script>
+    <script id="alpine-focus" src="/static/js/vendor/alpinejs-focus-3.13.3.min.460729b96800.js" defer></script>
+    <!-- Premium: выбранный тариф — общий стор для окошка, модалки оплаты и лендинга -->
+    <script>
+    document.addEventListener('alpine:init', function () {
+        // ?plan= в адресе — это возврат из окошка через вход: тариф выбрали ДО логина,
+        // и сбрасывать его на дефолт значит заставлять выбирать заново.
+        var pmPlans = [{"key": "1m", "price": 149, "days": 30}, {"key": "3m", "price": 399, "days": 90}, {"key": "12m", "price": 1190, "days": 365}];
+        var pmInitialKey = '3m';
+        try {
+            var pmRequested = new URLSearchParams(window.location.search).get('plan');
+            if (pmRequested && pmPlans.some(function (x) { return x.key === pmRequested; })) {
+                pmInitialKey = pmRequested;
+            }
+        } catch (e) { /* нет URLSearchParams — остаёмся на дефолте */ }
+        Alpine.store('premiumPlan', {
+            list: pmPlans,
+            key: pmInitialKey,
+            get price() {
+                var self = this;
+                var p = self.list.find(function (x) { return x.key === self.key; });
+                return p ? p.price : (self.list[0] ? self.list[0].price : 0);
+            },
+            get days() {
+                var self = this;
+                var p = self.list.find(function (x) { return x.key === self.key; });
+                return p ? p.days : (self.list[0] ? self.list[0].days : 0);
+            },
+        });
+    });
+    </script>
+    <!-- Alpine Core (self-hosted) -->
+    <script id="alpine-lib" src="/static/js/vendor/alpinejs-3.13.3.min.b2ef788f8b46.js" defer></script>
+    <!-- Telegram channel URL for JS banner (value from settings.TELEGRAM_CHANNEL_URL) -->
+    <meta name="tg-channel-url" content="https://telegram.me/manga_shi">
+    
+    <!-- Google Fonts — async loading removes ~780ms render blocking -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
+    <link id="inter-fonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"></noscript>
+    
+    <style id="base-styles">
+        :root {
+            color-scheme: dark;
+            --page-bg: #000;
+            --page-text: #fff;
+            --surface-bg: #0a0a0a;
+            --surface-raised: #111;
+            --border-color: #1f1f1f;
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(0, 0, 0, 0.8);
+            --header-border: rgba(255, 255, 255, 0.05);
+            --overlay-from: rgba(0, 0, 0, 1);
+            --overlay-to: rgba(0, 0, 0, 0);
+            --read-bg: rgba(9, 9, 9, 0.6);
+            --read-border: #27272a;
+            --read-text: #71717a;
+            --skeleton-from: rgba(39, 39, 42, 0.8);
+            --skeleton-to: rgba(9, 9, 11, 0.9);
+            --hero-fade: rgba(0, 0, 0, 1);
+            --hero-fade-mid: rgba(0, 0, 0, 0.65);
+        }
+        html.theme-light {
+            color-scheme: light;
+            --page-bg: #f3f4f6;
+            --page-text: #0f172a;
+            --surface-bg: #ffffff;
+            --surface-raised: #f8fafc;
+            --border-color: #e2e8f0;
+            --border-soft: rgba(15, 23, 42, 0.08);
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --header-border: rgba(15, 23, 42, 0.1);
+            --overlay-from: rgba(248, 250, 252, 0.95);
+            --overlay-to: rgba(248, 250, 252, 0);
+            --read-bg: #f1f5f9;
+            --read-border: #cbd5e1;
+            --read-text: #94a3b8;
+            --skeleton-from: rgba(226, 232, 240, 0.9);
+            --skeleton-to: rgba(241, 245, 249, 0.95);
+            --hero-fade: rgba(243, 244, 246, 1);
+            --hero-fade-mid: rgba(243, 244, 246, 0.7);
+        }
+        html,
+        body {
+            background-color: var(--page-bg);
+            color: var(--page-text);
+            overflow-x: clip;
+        }
+        .catalog-filters-scroll {
+            scrollbar-width: none;
+        }
+        .catalog-filters-scroll::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+        @media (min-width: 1024px) {
+            html.theme-light .catalog-filters-scroll {
+                background-color: var(--surface-bg);
+                border: 1px solid var(--border-color);
+                padding: 1.25rem;
+            }
+            html.theme-light .genre-flyout {
+                background-color: var(--surface-bg);
+                border-color: var(--border-color);
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+            }
+        }
+        header {
+            background-color: var(--header-bg) !important;
+            border-color: var(--header-border) !important;
+            /* Гарантируем видимость по умолчанию */
+            display: flex !important;
+        }
+        html.reader-mode header,
+        html.reader-mode footer {
+            display: none !important;
+        }
+        /* Переход по якорю (#chapters, #comments, ссылка на карточку Replies) не должен
+           прятать начало блока под фиксированной шапкой 4rem. */
+        #chapters, #comments, [data-repliki-card] { scroll-margin-top: 4.5rem; }
+        /* ---------- Нижняя мобильная навигация ---------- */
+        .bottom-nav {
+            background-color: var(--header-bg);
+            border-color: var(--border-color);
+            transition: transform .25s ease;
+        }
+        /* 100% утапливает панель (вкл. safe-area), +44px перекрывает
+           выступ кнопки «Читать» (margin-top:-22px) и её тень. */
+        .bottom-nav.bottom-nav-hidden { transform: translateY(calc(100% + 44px)); }
+        /* Не display:none: скрипт Adfinity (floorAd) следит за координатами
+           панели и на скрытом элементе получает нули, из-за чего уводит
+           рекламу за верх экрана. Уезжаем за нижний край, сохраняя геометрию
+           для их расчёта; visibility+pointer-events дают то же, что давал
+           display:none (не кликается, не читается скринридером). */
+        html.reader-mode .bottom-nav {
+            transform: translateY(calc(100% + 44px)) !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        /* App-режим (docs/app-api.md §5): у приложения своя панель. Нав
+           остаётся в DOM с классом bottom-nav-hidden ради floorAd Adfinity,
+           но скрипт скролла этот класс снимает, поэтому держим её за краем
+           по атрибуту body, как в reader-mode. */
+        body[data-app-mode] .bottom-nav {
+            transform: translateY(calc(100% + 44px)) !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        @media (max-width: 1023.98px) {
+            body.has-bottom-nav { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+            html.reader-mode body.has-bottom-nav { padding-bottom: 0; }
+            body[data-app-mode].has-bottom-nav { padding-bottom: 0; }
+        }
+        /* App-режим: шапки нет, а страницы держат под неё отступ (mt-16 / pt-24
+           у корня #page-content). Панель у приложения своя, отступ убираем. */
+        body[data-app-mode] #page-content > [class~="mt-16"] { margin-top: 0 !important; }
+        body[data-app-mode] #page-content > [class~="pt-24"],
+        body[data-app-mode] #page-content > * > [class~="pt-24"] { padding-top: 1.5rem !important; }
+        @media (max-width: 1023.98px) {
+            /* Нижние JS-баннеры (инлайновый bottom) поднимаем над панелью,
+               иначе они перекрывают табы и блокируют клики. */
+            /* z-index 54: над контентом, но под шторкой «Что дальше?» (55/56). */
+            /* ВАЖНО: cookie- и telegram-баннер скрипт цепляет к <html>, а не к
+               <body> (иначе htmx при historyRestore заменяет body.innerHTML и
+               баннер теряет состояние и обработчики — см. mangashi.js).
+               То есть они БРАТЬЯ body, и потомковый селектор
+               `body.has-bottom-nav #id` для них не срабатывал никогда:
+               cookie-баннер полгода перекрывал нижнюю навигацию, и гость не мог
+               нажать ни один таб, пока не примет cookie. Селектор соседа `~`
+               адресует их корректно. Push-полоски лежат в body, у них прежний
+               потомковый селектор работает. */
+            body.has-bottom-nav ~ #cookie-consent-banner,
+            body.has-bottom-nav #cookie-consent-banner {
+                bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+                z-index: 54 !important;
+            }
+            body.has-bottom-nav ~ #tg-subscribe-banner,
+            body.has-bottom-nav #tg-subscribe-banner {
+                bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+                z-index: 54 !important;
+            }
+            body.has-bottom-nav #ms-push-prompt,
+            body.has-bottom-nav #ms-push-blocked {
+                bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+                z-index: 54 !important;
+            }
+        }
+        .bottom-nav-tab {
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding-top: 4px;
+            background: none;
+            border: 0;
+            font-family: inherit;
+            color: #71717a;
+            transition: color .15s ease;
+        }
+        .bottom-nav-tab.is-active { color: #fff; }
+        html.theme-light .bottom-nav-tab.is-active { color: #18181b; }
+        .bottom-nav-label {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+        .bottom-nav-cta-box {
+            width: 44px;
+            height: 44px;
+            margin-top: -22px;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: #000;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
+        }
+        html.theme-light .bottom-nav-cta-box {
+            background: #18181b;
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, .25);
+        }
+        /* Плавающая панель без подписей (вариант A из макетов 20.09.2026),
+           поверх базовых правил панели с подписями. */
+        .bottom-nav.bottom-nav-float {
+            left: 12px;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            border-width: 1px;
+            background-color: rgba(24, 24, 27, .92);
+            border-color: #27272a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+        }
+        html.theme-light .bottom-nav.bottom-nav-float {
+            background-color: rgba(255, 255, 255, .92);
+            border-color: #e4e4e7;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, .18);
+        }
+        /* Инлайновый padding-bottom под safe-area не нужен: панель поднята над ним. */
+        .bottom-nav-float > div {
+            height: 58px;
+            padding: 0 !important;
+            align-items: center;
+        }
+        .bottom-nav-float .bottom-nav-label { display: none; }
+        .bottom-nav-float .bottom-nav-tab {
+            height: 58px;
+            padding: 0;
+            gap: 0;
+            justify-content: center;
+        }
+        .bottom-nav-float .bottom-nav-tab i { font-size: 26px; }
+        /* Активная вкладка залитой иконкой: коды глифов у весов Phosphor
+           совпадают, достаточно сменить шрифт. */
+        .bottom-nav-float .bottom-nav-tab.is-active i.ph { font-family: "Phosphor-Fill" !important; }
+        .bottom-nav-float .bottom-nav-tab img { width: 26px; height: 26px; }
+        .bottom-nav-float .bottom-nav-cta-box {
+            width: 40px;
+            height: 40px;
+            margin-top: 0;
+            box-shadow: none;
+        }
+        .bottom-nav-float .bottom-nav-cta-box i { font-size: 24px; }
+        /* Панель поднята на 12px + safe-area и с тенью: уезжать надо дальше, чем обычной. */
+        .bottom-nav-float.bottom-nav-hidden,
+        html.reader-mode .bottom-nav-float,
+        body[data-app-mode] .bottom-nav-float {
+            transform: translateY(calc(100% + 60px + env(safe-area-inset-bottom))) !important;
+        }
+        @media (max-width: 1023.98px) {
+            /* Верх панели: 12px + 58px над safe-area, плюс воздух. */
+            body.has-bottom-nav-float { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+            body.has-bottom-nav-float ~ #cookie-consent-banner,
+            body.has-bottom-nav-float #cookie-consent-banner,
+            body.has-bottom-nav-float #ms-push-prompt,
+            body.has-bottom-nav-float #ms-push-blocked {
+                bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+            }
+            body.has-bottom-nav-float ~ #tg-subscribe-banner,
+            body.has-bottom-nav-float #tg-subscribe-banner {
+                bottom: calc(94px + env(safe-area-inset-bottom)) !important;
+            }
+        }
+        /* Крутка: число круток на кубике в шапке и значок «Джекпот» у ника. */
+        /* Число круток на кубике: там же и того же размера, что число на колокольчике. */
+        .spin-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 14px; padding: 0 4px; background: #fbbf24; color: #000; font-size: 10px; font-weight: 900; line-height: 14px; text-align: center; }
+        .spin-count.is-empty { display: none; }
+        /* Хэллоуин (services/halloween.py): тыква вместо кубика. Иконкой через маску,
+           цвет берёт currentColor; в Phosphor тыквы нет. */
+        .msi-pumpkin::before { content: ''; display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 2.6h2.4l-.5 4.4h-1.4z'/%3E%3Cpath fill-rule='evenodd' d='M12 6.6C6.6 6.6 2.5 9.6 2.5 14.2s4.1 7.4 9.5 7.4 9.5-2.9 9.5-7.4S17.4 6.6 12 6.6zM7.4 13.2l1.9-2.9 1.9 2.9zm5.4 0l1.9-2.9 1.9 2.9zM7 15.4c1.6 3.3 8.4 3.3 10 0-1.9 1-8.1 1-10 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 2.6h2.4l-.5 4.4h-1.4z'/%3E%3Cpath fill-rule='evenodd' d='M12 6.6C6.6 6.6 2.5 9.6 2.5 14.2s4.1 7.4 9.5 7.4 9.5-2.9 9.5-7.4S17.4 6.6 12 6.6zM7.4 13.2l1.9-2.9 1.9 2.9zm5.4 0l1.9-2.9 1.9 2.9zM7 15.4c1.6 3.3 8.4 3.3 10 0-1.9 1-8.1 1-10 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+        .event-badge-halloween { border-color: rgba(251, 146, 60, .7); background: rgba(251, 146, 60, .12); color: #fb923c; }
+        html.theme-light .event-badge-halloween { border-color: rgba(194, 65, 12, .5); background: rgba(251, 146, 60, .15); color: #c2410c; }
+        /* Логотип на Хэллоуин (partials/halloween_logo.html): тыква моргает раз в 4 с. */
+        .hw-logo-eyes, .hw-logo-mouth { fill: #fde047; }
+        html.theme-light .hw-logo-eyes, html.theme-light .hw-logo-mouth { fill: #c2410c; }
+        .hw-logo-eyes { transform-box: fill-box; transform-origin: center; animation: hwLogoBlink 4s ease-in-out infinite; }
+        @keyframes hwLogoBlink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.1); } 96% { transform: scaleY(1); } }
+        @media (prefers-reduced-motion: reduce) { .hw-logo-eyes { animation: none; } }
+        .event-badge-gold { border-color: rgba(250, 204, 21, .75); background: linear-gradient(90deg, rgba(250, 204, 21, .18), rgba(251, 146, 60, .14)); color: #facc15; }
+        html.theme-light .event-badge-gold { border-color: rgba(161, 98, 7, .55); background: rgba(250, 204, 21, .2); color: #a16207; }
+        /* «Тыквенная голова» из тыквы в читалке: час тыква шапкой на аватаре в комментариях.
+           Снаружи аватара, иначе её обрезает круг (.media-shell overflow: hidden). */
+        .pumpkin-hat-host { position: relative; display: block; flex-shrink: 0; }
+        .pumpkin-hat { position: absolute; top: -12px; left: -6px; z-index: 3; width: 24px; height: 24px; transform: rotate(-20deg); pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M29.5 5h5l-1 11h-3z' fill='%234d7c0f'/%3E%3Cellipse cx='21' cy='39' rx='15' ry='20' fill='%23ea580c'/%3E%3Cellipse cx='43' cy='39' rx='15' ry='20' fill='%23ea580c'/%3E%3Cellipse cx='32' cy='39' rx='14' ry='22' fill='%23f97316'/%3E%3Cpath d='M19 35l5.5-8 5.5 8zm15 0l5.5-8 5.5 8zM17 43c4 10 26 10 30 0-3 2-5.5 3-8 3l-2 3.5-3-3.5h-4l-3 3.5-2-3.5c-2.5 0-5-1-8-3z' fill='%23fde047'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+        /* Новый год (services/new_year.py): шапка Деда Мороза на аватаре (приз крутки) справа
+           с наклоном вправо, как на логотипе; размеры от аватара, поэтому годится и для 36 px
+           в комментариях, и для 128 px в профиле. .ny-hat-host: аватар с шапкой (overflow
+           открыт, круг держат сами картинки). Иконка шапки маской, значки, логотип, снег. */
+        .ny-hat-host { position: relative; overflow: visible !important; }
+        .ny-hat-host > img, .ny-hat-host > div, .ny-hat-host > .media-skeleton { border-radius: inherit; overflow: hidden; }
+        .santa-hat { position: absolute; top: -22%; right: -12%; z-index: 3; width: 66%; height: 66%; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='113 15 401 401'%3E%3Cg transform='rotate(15 270 270)'%3E%3Cpath d='M150 262C160 170 210 90 300 70C360 58 410 92 430 150C405 128 372 126 352 146C366 186 380 226 392 262Z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='16' stroke-linejoin='round'/%3E%3Crect x='128' y='246' width='284' height='74' rx='37' fill='%23fff' stroke='%2393c5fd' stroke-width='16'/%3E%3Cpath d='M170 296H370' stroke='%23bfdbfe' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='432' cy='160' r='44' fill='%23fff' stroke='%2393c5fd' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+        .msi-santa::before { content: ''; display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='113 15 401 401'%3E%3Cg transform='rotate(15 270 270)'%3E%3Cpath d='M150 262C160 170 210 90 300 70C360 58 410 92 430 150C405 128 372 126 352 146C366 186 380 226 392 262Z' fill='%23000' stroke='%23000' stroke-width='16' stroke-linejoin='round'/%3E%3Crect x='128' y='246' width='284' height='74' rx='37' fill='%23000' stroke='%23000' stroke-width='16'/%3E%3Cpath d='M170 296H370' stroke='%23000' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='432' cy='160' r='44' fill='%23000' stroke='%23000' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='113 15 401 401'%3E%3Cg transform='rotate(15 270 270)'%3E%3Cpath d='M150 262C160 170 210 90 300 70C360 58 410 92 430 150C405 128 372 126 352 146C366 186 380 226 392 262Z' fill='%23000' stroke='%23000' stroke-width='16' stroke-linejoin='round'/%3E%3Crect x='128' y='246' width='284' height='74' rx='37' fill='%23000' stroke='%23000' stroke-width='16'/%3E%3Cpath d='M170 296H370' stroke='%23000' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='432' cy='160' r='44' fill='%23000' stroke='%23000' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+        .event-badge-newyear { border-color: rgba(74, 222, 128, .65); background: linear-gradient(90deg, rgba(239, 68, 68, .14), rgba(34, 197, 94, .14)); color: #4ade80; }
+        html.theme-light .event-badge-newyear { border-color: rgba(21, 128, 61, .5); background: rgba(34, 197, 94, .12); color: #15803d; }
+        .event-badge-advent { border-color: rgba(248, 113, 113, .7); background: rgba(239, 68, 68, .12); color: #f87171; }
+        html.theme-light .event-badge-advent { border-color: rgba(185, 28, 28, .5); background: rgba(239, 68, 68, .1); color: #b91c1c; }
+        .ny-logo { color: #fff; }
+        html.theme-light .ny-logo { color: #0b0b0b; }
+        .ny-nav-link { color: #f87171; }
+        .ny-nav-link:hover { color: #fca5a5; }
+        html.theme-light .ny-nav-link { color: #dc2626; }
+        html.theme-light .ny-nav-link:hover { color: #b91c1c; }
+        /* Два значка ивента справа (снег, ёлка) сжимали шапку: на 1280-1535 px поиск уже
+           и без подсказки Ctrl K, иначе REPLIES наезжал на поле. */
+        @media (min-width: 1280px) and (max-width: 1535px) {
+            .ny-search { width: 8.5rem; padding-right: .25rem; letter-spacing: .04em; }
+            .ny-search-hint { display: none !important; }
+            .ny-head-name { max-width: 80px; }
+        }
+        .ny-head-tree { color: #4ade80; }
+        .ny-head-tree:hover { color: #86efac; }
+        html.theme-light .ny-head-tree { color: #15803d; }
+        /* Снег выключен: снежинка перечёркнута (aria-pressed ставит static/js/new_year.js). */
+        .ny-snow-btn { position: relative; }
+        .ny-snow-btn[aria-pressed="false"]::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 2px; background: currentColor; transform: translate(-50%, -50%) rotate(-45deg); }
+        /* Снег за содержимым страницы (static/js/new_year.js): в просветах и по краям,
+           текст и рекламу не закрывает и нажатия не ловит. В читалке его нет.
+           will-change: свой слой у видеокарты; без него на Android снег рисовался
+           в плитки страницы, и плитка в углу застывала с полосами мусора. */
+        .ny-snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform; }
+        /* Слайдер на главной полупрозрачный и темнеет книзу: снег за ним тускнел, а под ним
+           шёл снова ярко. Под слайдером свой фон, а снег в нём рисует свой canvas
+           поверх обложки и под текстом (.ny-snow-hero, те же снежинки). */
+        html.ny-snow-on [data-hero-slider] { background-color: var(--page-bg); }
+        .ny-snow-hero { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        /* Плашка крутки на экране «Вы догнали» (reader.html, services/spin.reader_cta). */
+        .spin-cta { margin-top: 16px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; text-align: left; border: 1px solid rgba(251, 191, 36, .35); background: linear-gradient(90deg, rgba(251, 191, 36, .1), rgba(251, 191, 36, 0)); }
+        .spin-cta[hidden] { display: none; }
+        .spin-cta-ico { flex: 0 0 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(251, 191, 36, .14); color: #fbbf24; font-size: 22px; }
+        .spin-cta-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .spin-cta-text b { font-size: 13px; font-weight: 800; color: #fff; }
+        .spin-cta-text > span { font-size: 12px; color: #a1a1aa; }
+        .spin-cta-go { flex: 0 0 auto; background: #fbbf24; color: #000; padding: 10px 14px; font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+        html.theme-light .spin-cta-text b { color: #18181b; }
+        html.theme-light .spin-cta-text > span { color: #52525b; }
+        html.theme-light .spin-cta-ico { color: #b45309; }
+        .event-badge-jackpot { border-color: rgba(251, 191, 36, .7); background: rgba(251, 191, 36, .12); color: #fbbf24; }
+        html.theme-light .event-badge-jackpot { border-color: rgba(180, 83, 9, .5); background: rgba(251, 191, 36, .15); color: #b45309; }
+        /* Шторка «Что дальше?» */
+        .bottom-sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            background: rgba(0, 0, 0, .55);
+            animation: bottomSheetFade .2s ease;
+        }
+        .bottom-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 56;
+            background: #0b0b0d;
+            border-top: 1px solid #27272a;
+            padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+            animation: bottomSheetUp .25s ease;
+        }
+        html.theme-light .bottom-sheet { background: #fff; border-color: #e2e8f0; }
+        .bottom-sheet-close { color: #71717a; background: none; border: 0; }
+        .bottom-sheet-continue { background: #fff; color: #000; }
+        html.theme-light .bottom-sheet-continue { background: #18181b; color: #fff; }
+        .bottom-sheet-row { border-bottom: 1px solid var(--border-color); color: inherit; }
+        /* Отклик на тап: сжатие иконки при нажатии и пульс активной, пока
+           грузится страница (класс is-loading ставит bottomNav в mangashi.js). */
+        .bottom-nav-tab > span:first-child { transition: transform .12s ease; }
+        .bottom-nav-tab:active > span:first-child { transform: scale(.85); }
+        .bottom-nav.is-loading .bottom-nav-tab.is-active > span:first-child {
+            animation: bottomNavPulse .9s ease-in-out infinite;
+        }
+        @keyframes bottomNavPulse { 50% { opacity: .4; } }
+        /* Скелет шторки «Читать»: мерцающие строки вместо содержимого. */
+        .bottom-sheet-skeleton-row {
+            height: 56px;
+            margin-top: 8px;
+            background: #1c1c21;
+            animation: bottomNavPulse .9s ease-in-out infinite;
+        }
+        html.theme-light .bottom-sheet-skeleton-row { background: #e4e4e7; }
+        /* Скелет уже показан: настоящая шторка встаёт на его место без повторного появления. */
+        .bottom-sheet-mount-warm .bottom-sheet-backdrop,
+        .bottom-sheet-mount-warm .bottom-sheet { animation: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .bottom-nav.is-loading .bottom-nav-tab.is-active > span:first-child,
+            .bottom-sheet-skeleton-row { animation: none; }
+        }
+        .bottom-sheet-list {
+            max-height: 38vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .bottom-sheet-badge {
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .06em;
+            padding: 3px 7px;
+            border: 1px solid #2a2a2e;
+            color: #34d399;
+            white-space: nowrap;
+        }
+        .bottom-sheet-link { border: 1px solid var(--border-color); color: #a1a1aa; }
+        @keyframes bottomSheetUp {
+            from { transform: translateY(100%); }
+            to { transform: none; }
+        }
+        @keyframes bottomSheetFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+        }
+        .site-logo {
+            height: 2.4em;
+            width: auto;
+            flex-shrink: 0;
+        }
+        /* Переключатель сайтов «Манга | Аниме» (шапка с 1536 px, на 1280-1535 не помещался у вошедших) и плитки в мобильном меню. */
+        .site-switch {
+            display: none;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        @media (min-width: 1536px) {
+            .site-switch {
+                display: flex;
+            }
+            [data-site-header] .header-left {
+                column-gap: 2.5rem;
+            }
+        }
+        .site-switch-item {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            height: 2.25rem;
+            padding: 0 0.5rem;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .site-switch-item + .site-switch-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            height: 0.75rem;
+            width: 1px;
+            transform: translateY(-50%);
+            background: currentColor;
+            opacity: 0.4;
+        }
+        .site-tiles {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .site-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid #27272a;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .site-tile[aria-current='page'] {
+            border-color: #52525b;
+        }
+        html.theme-light .site-tile {
+            border-color: #e4e4e7;
+        }
+        html.theme-light .site-tile[aria-current='page'] {
+            border-color: #a1a1aa;
+        }
+        .site-tile .ph {
+            font-size: 1.125rem;
+        }
+        .logo-light {
+            display: inline-flex;
+        }
+        .logo-dark {
+            display: none;
+        }
+        html.theme-light .logo-light {
+            display: none;
+        }
+        html.theme-light .logo-dark {
+            display: inline-flex;
+        }
+        /* Утилита для скрытия скроллбара, но сохранения функционала */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .gradient-overlay {
+            background: linear-gradient(to top, var(--overlay-from) 0%, var(--overlay-to) 100%);
+        }
+        .hero-bottom-fade {
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0%,
+                var(--hero-fade-mid) 55%,
+                var(--hero-fade) 100%
+            );
+        }
+        .line-clamp-2,
+        .line-clamp-3,
+        .line-clamp-4 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-2 {
+            -webkit-line-clamp: 2;
+        }
+        .line-clamp-3 {
+            -webkit-line-clamp: 3;
+        }
+        .line-clamp-4 {
+            -webkit-line-clamp: 4;
+        }
+        @media (min-width: 640px) {
+            .sm\:line-clamp-1 {
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .sm\:line-clamp-3 {
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+        [x-cloak] {
+            display: none !important;
+        }
+        .read {
+            border-color: var(--read-border);
+            background-color: var(--read-bg);
+        }
+        .read .chapter-title {
+            color: var(--read-text);
+        }
+        html.theme-light .bg-black {
+            background-color: var(--surface-bg) !important;
+        }
+        html.theme-light .bg-black\/40 {
+            background-color: rgba(255, 255, 255, 0.6) !important;
+        }
+        html.theme-light .bg-black\/50 {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+        }
+        html.theme-light .bg-black\/60 {
+            background-color: rgba(255, 255, 255, 0.8) !important;
+        }
+        html.theme-light .bg-black\/70 {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+        }
+        html.theme-light .bg-black\/80 {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+        }
+        html.theme-light .bg-black\/90 {
+            background-color: rgba(255, 255, 255, 0.92) !important;
+        }
+        html.theme-light .bg-black\/95 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+        }
+        html.theme-light .bg-zinc-950 {
+            background-color: var(--surface-bg) !important;
+        }
+        html.theme-light .bg-zinc-950\/40 {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+        }
+        html.theme-light .bg-zinc-950\/60 {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+        }
+        html.theme-light .bg-zinc-950\/95 {
+            background-color: rgba(255, 255, 255, 0.96) !important;
+        }
+        html.theme-light .bg-zinc-900 {
+            background-color: var(--surface-raised) !important;
+        }
+        html.theme-light .bg-zinc-900\/80 {
+            background-color: rgba(248, 250, 252, 0.9) !important;
+        }
+        html.theme-light .bg-zinc-800 {
+            background-color: #e2e8f0 !important;
+        }
+        html.theme-light .bg-zinc-800\/80 {
+            background-color: rgba(226, 232, 240, 0.9) !important;
+        }
+        html.theme-light .bg-noir-card {
+            background-color: var(--surface-bg) !important;
+        }
+        html.theme-light .bg-white\/5 {
+            background-color: rgba(15, 23, 42, 0.05) !important;
+        }
+        html.theme-light .bg-white\/90 {
+            background-color: #0f172a !important;
+        }
+        /* Блок «Оценка пока недоступна» (partials/manga_rating_widget.html): светлый
+           янтарный текст на бежевом в светлой теме не читался. */
+        html.theme-light .rating-lock {
+            background-color: #fffbeb !important;
+            border-color: #f59e0b !important;
+        }
+        html.theme-light .rating-lock .text-amber-200,
+        html.theme-light .rating-lock .text-amber-100,
+        html.theme-light .rating-lock.text-amber-100\/70 {
+            color: #92400e !important;
+        }
+        .section-accent-bar {
+            flex-shrink: 0;
+        }
+        html.theme-light .section-accent-bar {
+            background-color: #0f172a !important;
+        }
+        html.theme-light .text-white {
+            color: var(--page-text) !important;
+        }
+        html.theme-light .text-zinc-200 {
+            color: #1f2937 !important;
+        }
+        html.theme-light .text-zinc-300 {
+            color: #334155 !important;
+        }
+        html.theme-light .text-zinc-400 {
+            color: #475569 !important;
+        }
+        html.theme-light .text-zinc-500 {
+            color: #64748b !important;
+        }
+        /* Цветные ники (палитра с 18 уровня, Premium): инлайновый color
+           подобран под чёрный фон, для светлой темы rewards.py кладёт рядом
+           --nick-light. Идёт после .text-zinc-*, чтобы перебить их в
+           лидерборде. */
+        html.theme-light .nick-perk {
+            color: var(--nick-light) !important;
+            text-shadow: none !important;
+        }
+        /* Награды 25+ уровня (rewards.V2_*). В светлой теме градиент и рамки
+           берут тёмные оттенки (--nick-grad-light, --pf-*-l): пастель на белом
+           не видна. Без переменных (старый кэш) ник сплошной --nick-light. */
+        html.theme-light .nick-grad {
+            background-image: var(--nick-grad-light, linear-gradient(var(--nick-light), var(--nick-light))) !important;
+            filter: none !important;
+        }
+        html.theme-light [style*="--frame-light"] {
+            outline: 2px solid var(--frame-light);
+        }
+        html.theme-light [style*="perk-frame-"] {
+            --pf-a: var(--pf-a-l, #71717a) !important;
+            --pf-b: var(--pf-b-l, #71717a) !important;
+            --pf-c: var(--pf-c-l, #71717a) !important;
+        }
+        @keyframes perk-nick-flow {
+            to { background-position: 200% center; }
+        }
+        @keyframes perk-frame-shimmer {
+            0%, 100% { outline-color: var(--pf-a); }
+            50% { outline-color: var(--pf-b); }
+        }
+        @keyframes perk-frame-aurora {
+            0%, 100% { outline-color: var(--pf-a); }
+            33% { outline-color: var(--pf-b); }
+            66% { outline-color: var(--pf-c); }
+        }
+        /* Бейджи «Легенда»/«Мифический» и плашка уровня: в светлой теме свои
+           оттенки (--chip-light кладёт rewards.get_level_chip), контраст 4.5:1. */
+        .perk-badge-legend { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.6); background-color: rgba(139, 92, 246, 0.15); }
+        .perk-badge-mythic { color: #f5d0fe; border-color: rgba(232, 121, 249, 0.6); background-color: rgba(217, 70, 239, 0.15); }
+        html.theme-light .perk-badge-legend { color: #6d28d9; border-color: rgba(109, 40, 217, 0.45); background-color: rgba(139, 92, 246, 0.1); }
+        html.theme-light .perk-badge-mythic { color: #a21caf; border-color: rgba(162, 28, 175, 0.45); background-color: rgba(217, 70, 239, 0.1); }
+        /* Стаж Premium у короны: чем дольше с подпиской, тем ярче (premium.PREMIUM_TENURE_TIERS). */
+        .premium-tenure-m6 { border-color: rgba(252, 211, 77, 0.7); box-shadow: 0 0 16px rgba(251, 191, 36, 0.35); }
+        .premium-tenure-year {
+            border-color: rgba(253, 224, 71, 0.95);
+            background-image: linear-gradient(110deg, rgba(251, 191, 36, 0.3), rgba(254, 243, 199, 0.3), rgba(251, 191, 36, 0.3));
+            background-size: 200% 100%;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            animation: premium-tenure-flow 4s linear infinite;
+        }
+        @keyframes premium-tenure-flow { to { background-position: -200% 0; } }
+        @media (prefers-reduced-motion: reduce) { .premium-tenure-year { animation: none; } }
+        html.theme-light .lvl-chip {
+            color: var(--chip-light) !important;
+            border-color: currentColor !important;
+            background-color: transparent !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nick-grad, [style*="perk-frame-"] { animation: none !important; }
+        }
+        html.theme-light .text-zinc-600 {
+            color: #64748b !important;
+        }
+        html.theme-light .text-zinc-700 {
+            color: #475569 !important;
+        }
+        html.theme-light .text-zinc-800 {
+            color: #334155 !important;
+        }
+        html.theme-light .border-zinc-800 {
+            border-color: var(--border-color) !important;
+        }
+        html.theme-light .border-zinc-800\/80 {
+            border-color: rgba(226, 232, 240, 0.9) !important;
+        }
+        html.theme-light .border-zinc-800\/70 {
+            border-color: rgba(226, 232, 240, 0.8) !important;
+        }
+        html.theme-light .border-zinc-800\/60 {
+            border-color: rgba(226, 232, 240, 0.7) !important;
+        }
+        html.theme-light .border-zinc-700 {
+            border-color: #cbd5e1 !important;
+        }
+        html.theme-light .border-zinc-600 {
+            border-color: #94a3b8 !important;
+        }
+        html.theme-light .border-zinc-500 {
+            border-color: #94a3b8 !important;
+        }
+        html.theme-light .border-white {
+            border-color: #0f172a !important;
+        }
+        html.theme-light .border-white\/5 {
+            border-color: rgba(15, 23, 42, 0.08) !important;
+        }
+        html.theme-light .border-white\/10 {
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+        html.theme-light .border-noir-border {
+            border-color: var(--border-color) !important;
+        }
+        html.theme-light .hover\:bg-zinc-900:hover {
+            background-color: #e2e8f0 !important;
+        }
+        html.theme-light .hover\:bg-zinc-800:hover {
+            background-color: #e2e8f0 !important;
+        }
+        html.theme-light .hover\:bg-black\/90:hover {
+            background-color: rgba(255, 255, 255, 0.92) !important;
+        }
+        html.theme-light .hover\:bg-white\/5:hover {
+            background-color: rgba(15, 23, 42, 0.04) !important;
+        }
+        html.theme-light .hover\:border-zinc-700:hover {
+            border-color: #94a3b8 !important;
+        }
+        html.theme-light .hover\:border-zinc-600:hover {
+            border-color: #64748b !important;
+        }
+        html.theme-light .hover\:text-white:hover {
+            color: var(--page-text) !important;
+        }
+        html.theme-light .placeholder\:text-zinc-600::placeholder {
+            color: #94a3b8 !important;
+        }
+        html.theme-light .manga-cover {
+            opacity: 1 !important;
+        }
+        html.theme-light .manga-card-overlay {
+            opacity: 0.88 !important;
+        }
+        html.theme-light .chapter-meta-chip {
+            background-color: rgba(255, 255, 255, 0.88) !important;
+            border-color: rgba(15, 23, 42, 0.15) !important;
+            color: #047857 !important;
+        }
+        html.theme-light .media-shell h3 {
+            text-shadow:
+                0 0 6px rgba(255, 255, 255, 1),
+                0 0 12px rgba(255, 255, 255, 0.9),
+                0 1px 4px rgba(255, 255, 255, 0.8);
+        }
+        html.theme-light .media-shell .text-zinc-400 {
+            text-shadow:
+                0 0 5px rgba(255, 255, 255, 1),
+                0 0 10px rgba(255, 255, 255, 0.85);
+        }
+        html.theme-light .reader-page {
+            background-color: var(--surface-bg);
+        }
+        html.theme-light .reader-skeleton {
+            background: linear-gradient(180deg, var(--skeleton-from), var(--skeleton-to));
+        }
+        html.theme-light .reader-progress-fill {
+            background: linear-gradient(to right, #0f172a, #334155, #64748b) !important;
+        }
+        html.theme-light .accent-white {
+            accent-color: #0f172a;
+        }
+        #cookie-btn-accept {
+            background: #fff;
+            color: #000;
+        }
+        html.theme-light #cookie-btn-accept {
+            background: #111;
+            color: #fff;
+        }
+        html.theme-light .theme-hero-overlay {
+            background: linear-gradient(to right, rgba(248, 250, 252, 0.95), rgba(248, 250, 252, 0.7), rgba(248, 250, 252, 0)) !important;
+        }
+        html.theme-light .text-red-200 {
+            color: #b91c1c !important;
+        }
+        html.theme-light .bg-red-500\/20 {
+            background-color: rgba(248, 113, 113, 0.22) !important;
+        }
+        html.theme-light .border-red-400\/40 {
+            border-color: rgba(220, 38, 38, 0.45) !important;
+        }
+        html.theme-light .adult-warning-backdrop {
+            background-color: rgba(15, 23, 42, 0.55) !important;
+        }
+        html.theme-light .adult-warning-card {
+            background-color: var(--surface-raised) !important;
+            color: var(--page-text) !important;
+        }
+        html.theme-light .adult-warning-accept {
+            background-color: #0f172a !important;
+            border: 1px solid #0f172a !important;
+            color: #f8fafc !important;
+        }
+        html.theme-light .adult-warning-accept:hover {
+            background-color: #1e293b !important;
+        }
+        /* Hero slider: true light variant */
+        html.theme-light [data-hero-slider] {
+            --overlay-from: rgba(248, 250, 252, 0.92);
+            --overlay-to: rgba(248, 250, 252, 0.08);
+        }
+        html.theme-light [data-hero-slider] .hero-bg-image {
+            opacity: 0.42 !important;
+            filter: blur(10px) saturate(0.9) brightness(1.08);
+        }
+        html.theme-light [data-hero-slider] .hero-bg-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(248, 250, 252, 0.34) 0%,
+                rgba(248, 250, 252, 0.76) 55%,
+                rgba(248, 250, 252, 0.96) 100%
+            ) !important;
+        }
+        html.theme-light [data-hero-slider] .text-white {
+            color: #0f172a !important;
+        }
+        html.theme-light [data-hero-slider] .text-zinc-300 {
+            color: #334155 !important;
+        }
+        html.theme-light [data-hero-slider] .text-zinc-400 {
+            color: #475569 !important;
+        }
+        html.theme-light [data-hero-slider] .text-zinc-500 {
+            color: #64748b !important;
+        }
+        html.theme-light [data-hero-slider] .bg-black\/5 {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+        }
+        html.theme-light [data-hero-slider] .bg-black\/10 {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        html.theme-light [data-hero-slider] .bg-black\/40 {
+            background-color: rgba(255, 255, 255, 0.72) !important;
+        }
+        html.theme-light [data-hero-slider] .bg-black\/50 {
+            background-color: rgba(255, 255, 255, 0.8) !important;
+        }
+        html.theme-light [data-hero-slider] .bg-black\/55 {
+            background-color: rgba(255, 255, 255, 0.84) !important;
+        }
+        html.theme-light [data-hero-slider] .bg-zinc-900 {
+            background-color: rgba(241, 245, 249, 0.9) !important;
+        }
+        html.theme-light [data-hero-slider] .border-zinc-800 {
+            border-color: rgba(15, 23, 42, 0.12) !important;
+        }
+        html.theme-light [data-hero-slider] .border-zinc-800\/90 {
+            border-color: rgba(15, 23, 42, 0.14) !important;
+        }
+        html.theme-light [data-hero-slider] .border-zinc-700\/90 {
+            border-color: rgba(15, 23, 42, 0.2) !important;
+        }
+        html.theme-light [data-hero-slider] .border-zinc-700\/80 {
+            border-color: rgba(15, 23, 42, 0.18) !important;
+        }
+        html.theme-light [data-hero-slider] .border-zinc-600 {
+            border-color: rgba(15, 23, 42, 0.28) !important;
+        }
+        html.theme-light [data-hero-slider] .hover\:border-zinc-400:hover {
+            border-color: rgba(15, 23, 42, 0.4) !important;
+        }
+        html.theme-light [data-hero-slider] .shadow-black\/55 {
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22) !important;
+        }
+        html.theme-light [data-hero-slider] button[class*="bg-zinc-900"] {
+            border-color: rgba(15, 23, 42, 0.2) !important;
+            background-color: rgba(241, 245, 249, 0.88) !important;
+            color: #0f172a !important;
+        }
+        html.theme-light [data-hero-slider] button[class*="bg-zinc-900"]:hover {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(15, 23, 42, 0.35) !important;
+        }
+        html.theme-light [data-hero-slider] .hero-primary-cta {
+            border: 1px solid rgba(15, 23, 42, 0.28) !important;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+        }
+        html.theme-light [data-hero-slider] .hero-primary-cta:hover {
+            border-color: rgba(15, 23, 42, 0.38) !important;
+        }
+        /* Social login buttons — keep colored bg buttons readable in light theme */
+        html.theme-light .social-btn-colored {
+            color: #ffffff !important;
+        }
+        html.theme-light .social-btn-colored svg {
+            color: #ffffff !important;
+        }
+        html.theme-light .social-btn-google {
+            border: 1px solid #d1d5db !important;
+        }
+        /* Fix for manga cover images - ensure they don't overflow */
+        #manga-grid a {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            display: block;
+        }
+        #manga-grid a img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        /* Grid for manga cards */
+        #manga-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        #page-content {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        @media (min-width: 768px) {
+            #manga-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            #manga-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        @media (min-width: 1280px) {
+            #manga-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+        .media-shell {
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+        }
+        html.theme-light .media-shell {
+            background-color: var(--surface-bg);
+        }
+        /* Светлая тема v2 (light-v2, флаг LIGHT_THEME_V2_STAFF_ONLY, 27.11.2026):
+           белый фон, слайдер главной без размытой обложки, на обложках тёмный
+           градиент и белые подписи, как в тёмной теме, вместо белой дымки. */
+        html.theme-light.light-v2 {
+            --page-bg: #fafafa;
+            --surface-bg: #ffffff;
+            --surface-raised: #f4f4f5;
+            --border-color: #e4e4e7;
+            --header-bg: #ffffff;
+            --header-border: #e4e4e7;
+            --hero-fade: #fafafa;
+            --hero-fade-mid: rgba(250, 250, 250, 0.7);
+        }
+        html.theme-light.light-v2 .gradient-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 32%, rgba(0, 0, 0, 0) 58%) !important;
+        }
+        html.theme-light.light-v2 .gradient-overlay ~ .text-white,
+        html.theme-light.light-v2 .gradient-overlay ~ * .text-white {
+            color: #ffffff !important;
+        }
+        html.theme-light.light-v2 .gradient-overlay ~ * .text-zinc-400,
+        html.theme-light.light-v2 .gradient-overlay ~ * .text-zinc-500 {
+            color: #d4d4d8 !important;
+        }
+        html.theme-light.light-v2 .gradient-overlay ~ * .chapter-meta-chip {
+            background-color: rgba(0, 0, 0, 0.6) !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+            color: #34d399 !important;
+        }
+        html.theme-light.light-v2 .media-image {
+            opacity: 1 !important;
+        }
+        html.theme-light.light-v2 .media-shell {
+            border-color: transparent !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.04);
+        }
+        html.theme-light.light-v2 .media-shell:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        }
+        html.theme-light.light-v2 .media-shell h3,
+        html.theme-light.light-v2 .media-shell .text-zinc-400 {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+        }
+        html.theme-light.light-v2 [data-hero-slider] {
+            background: #ffffff !important;
+            border-bottom: 1px solid #e4e4e7 !important;
+        }
+        /* Размытая обложка хита как в тёмной теме (blur-sm), только под светлой
+           пеленой вместо чёрной: рисунок узнаётся, текст читается. */
+        html.theme-light.light-v2 [data-hero-slider] .hero-bg-image {
+            opacity: 0.9 !important;
+            filter: blur(4px) !important;
+        }
+        html.theme-light.light-v2 [data-hero-slider] .hero-bg-overlay {
+            background: linear-gradient(to bottom, rgba(250, 250, 250, 0.6) 0%, rgba(250, 250, 250, 0.72) 55%, rgba(250, 250, 250, 0.97) 100%) !important;
+        }
+        @media (max-width: 639px) {
+            html.theme-light.light-v2 [data-hero-slider] .hero-bg-overlay {
+                background: linear-gradient(to bottom, rgba(250, 250, 250, 0.5) 0%, rgba(250, 250, 250, 0.62) 55%, rgba(250, 250, 250, 0.9) 100%) !important;
+            }
+        }
+        html.theme-light.light-v2 [data-hero-slider] .hero-primary-cta {
+            background: #09090b !important;
+            color: #ffffff !important;
+            border-color: #09090b !important;
+            box-shadow: none !important;
+        }
+        html.theme-light.light-v2 [data-hero-thumb-rail] img {
+            filter: none !important;
+        }
+        html.theme-light.light-v2 [data-hero-thumb-rail] [data-hero-thumb-index] {
+            opacity: 1 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        html.theme-light.light-v2 [data-hero-thumb-rail] .gradient-overlay {
+            opacity: 0.6 !important;
+        }
+        html.theme-light.light-v2 [data-hero-thumb-rail] .bg-black\/40,
+        html.theme-light.light-v2 [data-hero-thumb-rail] .bg-black\/50,
+        html.theme-light.light-v2 [data-hero-thumb-rail] .bg-black\/55 {
+            background-color: rgba(0, 0, 0, 0.12) !important;
+        }
+        .media-skeleton {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, var(--skeleton-from), var(--skeleton-to));
+            opacity: 1;
+            transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .media-skeleton-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 26px rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: media-icon-pulse 2s ease-in-out infinite;
+            filter: blur(0.2px);
+        }
+        .media-skeleton-spinner {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-top-color: rgba(255, 255, 255, 0.75);
+            animation: media-spin 1s linear infinite;
+        }
+        .media-shell.is-loaded .media-skeleton {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .media-image {
+            /* Win5: видимы по умолчанию — не ждём отложенный JS (is-loaded),
+               иначе LCP каталога/главной упирается в загрузку бандла. Скелет
+               (.media-skeleton) перекрывается картинкой по факту её загрузки. */
+            opacity: 1;
+            transition: opacity 0.6s ease;
+        }
+        .media-shell.is-loaded .media-image {
+            opacity: 1;
+        }
+        @keyframes media-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes media-icon-pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.75;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+        .achievement-card {
+            background-color: rgba(9, 9, 11, 0.6);
+            border-color: rgba(39, 39, 42, 0.8);
+        }
+        .achievement-tier-default {
+            background-color: rgba(9, 9, 11, 0.6);
+            border-color: rgba(39, 39, 42, 0.8);
+        }
+        .achievement-tier-bronze {
+            background-color: rgba(44, 24, 10, 0.45);
+            border-color: rgba(194, 120, 54, 0.75);
+        }
+        .achievement-tier-silver {
+            background-color: rgba(15, 23, 42, 0.45);
+            border-color: rgba(148, 163, 184, 0.7);
+        }
+        .achievement-tier-gold {
+            background-color: rgba(64, 46, 10, 0.4);
+            border-color: rgba(253, 224, 71, 0.75);
+        }
+        .achievement-title {
+            color: #e4e4e7;
+        }
+        .achievement-meta,
+        .achievement-desc,
+        .achievement-progress-label,
+        .achievement-progress-detail {
+            color: #a1a1aa;
+        }
+        .achievement-status--unlocked {
+            color: #6ee7b7;
+        }
+        .achievement-status--locked {
+            color: #a1a1aa;
+        }
+        .achievement-progress-track {
+            background-color: #18181b;
+        }
+        .achievement-bar-default {
+            background-color: #34d399;
+        }
+        .achievement-bar-bronze {
+            background-color: #f97316;
+        }
+        .achievement-bar-silver {
+            background-color: #94a3b8;
+        }
+        .achievement-bar-gold {
+            background-color: #facc15;
+        }
+        .achievement-icon {
+            background-color: rgba(24, 24, 27, 0.8);
+            color: #d4d4d8;
+        }
+        .achievement-icon-progress {
+            background-color: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+        }
+        .achievement-icon-activity {
+            background-color: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+        }
+        .achievement-icon-genre {
+            background-color: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+        }
+        .achievement-icon-social {
+            background-color: rgba(99, 102, 241, 0.18);
+            color: #a5b4fc;
+        }
+        .achievement-icon-secret {
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #fcd34d;
+        }
+        html.theme-light .achievement-card {
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+        }
+        html.theme-light .achievement-tier-default {
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+        }
+        html.theme-light .achievement-tier-bronze {
+            background-color: #fff1e6;
+            border-color: #b45309;
+        }
+        html.theme-light .achievement-tier-silver {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        html.theme-light .achievement-tier-gold {
+            background-color: #fff7d1;
+            border-color: #d97706;
+        }
+        html.theme-light .achievement-title {
+            color: #0f172a;
+        }
+        html.theme-light .achievement-meta,
+        html.theme-light .achievement-desc,
+        html.theme-light .achievement-progress-label,
+        html.theme-light .achievement-progress-detail {
+            color: #64748b;
+        }
+        html.theme-light .achievement-status--unlocked {
+            color: #059669;
+        }
+        html.theme-light .achievement-status--locked {
+            color: #94a3b8;
+        }
+        html.theme-light .achievement-progress-track {
+            background-color: #e2e8f0;
+        }
+        html.theme-light .achievement-bar-default {
+            background-color: #10b981;
+        }
+        html.theme-light .achievement-bar-bronze {
+            background-color: #d97706;
+        }
+        html.theme-light .achievement-bar-silver {
+            background-color: #64748b;
+        }
+        html.theme-light .achievement-bar-gold {
+            background-color: #ca8a04;
+        }
+        html.theme-light .achievement-icon {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+        html.theme-light .achievement-icon-progress {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #059669;
+        }
+        html.theme-light .achievement-icon-activity {
+            background-color: rgba(14, 165, 233, 0.2);
+            color: #0369a1;
+        }
+        html.theme-light .achievement-icon-genre {
+            background-color: rgba(244, 63, 94, 0.2);
+            color: #be123c;
+        }
+        html.theme-light .achievement-icon-social {
+            background-color: rgba(99, 102, 241, 0.2);
+            color: #4338ca;
+        }
+        html.theme-light .achievement-icon-secret {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #b45309;
+        }
+        /* ── Comments light theme ──────────────────────────────── */
+        html.theme-light .bg-zinc-950\/20 {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+        }
+        html.theme-light .hover\:bg-zinc-900\/80:hover {
+            background-color: #e2e8f0 !important;
+        }
+        html.theme-light .bg-zinc-900\/70 {
+            background-color: rgba(226, 232, 240, 0.6) !important;
+        }
+        html.theme-light .border-zinc-700\/80 {
+            border-color: rgba(203, 213, 225, 0.9) !important;
+        }
+        html.theme-light .border-zinc-700\/40 {
+            border-color: rgba(203, 213, 225, 0.55) !important;
+        }
+        html.theme-light .border-zinc-700\/30 {
+            border-color: rgba(203, 213, 225, 0.4) !important;
+        }
+        html.theme-light .hover\:border-zinc-500:hover {
+            border-color: #94a3b8 !important;
+        }
+        html.theme-light .hover\:bg-black\/80:hover {
+            background-color: rgba(255, 255, 255, 0.92) !important;
+        }
+        html.theme-light .hover\:bg-red-500\/10:hover {
+            background-color: rgba(239, 68, 68, 0.1) !important;
+        }
+        html.theme-light .hover\:text-red-300:hover {
+            color: #dc2626 !important;
+        }
+        /* Primary buttons inside comments: white → dark in light mode */
+        html.theme-light #comments button.bg-white {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+        /* Нижняя плашка «Читать» на тайтле: сама плашка в светлой теме белая */
+        html.theme-light #title-sticky-cta a.bg-white {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+        html.theme-light #title-sticky-cta a.hover\:bg-zinc-200:hover {
+            background-color: #1e293b !important;
+        }
+        html.theme-light #comments button.hover\:bg-zinc-200:hover {
+            background-color: #1e293b !important;
+        }
+        /* ── Leaderboard / Quests / Challenge light theme ────────── */
+        html.theme-light .bg-zinc-900\/60 {
+            background-color: #ffffff !important;
+        }
+        html.theme-light .bg-zinc-900\/40 {
+            background-color: rgba(248, 250, 252, 0.95) !important;
+        }
+        html.theme-light .bg-emerald-950\/30 {
+            background-color: rgba(209, 250, 229, 0.45) !important;
+        }
+        html.theme-light .bg-emerald-950\/20 {
+            background-color: rgba(209, 250, 229, 0.3) !important;
+        }
+        html.theme-light .border-emerald-900 {
+            border-color: #6ee7b7 !important;
+        }
+        html.theme-light .border-emerald-800 {
+            border-color: #6ee7b7 !important;
+        }
+        html.theme-light .border-emerald-700 {
+            border-color: #10b981 !important;
+        }
+        html.theme-light .hover\:text-zinc-200:hover {
+            color: #1f2937 !important;
+        }
+        /* Полупрозрачные карточки и акцентные плашки (теги/статусы команд и пр.) */
+        html.theme-light .bg-zinc-900\/50,
+        html.theme-light .bg-zinc-900\/30 {
+            background-color: rgba(248, 250, 252, 0.95) !important;
+        }
+        html.theme-light .bg-amber-500\/10,
+        html.theme-light .bg-amber-500\/5 {
+            background-color: rgba(251, 191, 36, 0.16) !important;
+        }
+        html.theme-light .border-amber-500\/30,
+        html.theme-light .border-amber-500\/40 {
+            border-color: rgba(217, 119, 6, 0.45) !important;
+        }
+        html.theme-light .text-amber-200,
+        html.theme-light .text-amber-300,
+        html.theme-light .text-amber-400 {
+            color: #b45309 !important;
+        }
+        html.theme-light .bg-emerald-500\/10,
+        html.theme-light .bg-emerald-500\/20 {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+        }
+        html.theme-light .border-emerald-500\/30 {
+            border-color: rgba(5, 150, 105, 0.45) !important;
+        }
+        html.theme-light .text-emerald-200,
+        html.theme-light .text-emerald-300 {
+            color: #047857 !important;
+        }
+        html.theme-light .bg-red-900\/30,
+        html.theme-light .bg-red-500\/10 {
+            background-color: rgba(254, 202, 202, 0.55) !important;
+        }
+        html.theme-light .border-red-800,
+        html.theme-light .border-red-500\/30,
+        html.theme-light .border-red-500\/40 {
+            border-color: #fca5a5 !important;
+        }
+        html.theme-light .text-red-300 {
+            color: #b91c1c !important;
+        }
+        html.theme-light .bg-sky-500\/10 {
+            background-color: rgba(14, 165, 233, 0.14) !important;
+        }
+        html.theme-light .border-sky-500\/30 {
+            border-color: rgba(2, 132, 199, 0.45) !important;
+        }
+        html.theme-light .text-sky-200,
+        html.theme-light .text-sky-300 {
+            color: #0369a1 !important;
+        }
+        /* Бейджи display_badges.html: «Опытный» (slate), «Админ» (rose),
+           корона Premium (amber-100) на светлом фоне были почти невидимы. */
+        html.theme-light .bg-slate-400\/10 {
+            background-color: rgba(100, 116, 139, 0.14) !important;
+        }
+        html.theme-light .border-slate-300\/35 {
+            border-color: rgba(71, 85, 105, 0.45) !important;
+        }
+        html.theme-light .text-slate-200 {
+            color: #334155 !important;
+        }
+        html.theme-light .text-rose-300 {
+            color: #be123c !important;
+        }
+        html.theme-light .text-amber-100 {
+            color: #b45309 !important;
+        }
+
+        /* ── Команды переводчиков: компонентный слой (theme-aware через токены) ── */
+        .tm-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+            padding: .7rem 1.2rem; font-size: .7rem; font-weight: 700; line-height: 1;
+            text-transform: uppercase; letter-spacing: .12em; white-space: nowrap;
+            border: 1px solid transparent; cursor: pointer;
+            transition: background-color .15s, border-color .15s, color .15s, opacity .15s, transform .15s;
+        }
+        .tm-btn i { font-size: 1rem; }
+        .tm-btn:active { transform: translateY(1px); }
+        .tm-btn-primary { background: var(--page-text); color: var(--page-bg); }
+        .tm-btn-primary:hover { opacity: .82; }
+        .tm-btn-ghost { border-color: var(--border-color); color: var(--read-text); }
+        .tm-btn-ghost:hover { color: var(--page-text); border-color: var(--page-text); }
+        @media (max-width: 639px) { .tm-btn-block { width: 100%; } }
+
+        .tm-row {
+            display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem;
+            border: 1px solid var(--border-color); background: var(--surface-raised);
+            transition: border-color .15s;
+        }
+        .tm-row:hover { border-color: var(--read-text); }
+        /* Мобильные строки-столбики (главы в кабинете): инлайновый .tm-row
+           объявлен ПОСЛЕ tailwind и его align-items:center перебивает
+           утилиту items-stretch — контент выглядел отцентрованным. */
+        @media (max-width: 639px) {
+            .tm-row.flex-col { align-items: stretch; }
+        }
+
+        .tm-card {
+            display: block; border: 1px solid var(--border-color); background: var(--surface-raised);
+            transition: border-color .2s, transform .2s, box-shadow .2s;
+        }
+        .tm-card:hover { border-color: var(--page-text); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.32); }
+        .tm-card-img { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: var(--read-bg); }
+        .tm-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+        .tm-card:hover .tm-card-img img { transform: scale(1.05); }
+
+        .tm-sec { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+        .tm-sec .bar { flex: none; width: .25rem; height: 1.5rem; background: var(--page-text); }
+
+        .tm-drop { border: 1px dashed var(--border-color); background: var(--surface-bg); transition: border-color .15s, background-color .15s; }
+        .tm-drop.is-drag { border-color: var(--page-text); background: var(--surface-raised); }
+
+        /* Публичная страница команды: герой с ч/б коллажем обложек + появление */
+        .tm-hero { position: relative; overflow: hidden; border: 1px solid var(--border-color); background: var(--surface-raised); }
+        .tm-hero-bg { position: absolute; inset: 0; display: flex; opacity: .14; filter: grayscale(1) contrast(1.1);
+            pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent); }
+        .tm-hero-bg span { flex: 1 1 0; background-size: cover; background-position: center top; }
+        .tm-hero-inner { position: relative; }
+        @media (max-width: 639px) { .tm-hero-bg { opacity: .1; } }
+
+        @keyframes tmReveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .tm-reveal { animation: tmReveal .5s cubic-bezier(.2,.7,.2,1) both; }
+        @media (prefers-reduced-motion: reduce) { .tm-reveal { animation: none; } }
+
+        /* Кабинет команды («Студия»): сайдбар на десктопе, липкие табы на мобильном.
+           Табы сознательно НЕ снизу: низ экрана занят floorAd Adfinity и staff-навигацией. */
+        .tm-cab { display: flex; align-items: flex-start; gap: 2rem; }
+        .tm-cab-side { display: none; }
+        @media (min-width: 1024px) {
+            .tm-cab-side { display: block; width: 13rem; flex: none; position: sticky; top: 5rem; }
+        }
+        .tm-cab-main { flex: 1 1 0; min-width: 0; }
+        .tm-nav { display: flex; flex-direction: column; gap: .125rem; border: 1px solid var(--border-color); background: var(--surface-bg); padding: .5rem; }
+        .tm-nav a { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; font-size: .85rem; font-weight: 600; color: var(--read-text); border-left: 2px solid transparent; transition: color .15s; }
+        .tm-nav a:hover { color: var(--page-text); }
+        .tm-nav a.is-active { color: var(--page-text); border-left-color: var(--page-text); background: var(--surface-raised); }
+        .tm-tabs { display: flex; gap: .125rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-bottom: 1px solid var(--border-color); margin-bottom: 1.25rem; position: sticky; top: 4rem; background: var(--page-bg); z-index: 30; }
+        .tm-tabs::-webkit-scrollbar { display: none; }
+        @media (min-width: 1024px) { .tm-tabs { display: none; } }
+        .tm-tabs a { flex: none; display: flex; align-items: center; gap: .4rem; padding: .6rem .75rem; font-size: .8rem; font-weight: 700; color: var(--read-text); border-bottom: 2px solid transparent; white-space: nowrap; }
+        .tm-tabs a.is-active { color: var(--page-text); border-bottom-color: var(--page-text); }
+        .tm-cnt { margin-left: auto; flex: none; font-size: .68rem; font-weight: 700; line-height: 1.4; padding: .05rem .4rem; border: 1px solid var(--border-color); color: var(--page-text); }
+        .tm-tabs .tm-cnt { margin-left: 0; }
+        /* Публичные табы страницы команды («Канал»): видны на всех размерах */
+        .tm-ptabs { display: flex; gap: .125rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-bottom: 1px solid var(--border-color); margin: 1.25rem 0; }
+        .tm-ptabs::-webkit-scrollbar { display: none; }
+        .tm-ptabs a { flex: none; display: flex; align-items: center; gap: .4rem; padding: .6rem .9rem; font-size: .8rem; font-weight: 700; color: var(--read-text); border-bottom: 2px solid transparent; white-space: nowrap; }
+        .tm-ptabs a.is-active { color: var(--page-text); border-bottom-color: var(--page-text); }
+        .tm-stat { border: 1px solid var(--border-color); background: var(--surface-bg); padding: .6rem .8rem; min-width: 0; }
+        .tm-stat b { display: block; font-size: 1.15rem; line-height: 1.2; color: var(--page-text); }
+        .tm-stat span { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--read-text); }
+        /* Ветки комментариев: отступ перестаёт нарастать с 3-го уровня вложенности
+           на мобильном и с 6-го на десктопе. Без этого каждый уровень съедал ~22px
+           ширины, и на 9-10 ответах текст сжимался в столбик по букве, а кнопки
+           футера выталкивали страницу за экран. Вместо отступа глубокие ответы
+           получают строку «в ответ @user» (.c-reply-to). */
+        .c-reply-to { display: none; }
+        .c-replies .c-replies .c-replies { margin-left: 0; padding-left: 0; border-left-width: 0; }
+        .c-replies .c-replies .c-replies .c-reply-to { display: inline; }
+        @media (min-width: 640px) {
+            .c-replies .c-replies .c-replies { margin-left: .5rem; padding-left: .75rem; border-left-width: 2px; }
+            .c-replies .c-replies .c-replies .c-reply-to { display: none; }
+            .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies { margin-left: 0; padding-left: 0; border-left-width: 0; }
+            .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies .c-reply-to { display: inline; }
+        }
+    </style>
+    
+    
+    <script src="https://cdn.adfinity.pro/code/manga-shi.org/adfinity.js" charset="utf-8" async></script>
+    
+</head>
+<body
+    class="antialiased min-h-screen flex flex-col has-bottom-nav has-bottom-nav-float"
+    
+    
+    hx-boost="true"
+    hx-target="#page-content"
+    hx-select="#page-content"
+    hx-swap="outerHTML"
+    hx-sync="body:replace"
+>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    window.__yandexMetrikaCounterId = 103993582;
+
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document, 'script', `https://mc.yandex.ru/metrika/tag.js?id=${window.__yandexMetrikaCounterId}`, 'ym');
+
+    window.trackYandexHit = function(url, options) {
+        if (typeof ym !== 'function' || !window.__yandexMetrikaCounterId) {
+            return;
+        }
+        const targetUrl = typeof url === 'string' && url ? url : window.location.href;
+        ym(window.__yandexMetrikaCounterId, 'hit', targetUrl, options || {});
+    };
+
+    ym(window.__yandexMetrikaCounterId, 'init', {
+        defer: true,
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        accurateTrackBounce: true,
+        trackLinks: true
+    });
+    
+    
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/103993582" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+    <!-- HTMX Progress Bar (под хедером) -->
+    <div id="htmx-progress-bar"
+         role="progressbar"
+         aria-label="Загрузка страницы"
+         aria-valuenow="0"
+         style="position:fixed;top:64px;left:0;right:0;height:2px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s ease-out;">
+        <div id="htmx-progress-fill"
+             style="height:100%;width:0%;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.9));box-shadow:0 0 6px rgba(255,255,255,.25);transition:width .25s ease-out;"></div>
+    </div>
+    <div id="achievement-toast-root" class="fixed top-4 right-4 z-[9999] space-y-3 pointer-events-none"></div>
+    
+
+    
+    <header class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/5" x-data="{ mobileMenuOpen: false }" data-site-header>
+        <div class="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 min-w-0">
+            <div class="header-left flex items-center gap-2 sm:gap-4 lg:gap-8 min-w-0">
+                <button
+                    type="button"
+                    class="xl:hidden inline-flex items-center justify-center w-9 h-9 -ml-1.5 shrink-0 text-zinc-400 hover:text-white transition-colors"
+                    data-mobile-menu-toggle
+                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    :aria-expanded="mobileMenuOpen.toString()"
+                    aria-label="Открыть меню"
+                >
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+
+                <div class="flex items-center gap-3 shrink-0">
+                <a href="/" class="text-base sm:text-xl font-black tracking-[0.06em] uppercase whitespace-nowrap shrink-0 hover:text-white transition-colors inline-flex items-center gap-1">
+                    
+<svg class="site-logo ny-logo" viewBox="0 0 1024 1024" width="24" height="24" overflow="visible" role="img" aria-label="MANGA-SHI"><path fill="currentColor" fill-rule="evenodd" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75M386 453c0 61.6-.001 112.337-.002 112.75-.002.413 11.935.884 26.524 1.049l26.528.299-.275-66.049c-.151-36.327.044-65.937.434-65.799.389.137 4.928 7 10.085 15.25 25.016 40.017 41.922 66.895 47.646 75.75l6.302 9.75h19.541l15.482-24.75a8877.04 8877.04 0 0 0 43.42-70.213c1.838-3.005 3.786-5.908 4.328-6.45.649-.649.987 21.849.987 65.713V567h54V341l-25.75.056-25.75.056-9.152 14.194c-20.864 32.359-67.185 102.84-67.699 103.01-.305.101-8.591-12.191-18.414-27.316-9.823-15.125-27.005-41.562-38.181-58.75L435.733 341H386v112"/><g fill="#fff" stroke="#93c5fd" stroke-width="12" stroke-linejoin="round"><g transform="translate(1024 0) scale(-1 1)"><path d="M715 312C711 255 722.9 240 746.6 240C774.25 240 800 250 794 306C790 320 778 312 772 318C772 346 748 346 748 318C742 310 721 322 715 312Z"/></g><path d="M370 363C366 311.6 378.2 299 402.8 299C431.5 299 458 307.4 452 357C444 375 378 371 370 363Z"/></g><path d="M382 357C394 363 428 363 440 353" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round"/><g transform="translate(1024 0) scale(-1 1)"><path d="M727 306C739 312 770 312 782 302" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round"/></g><g transform="translate(420 55) rotate(15 270 270)"><path d="M150 262C160 170 210 90 300 70C360 58 410 92 430 150C405 128 372 126 352 146C366 186 380 226 392 262Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="16" stroke-linejoin="round"/><rect x="128" y="246" width="284" height="74" rx="37" fill="#fff" stroke="#93c5fd" stroke-width="16"/><path d="M170 296H370" stroke="#bfdbfe" stroke-width="18" stroke-linecap="round"/><circle cx="432" cy="160" r="44" fill="#fff" stroke="#93c5fd" stroke-width="16"/></g></svg>
+
+                    <span>MANGA<span class="text-zinc-400">-SHI</span></span>
+                </a>
+                
+                <style>
+.ss{position:relative;display:none;flex-shrink:0;margin-left:.25rem}
+@media (min-width:1280px){.ss{display:flex}}
+.ss-btn{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid transparent;background:transparent;color:#71717a;transition:color .15s,border-color .15s}
+.ss-btn:hover,.ss-btn[aria-expanded="true"]{color:#fff;border-color:#27272a}
+.ss-btn .ph{font-size:1.125rem}
+.ss-panel{position:absolute;top:calc(100% + .75rem);left:0;width:20.5rem;padding:.375rem;background:#0b0b0c;border:1px solid #27272a;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:60}
+.ss-panel::before{content:"";position:absolute;top:-6px;left:.75rem;width:10px;height:10px;background:#0b0b0c;border-left:1px solid #27272a;border-top:1px solid #27272a;transform:rotate(45deg)}
+.ss-list{display:flex;flex-direction:column}
+.ss-item{display:flex;align-items:center;gap:.875rem;padding:.625rem .75rem;color:#fff;transition:background-color .15s}
+.ss-item:hover,.ss-item[aria-current]{background:#18181b}
+.ss-item[aria-current]{box-shadow:inset 2px 0 0 #fff}
+.ss-mark{flex:none;display:flex;color:#fff}
+.ss-logo{width:2.25rem;height:2.25rem;display:block}
+.ss-anime{color:#5aa8b2}.ss-ranobe{color:#a08bff}
+.ss-text{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.ss-name{font-size:.875rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.ss-name span{color:#71717a}
+.ss-desc{font-size:.75rem;color:#71717a;line-height:1}
+.ss-note{margin-left:auto;font-size:.625rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#71717a;white-space:nowrap}
+.ss-note .ph{font-size:1rem}
+.ss-note.ss-new{color:#a08bff}
+.ss-list-mobile{border:1px solid #27272a}
+.ss-list-mobile .ss-item+.ss-item{border-top:1px solid #27272a}
+html.theme-light .ss-btn{color:#71717a}
+html.theme-light .ss-btn:hover,html.theme-light .ss-btn[aria-expanded="true"]{color:#09090b;border-color:#d4d4d8}
+html.theme-light .ss-panel,html.theme-light .ss-panel::before{background:#fff;border-color:#d4d4d8}
+html.theme-light .ss-panel{box-shadow:0 18px 40px rgba(0,0,0,.12)}
+html.theme-light .ss-item,html.theme-light .ss-mark{color:#09090b}
+html.theme-light .ss-anime{color:#3f8f99}html.theme-light .ss-ranobe{color:#7c66e6}
+html.theme-light .ss-item:hover,html.theme-light .ss-item[aria-current]{background:#f4f4f5}
+html.theme-light .ss-item[aria-current]{box-shadow:inset 2px 0 0 #09090b}
+html.theme-light .ss-list-mobile,html.theme-light .ss-list-mobile .ss-item+.ss-item{border-color:#e4e4e7}
+html.theme-light .ss-note.ss-new{color:#7c66e6}
+</style><div class="ss" x-data="{ open: false }" @keydown.escape.window="open = false" @click.outside="open = false">
+<button type="button" class="ss-btn" @click="open = !open" :aria-expanded="open.toString()" aria-expanded="false" aria-controls="site-switcher-panel" aria-label="Наши сайты" title="Наши сайты"><i class="ph ph-squares-four" aria-hidden="true"></i></button>
+<nav id="site-switcher-panel" class="ss-panel ss-list" aria-label="Сайты Manga-shi, Anime-shi и Ranobe-shi" x-cloak x-show="open" x-transition.opacity.duration.120ms>
+<a href="/" class="ss-item" aria-current="page" @click="open = false"><span class="ss-mark"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75M386 453c0 61.6-.001 112.337-.002 112.75-.002.413 11.935.884 26.524 1.049l26.528.299-.275-66.049c-.151-36.327.044-65.937.434-65.799.389.137 4.928 7 10.085 15.25 25.016 40.017 41.922 66.895 47.646 75.75l6.302 9.75h19.541l15.482-24.75a8877.04 8877.04 0 0 0 43.42-70.213c1.838-3.005 3.786-5.908 4.328-6.45.649-.649.987 21.849.987 65.713V567h54V341l-25.75.056-25.75.056-9.152 14.194c-20.864 32.359-67.185 102.84-67.699 103.01-.305.101-8.591-12.191-18.414-27.316-9.823-15.125-27.005-41.562-38.181-58.75L435.733 341H386v112" fill-rule="evenodd"/></svg></span><span class="ss-text"><span class="ss-name">Manga<span>-shi</span></span><span class="ss-desc">манга, манхва, маньхуа</span></span><span class="ss-note">вы здесь</span></a>
+<a href="https://anime-shi.org/" class="ss-item" hx-boost="false"><span class="ss-mark ss-anime"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75"/><path fill="currentColor" fill-rule="evenodd" d="M249 290h527v42h-527Z"/><path fill="currentColor" fill-rule="evenodd" d="M521.6 297.5L391.6 188.5L372.4 211.5L502.4 320.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M521.6 320.5L651.6 211.5L632.4 188.5L502.4 297.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M366 178h40v40h-40Z"/><path fill="currentColor" fill-rule="evenodd" d="M618 178h40v40h-40Z"/><path fill="currentColor" fill-rule="evenodd" d="M396.1 570.9L479.8 363.0L544.2 363.0L627.9 570.9L574.6 570.9L555.3 523.1L468.7 523.1L449.4 570.9Z M512.0 415.4L538.6 481.7L485.4 481.7Z"/></svg></span><span class="ss-text"><span class="ss-name">Anime<span>-shi</span></span><span class="ss-desc">аниме онлайн</span></span><span class="ss-note"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+<a href="https://ranobe-shi.org/" class="ss-item" hx-boost="false"><span class="ss-mark ss-ranobe"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75"/><path fill="currentColor" fill-rule="evenodd" transform="translate(104.52 82.02) scale(0.6430)" d="M 441.462 368.250 C 441.201 368.938, 441.103 462.875, 441.244 577 L 441.500 784.500 473.432 784.764 C 498.313 784.970, 505.542 784.749, 506.167 783.764 C 506.608 783.069, 506.976 704.538, 506.985 609.250 L 507 436 594.250 436.003 C 688.494 436.007, 689.991 436.079, 706.476 441.461 C 727.103 448.194, 745.084 464.033, 752.960 482.407 C 758.049 494.280, 759.438 502.525, 759.461 521 C 759.487 541.207, 758.040 548.157, 750.719 563 C 747.296 569.940, 744.781 573.248, 737.013 581.025 C 728.901 589.147, 726.101 591.237, 718 595.219 C 709.315 599.488, 691.569 604.969, 686.361 604.991 C 683.162 605.005, 680.492 607.912, 678.546 613.500 C 668.496 642.359, 655.425 665.248, 641.750 677.938 C 639.688 679.852, 638 681.769, 638 682.197 C 638 683.214, 639.610 685.163, 651 697.931 C 667.815 716.782, 685.998 737.192, 696.886 749.438 C 702.724 756.004, 712.382 766.691, 718.349 773.188 L 729.198 785 773.040 785 C 797.524 785, 817.124 784.608, 817.431 784.111 C 817.969 783.240, 801.758 764.319, 783.492 744.500 C 778.423 739, 772.301 732.213, 769.888 729.419 C 767.475 726.624, 755.375 713.171, 743 699.523 C 730.625 685.876, 719.276 673.256, 717.780 671.479 L 715.059 668.249 725.280 665.010 C 794.739 642.996, 834.481 578.660, 826.948 500.424 C 823.623 465.885, 810.243 434.862, 789.121 412.718 C 770.099 392.776, 747.856 380.432, 717 372.693 C 695.015 367.179, 690.161 367.003, 560.719 367.001 C 466.613 367, 441.839 367.260, 441.462 368.250  M 695.500 502.769 C 690.915 503.740, 666.329 512.274, 657.270 516.039 C 634.345 525.567, 607.039 542.211, 590.500 556.738 C 563.246 580.676, 545.488 610.346, 538.270 644 C 536.261 653.370, 535.791 658.464, 535.731 671.500 C 535.691 680.300, 536.212 691.100, 536.889 695.500 C 539.316 711.274, 546.147 734.522, 553.555 752.215 L 556.785 759.930 554.761 763.715 C 553.648 765.797, 549.647 773.230, 545.869 780.234 C 542.091 787.238, 539 793.194, 539 793.471 C 539 794.212, 561.045 835.288, 562.222 836.739 C 562.775 837.420, 563.582 837.758, 564.017 837.489 C 564.452 837.221, 570.059 827.334, 576.478 815.520 C 585.588 798.751, 587.990 793.542, 587.432 791.770 C 587.038 790.521, 583.105 782.777, 578.692 774.559 L 570.669 759.619 572.411 751.059 C 576.517 730.884, 584.872 711.130, 595.064 697.500 C 599.636 691.386, 609.965 681.354, 620 673.281 C 630.018 665.221, 637.846 656.847, 643.429 648.215 C 649.004 639.598, 657.754 621.746, 658.633 617.197 C 659.257 613.966, 659.208 613.909, 656.386 614.607 C 641.023 618.405, 619.228 628.053, 605.557 637.107 C 586.902 649.463, 570.963 669.708, 564.310 689.500 C 562.228 695.691, 562.027 695.980, 562.569 692 C 564.367 678.808, 573.032 659.786, 583.748 645.508 C 598.741 625.532, 627.346 605.716, 655.777 595.610 C 667.330 591.504, 668.405 590.717, 671.309 584.247 C 678.341 568.577, 699.848 504.396, 698.470 503.192 C 697.936 502.726, 696.600 502.536, 695.500 502.769"/></svg></span><span class="ss-text"><span class="ss-name">Ranobe<span>-shi</span></span><span class="ss-desc">ранобэ и новеллы</span></span><span class="ss-note"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+</nav>
+</div>
+
+                </div>
+
+                <nav class="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap text-xs font-bold tracking-widest uppercase text-zinc-400">
+                    <a href="/" class="hover:text-white transition-colors">Главная</a>
+                    <a href="/catalog/" class="hover:text-white transition-colors">Каталог</a>
+                    <a href="/genres/" class="hover:text-white transition-colors">Жанры</a>
+                    <a href="/collections/" class="hover:text-white transition-colors">Подборки</a>
+                    <a href="/leaderboard/" class="hover:text-white transition-colors">Топ</a>
+                    
+                </nav>
+            </div>
+
+            <div class="flex flex-nowrap items-center gap-0.5 sm:gap-1 text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest min-w-0">
+                
+                <div
+                    class="relative shrink-0"
+                    x-data="{
+                        open: false,
+                        focusSearch() {
+                            const desktop = document.getElementById('header-search-desktop');
+                            if (desktop && desktop.offsetParent !== null) { desktop.focus(); desktop.select(); return; }
+                            this.open = true;
+                            this.$nextTick(() => document.getElementById('header-search-mobile').focus());
+                        }
+                    }"
+                    @keydown.escape.window="open = false"
+                    
+                    @keydown.window="if (($event.ctrlKey || $event.metaKey) && $event.code === 'KeyK') { $event.preventDefault(); focusSearch(); }"
+                >
+                    
+                    <a
+                        href="/catalog/"
+                        hx-boost="false"
+                        class="inline-flex lg:hidden shrink-0 items-center justify-center w-9 h-9 rounded-full text-zinc-400 hover:text-white transition-colors"
+                        aria-label="Поиск"
+                        @click.prevent="open = !open; if (open) $nextTick(() => document.getElementById('header-search-mobile').focus())"
+                    >
+                        <i class="ph ph-magnifying-glass text-xl"></i>
+                    </a>
+                    <div class="hidden lg:flex items-center">
+                        <i class="ph ph-magnifying-glass text-[15px] text-zinc-500 absolute left-0 pointer-events-none"></i>
+                        <input
+                            type="search"
+                            id="header-search-desktop"
+                            name="q"
+                            placeholder="Поиск манги"
+                            autocomplete="off"
+                            class="w-56 xl:w-52 2xl:w-64 bg-transparent border-0 border-b border-zinc-800 focus:border-white outline-none text-[11px] font-bold uppercase tracking-[0.2em] text-white placeholder:text-zinc-500 pl-6 pr-14 py-1.5 transition-colors ny-search"
+                            hx-get="/api/search/suggest/"
+                            hx-trigger="input changed delay:300ms"
+                            hx-target="#header-search-results-desktop"
+                            hx-swap="innerHTML"
+                            hx-push-url="false"
+                            hx-select="#search-suggest-root"
+                            hx-sync="this:replace"
+                            @focus="open = true"
+                            @input="open = true"
+                            @blur="setTimeout(() => open = false, 180)"
+                            @keydown.enter="if ($event.target.value.trim()) window.location.href = '/catalog/?q=' + encodeURIComponent($event.target.value.trim())"
+                        >
+                        <span
+                            class="absolute right-0 pointer-events-none text-zinc-600 text-[9px] font-bold uppercase tracking-widest ny-search-hint"
+                            x-show="!open"
+                            aria-hidden="true"
+                        >Ctrl K</span>
+                        
+                        <div
+                            id="header-search-results-desktop"
+                            class="absolute top-full left-0 right-0 mt-1 z-50"
+                            x-show="open"
+                            x-cloak
+                            @mousedown.prevent
+                            @click="open = false; document.getElementById('header-search-desktop').blur()"
+                        ></div>
+                    </div>
+                    <div
+                        class="lg:hidden fixed left-0 right-0 top-16 px-3 z-50" data-over-ads
+                        x-show="open"
+                        x-cloak
+                        @click.outside="open = false"
+                    >
+                        <div class="relative">
+                            <i class="ph ph-magnifying-glass text-base text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input
+                                type="search"
+                                id="header-search-mobile"
+                                name="q"
+                                placeholder="Поиск манги"
+                                autocomplete="off"
+                                class="w-full bg-zinc-900 border border-zinc-700 focus:border-zinc-500 outline-none text-base text-white placeholder:text-zinc-500 pl-9 pr-3 py-3 transition-colors"
+                                hx-get="/api/search/suggest/"
+                                hx-trigger="input changed delay:300ms"
+                                hx-target="#header-search-results-mobile"
+                                hx-swap="innerHTML"
+                                hx-push-url="false"
+                                hx-select="#search-suggest-root"
+                                hx-sync="this:replace"
+                                @keydown.enter="if ($event.target.value.trim()) window.location.href = '/catalog/?q=' + encodeURIComponent($event.target.value.trim())"
+                            >
+                        </div>
+                        
+                        <div id="header-search-results-mobile" class="mt-1" @click="open = false"></div>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    class="hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-zinc-400 hover:text-white transition-colors"
+                    data-theme-toggle
+                    aria-label="Сменить тему"
+                    aria-pressed="false"
+                >
+                    <i class="ph ph-sun text-xl" data-theme-icon></i>
+                    <span class="sr-only" data-theme-label>Сменить тему</span>
+                </button>
+                
+                
+                <button type="button" data-ny-snow-toggle class="ny-snow-btn hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-zinc-400 hover:text-white transition-colors" aria-pressed="true" aria-label="Снег" title="Снег: вкл/выкл">
+                    <i class="ph ph-snowflake text-xl"></i>
+                </button>
+                
+                <button type="button" onclick="window.nyIntro && window.nyIntro.open()" class="ny-head-tree hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full transition-colors" aria-label="Новый год с 15 декабря" title="Новый год с 15 декабря">
+                    <i class="ph-fill ph-tree-evergreen" style="font-size: 22px"></i>
+                </button>
+                
+                
+                
+                
+<button type="button" data-spin-open class="relative inline-flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-amber-400 hover:text-amber-300 transition-colors" aria-label="Крутка">
+    <i class="ph ph-dice-five" style="font-size: 22px"></i>
+    <span data-spin-count class="spin-count is-empty">0</span>
+</button>
+
+                
+                
+                    <a href="/login/" aria-label="Вход" class="hover:text-white transition-colors text-zinc-400 inline-flex shrink-0 items-center justify-center gap-2 w-9 h-9 -mr-2 sm:w-auto sm:h-auto sm:mr-0">
+                        <i class="ph ph-sign-in text-lg sm:hidden"></i>
+                        <span class="hidden sm:inline">Вход</span>
+                    </a>
+                
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div 
+            data-mobile-menu-panel
+            x-show="mobileMenuOpen" 
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            class="xl:hidden absolute top-16 left-0 w-full bg-black/95 backdrop-blur-md border-b border-zinc-800 flex flex-col p-4 gap-4 z-40 mm-compact"
+            x-cloak
+            @click.outside="mobileMenuOpen = false"
+        >
+            
+            <style>
+            .mm-compact{display:grid;grid-template-columns:1fr 1fr;gap:.125rem .5rem}
+            .mm-compact>.ss-list-mobile{grid-column:1/-1;margin-bottom:.5rem}
+            .mm-compact>.mm-group{display:contents}
+            .mm-compact>a,.mm-compact>button,.mm-compact>.mm-group>a,.mm-compact>.mm-group>button,.mm-foot>a,.mm-foot>button{font-size:.75rem;letter-spacing:.06em;padding:.625rem .375rem;gap:.5rem;min-width:0;white-space:nowrap;overflow:hidden}
+            .mm-compact>*,.mm-compact>.mm-group>*{order:1}
+            .mm-compact>.ss-list-mobile{order:0}
+            .mm-compact .mm-sep{order:2;grid-column:1/-1;border-top:1px solid var(--border-color);margin:.25rem 0}
+            .mm-compact .mm-act1{order:3}
+            .mm-compact .mm-act2{order:4}
+            .mm-compact>.mm-foot{order:5}
+            .mm-foot{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.125rem .5rem;border-top:1px solid var(--border-color);margin-top:.25rem;padding-top:.25rem}
+            .mm-theme .mm-dark,html.theme-light .mm-theme .mm-light{display:none}
+            html.theme-light .mm-theme .mm-dark{display:contents}
+            .mm-theme .mm-light{display:contents}
+            </style>
+            <nav class="ss-list ss-list-mobile" aria-label="Сайты Manga-shi, Anime-shi и Ranobe-shi">
+<a href="/" class="ss-item" aria-current="page" @click="mobileMenuOpen = false"><span class="ss-mark"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75M386 453c0 61.6-.001 112.337-.002 112.75-.002.413 11.935.884 26.524 1.049l26.528.299-.275-66.049c-.151-36.327.044-65.937.434-65.799.389.137 4.928 7 10.085 15.25 25.016 40.017 41.922 66.895 47.646 75.75l6.302 9.75h19.541l15.482-24.75a8877.04 8877.04 0 0 0 43.42-70.213c1.838-3.005 3.786-5.908 4.328-6.45.649-.649.987 21.849.987 65.713V567h54V341l-25.75.056-25.75.056-9.152 14.194c-20.864 32.359-67.185 102.84-67.699 103.01-.305.101-8.591-12.191-18.414-27.316-9.823-15.125-27.005-41.562-38.181-58.75L435.733 341H386v112" fill-rule="evenodd"/></svg></span><span class="ss-text"><span class="ss-name">Manga<span>-shi</span></span><span class="ss-desc">манга, манхва, маньхуа</span></span><span class="ss-note">вы здесь</span></a>
+<a href="https://anime-shi.org/" class="ss-item" hx-boost="false"><span class="ss-mark ss-anime"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75"/><path fill="currentColor" fill-rule="evenodd" d="M249 290h527v42h-527Z"/><path fill="currentColor" fill-rule="evenodd" d="M521.6 297.5L391.6 188.5L372.4 211.5L502.4 320.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M521.6 320.5L651.6 211.5L632.4 188.5L502.4 297.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M366 178h40v40h-40Z"/><path fill="currentColor" fill-rule="evenodd" d="M618 178h40v40h-40Z"/><path fill="currentColor" fill-rule="evenodd" d="M396.1 570.9L479.8 363.0L544.2 363.0L627.9 570.9L574.6 570.9L555.3 523.1L468.7 523.1L449.4 570.9Z M512.0 415.4L538.6 481.7L485.4 481.7Z"/></svg></span><span class="ss-text"><span class="ss-name">Anime<span>-shi</span></span><span class="ss-desc">аниме онлайн</span></span><span class="ss-note"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+<a href="https://ranobe-shi.org/" class="ss-item" hx-boost="false"><span class="ss-mark ss-ranobe"><svg class="ss-logo" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill="currentColor" d="M249.017 447.75c.02 176.034-.426 164.793 7.149 180.084 7.488 15.117 21.203 26.667 38.334 32.284 6.851 2.247 8.189 2.31 63 2.945 61.088.709 60.513.658 79.925 7.108 19.289 6.409 41.693 19.377 63.315 36.649 5.633 4.499 10.808 8.164 11.5 8.145.693-.02 5.76-3.652 11.26-8.072 21.136-16.985 43.549-29.976 62.675-36.327 20.67-6.864 19.882-6.79 80.325-7.549 61.561-.773 60.097-.611 74.91-8.301 17.861-9.271 29.994-26.994 33.572-49.038.639-3.938 1.006-62.303 1.01-160.928L776 290h-42.97l-.265 156.75c-.295 174.217.306 159.115-6.629 166.592-6.824 7.356-4.628 7.091-64.136 7.757-60.577.678-62.76.903-88 9.069-16.829 5.445-45.926 20.473-58.273 30.096l-3.772 2.94-10.153-6.737c-19.575-12.991-43.014-23.909-62.408-29.071-21.548-5.736-20.251-5.631-77.975-6.284l-54.081-.612-4.892-3.026c-3.031-1.875-6.045-4.89-7.92-7.922l-3.026-4.895-.262-157.328L290.976 290H249l.017 157.75"/><path fill="currentColor" fill-rule="evenodd" transform="translate(104.52 82.02) scale(0.6430)" d="M 441.462 368.250 C 441.201 368.938, 441.103 462.875, 441.244 577 L 441.500 784.500 473.432 784.764 C 498.313 784.970, 505.542 784.749, 506.167 783.764 C 506.608 783.069, 506.976 704.538, 506.985 609.250 L 507 436 594.250 436.003 C 688.494 436.007, 689.991 436.079, 706.476 441.461 C 727.103 448.194, 745.084 464.033, 752.960 482.407 C 758.049 494.280, 759.438 502.525, 759.461 521 C 759.487 541.207, 758.040 548.157, 750.719 563 C 747.296 569.940, 744.781 573.248, 737.013 581.025 C 728.901 589.147, 726.101 591.237, 718 595.219 C 709.315 599.488, 691.569 604.969, 686.361 604.991 C 683.162 605.005, 680.492 607.912, 678.546 613.500 C 668.496 642.359, 655.425 665.248, 641.750 677.938 C 639.688 679.852, 638 681.769, 638 682.197 C 638 683.214, 639.610 685.163, 651 697.931 C 667.815 716.782, 685.998 737.192, 696.886 749.438 C 702.724 756.004, 712.382 766.691, 718.349 773.188 L 729.198 785 773.040 785 C 797.524 785, 817.124 784.608, 817.431 784.111 C 817.969 783.240, 801.758 764.319, 783.492 744.500 C 778.423 739, 772.301 732.213, 769.888 729.419 C 767.475 726.624, 755.375 713.171, 743 699.523 C 730.625 685.876, 719.276 673.256, 717.780 671.479 L 715.059 668.249 725.280 665.010 C 794.739 642.996, 834.481 578.660, 826.948 500.424 C 823.623 465.885, 810.243 434.862, 789.121 412.718 C 770.099 392.776, 747.856 380.432, 717 372.693 C 695.015 367.179, 690.161 367.003, 560.719 367.001 C 466.613 367, 441.839 367.260, 441.462 368.250  M 695.500 502.769 C 690.915 503.740, 666.329 512.274, 657.270 516.039 C 634.345 525.567, 607.039 542.211, 590.500 556.738 C 563.246 580.676, 545.488 610.346, 538.270 644 C 536.261 653.370, 535.791 658.464, 535.731 671.500 C 535.691 680.300, 536.212 691.100, 536.889 695.500 C 539.316 711.274, 546.147 734.522, 553.555 752.215 L 556.785 759.930 554.761 763.715 C 553.648 765.797, 549.647 773.230, 545.869 780.234 C 542.091 787.238, 539 793.194, 539 793.471 C 539 794.212, 561.045 835.288, 562.222 836.739 C 562.775 837.420, 563.582 837.758, 564.017 837.489 C 564.452 837.221, 570.059 827.334, 576.478 815.520 C 585.588 798.751, 587.990 793.542, 587.432 791.770 C 587.038 790.521, 583.105 782.777, 578.692 774.559 L 570.669 759.619 572.411 751.059 C 576.517 730.884, 584.872 711.130, 595.064 697.500 C 599.636 691.386, 609.965 681.354, 620 673.281 C 630.018 665.221, 637.846 656.847, 643.429 648.215 C 649.004 639.598, 657.754 621.746, 658.633 617.197 C 659.257 613.966, 659.208 613.909, 656.386 614.607 C 641.023 618.405, 619.228 628.053, 605.557 637.107 C 586.902 649.463, 570.963 669.708, 564.310 689.500 C 562.228 695.691, 562.027 695.980, 562.569 692 C 564.367 678.808, 573.032 659.786, 583.748 645.508 C 598.741 625.532, 627.346 605.716, 655.777 595.610 C 667.330 591.504, 668.405 590.717, 671.309 584.247 C 678.341 568.577, 699.848 504.396, 698.470 503.192 C 697.936 502.726, 696.600 502.536, 695.500 502.769"/></svg></span><span class="ss-text"><span class="ss-name">Ranobe<span>-shi</span></span><span class="ss-desc">ранобэ и новеллы</span></span><span class="ss-note"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
+</nav>
+
+            
+            
+            <button type="button" class="ny-nav-link flex items-center gap-3 text-sm font-bold tracking-widest uppercase transition-colors p-2 rounded hover:bg-white/5 text-left" @click="mobileMenuOpen = false; window.nyIntro && window.nyIntro.open()">
+                <i class="ph-fill ph-tree-evergreen text-xl"></i>
+                Новый год<span class="text-[10px] tracking-[0.2em] text-zinc-500">с 15.12</span>
+            </button>
+            
+            <button type="button" data-ny-snow-toggle class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5 text-left" aria-pressed="true">
+                <i class="ph ph-snowflake text-xl"></i><span data-ny-snow-label>Снег: вкл</span>
+            </button>
+            
+            <a href="/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                <i class="ph ph-house text-xl"></i>
+                Главная
+            </a>
+            <a href="/catalog/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                <i class="ph ph-compass text-xl"></i>
+                Каталог
+            </a>
+            <a href="/genres/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                <i class="ph ph-tag text-xl"></i>
+                Жанры
+            </a>
+            <a href="/collections/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                <i class="ph ph-stack text-xl"></i>
+                Подборки
+            </a>
+            
+            <div class="mm-group border-t border-zinc-800 pt-2 mt-1 flex flex-col gap-2">
+                
+                <a href="/leaderboard/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                    <i class="ph ph-ranking text-xl text-amber-400"></i>
+                    Лидерборд
+                </a>
+                
+                
+                
+                <a href="/teams/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                    <i class="ph ph-users-three text-xl"></i>
+                    Команды
+                </a>
+            </div>
+            <div class="mm-foot">
+                <a href="/support/" class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
+                    <i class="ph ph-question text-xl"></i>
+                    Помощь
+                </a>
+                <button type="button" data-theme-toggle class="mm-theme flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5 text-left" aria-label="Сменить тему">
+                    <span class="mm-light"><i class="ph ph-sun text-xl"></i>Светлая тема</span>
+                    <span class="mm-dark"><i class="ph ph-moon text-xl"></i>Тёмная тема</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+
+    <main id="page-content" class="min-w-0">
+        
+
+
+        
+<div class="max-w-4xl mx-auto px-4 py-10">
+
+    <nav class="mb-6 text-[10px] font-black uppercase tracking-widest text-zinc-500">
+        <a href="/manga/bluelock/" class="hover:text-white transition">Синяя тюрьма: Блю лок / Blue lock</a>
+        <span class="mx-2 text-zinc-700">/</span>
+        <span class="text-zinc-400">Главы</span>
+    </nav>
+
+    <h1 class="text-xl sm:text-2xl font-black uppercase tracking-widest mb-8">
+        Синяя тюрьма: Блю лок / Blue lock: главы, страница 25
+    </h1>
+
+    <div id="chapters-list" class="space-y-3">
+        
+<a href="/manga/bluelock/glava-137/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 137</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4135"
+            x-data="chapterLike(4135, false, 11, '/chapters/4135/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-136/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 136</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4134"
+            x-data="chapterLike(4134, false, 11, '/chapters/4134/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-135/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 135</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4133"
+            x-data="chapterLike(4133, false, 9, '/chapters/4133/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-134/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 134</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4132"
+            x-data="chapterLike(4132, false, 9, '/chapters/4132/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-133/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 133</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4131"
+            x-data="chapterLike(4131, false, 10, '/chapters/4131/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-132/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 132</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4130"
+            x-data="chapterLike(4130, false, 10, '/chapters/4130/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-131/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 131</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4129"
+            x-data="chapterLike(4129, false, 10, '/chapters/4129/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-130/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 130</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4128"
+            x-data="chapterLike(4128, false, 13, '/chapters/4128/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-129/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 129</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4126"
+            x-data="chapterLike(4126, false, 11, '/chapters/4126/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-128/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 128</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        <button type="button"
+            data-chapter-like="4125"
+            x-data="chapterLike(4125, false, 9, '/chapters/4125/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+
+    </div>
+
+    <nav class="flex items-center justify-between gap-4 mt-10">
+        
+        <a
+            href="?chapter_sort=latest&page=24"
+            class="inline-flex items-center gap-2 border border-zinc-700 bg-black/60 px-5 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white hover:border-zinc-500 hover:bg-black/80 transition"
+        >
+            <i class="ph ph-arrow-left"></i> Назад
+        </a>
+        
+
+        <span class="text-[10px] font-black uppercase tracking-widest text-zinc-600">
+            25 из 38
+        </span>
+
+        
+        <a
+            href="?chapter_sort=latest&page=26"
+            class="inline-flex items-center gap-2 border border-zinc-700 bg-black/60 px-5 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white hover:border-zinc-500 hover:bg-black/80 transition"
+        >
+            Дальше <i class="ph ph-arrow-right"></i>
+        </a>
+        
+    </nav>
+
+    <div class="mt-10">
+        <a href="/manga/bluelock/" class="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition">
+            Вернуться к тайтлу
+        </a>
+    </div>
+
+</div>
+
+        
+
+
+
+        
+        
+    </main>
+    
+    
+    <div id="ny-site" hidden data-soon="1"></div>
+    
+
+<style>
+    .nyi[hidden] { display: none; }
+    .nyi { position: fixed; inset: 0; z-index: 2147483641; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .74); animation: nyiFade .2s ease-out; }
+    .nyi-card { --c-bg: #0c0c0e; --c-text: #f4f4f5; --c-dim: #a1a1aa; --c-line: #27272a; --c-red: #ef4444;
+        position: relative; width: 100%; max-width: 380px; max-height: calc(100dvh - 32px); overflow: auto; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-line); animation: nyiUp .3s cubic-bezier(.2, .9, .3, 1); }
+    html.theme-light .nyi-card { --c-bg: #fff; --c-text: #18181b; --c-dim: #52525b; --c-line: #e4e4e7; --c-red: #dc2626; }
+    .nyi-x { position: absolute; z-index: 3; top: 6px; right: 6px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; background: rgba(8, 18, 38, .55); color: #e2e8f0; font-size: 18px; cursor: pointer; }
+    .nyi-x:hover { background: rgba(8, 18, 38, .85); color: #fff; }
+    .nyi-step[hidden] { display: none; }
+    /* Ночная сцена: картинка, поэтому в светлой теме тоже ночь. Снег точками, сугроб внизу. */
+    .nyi-scene { position: relative; height: 208px; overflow: hidden; background: linear-gradient(180deg, #071023 0%, #0f2244 62%, #1a3462 100%); }
+    .nyi-scene::before { content: ""; position: absolute; inset: 0; opacity: .75; background-size: 130px 96px; background-image:
+        radial-gradient(1.6px 1.6px at 14px 22px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 62px 8px, #dbeafe 60%, transparent 61%),
+        radial-gradient(2px 2px at 96px 48px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 40px 70px, #fff 60%, transparent 61%),
+        radial-gradient(1.6px 1.6px at 118px 84px, #e0f2fe 60%, transparent 61%); }
+    .nyi-ground { position: absolute; left: -12%; right: -12%; bottom: -44px; height: 78px; background: linear-gradient(180deg, #f8fbff, #d6e8fb); border-radius: 50%; }
+    .nyi-tree { position: absolute; left: 50%; bottom: 6px; height: 196px; aspect-ratio: 360 / 440; transform: translateX(-50%); }
+    .nyi-tree img { position: absolute; }
+    .nyi-tree img:first-child { inset: 0; width: 100%; height: 100%; }
+    /* Шаг 1: страница главы (панели со штриховкой, растром и облачком), игрушка на нитке у края. */
+    .nyi-page { position: absolute; left: 50%; margin-left: -96px; top: 18px; width: 150px; height: 212px; background: #e7e5e0; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+    .nyi-page i { position: absolute; border: 2px solid #1c1917; background-color: #fafaf9; }
+    .nyi-page .p1 { left: 7px; right: 7px; top: 7px; height: 33%; background-image: repeating-linear-gradient(112deg, transparent 0 5px, rgba(28, 25, 23, .32) 5px 6px); }
+    .nyi-page .p2 { left: 7px; width: 47%; top: calc(33% + 13px); bottom: 7px; }
+    .nyi-page .p3 { left: calc(47% + 13px); right: 7px; top: calc(33% + 13px); bottom: 7px; background-image: radial-gradient(#78716c 1px, transparent 1.3px); background-size: 5px 5px; }
+    .nyi-page b { position: absolute; left: 12%; top: calc(33% + 24px); width: 34%; height: 17%; border: 2px solid #1c1917; border-radius: 50%; background: #fff no-repeat;
+        background-image: linear-gradient(#57534e, #57534e), linear-gradient(#57534e, #57534e); background-size: 52% 2px, 36% 2px; background-position: 50% 38%, 50% 64%; }
+    .nyi-hang { position: absolute; left: 50%; margin-left: 44px; top: 0; width: 52px; height: 96px; transform-origin: 50% 0; animation: nyiSwing 2.8s ease-in-out infinite; }
+    .nyi-hang span { position: absolute; left: 50%; top: 0; width: 1px; height: 32px; background: rgba(203, 213, 225, .75); }
+    .nyi-hang img { position: absolute; left: 2px; top: 30px; width: 48px; height: 60px; filter: drop-shadow(0 0 10px rgba(250, 204, 21, .55)) drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+    .nyi-tap { position: absolute; left: 50%; margin-left: 52px; top: 52px; width: 36px; height: 36px; border: 2px solid #fbbf24; border-radius: 50%; opacity: .8; }
+    .nyi-hint { position: absolute; z-index: 2; right: 50%; margin-right: -38px; top: 52px; padding: 5px 9px; background: rgba(9, 9, 11, .72); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .nyi-hint::after { content: ""; position: absolute; left: 100%; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left-color: rgba(9, 9, 11, .72); }
+    /* Шаг 3: общая ёлка и ступени подарков (пороги TREE_STEPS по доле от финала). */
+    .nyi-scene.is-shared .nyi-tree { bottom: 34px; height: 168px; }
+    .nyi-scene.is-shared .nyi-ground { bottom: -50px; }
+    .nyi-track { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; height: 6px; background: rgba(255, 255, 255, .18); }
+    .nyi-track > div { position: absolute; inset: 0 45% 0 0; background: #fbbf24; }
+    .nyi-track > span { position: absolute; top: -9px; width: 24px; height: 24px; margin-left: -12px; display: flex; align-items: center; justify-content: center; background: #fbbf24; color: #422006; font-size: 13px; }
+    .nyi-track > span.is-next { background: #1e3a66; color: #93c5fd; box-shadow: inset 0 0 0 1px #3b5b8f; }
+    /* Шаг адвента: окошки календаря. */
+    .nyi-cal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; }
+    .nyi-cal span { height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #cbd5e1; font-size: 14px; font-weight: 900; }
+    .nyi-cal span.is-open { color: #fbbf24; font-size: 18px; }
+    .nyi-cal span.is-today { color: #fff; border-color: #ef4444; box-shadow: inset 0 0 0 1px #ef4444; }
+    /* Текст шага. Полоса шагов одна на окно и стоит сразу под сценой. */
+    .nyi-dots { position: absolute; left: 18px; right: 18px; top: 224px; display: flex; gap: 4px; }
+    .nyi-dots span { flex: 1; height: 3px; background: var(--c-line); }
+    .nyi-dots span.is-on { background: var(--c-red); }
+    .nyi-body { min-height: 210px;padding: 31px 18px 0; }
+    .nyi-body h3 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; text-wrap: balance; }
+    .nyi-body p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--c-dim); }
+    .nyi-rows { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
+    .nyi-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--c-line); font-size: 13px; color: var(--c-dim); }
+    .nyi-rows b { color: var(--c-text); font-weight: 800; }
+    .nyi-nav { display: flex; gap: 8px; padding: 16px 18px 18px; }
+    .nyi-nav > * { flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c-line); background: transparent; color: var(--c-text); font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+    .nyi-nav > *:hover { border-color: var(--c-dim); }
+    .nyi-nav > .is-main { border-color: var(--c-red); background: var(--c-red); color: #fff; }
+    .nyi-nav > .is-main:hover { filter: brightness(1.08); }
+    .nyi-nav > [hidden] { display: none; }
+    .nyi-nav > *:focus-visible, .nyi-x:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
+    @keyframes nyiFade { from { opacity: 0; } }
+    @keyframes nyiUp { from { transform: translateY(24px); opacity: 0; } }
+    @keyframes nyiSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @media (prefers-reduced-motion: reduce) { .nyi, .nyi-card, .nyi-hang { animation: none; } }
+</style>
+<div class="nyi" id="ny-intro" hidden role="dialog" aria-modal="true" aria-labelledby="nyi-title-0">
+    <div class="nyi-card">
+        <button type="button" class="nyi-x" data-nyi-close aria-label="Закрыть"><i class="ph ph-x"></i></button>
+
+        <div class="nyi-step" data-nyi-step>
+            <div class="nyi-scene" aria-hidden="true">
+                <div class="nyi-page"><i class="p1"></i><i class="p2"></i><i class="p3"></i><b></b></div>
+                <div class="nyi-hang"><span></span><img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt=""></div>
+                <span class="nyi-tap"></span>
+                <span class="nyi-hint">Нажмите на игрушку</span>
+            </div>
+            <div class="nyi-body">
+                <h3 id="nyi-title-0">Игрушки в главах</h3>
+                <p>С 15 декабря по 15 января у края страницы иногда висит ёлочная игрушка. Нажмите, и она на вашей ёлке. До трёх в день. Игрушки хранятся в аккаунте, поэтому нужно войти.</p>
+            </div>
+        </div>
+
+        <div class="nyi-step" data-nyi-step hidden>
+            <div class="nyi-scene" aria-hidden="true">
+                <div class="nyi-ground"></div>
+                <div class="nyi-tree">
+                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
+                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
+                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
+                </div>
+            </div>
+            <div class="nyi-body">
+                <h3>Наряжайте свою ёлку</h3>
+                <p>12 видов игрушек, есть редкие и звезда.</p>
+                <ul class="nyi-rows">
+                    <li>13 игрушек<b>новогодняя рамка</b></li>
+                    <li>30 игрушек<b>значок у ника</b></li>
+                    <li>5 повторов<b>одна крутка</b></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="nyi-step" data-nyi-step hidden>
+            <div class="nyi-scene is-shared" aria-hidden="true">
+                <div class="nyi-ground"></div>
+                <div class="nyi-tree">
+                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
+                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
+                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-icicle.792ef7564724.svg" alt="" style="left: 44.44%; top: 42.27%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
+                    <img src="/static/img/new_year/toy-lantern.c81c1383da85.svg" alt="" style="left: 24.72%; top: 58.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-mushroom.e3077b71e84e.svg" alt="" style="left: 63.61%; top: 58.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-cone.51b3189713f7.svg" alt="" style="left: 19.17%; top: 73.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-house.261c5d9afc49.svg" alt="" style="left: 52.5%; top: 73.18%; width: 11.67%;">
+                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
+                </div>
+                <div class="nyi-track">
+                    <div></div>
+                    <span style="left: 21%;"><i class="ph-fill ph-gift"></i></span>
+                    <span style="left: 43%;"><i class="ph-fill ph-gift"></i></span>
+                    <span class="is-next" style="left: 71%;"><i class="ph-fill ph-gift"></i></span>
+                    <span class="is-next" style="left: 100%;"><i class="ph-fill ph-crown-simple"></i></span>
+                </div>
+            </div>
+            <div class="nyi-body">
+                <h3>Общая ёлка</h3>
+                <p>Её наряжают главы всех читателей. На каждой ступени подарки всем, кто читал: крутки, а в конце Premium.</p>
+            </div>
+        </div>
+
+        
+
+        <div class="nyi-dots" aria-hidden="true"></div>
+        <div class="nyi-nav">
+            <button type="button" data-nyi-prev>Назад</button>
+            <button type="button" class="is-main" data-nyi-next>Далее</button>
+            <button type="button" class="is-main" data-nyi-done hidden>Понятно</button>
+        </div>
+    </div>
+</div>
+
+    <script src="/static/js/new_year.cab69ac05bff.js" defer></script>
+    
+
+    <footer class="mt-14 border-t border-white/5 bg-black/80 text-white transition-colors">
+    <div class="container mx-auto px-4 sm:px-6 py-12">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="space-y-4">
+                <a
+                    href="/"
+                    class="inline-flex items-center text-lg font-black tracking-[0.18em] uppercase hover:text-white transition-colors"
+                >
+                    MANGA<span class="text-zinc-400">-SHI</span>
+                </a>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Mangashi — место, где манга читается легко: быстрый каталог, удобный ридер и умные подборки.
+                </p>
+                <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+                    <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+                    Online &amp; VERSION 2.0
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                    <a
+                        href="https://www.rustore.ru/catalog/app/org.mangashi.app?utm_source=available_in_rustore&amp;utm_medium=org.mangashi.app&amp;rsm=1&amp;mt_link_id=iios36&amp;mt_sub1=org.mangashi.app"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex items-center gap-3"
+                        aria-label="Приложение Manga-Shi для Android в RuStore"
+                        hx-boost="false"
+                    >
+                        <img src="/static/manga/brand/app-icon-96.1d1c0f105830.png" width="40" height="40" alt="" loading="lazy" class="border border-white/10">
+                        <img src="/static/manga/brand/rustore-badge-dark.fc76cb751272.svg" width="111" height="40" alt="Скачайте из RuStore" loading="lazy" class="logo-light">
+                        <img src="/static/manga/brand/rustore-badge-light.ffa801fe0a24.svg" width="111" height="40" alt="Скачайте из RuStore" loading="lazy" class="logo-dark">
+                    </a>
+                </div>
+                <div x-data="pwaInstall()" x-cloak x-show="canInstall" class="pt-1">
+                    <button
+                        type="button"
+                        class="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                        @click="install()"
+                    >
+                        <i class="ph ph-device-mobile text-base"></i>
+                        Установить приложение
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.26em] text-zinc-400">Навигация</h3>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li>
+                        <a href="/catalog/" class="text-zinc-300 hover:text-white transition-colors">
+                            Каталог
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/genres/" class="text-zinc-300 hover:text-white transition-colors">
+                            Жанры
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/collections/" class="text-zinc-300 hover:text-white transition-colors">
+                            Подборки
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/library/" class="text-zinc-300 hover:text-white transition-colors">
+                            Библиотека
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/manga/random/" class="text-zinc-300 hover:text-white transition-colors">
+                            Случайный тайтл
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/notifications/" class="text-zinc-300 hover:text-white transition-colors">
+                            Уведомления
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile/settings/" class="text-zinc-300 hover:text-white transition-colors">
+                            Профиль
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.26em] text-zinc-400">Активность</h3>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li>
+                        <a href="/history/" class="text-zinc-300 hover:text-white transition-colors">
+                            История чтения
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/leaderboard/" class="text-zinc-300 hover:text-white transition-colors">
+                            Лидерборд
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/quests/" class="text-zinc-300 hover:text-white transition-colors">
+                            Ежедневные квесты
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/challenge/" class="text-zinc-300 hover:text-white transition-colors">
+                            Еженедельный челлендж
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.26em] text-zinc-400">Инфо</h3>
+                <ul class="mt-4 space-y-2 text-sm">
+                    <li>
+                        <a href="/support/" class="text-zinc-300 hover:text-white transition-colors">
+                            Поддержка
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/rights/" class="text-zinc-300 hover:text-white transition-colors">
+                            Правообладателям
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/dmca/" class="text-zinc-300 hover:text-white transition-colors">
+                            DMCA
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/terms/" class="text-zinc-300 hover:text-white transition-colors">
+                            Пользовательское соглашение
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/privacy/" class="text-zinc-300 hover:text-white transition-colors">
+                            Политика конфиденциальности
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/cookies/" class="text-zinc-300 hover:text-white transition-colors">
+                            Cookies
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/recommendations/" class="text-zinc-300 hover:text-white transition-colors">
+                            Правила рекомендаций
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/legal/premium-terms/" class="text-zinc-300 hover:text-white transition-colors">
+                            Оферта Premium
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.26em] text-zinc-400">Сообщество</h3>
+                <p class="mt-4 text-sm text-zinc-400">
+                    Присоединяйтесь к обсуждениям, анонсам и подборкам.
+                </p>
+                <div class="mt-4 flex items-center gap-3">
+                    <a
+                        href="https://telegram.me/manga_shi"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 hover:text-white hover:border-white/30 transition-colors"
+                        aria-label="Telegram"
+                        hx-boost="false"
+                    >
+                        <i class="ph ph-telegram-logo text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 border-t border-white/5 pt-6 text-xs text-zinc-500 flex flex-col gap-2">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span>© 2026 Mangashi 2.0. Все права защищены.</span>
+                <span class="text-zinc-400">Сделано с любовью для читателей.</span>
+            </div>
+            <span>
+                Вопросы по работе сайта, аккаунту и подписке:
+                <a class="text-zinc-300 hover:text-white transition-colors" href="/support/">поддержка</a>.
+                В случае нарушения авторских прав, пожалуйста, свяжитесь с нами по почте
+                <a class="text-zinc-300 hover:text-white transition-colors" href="mailto:support@manga-shi.org">support@manga-shi.org</a>.
+            </span>
+        </div>
+    </div>
+</footer>
+
+    
+    
+
+<nav id="bottom-nav" class="bottom-nav bottom-nav-float lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md border-t" aria-label="Мобильная навигация" data-track-url="/nav/track/">
+    <div class="grid grid-cols-5 items-end px-1 pt-1.5" style="padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));">
+        <a href="/" class="bottom-nav-tab" data-nav-tab="home">
+            <span class="relative"><i class="ph ph-house text-[22px]"></i></span>
+            <span class="bottom-nav-label">Главная</span>
+        </a>
+        <a href="/catalog/" class="bottom-nav-tab" data-nav-tab="catalog">
+            <span class="relative"><i class="ph ph-magnifying-glass text-[22px]"></i></span>
+            <span class="bottom-nav-label">Каталог</span>
+        </a>
+        
+        
+        <a
+            href="/catalog/"
+            class="bottom-nav-tab"
+            data-nav-tab="read"
+            data-guest-read-tab
+            aria-label="Читать"
+        >
+            <span class="bottom-nav-cta-box"><i class="ph ph-book-open text-[22px]"></i></span>
+            <span class="bottom-nav-label">Читать</span>
+        </a>
+        
+        <a href="/library/" class="bottom-nav-tab" data-nav-tab="library">
+            <span class="relative"><i class="ph ph-bookmark-simple text-[22px]"></i></span>
+            <span class="bottom-nav-label">Закладки</span>
+        </a>
+        
+        <a href="/login/" class="bottom-nav-tab" data-nav-tab="profile">
+            <span class="relative"><i class="ph ph-user text-[22px]"></i></span>
+            <span class="bottom-nav-label">Войти</span>
+        </a>
+        
+    </div>
+    
+</nav>
+<div id="bottom-sheet-mount"></div>
+
+
+    <div id="spin-sheet-mount" data-url="/spin/sheet/"></div>
+    
+
+
+<style>
+    /* Инвертированная CTA: белая на тёмной теме, тёмная на светлой */
+    .pwa-install-cta {
+        background-color: var(--page-text);
+        color: var(--page-bg);
+    }
+    .pwa-install-cta:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div
+    x-data="pwaInstall({ banner: true })"
+    x-cloak
+    x-show="bannerVisible"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="-translate-y-full opacity-0"
+    x-transition:enter-end="translate-y-0 opacity-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="translate-y-0 opacity-100"
+    x-transition:leave-end="-translate-y-full opacity-0"
+    class="fixed inset-x-0 top-16 z-40 border-b border-white/10 text-white shadow-2xl shadow-black/40"
+    style="background-color:var(--surface-raised);color:var(--page-text);"
+    role="region"
+    aria-label="Установка приложения Mangashi"
+>
+    <div class="container mx-auto flex min-h-14 items-center gap-3 px-4 py-2 sm:px-6">
+        <img
+            src="/static/manga/brand/icon-192.0a6a500752e1.png"
+            alt=""
+            class="h-8 w-8 shrink-0"
+            width="32"
+            height="32"
+        >
+        <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold text-white">Установить Mangashi как приложение</p>
+            <p class="text-xs text-zinc-400">Уведомления о новых главах из ваших закладок.</p>
+        </div>
+        <button
+            type="button"
+            class="pwa-install-cta shrink-0 border border-white/20 px-3 py-2 text-[11px] font-bold uppercase tracking-widest transition-opacity"
+            @click="install()"
+        >
+            Установить
+        </button>
+        <button
+            type="button"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+            aria-label="Закрыть"
+            @click="dismissBanner()"
+        >
+            <i class="ph ph-x text-base"></i>
+        </button>
+    </div>
+</div>
+
+
+    
+
+
+<div
+    x-data="pwaInstall()"
+    x-cloak
+    x-show="iosModalOpen"
+    x-trap.noscroll="iosModalOpen"
+    x-transition.opacity
+    class="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pwa-ios-install-title"
+    @keydown.escape.window="iosModalOpen = false"
+>
+    <div class="absolute inset-0" style="background-color:rgba(0,0,0,.78);" @click="iosModalOpen = false"></div>
+    <div class="relative w-full max-w-sm border border-white/10 p-5 text-white shadow-2xl shadow-black/60" style="background-color:var(--surface-raised);color:var(--page-text);">
+        <button
+            type="button"
+            class="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
+            aria-label="Закрыть"
+            @click="iosModalOpen = false"
+        >
+            <i class="ph ph-x text-base"></i>
+        </button>
+
+        <div class="flex items-center gap-3 pr-10">
+            <img
+                src="/static/manga/brand/apple-touch-icon-180.9b36b7bbea12.png"
+                alt=""
+                class="h-12 w-12 shrink-0"
+                width="48"
+                height="48"
+            >
+            <div>
+                <h2 id="pwa-ios-install-title" class="text-base font-black uppercase tracking-widest text-white">
+                    Установка на iPhone
+                </h2>
+                <p class="mt-1 text-xs text-zinc-400">Чтобы получать уведомления о новых главах из закладок.</p>
+            </div>
+        </div>
+
+        <div class="mt-5 flex items-center gap-3 border border-white/10 bg-white/5 p-3">
+            <div class="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/10 text-white">
+                <i class="ph ph-export text-xl"></i>
+            </div>
+            <p class="text-sm leading-relaxed text-zinc-300">
+                Найдите кнопку «Поделиться» в вашем браузере.
+            </p>
+        </div>
+
+        <ol class="mt-5 space-y-3 text-sm leading-relaxed text-zinc-300">
+            <li class="flex gap-3">
+                <span class="text-white">1.</span>
+                <span>Откройте меню «Поделиться».</span>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-white">2.</span>
+                <span>Выберите «На экран Домой».</span>
+            </li>
+            <li class="flex gap-3">
+                <span class="text-white">3.</span>
+                <span>Подтвердите добавление.</span>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+    
+    <div id="onboarding-mount"></div>
+    
+    <div id="premium-welcome-mount"></div>
+
+<script>
+    // Немедленная синхронизация reader-mode для предотвращения мигания шапки
+    (() => {
+        const pageContent = document.getElementById('page-content');
+        const isReader = Boolean(pageContent?.querySelector?.('[data-reader-page]'));
+        document.documentElement.classList.toggle('reader-mode', isReader);
+    })();
+</script>
+
+<script>
+    // Состояние лайков глав живёт в window и переживает htmx-навигацию.
+    // При возврате кнопкой "назад" htmx восстанавливает старый снимок страницы,
+    // но Alpine-кнопки берут актуальные liked/count отсюда, без запроса к серверу.
+    window.chapterLikeState = window.chapterLikeState || {};
+    window.applyChapterLikeVisualState = function (btn, state) {
+        if (!btn || !state) return;
+
+        const liked = Boolean(state.liked);
+        const count = Number(state.count || 0);
+        const icon = btn.querySelector('i');
+        const counter = btn.querySelector('span[x-text]');
+
+        btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        btn.classList.toggle('text-red-400', liked);
+        btn.classList.toggle('hover:text-red-300', true);
+        btn.classList.toggle('text-zinc-500', !liked);
+
+        if (icon) {
+            icon.classList.toggle('ph-fill', liked);
+            icon.classList.toggle('ph', !liked);
+            icon.classList.toggle('ph-heart', true);
+        }
+
+        if (counter) {
+            counter.textContent = String(count);
+            counter.style.display = count > 0 ? '' : 'none';
+        }
+
+        if (window.Alpine?.$data) {
+            try {
+                const data = window.Alpine.$data(btn);
+                if (data) {
+                    data.liked = liked;
+                    data.count = count;
+                }
+            } catch(e) { /* Alpine may not own restored history nodes yet. */ }
+        }
+    };
+    window.syncChapterLikeButtons = function (root) {
+        const scope = root?.querySelectorAll ? root : document;
+        scope.querySelectorAll('[data-chapter-like]').forEach((btn) => {
+            const state = window.chapterLikeState[btn.dataset.chapterLike];
+            window.applyChapterLikeVisualState(btn, state);
+        });
+    };
+    window.chapterLike = function (id, serverLiked, serverCount, url, loginUrl) {
+        const cached = window.chapterLikeState[id];
+        return {
+            liked: cached ? cached.liked : serverLiked,
+            count: cached ? cached.count : serverCount,
+            loading: false,
+            toggle() {
+                if (this.loading) return;
+                this.loading = true;
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                }).then(r => {
+                    if (r.status === 401) { window.location.href = loginUrl + '?next=' + encodeURIComponent(location.pathname + location.search); return null; }
+                    return r.json();
+                }).then(d => {
+                    if (!d) return;
+                    this.liked = d.liked;
+                    this.count = d.likes_count;
+                    window.chapterLikeState[id] = { liked: d.liked, count: d.likes_count };
+                    document.querySelectorAll(`[data-chapter-like="${id}"]`).forEach((btn) => {
+                        window.applyChapterLikeVisualState(btn, window.chapterLikeState[id]);
+                    });
+                }).finally(() => { this.loading = false; });
+            }
+        };
+    };
+    // «Отметить прочитанные» над списком глав тайтла (21.10.2026): читатель
+    // выбирает главу, на которой остановился, и все главы до неё получают
+    // галочку. Строки списка не меняем: id главы берём у кнопки лайка.
+    window.chapterReadMarker = function (url, sort) {
+        const ROW = '#chapters-list > a';
+        return {
+            active: false, pickId: null, pickLabel: '', busy: false,
+            toast: '', prevChapter: null, toastTimer: null,
+            rows() { return [...document.querySelectorAll(ROW)]; },
+            covered(row) {
+                const rows = this.rows();
+                const i = rows.indexOf(row);
+                return sort === 'oldest' ? rows.slice(0, i + 1) : rows.slice(i);
+            },
+            paint(row, pick) {
+                this.rows().forEach((r) => r.classList.remove('crm-sel', 'crm-pick'));
+                if (!row) return;
+                this.covered(row).forEach((r) => r.classList.add('crm-sel'));
+                if (pick) row.classList.add('crm-pick');
+            },
+            init() {
+                this._click = (e) => {
+                    if (!this.active) return;
+                    const row = e.target.closest(ROW);
+                    if (!row) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    const like = row.querySelector('[data-chapter-like]');
+                    if (!like) return;
+                    this.pickId = like.dataset.chapterLike;
+                    const title = row.querySelector('.chapter-title');
+                    this.pickLabel = (title ? title.textContent : '').replace(/\s+/g, ' ').split(':')[0].trim();
+                    this.paint(row, true);
+                };
+                this._over = (e) => {
+                    if (!this.active || this.pickId) return;
+                    const row = e.target.closest(ROW);
+                    if (row) this.paint(row, false);
+                };
+                this._key = (e) => { if (e.key === 'Escape' && this.active) this.stop(); };
+                document.addEventListener('click', this._click, true);
+                document.addEventListener('mouseover', this._over);
+                document.addEventListener('keydown', this._key);
+            },
+            destroy() {
+                document.removeEventListener('click', this._click, true);
+                document.removeEventListener('mouseover', this._over);
+                document.removeEventListener('keydown', this._key);
+                this.stop();
+            },
+            cta(hidden) {
+                const el = document.getElementById('title-sticky-cta');
+                if (el) el.style.visibility = hidden ? 'hidden' : '';
+            },
+            start() { this.active = true; this.toast = ''; this.cta(true); },
+            stop() {
+                this.active = false; this.pickId = null; this.pickLabel = '';
+                this.paint(null); this.cta(false);
+            },
+            post(body) {
+                return fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(body),
+                }).then((r) => (r.ok ? r.json() : Promise.reject(r)));
+            },
+            say(text) {
+                this.toast = text;
+                clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => { this.toast = ''; }, 6000);
+            },
+            submit() {
+                if (this.busy || !this.pickId) return;
+                this.busy = true;
+                const rows = this.rows();
+                const pick = rows.find((r) => r.classList.contains('crm-pick'));
+                this.post({ chapter: this.pickId }).then((d) => {
+                    (pick ? this.covered(pick) : []).forEach((r) => {
+                        r.classList.add('read');
+                        const meta = r.querySelector(':scope > span:last-child');
+                        if (meta && !meta.querySelector('.ph-check')) {
+                            const i = document.createElement('i');
+                            i.className = 'ph ph-check text-zinc-500';
+                            meta.prepend(i);
+                        }
+                    });
+                    if (d.continue_url) {
+                        document.querySelectorAll('#title-sticky-cta a.flex-1, [data-title-cta-anchor] > a.bg-white').forEach((a) => {
+                            a.href = d.continue_url;
+                            a.textContent = 'Продолжить';
+                        });
+                    }
+                    this.prevChapter = d.prev_chapter;
+                    this.stop();
+                    this.say('Отмечено глав: ' + d.marked.toLocaleString('ru-RU'));
+                }).catch(() => { this.say('Не получилось, попробуйте ещё раз'); })
+                  .finally(() => { this.busy = false; });
+            },
+            undo() {
+                if (this.busy) return;
+                this.busy = true;
+                const body = this.prevChapter ? { chapter: this.prevChapter } : { clear: '1' };
+                this.post(body).then(() => {
+                    this.toast = '';
+                    window.htmx.ajax('GET', location.pathname + location.search, {
+                        target: '#chapters-panel', select: '#chapters-panel', swap: 'outerHTML',
+                    });
+                }).catch(() => { this.say('Не получилось, попробуйте ещё раз'); })
+                  .finally(() => { this.busy = false; });
+            },
+        };
+    };
+</script>
+
+
+
+
+
+
+
+<script>
+// Обновление статуса закладки после htmx history restore (кнопка "назад")
+// htmx перезапускает скрипты страницы, но читает старые data-атрибуты из кэша —
+// поэтому заранее обновляем их свежими данными с сервера.
+document.body.addEventListener('htmx:historyRestore', async () => {
+    const widget = document.getElementById('bk-widget');
+    if (!widget || widget.dataset.authenticated !== 'true') return;
+    try {
+        const resp = await fetch(widget.dataset.toggleUrl, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const data = await resp.json();
+        widget.dataset.bookmarked = data.bookmarked ? 'true' : 'false';
+        widget.dataset.currentStatus = data.status || '';
+        widget.dataset.bookmarkId = data.bookmark_id ? String(data.bookmark_id) : '';
+    } catch(e) { /* ignore */ }
+});
+
+// Кнопки лайка глав: htmx восстанавливает старый снимок страницы, а Alpine
+// не гарантированно перечитывает x-data. Поэтому после restore явно применяем
+// актуальное состояние из window.chapterLikeState (включая лайки из ридера).
+document.body.addEventListener('htmx:historyRestore', () => {
+    requestAnimationFrame(() => {
+        window.syncChapterLikeButtons(document.getElementById('page-content') || document);
+        setTimeout(() => {
+            window.syncChapterLikeButtons(document.getElementById('page-content') || document);
+        }, 0);
+    });
+});
+</script>
+
+
+
+
+</body>
+</html>

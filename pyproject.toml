@@ -1,0 +1,13 @@
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.analysis]
+respect-type-ignore-comments = false
+strict-equality-semantics = true
+strict-generic-narrowing = true
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "ANN", "RUF"]

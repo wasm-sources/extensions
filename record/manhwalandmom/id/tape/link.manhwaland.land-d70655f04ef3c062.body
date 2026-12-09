@@ -1,0 +1,2176 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script id="agc-anti-mirror">
+(function (cfg) {
+    function isAllowed(h) {
+        h = String(h || '').toLowerCase().replace(/\.$/, '');
+        return cfg.hosts.indexOf(h) !== -1 || cfg.wild.some(function (suffix) {
+            return h.slice(-suffix.length) === suffix;
+        });
+    }
+
+    var host = location.hostname.toLowerCase().replace(/\.$/, '');
+    var allowed = isAllowed(host);
+
+    // URL navigasi asli dari performance entry (proxy kadang mengubah location lewat history API), cadangan location.
+    var url = location;
+    try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav && nav.name) { url = new URL(nav.name); }
+    } catch (e) {}
+
+    var path = url.pathname;
+    var proxied = false;
+    [cfg.home, cfg.home.indexOf('www.') === 0 ? cfg.home.slice(4) : 'www.' + cfg.home].forEach(function (h) {
+        ['/_cdn/' + h, '/' + h].forEach(function (p) {
+            if (path.toLowerCase().indexOf(p) === 0 && (path.length === p.length || path.charAt(p.length) === '/')) {
+                path = path.slice(p.length) || '/';
+                proxied = true;
+            }
+        });
+    });
+
+    // Dipasang dalam iframe oleh domain yang tidak diizinkan? (induk lintas origin tidak bisa dibaca → pakai ancestorOrigins)
+    var framer = '';
+    if (window.top !== window.self) {
+        try {
+            framer = window.top.location.hostname;
+        } catch (e) {
+            try { framer = new URL(location.ancestorOrigins[0]).hostname; } catch (e2) { framer = '?'; }
+        }
+    }
+    var framed = framer !== '' && framer !== location.hostname && !isAllowed(framer);
+
+    if (allowed && !proxied && !framed) { return; }
+
+    var target = cfg.origin + path + url.search + url.hash;
+    var report = !allowed ? host : (framed && framer !== '?' ? framer : '');
+    try {
+        if (report && navigator.sendBeacon) {
+            var data = new FormData();
+            data.append('host', report);
+            navigator.sendBeacon(cfg.report, data);
+        }
+    } catch (e) {}
+
+    if (framed) {
+        try { window.top.location.replace(target); return; } catch (e) {}
+        document.documentElement.style.display = 'none';
+        return;
+    }
+    location.replace(target);
+})({"home":"link.manhwaland.land","origin":"https://link.manhwaland.land","hosts":["link.manhwaland.land","www.link.manhwaland.land"],"wild":[".translate.goog"],"report":"https://link.manhwaland.land/wp-admin/admin-ajax.php?action=agc_am_report"});
+</script>
+    <title>Pick-up! Chapter 35 — Baca Online | ManhwaLand</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="description" content="Baca Pick-up! Chapter 35 bahasa Indonesia di ManhwaLand. Nikmati chapter terbaru secara gratis dan nyaman di HP maupun desktop.">
+<meta name="agc-trace" content="eac09fe7dc6a">
+<script id="agc-reader-prefs-boot">
+(function(){try{var p=JSON.parse(localStorage.getItem('agc_reader_prefs')||'{}')||{};var r=document.documentElement;var t=['dark','dim','sepia','light'].indexOf(p.theme)>-1?p.theme:'dark';var w=['nyaman','lebar','penuh'].indexOf(p.width)>-1?p.width:'penuh';var g=['rapat','sedang','lega'].indexOf(p.gap)>-1?p.gap:'rapat';r.classList.add('agc-theme-'+t,'agc-w-'+w,'agc-gap-'+g);}catch(e){}})();
+</script>
+    <script id="agc-slow-connection-boot">
+window.agcSlowConnection = window.agcSlowConnection || function () {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+
+    if (! c) {
+        return false;
+    }
+
+    if (c.saveData) {
+        return true;
+    }
+
+    return c.effectiveType === 'slow-2g' || c.effectiveType === '2g' || c.effectiveType === '3g';
+};
+</script>
+    <link rel='dns-prefetch' href='//i.88cdn.cloud' />
+<link rel='dns-prefetch' href='//v7.kiryuu.to' />
+<link rel='dns-prefetch' href='//cvr.voratoon.id' />
+<link rel='dns-prefetch' href='//klik.top' />
+<link rel='dns-prefetch' href='//aksesin.top' />
+<link rel='dns-prefetch' href='//gacor.zone' />
+<link rel='dns-prefetch' href='//mamba.top-vip.online' />
+<link rel='dns-prefetch' href='//kps.link-mantap.ink' />
+<link rel='dns-prefetch' href='//wongso.top-vip.online' />
+<link rel='dns-prefetch' href='//cek.to' />
+<link rel='preconnect' href="https://imgx-land.gmbr.pro" />
+<link rel='preconnect' href='https://imgx-id.gmbr.pro' />
+<link rel='preconnect' href='https://upload.gmbr.pro' />
+<link rel="alternate" type="application/rss+xml" title="ManhwaLand &raquo; Feed" href="https://link.manhwaland.land/feed/" />
+<link rel="alternate" type="application/rss+xml" title="ManhwaLand &raquo; Comments Feed" href="https://link.manhwaland.land/comments/feed/" />
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ManhwaLand">
+<meta property="og:title" content="Pick-up! Chapter 35 — Baca Online di ManhwaLand">
+<meta property="og:description" content="Baca Pick-up! Chapter 35 bahasa Indonesia di ManhwaLand. Nikmati chapter terbaru secara gratis dan nyaman di HP maupun desktop.">
+<meta property="og:url" content="https://link.manhwaland.land/pick-up-chapter-35/">
+<meta property="og:image" content="http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/thumbnail.webp">
+<meta property="article:published_time" content="2026-09-30T00:15:02+00:00">
+<meta property="article:modified_time" content="2026-09-30T00:15:02+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pick-up! Chapter 35 — Baca Online di ManhwaLand">
+<meta name="twitter:description" content="Baca Pick-up! Chapter 35 bahasa Indonesia di ManhwaLand. Nikmati chapter terbaru secara gratis dan nyaman di HP maupun desktop.">
+<meta name="twitter:image" content="http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/thumbnail.webp">
+<!-- agc-link: https://link.manhwaland.land/pick-up-chapter-35/ -->
+<link rel="alternate" type="application/rss+xml" title="ManhwaLand &raquo; Pick-up! Chapter 35 Comments Feed" href="https://link.manhwaland.land/pick-up-chapter-35/feed/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://link.manhwaland.land/pick-up-chapter-35/#article","headline":"Pick-up! Chapter 35","url":"https://link.manhwaland.land/pick-up-chapter-35/","mainEntityOfPage":{"@type":"WebPage","@id":"https://link.manhwaland.land/pick-up-chapter-35/"},"datePublished":"2026-09-30T00:15:02+00:00","dateModified":"2026-09-30T00:15:02+00:00","inLanguage":"id-ID","isPartOf":{"@type":"BookSeries","name":"Pick-up!","url":"https://link.manhwaland.land/series/pick-up/"},"publisher":{"@type":"Organization","@id":"https://link.manhwaland.land/#organization","name":"ManhwaLand","url":"https://link.manhwaland.land/"},"image":"http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/thumbnail.webp","author":{"@type":"Person","name":"Ppana, Naemmu19"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://link.manhwaland.land/"},{"@type":"ListItem","position":2,"name":"Pick-up!","item":"https://link.manhwaland.land/series/pick-up/"},{"@type":"ListItem","position":3,"name":"Chapter 35"}]}]}</script>
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://link.manhwaland.land/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://link.manhwaland.land/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F&#038;format=xml" />
+    <script id="agc-image-fallback">
+    (function () {
+        document.addEventListener('error', function (event) {
+            var img = event.target;
+            if (!img || img.tagName !== 'IMG' || img.dataset.agcFallback) return;
+            img.dataset.agcFallback = '1';
+
+            var original = img.currentSrc || img.src;
+            var fallback = document.createElement('div');
+            fallback.className = 'agc-img-fallback' + (img.className ? ' ' + img.className : '');
+            fallback.setAttribute('role', 'img');
+            fallback.setAttribute('aria-label', 'Gambar gagal dimuat');
+            fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><line x1="13.5" x2="6" y1="13.5" y2="21"/><line x1="18" x2="21" y1="12" y2="15"/><path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/></svg><span>Gambar gagal dimuat. Klik untuk coba lagi.</span>';
+
+            fallback.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                img.dataset.agcFallback = '';
+                img.src = original + (original.indexOf('?') === -1 ? '?' : '&') + 'agc_retry=' + Date.now();
+                if (fallback.parentNode) {
+                    fallback.parentNode.replaceChild(img, fallback);
+                }
+            });
+
+            if (img.parentNode) {
+                img.parentNode.replaceChild(fallback, img);
+            }
+        }, true);
+    })();
+    </script>
+    <style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='manhwaindo-parent-style-css' href='https://link.manhwaland.land/wp-content/themes/manhwaindo-v1.1/style.css?ver=t2k9yi' media='all' />
+<link rel='stylesheet' id='agc-child-style-css' href='https://link.manhwaland.land/wp-content/themes/manhwaindo-child/assets/css/legacy.css?ver=1.27.0' media='all' />
+<script id="agc-chapter-list-js" src="https://link.manhwaland.land/wp-content/themes/manhwaindo-child/assets/js/chapter-list.js?ver=1.27.0"></script>
+<script id="agc-hemat-js-before">
+window.agcHemat = {"enabled":true,"server":"photon","quality":80,"maxWidth":640,"auto":true,"hosts":["gmbr.pro"]};
+//# sourceURL=agc-hemat-js-before
+</script>
+<script id="agc-hemat-js" src="https://link.manhwaland.land/wp-content/themes/manhwaindo-child/assets/js/hemat.js?ver=1.27.0"></script>
+<link rel="https://api.w.org/" href="https://link.manhwaland.land/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://link.manhwaland.land/wp-json/wp/v2/posts/3260" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://link.manhwaland.land/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel="canonical" href="https://link.manhwaland.land/pick-up-chapter-35/" />
+<link rel='shortlink' href='https://link.manhwaland.land/?p=3260' />
+		</head>
+<body class="wp-singular post-template-default single single-post postid-3260 single-format-standard wp-embed-responsive wp-theme-manhwaindo-v11 wp-child-theme-manhwaindo-child">
+    <a class="agc-skip" href="#agc-content">Langsung ke konten</a>
+    
+<div class="main-area">
+	<div class="main-area">
+	<header class="bg-zinc-800 border-b-2 border-zinc-700" x-data="{ showSearch: false, showUserMenu: false }">
+		<div class="container mx-auto p-3 gap-3 flex justify-between items-center relative">
+			<div class="flex items-center gap-3">
+				<button class="lg:hidden text-zinc-300 bg-zinc-900 p-2.5 rounded-md" data-agc-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle Navigation">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu-icon lucide-menu"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+				</button>
+				<a class="mr-5 flex gap-2 items-center text-indigo-400 flex-none" href="https://link.manhwaland.land/" rel="home">
+																<span class="text-xl font-semibold text-white">ManhwaLand</span>
+									</a>
+				<nav
+					class="agc-mobile-nav w-full absolute lg:relative lg:top-0 top-[64px] left-0 bg-zinc-900 border-b lg:bg-transparent z-20 border-t-2 border-zinc-700 lg:border-none"
+					id="site-navigation" aria-label="Main Navigation">
+					<ul id="primary-menu" class="menu flex lg:gap-2 flex-col lg:flex-row" aria-label="submenu"><li id="menu-item-847" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-847"><a href="https://link.manhwaland.land"><span class="text-zinc-300 font-medium p-4 hover:text-indigo-400 transition block">Home</span></a></li>
+<li id="menu-item-848" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-848"><a href="https://link.manhwaland.land/explore/"><span class="text-zinc-300 font-medium p-4 hover:text-indigo-400 transition block">Explore</span></a></li>
+<li id="menu-item-849" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-849"><a href="https://link.manhwaland.land/bookmark/"><span class="text-zinc-300 font-medium p-4 hover:text-indigo-400 transition block">Bookmark</span></a></li>
+<li id="menu-item-850" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-850"><a href="https://link.manhwaland.land/a-z/"><span class="text-zinc-300 font-medium p-4 hover:text-indigo-400 transition block">A-Z</span></a></li>
+<li id="menu-item-851" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-851"><a href="https://link.manhwaland.land/history/"><span class="text-zinc-300 font-medium p-4 hover:text-indigo-400 transition block">History</span></a></li>
+</ul>				</nav>
+			</div>
+			<div class="flex items-center gap-3"
+				x-data="mangaSearchComponent()"
+				@click.outside="query = ''; showRecent = false"
+			>
+				<a href="https://link.manhwaland.land/?agc_random=1" class="text-zinc-300 bg-zinc-900 p-2.5 rounded-md hover:text-indigo-400 transition" title="Series acak" aria-label="Buka series acak">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shuffle"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+				</a>
+				<button class="text-zinc-300 bg-zinc-900 p-2.5 rounded-md lg:hidden" @click="toggleSearch()" aria-label="Toggle Search">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+				</button>
+				<div class="agc-search-panel gap-3 items-center absolute right-0 flex lg:static lg:gap-5 lg:items-center lg:bg-transparent bg-zinc-800 p-3 lg:p-0 w-full lg:w-auto transition-all"
+					:class="showSearch ? 'max-w-full opacity-100 is-open' : 'max-w-0 opacity-0 lg:max-w-full lg:opacity-100'">
+					<form role="search" method="get" class="search-form flex flex-1 items-center gap-2 relative" action="https://link.manhwaland.land/" @submit="remember(query)">
+						<input type="search" x-model="query" x-ref="searchInput" @focus="showRecent = true" class="search-field w-full bg-zinc-900 text-white pl-4 pr-12 py-2 rounded-lg focus:outline-none border border-zinc-900 focus:border-zinc-700 transition" placeholder="Cari judul series..." value="" name="s" @keydown.arrow-down.prevent="moveActive(1)" @keydown.arrow-up.prevent="moveActive(-1)" @keydown.enter="openActive($event)" />
+						<button type="submit" class="search-submit absolute right-3 cursor-pointer" aria-label="Cari">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+						</button>
+					</form>
+					<button class="text-zinc-300 bg-zinc-900 p-2.5 rounded-md lg:hidden" @click="showSearch = false" aria-label="Close Search">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
+					</button>
+
+					<div class="agc-search-results absolute top-14 left-0 lg:left-auto w-full lg:w-[400px] lg:right-0 z-20 mt-2 bg-zinc-900 border border-zinc-700 rounded-md shadow-md overflow-hidden"
+					x-show="results.length || query.length > 0 || (showRecent && recent.length > 0)"
+					aria-live="polite"
+					>
+					<template x-if="showRecent && query.length === 0 && recent.length > 0">
+						<div>
+							<p class="text-zinc-500 text-xs px-2 pt-2">Pencarian terakhir</p>
+							<template x-for="term in recent" :key="term">
+								<button type="button" class="block w-full text-left p-2 hover:bg-zinc-800 transition text-zinc-300 text-sm"
+									@click="query = term; showRecent = false">
+									<span x-text="term"></span>
+								</button>
+							</template>
+						</div>
+					</template>
+
+					<template x-if="query.length > 0 && query.length < 2">
+						<p class="text-zinc-400 p-2">Ketik minimal 2 karakter untuk mencari.</p>
+					</template>
+
+					<template x-if="loading">
+						<div class="p-2 flex flex-col gap-2">
+							<div class="flex items-center gap-2">
+								<div class="agc-skeleton w-10 h-10"></div>
+								<div class="agc-skeleton h-4 flex-1"></div>
+							</div>
+							<div class="flex items-center gap-2">
+								<div class="agc-skeleton w-10 h-10"></div>
+								<div class="agc-skeleton h-4 flex-1"></div>
+							</div>
+							<div class="flex items-center gap-2">
+								<div class="agc-skeleton w-10 h-10"></div>
+								<div class="agc-skeleton h-4 flex-1"></div>
+							</div>
+						</div>
+					</template>
+
+					<template x-if="!loading && error && query.length > 1">
+						<div class="p-2 flex items-center justify-between gap-2">
+							<p class="text-zinc-400">Gagal memuat. Coba lagi.</p>
+							<button type="button" class="btn-secondary px-3 py-2 flex-none" @click="fetchResults()">Coba Lagi</button>
+						</div>
+					</template>
+
+					<template x-if="!loading && !error && results.length === 0 && query.length > 1">
+						<p class="text-zinc-400 p-2">Tidak ada hasil.</p>
+					</template>
+
+					<div role="listbox" aria-label="Hasil pencarian" x-show="results.length">
+					<template x-for="(item, index) in results" :key="item.url">
+						<a :href="item.url" role="option" :aria-selected="index === activeIndex ? 'true' : 'false'" class="block p-2 border-b border-zinc-800 border-dashed hover:bg-zinc-800 transition"
+							:class="index === activeIndex ? 'bg-zinc-800' : ''"
+							@click="remember(query); $event.stopPropagation()">
+							<div class="flex items-center gap-2">
+								<div class="w-10 h-10 rounded overflow-hidden flex-none">
+									<img :src="item.thumbnail || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%2327272a%27/%3E%3C/svg%3E'" class="object-cover w-full h-full" width="40" height="40" loading="lazy" decoding="async" />
+								</div>
+								<span class="flex flex-1 items-center gap-2 min-w-0">
+									<span class="text-zinc-300 text-sm line-clamp-2" x-text="item.title"></span>
+									<span class="agc-search-ch" x-show="item.chapter" x-text="'Ch. ' + item.chapter"></span>
+								</span>
+							</div>
+						</a>
+					</template>
+					</div>
+				</div>
+				</div>
+
+									<a href="https://link.manhwaland.land/login/" class="btn-primary px-4 py-2.5">
+						Login
+					</a>
+							</div>
+		</div>
+	</header>
+
+<script>
+function mangaSearchComponent() {
+    return {
+        query: '',
+        results: [],
+        loading: false,
+        error: false,
+        activeIndex: -1,
+        recent: [],
+        showRecent: false,
+        showSearch: false,
+        timeout: null,
+		showResults: false,
+
+        loadRecent() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('agc_recent_search') || '[]');
+                this.recent = Array.isArray(saved) ? saved : [];
+            } catch (e) {
+                this.recent = [];
+            }
+        },
+
+        remember(term) {
+            term = (term || '').trim();
+
+            if (term.length < 2) {
+                return;
+            }
+
+            this.recent = [term].concat(this.recent.filter(item => item !== term)).slice(0, 5);
+
+            try {
+                localStorage.setItem('agc_recent_search', JSON.stringify(this.recent));
+            } catch (e) {
+                // abaikan bila localStorage tidak tersedia
+            }
+        },
+
+        toggleSearch() {
+            this.showSearch = !this.showSearch;
+
+            if (this.showSearch) {
+                this.$nextTick(() => {
+                    if (this.$refs.searchInput) {
+                        this.$refs.searchInput.focus();
+                    }
+                });
+            }
+        },
+
+        moveActive(delta) {
+            if (!this.results.length) {
+                return;
+            }
+
+            this.activeIndex = (this.activeIndex + delta + this.results.length) % this.results.length;
+        },
+
+        openActive(event) {
+            const item = this.results[this.activeIndex];
+
+            if (item && item.url) {
+                if (event) {
+                    event.preventDefault();
+                }
+
+                window.location.href = item.url;
+                return true;
+            }
+
+            // Tanpa pilihan aktif: biarkan Enter melakukan submit form pencarian.
+            return false;
+        },
+
+        async fetchResults() {
+            if (this.query.length < 2) {
+                this.results = [];
+                this.error = false;
+                this.loading = false; // F15: spinner tidak macet saat input dipendekkan.
+                this.activeIndex = -1;
+                return;
+            }
+
+            const query = this.query;
+            this.loading = true;
+            this.error = false;
+
+            try {
+                const response = await fetch(`https://link.manhwaland.land/wp-admin/admin-ajax.php?action=manga_search&q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = Array.isArray(data) ? data : [];
+            } catch (e) {
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = [];
+                this.error = true;
+            } finally {
+                if (query === this.query) {
+                    this.loading = false;
+                    this.activeIndex = -1;
+                }
+            }
+        },
+
+        init() {
+            this.loadRecent();
+
+            this.$watch('query', value => {
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => {
+                    this.fetchResults();
+                }, 300);
+            });
+        }
+    }
+}
+</script>
+	<span id="agc-content" tabindex="-1"></span>
+	<main id="main"
+		class="container mx-auto px-4 py-5 lg:py-12"
+		x-data="readerNav()"
+		:class="readMode === 'original' ? 'agc-reader-original' : ''"
+		x-effect="document.body.classList.toggle('overflow-hidden', showChapterModal || showSettings || showHematInfo)">
+		<div class="agc-reader-progress" x-show="progress > 0" x-transition.opacity
+			role="progressbar" aria-label="Progres baca chapter" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress">
+			<span :style="'width: ' + progress + '%'"></span>
+		</div>
+
+		<div class="bm-slot" data-slot="klan_top" style="--bm-slot-h:100px;--bm-slot-h-lg:90px"><span class="bm-slot__label">Iklan</span><div class="klan klan-top">    <div class="blox mlb kln">
+        <div class="banner-container">
+            <a
+                href="https://gacor.zone/manhwaland"
+                target="_blank"
+                rel="nofollow noopener"
+                aria-label="Koko88 Promo"
+            >
+                <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    class="banner-responsive"
+                >
+                    <source
+                        src="https://upload.gmbr.pro/uploads/7uZaIqloGtD5/koko88-ezgif_com-video-to-avif-converter_20261106_183438_016.avif"
+                        type="video/webm"
+                    >
+                    Browser kamu tidak mendukung pemutaran video.
+                </video>
+            </a>
+        </div>
+
+        <a href="https://gacor.vin/manhwalandbm" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183125if_/https://jablay.gmbr.pro/id/BM88---Banner-Iklan-(JPG)-(720x90)(1).gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <a href="https://klik.zeus.fun/Minland" rel="nofollow noopener">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/K.gif"
+                width="720"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://injd.site/login" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183125/https://jablay.gmbr.pro/id/B-J89.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://vpnnawala.site/kaiko" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/BKaikos.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://orangarab.fun/777" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Arab.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://vpnnawala.site/penta" rel="nofollow">
+            <img
+                src="https://jablay.gmbr.pro/id/B-Penta.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://goratu.site/login" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Ratu.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://vpnnawala.site/rusia" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Rusia.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://kegz.site/login" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Gaza.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://goid.space/login" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Indo.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://klik.top/mnhwlnd" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183127if_/https://jablay.gmbr.pro/id/hokidewa-banner-iklan-gif-720x100-803225-YI8nt5D6.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br><br>
+
+        <a href="https://klik.gg/machwa" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/mcland.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+        <a href="https://bergurukecina.fun/cn7" rel="nofollow">
+            <img
+                src="https://web.archive.org/web/20260421183126if_/https://jablay.gmbr.pro/id/B-Cina.gif"
+                width="728"
+                height="90"
+                alt="Advertisement"
+            >
+        </a>
+
+        <br>
+
+       
+
+        <br><br>
+
+      
+
+        <br>
+</div>
+
+       </div></div>		    <div class="agc-announce agc-announce-info" role="status"
+        x-data="agcAnnouncement('e3579f42be2c')" x-show="show" style="display:none">
+        <span class="agc-announce-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+        <div class="agc-announce-body">
+            Gambar ga muncul? pastikan koneksi aman dan gunakan Browser Google Chrome.                    </div>
+                    <button type="button" class="agc-announce-close" @click="dismiss()" aria-label="Tutup pengumuman">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            </div>
+    								<script>window.agcReaderCurrent = 3260;</script>
+
+			<div class="pb-4 border-b-2 border-dashed border-zinc-700">
+				<!-- Breadcump -->
+				<div class="text-sm">
+					<a href="https://link.manhwaland.land" class="text-zinc-400 font-medium hover:text-indigo-400 transition">
+						Home
+					</a>
+					<span class="text-zinc-400"> › </span>
+											<a href="https://link.manhwaland.land/series/pick-up/" class="text-zinc-400 font-medium hover:text-indigo-400 transition">
+							Pick-up!						</a>
+						<span class="text-zinc-400"> › </span>
+										<span class="text-indigo-400">Chapter 35</span>
+				</div>
+
+				<div class="agc-reader-series mt-3 flex items-start gap-3 bg-zinc-800/60 border border-zinc-800 rounded-lg p-3">
+											<a href="https://link.manhwaland.land/series/pick-up/" class="agc-reader-cover hidden sm:block" title="Pick-up!">
+							<img src="http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/thumbnail.webp" alt="Pick-up!"
+								width="64" height="96" loading="lazy" decoding="async">
+						</a>
+										<div class="flex-1">
+						<h1 class="text-lg lg:text-xl font-semibold"><span class="sr-only">Pick-up!: </span>Chapter 35</h1>
+													<a href="https://link.manhwaland.land/series/pick-up/" class="agc-reader-series-link inline-block text-sm text-zinc-400 hover:text-indigo-400 transition mt-1">
+								Pick-up!							</a>
+											</div>
+				</div>
+
+				<p class="agc-reader-intro text-zinc-400 text-sm mt-3 bg-zinc-800/60 p-2 rounded-md">
+					Kamu sedang membaca <strong>Chapter 35</strong> dari <strong>Pick-up!</strong>. Semua chapter <strong>Pick-up!</strong> bisa kamu baca di halaman series, gratis di <strong>ManhwaLand</strong>.
+				</p>
+                
+<div class="agc-share-row flex items-center flex-wrap gap-3 mt-4 border-t-2 border-dashed border-zinc-700 pt-4 text-sm">
+    <b>Bagikan :</b>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F"
+        class="btn-secondary px-3 py-2 text-blue-600 hover:text-blue-800" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 320 512">        <path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>
+        <span class="agc-share-label">Facebook</span>
+    </a>
+
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F&text=Pick-up%21+Chapter+35"
+        class="btn-secondary px-3 py-2 text-sky-400 hover:text-sky-600" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 512 512">        <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+        <span class="agc-share-label">Twitter</span>
+    </a>
+
+    <a href="https://api.whatsapp.com/send?text=Pick-up%21+Chapter+35%20https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F"
+        class="btn-secondary px-3 py-2 text-green-500 hover:text-green-600" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512">        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        <span class="agc-share-label">WhatsApp</span>
+    </a>
+
+    <a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F&media=&description=Pick-up%21+Chapter+35"
+        class="btn-secondary px-3 py-2 text-red-500 hover:text-red-600" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 384 512">        <path d="M204 6.5C101.4 6.5 0 74.9 0 185.6 0 256 39.6 296 63.6 296c9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8C384 71.3 298.2 6.5 204 6.5z"/></svg>
+        <span class="agc-share-label">Pinterest</span>
+    </a>
+
+    <a href="https://t.me/share/url?url=https%3A%2F%2Flink.manhwaland.land%2Fpick-up-chapter-35%2F&text=Pick-up%21+Chapter+35"
+        class="btn-secondary px-3 py-2 text-sky-500 hover:text-sky-700" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 496 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->        <path d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z"/></svg>
+        <span class="agc-share-label">Telegram</span>
+    </a>
+</div>
+                <div x-data="{
+    showReportModal: false,
+    reason: '',
+    submitting: false,
+    postId: '3260',
+    url: 'https://link.manhwaland.land/pick-up-chapter-35/',
+    submitReport() {
+        if (!this.reason.trim()) {
+            agcToast('Tulis dulu alasan laporannya.', 'error');
+            return;
+        }
+
+        if (this.submitting) {
+            return;
+        }
+
+        this.submitting = true;
+
+        fetch('https://link.manhwaland.land/wp-admin/admin-ajax.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                action: 'report_chapter_error',
+                post_id: this.postId,
+                url: this.url,
+                reason: this.reason
+            })
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.success) {
+                agcToast('Terima kasih! Laporanmu sudah kami terima.');
+                this.showReportModal = false;
+                this.reason = '';
+            } else {
+                agcToast('Gagal mengirim laporan. Coba lagi.', 'error');
+            }
+        })
+        .catch(() => agcToast('Gagal mengirim laporan. Coba lagi.', 'error'))
+        .finally(() => {
+            this.submitting = false;
+        });
+    }
+}" class="agc-report-row flex items-center gap-4 mt-6 justify-center bg-red-400/40 p-2 rounded-lg text-sm">
+    <p>Chapter yang kamu baca bermasalah?</p>
+    <button
+        class="btn-secondary flex-none px-3 py-2 text-red-400 hover:text-red-600"
+        @click="showReportModal = true"
+        title="Laporkan chapter yang bermasalah">
+        Laporkan Chapter
+    </button>
+
+    <!-- Modal -->
+    <div x-show="showReportModal" x-transition.opacity @keydown.escape.window="showReportModal = false"
+        class="agc-modal fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        role="dialog" aria-modal="true" aria-label="Laporkan Chapter"
+        @click.self="showReportModal = false">
+        <div x-show="showReportModal" x-transition
+            class="bg-zinc-900 text-white rounded-lg shadow-xl w-full max-w-lg p-6 border border-zinc-700">
+            <h2 class="text-base font-semibold text-red-400 mb-3">Laporkan Chapter</h2>
+            <p class="text-sm text-zinc-300 mb-4">Ceritakan masalahnya: gambar rusak, halaman kosong, salah chapter, atau lainnya.</p>
+
+            <textarea x-model="reason" rows="4"
+                class="w-full bg-zinc-800 text-white p-3 rounded-md border border-zinc-600 focus:border-red-400 focus:ring-1 focus:ring-red-400 focus:outline-none"
+                placeholder="Tulis detail masalah di sini..."></textarea>
+
+            <div class="mt-4 flex justify-end gap-2">
+                <button @click="showReportModal = false"
+                    class="px-4 py-2 bg-zinc-700 text-white rounded hover:bg-zinc-600">Batal</button>
+                <button @click="submitReport" :disabled="submitting"
+                    class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 inline-flex items-center gap-2">
+                    <span class="agc-spinner" x-show="submitting"></span>
+                    <span x-text="submitting ? 'Mengirim...' : 'Kirim Laporan'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+                                
+			</div>
+
+			
+<script>window.agcReaderPrev = "https:\/\/link.manhwaland.land\/pick-up-chapter-34\/"; window.agcReaderNext = "";</script>
+
+
+<div class="agc-reader-nav bg-zinc-800/60 backdrop-blur-md p-4 z-50 sticky top-0 -mx-5 mt-4 lg:mx-0"
+     :class="navVisible ? '' : 'agc-nav-hidden'"
+     :aria-hidden="navVisible ? 'false' : 'true'">
+    <div class="container mx-auto flex justify-between items-center gap-2">
+            <a href="https://link.manhwaland.land/series/pick-up/" class="btn-nav hover:bg-zinc-700 flex items-center sm:hidden" title="Kembali ke series" aria-label="Kembali ke series">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-library">
+                <path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>
+            </svg>
+        </a>
+                <a href="https://link.manhwaland.land/pick-up-chapter-34/" rel="prev" class="btn-nav hover:bg-zinc-700 flex items-center gap-2" title="Chapter sebelumnya" aria-label="Chapter sebelumnya">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-chevron-left">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span class="hidden sm:inline text-sm text-zinc-300">Sebelumnya</span>
+        </a>
+        <button class="btn-nav flex items-center gap-2" @click="openChapterModal()" title="Daftar chapter" aria-label="Daftar chapter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             class="lucide lucide-menu">
+            <path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>
+        </svg>
+                    <span class="sm:hidden text-sm font-medium text-indigo-400">Ch. 35</span>
+            <span class="hidden sm:inline text-sm font-medium text-indigo-400">Chapter 35</span>
+                <span class="agc-nav-pct text-xs text-zinc-400" x-text="progress + '%'"></span>
+    </button>
+    <button class="btn-nav flex items-center gap-2" type="button" @click="openSettings()"
+            title="Pengaturan baca" aria-label="Pengaturan baca">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             class="lucide lucide-settings">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+    <button class="btn-nav agc-hemat-btn flex items-center gap-2" type="button" @click="toggleHemat()"
+            :class="hematActive() ? 'agc-hemat-on' : ''"
+            :aria-pressed="hematActive() ? 'true' : 'false'"
+            :title="hematActive() ? 'Mode Hemat aktif — klik untuk mematikan' : 'Aktifkan Mode Hemat (gambar WebP lebih hemat)'"
+            aria-label="Mode Hemat" title="Mode Hemat">
+        <span class="agc-hemat-btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-gauge">
+                <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+            <span class="agc-hemat-dot" x-show="hematActive()" x-cloak aria-hidden="true"></span>
+        </span>
+        <span class="hidden sm:inline text-sm" :class="hematActive() ? 'text-indigo-400 font-medium' : 'text-zinc-300'" x-text="hematActive() ? 'Hemat: ON' : 'Hemat'"></span>
+    </button>
+                <span class="btn-nav opacity-30 flex items-center gap-2">
+            <span class="hidden sm:inline text-sm">Selanjutnya</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 class="lucide lucide-chevron-right">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+        </span>
+        </div>
+</div>
+
+<div @keydown.escape.window="closeChapterModal()">
+    <div x-show="showChapterModal" x-transition.opacity
+        class="agc-modal fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+        role="dialog" aria-modal="true" aria-label="Daftar Chapter"
+        @click.self="closeChapterModal()">
+        <div
+            x-show="showChapterModal"
+            x-transition
+            x-ref="chapterSheet"
+            @keydown.tab="trapFocus($event)"
+            class="agc-sheet bg-zinc-900 text-white shadow-xl max-w-5xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-y-auto p-4 sm:p-6 border border-zinc-700 relative rounded-t-2xl sm:rounded-lg"
+            @click.stop>
+            <div class="agc-sheet-handle sm:hidden" aria-hidden="true"></div>
+            
+            <script>
+            window.agcChapterListConfig = {
+              seriesId: 2286,
+              total: 35,
+              current: 3260,
+              version: "c1-a529bc8db8f93db683b206ddf8331e7cbc0bbb08e6b6ad3ee5801737364a38ab",
+              endpoint: "https:\/\/link.manhwaland.land\/wp-json\/agc\/v1\/chapters"            };
+            window.agcInitialChapters = [{"id":3260,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-35\/","chapter":"35","time":"2 months lalu","date":1790702102},{"id":3259,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-34\/","chapter":"34","time":"2 months lalu","date":1790702041},{"id":3256,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-33\/","chapter":"33","time":"2 months lalu","date":1790701683},{"id":3255,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-32\/","chapter":"32","time":"2 months lalu","date":1790701622},{"id":3161,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-31\/","chapter":"31","time":"2 months lalu","date":1790697961},{"id":3143,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-30\/","chapter":"30","time":"2 months lalu","date":1790697604},{"id":3142,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-29\/","chapter":"29","time":"2 months lalu","date":1790697544},{"id":3141,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-28\/","chapter":"28","time":"2 months lalu","date":1790697484},{"id":3140,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-27\/","chapter":"27","time":"2 months lalu","date":1790697424},{"id":3139,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-26\/","chapter":"26","time":"2 months lalu","date":1790697364},{"id":3138,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-25\/","chapter":"25","time":"2 months lalu","date":1790697304},{"id":3137,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-24\/","chapter":"24","time":"2 months lalu","date":1790697244},{"id":3136,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-23\/","chapter":"23","time":"2 months lalu","date":1790697183},{"id":3135,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-22\/","chapter":"22","time":"2 months lalu","date":1790697123},{"id":3124,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-21\/","chapter":"21","time":"2 months lalu","date":1790696762},{"id":3018,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-20\/","chapter":"20","time":"2 months lalu","date":1790692804},{"id":3017,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-19\/","chapter":"19","time":"2 months lalu","date":1790692744},{"id":3016,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-18\/","chapter":"18","time":"2 months lalu","date":1790692684},{"id":2992,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-17\/","chapter":"17","time":"2 months lalu","date":1790692322},{"id":2991,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-16\/","chapter":"16","time":"2 months lalu","date":1790692262},{"id":2990,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-15\/","chapter":"15","time":"2 months lalu","date":1790692202},{"id":2989,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-14\/","chapter":"14","time":"2 months lalu","date":1790692142},{"id":2988,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-13\/","chapter":"13","time":"2 months lalu","date":1790692082},{"id":2886,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-12\/","chapter":"12","time":"2 months lalu","date":1790687822},{"id":2870,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-11\/","chapter":"11","time":"2 months lalu","date":1790687463},{"id":2869,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-10\/","chapter":"10","time":"2 months lalu","date":1790687403},{"id":2868,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-9\/","chapter":"9","time":"2 months lalu","date":1790687343},{"id":2855,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-8\/","chapter":"8","time":"2 months lalu","date":1790686984},{"id":2779,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-7\/","chapter":"7","time":"2 months lalu","date":1790683922},{"id":2762,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-6\/","chapter":"6","time":"2 months lalu","date":1790683563},{"id":2761,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-5\/","chapter":"5","time":"2 months lalu","date":1790683503},{"id":2694,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-4\/","chapter":"4","time":"2 months lalu","date":1790680142},{"id":2684,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-3\/","chapter":"3","time":"2 months lalu","date":1790679783},{"id":2625,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-2\/","chapter":"2","time":"2 months lalu","date":1790677022},{"id":2576,"url":"https:\/\/link.manhwaland.land\/pick-up-chapter-1\/","chapter":"1","time":"2 months lalu","date":1790674562}];
+            </script>
+
+            <div x-data="chapterListData(window.agcInitialChapters, window.agcData ? agcData.read('read_chapters') : JSON.parse(localStorage.getItem('read_chapters') || '[]'))" class="mt-5">
+                                <a href="https://link.manhwaland.land/series/pick-up/">
+                    <h3 class="text-lg font-semibold text-indigo-400">Pick-up!</h3>
+                </a>
+                <div class="pb-4 border-b-2 border-dashed border-zinc-700 flex justify-between items-center gap-3">
+                    <h3 class="text-lg">
+                        <span class="text-indigo-400 font-semibold">Daftar</span> Chapter
+                        <span class="block text-xs font-normal text-zinc-500 mt-0.5" x-text="chapterCountLabel"></span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <button @click="toggleSort"
+                            class="bg-zinc-800 hover:bg-zinc-700/60 transition-all p-2 rounded-md flex items-center gap-2"
+                            :class="sortAsc ? 'text-indigo-400 rotate-180' : 'text-zinc-300'"
+                            :title="sortAsc ? 'Urutkan menurun' : 'Urutkan menaik'">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-down">
+                                <path d="m21 16-4 4-4-4"/>
+                                <path d="M17 20V4"/>
+                                <path d="m3 8 4-4 4 4"/>
+                                <path d="M7 4v16"/>
+                            </svg>
+                        </button>
+                        <button @click="closeChapterModal()"
+                            class="bg-red-600 hover:bg-red-700 transition-all p-2.5 rounded-md flex items-center justify-center"
+                            title="Tutup Daftar Chapter" aria-label="Tutup daftar chapter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-1 items-center gap-2 relative mt-5">
+                    <input x-model="search" type="search" @keydown.enter.prevent="openSearchMatch()"
+                        class="w-full bg-zinc-800 text-white pl-14 pr-4 py-3 rounded-lg focus:outline-none border border-zinc-900 focus:border-zinc-700 transition"
+                        placeholder="Cari chapter (angka + Enter untuk buka)..." />
+                    <div class="absolute left-3 border-r border-zinc-700 pr-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search">
+                            <path d="m21 21-4.34-4.34"/>
+                            <circle cx="11" cy="11" r="8"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-500 mt-2" x-show="loadingAll" x-cloak>Memuat daftar lengkap…</p>
+                <p class="text-xs text-amber-400 mt-2" x-show="loadError" x-cloak>Daftar chapter belum dapat diperbarui. Data terakhir tetap ditampilkan.</p>
+
+                <template x-if="filtered.length > 0">
+                    <ul class="gap-3 lg:gap-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 my-5">
+                        <template x-for="(chapter, index) in paginated" :key="`${chapter.id}-${index}`">
+                            <li>
+                                <a class="w-full px-3 py-2 bg-zinc-800 block rounded-md border border-zinc-700 hover:border-indigo-400 transition-all hover:bg-zinc-700/60 hover:shadow-2xl"
+                                :class="parseInt(chapter.id) === window.agcReaderCurrent ? 'agc-ch-current' : (readChapters.some(r => parseInt(r.id) === parseInt(chapter.id)) ? 'opacity-60' : 'text-indigo-400')"
+                                :id="'agc-ch-' + chapter.id"
+                                :href="chapter.url">
+                                    <span class="block">Chapter <span x-text="chapter.chapter"></span></span>
+                                    <span class="block text-zinc-400 text-sm" x-text="chapter.time"></span>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template x-if="filtered.length === 0">
+                    <p class="text-zinc-400 my-5">Chapter tidak ditemukan.</p>
+                </template>
+
+                <div class="flex justify-center mt-6" x-show="totalPages > 1">
+    <div class="pagination">
+        <ul>
+            <li x-show="page > 1">
+                <a href="#" @click.prevent="page = page - 1">‹</a>
+            </li>
+            <li>
+                <a href="#" @click.prevent="page = 1" :class="page === 1 ? 'active' : ''">1</a>
+            </li>
+            <li x-show="page > 3">
+                <span class="text-zinc-500">…</span>
+            </li>
+            <template x-for="p in [page - 1, page, page + 1]" :key="p">
+                <li x-show="p > 1 && p < totalPages">
+                    <a href="#" @click.prevent="page = p" :class="page === p ? 'active' : ''" x-text="p"></a>
+                </li>
+            </template>
+            <li x-show="page < totalPages - 2">
+                <span class="text-zinc-500">…</span>
+            </li>
+            <li x-show="totalPages > 1">
+                <a href="#" @click.prevent="page = totalPages" :class="page === totalPages ? 'active' : ''" x-text="totalPages"></a>
+            </li>
+            <li x-show="page < totalPages">
+                <a href="#" @click.prevent="page = page + 1">›</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+			<p class="agc-keyhint hidden lg:flex items-center justify-center gap-2 text-xs text-zinc-400 mt-3" x-show="showHint" x-cloak>
+				Gunakan <kbd>←</kbd> <kbd>→</kbd> untuk pindah chapter
+			</p>
+
+			<div class="agc-resume-bar" id="agc-resume-bar" role="status" hidden>
+				<span>Lanjutkan dari <strong id="agc-resume-pct">0%</strong>?</span>
+				<button type="button" id="agc-resume-go" class="btn-primary px-3 py-2">Lanjutkan</button>
+				<button type="button" id="agc-resume-top" class="btn-secondary px-3 py-2">Dari awal</button>
+			</div>
+
+			<div class="agc-hemat-prompt" x-show="showHematPrompt" x-transition.opacity x-cloak role="status">
+				<span>Koneksi lambat terdeteksi. Aktifkan <strong>Mode Hemat</strong> agar gambar cepat &amp; hemat kuota.</span>
+				<button type="button" @click="acceptHemat()">Aktifkan Mode Hemat</button>
+				<button type="button" class="agc-hemat-prompt-close" @click="dismissHematPrompt()" aria-label="Tutup ajakan Mode Hemat">
+					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+				</button>
+			</div>
+
+			<div class="reader-area mt-4 flex flex-col items-center -mx-5" x-ref="reader" @click="handleReaderTap($event)">
+				<div id="top-chapter"></div>
+				<script>if (window.agcHematBoot) { window.agcHematBoot(); }</script>
+		        <div class="bm-slot" data-slot="klan_chapter_top_reader" style="--bm-slot-h:250px;--bm-slot-h-lg:250px"><span class="bm-slot__label">Iklan</span><div class="klan"><script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
+ <ins class="eas6a97888e38" data-zoneid="5889032" data-keywords="keywords" data-sub="123450000" data-block-ad-types="0"></ins> 
+ <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+</br>
+<script async data-cfasync="false" data-clbaid="" src="//bartererfaxtingling.com/bn.js"></script>
+<div data-cl-spot="2167783"></div></div></div>				<p><img loading="eager" fetchpriority="high" alt="Pick-up! Chapter 35 halaman 1" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/1.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 2" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/2.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 3" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/3.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 4" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/4.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 5" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/5.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 6" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/6.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 7" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/7.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 8" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/8.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 9" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/9.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 10" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/10.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 11" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/11.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 12" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/12.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 13" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/13.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 14" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/14.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 15" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/15.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 16" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/16.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 17" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/17.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 18" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/18.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 19" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/19.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 20" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/20.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 21" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/21.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 22" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/22.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 23" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/23.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 24" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/24.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 25" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/25.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 26" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/26.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 27" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/27.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 28" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/28.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 29" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/29.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 30" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/30.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 31" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/31.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 32" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/32.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 33" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/33.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 34" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/34.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 35" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/35.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 36" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/36.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 37" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/37.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 38" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/38.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 39" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/39.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 40" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/40.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 41" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/41.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 42" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/42.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 43" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/43.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 44" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/44.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 45" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/45.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 46" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/46.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 47" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/47.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 48" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/48.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 49" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/49.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 50" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/50.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 51" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/51.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 52" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/52.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 53" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/53.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 54" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/54.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 55" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/55.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 56" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/56.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 57" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/57.webp' /><br />
+<img decoding="async" loading="lazy" alt="Pick-up! Chapter 35 halaman 58" src='http://imgx-land.gmbr.pro/uploads/manga-images/p/pick-up/chapter-35/58.webp' /></p>
+		        <div class="bm-slot" data-slot="klan_chapter_bottom_reader" style="--bm-slot-h:250px;--bm-slot-h-lg:250px"><span class="bm-slot__label">Iklan</span><div class="klan"><script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
+ <ins class="eas6a97888e38" data-zoneid="5889032" data-keywords="keywords" data-sub="123450000" data-block-ad-types="0"></ins> 
+ <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+<br>
+<script async data-cfasync="false" data-clbaid="" src="//bartererfaxtingling.com/bn.js"></script>
+<div data-cl-spot="2167783"></div></div></div>				<div id="bottom-chapter" x-ref="bottom"></div>
+			</div>
+
+						<div class="agc-reader-bottom">
+				<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+											<a href="https://link.manhwaland.land/pick-up-chapter-34/" rel="prev" class="agc-nav-btn w-full sm:w-auto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+							<span>Chapter Sebelumnya</span>
+						</a>
+					
+					<button type="button" class="agc-nav-btn w-full sm:w-auto" @click="openChapterModal()">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+						<span>Daftar Chapter</span>
+					</button>
+
+											<span class="agc-nav-btn is-disabled w-full sm:w-auto">
+							<span>Chapter Selanjutnya</span>
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+						</span>
+									</div>
+									<div class="text-center mt-4">
+						<a href="https://link.manhwaland.land/series/pick-up/" class="text-sm text-zinc-400 hover:text-indigo-400 transition">
+							Kembali ke Pick-up!						</a>
+					</div>
+							</div>
+
+			
+			<button type="button" class="agc-fab-chapters" x-show="prefs.fab" x-cloak @click="openChapterModal()" aria-label="Daftar chapter" title="Daftar chapter">
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg>
+			</button>
+
+			<div x-show="showSettings" x-cloak x-transition.opacity
+				class="agc-modal fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+				role="dialog" aria-modal="true" aria-label="Pengaturan Baca" @click.self="closeSettings()">
+				<div x-show="showSettings" x-transition x-ref="settingsSheet" @keydown.tab="trapFocus($event)"
+					class="agc-sheet bg-zinc-900 text-white shadow-xl max-w-lg w-full max-h-[85vh] sm:max-h-[90vh] overflow-y-auto p-4 sm:p-6 border border-zinc-700 relative rounded-t-2xl sm:rounded-lg"
+					@click.stop>
+					<div class="agc-sheet-handle sm:hidden" aria-hidden="true"></div>
+					<div class="flex items-start justify-between gap-3">
+						<div>
+							<h2 class="text-base font-semibold">Pengaturan Baca</h2>
+							<p class="text-xs text-zinc-500 mt-0.5">Tersimpan otomatis di perangkat ini.</p>
+						</div>
+						<button type="button" class="agc-sheet-close" @click="closeSettings()" aria-label="Tutup pengaturan">
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+						</button>
+					</div>
+
+					<div class="agc-pref-list mt-3">
+						<div class="agc-pref">
+							<p class="agc-pref-title">Tema</p>
+							<p class="agc-pref-desc">Warna latar area baca.</p>
+							<div class="agc-pref-group" role="group" aria-label="Tema">
+								<template x-for="opt in themeOptions" :key="opt.key">
+									<button type="button" class="agc-pref-btn" :class="prefs.theme === opt.key ? 'is-active' : ''" @click="setPref('theme', opt.key)" x-text="opt.label"></button>
+								</template>
+							</div>
+						</div>
+
+						<div class="agc-pref">
+							<p class="agc-pref-title">Lebar konten</p>
+							<p class="agc-pref-desc">Lebar maksimal area baca.</p>
+							<div class="agc-pref-group" role="group" aria-label="Lebar konten">
+								<template x-for="opt in widthOptions" :key="opt.key">
+									<button type="button" class="agc-pref-btn" :class="prefs.width === opt.key ? 'is-active' : ''" @click="setPref('width', opt.key)" x-text="opt.label"></button>
+								</template>
+							</div>
+						</div>
+
+						<div class="agc-pref">
+							<p class="agc-pref-title">Jarak gambar</p>
+							<p class="agc-pref-desc">Renggang antar gambar.</p>
+							<div class="agc-pref-group" role="group" aria-label="Jarak gambar">
+								<template x-for="opt in gapOptions" :key="opt.key">
+									<button type="button" class="agc-pref-btn" :class="prefs.gap === opt.key ? 'is-active' : ''" @click="setPref('gap', opt.key)" x-text="opt.label"></button>
+								</template>
+							</div>
+						</div>
+
+						<div class="agc-pref">
+							<p class="agc-pref-title">Tampilan gambar</p>
+							<p class="agc-pref-desc">Ukuran asli bisa digeser horizontal.</p>
+							<div class="agc-pref-group" role="group" aria-label="Tampilan gambar">
+								<button type="button" class="agc-pref-btn" :class="readMode === 'fit' ? 'is-active' : ''" @click="setReadMode('fit')">Sesuai layar</button>
+								<button type="button" class="agc-pref-btn" :class="readMode === 'original' ? 'is-active' : ''" @click="setReadMode('original')">Ukuran asli</button>
+							</div>
+						</div>
+
+						<div class="agc-pref">
+							<p class="agc-pref-title">Auto-lanjut chapter</p>
+							<p class="agc-pref-desc">Lanjut ke chapter berikutnya otomatis.</p>
+							<div class="agc-pref-group" role="group" aria-label="Auto-lanjut chapter">
+								<template x-for="opt in autonextOptions" :key="opt.key">
+									<button type="button" class="agc-pref-btn" :class="Number(prefs.autonext) === opt.key ? 'is-active' : ''" @click="setPref('autonext', opt.key)" x-text="opt.label"></button>
+								</template>
+							</div>
+						</div>
+
+						<div class="agc-pref">
+							<div class="flex items-start justify-between gap-3">
+								<div>
+									<p class="agc-pref-title">Tombol daftar chapter melayang</p>
+									<p class="agc-pref-desc">Pintasan buka daftar chapter di kiri bawah.</p>
+								</div>
+								<button type="button" class="agc-switch" role="switch" :aria-checked="prefs.fab ? 'true' : 'false'" @click="setPref('fab', !prefs.fab)">
+									<span class="agc-switch-track" aria-hidden="true"><span class="agc-switch-knob"></span></span>
+									<span x-text="prefs.fab ? 'Aktif' : 'Nonaktif'"></span>
+								</button>
+							</div>
+						</div>
+
+						<div class="agc-pref agc-hemat-card">
+							<div class="agc-hemat-card-head">
+								<span class="agc-hemat-card-icon" aria-hidden="true">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+								</span>
+								<div class="flex-1 min-w-0">
+									<p class="agc-pref-title">Mode Hemat</p>
+									<p class="agc-pref-desc">Gambar chapter lewat server WebP — lebih cepat &amp; hemat kuota.</p>
+								</div>
+								<span class="agc-hemat-badge" :class="hematActive() ? 'is-on' : ''" x-text="hematActive() ? 'Aktif' : 'Nonaktif'"></span>
+							</div>
+
+							<div class="agc-hemat-detail">
+								<div><span>Server</span><strong x-text="hematServerLabel()"></strong></div>
+								<div><span>Kualitas</span><strong x-text="hematQualityLabel()"></strong></div>
+								<div><span>Lebar maks</span><strong x-text="hematWidthLabel()"></strong></div>
+							</div>
+
+							<div class="agc-hemat-toggle-row">
+								<span class="text-sm" x-text="hematActive() ? 'Gambar lewat proxy WebP' : 'Gambar dimuat asli dari CDN'"></span>
+								<button type="button" class="agc-switch" role="switch" :aria-checked="hematActive() ? 'true' : 'false'" @click="toggleHemat()">
+									<span class="agc-switch-track" aria-hidden="true"><span class="agc-switch-knob"></span></span>
+									<span x-text="hematActive() ? 'Aktif' : 'Nonaktif'"></span>
+								</button>
+							</div>
+
+							<p class="agc-hemat-status" x-text="hematStatusText()"></p>
+							<p class="agc-hemat-hint">Otomatis kembali ke gambar asli bila server penghemat bermasalah.</p>
+							<button type="button" class="agc-hemat-reset" x-show="prefs.hemat !== null" @click="resetHemat()">Kembalikan ke otomatis</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div x-show="showHematInfo" x-cloak x-transition.opacity
+				class="agc-modal fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+				role="dialog" aria-modal="true" aria-label="Mode Hemat aktif" @click.self="closeHematInfo()" @keydown.escape.window="closeHematInfo()">
+				<div x-show="showHematInfo" x-transition x-ref="hematInfoSheet" @keydown.tab="trapFocus($event)"
+					class="agc-sheet bg-zinc-900 text-white shadow-xl max-w-md w-full p-4 sm:p-6 border border-zinc-700 relative rounded-t-2xl sm:rounded-lg"
+					@click.stop>
+					<div class="agc-sheet-handle sm:hidden" aria-hidden="true"></div>
+					<div class="flex items-start gap-3">
+						<span class="agc-hemat-card-icon" aria-hidden="true">
+							<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+						</span>
+						<div>
+							<h2 class="text-base font-semibold">Mode Hemat aktif</h2>
+							<p class="text-sm text-zinc-300 mt-1">
+								Gambar chapter kini dimuat lewat <strong x-text="hematServerLabel()"></strong> dalam format <strong>WebP</strong> — ukuran <strong>±50% lebih kecil</strong> dengan kualitas tetap bagus.
+							</p>
+						</div>
+					</div>
+					<ul class="agc-hemat-info-list text-sm text-zinc-300 mt-3">
+						<li>Berlaku untuk gambar berikutnya; gambar yang sudah tampil tidak diunduh ulang.</li>
+						<li>Otomatis kembali ke gambar asli bila server penghemat bermasalah.</li>
+						<li>Bisa dimatikan kapan saja lewat tombol di toolbar atau Pengaturan Baca.</li>
+					</ul>
+					<div class="mt-4 flex justify-end">
+						<button type="button" class="btn-primary px-4 py-2" @click="closeHematInfo()">Mengerti</button>
+					</div>
+				</div>
+			</div>
+
+							
+<div id="comments" class="mt-10">
+
+            <p class="text-zinc-400">Belum ada komentar. Jadilah yang pertama berkomentar!</p>
+    
+            <div id="respond" class="mt-10">
+            <h3 class="text-lg font-semibold text-indigo-400 mb-4">Tulis Komentar</h3>
+            	<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title"> <small><a rel="nofollow" id="cancel-comment-reply-link" href="/pick-up-chapter-35/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://link.manhwaland.land/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="mb-4">
+                    <label for="comment" class="mb-2 block text-sm font-medium text-zinc-200">Komentar</label>
+                    <textarea id="comment" name="comment" rows="4" placeholder="Tulis pendapatmu di sini..." class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
+                </div><div class="mb-4">
+                        <label for="author" class="mb-2 block text-sm font-medium text-zinc-200">Nama</label>
+                        <input id="author" name="author" type="text" class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" value="" required>
+                    </div>
+<div class="mb-4">
+                        <label for="email" class="mb-2 block text-sm font-medium text-zinc-200">Email</label>
+                        <input id="email" name="email" type="email" class="w-full p-2 bg-zinc-800 text-white border border-zinc-700 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" value="" required>
+                    </div>
+<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="btn-primary px-3 py-2" value="Kirim Komentar" /> <input type='hidden' name='comment_post_ID' value='3260' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p></form>	</div><!-- #respond -->
+	        </div>
+    </div>
+							<button type="button" class="agc-top-btn" x-show="showTop" x-transition.opacity @click="scrollTop()" aria-label="Kembali ke atas">
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+		</button>
+			</main>
+
+<script>
+// agcSaveData: satu definisi di assets/js/site.js (1.19.0, dimuat sebelum Alpine).
+function readerNav() {
+    return {
+        navVisible: true,
+        showChapterModal: false,
+        showSettings: false,
+        modalTrigger: null,
+        prefs: { theme: 'dark', width: 'penuh', gap: 'rapat', autonext: 0, fab: true, hemat: null },
+        showHematPrompt: false,
+        showHematInfo: false,
+        themeOptions: [
+            { key: 'dark', label: 'Gelap' },
+            { key: 'dim', label: 'Abu' },
+            { key: 'sepia', label: 'Sepia' },
+            { key: 'light', label: 'Terang' }
+        ],
+        widthOptions: [
+            { key: 'nyaman', label: 'Nyaman' },
+            { key: 'lebar', label: 'Lebar' },
+            { key: 'penuh', label: 'Penuh' }
+        ],
+        gapOptions: [
+            { key: 'rapat', label: 'Rapat' },
+            { key: 'sedang', label: 'Sedang' },
+            { key: 'lega', label: 'Lega' }
+        ],
+        autonextOptions: [
+            { key: 0, label: 'Nonaktif' },
+            { key: 3, label: '3 dtk' },
+            { key: 5, label: '5 dtk' }
+        ],
+        autoNextCount: 0,
+        autoNextTimer: null,
+        autoNextDone: false,
+        showTop: false,
+        showHint: true,
+        progress: 0,
+        // Parameter animasi nav (mudah disetel)
+        navHideAfter: 96,
+        navShowAfter: 48,
+        navMinDelta: 8,
+        navCooldown: 350,
+        navAccum: 0,
+        navLastToggle: 0,
+        navRaf: null,
+        readMode: (function () {
+            var fallback = 'fit';
+
+            try {
+                return localStorage.getItem('reader_mode') || fallback;
+            } catch (e) {
+                return fallback;
+            }
+        })(),
+        lastScroll: window.scrollY,
+        prevUrl: window.agcReaderPrev || '',
+        nextUrl: window.agcReaderNext || '',
+
+        init() {
+            window.addEventListener('scroll', () => {
+                if (this.navRaf) {
+                    return;
+                }
+
+                this.navRaf = requestAnimationFrame(() => {
+                    this.navRaf = null;
+                    this.updateScroll();
+                });
+            }, { passive: true });
+
+            window.addEventListener('keydown', (event) => {
+                if (event.metaKey || event.ctrlKey || event.altKey) {
+                    return;
+                }
+
+                const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : '';
+
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+                    return;
+                }
+
+                if (this.showChapterModal) {
+                    return;
+                }
+
+                if (event.key === 'ArrowLeft' && this.prevUrl) {
+                    this.showHint = false;
+                    window.location.href = this.prevUrl;
+                }
+
+                if (event.key === 'ArrowRight' && this.nextUrl) {
+                    this.showHint = false;
+                    window.location.href = this.nextUrl;
+                }
+            });
+
+            this.loadPrefs();
+
+            this.initHematPrompt();
+
+            this.bindSwipe();
+
+            this.updateScroll();
+
+            setTimeout(() => {
+                this.showHint = false;
+            }, 8000);
+
+            // M1: hemat data — prerender & prefetch dilewati saat Save-Data/2g/3g.
+            const saveData = window.agcSaveData ? window.agcSaveData() : false;
+
+            if (! saveData && window.agcSpeculationRules) {
+                const rules = document.createElement('script');
+                rules.type = 'speculationrules';
+                rules.textContent = JSON.stringify(window.agcSpeculationRules);
+                document.head.appendChild(rules);
+            }
+
+            if (! saveData && this.nextUrl && 'requestIdleCallback' in window) {
+                requestIdleCallback(() => {
+                    const link = document.createElement('link');
+                    link.rel = 'prefetch';
+                    link.href = this.nextUrl;
+                    document.head.appendChild(link);
+                });
+            }
+        },
+
+        updateScroll() {
+            const readerArea = this.$refs.reader;
+
+            if (!readerArea) {
+                return;
+            }
+
+            const readerRect = readerArea.getBoundingClientRect();
+            const readerTop = readerRect.top + window.scrollY;
+            const readerBottom = readerRect.bottom + window.scrollY;
+            const y = window.scrollY;
+
+            const total = Math.max(1, readerBottom - readerTop - window.innerHeight);
+            const read = Math.min(Math.max(y - readerTop, 0), total);
+            this.progress = Math.round((read / total) * 100);
+            this.showTop = y > readerTop + 400;
+
+            // Di atas area baca → nav selalu tampil.
+            if (y < readerTop - 100) {
+                this.navAccum = 0;
+                this.setNavVisible(true);
+                this.lastScroll = y;
+                return;
+            }
+
+            // Mendekati akhir chapter → nav selalu tampil.
+            const bottom = this.$refs.bottom;
+
+            if (bottom && bottom.getBoundingClientRect().top < window.innerHeight) {
+                this.navAccum = 0;
+                this.setNavVisible(true);
+                this.startAutoNext();
+                this.lastScroll = y;
+                return;
+            }
+
+            const delta = y - this.lastScroll;
+
+            // Abaikan gerakan mikro (trackpad / overscroll iOS).
+            if (Math.abs(delta) < this.navMinDelta) {
+                return;
+            }
+
+            const viewportMiddle = y + window.innerHeight / 2;
+
+            if (viewportMiddle < readerTop || viewportMiddle > readerBottom) {
+                this.navAccum = 0;
+                this.setNavVisible(true);
+                this.lastScroll = y;
+                return;
+            }
+
+            // Akumulasi per arah; reset saat arah berubah.
+            if (this.navAccum !== 0 && (delta > 0) !== (this.navAccum > 0)) {
+                this.navAccum = 0;
+            }
+
+            this.navAccum += delta;
+
+            if (Date.now() - this.navLastToggle < this.navCooldown) {
+                this.lastScroll = y;
+                return;
+            }
+
+            if (!this.navVisible && this.navAccum >= this.navShowAfter) {
+                this.setNavVisible(true);
+            } else if (this.navVisible && this.navAccum <= -this.navHideAfter) {
+                this.setNavVisible(false);
+            }
+
+            this.lastScroll = y;
+        },
+
+        setNavVisible(visible) {
+            if (this.navVisible === visible) {
+                return;
+            }
+
+            this.navVisible = visible;
+            this.navLastToggle = Date.now();
+        },
+
+        showNavIfHidden() {
+            this.setNavVisible(true);
+        },
+
+        /**
+         * Menu chapter muncul saat area baca di-tap 2x (ketukan kedua).
+         * Tap tunggal tidak melakukan apa pun agar tidak mengganggu dan tidak
+         * bentrok dengan double-tap zoom; animasi dipersingkat di CSS.
+         */
+        handleReaderTap(event) {
+            if (! event || event.detail < 2) {
+                return;
+            }
+
+            if (event.preventDefault) {
+                event.preventDefault();
+            }
+
+            this.showNavIfHidden();
+        },
+
+        openChapterModal() {
+            this.cancelAutoNext();
+            this.modalTrigger = document.activeElement;
+            this.showChapterModal = true;
+
+            // 1.17.37: beri tahu komponen daftar chapter agar memuat daftar penuh
+            // (jika perlu) lalu menggulirkan ke chapter aktif.
+            window.dispatchEvent(new CustomEvent('agc:chapter-modal-open'));
+
+            this.$nextTick(() => {
+                const sheet = this.$refs.chapterSheet;
+
+                if (!sheet) {
+                    return;
+                }
+
+                const target = sheet.querySelector('input, button, a[href]');
+
+                if (target) {
+                    target.focus();
+                }
+
+                // M1: temukan chapter yang sedang dibaca tanpa harus scroll manual.
+                const current = sheet.querySelector('.agc-ch-current');
+
+                if (current && current.scrollIntoView) {
+                    current.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        },
+
+        closeChapterModal() {
+            this.showChapterModal = false;
+
+            const trigger = this.modalTrigger;
+
+            if (trigger && typeof trigger.focus === 'function') {
+                trigger.focus();
+            }
+
+            this.modalTrigger = null;
+        },
+
+        loadPrefs() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('agc_reader_prefs') || '{}') || {};
+
+                this.prefs.theme = ['dark', 'dim', 'sepia', 'light'].includes(saved.theme) ? saved.theme : 'dark';
+                this.prefs.width = ['nyaman', 'lebar', 'penuh'].includes(saved.width) ? saved.width : 'penuh';
+                this.prefs.gap = ['rapat', 'sedang', 'lega'].includes(saved.gap) ? saved.gap : 'rapat';
+                this.prefs.autonext = [0, 3, 5].includes(Number(saved.autonext)) ? Number(saved.autonext) : 0;
+                // FAB aktif secara default; hanya nonaktif bila pengguna pernah mematikannya.
+                this.prefs.fab = saved.fab === undefined ? true : !! saved.fab;
+                // Mode Hemat opt-in: true/false eksplisit, null = ikut kebijakan otomatis admin.
+                this.prefs.hemat = saved.hemat === true ? true : (saved.hemat === false ? false : null);
+            } catch (e) {
+                // gunakan default
+            }
+
+            this.applyPrefs();
+        },
+
+        applyPrefs() {
+            const root = document.documentElement;
+
+            ['agc-theme-dark', 'agc-theme-dim', 'agc-theme-sepia', 'agc-theme-light'].forEach(c => root.classList.remove(c));
+            ['agc-w-nyaman', 'agc-w-lebar', 'agc-w-penuh'].forEach(c => root.classList.remove(c));
+            ['agc-gap-rapat', 'agc-gap-sedang', 'agc-gap-lega'].forEach(c => root.classList.remove(c));
+
+            root.classList.add('agc-theme-' + this.prefs.theme);
+            root.classList.add('agc-w-' + this.prefs.width);
+            root.classList.add('agc-gap-' + this.prefs.gap);
+        },
+
+        savePrefs() {
+            try {
+                localStorage.setItem('agc_reader_prefs', JSON.stringify(this.prefs));
+            } catch (e) {
+                // abaikan
+            }
+        },
+
+        setPref(key, value) {
+            this.prefs[key] = value;
+            this.applyPrefs();
+            this.savePrefs();
+        },
+
+        // 1.17.34: Mode Hemat (opt-in) — proxy gambar hanya bila pengguna memilih.
+        hematActive() {
+            if (typeof window.agcHematActive === 'function') {
+                return window.agcHematActive();
+            }
+
+            return this.prefs.hemat === true;
+        },
+
+        hematStatusText() {
+            if (this.hematActive()) {
+                return this.prefs.hemat === null ? 'Aktif otomatis: koneksi lambat' : 'Aktif: gambar lewat proxy WebP';
+            }
+
+            if (this.prefs.hemat === null && window.agcHemat && window.agcHemat.auto) {
+                return 'Otomatis saat koneksi lambat — gambar dimuat asli';
+            }
+
+            return 'Nonaktif — gambar dimuat asli';
+        },
+
+        hematServerLabel() {
+            return window.agcHemat && window.agcHemat.server === 'wsrv'
+                ? 'Server 2 — wsrv.nl'
+                : 'Server 1 — Photon (i0.wp.com)';
+        },
+
+        hematQualityLabel() {
+            const q = window.agcHemat && window.agcHemat.quality ? window.agcHemat.quality : 80;
+
+            return q + ' / 90';
+        },
+
+        hematWidthLabel() {
+            const w = window.agcHemat && window.agcHemat.maxWidth ? window.agcHemat.maxWidth : 640;
+
+            return w + ' px';
+        },
+
+        hematExplained() {
+            try {
+                return localStorage.getItem('agc_hemat_explained') === '1';
+            } catch (e) {
+                return true;
+            }
+        },
+
+        openHematInfo() {
+            this.showHematInfo = true;
+
+            try {
+                localStorage.setItem('agc_hemat_explained', '1');
+            } catch (e) {
+                // abaikan
+            }
+        },
+
+        closeHematInfo() {
+            this.showHematInfo = false;
+        },
+
+        toggleHemat() {
+            const next = ! this.hematActive();
+            const firstTime = next && ! this.hematExplained();
+
+            this.prefs.hemat = next;
+            this.savePrefs();
+            this.applyHemat(next, firstTime);
+
+            if (firstTime) {
+                this.openHematInfo();
+            }
+        },
+
+        resetHemat() {
+            this.prefs.hemat = null;
+            this.savePrefs();
+            this.applyHemat(this.hematActive());
+        },
+
+        applyHemat(on, silent) {
+            if (typeof window.agcHematApply !== 'function') {
+                return;
+            }
+
+            if (on) {
+                const scope = this.$refs.reader || document.querySelector('.reader-area');
+                const count = window.agcHematApply(scope || document, true);
+
+                if (! silent && window.agcToast) {
+                    agcToast(count > 0 ? 'Mode Hemat aktif untuk ' + count + ' gambar berikutnya.' : 'Mode Hemat aktif. Gambar berikutnya lebih hemat.', 'success');
+                }
+            } else {
+                if (typeof window.agcHematRevertPending === 'function') {
+                    window.agcHematRevertPending();
+                }
+
+                if (! silent && window.agcToast) {
+                    agcToast('Mode Hemat nonaktif — gambar berikutnya dimuat asli.', 'info');
+                }
+            }
+        },
+
+        initHematPrompt() {
+            if (! window.agcHemat || typeof window.agcHemat.slow !== 'function' || ! window.agcHemat.slow()) {
+                return;
+            }
+
+            if (this.hematActive()) {
+                return;
+            }
+
+            try {
+                if (localStorage.getItem('agc_hemat_prompt_dismissed')) {
+                    return;
+                }
+            } catch (e) {
+                // abaikan
+            }
+
+            this.showHematPrompt = true;
+        },
+
+        acceptHemat() {
+            const firstTime = ! this.hematExplained();
+
+            this.dismissHematPrompt();
+            this.prefs.hemat = true;
+            this.savePrefs();
+            this.applyHemat(true, firstTime);
+
+            if (firstTime) {
+                this.openHematInfo();
+            }
+        },
+
+        dismissHematPrompt() {
+            this.showHematPrompt = false;
+
+            try {
+                localStorage.setItem('agc_hemat_prompt_dismissed', '1');
+            } catch (e) {
+                // abaikan
+            }
+        },
+
+        setReadMode(mode) {
+            this.readMode = mode === 'original' ? 'original' : 'fit';
+
+            try {
+                localStorage.setItem('reader_mode', this.readMode);
+            } catch (e) {
+                // abaikan
+            }
+        },
+
+        openSettings() {
+            this.cancelAutoNext();
+            this.modalTrigger = document.activeElement;
+            this.showSettings = true;
+
+            this.$nextTick(() => {
+                const sheet = this.$refs.settingsSheet;
+
+                if (sheet) {
+                    const target = sheet.querySelector('button, input, a[href]');
+
+                    if (target) {
+                        target.focus();
+                    }
+                }
+            });
+        },
+
+        closeSettings() {
+            this.showSettings = false;
+
+            const trigger = this.modalTrigger;
+
+            if (trigger && typeof trigger.focus === 'function') {
+                trigger.focus();
+            }
+
+            this.modalTrigger = null;
+        },
+
+        startAutoNext() {
+            if (
+                this.autoNextTimer || this.autoNextDone || ! this.nextUrl
+                || ! Number(this.prefs.autonext)
+                || this.showSettings || this.showChapterModal
+                || document.hidden
+            ) {
+                return;
+            }
+
+            this.autoNextCount = Number(this.prefs.autonext) || 0;
+
+            const tick = () => {
+                this.autoNextCount--;
+
+                if (this.autoNextCount <= 0) {
+                    this.autoNextTimer = null;
+                    this.autoNextDone = true;
+                    window.location.href = this.nextUrl;
+                    return;
+                }
+
+                this.autoNextTimer = setTimeout(tick, 1000);
+            };
+
+            this.autoNextTimer = setTimeout(tick, 1000);
+        },
+
+        cancelAutoNext() {
+            if (this.autoNextTimer) {
+                clearTimeout(this.autoNextTimer);
+                this.autoNextTimer = null;
+            }
+
+            this.autoNextCount = 0;
+            this.autoNextDone = true;
+        },
+
+        trapFocus(event) {
+            // Dipakai sheet daftar chapter & panel pengaturan — trap di elemen
+            // yang memasang @keydown.tab.
+            const sheet = (event && event.currentTarget) ? event.currentTarget : this.$refs.chapterSheet;
+
+            if (!sheet) {
+                return;
+            }
+
+            const nodes = sheet.querySelectorAll('input, button:not([disabled]), a[href], select, textarea, [tabindex]:not([tabindex="-1"])');
+
+            if (!nodes.length) {
+                return;
+            }
+
+            const first = nodes[0];
+            const last = nodes[nodes.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        },
+
+        toggleReadMode() {
+            this.readMode = this.readMode === 'fit' ? 'original' : 'fit';
+
+            try {
+                localStorage.setItem('reader_mode', this.readMode);
+            } catch (e) {
+                // abaikan bila localStorage tidak tersedia
+            }
+        },
+
+        scrollTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        bindSwipe() {
+            let startX = 0;
+            let startY = 0;
+            let startTime = 0;
+            let tracking = false;
+
+            document.addEventListener('touchstart', (event) => {
+                tracking = false;
+
+                if (event.touches.length !== 1) {
+                    return;
+                }
+
+                const touch = event.touches[0];
+                const target = event.target;
+
+                if (target && target.closest && target.closest('input, textarea, select, .agc-sheet')) {
+                    return;
+                }
+
+                // M1: jangan bajak pan horizontal area baca (mode "Ukuran asli").
+                if (this.readMode === 'original' && target && target.closest && target.closest('.reader-area')) {
+                    return;
+                }
+
+                // M1: biarkan gesture back dari tepi kiri iOS.
+                if (touch.clientX < 24) {
+                    return;
+                }
+
+                tracking = true;
+                startX = touch.clientX;
+                startY = touch.clientY;
+                startTime = Date.now();
+            }, { passive: true });
+
+            document.addEventListener('touchend', (event) => {
+                if (!tracking || this.showChapterModal) {
+                    return;
+                }
+
+                tracking = false;
+
+                const touch = event.changedTouches && event.changedTouches[0];
+
+                if (!touch) {
+                    return;
+                }
+
+                const deltaX = touch.clientX - startX;
+                const deltaY = touch.clientY - startY;
+                const elapsed = Date.now() - startTime;
+
+                // M1: swipe harus cepat, datar, dan cukup jauh.
+                if (Math.abs(deltaX) < 70 || Math.abs(deltaY) >= 40 || elapsed >= 600) {
+                    return;
+                }
+
+                if (deltaX < 0 && this.nextUrl) {
+                    window.location.href = this.nextUrl;
+                }
+
+                if (deltaX > 0 && this.prevUrl) {
+                    window.location.href = this.prevUrl;
+                }
+            }, { passive: true });
+        }
+    }
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var run = async function () {
+    await agcData.ready;
+    const postId = 3260;
+    const postTitle = "Pick-up! - Chapter 35";
+    const now = new Date().toISOString();
+
+    let history = agcData.read('read_chapters');
+
+    // Remove if exists
+    history = history.filter(item => item.id !== postId);
+
+    // Add to front
+    history.unshift({
+        id: postId,
+        title: postTitle,
+        chapter: "35",
+        date: now,
+        series_id: 2286    });
+
+    agcData.write('read_chapters', history.slice(0, 200));
+
+        };
+
+    // F07: prerender (speculationrules) menjalankan skrip sebelum halaman diaktivasi —
+    // catat riwayat hanya saat pengguna benar-benar membuka halaman.
+    if (document.prerendering) {
+        document.addEventListener('prerenderingchange', run, { once: true });
+    } else {
+        run();
+    }
+});
+</script>
+
+<script>
+(function () {
+    var postId = 3260;
+    var key = 'agc_scroll_' + postId;
+    var restored = false;
+    var bar = document.getElementById('agc-resume-bar');
+    var pctLabel = document.getElementById('agc-resume-pct');
+    var pendingPct = 0;
+
+    function maxScroll() {
+        return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function hideBar() {
+        if (bar) {
+            bar.hidden = true;
+        }
+    }
+
+    function markRestored() {
+        restored = true;
+        hideBar();
+    }
+
+    function save() {
+        if (!restored) {
+            return;
+        }
+
+        var pct = Math.min(1, window.scrollY / maxScroll());
+
+        try {
+            if (pct > 0.97) {
+                localStorage.removeItem(key);
+            } else {
+                localStorage.setItem(key, pct.toFixed(4));
+            }
+        } catch (e) {
+            // abaikan bila localStorage tidak tersedia
+        }
+    }
+
+    var saveTimer = null;
+
+    window.addEventListener('scroll', function () {
+        if (saveTimer) {
+            return;
+        }
+
+        // Pengguna memilih menggulir sendiri → tutup tawaran.
+        if (bar && ! bar.hidden) {
+            markRestored();
+        }
+
+        saveTimer = setTimeout(function () {
+            saveTimer = null;
+            save();
+        }, 500);
+    }, { passive: true });
+
+    window.addEventListener('beforeunload', save);
+
+    window.addEventListener('load', function () {
+        var pct = 0;
+
+        try {
+            pct = parseFloat(localStorage.getItem(key) || '0') || 0;
+        } catch (e) {
+            pct = 0;
+        }
+
+        // M1: tawarkan melanjutkan (bukan melompat otomatis); dilewati bila ada
+        // anchor atau datang dari tombol "Selanjutnya".
+        if (
+            bar
+            && pct > 0.05 && pct < 0.97
+            && ! location.hash
+            && ! /(?:\?|&)agc_next=1(?:&|$)/.test(location.search)
+        ) {
+            pendingPct = pct;
+            pctLabel.textContent = Math.round(pct * 100) + '%';
+
+            var go = document.getElementById('agc-resume-go');
+            var top = document.getElementById('agc-resume-top');
+
+            bar.hidden = false;
+
+            if (go) {
+                go.addEventListener('click', function () {
+                    var behavior = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+                    window.scrollTo({ top: pendingPct * maxScroll(), behavior: behavior });
+                    markRestored();
+                }, { once: true });
+            }
+
+            if (top) {
+                top.addEventListener('click', function () {
+                    try {
+                        localStorage.removeItem(key);
+                    } catch (e) {
+                        // abaikan
+                    }
+
+                    markRestored();
+                }, { once: true });
+            }
+
+            // Auto-tutup; catatan posisi tetap tersimpan untuk kunjungan berikutnya.
+            setTimeout(function () {
+                if (! restored) {
+                    hideBar();
+                    restored = true;
+                }
+            }, 10000);
+
+            return;
+        }
+
+        markRestored();
+    });
+})();
+</script>
+
+	<footer class="bg-zinc-950 text-white p-5 border-t-2 border-zinc-800 mt-10">
+
+	
+		
+	<div class="text-center text-sm mt-4 border-t border-zinc-800 pt-5">
+		Copyright &copy; 2026 <a href="https://link.manhwaland.land/" rel="home">ManhwaLand</a>. Seluruh hak cipta dilindungi.
+	</div>
+</footer>
+</div>
+
+
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('agcAnnouncement', (id) => ({
+        id,
+        show: false,
+        init() {
+            try {
+                const list = JSON.parse(localStorage.getItem('agc_announce_dismissed') || '[]');
+                this.show = ! Array.isArray(list) || ! list.includes(this.id);
+            } catch (e) {
+                this.show = true;
+            }
+        },
+        dismiss() {
+            this.show = false;
+            try {
+                let list = JSON.parse(localStorage.getItem('agc_announce_dismissed') || '[]');
+                if (! Array.isArray(list)) list = [];
+                if (! list.includes(this.id)) list.push(this.id);
+                localStorage.setItem('agc_announce_dismissed', JSON.stringify(list.slice(-20)));
+            } catch (e) {}
+        }
+    }));
+});
+</script>
+    <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/manhwaindo-child/*","/wp-content/themes/manhwaindo-v1.1/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="agc-child-user-data-js-before">
+window.agcUser = {"loggedIn":false,"id":0,"nonce":"","rateNonce":"","historyNonce":"","bookmarkNonce":"","ajaxUrl":"https:\/\/link.manhwaland.land\/wp-admin\/admin-ajax.php"};
+//# sourceURL=agc-child-user-data-js-before
+</script>
+<script id="agc-child-user-data-js" src="https://link.manhwaland.land/wp-content/themes/manhwaindo-child/assets/js/user-data.js?ver=1.27.0"></script>
+<script id="agc-child-site-js-before">
+window.agcSite = {"fadeImages":true};
+//# sourceURL=agc-child-site-js-before
+</script>
+<script data-wp-strategy="defer" defer id="agc-child-site-js" src="https://link.manhwaland.land/wp-content/themes/manhwaindo-child/assets/js/site.js?ver=1.27.0"></script>
+<script data-wp-strategy="defer" defer id="alpine-js" src="https://link.manhwaland.land/wp-content/themes/manhwaindo-v1.1/js/alpine-js.min.js"></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://link.manhwaland.land/wp-includes/js/comment-reply.min.js?ver=7.1.5"></script>
+    <script id="agc-lazy-ads">
+    (function () {
+        var frames = document.querySelectorAll('.klan iframe, .klan-float-bottom iframe');
+        if (!frames.length || !('IntersectionObserver' in window)) return;
+        var placeholders = [];
+        frames.forEach(function (frame) {
+            if (!frame.getAttribute('src')) return;
+            var ph = document.createElement('div');
+            ph.className = 'agc-lazy-ad' + (frame.className ? ' ' + frame.className : '');
+            ph.style.minHeight = (parseInt(frame.getAttribute('height'), 10) || 90) + 'px';
+            ph._agcFrame = frame;
+            frame.parentNode.replaceChild(ph, frame);
+            placeholders.push(ph);
+        });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var ph = entry.target;
+                var frame = ph._agcFrame;
+                if (!frame) return;
+                // Kembalikan iframe asli agar atribut ukuran/kelas ikut dipertahankan.
+                frame.setAttribute('loading', 'lazy');
+                frame.setAttribute('title', 'Iklan');
+                ph.parentNode.replaceChild(frame, ph);
+                observer.unobserve(ph);
+            });
+        }, { rootMargin: '300px 0px' });
+        placeholders.forEach(function (ph) { observer.observe(ph); });
+    })();
+    </script>
+    <script id="agc-view-beacon">(function(){try{var u="https:\/\/link.manhwaland.land\/wp-json\/agc\/v1\/view";var q="?series=2286&chapter=3260";var f="https:\/\/link.manhwaland.land\/?agc_view=1&series=2286&chapter=3260";function fb(){if(f){try{fetch(f,{method:"GET",keepalive:true});}catch(e){}}}if(navigator.sendBeacon){var ok=navigator.sendBeacon(u+q);if(!ok){fb();}}else{fetch(u+q,{method:"POST",keepalive:true}).then(function(r){if(!r.ok){fb();}}).catch(fb);}}catch(e){}})();</script><script>(function(){try{var u="https:\/\/link.manhwaland.land\/wp-json\/bacamanga\/v1\/view",b=new URLSearchParams({id:2286});if(navigator.sendBeacon){navigator.sendBeacon(u,b)}else{fetch(u,{method:"POST",body:b,keepalive:true})}}catch(e){}})();</script>
+    <div class="agc-toast-wrap" id="agc-toast-wrap" role="status" aria-live="polite"></div>
+        <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4605381,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4605381&101" alt="hit counter code" border="0"></a></noscript>
+<!-- Histats.com  END  --> 
+
+
+
+<script type="application/javascript">(()=>{var t={9662:(t,r,n)=>{var e=n(614),i=n(6330),o=TypeError;t.exports=function(t){if(e(t))return t;throw o(i(t)+' is not a function')}},9483:(t,r,n)=>{var e=n(4411),i=n(6330),o=TypeError;t.exports=function(t){if(e(t))return t;throw o(i(t)+' is not a constructor')}},6077:(t,r,n)=>{var e=n(614),i=String,o=TypeError;t.exports=function(t){if('object'==typeof t||e(t))return t;throw o("Can't set "+i(t)+' as a prototype')}},1223:(t,r,n)=>{var e=n(5112),i=n(30),o=n(3070).f,u=e('unscopables'),a=Array.prototype;null==a[u]&&o(a,u,{configurable:!0,value:i(null)}),t.exports=function(t){a[u][t]=!0}},1530:(t,r,n)=>{"use strict";var e=n(8710).charAt;t.exports=function(t,r,n){return r+(n?e(t,r).length:1)}},5787:(t,r,n)=>{var e=n(7976),i=TypeError;t.exports=function(t,r){if(e(r,t))return t;throw i('Incorrect invocation')}},9670:(t,r,n)=>{var e=n(111),i=String,o=TypeError;t.exports=function(t){if(e(t))return t;throw o(i(t)+' is not an object')}},3013:t=>{t.exports='undefined'!=typeof ArrayBuffer&&'undefined'!=typeof DataView},260:(t,r,n)=>{"use strict";var e,i,o,u=n(3013),a=n(9781),f=n(7854),c=n(614),s=n(111),v=n(2597),l=n(648),h=n(6330),d=n(8880),y=n(8052),g=n(7045),b=n(7976),w=n(9518),p=n(7674),m=n(5112),S=n(9711),A=n(9909),O=A.enforce,T=A.get,j=f.Int8Array,L=j&&j.prototype,R=f.Uint8ClampedArray,E=R&&R.prototype,P=j&&w(j),k=L&&w(L),U=Object.prototype,I=f.TypeError,M=m('toStringTag'),_=S('TYPED_ARRAY_TAG'),x='TypedArrayConstructor',$=u&&!!p&&'Opera'!==l(f.opera),F=!1,C={Int8Array:1,Uint8Array:1,Uint8ClampedArray:1,Int16Array:2,Uint16Array:2,Int32Array:4,Uint32Array:4,Float32Array:4,Float64Array:8},D={BigInt64Array:8,BigUint64Array:8},H=function(t){var r=w(t);if(s(r)){var n=T(r);return n&&v(n,x)?n[x]:H(r)}},N=function(t){if(!s(t))return!1;var r=l(t);return v(C,r)||v(D,r)};for(e in C)(o=(i=f[e])&&i.prototype)?O(o)[x]=i:$=!1;for(e in D)(o=(i=f[e])&&i.prototype)&&(O(o)[x]=i);if((!$||!c(P)||P===Function.prototype)&&(P=function(){throw I('Incorrect invocation')},$))for(e in C)f[e]&&p(f[e],P);if((!$||!k||k===U)&&(k=P.prototype,$))for(e in C)f[e]&&p(f[e].prototype,k);if($&&w(E)!==k&&p(E,k),a&&!v(k,M))for(e in F=!0,g(k,M,{configurable:!0,get:function(){return s(this)?this[_]:void 0}}),C)f[e]&&d(f[e],_,e);t.exports={NATIVE_ARRAY_BUFFER_VIEWS:$,TYPED_ARRAY_TAG:F&&_,aTypedArray:function(t){if(N(t))return t;throw I('Target is not a typed array')},aTypedArrayConstructor:function(t){if(c(t)&&(!p||b(P,t)))return t;throw I(h(t)+' is not a typed array constructor')},exportTypedArrayMethod:function(t,r,n,e){if(a){if(n)for(var i in C){var o=f[i];if(o&&v(o.prototype,t))try{delete o.prototype[t]}catch(n){try{o.prototype[t]=r}catch(t){}}}k[t]&&!n||y(k,t,n?r:$&&L[t]||r,e)}},exportTypedArrayStaticMethod:function(t,r,n){var e,i;if(a){if(p){if(n)for(e in C)if((i=f[e])&&v(i,t))try{delete i[t]}catch(t){}if(P[t]&&!n)return;try{return y(P,t,n?r:$&&P[t]||r)}catch(t){}}for(e in C)!(i=f[e])||i[t]&&!n||y(i,t,r)}},getTypedArrayConstructor:H,isView:function(t){if(!s(t))return!1;var r=l(t);return'DataView'===r||v(C,r)||v(D,r)},isTypedArray:N,TypedArray:P,TypedArrayPrototype:k}},3331:(t,r,n)=>{"use strict";var e=n(7854),i=n(1702),o=n(9781),u=n(3013),a=n(6530),f=n(8880),c=n(7045),s=n(9190),v=n(7293),l=n(5787),h=n(9303),d=n(7466),y=n(7067),g=n(1179),b=n(9518),w=n(7674),p=n(8006).f,m=n(1285),S=n(1589),A=n(8003),O=n(9909),T=a.PROPER,j=a.CONFIGURABLE,L='ArrayBuffer',R='DataView',E='prototype',P='Wrong index',k=O.getterFor(L),U=O.getterFor(R),I=O.set,M=e[L],_=M,x=_&&_[E],$=e[R],F=$&&$[E],C=Object.prototype,D=e.Array,H=e.RangeError,N=i(m),B=i([].reverse),G=g.pack,V=g.unpack,z=function(t){return[255&t]},W=function(t){return[255&t,t>>8&255]},Y=function(t){return[255&t,t>>8&255,t>>16&255,t>>24&255]},q=function(t){return t[3]<<24|t[2]<<16|t[1]<<8|t[0]},K=function(t){return G(t,23,4)},J=function(t){return G(t,52,8)},X=function(t,r,n){c(t[E],r,{configurable:!0,get:function(){return n(this)[r]}})},Q=function(t,r,n,e){var i=y(n),o=U(t);if(i+r>o.byteLength)throw H(P);var u=o.bytes,a=i+o.byteOffset,f=S(u,a,a+r);return e?f:B(f)},Z=function(t,r,n,e,i,o){var u=y(n),a=U(t);if(u+r>a.byteLength)throw H(P);for(var f=a.bytes,c=u+a.byteOffset,s=e(+i),v=0;v<r;v++)f[c+v]=s[o?v:r-v-1]};if(u){var tt=T&&M.name!==L;if(v((function(){M(1)}))&&v((function(){new M(-1)}))&&!v((function(){return new M,new M(1.5),new M(NaN),1!=M.length||tt&&!j})))tt&&j&&f(M,'name',L);else{(_=function(t){return l(this,x),new M(y(t))})[E]=x;for(var rt,nt=p(M),et=0;nt.length>et;)(rt=nt[et++])in _||f(_,rt,M[rt]);x.constructor=_}w&&b(F)!==C&&w(F,C);var it=new $(new _(2)),ot=i(F.setInt8);it.setInt8(0,2147483648),it.setInt8(1,2147483649),!it.getInt8(0)&&it.getInt8(1)||s(F,{setInt8:function(t,r){ot(this,t,r<<24>>24)},setUint8:function(t,r){ot(this,t,r<<24>>24)}},{unsafe:!0})}else x=(_=function(t){l(this,x);var r=y(t);I(this,{type:L,bytes:N(D(r),0),byteLength:r}),o||(this.byteLength=r,this.detached=!1)})[E],F=($=function(t,r,n){l(this,F),l(t,x);var e=k(t),i=e.byteLength,u=h(r);if(u<0||u>i)throw H('Wrong offset');if(u+(n=void 0===n?i-u:d(n))>i)throw H("Wrong length");I(this,{type:R,buffer:t,byteLength:n,byteOffset:u,bytes:e.bytes}),o||(this.buffer=t,this.byteLength=n,this.byteOffset=u)})[E],o&&(X(_,'byteLength',k),X($,'buffer',U),X($,'byteLength',U),X($,'byteOffset',U)),s(F,{getInt8:function(t){return Q(this,1,t)[0]<<24>>24},getUint8:function(t){return Q(this,1,t)[0]},getInt16:function(t){var r=Q(this,2,t,arguments.length>1?arguments[1]:void 0);return(r[1]<<8|r[0])<<16>>16},getUint16:function(t){var r=Q(this,2,t,arguments.length>1?arguments[1]:void 0);return r[1]<<8|r[0]},getInt32:function(t){return q(Q(this,4,t,arguments.length>1?arguments[1]:void 0))},getUint32:function(t){return q(Q(this,4,t,arguments.length>1?arguments[1]:void 0))>>>0},getFloat32:function(t){return V(Q(this,4,t,arguments.length>1?arguments[1]:void 0),23)},getFloat64:function(t){return V(Q(this,8,t,arguments.length>1?arguments[1]:void 0),52)},setInt8:function(t,r){Z(this,1,t,z,r)},setUint8:function(t,r){Z(this,1,t,z,r)},setInt16:function(t,r){Z(this,2,t,W,r,arguments.length>2?arguments[2]:void 0)},setUint16:function(t,r){Z(this,2,t,W,r,arguments.length>2?arguments[2]:void 0)},setInt32:function(t,r){Z(this,4,t,Y,r,arguments.length>2?arguments[2]:void 0)},setUint32:function(t,r){Z(this,4,t,Y,r,arguments.length>2?arguments[2]:void 0)},setFloat32:function(t,r){Z(this,4,t,K,r,arguments.length>2?arguments[2]:void 0)},setFloat64:function(t,r){Z(this,8,t,J,r,arguments.length>2?arguments[2]:void 0)}});A(_,L),A($,R),t.exports={ArrayBuffer:_,DataView:$}},1285:(t,r,n)=>{"use strict";var e=n(7908),i=n(1400),o=n(6244);t.exports=function(t){for(var r=e(this),n=o(r),u=arguments.length,a=i(u>1?arguments[1]:void 0,n),f=u>2?arguments[2]:void 0,c=void 0===f?n:i(f,n);c>a;)r[a++]=t;return r}},8457:(t,r,n)=>{"use strict";var e=n(9974),i=n(6916),o=n(7908),u=n(3411),a=n(7659),f=n(4411),c=n(6244),s=n(6135),v=n(4121),l=n(1246),h=Array;t.exports=function(t){var r=o(t),n=f(this),d=arguments.length,y=d>1?arguments[1]:void 0,g=void 0!==y;g&&(y=e(y,d>2?arguments[2]:void 0));var b,w,p,m,S,A,O=l(r),T=0;if(!O||this===h&&a(O))for(b=c(r),w=n?new this(b):h(b);b>T;T++)A=g?y(r[T],T):r[T],s(w,T,A);else for(S=(m=v(r,O)).next,w=n?new this:[];!(p=i(S,m)).done;T++)A=g?u(m,y,[p.value,T],!0):p.value,s(w,T,A);return w.length=T,w}},1318:(t,r,n)=>{var e=n(5656),i=n(1400),o=n(6244),u=function(t){return function(r,n,u){var a,f=e(r),c=o(f),s=i(u,c);if(t&&n!=n){for(;c>s;)if((a=f[s++])!=a)return!0}else for(;c>s;s++)if((t||s in f)&&f[s]===n)return t||s||0;return!t&&-1}};t.exports={includes:u(!0),indexOf:u(!1)}},9671:(t,r,n)=>{var e=n(9974),i=n(8361),o=n(7908),u=n(6244),a=function(t){var r=1==t;return function(n,a,f){for(var c,s=o(n),v=i(s),l=e(a,f),h=u(v);h-- >0;)if(l(c=v[h],h,s))switch(t){case 0:return c;case 1:return h}return r?-1:void 0}};t.exports={findLast:a(0),findLastIndex:a(1)}},2092:(t,r,n)=>{var e=n(9974),i=n(1702),o=n(8361),u=n(7908),a=n(6244),f=n(5417),c=i([].push),s=function(t){var r=1==t,n=2==t,i=3==t,s=4==t,v=6==t,l=7==t,h=5==t||v;return function(d,y,g,b){for(var w,p,m=u(d),S=o(m),A=e(y,g),O=a(S),T=0,j=b||f,L=r?j(d,O):n||l?j(d,0):void 0;O>T;T++)if((h||T in S)&&(p=A(w=S[T],T,m),t))if(r)L[T]=p;else if(p)switch(t){case 3:return!0;case 5:return w;case 6:return T;case 2:c(L,w)}else switch(t){case 4:return!1;case 7:c(L,w)}return v?-1:i||s?s:L}};t.exports={forEach:s(0),map:s(1),filter:s(2),some:s(3),every:s(4),find:s(5),findIndex:s(6),filterReject:s(7)}},1589:(t,r,n)=>{var e=n(1400),i=n(6244),o=n(6135),u=Array,a=Math.max;t.exports=function(t,r,n){for(var f=i(t),c=e(r,f),s=e(void 0===n?f:n,f),v=u(a(s-c,0)),l=0;c<s;c++,l++)o(v,l,t[c]);return v.length=l,v}},4362:(t,r,n)=>{var e=n(1589),i=Math.floor,o=function(t,r){var n=t.length,f=i(n/2);return n<8?u(t,r):a(t,o(e(t,0,f),r),o(e(t,f),r),r)},u=function(t,r){for(var n,e,i=t.length,o=1;o<i;){for(e=o,n=t[o];e&&r(t[e-1],n)>0;)t[e]=t[--e];e!==o++&&(t[e]=n)}return t},a=function(t,r,n,e){for(var i=r.length,o=n.length,u=0,a=0;u<i||a<o;)t[u+a]=u<i&&a<o?e(r[u],n[a])<=0?r[u++]:n[a++]:u<i?r[u++]:n[a++];return t};t.exports=o},7475:(t,r,n)=>{var e=n(3157),i=n(4411),o=n(111),u=n(5112)('species'),a=Array;t.exports=function(t){var r;return e(t)&&(r=t.constructor,(i(r)&&(r===a||e(r.prototype))||o(r)&&null===(r=r[u]))&&(r=void 0)),void 0===r?a:r}},5417:(t,r,n)=>{var e=n(7475);t.exports=function(t,r){return new(e(t))(0===r?0:r)}},3411:(t,r,n)=>{var e=n(9670),i=n(9212);t.exports=function(t,r,n,o){try{return o?r(e(n)[0],n[1]):r(n)}catch(r){i(t,'throw',r)}}},7072:(t,r,n)=>{var e=n(5112)('iterator'),i=!1;try{var o=0,u={next:function(){return{done:!!o++}},return:function(){i=!0}};u[e]=function(){return this},Array.from(u,(function(){throw 2}))}catch(t){}t.exports=function(t,r){if(!r&&!i)return!1;var n=!1;try{var o={};o[e]=function(){return{next:function(){return{done:n=!0}}}},t(o)}catch(t){}return n}},4326:(t,r,n)=>{var e=n(1702),i=e({}.toString),o=e(''.slice);t.exports=function(t){return o(i(t),8,-1)}},648:(t,r,n)=>{var e=n(1694),i=n(614),o=n(4326),u=n(5112)('toStringTag'),a=Object,f='Arguments'==o(function(){return arguments}());t.exports=e?o:function(t){var r,n,e;return void 0===t?'Undefined':null===t?'Null':'string'==typeof(n=function(t,r){try{return t[r]}catch(t){}}(r=a(t),u))?n:f?o(r):'Object'==(e=o(r))&&i(r.callee)?'Arguments':e}},9920:(t,r,n)=>{var e=n(2597),i=n(3887),o=n(1236),u=n(3070);t.exports=function(t,r,n){for(var a=i(r),f=u.f,c=o.f,s=0;s<a.length;s++){var v=a[s];e(t,v)||n&&e(n,v)||f(t,v,c(r,v))}}},8544:(t,r,n)=>{var e=n(7293);t.exports=!e((function(){function t(){}return t.prototype.constructor=null,Object.getPrototypeOf(new t)!==t.prototype}))},6178:t=>{t.exports=function(t,r){return{value:t,done:r}}},8880:(t,r,n)=>{var e=n(9781),i=n(3070),o=n(9114);t.exports=e?function(t,r,n){return i.f(t,r,o(1,n))}:function(t,r,n){return t[r]=n,t}},9114:t=>{t.exports=function(t,r){return{enumerable:!(1&t),configurable:!(2&t),writable:!(4&t),value:r}}},6135:(t,r,n)=>{"use strict";var e=n(4948),i=n(3070),o=n(9114);t.exports=function(t,r,n){var u=e(r);u in t?i.f(t,u,o(0,n)):t[u]=n}},7045:(t,r,n)=>{var e=n(6339),i=n(3070);t.exports=function(t,r,n){return n.get&&e(n.get,r,{getter:!0}),n.set&&e(n.set,r,{setter:!0}),i.f(t,r,n)}},8052:(t,r,n)=>{var e=n(614),i=n(3070),o=n(6339),u=n(3072);t.exports=function(t,r,n,a){a||(a={});var f=a.enumerable,c=void 0!==a.name?a.name:r;if(e(n)&&o(n,c,a),a.global)f?t[r]=n:u(r,n);else{try{a.unsafe?t[r]&&(f=!0):delete t[r]}catch(t){}f?t[r]=n:i.f(t,r,{value:n,enumerable:!1,configurable:!a.nonConfigurable,writable:!a.nonWritable})}return t}},9190:(t,r,n)=>{var e=n(8052);t.exports=function(t,r,n){for(var i in r)e(t,i,r[i],n);return t}},3072:(t,r,n)=>{var e=n(7854),i=Object.defineProperty;t.exports=function(t,r){try{i(e,t,{value:r,configurable:!0,writable:!0})}catch(n){e[t]=r}return r}},9781:(t,r,n)=>{var e=n(7293);t.exports=!e((function(){return 7!=Object.defineProperty({},1,{get:function(){return 7}})[1]}))},4154:t=>{var r='object'==typeof document&&document.all,n=void 0===r&&void 0!==r;t.exports={all:r,IS_HTMLDDA:n}},317:(t,r,n)=>{var e=n(7854),i=n(111),o=e.document,u=i(o)&&i(o.createElement);t.exports=function(t){return u?o.createElement(t):{}}},8324:t=>{t.exports={CSSRuleList:0,CSSStyleDeclaration:0,CSSValueList:0,ClientRectList:0,DOMRectList:0,DOMStringList:0,DOMTokenList:1,DataTransferItemList:0,FileList:0,HTMLAllCollection:0,HTMLCollection:0,HTMLFormElement:0,HTMLSelectElement:0,MediaList:0,MimeTypeArray:0,NamedNodeMap:0,NodeList:1,PaintRequestList:0,Plugin:0,PluginArray:0,SVGLengthList:0,SVGNumberList:0,SVGPathSegList:0,SVGPointList:0,SVGStringList:0,SVGTransformList:0,SourceBufferList:0,StyleSheetList:0,TextTrackCueList:0,TextTrackList:0,TouchList:0}},8509:(t,r,n)=>{var e=n(317)('span').classList,i=e&&e.constructor&&e.constructor.prototype;t.exports=i===Object.prototype?void 0:i},8886:(t,r,n)=>{var e=n(8113).match(/firefox\/(\d+)/i);t.exports=!!e&&+e[1]},256:(t,r,n)=>{var e=n(8113);t.exports=/MSIE|Trident/.test(e)},8113:t=>{t.exports='undefined'!=typeof navigator&&String(navigator.userAgent)||''},7392:(t,r,n)=>{var e,i,o=n(7854),u=n(8113),a=o.process,f=o.Deno,c=a&&a.versions||f&&f.version,s=c&&c.v8;s&&(i=(e=s.split('.'))[0]>0&&e[0]<4?1:+(e[0]+e[1])),!i&&u&&(!(e=u.match(/Edge\/(\d+)/))||e[1]>=74)&&(e=u.match(/Chrome\/(\d+)/))&&(i=+e[1]),t.exports=i},8008:(t,r,n)=>{var e=n(8113).match(/AppleWebKit\/(\d+)\./);t.exports=!!e&&+e[1]},748:t=>{t.exports=['constructor','hasOwnProperty','isPrototypeOf','propertyIsEnumerable','toLocaleString','toString','valueOf']},2109:(t,r,n)=>{var e=n(7854),i=n(1236).f,o=n(8880),u=n(8052),a=n(3072),f=n(9920),c=n(4705);t.exports=function(t,r){var n,s,v,l,h,d=t.target,y=t.global,g=t.stat;if(n=y?e:g?e[d]||a(d,{}):(e[d]||{}).prototype)for(s in r){if(l=r[s],v=t.dontCallGetSet?(h=i(n,s))&&h.value:n[s],!c(y?s:d+(g?'.':'#')+s,t.forced)&&void 0!==v){if(typeof l==typeof v)continue;f(l,v)}(t.sham||v&&v.sham)&&o(l,'sham',!0),u(n,s,l,t)}}},7293:t=>{t.exports=function(t){try{return!!t()}catch(t){return!0}}},7007:(t,r,n)=>{"use strict";n(4916);var e=n(1470),i=n(8052),o=n(2261),u=n(7293),a=n(5112),f=n(8880),c=a('species'),s=RegExp.prototype;t.exports=function(t,r,n,v){var l=a(t),h=!u((function(){var r={};return r[l]=function(){return 7},7!=''[t](r)})),d=h&&!u((function(){var r=!1,n=/a/;return'split'===t&&((n={}).constructor={},n.constructor[c]=function(){return n},n.flags='',n[l]=/./[l]),n.exec=function(){return r=!0,null},n[l](''),!r}));if(!h||!d||n){var y=e(/./[l]),g=r(l,''[t],(function(t,r,n,i,u){var a=e(t),f=r.exec;return f===o||f===s.exec?h&&!u?{done:!0,value:y(r,n,i)}:{done:!0,value:a(n,r,i)}:{done:!1}}));i(String.prototype,t,g[0]),i(s,l,g[1])}v&&f(s[l],'sham',!0)}},2104:(t,r,n)=>{var e=n(4374),i=Function.prototype,o=i.apply,u=i.call;t.exports='object'==typeof Reflect&&Reflect.apply||(e?u.bind(o):function(){return u.apply(o,arguments)})},9974:(t,r,n)=>{var e=n(1470),i=n(9662),o=n(4374),u=e(e.bind);t.exports=function(t,r){return i(t),void 0===r?t:o?u(t,r):function(){return t.apply(r,arguments)}}},4374:(t,r,n)=>{var e=n(7293);t.exports=!e((function(){var t=function(){}.bind();return'function'!=typeof t||t.hasOwnProperty('prototype')}))},6916:(t,r,n)=>{var e=n(4374),i=Function.prototype.call;t.exports=e?i.bind(i):function(){return i.apply(i,arguments)}},6530:(t,r,n)=>{var e=n(9781),i=n(2597),o=Function.prototype,u=e&&Object.getOwnPropertyDescriptor,a=i(o,'name'),f=a&&'something'===function(){}.name,c=a&&(!e||e&&u(o,'name').configurable);t.exports={EXISTS:a,PROPER:f,CONFIGURABLE:c}},5668:(t,r,n)=>{var e=n(1702),i=n(9662);t.exports=function(t,r,n){try{return e(i(Object.getOwnPropertyDescriptor(t,r)[n]))}catch(t){}}},1470:(t,r,n)=>{var e=n(4326),i=n(1702);t.exports=function(t){if('Function'===e(t))return i(t)}},1702:(t,r,n)=>{var e=n(4374),i=Function.prototype,o=i.call,u=e&&i.bind.bind(o,o);t.exports=e?u:function(t){return function(){return o.apply(t,arguments)}}},5005:(t,r,n)=>{var e=n(7854),i=n(614),o=function(t){return i(t)?t:void 0};t.exports=function(t,r){return arguments.length<2?o(e[t]):e[t]&&e[t][r]}},1246:(t,r,n)=>{var e=n(648),i=n(8173),o=n(5374),u=n(7497),a=n(5112)('iterator');t.exports=function(t){if(!o(t))return i(t,a)||i(t,'@@iterator')||u[e(t)]}},4121:(t,r,n)=>{var e=n(6916),i=n(9662),o=n(9670),u=n(6330),a=n(1246),f=TypeError;t.exports=function(t,r){var n=arguments.length<2?a(t):r;if(i(n))return o(e(n,t));throw f(u(t)+' is not iterable')}},8173:(t,r,n)=>{var e=n(9662),i=n(5374);t.exports=function(t,r){var n=t[r];return i(n)?void 0:e(n)}},647:(t,r,n)=>{var e=n(1702),i=n(7908),o=Math.floor,u=e(''.charAt),a=e(''.replace),f=e(''.slice),c=/\$([$&'`]|\d{1,2}|<[^>]*>)/g,s=/\$([$&'`]|\d{1,2})/g;t.exports=function(t,r,n,e,v,l){var h=n+t.length,d=e.length,y=s;return void 0!==v&&(v=i(v),y=c),a(l,y,(function(i,a){var c;switch(u(a,0)){case'$':return'$';case'&':return t;case'`':return f(r,0,n);case"'":return f(r,h);case'<':c=v[f(a,1,-1)];break;default:var s=+a;if(0===s)return i;if(s>d){var l=o(s/10);return 0===l?i:l<=d?void 0===e[l-1]?u(a,1):e[l-1]+u(a,1):i}c=e[s-1]}return void 0===c?'':c}))}},7854:(t,r,n)=>{var e=function(t){return t&&t.Math==Math&&t};t.exports=e('object'==typeof globalThis&&globalThis)||e('object'==typeof window&&window)||e('object'==typeof self&&self)||e('object'==typeof n.g&&n.g)||function(){return this}()||Function('return this')()},2597:(t,r,n)=>{var e=n(1702),i=n(7908),o=e({}.hasOwnProperty);t.exports=Object.hasOwn||function(t,r){return o(i(t),r)}},3501:t=>{t.exports={}},490:(t,r,n)=>{var e=n(5005);t.exports=e('document','documentElement')},4664:(t,r,n)=>{var e=n(9781),i=n(7293),o=n(317);t.exports=!e&&!i((function(){return 7!=Object.defineProperty(o('div'),'a',{get:function(){return 7}}).a}))},1179:t=>{var r=Array,n=Math.abs,e=Math.pow,i=Math.floor,o=Math.log,u=Math.LN2;t.exports={pack:function(t,a,f){var c,s,v,l=r(f),h=8*f-a-1,d=(1<<h)-1,y=d>>1,g=23===a?e(2,-24)-e(2,-77):0,b=t<0||0===t&&1/t<0?1:0,w=0;for((t=n(t))!=t||t===1/0?(s=t!=t?1:0,c=d):(c=i(o(t)/u),t*(v=e(2,-c))<1&&(c--,v*=2),(t+=c+y>=1?g/v:g*e(2,1-y))*v>=2&&(c++,v/=2),c+y>=d?(s=0,c=d):c+y>=1?(s=(t*v-1)*e(2,a),c+=y):(s=t*e(2,y-1)*e(2,a),c=0));a>=8;)l[w++]=255&s,s/=256,a-=8;for(c=c<<a|s,h+=a;h>0;)l[w++]=255&c,c/=256,h-=8;return l[--w]|=128*b,l},unpack:function(t,r){var n,i=t.length,o=8*i-r-1,u=(1<<o)-1,a=u>>1,f=o-7,c=i-1,s=t[c--],v=127&s;for(s>>=7;f>0;)v=256*v+t[c--],f-=8;for(n=v&(1<<-f)-1,v>>=-f,f+=r;f>0;)n=256*n+t[c--],f-=8;if(0===v)v=1-a;else{if(v===u)return n?NaN:s?-1/0:1/0;n+=e(2,r),v-=a}return(s?-1:1)*n*e(2,v-r)}}},8361:(t,r,n)=>{var e=n(1702),i=n(7293),o=n(4326),u=Object,a=e(''.split);t.exports=i((function(){return!u('z').propertyIsEnumerable(0)}))?function(t){return'String'==o(t)?a(t,''):u(t)}:u},9587:(t,r,n)=>{var e=n(614),i=n(111),o=n(7674);t.exports=function(t,r,n){var u,a;return o&&e(u=r.constructor)&&u!==n&&i(a=u.prototype)&&a!==n.prototype&&o(t,a),t}},2788:(t,r,n)=>{var e=n(1702),i=n(614),o=n(5465),u=e(Function.toString);i(o.inspectSource)||(o.inspectSource=function(t){return u(t)}),t.exports=o.inspectSource},9909:(t,r,n)=>{var e,i,o,u=n(4811),a=n(7854),f=n(111),c=n(8880),s=n(2597),v=n(5465),l=n(6200),h=n(3501),d='Object already initialized',y=a.TypeError,g=a.WeakMap;if(u||v.state){var b=v.state||(v.state=new g);b.get=b.get,b.has=b.has,b.set=b.set,e=function(t,r){if(b.has(t))throw y(d);return r.facade=t,b.set(t,r),r},i=function(t){return b.get(t)||{}},o=function(t){return b.has(t)}}else{var w=l('state');h[w]=!0,e=function(t,r){if(s(t,w))throw y(d);return r.facade=t,c(t,w,r),r},i=function(t){return s(t,w)?t[w]:{}},o=function(t){return s(t,w)}}t.exports={set:e,get:i,has:o,enforce:function(t){return o(t)?i(t):e(t,{})},getterFor:function(t){return function(r){var n;if(!f(r)||(n=i(r)).type!==t)throw y('Incompatible receiver, '+t+' required');return n}}}},7659:(t,r,n)=>{var e=n(5112),i=n(7497),o=e('iterator'),u=Array.prototype;t.exports=function(t){return void 0!==t&&(i.Array===t||u[o]===t)}},3157:(t,r,n)=>{var e=n(4326);t.exports=Array.isArray||function(t){return'Array'==e(t)}},4067:(t,r,n)=>{var e=n(648);t.exports=function(t){var r=e(t);return'BigInt64Array'==r||'BigUint64Array'==r}},614:(t,r,n)=>{var e=n(4154),i=e.all;t.exports=e.IS_HTMLDDA?function(t){return'function'==typeof t||t===i}:function(t){return'function'==typeof t}},4411:(t,r,n)=>{var e=n(1702),i=n(7293),o=n(614),u=n(648),a=n(5005),f=n(2788),c=function(){},s=[],v=a('Reflect','construct'),l=/^\s*(?:class|function)\b/,h=e(l.exec),d=!l.exec(c),y=function(t){if(!o(t))return!1;try{return v(c,s,t),!0}catch(t){return!1}},g=function(t){if(!o(t))return!1;switch(u(t)){case'AsyncFunction':case'GeneratorFunction':case'AsyncGeneratorFunction':return!1}try{return d||!!h(l,f(t))}catch(t){return!0}};g.sham=!0,t.exports=!v||i((function(){var t;return y(y.call)||!y(Object)||!y((function(){t=!0}))||t}))?g:y},4705:(t,r,n)=>{var e=n(7293),i=n(614),o=/#|\.prototype\./,u=function(t,r){var n=f[a(t)];return n==s||n!=c&&(i(r)?e(r):!!r)},a=u.normalize=function(t){return String(t).replace(o,'.').toLowerCase()},f=u.data={},c=u.NATIVE='N',s=u.POLYFILL='P';t.exports=u},5988:(t,r,n)=>{var e=n(111),i=Math.floor;t.exports=Number.isInteger||function(t){return!e(t)&&isFinite(t)&&i(t)===t}},5374:t=>{t.exports=function(t){return null==t}},111:(t,r,n)=>{var e=n(614),i=n(4154),o=i.all;t.exports=i.IS_HTMLDDA?function(t){return'object'==typeof t?null!==t:e(t)||t===o}:function(t){return'object'==typeof t?null!==t:e(t)}},1913:t=>{t.exports=!1},2190:(t,r,n)=>{var e=n(5005),i=n(614),o=n(7976),u=n(3307),a=Object;t.exports=u?function(t){return'symbol'==typeof t}:function(t){var r=e('Symbol');return i(r)&&o(r.prototype,a(t))}},9212:(t,r,n)=>{var e=n(6916),i=n(9670),o=n(8173);t.exports=function(t,r,n){var u,a;i(t);try{if(!(u=o(t,'return'))){if('throw'===r)throw n;return n}u=e(u,t)}catch(t){a=!0,u=t}if('throw'===r)throw n;if(a)throw u;return i(u),n}},3061:(t,r,n)=>{"use strict";var e=n(3383).IteratorPrototype,i=n(30),o=n(9114),u=n(8003),a=n(7497),f=function(){return this};t.exports=function(t,r,n,c){var s=r+' Iterator';return t.prototype=i(e,{next:o(+!c,n)}),u(t,s,!1,!0),a[s]=f,t}},1656:(t,r,n)=>{"use strict";var e=n(2109),i=n(6916),o=n(1913),u=n(6530),a=n(614),f=n(3061),c=n(9518),s=n(7674),v=n(8003),l=n(8880),h=n(8052),d=n(5112),y=n(7497),g=n(3383),b=u.PROPER,w=u.CONFIGURABLE,p=g.IteratorPrototype,m=g.BUGGY_SAFARI_ITERATORS,S=d('iterator'),A='keys',O='values',T='entries',j=function(){return this};t.exports=function(t,r,n,u,d,g,L){f(n,r,u);var R,E,P,k=function(t){if(t===d&&x)return x;if(!m&&t in M)return M[t];switch(t){case A:case O:case T:return function(){return new n(this,t)}}return function(){return new n(this)}},U=r+' Iterator',I=!1,M=t.prototype,_=M[S]||M['@@iterator']||d&&M[d],x=!m&&_||k(d),$='Array'==r&&M.entries||_;if($&&(R=c($.call(new t)))!==Object.prototype&&R.next&&(o||c(R)===p||(s?s(R,p):a(R[S])||h(R,S,j)),v(R,U,!0,!0),o&&(y[U]=j)),b&&d==O&&_&&_.name!==O&&(!o&&w?l(M,'name',O):(I=!0,x=function(){return i(_,this)})),d)if(E={values:k(O),keys:g?x:k(A),entries:k(T)},L)for(P in E)(m||I||!(P in M))&&h(M,P,E[P]);else e({target:r,proto:!0,forced:m||I},E);return o&&!L||M[S]===x||h(M,S,x,{name:d}),y[r]=x,E}},3383:(t,r,n)=>{"use strict";var e,i,o,u=n(7293),a=n(614),f=n(111),c=n(30),s=n(9518),v=n(8052),l=n(5112),h=n(1913),d=l('iterator'),y=!1;[].keys&&('next'in(o=[].keys())?(i=s(s(o)))!==Object.prototype&&(e=i):y=!0),!f(e)||u((function(){var t={};return e[d].call(t)!==t}))?e={}:h&&(e=c(e)),a(e[d])||v(e,d,(function(){return this})),t.exports={IteratorPrototype:e,BUGGY_SAFARI_ITERATORS:y}},7497:t=>{t.exports={}},6244:(t,r,n)=>{var e=n(7466);t.exports=function(t){return e(t.length)}},6339:(t,r,n)=>{var e=n(1702),i=n(7293),o=n(614),u=n(2597),a=n(9781),f=n(6530).CONFIGURABLE,c=n(2788),s=n(9909),v=s.enforce,l=s.get,h=String,d=Object.defineProperty,y=e(''.slice),g=e(''.replace),b=e([].join),w=a&&!i((function(){return 8!==d((function(){}),'length',{value:8}).length})),p=String(String).split('String'),m=t.exports=function(t,r,n){'Symbol('===y(h(r),0,7)&&(r='['+g(h(r),/^Symbol\(([^)]*)\)/,'$1')+']'),n&&n.getter&&(r='get '+r),n&&n.setter&&(r='set '+r),(!u(t,'name')||f&&t.name!==r)&&(a?d(t,'name',{value:r,configurable:!0}):t.name=r),w&&n&&u(n,'arity')&&t.length!==n.arity&&d(t,'length',{value:n.arity});try{n&&u(n,'constructor')&&n.constructor?a&&d(t,'prototype',{writable:!1}):t.prototype&&(t.prototype=void 0)}catch(t){}var e=v(t);return u(e,'source')||(e.source=b(p,'string'==typeof r?r:'')),t};Function.prototype.toString=m((function(){return o(this)&&l(this).source||c(this)}),'toString')},4758:t=>{var r=Math.ceil,n=Math.floor;t.exports=Math.trunc||function(t){var e=+t;return(e>0?n:r)(e)}},1574:(t,r,n)=>{"use strict";var e=n(9781),i=n(1702),o=n(6916),u=n(7293),a=n(1956),f=n(5181),c=n(5296),s=n(7908),v=n(8361),l=Object.assign,h=Object.defineProperty,d=i([].concat);t.exports=!l||u((function(){if(e&&1!==l({b:1},l(h({},'a',{enumerable:!0,get:function(){h(this,'b',{value:3,enumerable:!1})}}),{b:2})).b)return!0;var t={},r={},n=Symbol(),i='abcdefghijklmnopqrst';return t[n]=7,i.split('').forEach((function(t){r[t]=t})),7!=l({},t)[n]||a(l({},r)).join('')!=i}))?function(t,r){for(var n=s(t),i=arguments.length,u=1,l=f.f,h=c.f;i>u;)for(var y,g=v(arguments[u++]),b=l?d(a(g),l(g)):a(g),w=b.length,p=0;w>p;)y=b[p++],e&&!o(h,g,y)||(n[y]=g[y]);return n}:l},30:(t,r,n)=>{var e,i=n(9670),o=n(6048),u=n(748),a=n(3501),f=n(490),c=n(317),s=n(6200),v='prototype',l='script',h=s('IE_PROTO'),d=function(){},y=function(t){return"<"+l+">"+t+"</"+l+">"},g=function(t){t.write(y('')),t.close();var r=t.parentWindow.Object;return t=null,r},b=function(){try{e=new ActiveXObject('htmlfile')}catch(t){}var t,r,n;b='undefined'!=typeof document?document.domain&&e?g(e):(r=c('iframe'),n='java'+l+':',r.style.display='none',f.appendChild(r),r.src=String(n),(t=r.contentWindow.document).open(),t.write(y('document.F=Object')),t.close(),t.F):g(e);for(var i=u.length;i--;)delete b[v][u[i]];return b()};a[h]=!0,t.exports=Object.create||function(t,r){var n;return null!==t?(d[v]=i(t),n=new d,d[v]=null,n[h]=t):n=b(),void 0===r?n:o.f(n,r)}},6048:(t,r,n)=>{var e=n(9781),i=n(3353),o=n(3070),u=n(9670),a=n(5656),f=n(1956);r.f=e&&!i?Object.defineProperties:function(t,r){u(t);for(var n,e=a(r),i=f(r),c=i.length,s=0;c>s;)o.f(t,n=i[s++],e[n]);return t}},3070:(t,r,n)=>{var e=n(9781),i=n(4664),o=n(3353),u=n(9670),a=n(4948),f=TypeError,c=Object.defineProperty,s=Object.getOwnPropertyDescriptor,v='enumerable',l='configurable',h='writable';r.f=e?o?function(t,r,n){if(u(t),r=a(r),u(n),'function'==typeof t&&'prototype'===r&&'value'in n&&h in n&&!n[h]){var e=s(t,r);e&&e[h]&&(t[r]=n.value,n={configurable:l in n?n[l]:e[l],enumerable:v in n?n[v]:e[v],writable:!1})}return c(t,r,n)}:c:function(t,r,n){if(u(t),r=a(r),u(n),i)try{return c(t,r,n)}catch(t){}if('get'in n||'set'in n)throw f('Accessors not supported');return'value'in n&&(t[r]=n.value),t}},1236:(t,r,n)=>{var e=n(9781),i=n(6916),o=n(5296),u=n(9114),a=n(5656),f=n(4948),c=n(2597),s=n(4664),v=Object.getOwnPropertyDescriptor;r.f=e?v:function(t,r){if(t=a(t),r=f(r),s)try{return v(t,r)}catch(t){}if(c(t,r))return u(!i(o.f,t,r),t[r])}},8006:(t,r,n)=>{var e=n(6324),i=n(748).concat('length','prototype');r.f=Object.getOwnPropertyNames||function(t){return e(t,i)}},5181:(t,r)=>{r.f=Object.getOwnPropertySymbols},9518:(t,r,n)=>{var e=n(2597),i=n(614),o=n(7908),u=n(6200),a=n(8544),f=u('IE_PROTO'),c=Object,s=c.prototype;t.exports=a?c.getPrototypeOf:function(t){var r=o(t);if(e(r,f))return r[f];var n=r.constructor;return i(n)&&r instanceof n?n.prototype:r instanceof c?s:null}},7976:(t,r,n)=>{var e=n(1702);t.exports=e({}.isPrototypeOf)},6324:(t,r,n)=>{var e=n(1702),i=n(2597),o=n(5656),u=n(1318).indexOf,a=n(3501),f=e([].push);t.exports=function(t,r){var n,e=o(t),c=0,s=[];for(n in e)!i(a,n)&&i(e,n)&&f(s,n);for(;r.length>c;)i(e,n=r[c++])&&(~u(s,n)||f(s,n));return s}},1956:(t,r,n)=>{var e=n(6324),i=n(748);t.exports=Object.keys||function(t){return e(t,i)}},5296:(t,r)=>{"use strict";var n={}.propertyIsEnumerable,e=Object.getOwnPropertyDescriptor,i=e&&!n.call({1:2},1);r.f=i?function(t){var r=e(this,t);return!!r&&r.enumerable}:n},7674:(t,r,n)=>{var e=n(5668),i=n(9670),o=n(6077);t.exports=Object.setPrototypeOf||('__proto__'in{}?function(){var t,r=!1,n={};try{(t=e(Object.prototype,'__proto__','set'))(n,[]),r=n instanceof Array}catch(t){}return function(n,e){return i(n),o(e),r?t(n,e):n.__proto__=e,n}}():void 0)},2140:(t,r,n)=>{var e=n(6916),i=n(614),o=n(111),u=TypeError;t.exports=function(t,r){var n,a;if('string'===r&&i(n=t.toString)&&!o(a=e(n,t)))return a;if(i(n=t.valueOf)&&!o(a=e(n,t)))return a;if('string'!==r&&i(n=t.toString)&&!o(a=e(n,t)))return a;throw u("Can't convert object to primitive value")}},3887:(t,r,n)=>{var e=n(5005),i=n(1702),o=n(8006),u=n(5181),a=n(9670),f=i([].concat);t.exports=e('Reflect','ownKeys')||function(t){var r=o.f(a(t)),n=u.f;return n?f(r,n(t)):r}},7651:(t,r,n)=>{var e=n(6916),i=n(9670),o=n(614),u=n(4326),a=n(2261),f=TypeError;t.exports=function(t,r){var n=t.exec;if(o(n)){var c=e(n,t,r);return null!==c&&i(c),c}if('RegExp'===u(t))return e(a,t,r);throw f('RegExp#exec called on incompatible receiver')}},2261:(t,r,n)=>{"use strict";var e,i,o=n(6916),u=n(1702),a=n(1340),f=n(7066),c=n(2999),s=n(2309),v=n(30),l=n(9909).get,h=n(9441),d=n(7168),y=s('native-string-replace',String.prototype.replace),g=RegExp.prototype.exec,b=g,w=u(''.charAt),p=u(''.indexOf),m=u(''.replace),S=u(''.slice),A=(i=/b*/g,o(g,e=/a/,'a'),o(g,i,'a'),0!==e.lastIndex||0!==i.lastIndex),O=c.BROKEN_CARET,T=void 0!==/()??/.exec('')[1];(A||T||O||h||d)&&(b=function(t){var r,n,e,i,u,c,s,h=this,d=l(h),j=a(t),L=d.raw;if(L)return L.lastIndex=h.lastIndex,r=o(b,L,j),h.lastIndex=L.lastIndex,r;var R=d.groups,E=O&&h.sticky,P=o(f,h),k=h.source,U=0,I=j;if(E&&(P=m(P,'y',''),-1===p(P,'g')&&(P+='g'),I=S(j,h.lastIndex),h.lastIndex>0&&(!h.multiline||h.multiline&&'\n'!==w(j,h.lastIndex-1))&&(k='(?: '+k+')',I=' '+I,U++),n=new RegExp('^(?:'+k+')',P)),T&&(n=new RegExp('^'+k+'$(?!\\s)',P)),A&&(e=h.lastIndex),i=o(g,E?n:h,I),E?i?(i.input=S(i.input,U),i[0]=S(i[0],U),i.index=h.lastIndex,h.lastIndex+=i[0].length):h.lastIndex=0:A&&i&&(h.lastIndex=h.global?i.index+i[0].length:e),T&&i&&i.length>1&&o(y,i[0],n,(function(){for(u=1;u<arguments.length-2;u++)void 0===arguments[u]&&(i[u]=void 0)})),i&&R)for(i.groups=c=v(null),u=0;u<R.length;u++)c[(s=R[u])[0]]=i[s[1]];return i}),t.exports=b},7066:(t,r,n)=>{"use strict";var e=n(9670);t.exports=function(){var t=e(this),r='';return t.hasIndices&&(r+='d'),t.global&&(r+='g'),t.ignoreCase&&(r+='i'),t.multiline&&(r+='m'),t.dotAll&&(r+='s'),t.unicode&&(r+='u'),t.unicodeSets&&(r+='v'),t.sticky&&(r+='y'),r}},2999:(t,r,n)=>{var e=n(7293),i=n(7854).RegExp,o=e((function(){var t=i('a','y');return t.lastIndex=2,null!=t.exec('abcd')})),u=o||e((function(){return!i('a','y').sticky})),a=o||e((function(){var t=i('^r','gy');return t.lastIndex=2,null!=t.exec('str')}));t.exports={BROKEN_CARET:a,MISSED_STICKY:u,UNSUPPORTED_Y:o}},9441:(t,r,n)=>{var e=n(7293),i=n(7854).RegExp;t.exports=e((function(){var t=i('.','s');return!(t.dotAll&&t.exec('\n')&&'s'===t.flags)}))},7168:(t,r,n)=>{var e=n(7293),i=n(7854).RegExp;t.exports=e((function(){var t=i('(?<a>b)','g');return'b'!==t.exec('b').groups.a||'bc'!=='b'.replace(t,'$<a>c')}))},4488:(t,r,n)=>{var e=n(5374),i=TypeError;t.exports=function(t){if(e(t))throw i("Can't call method on "+t);return t}},6340:(t,r,n)=>{"use strict";var e=n(5005),i=n(7045),o=n(5112),u=n(9781),a=o('species');t.exports=function(t){var r=e(t);u&&r&&!r[a]&&i(r,a,{configurable:!0,get:function(){return this}})}},8003:(t,r,n)=>{var e=n(3070).f,i=n(2597),o=n(5112)('toStringTag');t.exports=function(t,r,n){t&&!n&&(t=t.prototype),t&&!i(t,o)&&e(t,o,{configurable:!0,value:r})}},6200:(t,r,n)=>{var e=n(2309),i=n(9711),o=e('keys');t.exports=function(t){return o[t]||(o[t]=i(t))}},5465:(t,r,n)=>{var e=n(7854),i=n(3072),o='__core-js_shared__',u=e[o]||i(o,{});t.exports=u},2309:(t,r,n)=>{var e=n(1913),i=n(5465);(t.exports=function(t,r){return i[t]||(i[t]=void 0!==r?r:{})})('versions',[]).push({version:'3.28.0',mode:e?'pure':'global',copyright:'© 2014-2023 Denis Pushkarev (zloirock.ru)',license:'https://github.com/zloirock/core-js/blob/v3.28.0/LICENSE',source:'https://github.com/zloirock/core-js'})},8710:(t,r,n)=>{var e=n(1702),i=n(9303),o=n(1340),u=n(4488),a=e(''.charAt),f=e(''.charCodeAt),c=e(''.slice),s=function(t){return function(r,n){var e,s,v=o(u(r)),l=i(n),h=v.length;return l<0||l>=h?t?'':void 0:(e=f(v,l))<55296||e>56319||l+1===h||(s=f(v,l+1))<56320||s>57343?t?a(v,l):e:t?c(v,l,l+2):s-56320+(e-55296<<10)+65536}};t.exports={codeAt:s(!1),charAt:s(!0)}},3197:(t,r,n)=>{var e=n(1702),i=2147483647,o=/[^\0-\u007E]/,u=/[.\u3002\uFF0E\uFF61]/g,a='Overflow: input needs wider integers to process',f=RangeError,c=e(u.exec),s=Math.floor,v=String.fromCharCode,l=e(''.charCodeAt),h=e([].join),d=e([].push),y=e(''.replace),g=e(''.split),b=e(''.toLowerCase),w=function(t){return t+22+75*(t<26)},p=function(t,r,n){var e=0;for(t=n?s(t/700):t>>1,t+=s(t/r);t>455;)t=s(t/35),e+=36;return s(e+36*t/(t+38))},m=function(t){var r=[];t=function(t){for(var r=[],n=0,e=t.length;n<e;){var i=l(t,n++);if(i>=55296&&i<=56319&&n<e){var o=l(t,n++);56320==(64512&o)?d(r,((1023&i)<<10)+(1023&o)+65536):(d(r,i),n--)}else d(r,i)}return r}(t);var n,e,o=t.length,u=128,c=0,y=72;for(n=0;n<t.length;n++)(e=t[n])<128&&d(r,v(e));var g=r.length,b=g;for(g&&d(r,"-");b<o;){var m=i;for(n=0;n<t.length;n++)(e=t[n])>=u&&e<m&&(m=e);var S=b+1;if(m-u>s((i-c)/S))throw f(a);for(c+=(m-u)*S,u=m,n=0;n<t.length;n++){if((e=t[n])<u&&++c>i)throw f(a);if(e==u){for(var A=c,O=36;;){var T=O<=y?1:O>=y+26?26:O-y;if(A<T)break;var j=A-T,L=36-T;d(r,v(w(T+j%L))),A=s(j/L),O+=36}d(r,v(w(A))),y=p(c,S,b==g),c=0,b++}}c++,u++}return h(r,'')};t.exports=function(t){var r,n,e=[],i=g(y(b(t),u,'.'),'.');for(r=0;r<i.length;r++)n=i[r],d(e,c(o,n)?'xn--'+m(n):n);return h(e,'.')}},6293:(t,r,n)=>{var e=n(7392),i=n(7293);t.exports=!!Object.getOwnPropertySymbols&&!i((function(){var t=Symbol();return!String(t)||!(Object(t)instanceof Symbol)||!Symbol.sham&&e&&e<41}))},1400:(t,r,n)=>{var e=n(9303),i=Math.max,o=Math.min;t.exports=function(t,r){var n=e(t);return n<0?i(n+r,0):o(n,r)}},4599:(t,r,n)=>{var e=n(7593),i=TypeError;t.exports=function(t){var r=e(t,'number');if('number'==typeof r)throw i("Can't convert number to bigint");return BigInt(r)}},7067:(t,r,n)=>{var e=n(9303),i=n(7466),o=RangeError;t.exports=function(t){if(void 0===t)return 0;var r=e(t),n=i(r);if(r!==n)throw o('Wrong length or index');return n}},5656:(t,r,n)=>{var e=n(8361),i=n(4488);t.exports=function(t){return e(i(t))}},9303:(t,r,n)=>{var e=n(4758);t.exports=function(t){var r=+t;return r!=r||0===r?0:e(r)}},7466:(t,r,n)=>{var e=n(9303),i=Math.min;t.exports=function(t){return t>0?i(e(t),9007199254740991):0}},7908:(t,r,n)=>{var e=n(4488),i=Object;t.exports=function(t){return i(e(t))}},4590:(t,r,n)=>{var e=n(3002),i=RangeError;t.exports=function(t,r){var n=e(t);if(n%r)throw i('Wrong offset');return n}},3002:(t,r,n)=>{var e=n(9303),i=RangeError;t.exports=function(t){var r=e(t);if(r<0)throw i("The argument can't be less than 0");return r}},7593:(t,r,n)=>{var e=n(6916),i=n(111),o=n(2190),u=n(8173),a=n(2140),f=n(5112),c=TypeError,s=f('toPrimitive');t.exports=function(t,r){if(!i(t)||o(t))return t;var n,f=u(t,s);if(f){if(void 0===r&&(r='default'),n=e(f,t,r),!i(n)||o(n))return n;throw c("Can't convert object to primitive value")}return void 0===r&&(r='number'),a(t,r)}},4948:(t,r,n)=>{var e=n(7593),i=n(2190);t.exports=function(t){var r=e(t,'string');return i(r)?r:r+''}},1694:(t,r,n)=>{var e={};e[n(5112)('toStringTag')]='z',t.exports='[object z]'===String(e)},1340:(t,r,n)=>{var e=n(648),i=String;t.exports=function(t){if('Symbol'===e(t))throw TypeError('Cannot convert a Symbol value to a string');return i(t)}},6330:t=>{var r=String;t.exports=function(t){try{return r(t)}catch(t){return'Object'}}},9843:(t,r,n)=>{"use strict";var e=n(2109),i=n(7854),o=n(6916),u=n(9781),a=n(3832),f=n(260),c=n(3331),s=n(5787),v=n(9114),l=n(8880),h=n(5988),d=n(7466),y=n(7067),g=n(4590),b=n(4948),w=n(2597),p=n(648),m=n(111),S=n(2190),A=n(30),O=n(7976),T=n(7674),j=n(8006).f,L=n(7321),R=n(2092).forEach,E=n(6340),P=n(7045),k=n(3070),U=n(1236),I=n(9909),M=n(9587),_=I.get,x=I.set,$=I.enforce,F=k.f,C=U.f,D=Math.round,H=i.RangeError,N=c.ArrayBuffer,B=N.prototype,G=c.DataView,V=f.NATIVE_ARRAY_BUFFER_VIEWS,z=f.TYPED_ARRAY_TAG,W=f.TypedArray,Y=f.TypedArrayPrototype,q=f.aTypedArrayConstructor,K=f.isTypedArray,J='BYTES_PER_ELEMENT',X='Wrong length',Q=function(t,r){q(t);for(var n=0,e=r.length,i=new t(e);e>n;)i[n]=r[n++];return i},Z=function(t,r){P(t,r,{configurable:!0,get:function(){return _(this)[r]}})},tt=function(t){var r;return O(B,t)||'ArrayBuffer'==(r=p(t))||'SharedArrayBuffer'==r},rt=function(t,r){return K(t)&&!S(r)&&r in t&&h(+r)&&r>=0},nt=function(t,r){return r=b(r),rt(t,r)?v(2,t[r]):C(t,r)},et=function(t,r,n){return r=b(r),!(rt(t,r)&&m(n)&&w(n,'value'))||w(n,'get')||w(n,'set')||n.configurable||w(n,'writable')&&!n.writable||w(n,'enumerable')&&!n.enumerable?F(t,r,n):(t[r]=n.value,t)};u?(V||(U.f=nt,k.f=et,Z(Y,'buffer'),Z(Y,'byteOffset'),Z(Y,'byteLength'),Z(Y,'length')),e({target:'Object',stat:!0,forced:!V},{getOwnPropertyDescriptor:nt,defineProperty:et}),t.exports=function(t,r,n){var u=t.match(/\d+/)[0]/8,f=t+(n?'Clamped':'')+'Array',c='get'+t,v='set'+t,h=i[f],b=h,w=b&&b.prototype,p={},S=function(t,r){F(t,r,{get:function(){return function(t,r){var n=_(t);return n.view[c](r*u+n.byteOffset,!0)}(this,r)},set:function(t){return function(t,r,e){var i=_(t);n&&(e=(e=D(e))<0?0:e>255?255:255&e),i.view[v](r*u+i.byteOffset,e,!0)}(this,r,t)},enumerable:!0})};V?a&&(b=r((function(t,r,n,e){return s(t,w),M(m(r)?tt(r)?void 0!==e?new h(r,g(n,u),e):void 0!==n?new h(r,g(n,u)):new h(r):K(r)?Q(b,r):o(L,b,r):new h(y(r)),t,b)})),T&&T(b,W),R(j(h),(function(t){t in b||l(b,t,h[t])})),b.prototype=w):(b=r((function(t,r,n,e){s(t,w);var i,a,f,c=0,v=0;if(m(r)){if(!tt(r))return K(r)?Q(b,r):o(L,b,r);i=r,v=g(n,u);var l=r.byteLength;if(void 0===e){if(l%u)throw H(X);if((a=l-v)<0)throw H(X)}else if((a=d(e)*u)+v>l)throw H(X);f=a/u}else f=y(r),i=new N(a=f*u);for(x(t,{buffer:i,byteOffset:v,byteLength:a,length:f,view:new G(i)});c<f;)S(t,c++)})),T&&T(b,W),w=b.prototype=A(Y)),w.constructor!==b&&l(w,'constructor',b),$(w).TypedArrayConstructor=b,z&&l(w,z,f);var O=b!=h;p[f]=b,e({global:!0,constructor:!0,forced:O,sham:!V},p),J in b||l(b,J,u),J in w||l(w,J,u),E(f)}):t.exports=function(){}},3832:(t,r,n)=>{var e=n(7854),i=n(7293),o=n(7072),u=n(260).NATIVE_ARRAY_BUFFER_VIEWS,a=e.ArrayBuffer,f=e.Int8Array;t.exports=!u||!i((function(){f(1)}))||!i((function(){new f(-1)}))||!o((function(t){new f,new f(null),new f(1.5),new f(t)}),!0)||i((function(){return 1!==new f(new a(2),1,void 0).length}))},7321:(t,r,n)=>{var e=n(9974),i=n(6916),o=n(9483),u=n(7908),a=n(6244),f=n(4121),c=n(1246),s=n(7659),v=n(4067),l=n(260).aTypedArrayConstructor,h=n(4599);t.exports=function(t){var r,n,d,y,g,b,w,p,m=o(this),S=u(t),A=arguments.length,O=A>1?arguments[1]:void 0,T=void 0!==O,j=c(S);if(j&&!s(j))for(p=(w=f(S,j)).next,S=[];!(b=i(p,w)).done;)S.push(b.value);for(T&&A>2&&(O=e(O,arguments[2])),n=a(S),d=new(l(m))(n),y=v(d),r=0;n>r;r++)g=T?O(S[r],r):S[r],d[r]=y?h(g):+g;return d}},9711:(t,r,n)=>{var e=n(1702),i=0,o=Math.random(),u=e(1..toString);t.exports=function(t){return'Symbol('+(void 0===t?'':t)+')_'+u(++i+o,36)}},5143:(t,r,n)=>{var e=n(7293),i=n(5112),o=n(1913),u=i('iterator');t.exports=!e((function(){var t=new URL('b?a=1&b=2&c=3','http://a'),r=t.searchParams,n='';return t.pathname='c%20d',r.forEach((function(t,e){r.delete('b'),n+=e+t})),o&&!t.toJSON||!r.sort||'http://a/c%20d?a=1&c=3'!==t.href||'3'!==r.get('c')||'a=1'!==String(new URLSearchParams('?a=1'))||!r[u]||'a'!==new URL('https://a@b').username||'b'!==new URLSearchParams(new URLSearchParams('a=b')).get('a')||'xn--e1aybc'!==new URL('http://тест').host||'#%D0%B1'!==new URL('http://a#б').hash||'a1c3'!==n||'x'!==new URL('http://x',void 0).host}))},3307:(t,r,n)=>{var e=n(6293);t.exports=e&&!Symbol.sham&&'symbol'==typeof Symbol.iterator},3353:(t,r,n)=>{var e=n(9781),i=n(7293);t.exports=e&&i((function(){return 42!=Object.defineProperty((function(){}),'prototype',{value:42,writable:!1}).prototype}))},8053:t=>{var r=TypeError;t.exports=function(t,n){if(t<n)throw r('Not enough arguments');return t}},4811:(t,r,n)=>{var e=n(7854),i=n(614),o=e.WeakMap;t.exports=i(o)&&/native code/.test(String(o))},5112:(t,r,n)=>{var e=n(7854),i=n(2309),o=n(2597),u=n(9711),a=n(6293),f=n(3307),c=e.Symbol,s=i('wks'),v=f?c.for||c:c&&c.withoutSetter||u;t.exports=function(t){return o(s,t)||(s[t]=a&&o(c,t)?c[t]:v('Symbol.'+t)),s[t]}},6992:(t,r,n)=>{"use strict";var e=n(5656),i=n(1223),o=n(7497),u=n(9909),a=n(3070).f,f=n(1656),c=n(6178),s=n(1913),v=n(9781),l='Array Iterator',h=u.set,d=u.getterFor(l);t.exports=f(Array,'Array',(function(t,r){h(this,{type:l,target:e(t),index:0,kind:r})}),(function(){var t=d(this),r=t.target,n=t.kind,e=t.index++;return!r||e>=r.length?(t.target=void 0,c(void 0,!0)):c('keys'==n?e:'values'==n?r[e]:[e,r[e]],!1)}),'values');var y=o.Arguments=o.Array;if(i('keys'),i('values'),i('entries'),!s&&v&&'values'!==y.name)try{a(y,'name',{value:'values'})}catch(t){}},4916:(t,r,n)=>{"use strict";var e=n(2109),i=n(2261);e({target:'RegExp',proto:!0,forced:/./.exec!==i},{exec:i})},8783:(t,r,n)=>{"use strict";var e=n(8710).charAt,i=n(1340),o=n(9909),u=n(1656),a=n(6178),f='String Iterator',c=o.set,s=o.getterFor(f);u(String,'String',(function(t){c(this,{type:f,string:i(t),index:0})}),(function(){var t,r=s(this),n=r.string,i=r.index;return i>=n.length?a(void 0,!0):(t=e(n,i),r.index+=t.length,a(t,!1))}))},5306:(t,r,n)=>{"use strict";var e=n(2104),i=n(6916),o=n(1702),u=n(7007),a=n(7293),f=n(9670),c=n(614),s=n(5374),v=n(9303),l=n(7466),h=n(1340),d=n(4488),y=n(1530),g=n(8173),b=n(647),w=n(7651),p=n(5112)('replace'),m=Math.max,S=Math.min,A=o([].concat),O=o([].push),T=o(''.indexOf),j=o(''.slice),L='$0'==='a'.replace(/./,'$0'),R=!!/./[p]&&''===/./[p]('a','$0');u('replace',(function(t,r,n){var o=R?'$':'$0';return[function(t,n){var e=d(this),o=s(t)?void 0:g(t,p);return o?i(o,t,e,n):i(r,h(e),t,n)},function(t,i){var u=f(this),a=h(t);if('string'==typeof i&&-1===T(i,o)&&-1===T(i,'$<')){var s=n(r,u,a,i);if(s.done)return s.value}var d=c(i);d||(i=h(i));var g=u.global;if(g){var p=u.unicode;u.lastIndex=0}for(var L=[];;){var R=w(u,a);if(null===R)break;if(O(L,R),!g)break;''===h(R[0])&&(u.lastIndex=y(a,l(u.lastIndex),p))}for(var E,P='',k=0,U=0;U<L.length;U++){for(var I=h((R=L[U])[0]),M=m(S(v(R.index),a.length),0),_=[],x=1;x<R.length;x++)O(_,void 0===(E=R[x])?E:String(E));var $=R.groups;if(d){var F=A([I],_,M,a);void 0!==$&&O(F,$);var C=h(e(i,void 0,F))}else C=b(I,a,M,_,$,i);M>=k&&(P+=j(a,k,M)+C,k=M+I.length)}return P+j(a,k)}]}),!!a((function(){var t=/./;return t.exec=function(){var t=[];return t.groups={a:'7'},t},'7'!==''.replace(t,'$<a>')}))||!L||R)},8675:(t,r,n)=>{"use strict";var e=n(260),i=n(6244),o=n(9303),u=e.aTypedArray;(0,e.exportTypedArrayMethod)('at',(function(t){var r=u(this),n=i(r),e=o(t),a=e>=0?e:n+e;return a<0||a>=n?void 0:r[a]}))},3105:(t,r,n)=>{"use strict";var e=n(260),i=n(1285),o=n(4599),u=n(648),a=n(6916),f=n(1702),c=n(7293),s=e.aTypedArray,v=e.exportTypedArrayMethod,l=f(''.slice);v('fill',(function(t){var r=arguments.length;s(this);var n='Big'===l(u(this),0,3)?o(t):+t;return a(i,this,n,r>1?arguments[1]:void 0,r>2?arguments[2]:void 0)}),c((function(){var t=0;return new Int8Array(2).fill({valueOf:function(){return t++}}),1!==t})))},2958:(t,r,n)=>{"use strict";var e=n(260),i=n(9671).findLastIndex,o=e.aTypedArray;(0,e.exportTypedArrayMethod)('findLastIndex',(function(t){return i(o(this),t,arguments.length>1?arguments[1]:void 0)}))},3408:(t,r,n)=>{"use strict";var e=n(260),i=n(9671).findLast,o=e.aTypedArray;(0,e.exportTypedArrayMethod)('findLast',(function(t){return i(o(this),t,arguments.length>1?arguments[1]:void 0)}))},3462:(t,r,n)=>{"use strict";var e=n(7854),i=n(6916),o=n(260),u=n(6244),a=n(4590),f=n(7908),c=n(7293),s=e.RangeError,v=e.Int8Array,l=v&&v.prototype,h=l&&l.set,d=o.aTypedArray,y=o.exportTypedArrayMethod,g=!c((function(){var t=new Uint8ClampedArray(2);return i(h,t,{length:1,0:3},1),3!==t[1]})),b=g&&o.NATIVE_ARRAY_BUFFER_VIEWS&&c((function(){var t=new v(2);return t.set(1),t.set('2',1),0!==t[0]||2!==t[1]}));y('set',(function(t){d(this);var r=a(arguments.length>1?arguments[1]:void 0,1),n=f(t);if(g)return i(h,this,n,r);var e=this.length,o=u(n),c=0;if(o+r>e)throw s('Wrong length');for(;c<o;)this[r+c]=n[c++]}),!g||b)},3824:(t,r,n)=>{"use strict";var e=n(7854),i=n(1470),o=n(7293),u=n(9662),a=n(4362),f=n(260),c=n(8886),s=n(256),v=n(7392),l=n(8008),h=f.aTypedArray,d=f.exportTypedArrayMethod,y=e.Uint16Array,g=y&&i(y.prototype.sort),b=!(!g||o((function(){g(new y(2),null)}))&&o((function(){g(new y(2),{})}))),w=!!g&&!o((function(){if(v)return v<74;if(c)return c<67;if(s)return!0;if(l)return l<602;var t,r,n=new y(516),e=Array(516);for(t=0;t<516;t++)r=t%4,n[t]=515-t,e[t]=t-2*r+3;for(g(n,(function(t,r){return(t/4|0)-(r/4|0)})),t=0;t<516;t++)if(n[t]!==e[t])return!0}));d('sort',(function(t){return void 0!==t&&u(t),w?g(this,t):a(h(this),function(t){return function(r,n){return void 0!==t?+t(r,n)||0:n!=n?-1:r!=r?1:0===r&&0===n?1/r>0&&1/n<0?1:-1:r>n}}(t))}),!w||b)},2472:(t,r,n)=>{n(9843)('Uint8',(function(t){return function(r,n,e){return t(this,r,n,e)}}))},8012:(t,r,n)=>{n(8675)},1118:(t,r,n)=>{n(2958)},7380:(t,r,n)=>{n(3408)},3948:(t,r,n)=>{var e=n(7854),i=n(8324),o=n(8509),u=n(6992),a=n(8880),f=n(5112),c=f('iterator'),s=f('toStringTag'),v=u.values,l=function(t,r){if(t){if(t[c]!==v)try{a(t,c,v)}catch(r){t[c]=v}if(t[s]||a(t,s,r),i[r])for(var n in u)if(t[n]!==u[n])try{a(t,n,u[n])}catch(r){t[n]=u[n]}}};for(var h in i)l(e[h]&&e[h].prototype,h);l(o,'DOMTokenList')},5556:(t,r,n)=>{"use strict";n(6992);var e=n(2109),i=n(7854),o=n(6916),u=n(1702),a=n(9781),f=n(5143),c=n(8052),s=n(9190),v=n(8003),l=n(3061),h=n(9909),d=n(5787),y=n(614),g=n(2597),b=n(9974),w=n(648),p=n(9670),m=n(111),S=n(1340),A=n(30),O=n(9114),T=n(4121),j=n(1246),L=n(8053),R=n(5112),E=n(4362),P=R('iterator'),k='URLSearchParams',U=k+'Iterator',I=h.set,M=h.getterFor(k),_=h.getterFor(U),x=Object.getOwnPropertyDescriptor,$=function(t){if(!a)return i[t];var r=x(i,t);return r&&r.value},F=$('fetch'),C=$('Request'),D=$('Headers'),H=C&&C.prototype,N=D&&D.prototype,B=i.RegExp,G=i.TypeError,V=i.decodeURIComponent,z=i.encodeURIComponent,W=u(''.charAt),Y=u([].join),q=u([].push),K=u(''.replace),J=u([].shift),X=u([].splice),Q=u(''.split),Z=u(''.slice),tt=/\+/g,rt=Array(4),nt=function(t){return rt[t-1]||(rt[t-1]=B('((?:%[\\da-f]{2}){'+t+'})','gi'))},et=function(t){try{return V(t)}catch(r){return t}},it=function(t){var r=K(t,tt,' '),n=4;try{return V(r)}catch(t){for(;n;)r=K(r,nt(n--),et);return r}},ot=/[!'()~]|%20/g,ut={'!':'%21',"'":'%27','(':'%28',')':'%29','~':'%7E','%20':'+'},at=function(t){return ut[t]},ft=function(t){return K(z(t),ot,at)},ct=l((function(t,r){I(this,{type:U,iterator:T(M(t).entries),kind:r})}),'Iterator',(function(){var t=_(this),r=t.kind,n=t.iterator.next(),e=n.value;return n.done||(n.value='keys'===r?e.key:'values'===r?e.value:[e.key,e.value]),n}),!0),st=function(t){this.entries=[],this.url=null,void 0!==t&&(m(t)?this.parseObject(t):this.parseQuery('string'==typeof t?'?'===W(t,0)?Z(t,1):t:S(t)))};st.prototype={type:k,bindURL:function(t){this.url=t,this.update()},parseObject:function(t){var r,n,e,i,u,a,f,c=j(t);if(c)for(n=(r=T(t,c)).next;!(e=o(n,r)).done;){if(u=(i=T(p(e.value))).next,(a=o(u,i)).done||(f=o(u,i)).done||!o(u,i).done)throw G('Expected sequence with length 2');q(this.entries,{key:S(a.value),value:S(f.value)})}else for(var s in t)g(t,s)&&q(this.entries,{key:s,value:S(t[s])})},parseQuery:function(t){if(t)for(var r,n,e=Q(t,'&'),i=0;i<e.length;)(r=e[i++]).length&&(n=Q(r,'='),q(this.entries,{key:it(J(n)),value:it(Y(n,'='))}))},serialize:function(){for(var t,r=this.entries,n=[],e=0;e<r.length;)t=r[e++],q(n,ft(t.key)+'='+ft(t.value));return Y(n,'&')},update:function(){this.entries.length=0,this.parseQuery(this.url.query)},updateURL:function(){this.url&&this.url.update()}};var vt=function(){d(this,lt),I(this,new st(arguments.length>0?arguments[0]:void 0))},lt=vt.prototype;if(s(lt,{append:function(t,r){L(arguments.length,2);var n=M(this);q(n.entries,{key:S(t),value:S(r)}),n.updateURL()},delete:function(t){L(arguments.length,1);for(var r=M(this),n=r.entries,e=S(t),i=0;i<n.length;)n[i].key===e?X(n,i,1):i++;r.updateURL()},get:function(t){L(arguments.length,1);for(var r=M(this).entries,n=S(t),e=0;e<r.length;e++)if(r[e].key===n)return r[e].value;return null},getAll:function(t){L(arguments.length,1);for(var r=M(this).entries,n=S(t),e=[],i=0;i<r.length;i++)r[i].key===n&&q(e,r[i].value);return e},has:function(t){L(arguments.length,1);for(var r=M(this).entries,n=S(t),e=0;e<r.length;)if(r[e++].key===n)return!0;return!1},set:function(t,r){L(arguments.length,1);for(var n,e=M(this),i=e.entries,o=!1,u=S(t),a=S(r),f=0;f<i.length;f++)(n=i[f]).key===u&&(o?X(i,f--,1):(o=!0,n.value=a));o||q(i,{key:u,value:a}),e.updateURL()},sort:function(){var t=M(this);E(t.entries,(function(t,r){return t.key>r.key?1:-1})),t.updateURL()},forEach:function(t){for(var r,n=M(this).entries,e=b(t,arguments.length>1?arguments[1]:void 0),i=0;i<n.length;)e((r=n[i++]).value,r.key,this)},keys:function(){return new ct(this,'keys')},values:function(){return new ct(this,'values')},entries:function(){return new ct(this,'entries')}},{enumerable:!0}),c(lt,P,lt.entries,{name:'entries'}),c(lt,'toString',(function(){return M(this).serialize()}),{enumerable:!0}),v(vt,k),e({global:!0,constructor:!0,forced:!f},{URLSearchParams:vt}),!f&&y(D)){var ht=u(N.has),dt=u(N.set),yt=function(t){if(m(t)){var r,n=t.body;if(w(n)===k)return r=t.headers?new D(t.headers):new D,ht(r,'content-type')||dt(r,'content-type','application/x-www-form-urlencoded;charset=UTF-8'),A(t,{body:O(0,S(n)),headers:O(0,r)})}return t};if(y(F)&&e({global:!0,enumerable:!0,dontCallGetSet:!0,forced:!0},{fetch:function(t){return F(t,arguments.length>1?yt(arguments[1]):{})}}),y(C)){var gt=function(t){return d(this,H),new C(t,arguments.length>1?yt(arguments[1]):{})};H.constructor=gt,gt.prototype=H,e({global:!0,constructor:!0,dontCallGetSet:!0,forced:!0},{Request:gt})}}t.exports={URLSearchParams:vt,getState:M}},1637:(t,r,n)=>{n(5556)},8789:(t,r,n)=>{"use strict";n(8783);var e,i=n(2109),o=n(9781),u=n(5143),a=n(7854),f=n(9974),c=n(1702),s=n(8052),v=n(7045),l=n(5787),h=n(2597),d=n(1574),y=n(8457),g=n(1589),b=n(8710).codeAt,w=n(3197),p=n(1340),m=n(8003),S=n(8053),A=n(5556),O=n(9909),T=O.set,j=O.getterFor('URL'),L=A.URLSearchParams,R=A.getState,E=a.URL,P=a.TypeError,k=a.parseInt,U=Math.floor,I=Math.pow,M=c(''.charAt),_=c(/./.exec),x=c([].join),$=c(1..toString),F=c([].pop),C=c([].push),D=c(''.replace),H=c([].shift),N=c(''.split),B=c(''.slice),G=c(''.toLowerCase),V=c([].unshift),z='Invalid scheme',W='Invalid host',Y='Invalid port',q=/[a-z]/i,K=/[\d+-.a-z]/i,J=/\d/,X=/^0x/i,Q=/^[0-7]+$/,Z=/^\d+$/,tt=/^[\da-f]+$/i,rt=/[\0\t\n\r #%/:<>?@[\\\]^|]/,nt=/[\0\t\n\r #/:<>?@[\\\]^|]/,et=/^[\u0000-\u0020]+/,it=/(^|[^\u0000-\u0020])[\u0000-\u0020]+$/,ot=/[\t\n\r]/g,ut=function(t){var r,n,e,i;if('number'==typeof t){for(r=[],n=0;n<4;n++)V(r,t%256),t=U(t/256);return x(r,'.')}if('object'==typeof t){for(r='',e=function(t){for(var r=null,n=1,e=null,i=0,o=0;o<8;o++)0!==t[o]?(i>n&&(r=e,n=i),e=null,i=0):(null===e&&(e=o),++i);return i>n&&(r=e,n=i),r}(t),n=0;n<8;n++)i&&0===t[n]||(i&&(i=!1),e===n?(r+=n?':':'::',i=!0):(r+=$(t[n],16),n<7&&(r+=':')));return'['+r+']'}return t},at={},ft=d({},at,{' ':1,'"':1,'<':1,'>':1,'`':1}),ct=d({},ft,{'#':1,'?':1,'{':1,'}':1}),st=d({},ct,{'/':1,':':1,';':1,'=':1,'@':1,'[':1,'\\':1,']':1,'^':1,'|':1}),vt=function(t,r){var n=b(t,0);return n>32&&n<127&&!h(r,t)?t:encodeURIComponent(t)},lt={ftp:21,file:null,http:80,https:443,ws:80,wss:443},ht=function(t,r){var n;return 2==t.length&&_(q,M(t,0))&&(':'==(n=M(t,1))||!r&&'|'==n)},dt=function(t){var r;return t.length>1&&ht(B(t,0,2))&&(2==t.length||'/'===(r=M(t,2))||'\\'===r||'?'===r||'#'===r)},yt=function(t){return'.'===t||'%2e'===G(t)},gt={},bt={},wt={},pt={},mt={},St={},At={},Ot={},Tt={},jt={},Lt={},Rt={},Et={},Pt={},kt={},Ut={},It={},Mt={},_t={},xt={},$t={},Ft=function(t,r,n){var e,i,o,u=p(t);if(r){if(i=this.parse(u))throw P(i);this.searchParams=null}else{if(void 0!==n&&(e=new Ft(n,!0)),i=this.parse(u,null,e))throw P(i);(o=R(new L)).bindURL(this),this.searchParams=o}};Ft.prototype={type:'URL',parse:function(t,r,n){var i,o,u,a,f,c=this,s=r||gt,v=0,l='',d=!1,b=!1,w=!1;for(t=p(t),r||(c.scheme='',c.username='',c.password='',c.host=null,c.port=null,c.path=[],c.query=null,c.fragment=null,c.cannotBeABaseURL=!1,t=D(t,et,''),t=D(t,it,'$1')),t=D(t,ot,''),i=y(t);v<=i.length;){switch(o=i[v],s){case gt:if(!o||!_(q,o)){if(r)return z;s=wt;continue}l+=G(o),s=bt;break;case bt:if(o&&(_(K,o)||'+'==o||'-'==o||'.'==o))l+=G(o);else{if(':'!=o){if(r)return z;l='',s=wt,v=0;continue}if(r&&(c.isSpecial()!=h(lt,l)||'file'==l&&(c.includesCredentials()||null!==c.port)||'file'==c.scheme&&!c.host))return;if(c.scheme=l,r)return void(c.isSpecial()&&lt[c.scheme]==c.port&&(c.port=null));l='','file'==c.scheme?s=Pt:c.isSpecial()&&n&&n.scheme==c.scheme?s=pt:c.isSpecial()?s=Ot:'/'==i[v+1]?(s=mt,v++):(c.cannotBeABaseURL=!0,C(c.path,''),s=_t)}break;case wt:if(!n||n.cannotBeABaseURL&&'#'!=o)return z;if(n.cannotBeABaseURL&&'#'==o){c.scheme=n.scheme,c.path=g(n.path),c.query=n.query,c.fragment='',c.cannotBeABaseURL=!0,s=$t;break}s='file'==n.scheme?Pt:St;continue;case pt:if('/'!=o||'/'!=i[v+1]){s=St;continue}s=Tt,v++;break;case mt:if('/'==o){s=jt;break}s=Mt;continue;case St:if(c.scheme=n.scheme,o==e)c.username=n.username,c.password=n.password,c.host=n.host,c.port=n.port,c.path=g(n.path),c.query=n.query;else if('/'==o||'\\'==o&&c.isSpecial())s=At;else if('?'==o)c.username=n.username,c.password=n.password,c.host=n.host,c.port=n.port,c.path=g(n.path),c.query='',s=xt;else{if('#'!=o){c.username=n.username,c.password=n.password,c.host=n.host,c.port=n.port,c.path=g(n.path),c.path.length--,s=Mt;continue}c.username=n.username,c.password=n.password,c.host=n.host,c.port=n.port,c.path=g(n.path),c.query=n.query,c.fragment='',s=$t}break;case At:if(!c.isSpecial()||'/'!=o&&'\\'!=o){if('/'!=o){c.username=n.username,c.password=n.password,c.host=n.host,c.port=n.port,s=Mt;continue}s=jt}else s=Tt;break;case Ot:if(s=Tt,'/'!=o||'/'!=M(l,v+1))continue;v++;break;case Tt:if('/'!=o&&'\\'!=o){s=jt;continue}break;case jt:if('@'==o){d&&(l='%40'+l),d=!0,u=y(l);for(var m=0;m<u.length;m++){var S=u[m];if(':'!=S||w){var A=vt(S,st);w?c.password+=A:c.username+=A}else w=!0}l=''}else if(o==e||'/'==o||'?'==o||'#'==o||'\\'==o&&c.isSpecial()){if(d&&''==l)return"Invalid authority";v-=y(l).length+1,l='',s=Lt}else l+=o;break;case Lt:case Rt:if(r&&'file'==c.scheme){s=Ut;continue}if(':'!=o||b){if(o==e||'/'==o||'?'==o||'#'==o||'\\'==o&&c.isSpecial()){if(c.isSpecial()&&''==l)return W;if(r&&''==l&&(c.includesCredentials()||null!==c.port))return;if(a=c.parseHost(l))return a;if(l='',s=It,r)return;continue}'['==o?b=!0:']'==o&&(b=!1),l+=o}else{if(''==l)return W;if(a=c.parseHost(l))return a;if(l='',s=Et,r==Rt)return}break;case Et:if(!_(J,o)){if(o==e||'/'==o||'?'==o||'#'==o||'\\'==o&&c.isSpecial()||r){if(''!=l){var O=k(l,10);if(O>65535)return Y;c.port=c.isSpecial()&&O===lt[c.scheme]?null:O,l=''}if(r)return;s=It;continue}return Y}l+=o;break;case Pt:if(c.scheme='file','/'==o||'\\'==o)s=kt;else{if(!n||'file'!=n.scheme){s=Mt;continue}if(o==e)c.host=n.host,c.path=g(n.path),c.query=n.query;else if('?'==o)c.host=n.host,c.path=g(n.path),c.query='',s=xt;else{if('#'!=o){dt(x(g(i,v),''))||(c.host=n.host,c.path=g(n.path),c.shortenPath()),s=Mt;continue}c.host=n.host,c.path=g(n.path),c.query=n.query,c.fragment='',s=$t}}break;case kt:if('/'==o||'\\'==o){s=Ut;break}n&&'file'==n.scheme&&!dt(x(g(i,v),''))&&(ht(n.path[0],!0)?C(c.path,n.path[0]):c.host=n.host),s=Mt;continue;case Ut:if(o==e||'/'==o||'\\'==o||'?'==o||'#'==o){if(!r&&ht(l))s=Mt;else if(''==l){if(c.host='',r)return;s=It}else{if(a=c.parseHost(l))return a;if('localhost'==c.host&&(c.host=''),r)return;l='',s=It}continue}l+=o;break;case It:if(c.isSpecial()){if(s=Mt,'/'!=o&&'\\'!=o)continue}else if(r||'?'!=o)if(r||'#'!=o){if(o!=e&&(s=Mt,'/'!=o))continue}else c.fragment='',s=$t;else c.query='',s=xt;break;case Mt:if(o==e||'/'==o||'\\'==o&&c.isSpecial()||!r&&('?'==o||'#'==o)){if('..'===(f=G(f=l))||'%2e.'===f||'.%2e'===f||'%2e%2e'===f?(c.shortenPath(),'/'==o||'\\'==o&&c.isSpecial()||C(c.path,'')):yt(l)?'/'==o||'\\'==o&&c.isSpecial()||C(c.path,''):('file'==c.scheme&&!c.path.length&&ht(l)&&(c.host&&(c.host=''),l=M(l,0)+':'),C(c.path,l)),l='','file'==c.scheme&&(o==e||'?'==o||'#'==o))for(;c.path.length>1&&''===c.path[0];)H(c.path);'?'==o?(c.query='',s=xt):'#'==o&&(c.fragment='',s=$t)}else l+=vt(o,ct);break;case _t:'?'==o?(c.query='',s=xt):'#'==o?(c.fragment='',s=$t):o!=e&&(c.path[0]+=vt(o,at));break;case xt:r||'#'!=o?o!=e&&("'"==o&&c.isSpecial()?c.query+='%27':c.query+='#'==o?'%23':vt(o,at)):(c.fragment='',s=$t);break;case $t:o!=e&&(c.fragment+=vt(o,ft))}v++}},parseHost:function(t){var r,n,e;if('['==M(t,0)){if(']'!=M(t,t.length-1))return W;if(r=function(t){var r,n,e,i,o,u,a,f=[0,0,0,0,0,0,0,0],c=0,s=null,v=0,l=function(){return M(t,v)};if(':'==l()){if(':'!=M(t,1))return;v+=2,s=++c}for(;l();){if(8==c)return;if(':'!=l()){for(r=n=0;n<4&&_(tt,l());)r=16*r+k(l(),16),v++,n++;if('.'==l()){if(0==n)return;if(v-=n,c>6)return;for(e=0;l();){if(i=null,e>0){if(!('.'==l()&&e<4))return;v++}if(!_(J,l()))return;for(;_(J,l());){if(o=k(l(),10),null===i)i=o;else{if(0==i)return;i=10*i+o}if(i>255)return;v++}f[c]=256*f[c]+i,2!=++e&&4!=e||c++}if(4!=e)return;break}if(':'==l()){if(v++,!l())return}else if(l())return;f[c++]=r}else{if(null!==s)return;v++,s=++c}}if(null!==s)for(u=c-s,c=7;0!=c&&u>0;)a=f[c],f[c--]=f[s+u-1],f[s+--u]=a;else if(8!=c)return;return f}(B(t,1,-1)),!r)return W;this.host=r}else if(this.isSpecial()){if(t=w(t),_(rt,t))return W;if(r=function(t){var r,n,e,i,o,u,a,f=N(t,'.');if(f.length&&''==f[f.length-1]&&f.length--,(r=f.length)>4)return t;for(n=[],e=0;e<r;e++){if(''==(i=f[e]))return t;if(o=10,i.length>1&&'0'==M(i,0)&&(o=_(X,i)?16:8,i=B(i,8==o?1:2)),''===i)u=0;else{if(!_(10==o?Z:8==o?Q:tt,i))return t;u=k(i,o)}C(n,u)}for(e=0;e<r;e++)if(u=n[e],e==r-1){if(u>=I(256,5-r))return null}else if(u>255)return null;for(a=F(n),e=0;e<n.length;e++)a+=n[e]*I(256,3-e);return a}(t),null===r)return W;this.host=r}else{if(_(nt,t))return W;for(r='',n=y(t),e=0;e<n.length;e++)r+=vt(n[e],at);this.host=r}},cannotHaveUsernamePasswordPort:function(){return!this.host||this.cannotBeABaseURL||'file'==this.scheme},includesCredentials:function(){return''!=this.username||''!=this.password},isSpecial:function(){return h(lt,this.scheme)},shortenPath:function(){var t=this.path,r=t.length;!r||'file'==this.scheme&&1==r&&ht(t[0],!0)||t.length--},serialize:function(){var t=this,r=t.scheme,n=t.username,e=t.password,i=t.host,o=t.port,u=t.path,a=t.query,f=t.fragment,c=r+':';return null!==i?(c+='//',t.includesCredentials()&&(c+=n+(e?':'+e:'')+'@'),c+=ut(i),null!==o&&(c+=':'+o)):'file'==r&&(c+='//'),c+=t.cannotBeABaseURL?u[0]:u.length?'/'+x(u,'/'):'',null!==a&&(c+='?'+a),null!==f&&(c+='#'+f),c},setHref:function(t){var r=this.parse(t);if(r)throw P(r);this.searchParams.update()},getOrigin:function(){var t=this.scheme,r=this.port;if('blob'==t)try{return new Ct(t.path[0]).origin}catch(t){return'null'}return'file'!=t&&this.isSpecial()?t+'://'+ut(this.host)+(null!==r?':'+r:''):'null'},getProtocol:function(){return this.scheme+':'},setProtocol:function(t){this.parse(p(t)+':',gt)},getUsername:function(){return this.username},setUsername:function(t){var r=y(p(t));if(!this.cannotHaveUsernamePasswordPort()){this.username='';for(var n=0;n<r.length;n++)this.username+=vt(r[n],st)}},getPassword:function(){return this.password},setPassword:function(t){var r=y(p(t));if(!this.cannotHaveUsernamePasswordPort()){this.password='';for(var n=0;n<r.length;n++)this.password+=vt(r[n],st)}},getHost:function(){var t=this.host,r=this.port;return null===t?'':null===r?ut(t):ut(t)+':'+r},setHost:function(t){this.cannotBeABaseURL||this.parse(t,Lt)},getHostname:function(){var t=this.host;return null===t?'':ut(t)},setHostname:function(t){this.cannotBeABaseURL||this.parse(t,Rt)},getPort:function(){var t=this.port;return null===t?'':p(t)},setPort:function(t){this.cannotHaveUsernamePasswordPort()||(''==(t=p(t))?this.port=null:this.parse(t,Et))},getPathname:function(){var t=this.path;return this.cannotBeABaseURL?t[0]:t.length?'/'+x(t,'/'):''},setPathname:function(t){this.cannotBeABaseURL||(this.path=[],this.parse(t,It))},getSearch:function(){var t=this.query;return t?'?'+t:''},setSearch:function(t){''==(t=p(t))?this.query=null:('?'==M(t,0)&&(t=B(t,1)),this.query='',this.parse(t,xt)),this.searchParams.update()},getSearchParams:function(){return this.searchParams.facade},getHash:function(){var t=this.fragment;return t?'#'+t:''},setHash:function(t){''!=(t=p(t))?('#'==M(t,0)&&(t=B(t,1)),this.fragment='',this.parse(t,$t)):this.fragment=null},update:function(){this.query=this.searchParams.serialize()||null}};var Ct=function(t){var r=l(this,Dt),n=S(arguments.length,1)>1?arguments[1]:void 0,e=T(r,new Ft(t,!1,n));o||(r.href=e.serialize(),r.origin=e.getOrigin(),r.protocol=e.getProtocol(),r.username=e.getUsername(),r.password=e.getPassword(),r.host=e.getHost(),r.hostname=e.getHostname(),r.port=e.getPort(),r.pathname=e.getPathname(),r.search=e.getSearch(),r.searchParams=e.getSearchParams(),r.hash=e.getHash())},Dt=Ct.prototype,Ht=function(t,r){return{get:function(){return j(this)[t]()},set:r&&function(t){return j(this)[r](t)},configurable:!0,enumerable:!0}};if(o&&(v(Dt,'href',Ht('serialize','setHref')),v(Dt,'origin',Ht('getOrigin')),v(Dt,'protocol',Ht('getProtocol','setProtocol')),v(Dt,'username',Ht('getUsername','setUsername')),v(Dt,'password',Ht('getPassword','setPassword')),v(Dt,'host',Ht('getHost','setHost')),v(Dt,'hostname',Ht('getHostname','setHostname')),v(Dt,'port',Ht('getPort','setPort')),v(Dt,'pathname',Ht('getPathname','setPathname')),v(Dt,'search',Ht('getSearch','setSearch')),v(Dt,'searchParams',Ht('getSearchParams')),v(Dt,'hash',Ht('getHash','setHash'))),s(Dt,'toJSON',(function(){return j(this).serialize()}),{enumerable:!0}),s(Dt,'toString',(function(){return j(this).serialize()}),{enumerable:!0}),E){var Nt=E.createObjectURL,Bt=E.revokeObjectURL;Nt&&s(Ct,'createObjectURL',f(Nt,E)),Bt&&s(Ct,'revokeObjectURL',f(Bt,E))}m(Ct,'URL'),i({global:!0,constructor:!0,forced:!u,sham:!o},{URL:Ct})},285:(t,r,n)=>{n(8789)}},r={};function n(e){var i=r[e];if(void 0!==i)return i.exports;var o=r[e]={exports:{}};return t[e](o,o.exports,n),o.exports}n.g=function(){if('object'==typeof globalThis)return globalThis;try{return this||new Function('return this')()}catch(t){if('object'==typeof window)return window}}(),(()=>{"use strict";const t=(t,r)=>{const n=r.length/2,e=r.substr(0,n),i=r.substr(n);return JSON.parse(t.split('').map((t=>{const r=i.indexOf(t);return-1!==r?e[r]:t})).join(''))},r='interactive',e={loading:0,[r]:1,complete:2},i=t=>e[document.readyState]>=e[t],o=(t,r)=>{i(t)?r():((t,r)=>{const n=()=>{i(t)&&(document.removeEventListener('readystatechange',n),r())};document.addEventListener('readystatechange',n)})(t,r)},u={width:'0',height:'0',margin:'0',padding:'0',border:'none',outline:'none','box-sizing':'border-box',position:'fixed','color-scheme':'none',top:'0',left:'0',right:'0',bottom:'0',overflow:'hidden','z-index':'2147483640'},a=function(t,r,n){let e=arguments.length>3&&void 0!==arguments[3]?arguments[3]:'important';t.style.setProperty(r,n,e)},f=(t,r,n)=>{Object.keys(r).forEach((e=>{a(t,e,r[e],n)}))},c=()=>{const t=document.createElement('iframe');t.src='about:blank',f(t,u);try{return document.body.appendChild(t),t}catch(n){try{return document.head.appendChild(t),t}catch(n){o(r,(()=>(document.body.appendChild(t),t)))}}},s=t=>{try{return t.toString().includes('[native code]')}catch(t){return!1}},v=()=>{if(s(Date.now))return Date.now();const t=c();return t&&t.contentWindow&&t.contentWindow.Date?(setTimeout((()=>{t.remove()}),1e3),t.contentWindow.Date.now()):Date.now()};n(3948);const l=t=>new Promise((r=>{setTimeout(r,t)})),h=(t,r,n)=>{const e=async(r,i)=>{try{return await t(...i)}catch(t){if(r>0)return n&&await l(n),e(r-1,i);throw t}};return function(){for(var t=arguments.length,n=new Array(t),i=0;i<t;i++)n[i]=arguments[i];return e(r,n)}};n(2472),n(8012),n(3105),n(7380),n(1118),n(3462),n(3824),n(5306);const d='BCEFGHIJKLMNOPQRTUVWXYZ123456789',y=async(t,r,n)=>{const e=new Date(Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate(),r.getUTCHours())),i=Math.floor(e.getUTCHours()/n)*n,o=`${e.getUTCFullYear()}${String(e.getUTCMonth()+1).padStart(2,'0')}${String(e.getUTCDate()).padStart(2,'0')}${String(i).padStart(2,'0')}`,u=(a=`${t}|${o}`,(new TextEncoder).encode(a));var a;const f=await(async t=>{const r=await crypto.subtle.digest('SHA-256',t);return new Uint8Array(r)})(u),c=15+f[0]%26,s=1+f[1]%(c-14),v=c-s,l=(t=>{let r=0,n='',e=0;for(let i=0;i<t.length;i++)for(e=e<<8|t[i],r+=8;r>=5;)n+=d[e>>>r-5&31],r-=5;return r&&(n+=d[e<<5-r&31]),n.toLowerCase()})(f);return`${l.slice(0,s)}.${l.slice(s,s+v)}`},g=async t=>{let{tld:r,s:n,offset:e=3,now:i,l:o}=t;return`https://${await y(n,i,e)}${r}${o.replace(/\{rnd\}/g,(()=>{return(t=>{let r='';for(let n=0;n<t;n+=1){let t=d[Math.floor(Math.random()*d.length)];/^[A-Z]$/.test(t)&&Math.random()<.5&&(t=t.toLowerCase()),r+=t}return r})((t=10,r=24,Math.floor(Math.random()*(r-t+1))+t));var t,r}))}`},b='ad_slot',w=function(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:150;return new Promise((n=>{o(r,(()=>{const r=document.createElement('div');f(r,{position:'absolute',opacity:'0',bottom:'0',left:'0'}),r.innerHTML='advertiser',r.className=b,document.body.appendChild(r),setTimeout((()=>{n(0===r.offsetHeight),r.remove()}),t)}))}))};n(285),n(1637);const p=function(t){let r=arguments.length>1&&void 0!==arguments[1]?arguments[1]:'_blank';const n=document.createElement('form'),e=new URL(t,window.location.href);n.setAttribute('action',e.origin+e.pathname),n.setAttribute('method','GET'),n.setAttribute('target',r),n.style.display='none',e.searchParams.forEach(((t,r)=>{const e=document.createElement('input');e.type='hidden',e.name=r,e.value=t,n.appendChild(e)})),(document.body||document.documentElement).appendChild(n),n.submit(),(document.body||document.documentElement).removeChild(n)},m=window.open,S='function'==typeof m&&s(m),A=m;let O=!1;w().then((t=>{O=t}));const T=function(){for(var t=arguments.length,r=new Array(t),n=0;n<t;n++)r[n]=arguments[n];const[e,i,o]=r;if(O&&!o&&'string'==typeof e)return p(e,i),{closed:!1};if(S)return A(...r);const u=c();return u&&u.contentWindow?(setTimeout((()=>{u.remove()}),1e3),u.contentWindow.open.call(window,...r)):window.open(...r)};window.addEventListener('unload',(()=>{localStorage.setItem('unloaded_at',`${v()}`)})),v()-Number(localStorage.getItem('unloaded_at'))>6e4&&localStorage.removeItem('shown_at');const j=function(t){function r(){(!localStorage.getItem('shown_at')||v()-Number(localStorage.getItem('shown_at'))>36e5)&&(localStorage.setItem('shown_at',`${v()}`),T(t))}return window.addEventListener('mousedown',r,!0),()=>window.removeEventListener('mousedown',r,!0)},L=t('{\"t\":{\"l3\":\".x5u\",\"l3t\":\"Grc\",\"lr\":\".4ptl\",\"lrt\":\"Grn\",\"u\":\".x8gy\",\"ut\":\"Gr6\"},\"a\":\"\\/i{4wu}\\/hQfNa\"}','abcdefghijklmnopqrstuvwxyz0123456789j2xup5hdzfia7wgmv4tlyk0o8bs3reqcn691'),{l:R,s:E,d:P}=L,{t1:k,t2:U,d:I,t1s:M,t2s:_,ds:x}=E,$=new Date(v());(async()=>{const t=await g({l:R,tld:k,s:M,now:$}),n=await g({l:R,tld:U,s:_,now:$});let e;if(P){const t=await g({l:P,tld:I,s:x,now:$});e=j(t)}const i=t=>new Promise(((r,n)=>{const i=document.createElement('script');i.onload=t=>{'function'==typeof e&&e(),r(t)},i.onerror=t=>{try{i.remove()}catch{}n(t)},i.src=t,i.type='text/javascript';try{document.head.append(i)}catch(t){try{document.body.append(i)}catch{}}})),u=h((()=>new Promise(((r,e)=>{i(t).then(r).catch((()=>{i(n).then(r).catch(e)}))}))),2,3e3);o(r,(()=>{u().catch((()=>{}))}))})()})()})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a46496ac5f881',t:'MTc5NjU0OTQ1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a46496ac5f881',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e2b675bd017841558ab9d5648c0e92c3","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+<!-- Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com -->

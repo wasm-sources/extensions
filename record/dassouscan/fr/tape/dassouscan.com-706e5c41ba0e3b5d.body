@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="csrf-token" content="ni6O7Q71WppoACzqSZ4AxTw4qeGku3Mr5DGoocDS">
+    
+    <script nonce="45uwA17TyEq42W1RJv3cvg==">
+    (function () {
+      var meta = document.querySelector('meta[name="csrf-token"]');
+      if (!meta || meta.content || !window.fetch) return;
+      fetch("https:\/\/dassouscan.com\/ajax\/jeton", { credentials: 'same-origin', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.token) return;
+          meta.content = d.token;
+          var fill = function () {
+            document.querySelectorAll('input[name="_token"]').forEach(function (i) { if (!i.value) i.value = d.token; });
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
+        })
+        .catch(function () {});
+    })();
+    </script>
+    <meta name="dsc-release" content="1795690972.1795690960.1783686982.1788726220.1792363292.1793997188.1793995214.1794261850.1795456694.1793879144.1795457960.1796137564.1795461742.1795461964.1794949858.1795462164.1795461656.1795212454.1794261844.1795457940.1793879158.1795457312.1794261856.1787840814.1791699842.1788632406.1795211000.1795210958.1795211586.1795212264.1795212538.1795464388.1789669492.1787857374.1795456432.1795456720.1788979896.1788983390.1795456712.1793202546.1795193904.1789669492.1788632400.1795689368.1795029136.1788781130.1786732308.1795456698.1787839844.1788727516.1795218620.1788727410.1795211004.1788730298.1788732796.1791699840.1791699840.1791699842.1791699838">
+    <meta name="theme-color" content="#0c0815">
+    <meta name="description" content="DASSOUSCAN — lecture de mangas, manhwas et webtoons rapide et fluide, optimisée pour tous les écrans.">
+    
+    <script nonce="45uwA17TyEq42W1RJv3cvg==">
+    (function () {
+      if (typeof Array !== 'undefined' && typeof Array.prototype.at !== 'function') {
+        Object.defineProperty(Array.prototype, 'at', {
+          value: function (n) {
+            n = Math.trunc(n) || 0;
+            if (n < 0) n += this.length;
+            if (n < 0 || n >= this.length) return undefined;
+            return this[n];
+          },
+          writable: true,
+          enumerable: false,
+          configurable: true
+        });
+      }
+    })();
+    </script>
+    <meta name="robots" content="index,follow">
+                <title>Catalogue manga | Votre univers manga, sans limites.</title>
+        <link rel="icon" href="https://dassouscan.com/brand/favicon.png?v=1783264496" type="image/png">
+    <link rel="manifest" href="https://dassouscan.com/manifest.webmanifest?v=1783686982">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DASSOUSCAN">
+    <link rel="apple-touch-icon" href="https://dassouscan.com/brand/logo.png?v=1794068210">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link href="https://dassouscan.com/css/ref/style.css?v=1783686982" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/global-pages.css?v=1794261838" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/site-header-nav.css?v=1795457940" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-header-menu.css?v=1795457960" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-header-hud.css?v=1796137564" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-header-styles.css?v=1795212454" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-ui-premium-step1.css?v=1794261844" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-ui-premium-steps-2-10.css?v=1793873180" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/site-footer.css?v=1787432190" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/home.css?v=1794261856" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-overrides.css?v=1795456712" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-shared-ui.css?v=1783686982" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-design-system.css?v=1784815191" rel="stylesheet">
+    <link href="https://dassouscan.com/css/dassouscan-site-notice.css?v=1783972056" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/day-night-cycle.css?v=1783686982" rel="stylesheet">
+    <link href="https://dassouscan.com/css/ref/subscriber-badge.css?v=1793879158" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://dassouscan.com/css/ref/manga-archive.css?v=1787480214" rel="stylesheet">
+<link href="https://dassouscan.com/css/dassouscan-catalogue-landing.css?v=1793873178" rel="stylesheet">
+<link href="https://dassouscan.com/css/homepage/premium.css?v=1793876750" rel="stylesheet">
+<link href="https://dassouscan.com/css/homepage/releases.css?v=1794949894" rel="stylesheet">
+<link href="https://dassouscan.com/css/dassouscan-engage.css?v=1793997188" rel="stylesheet">
+            <link href="https://dassouscan.com/css/season-snow.css?v=1796141274" rel="stylesheet">
+            <link href="https://dassouscan.com/css/season-walkers.css?v=1796141886" rel="stylesheet">
+            <link href="https://dassouscan.com/css/dassouscan-responsive.css?v=1795457312" rel="stylesheet">
+        <link href="https://dassouscan.com/css/dassouscan-pwa-install.css?v=1783686982" rel="stylesheet">
+                </head>
+<body class="dsc-site dsc-time-night" data-dsc-font-size="normal" style="--dsc-primary: #ff6a00;">
+<div id="root">
+        <main class="phone dsc-phone--wide">
+        <div class="app">
+                            <div
+    class="dsc-site-header-shell dsc-site-header-shell--front-page dsc-header-menu dsc-header-menu--hud dsc-header-menu--has-bg"
+     style="--dsc-header-bg:url('https://dassouscan.com/brand/header-bg.webp?v=1')" >
+<header class="header dsc-header-menu__panel" role="banner">
+    <div class="dsc-hud" role="navigation" aria-label="Menu principal">
+        <div class="dsc-hud__rim" aria-hidden="true"></div>
+        <div class="dsc-hud__skin" aria-hidden="true"></div>
+        <a class="dsc-hud__brand" href="https://dassouscan.com" aria-label="DassouScan — Accueil">
+            <span class="dsc-hud__brand-logo">
+                <img class="dsc-hud__brand-mark" src="https://dassouscan.com/brand/logo.webp?v=1794068218" alt="" width="42" height="42" decoding="async" loading="eager" fetchpriority="high">
+                                    <span class="dsc-santa-hat" aria-hidden="true"></span>
+                            </span>
+            <span class="dsc-hud__brand-text">
+                <span class="dsc-hud__brand-name">DassouScan</span>
+                <span class="dsc-hud__brand-tag">Lire • Découvrir • Partager</span>
+            </span>
+        </a>
+
+        <nav class="dsc-hud__nav" aria-label="Navigation">
+                            <a class="dsc-hud__link" href="https://dassouscan.com" >
+                    <span class="dsc-hud__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                    </span>
+                    <span class="dsc-hud__label">Accueil</span>
+                </a>
+            
+                                        <a class="dsc-hud__link" href="https://dassouscan.com/fetes" >
+                    <span class="dsc-hud__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M8 8h8l-1 11H9z"/><path d="M9 8c0-2 1.3-3 3-3s3 1 3 3"/><path d="M12 11v5"/></svg>
+                    </span>
+                    <span class="dsc-hud__label">Fêtes</span>
+                </a>
+            
+                                                <div class="dsc-hud__drop">
+                        <a class="dsc-hud__link" href="https://dassouscan.com/catalogue">
+                            <span class="dsc-hud__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>
+                            </span>
+                            <span class="dsc-hud__label">Mangas <span class="dsc-hud__chev">▾</span></span>
+                        </a>
+                        <div class="dsc-hud__panel" role="menu" aria-label="Mangas">
+                            <a role="menuitem" href="https://dassouscan.com/catalogue">Catalogue</a>
+                                                                                        <a role="menuitem" href="https://dassouscan.com/tendance">Tendances</a>
+                                                                                        <a role="menuitem" href="https://dassouscan.com/calendrier">Calendrier</a>
+                                                    </div>
+                    </div>
+                            
+            
+            
+            <div class="dsc-hud__drop">
+                <a class="dsc-hud__link" href="https://dassouscan.com/classement">
+                    <span class="dsc-hud__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4"/><path d="M17 6h3a2 2 0 0 1-2 4"/></svg>
+                    </span>
+                    <span class="dsc-hud__label">Classement <span class="dsc-hud__chev">▾</span></span>
+                </a>
+                <div class="dsc-hud__panel" role="menu" aria-label="Classement">
+                    <a role="menuitem" href="https://dassouscan.com/classement?periode=month">Ce mois</a>
+                    <a role="menuitem" href="https://dassouscan.com/classement?periode=7d">7 jours</a>
+                    <a role="menuitem" href="https://dassouscan.com/classement?periode=30d">30 jours</a>
+                    <a role="menuitem" href="https://dassouscan.com/classement?periode=all">Tout le temps</a>
+                </div>
+            </div>
+
+            <a class="dsc-hud__link" href="https://discord.gg/QdhScVM2Ub" target="_blank" rel="noopener noreferrer">
+                <span class="dsc-hud__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.37-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.03.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/></svg>
+                </span>
+                <span class="dsc-hud__label">Discord</span>
+            </a>
+        </nav>
+
+        <div class="dsc-hud__aside">
+            <div class="dsc-hud__aside-top">
+                <form class="dsc-hud__search dsc-search-form" role="search" method="get" action="https://dassouscan.com/catalogue" data-dsc-header-search>
+                    <label class="dsc-header-search__sr" for="dsc-home-header-search">Rechercher un manga</label>
+                    <span class="dsc-hud__search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2 21 21"/></svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="dsc-home-header-search"
+                        class="dsc-hud__search-input"
+                        name="q"
+                        placeholder="Rechercher un manga..."
+                        data-dsc-search-autocomplete
+                        data-search-url="https://dassouscan.com/ajax/recherche/catalogue"
+                        autocomplete="off"
+                        aria-label="Rechercher un manga"
+                    >
+                    <button type="submit" class="dsc-hud__search-go" aria-label="Lancer la recherche">OK</button>
+                </form>
+
+                
+                <a class="dsc-hud__icon-btn" href="https://dassouscan.com/connexion" title="Connexion" aria-label="Connexion">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.8-3.2 4.2-4.8 7-4.8s5.2 1.6 7 4.8"/></svg>
+                                    </a>
+
+                <button type="button" class="dsc-hud__icon-btn dsc-hud__icon-btn--theme" id="dsc-theme-mode-toggle" title="Clair / Sombre" aria-label="Changer le thème">
+                    <span class="dsc-theme-fab__icon" aria-hidden="true">☾</span>
+                </button>
+            </div>
+
+            <div class="dsc-hud__aside-cta">
+                                    <a class="dsc-hud__cta dsc-hud__cta--ghost" href="https://dassouscan.com/connexion">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+                        Connexion
+                    </a>
+                                <a class="dsc-hud__cta dsc-hud__cta--premium" href="https://dassouscan.com/abonnement">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 16 3 7l5.5 3.5L12 5l3.5 5.5L21 7l-2 9H5zm0 2h14v2H5v-2z"/></svg>
+                    Premium
+                </a>
+            </div>
+        </div>
+
+        <div class="dsc-hud__mobile-end">
+                        <button type="button" class="dsc-hud__burger dsc-site-header__drawer-toggle" aria-controls="dsc-fp-header-drawer" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="dsc-hud__burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </div>
+
+</header>
+
+<div class="dsc-site-header__drawer-overlay" id="dsc-fp-header-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Menu rapide">
+    <div class="dsc-site-header__drawer-panel" role="document">
+        <button type="button" class="dsc-site-header__drawer-close" aria-label="Fermer le menu"><span aria-hidden="true">&times;</span></button>
+        <p class="dsc-site-header__drawer-kicker">Navigation</p>
+        <form class="dsc-header-search dsc-header-search--drawer dsc-search-form" role="search" method="get" action="https://dassouscan.com/catalogue" data-dsc-header-search>
+        <div class="dsc-header-search__flyout">
+        <label class="dsc-header-search__sr" for="dsc-home-header-search-drawer">Rechercher un manga, un auteur, un genre</label>
+                    <span class="dsc-header-search__icon" aria-hidden="true">⌕</span>
+                <input
+            type="search"
+            id="dsc-home-header-search-drawer"
+            class="dsc-header-search__input"
+            name="q"
+            value=""
+            placeholder="Rechercher un manga…"
+            data-dsc-search-autocomplete
+            data-search-url="https://dassouscan.com/ajax/recherche/catalogue"
+            autocomplete="off"
+            aria-expanded="false"
+            aria-label="Rechercher un manga, un auteur, un genre"
+        >
+        <button type="submit" class="dsc-header-search__go" aria-label="Lancer la recherche">OK</button>
+    </div>
+</form>
+        <nav class="dsc-site-header__drawer-actions" aria-label="Raccourcis">
+                            <a class="dsc-site-header__drawer-action dsc-site-header__drawer-action--primary" href="https://dassouscan.com">
+                    <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">⌂</span>
+                    <span class="dsc-site-header__drawer-action-text">Accueil</span>
+                </a>
+                                        <a class="dsc-site-header__drawer-action" href="https://dassouscan.com/fetes" >
+                    <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">🎁</span>
+                    <span class="dsc-site-header__drawer-action-text">Fêtes</span>
+                </a>
+                                        <a class="dsc-site-header__drawer-action" href="https://dassouscan.com/catalogue">
+                    <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">📚</span>
+                    <span class="dsc-site-header__drawer-action-text">Mangas</span>
+                </a>
+                                                <a class="dsc-site-header__drawer-action" href="https://dassouscan.com/classement">
+                <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">🏆</span>
+                <span class="dsc-site-header__drawer-action-text">Classement</span>
+            </a>
+            <a class="dsc-site-header__drawer-action" href="https://discord.gg/QdhScVM2Ub" target="_blank" rel="noopener noreferrer">
+                <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">🎮</span>
+                <span class="dsc-site-header__drawer-action-text">Discord</span>
+            </a>
+                        <a class="dsc-site-header__drawer-action" href="https://dassouscan.com/connexion">
+                <span class="dsc-site-header__drawer-action-icon" aria-hidden="true">👤</span>
+                <span class="dsc-site-header__drawer-action-text">Mon compte</span>
+            </a>
+                                            </nav>
+    </div>
+</div>
+</div>
+            
+                            <div class="dsc-snow" aria-hidden="true" data-snow-day="2026-12-07" data-snow-hour="6">
+                    <span class="is-neige" style="left: 43%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -11s; opacity: 0.70; --fall: 12s; --drift: 1px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 33%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: -13s; opacity: 0.70; --fall: 14s; --drift: 1px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 59%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: -7s; opacity: 0.80; --fall: 16s; --drift: 7px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 73%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -1s; opacity: 0.70; --fall: 10s; --drift: 6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 22%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: -2s; opacity: 0.60; --fall: 11s; --drift: 0px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 16%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: -4s; opacity: 0.50; --fall: 13s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 74%; width: 7px; height: 7px; animation-duration: 15s; animation-delay: -14s; opacity: 0.80; --fall: 15s; --drift: -3px; --spin: 0deg;"></span>
+                    <span class="is-neige is-tint" style="left: 40%; width: 3px; height: 3px; animation-duration: 9s; animation-delay: -8s; opacity: 0.40; --fall: 9s; --drift: -2px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 41%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -9s; opacity: 0.50; --fall: 10s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 3%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -15s; opacity: 0.70; --fall: 16s; --drift: 6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 8%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: -12s; opacity: 0.70; --fall: 13s; --drift: 6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 18%; width: 6px; height: 6px; animation-duration: 11s; animation-delay: -10s; opacity: 0.70; --fall: 11s; --drift: 1px; --spin: 0deg;"></span>
+                    <span class="is-neige is-tint" style="left: 68%; width: 6px; height: 6px; animation-duration: 9s; animation-delay: 0s; opacity: 0.70; --fall: 9s; --drift: 6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 50%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: -6s; opacity: 0.40; --fall: 15s; --drift: -7px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 77%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -5s; opacity: 0.60; --fall: 14s; --drift: 0px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 19%; width: 7px; height: 7px; animation-duration: 12s; animation-delay: -3s; opacity: 0.80; --fall: 12s; --drift: -3px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 41%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -9s; opacity: 0.50; --fall: 10s; --drift: 4px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 63%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -15s; opacity: 0.70; --fall: 16s; --drift: 1px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 10%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: -14s; opacity: 0.40; --fall: 15s; --drift: 3px; --spin: 0deg;"></span>
+                    <span class="is-neige is-tint" style="left: 84%; width: 7px; height: 7px; animation-duration: 9s; animation-delay: -8s; opacity: 0.80; --fall: 9s; --drift: -3px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 11%; width: 4px; height: 4px; animation-duration: 16s; animation-delay: -15s; opacity: 0.50; --fall: 16s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 85%; width: 3px; height: 3px; animation-duration: 10s; animation-delay: -9s; opacity: 0.40; --fall: 10s; --drift: 3px; --spin: 0deg;"></span>
+                    <span class="is-flocon" style="left: 95%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -3s; opacity: 0.40; --fall: 12s; --drift: -2px; --spin: 30deg;"></span>
+                    <span class="is-neige" style="left: 41%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: -5s; opacity: 0.50; --fall: 14s; --drift: -1px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 2%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -6s; opacity: 0.60; --fall: 15s; --drift: 5px; --spin: 0deg;"></span>
+                    <span class="is-neige is-tint" style="left: 52%; width: 5px; height: 5px; animation-duration: 9s; animation-delay: 0s; opacity: 0.60; --fall: 9s; --drift: 0px; --spin: 0deg;"></span>
+                    <span class="is-flocon" style="left: 58%; width: 6px; height: 6px; animation-duration: 11s; animation-delay: -10s; opacity: 0.70; --fall: 11s; --drift: 6px; --spin: 30deg;"></span>
+                    <span class="is-neige" style="left: 84%; width: 7px; height: 7px; animation-duration: 13s; animation-delay: -12s; opacity: 0.80; --fall: 13s; --drift: 2px; --spin: 0deg;"></span>
+                    <span class="is-flocon" style="left: 85%; width: 3px; height: 3px; animation-duration: 14s; animation-delay: -13s; opacity: 0.40; --fall: 14s; --drift: -2px; --spin: 30deg;"></span>
+                    <span class="is-neige" style="left: 15%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -11s; opacity: 0.40; --fall: 12s; --drift: 3px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 58%; width: 6px; height: 6px; animation-duration: 15s; animation-delay: -14s; opacity: 0.70; --fall: 15s; --drift: -4px; --spin: 0deg;"></span>
+                    <span class="is-neige is-tint" style="left: 72%; width: 5px; height: 5px; animation-duration: 9s; animation-delay: -8s; opacity: 0.60; --fall: 9s; --drift: 5px; --spin: 0deg;"></span>
+                    <span class="is-flocon" style="left: 26%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -2s; opacity: 0.50; --fall: 11s; --drift: 4px; --spin: 30deg;"></span>
+                    <span class="is-neige" style="left: 32%; width: 5px; height: 5px; animation-duration: 13s; animation-delay: -4s; opacity: 0.60; --fall: 13s; --drift: 5px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 23%; width: 6px; height: 6px; animation-duration: 16s; animation-delay: -7s; opacity: 0.70; --fall: 16s; --drift: 6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 21%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -1s; opacity: 0.50; --fall: 10s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 11%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: -11s; opacity: 0.50; --fall: 12s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 5%; width: 3px; height: 3px; animation-duration: 14s; animation-delay: -13s; opacity: 0.40; --fall: 14s; --drift: -2px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 96%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: -12s; opacity: 0.50; --fall: 13s; --drift: -6px; --spin: 0deg;"></span>
+                    <span class="is-neige" style="left: 98%; width: 6px; height: 6px; animation-duration: 11s; animation-delay: -10s; opacity: 0.70; --fall: 11s; --drift: -4px; --spin: 0deg;"></span>
+                    <span class="is-cadeau-bleu is-figure is-pass-gift" style="left: 16%; width: 28px; height: 28px; animation-duration: 36s; animation-delay: 0s; opacity: 1; --fall: 36s; --drift: -4px; --spin: 8deg;"></span>
+                    <span class="is-cadeau-or is-figure is-pass-gift" style="left: 48%; width: 28px; height: 28px; animation-duration: 44s; animation-delay: 9s; opacity: 1; --fall: 44s; --drift: -2px; --spin: 8deg;"></span>
+                    <span class="is-cadeau-blanc is-figure is-pass-gift" style="left: 80%; width: 28px; height: 28px; animation-duration: 52s; animation-delay: 18s; opacity: 1; --fall: 52s; --drift: -4px; --spin: 8deg;"></span>
+                    <span class="is-ours is-figure is-pass-animal" style="left: 16%; width: 48px; height: 48px; animation-duration: 36s; animation-delay: 0s; opacity: 1; --fall: 36s; --drift: -3px; --spin: 8deg;"></span>
+                    <span class="is-ecureuil is-figure is-pass-animal" style="left: 48%; width: 48px; height: 48px; animation-duration: 44s; animation-delay: 9s; opacity: 1; --fall: 44s; --drift: 3px; --spin: 8deg;"></span>
+                    <span class="is-chat is-figure is-pass-animal" style="left: 80%; width: 48px; height: 48px; animation-duration: 52s; animation-delay: 18s; opacity: 1; --fall: 52s; --drift: 2px; --spin: 8deg;"></span>
+    </div>
+<script nonce="45uwA17TyEq42W1RJv3cvg==">
+(function () {
+    var bits = document.querySelectorAll('.dsc-snow .is-figure');
+    if (!bits.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var slots = [18, 50, 82];
+    function place(el, index) {
+        if (el.classList.contains('is-opening') || el.classList.contains('is-held')) return;
+        var slot = slots[index % slots.length];
+        el.style.left = (slot + (Math.random() * 6 - 3)).toFixed(2) + '%';
+        var pace = [42, 54, 36];
+        el.style.setProperty('--drift', Math.round(Math.random() * 48 - 24) + 'px');
+        el.style.setProperty('--sway', Math.round(Math.random() * 70 - 35) + 'px');
+        el.style.setProperty('--spin', Math.round(Math.random() * 8 - 4) + 'deg');
+        el.style.animationDuration = pace[index % pace.length] + 's';
+        el.style.animationDelay = (index * 9).toFixed(2) + 's';
+        el.style.animationTimingFunction = 'ease-in-out';
+        el.style.animationName = 'none';
+        void el.offsetWidth;
+        el.style.animationName = 'dsc-snow-fall';
+    }
+    function wave(list) {
+        Array.prototype.forEach.call(list, function (el, index) { place(el, index); });
+    }
+    var animals = document.querySelectorAll('.dsc-snow .is-pass-animal');
+    var gifts = document.querySelectorAll('.dsc-snow .is-pass-gift');
+    var showing = animals.length ? 'animal' : 'gift';
+    function hold(list, hidden) {
+        Array.prototype.forEach.call(list, function (el) {
+            el.classList.toggle('is-held', hidden);
+        });
+    }
+    function show(which) {
+        hold(animals, which !== 'animal');
+        hold(gifts, which !== 'gift');
+        wave(which === 'animal' ? animals : gifts);
+    }
+    show(showing);
+    if (animals.length && gifts.length) {
+        window.setInterval(function () {
+            showing = showing === 'animal' ? 'gift' : 'animal';
+            show(showing);
+        }, 62000);
+    }
+    bits.forEach(function (el) {
+        el.addEventListener('animationiteration', function () {
+            if (el.classList.contains('is-held') || el.classList.contains('is-opening')) return;
+            var list = el.classList.contains('is-pass-animal') ? animals : gifts;
+            var index = Array.prototype.indexOf.call(list, el);
+            place(el, index < 0 ? 0 : index);
+        });
+    });
+    document.querySelectorAll('.dsc-snow .is-renne, .dsc-snow .is-oiseau, .dsc-snow .is-renard, .dsc-snow .is-lapin, .dsc-snow .is-pingouin, .dsc-snow .is-ours, .dsc-snow .is-ecureuil, .dsc-snow .is-chat, .dsc-snow .is-hibou, .dsc-snow [class*="is-cadeau"]').forEach(function (el) {
+        el.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (el.classList.contains('is-opening')) return;
+            var box = el.getBoundingClientRect();
+            el.style.animation = 'none';
+            el.style.transform = 'none';
+            el.style.left = box.left + 'px';
+            el.style.top = box.top + 'px';
+            el.classList.add('is-opening');
+        });
+        el.addEventListener('animationend', function (event) {
+            if (event.animationName === 'dsc-gift-open') el.remove();
+        });
+    });
+})();
+</script>
+            
+                            <div class="dsc-walkers" data-walkers='{"show":true,"animals":["pingouin","lapin","renard","panda","chat","hamster","renne","ours"],"size":"medium","speed":"slow","pace":"normal","max":2,"pages":"all","mood":"noel","interact":true}' aria-hidden="true">
+    <button type="button" class="dsc-walkers__hide">Masquer les animaux</button>
+</div>
+            
+                            <div
+    class="dsc-site-notice"
+    data-dsc-site-notice
+    data-dsc-notice-version="licensed-fr-2026-07"
+    data-dsc-notice-dismissible="1"
+    role="status"
+    hidden
+>
+    <div class="dsc-site-notice__inner">
+        <span class="dsc-site-notice__icon" aria-hidden="true">ℹ️</span>
+        <p class="dsc-site-notice__text">Les titres licenciés en FR sont retirés</p>
+                    <button type="button" class="dsc-site-notice__close" data-dsc-notice-close aria-label="Fermer le bandeau">×</button>
+            </div>
+</div>
+            
+                        
+            <main class="dsc-manga-archive dsc-cat page-shell">
+    <span class="dsc-cat__glow dsc-cat__glow--tl" aria-hidden="true"></span>
+    <span class="dsc-cat__glow dsc-cat__glow--tr" aria-hidden="true"></span>
+    <span class="dsc-cat__glow dsc-cat__glow--br" aria-hidden="true"></span>
+
+    <div class="dsc-cat__layout">
+        <aside class="dsc-cat__aside" aria-label="Filtres du catalogue">
+                        <section class="dsc-cat__panel" data-dsc-reveal>
+                <h2 class="dsc-cat__panel-title">Catégories</h2>
+                <nav class="dsc-cat__genres" aria-label="Genres">
+                    <a class="dsc-cat__genre dsc-cat__genre--c0 is-active" href="https://dassouscan.com/catalogue?tri=latest">
+                        <span class="dsc-cat__genre-ico" aria-hidden="true">📚</span>
+                        <span>Tous les mangas</span>
+                    </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=action">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Action</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=adult">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Adulte (18+)</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=anthology">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Anthologie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=martial_arts">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Arts martiaux</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=adventure">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Aventure</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=boxing">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Boxe</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=boys_love">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Boys Love (BL)</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=comedy">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Comédie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=racing">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Course / Racing</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=crime">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Crime</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=cultivation">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Cultivation</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=cyberpunk">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Cyberpunk</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=delinquents">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Délinquants</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=demons">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Démons</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=drama">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Drame</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=age_gap">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Écart d&#039;âge</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=ecchi">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Ecchi</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=school">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>École / Lycée</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=kids">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Enfants</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=space">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Espace</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=fantasy">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Fantasy</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=ghosts">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Fantômes</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=gourmet">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Gastronomie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=girls_love">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Girls Love (GL)</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=harem">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Harem</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=historical">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Historique</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=horror">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Horreur</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=idol">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Idol</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=isekai">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Isekai</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=game">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Jeu / Gaming</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=video_games">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Jeux vidéo</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=josei">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Josei</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=magical_girls">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Magical girls</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=magic">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Magie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=mecha">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Mecha</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=medical">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Médical</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=military">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Militaire</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=monsters">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Monstres</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=music">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Musique</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=mystery">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Mystère</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=ninja">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Ninja</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=otome">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Otome</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=parody">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Parodie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=pirates">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Pirates</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=police">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Police</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=post_apocalyptic">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Post-apocalyptique</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=psychological">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Psychologique</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=reincarnation">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Réincarnation</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=reverse_harem">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Reverse harem</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=romance">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Romance</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=mature_romance">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Romance mature</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=school_romance">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Romance scolaire</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=samurai">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Samouraï</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=sci_fi">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Science-fiction</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=seinen">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Seinen</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=shoujo">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Shōjo</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=shounen">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Shōnen</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=slice_of_life">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Slice of Life</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=sports">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Sport</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=super_power">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Super-pouvoirs</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=supernatural">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Surnaturel</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=survival">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Survie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=system">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Système / RPG</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=thriller">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Thriller</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=tragedy">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Tragédie</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=workplace">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Travail / Bureau</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=vampires">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Vampires</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c3"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=villainess">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Villainess</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c4"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=time_travel">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Voyage dans le temps</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c5"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=wuxia">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Wuxia</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c1"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=yaoi">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Yaoi</span>
+                        </a>
+                                            <a class="dsc-cat__genre dsc-cat__genre--c2"
+                           href="https://dassouscan.com/catalogue?tri=latest&amp;genre=yuri">
+                            <span class="dsc-cat__genre-ico" aria-hidden="true">✦</span>
+                            <span>Yuri</span>
+                        </a>
+                                    </nav>
+            </section>
+            
+            <section class="dsc-cat__panel" data-dsc-reveal style="--dsc-reveal-delay:60ms">
+                <h2 class="dsc-cat__panel-title">Filtres</h2>
+                <form class="dsc-cat__filters dsc-manga-archive__filters-grid" method="get" action="https://dassouscan.com/catalogue">
+                    <input type="hidden" name="tri" value="latest">
+                    <div class="dsc-cat__field">
+                        <label class="dsc-cat__label" for="dsc-archive-q">Recherche</label>
+                        <input id="dsc-archive-q" class="dsc-cat__input" name="q" type="search" value=""
+                               placeholder="Titre, auteur…"
+                               data-dsc-search-autocomplete data-search-url="https://dassouscan.com/ajax/recherche/catalogue"
+                               autocomplete="off" aria-expanded="false">
+                    </div>
+                    <div class="dsc-cat__field">
+                        <label class="dsc-cat__label" for="dsc-cat-status">Statut</label>
+                        <select id="dsc-cat-status" class="dsc-cat__select" name="status">
+                            <option value="">Tous</option>
+                                                            <option value="ongoing" >En cours</option>
+                                                            <option value="completed" >Terminé</option>
+                                                            <option value="hiatus" >En pause</option>
+                                                            <option value="cancelled" >Annulé</option>
+                                                            <option value="upcoming" >À venir</option>
+                                                    </select>
+                    </div>
+                    <div class="dsc-cat__field">
+                        <label class="dsc-cat__label" for="dsc-cat-type">Type</label>
+                        <select id="dsc-cat-type" class="dsc-cat__select" name="type">
+                            <option value="">Tous</option>
+                                                                                            <option value="manga" >Manga</option>
+                                                                                            <option value="manhwa" >Manhwa</option>
+                                                                                            <option value="manhua" >Manhua</option>
+                                                                                            <option value="webtoon" >Webtoon</option>
+                                                                                            <option value="yonkoma" >4-Koma / Yonkoma</option>
+                                                                                            <option value="doujinshi" >Doujinshi</option>
+                                                                                            <option value="oneshot" >One-shot</option>
+                                                                                            <option value="novel" >Novel</option>
+                                                                                            <option value="light_novel" >Light Novel</option>
+                                                                                            <option value="illustrated_novel" >Roman illustré</option>
+                                                                                            <option value="comic" >Comic</option>
+                                                                                            <option value="western_comic" >Comic occidental</option>
+                                                                                            <option value="european_comic" >BD européenne</option>
+                                                                                            <option value="graphic_novel" >Graphic Novel</option>
+                                                                                            <option value="cartoon" >Cartoon</option>
+                                                                                            <option value="thai_comic" >Comic thaïlandais</option>
+                                                                                            <option value="viet_comic" >Comic vietnamien</option>
+                                                                                            <option value="indonesian_comic" >Komik (Indonésie)</option>
+                                                                                            <option value="filipino_comic" >Komik (Philippines)</option>
+                                                                                            <option value="russian_comic" >Comic russe</option>
+                                                                                            <option value="fancomic" >Fan Comic</option>
+                                                                                            <option value="artbook" >Artbook</option>
+                                                                                            <option value="anthology" >Anthologie</option>
+                                                                                            <option value="anime" >Anime (fiche liée)</option>
+                                                                                            <option value="mature" >Mature (18+)</option>
+                                                    </select>
+                    </div>
+                                        <div class="dsc-cat__field">
+                        <label class="dsc-cat__label" for="dsc-cat-genre">Genre</label>
+                        <select id="dsc-cat-genre" class="dsc-cat__select" name="genre">
+                            <option value="">Tous</option>
+                                                            <option value="action" >Action</option>
+                                                            <option value="adult" >Adulte (18+)</option>
+                                                            <option value="anthology" >Anthologie</option>
+                                                            <option value="martial_arts" >Arts martiaux</option>
+                                                            <option value="adventure" >Aventure</option>
+                                                            <option value="boxing" >Boxe</option>
+                                                            <option value="boys_love" >Boys Love (BL)</option>
+                                                            <option value="comedy" >Comédie</option>
+                                                            <option value="racing" >Course / Racing</option>
+                                                            <option value="crime" >Crime</option>
+                                                            <option value="cultivation" >Cultivation</option>
+                                                            <option value="cyberpunk" >Cyberpunk</option>
+                                                            <option value="delinquents" >Délinquants</option>
+                                                            <option value="demons" >Démons</option>
+                                                            <option value="drama" >Drame</option>
+                                                            <option value="age_gap" >Écart d&#039;âge</option>
+                                                            <option value="ecchi" >Ecchi</option>
+                                                            <option value="school" >École / Lycée</option>
+                                                            <option value="kids" >Enfants</option>
+                                                            <option value="space" >Espace</option>
+                                                            <option value="fantasy" >Fantasy</option>
+                                                            <option value="ghosts" >Fantômes</option>
+                                                            <option value="gourmet" >Gastronomie</option>
+                                                            <option value="girls_love" >Girls Love (GL)</option>
+                                                            <option value="harem" >Harem</option>
+                                                            <option value="historical" >Historique</option>
+                                                            <option value="horror" >Horreur</option>
+                                                            <option value="idol" >Idol</option>
+                                                            <option value="isekai" >Isekai</option>
+                                                            <option value="game" >Jeu / Gaming</option>
+                                                            <option value="video_games" >Jeux vidéo</option>
+                                                            <option value="josei" >Josei</option>
+                                                            <option value="magical_girls" >Magical girls</option>
+                                                            <option value="magic" >Magie</option>
+                                                            <option value="mecha" >Mecha</option>
+                                                            <option value="medical" >Médical</option>
+                                                            <option value="military" >Militaire</option>
+                                                            <option value="monsters" >Monstres</option>
+                                                            <option value="music" >Musique</option>
+                                                            <option value="mystery" >Mystère</option>
+                                                            <option value="ninja" >Ninja</option>
+                                                            <option value="otome" >Otome</option>
+                                                            <option value="parody" >Parodie</option>
+                                                            <option value="pirates" >Pirates</option>
+                                                            <option value="police" >Police</option>
+                                                            <option value="post_apocalyptic" >Post-apocalyptique</option>
+                                                            <option value="psychological" >Psychologique</option>
+                                                            <option value="reincarnation" >Réincarnation</option>
+                                                            <option value="reverse_harem" >Reverse harem</option>
+                                                            <option value="romance" >Romance</option>
+                                                            <option value="mature_romance" >Romance mature</option>
+                                                            <option value="school_romance" >Romance scolaire</option>
+                                                            <option value="samurai" >Samouraï</option>
+                                                            <option value="sci_fi" >Science-fiction</option>
+                                                            <option value="seinen" >Seinen</option>
+                                                            <option value="shoujo" >Shōjo</option>
+                                                            <option value="shounen" >Shōnen</option>
+                                                            <option value="slice_of_life" >Slice of Life</option>
+                                                            <option value="sports" >Sport</option>
+                                                            <option value="super_power" >Super-pouvoirs</option>
+                                                            <option value="supernatural" >Surnaturel</option>
+                                                            <option value="survival" >Survie</option>
+                                                            <option value="system" >Système / RPG</option>
+                                                            <option value="thriller" >Thriller</option>
+                                                            <option value="tragedy" >Tragédie</option>
+                                                            <option value="workplace" >Travail / Bureau</option>
+                                                            <option value="vampires" >Vampires</option>
+                                                            <option value="villainess" >Villainess</option>
+                                                            <option value="time_travel" >Voyage dans le temps</option>
+                                                            <option value="wuxia" >Wuxia</option>
+                                                            <option value="yaoi" >Yaoi</option>
+                                                            <option value="yuri" >Yuri</option>
+                                                    </select>
+                    </div>
+                                        <label class="dsc-cat__check">
+                        <input type="checkbox" name="with_chapters" value="1" >
+                        <span>Avec chapitres seulement</span>
+                    </label>
+                    <button class="dsc-cat__apply" type="submit">Appliquer les filtres</button>
+                    <a class="dsc-cat__reset" href="https://dassouscan.com/catalogue">Réinitialiser</a>
+                </form>
+            </section>
+
+                        <section class="dsc-cat__panel" data-dsc-reveal style="--dsc-reveal-delay:120ms">
+                <h2 class="dsc-cat__panel-title">Les plus populaires</h2>
+                <ol class="dsc-cat__popular">
+                                                                    <li>
+                            <a class="dsc-cat__popular-link" href="https://dassouscan.com/manga/rise-of-the-devourer">
+                                <span class="dsc-cat__popular-rank">1</span>
+                                <span class="dsc-cat__popular-cover" aria-hidden="true">
+                                                                            <img src="https://dassouscan.com/storage/mangas/29/cover.webp" alt="" width="42" height="56" loading="lazy" decoding="async">
+                                                                    </span>
+                                <span class="dsc-cat__popular-meta">
+                                    <strong>Rise of the Devourer</strong>
+                                                                            <small>Chapitre 27</small>
+                                                                    </span>
+                            </a>
+                        </li>
+                                                                    <li>
+                            <a class="dsc-cat__popular-link" href="https://dassouscan.com/manga/king-of-the-octagon">
+                                <span class="dsc-cat__popular-rank">2</span>
+                                <span class="dsc-cat__popular-cover" aria-hidden="true">
+                                                                            <img src="https://dassouscan.com/storage/mangas/9/cover.webp" alt="" width="42" height="56" loading="lazy" decoding="async">
+                                                                    </span>
+                                <span class="dsc-cat__popular-meta">
+                                    <strong>King of the Octagon</strong>
+                                                                            <small>Chapitre 85</small>
+                                                                    </span>
+                            </a>
+                        </li>
+                                                                    <li>
+                            <a class="dsc-cat__popular-link" href="https://dassouscan.com/manga/i-started-with-the-mythical-talent-killing-gods-with-one-sword">
+                                <span class="dsc-cat__popular-rank">3</span>
+                                <span class="dsc-cat__popular-cover" aria-hidden="true">
+                                                                            <img src="https://dassouscan.com/storage/mangas/25/cover.webp" alt="" width="42" height="56" loading="lazy" decoding="async">
+                                                                    </span>
+                                <span class="dsc-cat__popular-meta">
+                                    <strong>I Started With the Mythical Talent, Killing Gods With One Sword!</strong>
+                                                                            <small>Chapitre 32</small>
+                                                                    </span>
+                            </a>
+                        </li>
+                                                                    <li>
+                            <a class="dsc-cat__popular-link" href="https://dassouscan.com/manga/ascension-of-the-great-dao">
+                                <span class="dsc-cat__popular-rank">4</span>
+                                <span class="dsc-cat__popular-cover" aria-hidden="true">
+                                                                            <img src="https://dassouscan.com/storage/mangas/2/cover.webp" alt="" width="42" height="56" loading="lazy" decoding="async">
+                                                                    </span>
+                                <span class="dsc-cat__popular-meta">
+                                    <strong>Ascension of the Great Dao</strong>
+                                                                            <small>Chapitre 25</small>
+                                                                    </span>
+                            </a>
+                        </li>
+                                                                    <li>
+                            <a class="dsc-cat__popular-link" href="https://dassouscan.com/manga/system-universe">
+                                <span class="dsc-cat__popular-rank">5</span>
+                                <span class="dsc-cat__popular-cover" aria-hidden="true">
+                                                                            <img src="https://dassouscan.com/storage/mangas/8/cover.webp" alt="" width="42" height="56" loading="lazy" decoding="async">
+                                                                    </span>
+                                <span class="dsc-cat__popular-meta">
+                                    <strong>System Universe</strong>
+                                                                            <small>Chapitre 40</small>
+                                                                    </span>
+                            </a>
+                        </li>
+                                    </ol>
+            </section>
+            
+            <section class="dsc-cat__premium" data-dsc-reveal style="--dsc-reveal-delay:180ms">
+                <p class="dsc-cat__premium-kicker">Passez à PREMIUM</p>
+                <p class="dsc-cat__premium-text">Accès anticipé, lecture sans pub, badge VIP.</p>
+                <a class="dsc-cat__premium-btn" href="https://dassouscan.com/abonnement">Découvrir les offres</a>
+            </section>
+        </aside>
+
+        <section class="dsc-cat__main" aria-labelledby="dsc-cat-title">
+            <div class="dsc-cat__banner" data-dsc-reveal>
+                <span class="dsc-cat__banner-orb" aria-hidden="true"></span>
+                <header class="dsc-cat__head">
+                    <div>
+                        <h1 id="dsc-cat-title" class="dsc-cat__title">Tous les mangas</h1>
+                        <p class="dsc-cat__lead">
+                            Découvrez tous nos mangas et trouvez votre prochaine lecture.
+                        </p>
+                        <div class="dsc-cat__stats">
+                            <span class="dsc-cat__chip dsc-cat__chip--count">37 titres</span>
+                                                            <span class="dsc-cat__chip dsc-cat__chip--live"><span class="dsc-cat__chip-dot" aria-hidden="true"></span> Catalogue live</span>
+                                                    </div>
+                    </div>
+                    <div class="dsc-cat__toolbar">
+                        <label class="dsc-cat__sort">
+                            <span class="visually-hidden">Trier</span>
+                            <select class="dsc-cat__select dsc-cat__select--sort" data-dsc-cat-sort aria-label="Trier le catalogue">
+                                <option value="https://dassouscan.com/catalogue?tri=latest" selected>Les plus récents</option>
+                                <option value="https://dassouscan.com/catalogue?tri=popular" >Populaires</option>
+                                <option value="https://dassouscan.com/catalogue?tri=rating" >Mieux notés</option>
+                                <option value="https://dassouscan.com/catalogue?tri=updated" >Mis à jour</option>
+                                <option value="https://dassouscan.com/catalogue?tri=az" >A → Z</option>
+                            </select>
+                        </label>
+                    </div>
+                </header>
+            </div>
+
+            <nav class="dsc-type-pills" aria-label="Filtrer par type">
+    <a class="dsc-type-pill is-active" href="https://dassouscan.com/catalogue?tri=latest">Tous</a>
+                    <a class="dsc-type-pill" href="https://dassouscan.com/catalogue?tri=latest&amp;type=manga">Manga</a>
+                    <a class="dsc-type-pill" href="https://dassouscan.com/catalogue?tri=latest&amp;type=manhwa">Manhwa</a>
+                    <a class="dsc-type-pill" href="https://dassouscan.com/catalogue?tri=latest&amp;type=manhua">Manhua</a>
+                    <a class="dsc-type-pill" href="https://dassouscan.com/catalogue?tri=latest&amp;type=webtoon">Webtoon</a>
+        <a class="dsc-type-pill dsc-type-pill--surprise" href="https://dassouscan.com/surprise" title="Ouvrir une série au hasard">Surprise-moi</a>
+</nav>
+
+            
+            <div class="dsc-release-wrap">
+            <div class="dsc-cat__grid ap dsc-release-grid" data-dsc-catalogue-grid>
+                                    <article class="ap-rel ap-rel--banner" data-glow="0" data-dsc-scroll="up" style="--dsc-fx-delay: 0ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/57/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/supreme-academy-genius">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/57/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/supreme-academy-genius">Supreme Academy Genius</a>
+                    <p class="ap-rel__alt">In a world where magic reigns supreme, he became an academy genius, 魔法至上の世界でアカデミーの天才になっていた
+Génie suprême de l’Académie, Le Génie suprême de l&#039;Académie</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/supreme-academy-genius/chapitre-4"  title="Libre le 18/12/2026 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 18/12/2026 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 4</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-18T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/supreme-academy-genius/chapitre-3" >
+        <span class="ap-ch__name">Chapitre 3</span>
+            <span class="ap-ch__when" >Il y a 2 jours</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/supreme-academy-genius/chapitre-2" >
+        <span class="ap-ch__name">Chapitre 2</span>
+            <span class="ap-ch__when" >Il y a 10 jours</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/supreme-academy-genius">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="1" data-dsc-scroll="up" style="--dsc-fx-delay: 70ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/56/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/double-kill">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/56/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/double-kill">Double Kill</a>
+                    <p class="ap-rel__alt">Double Kill/ Двойное убийство/ Le Double Assassinat</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/double-kill/chapitre-14"  title="Libre le 28/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 28/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 14</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-28T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/double-kill/chapitre-13"  title="Libre le 14/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 14/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 13</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-14T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/double-kill/chapitre-12"  title="Libre le 28/02/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 28/02/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 12</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-28T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/double-kill">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="2" data-dsc-scroll="up" style="--dsc-fx-delay: 140ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/55/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/mechanic-slayer">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/55/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/mechanic-slayer">Mechanic: Slayer</a>
+                    <p class="ap-rel__alt">메카닉: 슬레이어, Le Mécanicien exterminateur</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/mechanic-slayer/chapitre-8"  title="Libre le 03/02/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 03/02/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 8</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-03T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/mechanic-slayer/chapitre-7"  title="Libre le 20/01/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 20/01/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 7</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-01-20T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/mechanic-slayer/chapitre-6"  title="Libre le 06/01/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 06/01/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 6</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-01-06T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/mechanic-slayer">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="3" data-dsc-scroll="up" style="--dsc-fx-delay: 210ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/54/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/54/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner">The illegitimate son became a monster summoner</a>
+                    <p class="ap-rel__alt">Le Fils illégitime devenu invocateur de monstres</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner/chapitre-10"  title="Libre le 25/02/2027 à 18:00" >
+            <span class="ap-ch__lock" title="Libre le 25/02/2027 à 18:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 10</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-25T18:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner/chapitre-9"  title="Libre le 11/02/2027 à 18:00" >
+            <span class="ap-ch__lock" title="Libre le 11/02/2027 à 18:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 9</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-11T18:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner/chapitre-8"  title="Libre le 28/01/2027 à 18:00" >
+            <span class="ap-ch__lock" title="Libre le 28/01/2027 à 18:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 8</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-01-28T18:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/the-illegitimate-son-became-a-monster-summoner">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="4" data-dsc-scroll="up" style="--dsc-fx-delay: 280ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/52/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/chronicles-of-the-three-realms-king-of-the-world">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/52/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/chronicles-of-the-three-realms-king-of-the-world">Chronicles of the Three Realms - King of the World</a>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/chronicles-of-the-three-realms-king-of-the-world/chapitre-2" >
+        <span class="ap-ch__name">Chapitre 2</span>
+            <span class="ap-ch__when" >22/10/2026</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/chronicles-of-the-three-realms-king-of-the-world/chapitre-1" >
+        <span class="ap-ch__name">Chapitre 1</span>
+            <span class="ap-ch__when" >22/10/2026</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/chronicles-of-the-three-realms-king-of-the-world">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="5" data-dsc-scroll="up" style="--dsc-fx-delay: 350ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/51/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/51/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy">Return of the Adopted Child in a World of Bloodline Supremacy</a>
+                    <p class="ap-rel__alt">血統至上主義名家の養子のやり直し • Đứa Con Nuôi Hồi Quy Nơi Huyết Mạch Vi Tôn • Ma Kiếm Sĩ Hồi Sinh Và Huyết Thống Tối Thượng, Le Retour de l&#039;enfant adopté dans un monde dominé par les lignées</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy/chapitre-15"  title="Libre le 05/04/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 05/04/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 15</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-04-05T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy/chapitre-14"  title="Libre le 22/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 22/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 14</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-22T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy/chapitre-13"  title="Libre le 08/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 08/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 13</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-08T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/return-of-the-adopted-child-in-a-world-of-bloodline-supremacy">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="6" data-dsc-scroll="up" style="--dsc-fx-delay: 420ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/49/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/dark-and-light-martial-emperor">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/49/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/dark-and-light-martial-emperor">Dark and Light Martial Emperor</a>
+                    <p class="ap-rel__alt">흑백무제</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/dark-and-light-martial-emperor/chapitre-13"  title="Libre le 13/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 13/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 13</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-13T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/dark-and-light-martial-emperor/chapitre-12"  title="Libre le 27/02/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 27/02/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 12</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-27T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/dark-and-light-martial-emperor/chapitre-11"  title="Libre le 13/02/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 13/02/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 11</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-02-13T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/dark-and-light-martial-emperor">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="7" data-dsc-scroll="up" style="--dsc-fx-delay: 490ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/48/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/nine-star-hegemon-body-art">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/48/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/nine-star-hegemon-body-art">Nine Star Hegemon Body Art</a>
+                    <p class="ap-rel__alt">九星霸体诀</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/nine-star-hegemon-body-art/chapitre-4"  title="Libre le 25/12/2026 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 25/12/2026 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 4</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-25T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/nine-star-hegemon-body-art/chapitre-3"  title="Libre le 11/12/2026 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 11/12/2026 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 3</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-11T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/nine-star-hegemon-body-art/chapitre-2" >
+        <span class="ap-ch__name">Chapitre 2</span>
+            <span class="ap-ch__when" >Il y a 9 jours</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/nine-star-hegemon-body-art">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="0" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/47/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/past-life-demon">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/47/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/past-life-demon">Past-Life Demon</a>
+                    <p class="ap-rel__alt">전생마인</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/past-life-demon/chapitre-6" >
+        <span class="ap-ch__name">Chapitre 6</span>
+            <span class="ap-ch__when" >Il y a 5 jours</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/past-life-demon/chapitre-5" >
+        <span class="ap-ch__name">Chapitre 5</span>
+            <span class="ap-ch__when" >01/11/2026</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/past-life-demon/chapitre-4" >
+        <span class="ap-ch__name">Chapitre 4</span>
+            <span class="ap-ch__when" >01/11/2026</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/past-life-demon">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="1" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/46/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/hair-growth-maniac">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/46/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/hair-growth-maniac">Hair Growth Maniac</a>
+                    <p class="ap-rel__alt">발모광마 - The Hair-Stealing Demon</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/hair-growth-maniac/chapitre-6"  title="Libre le 07/12/2026 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 07/12/2026 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 6</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-07T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/hair-growth-maniac/chapitre-5" >
+        <span class="ap-ch__name">Chapitre 5</span>
+            <span class="ap-ch__when" >Il y a 13 jours</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/hair-growth-maniac/chapitre-4" >
+        <span class="ap-ch__name">Chapitre 4</span>
+            <span class="ap-ch__when" >10/10/2026</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/hair-growth-maniac">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="2" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/45/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/45/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor">The Butler of the Swordmaster Family Was the Hero Emperor</a>
+                    <p class="ap-rel__alt">剣術名家の執事は英雄皇だった</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor/chapitre-9"  title="Libre le 28/01/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 28/01/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 9</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-01-28T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor/chapitre-8"  title="Libre le 14/01/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 14/01/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 8</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-01-14T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor/chapitre-7"  title="Libre le 31/12/2026 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 31/12/2026 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 7</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-31T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/the-butler-of-the-swordmaster-family-was-the-hero-emperor">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--coverbg" data-glow="3" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/44/cover.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/44/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius">The Return of the Scorned Genius</a>
+                    <p class="ap-rel__alt">深淵の主～蔑まれた天才の帰還～</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius/chapitre-5" >
+        <span class="ap-ch__name">Chapitre 5</span>
+            <span class="ap-ch__when" >14/10/2026</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius/chapitre-4" >
+        <span class="ap-ch__name">Chapitre 4</span>
+            <span class="ap-ch__when" >14/10/2026</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius/chapitre-3" >
+        <span class="ap-ch__name">Chapitre 3</span>
+            <span class="ap-ch__when" >11/10/2026</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/the-return-of-the-scorned-genius">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="4" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/43/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/urban-dragon-war">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/43/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/urban-dragon-war">Urban Dragon War</a>
+                    <p class="ap-rel__alt">龙战都市</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/urban-dragon-war/chapitre-10"  title="Libre le 18/12/2026 à 18:00" >
+            <span class="ap-ch__lock" title="Libre le 18/12/2026 à 18:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 10</span>
+            <span class="ap-ch__when is-vip"  datetime="2026-12-18T18:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/urban-dragon-war/chapitre-9" >
+        <span class="ap-ch__name">Chapitre 9</span>
+            <span class="ap-ch__when" >Il y a 2 jours</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch" href="https://dassouscan.com/manga/urban-dragon-war/chapitre-8" >
+        <span class="ap-ch__name">Chapitre 8</span>
+            <span class="ap-ch__when" >20/11/2026</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/urban-dragon-war">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                                    <article class="ap-rel ap-rel--banner" data-glow="5" data-dsc-scroll="up" style="--dsc-fx-delay: 560ms; --ap-rel-bg:url('https://dassouscan.com/storage/mangas/42/banner.card.webp');" >
+            <span class="ap-rel__bg" aria-hidden="true"></span>
+        <a class="ap-rel__cover" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor">
+                    <img class="dsc-cover-img" src="https://dassouscan.com/storage/mangas/42/cover.card.webp" alt="" width="160" height="230" loading="lazy" decoding="async" fetchpriority="low">
+            </a>
+    <div class="ap-rel__body">
+        <span class="ap-rel__glow" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ap-rel__pills">
+            <span class="ap-rel__type">Manhwa</span>
+                            <span class="ap-rel__genre">Action</span>
+                    </div>
+        <a class="ap-rel__title" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor">The Crimson Dragon Martial Emperor</a>
+                    <p class="ap-rel__alt">적룡무제</p>
+                            <ul class="ap-rel__chapters">
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor/chapitre-20"  title="Libre le 17/04/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 17/04/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 20</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-04-17T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor/chapitre-19"  title="Libre le 03/04/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 03/04/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 19</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-04-03T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                                    <li>
+                        <a class="ap-ch is-locked is-vip" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor/chapitre-18"  title="Libre le 20/03/2027 à 08:00" >
+            <span class="ap-ch__lock" title="Libre le 20/03/2027 à 08:00" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <span class="ap-ch__name">Chapitre 18</span>
+            <span class="ap-ch__when is-vip"  datetime="2027-03-20T08:00:00+00:00" >Accès anticipé VIP</span>
+    </a>
+                    </li>
+                            </ul>
+                <a class="ap-rel__all" href="https://dassouscan.com/manga/the-crimson-dragon-martial-emperor">Tous les chapitres <span aria-hidden="true">›</span></a>
+    </div>
+</article>
+                            </div>
+            </div>
+
+            <div class="dsc-cat__grid dsc-cat__skeleton dsc-manga-archive__skeleton" data-dsc-catalogue-skeleton hidden>
+                <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+    <article class="card featured-card dsc-manga-card-skeleton" aria-hidden="true">
+        <div class="cover dsc-skeleton-block"></div>
+        <div class="featured-meta">
+            <p class="dsc-skeleton-line dsc-skeleton-line--title"></p>
+            <p class="dsc-skeleton-line"></p>
+            <p class="dsc-skeleton-line dsc-skeleton-line--short"></p>
+        </div>
+    </article>
+            </div>
+
+            
+                            <nav class="dsc-cat__pager dmaj-pagination" aria-label="Pagination catalogue">
+                                            <span class="dsc-cat__pager-btn is-disabled">← Précédent</span>
+                    
+                    <div class="dsc-cat__pager-pages">
+                                                                                    <span class="dsc-cat__pager-num is-active" aria-current="page">1</span>
+                                                                                                                <a class="dsc-cat__pager-num" href="https://dassouscan.com/catalogue?tri=latest&amp;page=2">2</a>
+                                                                                                                <a class="dsc-cat__pager-num" href="https://dassouscan.com/catalogue?tri=latest&amp;page=3">3</a>
+                                                                                                </div>
+
+                                            <a class="dsc-cat__pager-btn" href="https://dassouscan.com/catalogue?tri=latest&amp;page=2">Suivant →</a>
+                                    </nav>
+                <p class="dsc-cat__range">Affichage 1 – 14 sur 37 mangas</p>
+                    </section>
+    </div>
+</main>
+        </div>
+
+            </main>
+</div>
+
+<footer class="dsc-site-footer" role="contentinfo" aria-label="Pied de page">
+    <div class="dsc-site-footer__inner">
+        <a class="dsc-site-footer__brand-link" href="https://dassouscan.com" aria-label="DASSOUSCAN" title="Lecture rapide, découvertes quotidiennes, communauté manga.">
+            <img class="dsc-site-footer__logo" src="https://dassouscan.com/brand/logo.png?v=1794068210" alt="" width="28" height="28" decoding="async" loading="lazy">
+            <span class="dsc-site-footer__brand-text">DASSOU<span class="dsc-site-footer__brand-scan">SCAN</span></span>
+        </a>
+
+        <div class="dsc-site-footer__actions">
+                    <div class="dsc-site-footer__social">
+                                    <ul class="dsc-social-links dsc-social-links--footer" role="list">
+            <li>
+            <a href="https://www.youtube.com/@EdemFranckDASSOU"
+               class="dsc-social-links__item dsc-social-links__item--youtube"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Vidéos, annonces et coulisses DASSOUSCAN">
+                <span class="dsc-social-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF0000"/><path d="M10 8.2v7.6l6.4-3.8L10 8.2z" fill="#fff"/></svg></span>
+                <span class="dsc-social-links__label">YouTube</span>
+            </a>
+        </li>
+            <li>
+            <a href="https://discord.gg/QdhScVM2Ub"
+               class="dsc-social-links__item dsc-social-links__item--discord"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Rejoignez la communauté Dassou scan">
+                <span class="dsc-social-links__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M19.27 5.33A16.6 16.6 0 0 0 14.89 4c-.2.36-.43.85-.59 1.23a15.3 15.3 0 0 0-4.6 0A10.3 10.3 0 0 0 9.1 4a16.5 16.5 0 0 0-4.39 1.34C2.18 9.09 1.51 12.73 1.85 16.32A16.7 16.7 0 0 0 7.1 19c.38-.52.72-1.07 1.01-1.65a10.7 10.7 0 0 1-1.59-.77c.13-.1.26-.2.38-.3 3.01 1.4 6.27 1.4 9.24 0 .13.11.26.21.38.3-.5.3-1.04.56-1.6.77.3.58.64 1.13 1.02 1.65a16.6 16.6 0 0 0 5.25-2.68c.4-4.14-.69-7.74-2.92-10.99ZM8.68 14.47c-.9 0-1.64-.83-1.64-1.84s.72-1.84 1.64-1.84 1.66.84 1.64 1.84c0 1.01-.73 1.84-1.64 1.84Zm6.64 0c-.9 0-1.64-.83-1.64-1.84s.72-1.84 1.64-1.84 1.66.84 1.64 1.84c0 1.01-.72 1.84-1.64 1.84Z"/></svg></span>
+                <span class="dsc-social-links__label">Discord</span>
+            </a>
+        </li>
+    </ul>
+                                            </div>
+        
+        <nav class="dsc-site-footer__nav" aria-label="Liens du site">
+            <details class="dsc-site-footer__col dsc-site-footer__col--catalogue">
+                <summary class="dsc-site-footer__col-btn">
+                    <span class="dsc-site-footer__col-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg>
+                    </span>
+                    Catalogue
+                    <span class="dsc-site-footer__chevron" aria-hidden="true"></span>
+                </summary>
+                <ul class="dsc-site-footer__list">
+                    <li><a href="https://dassouscan.com">Accueil</a></li>
+                    <li><a href="https://dassouscan.com/catalogue">Tous les mangas</a></li>
+                    <li><a href="https://dassouscan.com/abonnement">Abonnement</a></li>
+                </ul>
+            </details>
+            <details class="dsc-site-footer__col dsc-site-footer__col--about">
+                <summary class="dsc-site-footer__col-btn">
+                    <span class="dsc-site-footer__col-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3.2-1 4.8-.4 8.2 2.6-1.6 5.2-3.4 5.2-7.1C20 7.6 21 11 21 14.2a9 9 0 1 1-18 0C3 10.4 6.4 6.4 12 3z"/></svg>
+                    </span>
+                    À propos
+                    <span class="dsc-site-footer__chevron" aria-hidden="true"></span>
+                </summary>
+                <ul class="dsc-site-footer__list">
+                    <li><a href="https://dassouscan.com/a-propos">À propos</a></li>
+                    <li><a href="https://dassouscan.com/faq">FAQ</a></li>
+                    <li><a href="https://dassouscan.com/guide-editeur">Guide éditeur</a></li>
+                    <li><a href="https://dassouscan.com/annonces">Annonces</a></li>
+                    <li><a href="https://dassouscan.com/contact">Contact</a></li>
+                </ul>
+            </details>
+            <details class="dsc-site-footer__col dsc-site-footer__col--legal">
+                <summary class="dsc-site-footer__col-btn">
+                    <span class="dsc-site-footer__col-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-3 4h6L5 8z"/><path d="M19 8l3 4h-6l3-4z"/><path d="M9 20h6"/></svg>
+                    </span>
+                    Légal
+                    <span class="dsc-site-footer__chevron" aria-hidden="true"></span>
+                </summary>
+                <ul class="dsc-site-footer__list">
+                    <li><a href="https://dassouscan.com/dmca">DMCA / Disclaimer</a></li>
+                    <li><a href="https://dassouscan.com/confidentialite">Confidentialité</a></li>
+                </ul>
+            </details>
+        </nav>
+        </div>
+    </div>
+    <div class="dsc-site-footer__bottom">
+        <div class="dsc-site-footer__rule" aria-hidden="true"></div>
+        <p class="dsc-site-footer__copy">© 2026 DASSOUSCAN. Tous droits réservés. | Lecture en ligne de mangas, manhua et manhwa en français.</p>
+    </div>
+</footer>
+
+<aside id="dsc-pwa-install" class="dsc-pwa-install" hidden aria-live="polite" aria-label="Installer l'application">
+    <div class="dsc-pwa-install__inner">
+        <img class="dsc-pwa-install__icon" src="https://dassouscan.com/brand/logo.png?v=1794068210" alt="" width="44" height="44" decoding="async">
+        <div class="dsc-pwa-install__copy">
+            <strong class="dsc-pwa-install__title">Ajouter à l'écran d'accueil</strong>
+            <p class="dsc-pwa-install__text" data-dsc-pwa-install-text>
+                Installez DASSOUSCAN pour un accès rapide et une lecture plus fluide.
+            </p>
+            <p class="dsc-pwa-install__ios-hint" data-dsc-pwa-install-ios hidden>
+                Sur iPhone : touchez <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong>.
+            </p>
+        </div>
+        <div class="dsc-pwa-install__actions">
+            <button type="button" class="dsc-pwa-install__btn dsc-pwa-install__btn--primary" data-dsc-pwa-install-action hidden>
+                Installer
+            </button>
+            <button type="button" class="dsc-pwa-install__btn" data-dsc-pwa-install-dismiss aria-label="Fermer la bannière">
+                ✕
+            </button>
+        </div>
+    </div>
+</aside>
+
+
+
+<script src="https://dassouscan.com/js/ref/nav-dropdown.js?v=1782449814" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/ref/site-header-drawer.js?v=1782449814" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/dassouscan-search.js?v=1787840814" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/ref/site-footer.js?v=1787432192" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script nonce="45uwA17TyEq42W1RJv3cvg==">window.DscThemeMode = {"pref":"dark","cookieName":"dsc_theme","i18n":{"ariaLight":"Mode clair","ariaDark":"Mode sombre","ariaAuto":"Mode automatique"}};</script>
+<script src="https://dassouscan.com/js/ref/theme-mode-toggle.js?v=1787426926" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script nonce="45uwA17TyEq42W1RJv3cvg==">
+    window.DSC_BASE = "https:\/\/dassouscan.com";
+    window.DSC_LOGIN_URL = "https:\/\/dassouscan.com\/connexion";
+    window.DSC_RELEASE = "1795690972.1795690960.1783686982.1788726220.1792363292.1793997188.1793995214.1794261850.1795456694.1793879144.1795457960.1796137564.1795461742.1795461964.1794949858.1795462164.1795461656.1795212454.1794261844.1795457940.1793879158.1795457312.1794261856.1787840814.1791699842.1788632406.1795211000.1795210958.1795211586.1795212264.1795212538.1795464388.1789669492.1787857374.1795456432.1795456720.1788979896.1788983390.1795456712.1793202546.1795193904.1789669492.1788632400.1795689368.1795029136.1788781130.1786732308.1795456698.1787839844.1788727516.1795218620.1788727410.1795211004.1788730298.1788732796.1791699840.1791699840.1791699842.1791699838";
+    window.DSC_RELEASE_URL = "https:\/\/dassouscan.com\/api\/dassouscan\/v1\/release";
+    window.DSC_SW_URL = "https:\/\/dassouscan.com\/sw.js?v=1795690972";
+    window.DSC_SW_CACHE_VERSION = "dassouscan-v9";
+    window.DSC_SW_UPDATE_MS = 300000;
+</script>
+<script src="https://dassouscan.com/js/dassouscan-pwa.js?v=1795690960" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/dassouscan-pwa-install.js?v=1783686972" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/dassouscan-site-notice.js?v=1783972102" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/dsc-password-toggle.js?v=1783686982" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script src="https://dassouscan.com/js/season-walkers.js?v=1796142196" defer nonce="45uwA17TyEq42W1RJv3cvg=="></script>
+<script nonce="45uwA17TyEq42W1RJv3cvg==" src="https://dassouscan.com/js/dassouscan-catalogue.js?v=1785455469" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="45uwA17TyEq42W1RJv3cvg==" data-cf-beacon='{"version":"2024.11.0","token":"f95fcfa322394022954d0731dc346776","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.cocomic",
+    "name": "Cocomic",
+    "lang": "en",
+    "versionCode": 65,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 3544369893051520689,
+      "name": "Cocomic",
+      "lang": "en",
+      "baseUrl": "https://cocomic.co",
+      "mangaDetailsSelectorTitle": "h1.asura-series-title",
+      "mangaDetailsSelectorAuthor": ".asura-chip-author .author-name-text",
+      "mangaDetailsSelectorArtist": ".asura-chip:has(.chip-label:containsOwn(Artist)) .chip-val",
+      "mangaDetailsSelectorStatus": ".asura-badge-status",
+      "mangaDetailsSelectorDescription": ".asura-synopsis-content",
+      "mangaDetailsSelectorThumbnail": "img.asura-poster-img",
+      "mangaDetailsSelectorGenre": "a.asura-genre-tag",
+      "altNameSelector": "p.asura-series-alt-title",
+      "seriesTypeSelector": ".asura-hero-badge-type",
+      "chapterListSelector": "li.wp-manga-chapter:not(.premium)",
+      "pageListParseSelector": "div.asura-stream-images img",
+      "chapterMode": "mangaAjax",
+      "quirks": [
+        "embeddedPostId",
+        "stripWwwrootImagePath"
+      ]
+    }
+  ]
+}

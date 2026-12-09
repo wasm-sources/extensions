@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-google-client-id="779708490838-3ij476aqm38rjjg5gbe9jvmnbbes555m.apps.googleusercontent.com">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="d041f98731b8907e8a6125f4975adad3aba2ad2997ea557d9f1fd615a74880ca">
+  <title>Advanced Search | MyMangaList</title>
+  <meta name="description" content="Use MyMangaList advanced search to find manga by title, genre, year, author, status, reading direction, content type, and popularity.">
+  <link rel="canonical" href="https://www5.mymangalist.org/advanced-search">
+  <link href="site-fonts.css?v=1778272106" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="shared-shell.css?v=1780763595" rel="stylesheet">
+  <link href="advanced-search-page.css?v=1778272106" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T18HRN2YT9"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date);gtag('config','G-T18HRN2YT9')</script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="siteHeader"></div>
+    <div class="page-shell">
+      <div class="page-layout">
+        <div id="siteSidebarDesktop"></div>
+        <main class="main-content">
+          <section class="page-card">
+            <p class="eyebrow">Discovery Tools</p>
+            <h1 class="page-heading">Advanced Search</h1>
+            <p class="page-lead">Filter titles and updates with deeper controls while keeping the same navigation shell used on the homepage.</p>
+          </section>
+
+          <section class="search-spotlight">
+            <form method="get">
+              <div class="filters">
+                <div class="title-field">
+                  <label class="form-label">Title</label>
+                  <input class="form-control form-control-lg title-search-input" name="q" value="love" placeholder="Type a title, alternate title, genre, or keyword">
+                </div>
+                                <div>
+                  <label class="form-label">Genre</label>
+                  <select class="form-select form-select-lg" name="genre">
+                    <option value="">Any genre</option>
+                                          <option value="Action">Action</option>
+                                          <option value="Actions">Actions</option>
+                                          <option value="Add">Add</option>
+                                          <option value="Adult">Adult</option>
+                                          <option value="Adventure">Adventure</option>
+                                          <option value="Animated">Animated</option>
+                                          <option value="Comedy">Comedy</option>
+                                          <option value="Demons">Demons</option>
+                                          <option value="Drama">Drama</option>
+                                          <option value="Ecchi">Ecchi</option>
+                                          <option value="Fantasy">Fantasy</option>
+                                          <option value="Full Color">Full Color</option>
+                                          <option value="Gender Bender">Gender Bender</option>
+                                          <option value="Harem">Harem</option>
+                                          <option value="Historica">Historica</option>
+                                          <option value="Historical">Historical</option>
+                                          <option value="Horror">Horror</option>
+                                          <option value="Isekai">Isekai</option>
+                                          <option value="Josei">Josei</option>
+                                          <option value="Life">Life</option>
+                                          <option value="Lolicon">Lolicon</option>
+                                          <option value="Magic">Magic</option>
+                                          <option value="Manhwa">Manhwa</option>
+                                          <option value="Martial Arts">Martial Arts</option>
+                                          <option value="Mature">Mature</option>
+                                          <option value="Mecha">Mecha</option>
+                                          <option value="Military">Military</option>
+                                          <option value="Mystery">Mystery</option>
+                                          <option value="One Shot">One Shot</option>
+                                          <option value="Psychological">Psychological</option>
+                                          <option value="Reincarnation">Reincarnation</option>
+                                          <option value="Romance">Romance</option>
+                                          <option value="School">School</option>
+                                          <option value="School  Life">School  Life</option>
+                                          <option value="School Life">School Life</option>
+                                          <option value="School life">School life</option>
+                                          <option value="School of Life">School of Life</option>
+                                          <option value="Sci-Fi">Sci-Fi</option>
+                                          <option value="Sci-fi">Sci-fi</option>
+                                          <option value="Seinen">Seinen</option>
+                                          <option value="Shotacon">Shotacon</option>
+                                          <option value="Shoujo">Shoujo</option>
+                                          <option value="Shoujo Ai">Shoujo Ai</option>
+                                          <option value="Shoujoai">Shoujoai</option>
+                                          <option value="Shounen">Shounen</option>
+                                          <option value="Shounen Ai">Shounen Ai</option>
+                                          <option value="Shounenai">Shounenai</option>
+                                          <option value="Slice of Life">Slice of Life</option>
+                                          <option value="Smut">Smut</option>
+                                          <option value="Sports">Sports</option>
+                                          <option value="Super Power">Super Power</option>
+                                          <option value="Superhero">Superhero</option>
+                                          <option value="Supernatural">Supernatural</option>
+                                          <option value="Tragedy">Tragedy</option>
+                                          <option value="Vampire">Vampire</option>
+                                          <option value="Villainess">Villainess</option>
+                                          <option value="Web Comic">Web Comic</option>
+                                          <option value="Webtoon">Webtoon</option>
+                                          <option value="Yaoi">Yaoi</option>
+                                          <option value="Yuri">Yuri</option>
+                                      </select>
+                </div>
+                <div>
+                  <label class="form-label">Year of Release</label>
+                  <select class="form-select form-select-lg" name="year">
+                    <option value="">Any year</option>
+                                          <option value="N/A">N/A</option>
+                                          <option value="2026">2026</option>
+                                          <option value="2025">2025</option>
+                                          <option value="2024">2024</option>
+                                          <option value="2023">2023</option>
+                                          <option value="2022">2022</option>
+                                          <option value="2021">2021</option>
+                                          <option value="2020">2020</option>
+                                          <option value="2019">2019</option>
+                                          <option value="2018">2018</option>
+                                          <option value="2017">2017</option>
+                                          <option value="2016">2016</option>
+                                          <option value="2015">2015</option>
+                                          <option value="2014">2014</option>
+                                          <option value="2013">2013</option>
+                                          <option value="2012">2012</option>
+                                          <option value="2011">2011</option>
+                                          <option value="2010">2010</option>
+                                          <option value="2009">2009</option>
+                                          <option value="2008-5">2008-5</option>
+                                          <option value="2008-2009">2008-2009</option>
+                                          <option value="2008">2008</option>
+                                          <option value="2007-2009">2007-2009</option>
+                                          <option value="2007-2008">2007-2008</option>
+                                          <option value="2007 - 2009">2007 - 2009</option>
+                                          <option value="2007 - 2008">2007 - 2008</option>
+                                          <option value="2007">2007</option>
+                                          <option value="2006-2009">2006-2009</option>
+                                          <option value="2006-20089">2006-20089</option>
+                                          <option value="2006-2008">2006-2008</option>
+                                          <option value="2006-2007">2006-2007</option>
+                                          <option value="2006 - 2009">2006 - 2009</option>
+                                          <option value="2006 - 2008">2006 - 2008</option>
+                                          <option value="2006">2006</option>
+                                          <option value="2005-2009">2005-2009</option>
+                                          <option value="2005-2008">2005-2008</option>
+                                          <option value="2005-2007">2005-2007</option>
+                                          <option value="2005-2006">2005-2006</option>
+                                          <option value="2005 - 2008">2005 - 2008</option>
+                                          <option value="2005 - 2007">2005 - 2007</option>
+                                          <option value="2005 - 2006">2005 - 2006</option>
+                                          <option value="2005">2005</option>
+                                          <option value="2004-2008">2004-2008</option>
+                                          <option value="2004-2007">2004-2007</option>
+                                          <option value="2004-2006">2004-2006</option>
+                                          <option value="2004-2005">2004-2005</option>
+                                          <option value="2004 - 2008">2004 - 2008</option>
+                                          <option value="2004 - 2007">2004 - 2007</option>
+                                          <option value="2004 - 2006">2004 - 2006</option>
+                                          <option value="2004">2004</option>
+                                          <option value="2003-2010">2003-2010</option>
+                                          <option value="2003-2008">2003-2008</option>
+                                          <option value="2003-2007">2003-2007</option>
+                                          <option value="2003-2006">2003-2006</option>
+                                          <option value="2003-2005">2003-2005</option>
+                                          <option value="2003-2004">2003-2004</option>
+                                          <option value="2003 - 2009">2003 - 2009</option>
+                                          <option value="2003 - 2008">2003 - 2008</option>
+                                          <option value="2003 - 2006">2003 - 2006</option>
+                                          <option value="2003 - 2005">2003 - 2005</option>
+                                          <option value="2003 - 2004">2003 - 2004</option>
+                                          <option value="2003">2003</option>
+                                          <option value="2002-2008">2002-2008</option>
+                                          <option value="2002-2006">2002-2006</option>
+                                          <option value="2002-2005">2002-2005</option>
+                                          <option value="2002-2004">2002-2004</option>
+                                          <option value="2002-2003">2002-2003</option>
+                                          <option value="2002 - 2009">2002 - 2009</option>
+                                          <option value="2002 - 2007">2002 - 2007</option>
+                                          <option value="2002 - 2006">2002 - 2006</option>
+                                          <option value="2002 - 2005">2002 - 2005</option>
+                                          <option value="2002 - 2004">2002 - 2004</option>
+                                          <option value="2002 - 2003">2002 - 2003</option>
+                                          <option value="2002">2002</option>
+                                          <option value="2001-2008">2001-2008</option>
+                                          <option value="2001-2007">2001-2007</option>
+                                          <option value="2001-2005">2001-2005</option>
+                                          <option value="2001-2004">2001-2004</option>
+                                          <option value="2001-2003">2001-2003</option>
+                                          <option value="2001-2002">2001-2002</option>
+                                          <option value="2001 - 2007">2001 - 2007</option>
+                                          <option value="2001 - 2005">2001 - 2005</option>
+                                          <option value="2001 -  2007">2001 -  2007</option>
+                                          <option value="2001">2001</option>
+                                          <option value="2000-2009">2000-2009</option>
+                                          <option value="2000-2007">2000-2007</option>
+                                          <option value="2000-2005">2000-2005</option>
+                                          <option value="2000-2003">2000-2003</option>
+                                          <option value="2000-2001">2000-2001</option>
+                                          <option value="2000 - 2008">2000 - 2008</option>
+                                          <option value="2000 - 2006">2000 - 2006</option>
+                                          <option value="2000 - 2004">2000 - 2004</option>
+                                          <option value="2000 - 2003">2000 - 2003</option>
+                                          <option value="2000">2000</option>
+                                          <option value="1999-2009">1999-2009</option>
+                                          <option value="1999-2008">1999-2008</option>
+                                          <option value="1999-2002">1999-2002</option>
+                                          <option value="1999-2001">1999-2001</option>
+                                          <option value="1999 - 2008">1999 - 2008</option>
+                                          <option value="1999 - 2006">1999 - 2006</option>
+                                          <option value="1999 - 2000">1999 - 2000</option>
+                                          <option value="1999">1999</option>
+                                          <option value="1998-2004">1998-2004</option>
+                                          <option value="1998-2002">1998-2002</option>
+                                          <option value="1998-2001">1998-2001</option>
+                                          <option value="1998-2000">1998-2000</option>
+                                          <option value="1998-1999">1998-1999</option>
+                                          <option value="1998 - 2004">1998 - 2004</option>
+                                          <option value="1998 - 2003">1998 - 2003</option>
+                                          <option value="1998">1998</option>
+                                          <option value="1997-2002">1997-2002</option>
+                                          <option value="1997-2000">1997-2000</option>
+                                          <option value="1997-1999">1997-1999</option>
+                                          <option value="1997 - 2008">1997 - 2008</option>
+                                          <option value="1997 - 2004">1997 - 2004</option>
+                                          <option value="1997 - 2002">1997 - 2002</option>
+                                          <option value="1997">1997</option>
+                                          <option value="1996-2000">1996-2000</option>
+                                          <option value="1996 - 2008">1996 - 2008</option>
+                                          <option value="1996 - 2002">1996 - 2002</option>
+                                          <option value="1996 - 2000">1996 - 2000</option>
+                                          <option value="1996">1996</option>
+                                          <option value="1995-2006">1995-2006</option>
+                                          <option value="1995-2005">1995-2005</option>
+                                          <option value="1995 - 2002">1995 - 2002</option>
+                                          <option value="1995 - 2001">1995 - 2001</option>
+                                          <option value="1995">1995</option>
+                                          <option value="1994-1999">1994-1999</option>
+                                          <option value="1994 - 2006">1994 - 2006</option>
+                                          <option value="1994 - 2001">1994 - 2001</option>
+                                          <option value="1994 - 1999">1994 - 1999</option>
+                                          <option value="1994 - 1998">1994 - 1998</option>
+                                          <option value="1994">1994</option>
+                                          <option value="1993-2004">1993-2004</option>
+                                          <option value="1993-2001">1993-2001</option>
+                                          <option value="1993-1999">1993-1999</option>
+                                          <option value="1993-1994">1993-1994</option>
+                                          <option value="1993">1993</option>
+                                          <option value="1992-2003">1992-2003</option>
+                                          <option value="1992-2002">1992-2002</option>
+                                          <option value="1992-1997">1992-1997</option>
+                                          <option value="1992-1994">1992-1994</option>
+                                          <option value="1992-1993">1992-1993</option>
+                                          <option value="1992 - 2000">1992 - 2000</option>
+                                          <option value="1992 - 1999">1992 - 1999</option>
+                                          <option value="1992 - 1996">1992 - 1996</option>
+                                          <option value="1992">1992</option>
+                                          <option value="1991-1996">1991-1996</option>
+                                          <option value="1991 - 1999">1991 - 1999</option>
+                                          <option value="1991">1991</option>
+                                          <option value="1990-1999">1990-1999</option>
+                                          <option value="1990-1995">1990-1995</option>
+                                          <option value="1990 - 1996">1990 - 1996</option>
+                                          <option value="1990 - 1994">1990 - 1994</option>
+                                          <option value="1990 - 1993">1990 - 1993</option>
+                                          <option value="1990">1990</option>
+                                          <option value="1989-1997">1989-1997</option>
+                                          <option value="1989 - 2002">1989 - 2002</option>
+                                          <option value="1989 - 1996">1989 - 1996</option>
+                                          <option value="1989">1989</option>
+                                          <option value="1988-1993">1988-1993</option>
+                                          <option value="1988">1988</option>
+                                          <option value="1987-1994">1987-1994</option>
+                                          <option value="1987-1993">1987-1993</option>
+                                          <option value="1987">1987</option>
+                                          <option value="1986-1988">1986-1988</option>
+                                          <option value="1986">1986</option>
+                                          <option value="1985-1992">1985-1992</option>
+                                          <option value="1985-1988">1985-1988</option>
+                                          <option value="1985-1987">1985-1987</option>
+                                          <option value="1985">1985</option>
+                                          <option value="1984 - 1995">1984 - 1995</option>
+                                          <option value="1984">1984</option>
+                                          <option value="1983-1988">1983-1988</option>
+                                          <option value="1983">1983</option>
+                                          <option value="1982 - 1990">1982 - 1990</option>
+                                          <option value="1982">1982</option>
+                                          <option value="1981 - 1988">1981 - 1988</option>
+                                          <option value="1981">1981</option>
+                                          <option value="1980">1980</option>
+                                          <option value="1979 - 1987">1979 - 1987</option>
+                                          <option value="1979">1979</option>
+                                          <option value="1978">1978</option>
+                                          <option value="1977">1977</option>
+                                          <option value="1976">1976</option>
+                                          <option value="1975">1975</option>
+                                          <option value="1974">1974</option>
+                                          <option value="1973">1973</option>
+                                          <option value="1972-1973">1972-1973</option>
+                                          <option value="1972">1972</option>
+                                          <option value="1971-1973">1971-1973</option>
+                                          <option value="1971">1971</option>
+                                          <option value="1970">1970</option>
+                                          <option value="1969">1969</option>
+                                          <option value="1968">1968</option>
+                                          <option value="1967">1967</option>
+                                          <option value="1966">1966</option>
+                                          <option value="1965">1965</option>
+                                          <option value="1964">1964</option>
+                                          <option value="1961">1961</option>
+                                          <option value="1960">1960</option>
+                                          <option value="1959">1959</option>
+                                          <option value="1956">1956</option>
+                                          <option value="1955">1955</option>
+                                          <option value="1951">1951</option>
+                                          <option value="1948">1948</option>
+                                      </select>
+                </div>
+                <div>
+                  <label class="form-label">Article Author</label>
+                  <input class="form-control form-control-lg" name="author" value="" placeholder="Writer name">
+                </div>
+                <div>
+                  <label class="form-label">Content Type</label>
+                  <select class="form-select form-select-lg" name="content_type">
+                                          <option value="All">All</option>
+                                          <option value="Series" selected>Series</option>
+                                          <option value="Update">Update</option>
+                                      </select>
+                </div>
+                <div>
+                  <label class="form-label">Sort By</label>
+                  <select class="form-select form-select-lg" name="sort">
+                    <option value="popular" selected>Most popular</option>
+                    <option value="trending">Trending</option>
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="most_viewed">Most viewed</option>
+                    <option value="az">A-Z</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Direction</label>
+                  <select class="form-select form-select-lg" name="direction">
+                    <option value="">Any direction</option>
+                                          <option value="Left to Right">Left to Right</option>
+                                          <option value="Manga">Manga</option>
+                                          <option value="Manhua">Manhua</option>
+                                          <option value="Manhwa">Manhwa</option>
+                                          <option value="Right to Left">Right to Left</option>
+                                      </select>
+                </div>
+                <div>
+                  <label class="form-label">Status</label>
+                  <select class="form-select form-select-lg" name="status">
+                    <option value="">Any status</option>
+                                          <option value="C">C</option>
+                                          <option value="Complete">Complete</option>
+                                          <option value="Completed">Completed</option>
+                                          <option value="ON-GOING">ON-GOING</option>
+                                          <option value="Ong">Ong</option>
+                                          <option value="Ongoing">Ongoing</option>
+                                      </select>
+                </div>
+                <div>
+                  <label class="form-label">Reading Length</label>
+                  <select class="form-select form-select-lg" name="reading_length">
+                    <option value="">Any length</option>
+                    <option value="Short">Short: 1-3 parts</option>
+                    <option value="Medium">Medium: 4-7 parts</option>
+                    <option value="Long">Long: 8+ parts</option>
+                  </select>
+                </div>
+                <div class="title-field">
+                  <div class="alphabet-browser">
+                    <div class="alphabet-browser-copy">
+                      <div>
+                        <strong class="d-block">Browse by first letter</strong>
+                        <p>Choose <code>0-9</code> or any letter to start exploring without typing.</p>
+                      </div>
+                                          </div>
+                    <div class="alphabet-browser-rail">
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=0-9"
+                        >0-9</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=A"
+                        >A</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=B"
+                        >B</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=C"
+                        >C</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=D"
+                        >D</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=E"
+                        >E</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=F"
+                        >F</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=G"
+                        >G</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=H"
+                        >H</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=I"
+                        >I</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=J"
+                        >J</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=K"
+                        >K</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=L"
+                        >L</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=M"
+                        >M</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=N"
+                        >N</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=O"
+                        >O</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=P"
+                        >P</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=Q"
+                        >Q</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=R"
+                        >R</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=S"
+                        >S</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=T"
+                        >T</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=U"
+                        >U</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=V"
+                        >V</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=W"
+                        >W</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=X"
+                        >X</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=Y"
+                        >Y</a>
+                                              <a
+                          class="alphabet-chip "
+                          href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;starts_with=Z"
+                        >Z</a>
+                                          </div>
+                  </div>
+                </div>
+              </div>
+              <div class="page-actions mt-4">
+                <button class="btn btn-primary rounded-pill px-4" type="submit">Search</button>
+                <a class="btn btn-outline-secondary rounded-pill px-4" href="advanced-search">Reset Filters</a>
+              </div>
+            </form>
+          </section>
+
+          <section class="page-card ad-banner" aria-label="Sponsored banner" data-ad-placement="advanced_search_banner">
+            <div class="ad-banner-copy" data-ad-copy>
+              <small data-ad-field="label">This ad helps maintain this site</small>
+              <h2 data-ad-field="headline">Showcase a premium banner placement here</h2>
+              <p data-ad-field="body">Use this slot for a desktop creative, a mobile campaign, or an internal promo between the search controls and the search results.</p>
+            </div>
+            <div data-ad-embed hidden></div>
+          </section>
+
+          <section class="page-card">
+            <div class="results-header mb-3">
+              <div>
+                <p class="eyebrow mb-1">Results</p>
+                <h2 class="h4 mb-0">
+                                      1216 matches                                  </h2>
+              </div>
+                          </div>
+                          <div
+                class="results-shell"
+                data-search-results-shell
+                data-next-page-url="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;page=2"
+                data-total-count="1216"
+                data-page-end="24"
+                data-browse-mode="0"
+              >
+                <p class="results-status" data-results-status>
+                  Showing 1-24 of 1216                  results                </p>
+                          <div class="results" data-results-feed data-browse-mode="0">
+                                  <a class="cardish" href="t-love-allergen">
+                    <img src="https://www5.mymangalist.org/mini_images/love_allergen/260x360" alt="Love Allergen" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Romance, Shounen, Supernatural â€¢ 2009</small>
+                      <strong>Love Allergen</strong>
+                      <p>30 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-and-noise">
+                    <img src="https://www5.mymangalist.org/mini_images/love_and_noise/260x360" alt="Love and Noise" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, School Life, Shoujo â€¢ 2009</small>
+                      <strong>Love and Noise</strong>
+                      <p>4 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-at-first-sight">
+                    <img src="https://www5.mymangalist.org/mini_images/love_at_first_sight/260x360" alt="Love at first sight" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Romance, Shoujo â€¢ 2006</small>
+                      <strong>Love at first sight</strong>
+                      <p>4 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-at-first-sight-doseon">
+                    <img src="https://www5.mymangalist.org/mini_images/love_at_first_sight_doseon/260x360" alt="Love at First Sight (Doseon)" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Drama, Romance, School Life, Shoujo â€¢ 2018</small>
+                      <strong>Love at First Sight (Doseon)</strong>
+                      <p>90 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-at-first-sight-season-2">
+                    <img src="https://www5.mymangalist.org/mini_images/love_at_first_sight_season_2/260x360" alt="Love at First Sight Season 2" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Drama, Romance, Shoujo â€¢ 2007</small>
+                      <strong>Love at First Sight Season 2</strong>
+                      <p>10 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-berrish">
+                    <img src="https://www5.mymangalist.org/mini_images/love_berrish/260x360" alt="Love Berrish" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, School Life, Shoujo â€¢ 2005</small>
+                      <strong>Love Berrish</strong>
+                      <p>21 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-bullet">
+                    <img src="https://www5.mymangalist.org/mini_images/love_bullet/260x360" alt="Love Bullet" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, Shoujo â€¢ 2010</small>
+                      <strong>Love Bullet</strong>
+                      <p>5 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-bullet-inee">
+                    <img src="https://www5.mymangalist.org/mini_images/love_bullet_inee/260x360" alt="Love Bullet (inee)" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Action, Adventure, Drama, Romance, Yuri â€¢ 2023</small>
+                      <strong>Love Bullet (inee)</strong>
+                      <p>21 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-calendar">
+                    <img src="https://www5.mymangalist.org/mini_images/love_calendar/260x360" alt="Love Calendar" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, School Life, Seinen, Slice of Life â€¢ 2012</small>
+                      <strong>Love Calendar</strong>
+                      <p>12 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-celeb">
+                    <img src="https://www5.mymangalist.org/mini_images/love_celeb/260x360" alt="Love Celeb" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Ecchi, Romance, Shoujo â€¢ 2004 - 2006</small>
+                      <strong>Love Celeb</strong>
+                      <p>38 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-fighter-shuravan">
+                    <img src="https://www5.mymangalist.org/mini_images/love_fighter_shuravan/260x360" alt="Love Fighter Shuravan" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Adventure</small>
+                      <strong>Love Fighter Shuravan</strong>
+                      <p>15 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-gashapon">
+                    <img src="https://www5.mymangalist.org/mini_images/love_gashapon/260x360" alt="Love Gashapon" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, Shoujo â€¢ 2008</small>
+                      <strong>Love Gashapon</strong>
+                      <p>3 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-hina">
+                    <img src="https://www5.mymangalist.org/mini_images/love_hina/260x360" alt="Love Hina" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Ecchi, Harem, Romance, Shounen â€¢ 1998-2001</small>
+                      <strong>Love Hina</strong>
+                      <p>123 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-in-the-mask">
+                    <img src="https://www5.mymangalist.org/mini_images/love_in_the_mask/260x360" alt="Love In The Mask" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Action, Comedy, Gender Bender, Romance, Shoujo, Slice of Life â€¢ 2005</small>
+                      <strong>Love In The Mask</strong>
+                      <p>134 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-is-overkill">
+                    <img src="https://www5.mymangalist.org/mini_images/love_is_overkill/260x360" alt="Love Is Overkill" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, Shounen â€¢ 2025</small>
+                      <strong>Love Is Overkill</strong>
+                      <p>26 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-letter">
+                    <img src="https://www5.mymangalist.org/mini_images/love_letter/260x360" alt="Love Letter" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Drama, Historical, Military, Romance, Shounen, Tragedy â€¢ 2007</small>
+                      <strong>Love Letter</strong>
+                      <p>1 part â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-like-crazy">
+                    <img src="https://www5.mymangalist.org/mini_images/love_like_crazy/260x360" alt="Love like Crazy" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Shoujo</small>
+                      <strong>Love like Crazy</strong>
+                      <p>43 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-monster">
+                    <img src="https://www5.mymangalist.org/mini_images/love_monster/260x360" alt="Love Monster" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block"></small>
+                      <strong>Love Monster</strong>
+                      <p>82 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-never-fails">
+                    <img src="https://www5.mymangalist.org/mini_images/love_never_fails/260x360" alt="Love Never Fails" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, School Life, Shoujo</small>
+                      <strong>Love Never Fails</strong>
+                      <p>26 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-pop">
+                    <img src="https://www5.mymangalist.org/mini_images/love_pop/260x360" alt="Love Pop" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, School Life, Shoujo â€¢ 2005</small>
+                      <strong>Love Pop</strong>
+                      <p>5 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-probation-witch">
+                    <img src="https://www5.mymangalist.org/mini_images/love_probation_witch/260x360" alt="Love Probation Witch" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Fantasy, Romance, Shoujo â€¢ 2006</small>
+                      <strong>Love Probation Witch</strong>
+                      <p>7 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-so-life">
+                    <img src="https://www5.mymangalist.org/mini_images/love_so_life/260x360" alt="Love So Life" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Comedy, Romance, Shoujo, Slice of Life â€¢ 2008</small>
+                      <strong>Love So Life</strong>
+                      <p>106 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-sos">
+                    <img src="https://www5.mymangalist.org/mini_images/love_sos/260x360" alt="Love SOS" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Action, Drama, Romance, School Life, Shoujo â€¢ 2001</small>
+                      <strong>Love SOS</strong>
+                      <p>38 parts â€¢ Ongoing</p>
+                    </div>
+                  </a>
+                                  <a class="cardish" href="t-love-strip">
+                    <img src="https://www5.mymangalist.org/mini_images/love_strip/260x360" alt="Love Strip" loading="lazy" decoding="async">
+                    <div class="card-copy">
+                      <small class="text-secondary d-block">Ecchi, Romance, Shoujo, Smut â€¢ 2005</small>
+                      <strong>Love Strip</strong>
+                      <p>3 parts â€¢ Completed</p>
+                    </div>
+                  </a>
+                              </div>
+                                              <div class="results-pagination" data-results-pagination>
+                    <span class="results-loader-note">Page 1 of 51</span>
+                    <div class="results-pagination-nav">
+                                                                    <a class="btn btn-outline-primary rounded-pill px-4" href="advanced-search?q=love&amp;content_type=Series&amp;sort=popular&amp;page=2" data-load-more-link>Next Page</a>
+                                          </div>
+                  </div>
+                
+                <div class="results-lazy-loader" data-results-lazy-loader>
+                  <button class="btn btn-outline-primary rounded-pill px-4" type="button" data-results-load-more>Load more results</button>
+                  <p class="results-loader-note" data-results-loader-note>More results will load automatically as you scroll.</p>
+                  <div class="results-sentinel" data-results-sentinel></div>
+                </div>
+              </div>
+                      </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteLoginModal"></div>
+
+  <script>
+    window.MYMANGALIST_APP = {
+      csrfToken: "d041f98731b8907e8a6125f4975adad3aba2ad2997ea557d9f1fd615a74880ca"    };
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="shared-layout.js?v=1788573764"></script>
+  <script src="shared-shell.js?v=1788573766"></script>
+  <script src="app-client.js?v=20260526-admin-cache-2"></script>
+  <script src="advanced-search-page.js?v=1778272106"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"175451d995b84373b62ac1400622af00","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

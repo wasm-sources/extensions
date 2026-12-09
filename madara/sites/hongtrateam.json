@@ -1,0 +1,38 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.vi.hongtrateam",
+    "name": "HongTraTeam",
+    "lang": "vi",
+    "versionCode": 63,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 3484418618819034374,
+      "name": "HongTraTeam",
+      "lang": "vi",
+      "baseUrl": "https://hongtrateam.com",
+      "mangaSubString": "truyen",
+      "genreDirectory": "the-loai",
+      "archiveSelector": ".page-item-detail, .c-tabs-item__content",
+      "mangaDetailsSelectorTitle": "h1",
+      "mangaDetailsSelectorAuthor": ".post-content_item:contains(Tác giả) .summary-content",
+      "mangaDetailsSelectorArtist": ".post-content_item:contains(Họa sĩ) .summary-content",
+      "mangaDetailsSelectorStatus": ".post-content_item:contains(Tình trạng) .summary-content",
+      "mangaDetailsSelectorDescription": ".description-summary",
+      "mangaDetailsSelectorThumbnail": ".summary_image img",
+      "mangaDetailsSelectorGenre": ".genres-content a",
+      "filterGenresSelector": ".genres-content",
+      "pageListParseSelector": ".reading-content img.wp-manga-chapter-img",
+      "chapterDateSelector": ".chapter-release-date .timediff [title], .chapter-release-date .timediff",
+      "filterNonMangaItems": false,
+      "chapterMode": "mangaAjax",
+      "chapterDateFormat": "dd/MM/uuuu",
+      "customBaseUrl": true,
+      "quirks": [
+        "vietnameseOngoingStatus",
+        "vietnameseChapterTimezone"
+      ]
+    }
+  ]
+}

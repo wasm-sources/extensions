@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.MEDIA_BASE="https:\/\/cdn.manhwa18dash.com";window.mediaUrl=function(p){p=String(p||"").replace(/^[\/\\]+/,"");if(!p)return"";if(/^https?:\/\//i.test(p))return p;return((window.MEDIA_BASE&&p.indexOf("mangas/")===0)?window.MEDIA_BASE:"")+"/"+p;};</script>    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 - Page Not Found | Manhwa18Dash</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#ff3e3e">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/header.css?v=1792273290">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        :root { color-scheme: dark; }
+        body { background: #0a0a0c; color: #fff; font-family: 'Inter', sans-serif; margin: 0; }
+        .nf-wrap { max-width: 900px; margin: 0 auto; padding: 50px 18px 80px; text-align: center; }
+        .nf-code { font-size: clamp(80px, 22vw, 150px); font-weight: 900; line-height: 1; margin: 0; letter-spacing: -4px;
+            background: linear-gradient(135deg, #ff3e3e, #ff8e3e); -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 22px rgba(255,62,62,0.35)); }
+        .nf-title { font-size: 24px; font-weight: 900; margin: 6px 0 10px; }
+        .nf-msg { color: #999; font-size: 15px; max-width: 460px; margin: 0 auto 26px; line-height: 1.6; }
+        .nf-home { display: inline-block; padding: 13px 30px; background: #ff3e3e; color: #fff; text-decoration: none; font-weight: 800; border-radius: 8px; text-transform: uppercase; letter-spacing: .5px; font-size: 14px; box-shadow: 0 6px 20px rgba(255,62,62,0.35); transition: transform .2s; }
+        .nf-home:hover { transform: translateY(-2px); }
+        .nf-sub { margin: 54px 0 16px; font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #ff8e3e; }
+        .nf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; text-align: left; }
+        .nf-card { display: block; text-decoration: none; color: #fff; background: #141414; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; transition: transform .2s, border-color .2s; }
+        .nf-card:hover { transform: translateY(-4px); border-color: rgba(255,62,62,0.4); }
+        .nf-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #1a1a1a; }
+        .nf-card span { display: block; padding: 9px 10px 11px; font-size: 12px; font-weight: 700; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    </style>
+</head>
+<body>
+    
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QWYPZZBEDQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QWYPZZBEDQ');
+</script>
+
+<script>
+    document.body.classList.add('preload');
+    if (window.innerWidth > 1024 && localStorage.getItem('sidebar_collapsed') === 'true') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+
+<script>
+    // 🔥 ORTAK ZAMAN DAMGASI SİSTEMİ (window.formatTimeAgo)
+    // Tüm sayfalarda aynı mantık: NEW / Yesterday / X days ago /
+    // X weeks ago / X months ago / X years ago.
+    window.formatTimeAgo = function(rawTime) {
+        if (!rawTime || String(rawTime).toLowerCase() === 'unknown') {
+            return '<span class="new-ch-badge">NEW</span>';
+        }
+        var past = new Date(String(rawTime).replace(/-/g, '/'));
+        if (isNaN(past)) return '<span class="new-ch-badge">NEW</span>';
+
+        var diffMs = new Date() - past;
+        if (diffMs < 0) diffMs = 0;
+        var diffHours = diffMs / 3600000;
+        var diffDays = diffHours / 24;
+
+        if (diffHours < 24) return '<span class="new-ch-badge">NEW</span>';
+        if (diffDays < 2) return 'Yesterday';
+        if (diffDays < 7) return Math.floor(diffDays) + ' days ago';
+        if (diffDays < 14) return '1 week ago';
+        if (diffDays < 30) return Math.floor(diffDays / 7) + ' weeks ago';
+        if (diffDays < 60) return '1 month ago';
+        if (diffDays < 365) return Math.floor(diffDays / 30) + ' months ago';
+        if (diffDays < 730) return '1 year ago';
+        return Math.floor(diffDays / 365) + ' years ago';
+    };
+</script>
+
+
+<aside id="sidebar" class="sidebar ">
+    <div class="sidebar-bg-image" id="sidebarBgImage"></div>
+    <div class="sidebar-bg-overlay"></div>
+
+    <div class="sidebar-logo-area">
+        <a href="/" class="logo">
+            <span class="logo-text-part">MANHWA<span style="color: #ffca28; font-size: 16px; transform: translateY(-6px); text-shadow: 0 0 10px rgba(255,202,40,0.4); font-weight: 900;">18</span><span style="color: #ff3e3e; text-shadow: 0 0 15px rgba(255,62,62,0.4); margin-left: 2px;">DASH</span></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff3e3e" stroke="#ff3e3e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px; filter: drop-shadow(0px 0px 5px rgba(255,62,62,0.5)); transform: skewX(-15deg);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="nav-text">Home</span>
+        </a>
+        
+        <a href="/manhwa" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span class="nav-text">Manhwa List</span>
+        </a>
+
+        <a href="#" onclick="goToRandomManga(event)" class="nav-item" id="randomNavBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            <span class="nav-text" id="surpriseText">Surprise Me</span>
+        </a>
+
+        <a href="/vip" class="nav-item highlight" id="vipNavLink" style="display:none; color:#ffc21a; background:rgba(255,194,26,0.12); border-color:rgba(255,194,26,0.35);">
+            <svg viewBox="0 0 24 18" fill="#ffc21a" style="filter:drop-shadow(0 0 4px rgba(255,190,0,.8));"><path d="M2 16 1 4l6 5 5-8 5 8 6-5-1 12z"></path></svg>
+            <span class="nav-text" style="color:#ffc21a; font-weight:800;">VIP</span>
+        </a>
+        <script>
+        (function(){
+            var l = document.getElementById('vipNavLink'); if (!l) return;
+            var adminOnly = false;
+            if (!adminOnly) { l.style.display = ''; return; }
+            fetch('/vip_status.php', {credentials: 'same-origin', cache: 'no-store'})
+                .then(function(r){ return r.json(); })
+                .then(function(d){ if (d && d.is_admin) l.style.display = ''; })
+                .catch(function(){});
+        })();
+        </script>
+
+        <a href="/leaderboard" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"></path></svg>
+            <span class="nav-text">Leaderboard</span>
+        </a>
+
+        <a href="/gallery" class="nav-item" style="position:relative;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+            <span class="nav-text">Gallery</span>
+            <span id="galNewDot" style="display:none; position:absolute; top:8px; left:30px; width:9px; height:9px; border-radius:50%; background:#ff3e3e; box-shadow:0 0 8px rgba(255,62,62,0.9);"></span>
+        </a>
+
+                <a href="/cards" class="nav-item" id="cardsNavLink" style="position:relative; display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
+            <span class="nav-text">DashCards</span>
+            <span id="cardsNewDot" style="display:none; position:absolute; top:8px; left:30px; width:9px; height:9px; border-radius:50%; background:#ff3e3e; box-shadow:0 0 8px rgba(255,62,62,0.9);"></span>
+        </a>
+
+        <a href="/profile#library" class="nav-item" id="sidebarLibraryBtn" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            <span class="nav-text">My Library</span>
+        </a>
+    </nav>
+    
+        <div class="sidebar-subtitle">Genres</div>
+    <div class="sidebar-genre-list">
+                    <a href="/genre/action" class="side-genre-pill">Action</a>
+                    <a href="/genre/adventure" class="side-genre-pill">Adventure</a>
+                    <a href="/genre/breeding" class="side-genre-pill">Breeding</a>
+                    <a href="/genre/campus" class="side-genre-pill">Campus</a>
+                    <a href="/genre/comedy" class="side-genre-pill">Comedy</a>
+                    <a href="/genre/countryside" class="side-genre-pill">Countryside</a>
+                    <a href="/genre/drama" class="side-genre-pill">Drama</a>
+                    <a href="/genre/drama-fantasy" class="side-genre-pill">Drama Fantasy</a>
+                    <a href="/genre/fantasy" class="side-genre-pill">Fantasy</a>
+                    <a href="/genre/friendsmom" class="side-genre-pill">FriendsMom</a>
+                    <a href="/genre/group-sex" class="side-genre-pill">Group Sex</a>
+                    <a href="/genre/hardcore" class="side-genre-pill">Hardcore</a>
+                    <a href="/genre/harem" class="side-genre-pill">Harem</a>
+                    <a href="/genre/historical" class="side-genre-pill">Historical</a>
+                    <a href="/genre/horror" class="side-genre-pill">Horror</a>
+                    <a href="/genre/humiliation" class="side-genre-pill">Humiliation</a>
+                    <a href="/genre/hypnosis" class="side-genre-pill">Hypnosis</a>
+                    <a href="/genre/milf" class="side-genre-pill">MILF</a>
+                    <a href="/genre/married-woman" class="side-genre-pill">Married Woman</a>
+                    <a href="/genre/mature" class="side-genre-pill">Mature</a>
+                    <a href="/genre/milf" class="side-genre-pill">Milf</a>
+                    <a href="/genre/modernfantasy" class="side-genre-pill">ModernFantasy</a>
+                    <a href="/genre/ntr" class="side-genre-pill">NTR</a>
+                    <a href="/genre/neighbors" class="side-genre-pill">Neighbors</a>
+                    <a href="/genre/office" class="side-genre-pill">Office</a>
+                    <a href="/genre/part-time-job" class="side-genre-pill">Part-time Job</a>
+                    <a href="/genre/possession" class="side-genre-pill">Possession</a>
+                    <a href="/genre/psychological" class="side-genre-pill">Psychological</a>
+                    <a href="/genre/revenge" class="side-genre-pill">Revenge</a>
+                    <a href="/genre/romance" class="side-genre-pill">Romance</a>
+                    <a href="/genre/school-life" class="side-genre-pill">School Life</a>
+                    <a href="/genre/second-life" class="side-genre-pill">Second Life</a>
+                    <a href="/genre/slice-of-life" class="side-genre-pill">Slice of Life</a>
+                    <a href="/genre/smut" class="side-genre-pill">Smut</a>
+                    <a href="/genre/sports" class="side-genre-pill">Sports</a>
+                    <a href="/genre/stepfamily" class="side-genre-pill">Stepfamily</a>
+                    <a href="/genre/stepmom" class="side-genre-pill">Stepmom</a>
+                    <a href="/genre/supernatural" class="side-genre-pill">Supernatural</a>
+                    <a href="/genre/teacher" class="side-genre-pill">Teacher</a>
+                    <a href="/genre/tragedy" class="side-genre-pill">Tragedy</a>
+                    <a href="/genre/training" class="side-genre-pill">Training</a>
+                    <a href="/genre/uncensored" class="side-genre-pill">Uncensored</a>
+            </div>
+    
+    <div class="sidebar-footer">
+        <a href="https://discord.gg/6gVSKkbfzR" target="_blank" class="social-btn-side btn-dc-side" aria-label="Join Discord" title="Join Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.032.054a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        </a>
+        <a href="https://x.com/Manhwa18eng" target="_blank" class="social-btn-side btn-x-side" aria-label="Follow on X" title="Follow on X">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        
+        <a href="https://t.me/manhwa18dash" target="_blank" class="social-btn-side btn-tg-side" aria-label="Join Telegram" title="Join Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
+        </a>
+        <div style="font-size:10px; color:#555; text-align:center; margin-top:10px; line-height:1.6;">
+            <a href="/dmca.php" style="color:#555; text-decoration:none;">DMCA</a> · <a href="/2257.php" style="color:#555; text-decoration:none;">2257</a>
+        </div>
+    </div>
+</aside>
+
+<div class="sidebar-overlay " id="sidebarOverlay"></div>
+
+<div class="m-scrim" id="mScrim"></div>
+<nav class="m-dock " id="mDock" aria-label="Main menu" hidden>
+    <div class="m-more" id="mMore">
+        <a href="/profile#library" class="m-item" data-m="lib" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="m-t"><span class="m-tl">My Library</span><span class="m-ts">Library</span></span></a>
+        <a href="#" class="m-item" data-m="rand" onclick="goToRandomManga(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span class="m-t"><span class="m-tl">Surprise Me</span><span class="m-ts">Surprise</span></span></a>
+        <a href="/gallery" class="m-item" data-m="gal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="m-t"><span class="m-tl">Gallery</span><span class="m-ts">Gallery</span></span><i class="m-dot" id="mGalDot" hidden></i></a>
+        <a href="/profile" class="m-item" data-m="prof" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="m-t"><span class="m-tl">Profile</span><span class="m-ts">Profile</span></span></a>
+        <a href="#" class="m-install-row" data-m18i-row hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 12l3 3 3-3"/></svg><div><b data-m18i="t">Get the app</b><span data-m18i="s">Add to your home screen</span></div></a>
+    </div>
+    <div class="m-bar" id="mBar">
+        <a href="/" class="m-item" data-m="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="m-t"><span class="m-tl">Home</span><span class="m-ts">Home</span></span></a>
+        <a href="/manhwa" class="m-item" data-m="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="m-t"><span class="m-tl">Manhwa List</span><span class="m-ts">Manhwa</span></span></a>
+        <a href="/vip" class="m-item" data-m="vip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z"/></svg><span class="m-t"><span class="m-tl">VIP</span><span class="m-ts">VIP</span></span></a>
+        <a href="/cards" class="m-item" data-m="cards" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="m-t"><span class="m-tl">DashCards</span><span class="m-ts">Cards</span></span><i class="m-dot" id="mCardsDot" hidden></i></a>
+        <a href="/leaderboard" class="m-item" data-m="lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg><span class="m-t"><span class="m-tl">Leaderboard</span><span class="m-ts">Leaders</span></span></a>
+        <button type="button" class="m-item" id="mMoreBtn" aria-expanded="false" aria-controls="mMore"><span class="m-ico m-ico-dots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span class="m-ico m-ico-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="m-t"><span class="m-tl" id="mMoreLbl">More</span><span class="m-ts" id="mMoreLbl2">More</span></span></button>
+    </div>
+</nav>
+<style>
+.m18i-card { display: none; }
+@media (max-width: 1024px) {
+    .m18i-card:not([hidden]) { display: block; margin: 22px 16px 6px; padding: 22px 18px 20px; border-radius: 16px; text-align: center; background: linear-gradient(180deg,#17120a,#100d08); border: 1px solid rgba(255,194,26,.32); }
+    .m18i-card-ic { color: #ffc21a; display: flex; justify-content: center; margin-bottom: 8px; }
+    .m18i-card-ic svg { width: 34px; height: 34px; }
+    .m18i-card-t { display: block; font-size: 16px; font-weight: 800; color: #fff; }
+    .m18i-card-d { display: block; font-size: 13px; color: #a9a9b4; margin: 7px auto 14px; line-height: 1.5; max-width: 320px; }
+    .m18i-card-btn { border: 0; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 900; color: #2b1b00; background: linear-gradient(180deg,#ffe27a,#f2a900); padding: 11px 30px; border-radius: 10px; }
+    .m-install-row:not([hidden]) { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 4px 4px 0; padding: 9px 12px; border-radius: 12px; cursor: pointer; text-decoration: none; text-align: left;
+        background: linear-gradient(90deg,rgba(255,194,26,.16),rgba(255,194,26,.06)); border: 1px solid rgba(255,194,26,.45); font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .m-install-row svg { width: 24px; height: 24px; color: #ffc21a; flex: none; }
+    .m-install-row b { display: block; font-size: 13px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .m-install-row span { display: block; font-size: 11px; font-weight: 600; color: #b9b9c4; line-height: 1.3; }
+    .m-more.has-install.open { max-height: 150px; }
+}
+.m18i-ov { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.m18i-ov[hidden] { display: none; }
+.m18i-box { position: relative; width: 100%; max-width: 420px; margin: auto; padding: 26px 22px 22px; border-radius: 18px; background: linear-gradient(180deg,#17120a,#0f0c07); border: 1px solid rgba(255,194,26,.35); box-shadow: 0 20px 70px rgba(0,0,0,.7); color: #fff; font-family: 'Inter', sans-serif; }
+.m18i-x { position: absolute; top: 10px; right: 14px; background: none; border: 0; color: #888; font-size: 26px; cursor: pointer; line-height: 1; }
+.m18i-box h3 { margin: 0 0 14px; font-size: 19px; font-weight: 900; }
+.m18i-box ol { margin: 0 0 14px; padding: 0 0 0 20px; font-size: 14px; line-height: 1.65; color: #d6d6de; }
+.m18i-box ol li { margin-bottom: 6px; }
+.m18i-box ol svg { width: 17px; height: 17px; vertical-align: -3px; color: #ffc21a; }
+.m18i-note { font-size: 12px; color: #9a9aa8; line-height: 1.5; margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.m18i-go { display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 900; color: #2b1b00; background: linear-gradient(180deg,#ffe27a,#f2a900); padding: 13px; border-radius: 11px; }
+.m18i-alt { display: block; width: 100%; margin-top: 10px; background: none; border: 0; color: #ffc21a; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; }
+</style>
+<script>
+(function () {
+    if (window.__m18Install) return; window.__m18Install = true;
+    var APK = "\/m18dash.apk", APK_MB = 1;
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var deferred = null, modal = null;
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function standalone() {
+        var s = false;
+        try { s = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || (document.referrer || '').indexOf('android-app://') === 0; } catch (e) {}
+        if (s) ls('m18_app_mode', '1');
+        return s || ls('m18_app_mode') === '1';
+    }
+    function mode() {
+        if (standalone() || (!isAndroid && !isIOS)) return null;
+        if (isAndroid && APK) return 'apk';
+        if (deferred) return 'pwa';
+        if (isIOS) return 'ios';
+        return null;
+    }
+    var T = {
+        apk: { t: 'Get the app', s: 'Download for Android', ct: 'Get the Manhwa18Dash app', cd: 'Download the Android app. Fast, full screen and always one tap away.', cb: 'Download' },
+        pwa: { t: 'Install app', s: 'Add to your home screen', ct: 'Get the Manhwa18Dash app', cd: 'Add the site to your home screen and open it like an app. Fast, full screen, no download.', cb: 'Install' },
+        ios: { t: 'Add to Home Screen', s: 'Open it like an app', ct: 'Get the Manhwa18Dash app', cd: 'Add the site to your home screen and open it like an app. Fast and full screen.', cb: 'How to add' }
+    };
+    function refresh() {
+        var m = mode(), tx = m ? T[m] : null;
+        document.querySelectorAll('[data-m18i-row]').forEach(function (r) {
+            r.hidden = !m;
+            if (m) { r.querySelector('[data-m18i="t"]').textContent = tx.t; r.querySelector('[data-m18i="s"]').textContent = tx.s; }
+        });
+        var mm = document.getElementById('mMore'); if (mm) mm.classList.toggle('has-install', !!m);
+        document.querySelectorAll('[data-m18i-card]').forEach(function (c) {
+            c.hidden = !m;
+            if (m) { c.querySelector('[data-m18i="ct"]').textContent = tx.ct; c.querySelector('[data-m18i="cd"]').textContent = tx.cd; c.querySelector('[data-m18i="cb"]').textContent = tx.cb; }
+        });
+    }
+    function closeModal() { if (modal) modal.hidden = true; }
+    function openModal(html) {
+        if (!modal) {
+            modal = document.createElement('div'); modal.className = 'm18i-ov'; modal.hidden = true;
+            modal.innerHTML = '<div class="m18i-box"><button type="button" class="m18i-x" aria-label="Close">&times;</button><div data-m18i="body"></div></div>';
+            document.body.appendChild(modal);
+            modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.m18i-x')) closeModal(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+        }
+        modal.querySelector('[data-m18i="body"]').innerHTML = html; modal.hidden = false;
+        var alt = modal.querySelector('[data-m18i-alt]'); if (alt) alt.addEventListener('click', function () { closeModal(); runPrompt(); });
+    }
+    function runPrompt() {
+        if (!deferred) return;
+        var d = deferred; deferred = null;
+        try { d.prompt(); d.userChoice.then(function () { refresh(); }); } catch (e) {}
+    }
+    var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></svg>';
+    function onOpen() {
+        var m = mode(); if (!m) return;
+        if (m === 'pwa') { runPrompt(); return; }
+        if (m === 'ios') {
+            openModal('<h3>Add to Home Screen</h3><ol><li>Tap the <b>Share</b> button ' + SHARE + ' in your browser toolbar.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Manhwa18Dash now opens like an app.</li></ol><p class="m18i-note">On iPhone and iPad this works from Safari.</p><button type="button" class="m18i-go" data-m18i-close>Got it</button>');
+            var g = modal.querySelector('[data-m18i-close]'); if (g) g.addEventListener('click', closeModal);
+            return;
+        }
+        openModal('<h3>Get the Android app</h3><ol><li>Tap <b>Download</b> below.</li><li>Open the downloaded file.</li><li>If Android asks, allow your browser to install apps from this source, then tap <b>Install</b>.</li></ol>'
+            + '<p class="m18i-note">Your browser may warn that this type of file can be harmful. That is normal for apps installed outside the Play Store.</p>'
+            + '<a class="m18i-go" href="' + APK + '" download>Download app' + (APK_MB ? ' (' + APK_MB + ' MB)' : '') + '</a>'
+            + (deferred ? '<button type="button" class="m18i-alt" data-m18i-alt>Or add to home screen from your browser</button>' : ''));
+    }
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-m18i-row],[data-m18i-open]');
+        if (b) { e.preventDefault(); onOpen(); }
+    });
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; refresh(); });
+    window.addEventListener('appinstalled', function () { ls('m18_app_mode', '1'); deferred = null; refresh(); });
+    // Bazı sayfalarda manifest bağlantısı yok; tarayıcı "kurulabilir" diyebilsin diye ekle
+    if (!document.querySelector('link[rel="manifest"]')) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.json'; document.head.appendChild(l); }
+    if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh); else refresh();
+    window.addEventListener('pageshow', refresh);
+    setTimeout(refresh, 1500);
+})();
+</script>
+<script>
+(function () {
+    var dock = document.getElementById('mDock'); if (!dock) return;
+    var more = document.getElementById('mMore'), moreBtn = document.getElementById('mMoreBtn'), scrim = document.getElementById('mScrim');
+    var adminOnly = false;
+    var vipAdminOnly = false;
+    var cardsPublic = true;
+    var mq = window.matchMedia('(max-width:1024px)');
+    var isOpen = false;
+    function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function logged() { return ls('user_logged_in') === 'true'; }
+    function isAdmin() { return logged() && ls('user_role') === 'admin'; }
+    function enabled() { return mq.matches && (!adminOnly || isAdmin()); }
+    function show(key, v) { var e = dock.querySelector('[data-m="' + key + '"]'); if (e) e.hidden = !v; }
+    function setOpen(v) {
+        isOpen = !!v;
+        more.classList.toggle('open', isOpen);
+        scrim.classList.toggle('show', isOpen);
+        moreBtn.classList.toggle('on', isOpen);
+        moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.getElementById('mMoreLbl').textContent = isOpen ? 'Close' : 'More';
+        document.getElementById('mMoreLbl2').textContent = isOpen ? 'Close' : 'More';
+    }
+    function markActive() {
+        var p = location.pathname.replace(/\/+$/, '') || '/', cur = null;
+        if (p === '/') cur = 'home';
+        else if (p.indexOf('/manhwa') === 0 && p.indexOf('/manhwa18') !== 0) cur = 'list';
+        else if (p.indexOf('/vip') === 0) cur = 'vip';
+        else if (p.indexOf('/cards') === 0) cur = 'cards';
+        else if (p.indexOf('/leaderboard') === 0) cur = 'lead';
+        else if (p.indexOf('/gallery') === 0) cur = 'gal';
+        else if (p.indexOf('/profile') === 0) cur = (location.hash === '#library') ? 'lib' : 'prof';
+        dock.querySelectorAll('.m-item[data-m]').forEach(function (a) { a.classList.toggle('on', a.dataset.m === cur); });
+        var inMore = cur && more.querySelector('[data-m="' + cur + '"]');
+        moreBtn.classList.toggle('has-active', !!inMore);
+    }
+    function apply() {
+        var on = enabled();
+        dock.hidden = !on;
+        document.body.classList.toggle('m-nav-on', on);
+        if (!on) { setOpen(false); return; }
+        show('vip', !vipAdminOnly || isAdmin());
+        show('cards', cardsPublic || isAdmin());
+        show('lib', logged());
+        show('prof', logged());
+        var n = more.querySelectorAll('.m-item:not([hidden])').length;
+        more.style.setProperty('--n', String(Math.max(n, 1)));
+        moreBtn.hidden = n === 0;
+        markActive();
+    }
+    moreBtn.addEventListener('click', function () { setOpen(!isOpen); });
+    scrim.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) setOpen(false); });
+    dock.addEventListener('click', function (e) { if (e.target.closest('a.m-item')) setOpen(false); });
+    window.addEventListener('hashchange', markActive);
+    window.addEventListener('pageshow', apply);
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+    // Klavye açılınca (yazı yazarken) menü yukarı zıplamasın
+    document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('input,textarea,select')) dock.classList.add('m-kb'); });
+    document.addEventListener('focusout', function () { dock.classList.remove('m-kb'); });
+    // Kırmızı noktalar: sol menüdeki noktaların durumunu aynen yansıt
+    [['galNewDot', 'mGalDot'], ['cardsNewDot', 'mCardsDot']].forEach(function (p) {
+        var src = document.getElementById(p[0]), dst = document.getElementById(p[1]); if (!src || !dst) return;
+        var sync = function () { dst.hidden = (src.style.display === 'none' || src.style.display === ''); };
+        sync();
+        try { new MutationObserver(sync).observe(src, { attributes: true, attributeFilter: ['style'] }); } catch (e) {}
+    });
+    apply();
+    // Giriş/rol bilgisi sayfa açıldıktan biraz sonra oturabiliyor, tekrar kontrol et
+    setTimeout(apply, 1200); setTimeout(apply, 3500);
+})();
+</script>
+
+
+<header id="topHeader" class="top-header ">
+    
+    <div class="header-left">
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="15" y2="18"></line></svg>
+        </button>
+        
+        <a href="/" class="logo topbar-dynamic-logo">
+            <span class="logo-text-part">MANHWA<span style="color: #ffca28; font-size: 14px; transform: translateY(-6px); font-weight: 900;">18</span><span style="color: #ff3e3e; margin-left: 2px;">DASH</span></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff3e3e" stroke="#ff3e3e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px; transform: skewX(-15deg);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </a>
+    </div>
+
+    <div class="header-center desktop-only">
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="desktopSearchInput" placeholder="Search title or alternative names..." autocomplete="off">
+            <div class="live-search-dropdown" id="desktopSearchDropdown"></div>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <button class="action-circle-btn mobile-only" id="mobileSearchBtn" aria-label="Search" title="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+
+        <div id="guestAuthArea" class="guest-auth-area" style="display: none;">
+            <div class="desktop-auth desktop-only">
+                <a class="btn-login" id="loginBtnTrigger">Log In</a>
+                <button class="btn-signup" id="signupBtnTrigger">Sign Up</button>
+            </div>
+            <button class="action-circle-btn mobile-only" id="mobileAuthBtn" aria-label="Login or Sign Up" title="Login/Sign Up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+            </button>
+        </div>
+
+        <div class="notif-menu-container" id="notifMenuContainer" style="display:none; position:relative;">
+            <button class="action-circle-btn" id="notifBellBtn" aria-label="Notifications" title="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+            </button>
+            <div class="notif-panel" id="notifPanel">
+                <div class="notif-head"><h3>Notifications</h3><span class="notif-markall" id="notifMarkAll">Mark all as read</span></div>
+                <div class="notif-list" id="notifList"><p class="notif-empty">Loading...</p></div>
+            </div>
+        </div>
+
+        <div class="profile-menu-container" id="profileMenuContainer" style="display: none;">
+            <div class="nav-avatar" id="profileBtnTrigger"></div> 
+            
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="dropdown-banner-bg" id="dropdownBannerBg"></div>
+                <div class="dropdown-overlay"></div> 
+                
+                <div class="dropdown-content-wrapper">
+                    <div class="dropdown-header">
+                        <div class="dropdown-avatar" id="dropdownAvatarEl"></div>
+                        <div class="dropdown-user-info">
+                            <span class="dropdown-greeting" id="dropdownGreetingEl">Welcome Back</span>
+                            <span class="dropdown-email" id="dropdownEmailEl">User</span>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-body" id="dropdownBodyEl">
+                        <a href="/profile#library" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                            My Library
+                        </a>
+                        <a href="/profile#history" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="12 8 12 12 14 14"></polyline><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg>
+                            History
+                        </a>
+                        <a href="/profile#settings" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Settings
+                        </a>
+                        
+                        <a href="https://discord.gg/6gVSKkbfzR" target="_blank" class="dropdown-item" style="color: #5865F2;">
+                            <svg viewBox="0 0 24 24" fill="#5865F2" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.032.054a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                            Join our Discord
+                        </a>
+                        <a href="https://x.com/Manhwa18eng" target="_blank" class="dropdown-item" style="color: #fff;">
+                            <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            Follow on X
+                        </a>
+                        
+                        <a href="https://t.me/manhwa18dash" target="_blank" class="dropdown-item" style="color: #2AABEE;">
+                            <svg viewBox="0 0 24 24" fill="#2AABEE" xmlns="http://www.w3.org/2000/svg" stroke="none"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
+                            Join our Telegram
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-item" id="logoutBtnTrigger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- 🎃💕🎄 Mevsimlik header süsleri: hangi etkinlik açık olduğunu sunucudan (önbelleksiz) öğrenir; sadece etkinlik varken season_deco.js'i yükler. -->
+<script>
+(function () {
+    var V = '1791928964';
+    function go(e) {
+        if (!e) { if (window.m18SeasonOff) window.m18SeasonOff(); return; }
+        if (window.m18SeasonApply) { window.m18SeasonApply(e); return; }
+        var sc = document.createElement('script');
+        sc.src = '/season_deco.js?v=' + V;
+        sc.onload = function () { if (window.m18SeasonApply) window.m18SeasonApply(e); };
+        document.head.appendChild(sc);
+    }
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('m18_season') || 'null'); } catch (x) {}
+    if (cached && Date.now() - cached.t < 300000) { go(cached.e); return; }
+    fetch('/upload.php?fetch=season&v=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            var e = (d && d.event) || '';
+            try { sessionStorage.setItem('m18_season', JSON.stringify({ e: e, t: Date.now() })); } catch (x) {}
+            go(e);
+        }).catch(function () {});
+})();
+</script>
+
+<!-- ⬆️ YUKARI ÇIK: header.php'de olduğu için TÜM sayfalarda otomatik çalışır (ana sayfa, seri, galeri, liderlik, arama vs.) -->
+<!-- 🔒 Ortak HTML kaçış fonksiyonu: seri başlıkları dış sitelerden çekilen (güvenilmez) veri, innerHTML'e ham basılmasın. -->
+<script>window.m18EscHtml = window.m18EscHtml || function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };</script>
+<button id="backToTopBtn" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<div class="modal-overlay" id="authModal">
+    <div class="auth-modal">
+        <div class="close-modal" id="closeAuthBtn">&times;</div>
+        <div class="auth-header">
+            <div class="auth-icon" id="authIcon"></div>
+            <h2 class="auth-title" id="authTitle">Welcome Back</h2>
+            <p class="auth-subtitle" id="authSubtitle">Ready to dive into spicy manhwas?</p>
+        </div>
+        <div id="authAlert" class="auth-alert"></div>
+        <form id="authForm">
+            <div class="input-group" id="usernameGroup" style="display: none;">
+                <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+                <input type="text" id="usernameInput" placeholder="Username (Required)">
+            </div>
+            <div class="input-group">
+                <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                <input type="text" id="emailInput" placeholder="Username OR Email" required>
+            </div>
+            <div class="input-group">
+                <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+                <!-- FİX 3: Şifre İkonu HTML Yapısı -->
+                <input type="password" id="passwordInput" placeholder="Password" required>
+                <span class="password-toggle" id="togglePasswordBtn" title="Show/Hide Password">
+                    <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </span>
+            </div>
+            <button type="submit" class="auth-btn" id="authSubmitBtn">
+                <span id="btnText">Log In</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+        </form>
+        <!-- 🎮 DISCORD İLE GİRİŞ / KAYIT -->
+        <div id="dcWrap">
+        <div class="dc-or"><span>or</span></div>
+        <a href="/discord_login.php" class="dc-auth-btn" id="discordAuthBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            <span>Continue with Discord</span>
+        </a>
+        <p class="dc-note">Already a member? Log in above first, then connect Discord in Profile &rarr; Settings. New here? Discord can create your account in one click.</p>
+        </div>
+        <div class="toggle-auth" id="forgotPwWrap" style="margin-top:14px;">
+            <a href="#" id="forgotPwLink">Forgot password?</a>
+        </div>
+        <div class="toggle-auth" id="toggleAuthWrap">
+            <span id="toggleText">New here?</span> <a href="#" id="toggleLink">Sign Up</a>
+        </div>
+
+        <!-- 🔑 ŞİFREMİ UNUTTUM — 1. adım: kullanıcı adı + e-posta -->
+        <form id="recoverForm" style="display:none;">
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><input type="text" id="recUsername" placeholder="Username" autocomplete="username"></div>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span><input type="email" id="recEmail" placeholder="Email address on your account" autocomplete="email"></div>
+            <button type="submit" class="auth-btn" id="recSubmitBtn"><span>Continue</span></button>
+            <div class="toggle-auth" style="margin-top:18px;"><a href="#" id="recBackLink">← Back to login</a></div>
+            <p style="text-align:center; color:#777; font-size:12px; line-height:1.6; margin-top:14px;">
+                No email on your account? <a href="#" id="recUseCodeLink" style="color:#ff8e8e;">Use a recovery code</a> or message us on <a href="https://discord.gg/6gVSKkbfzR" target="_blank" style="color:#8b93ff;">Discord</a>.
+            </p>
+        </form>
+
+        <!-- 🔑 ŞİFREMİ UNUTTUM — 2. adım: yeni şifre -->
+        <form id="recoverPwForm" style="display:none;">
+            <p style="text-align:center; color:#39ff14; font-size:13px; font-weight:800; margin:0 0 18px;">✓ Account verified — choose a new password</p>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><input type="password" id="recNewPw" placeholder="New password" autocomplete="new-password"></div>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><input type="password" id="recNewPw2" placeholder="Confirm new password" autocomplete="new-password"></div>
+            <button type="submit" class="auth-btn" id="recPwSubmitBtn"><span>Save New Password</span></button>
+            <div class="toggle-auth" style="margin-top:18px;"><a href="#" id="recPwBackLink">← Back to login</a></div>
+        </form>
+
+        <!-- 🔑 YEDEK YOL: kurtarma kodu -->
+        <form id="recoverCodeForm" style="display:none;">
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><input type="text" id="recCodeUsername" placeholder="Username" autocomplete="username"></div>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg></span><input type="text" id="recCode" placeholder="Recovery code" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><input type="password" id="recCodeNewPw" placeholder="New password" autocomplete="new-password"></div>
+            <div class="input-group"><span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><input type="password" id="recCodeNewPw2" placeholder="Confirm new password" autocomplete="new-password"></div>
+            <button type="submit" class="auth-btn" id="recCodeSubmitBtn"><span>Reset Password</span></button>
+            <div class="toggle-auth" style="margin-top:18px;"><a href="#" id="recCodeBackLink">← Back</a></div>
+        </form>
+
+        <!-- 🔑 KURTARMA KODU GÖSTERİMİ (kayıt ve şifre sıfırlama sonrası) -->
+        <div id="recoveryCodeBox" style="display:none; text-align:center;">
+            <p style="color:#bbb; font-size:14px; line-height:1.6; margin:0 0 16px;">If you ever forget your password, this code lets you reset it. <b style="color:#fff;">Save it somewhere safe</b> — it will not be shown again.</p>
+            <div id="recoveryCodeText" style="font-family:ui-monospace,Menlo,Consolas,monospace; font-size:clamp(14px, 4.6vw, 19px); font-weight:800; letter-spacing:.5px; color:#ffca28; background:#0a0a0a; border:1px dashed #ffca28; border-radius:10px; padding:16px 8px; text-shadow:0 0 8px rgba(255,202,40,0.4); white-space:nowrap; overflow-x:auto;"></div>
+            <button type="button" id="recoveryCopyBtn" class="auth-btn" style="background:#222; box-shadow:none; margin-top:12px;">Copy code</button>
+            <label style="display:flex; align-items:center; justify-content:center; gap:8px; color:#aaa; font-size:13px; margin-top:16px; cursor:pointer;">
+                <input type="checkbox" id="recoverySavedCheck" style="width:18px; height:18px; accent-color:#ff3e3e;"> I have saved my recovery code
+            </label>
+            <button type="button" id="recoveryContinueBtn" class="auth-btn" disabled style="opacity:.5;">Continue</button>
+        </div>
+    </div>
+</div>
+
+<div class="mobile-search-overlay" id="mobileSearchOverlay">
+    <div class="search-card">
+        <div class="search-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <input type="text" placeholder="Search title or alternative names..." id="mobileSearchInput" autocomplete="off">
+        <button class="close-search-btn" id="closeSearchBtn" aria-label="Close search">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="live-search-dropdown" id="mobileSearchDropdown"></div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+        setTimeout(() => { document.body.classList.remove('preload'); }, 50);
+    });
+
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const randomCoversArray = ["https:\/\/cdn.manhwa18dash.com\/mangas\/big-shot\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/a-hard-scrub-until-you-quiver\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sticky-rangers\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mom-and-daughters-rural-return\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/operation-seduction\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/revenge-by-harem\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/not-his-anymore-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/hot-serve-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/she-knows-best\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/currently-filming\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/herosecretary\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/ill-plug-it-in\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-wicked-shaman\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/ahjummas-secret-employment\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/an-idol-managers-journal\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/prank-with-my-stepmom-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/daughter-or-mother-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-delinquent-girls-training-begins\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/happy-campus\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/succubus-system\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dance-departments-female-sunbaes\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-four-of-us-cant-live-together\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/where-is-my-hammer\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/chicken-club\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pay-with-sperm-pay\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/fucked-the-world-tree\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/living-with-two-busty-women\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/how-to-conquer-women-with-hypnosis\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/corruption-in-the-dungeon\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/your-girlfriend-was-amazing\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/benefactors-daughters\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sorcery-a-yokai-harem\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-student-council-presidents-hidden-task-is-the-sexual-development-of-female-students\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/for-sale-fallen-lady-never-used\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-servants-story\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-bosss-daughter\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/human-scum\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/living-with-two-households\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/moms-friends\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-body-got-switched\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-daughter\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/irl-pvp\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-picked-up-an-unstable-girl-from-the-junkyard\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pickup\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/confessional-sex\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/thanks-for-the-wonderful-stay-boss\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/firstclass-seat-to-the-abyss\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mothers-friends\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-breeding-game-has-become-reality\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/banging-my-friends-mom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/thrust-conquer\/cover.jpg","https:\/\/cdn.manhwa18dash.com\/mangas\/i-possessed-the-body-of-a-delinquent-girl\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/milf-hunting-in-another-world-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/a-magical-girl-never-loses\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/as-written-in-the-lewd-notebook\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/halfanimal-halfhuman-pets\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-love-you-very-much\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/succubus-48-positions\/cover.jpg","https:\/\/cdn.manhwa18dash.com\/mangas\/living-with-my-teacher\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/your-mom-is-the-best\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/love-and-risk\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/hyeonjungs-residence\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-ideal-type-is-my-friends-mom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/get-out\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/lewd-theater\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/capitalist-harem\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/outsider-the-invisible-man\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/flesh-and-money\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/single-daddy\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/motherson-island-survival\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/gear-thats-way-too-good\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/affair-agency\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-banged-all-my-classmates-after-graduation\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sexy-desserts\/cover.jpeg","https:\/\/cdn.manhwa18dash.com\/mangas\/banging-my-way-through-sexpedia\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sugar-daddy\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/heartpounding-smatching\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-meek-cat\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/new-town-massage\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/kinkfolderzip\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/taming-my-stepsister\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/magical-girl-wife\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/ogh-reboot\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/slave-code\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pure-perverted-love\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-sex-partners-were-actually-family\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/guaranteed-pass-grades-training-camp-\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/scumbag\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/money-games\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/im-the-only-guy-at-the-massage-shop\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/lady-snack-bar\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/love-cheer\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/love-quest\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/joystick-joyride\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/like-fine-wine\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/an-introduction-to-milfs\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/study-buddies\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-tremors\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/social-media-nsfw-account\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/royal-family\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/god-bless-you\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/yogurt-delivery-lady\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/brother-complex\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/what-a-hole-inspection-is-homework\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/xx-dungeon\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/beautiful-days\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-villages-special-rule\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/wireless-onahole\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/island-girls\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/magical-girl-service\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/teach-me-first\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/hole-2-my-goal-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/girls-im-not-gay-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/hole-2-my-goal\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/theory-of-innate-evil\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/teach-me-first-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/backseat-trip-with-my-stepmother\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/knot-my-secret-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/nagwon-villa\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/milf-hotel-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/naughty-girl\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/bride-lessons\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/huge-tennis-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/huge-tennis\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/soeun-for-all\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/taming-a-female-bully\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-divorced-my-wife\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dirty-talk\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/do-it-for-me\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/adulterous-boss\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/like-father-like-son\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/golf-course-gentlemens-shared-xx\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-saw-my-wifes-ntr-livestream\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sleeping-world\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/everyones-man-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mr-superconductor-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dont-tell-anyone-at-school\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/signed-sealed-mistaken-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/kangsae-the-strong-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/no-men-allowed\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-messiah-and-his-followers\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/yeonis-tavern\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/start-game\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/young-ladys-knight\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/signed-sealed-mistaken\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/master-of-the-spotlight\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pay-with-your-body\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-delinquent-girl\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/cctv\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/a-situation-full-of-erections\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/ground-and-pound\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/this-face-genius-is-good-at-soccer\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-public-servants-double-life\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/office-romance-registry\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/common-sense-manipulation-program\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pull-yourself-together-team-leader\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/secret-no-disclosure\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/womens-recruit-training-corps\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/asmodeck-a-game-of-desire\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/milk-my-strawberries\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/because-i-love-you-because-i-love-you-so-much\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/prison-revenge\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/moby-dick\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/turning-my-life-around-with-crypto\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-eyes-now-see-desire\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/stuck-living-with-my-inlaws\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/slaves-of-the-safe-zone\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-reincarnated-man\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/wait-this-is-actually-real\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dracoknight-commander-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/a-dangerous-deal-and-the-girl-next-door\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/snapping-into-love-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/troublesome-employee-warning-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dating-after-work-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/you-wont-break-me\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/not-interested\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/milf-hunter-in-another-world\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-girlfriend-was-already-fully-trained\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-professors-secret-account\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/small-beast\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-story-on-my-stepsisters-secret-account\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-cant-stand-it-sisterinlaw\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/fatherinlaw-fucks-everyone\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/ero-the-princess-submits\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dont-tell-anyone-at-school-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/switch-on-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/a-female-college-student-who-provides-services\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/getting-to-know-mila-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/one-more-chance\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/change-days\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/julie-at-the-prep-academy\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/every-building-has-a-gimmick\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/set-it\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/not-the-daughter-but-the-mother\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/cleaning-service\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/breaking-a-romantic-fantasy-villain\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-sisters-friends\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dracoknight-commander\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/making-it-in-a-comic-book-world\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/reversed-virtues\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/college-coeds\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/daily-pleasure-awakening\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mom-swap-pact\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/bullied-by-girls\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/living-in-america\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/im-a-vampire\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mind-control\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/mother-and-daughters-home\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-became-an-apartment-manager\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/pool-party\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-will-teach-you-self-defense\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/performance-sex-report\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/wild-moms\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-want-to-work-quietly\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/rooftop-sex-king\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-teachers-efforts\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/glorious-homecoming\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/brave-new-world\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/relationship-reversal\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/excuse-me-this-is-my-room\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/boarding-diary\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/kids-caf-moms\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/hole-journal-unlocked\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/friends-to-lovers-from-today\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-new-family-is-too-nice-to-me\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/city-milfs\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/girls-in-prison\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/engineering-beauties\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/snapping-into-love\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/i-am-the-villain\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/slave-hospital\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-kingdom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-cheat-batter-takes-all\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/his-addictive-touch\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/panty-note\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/eat-first-mom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/addicted-to-my-mom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/im-the-only-man-on-the-military-base\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/shattered-ties-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/returned-soldiers-female-conquest-diary\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/dont-tell-mom\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/drama-queens\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/close-as-neighbors-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/trapped-in-a-hentai-game-academy\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/under-one-roof\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/from-weakling-to-nemesis-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-carry\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sex-study-group\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/wreck-my-bias\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-skill-of-being-unseen\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/secret-class\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/the-hole-is-open\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/someone-stop-her-uncensored\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/someone-stop-her\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/queen-bee\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/sextopwatch\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/landlord-sisters\/cover.webp","https:\/\/cdn.manhwa18dash.com\/mangas\/my-stepmothers-friends\/cover.webp"];
+    const sidebarBgImage = document.getElementById('sidebarBgImage');
+    
+    function setRandomSidebarBackground() {
+        if (randomCoversArray && randomCoversArray.length > 0 && sidebarBgImage) {
+            const randomImg = randomCoversArray[Math.floor(Math.random() * randomCoversArray.length)];
+            sidebarBgImage.style.backgroundImage = `url('${randomImg}')`;
+        }
+    }
+
+    if (hamburgerBtn && sidebar) {
+        hamburgerBtn.onclick = () => {
+            if (window.innerWidth > 1024) {
+                document.body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('sidebar_collapsed', document.body.classList.contains('sidebar-collapsed'));
+                setRandomSidebarBackground();
+            } else {
+                sidebar.classList.add('mobile-open');
+                if(sidebarOverlay) sidebarOverlay.classList.add('active');
+                setRandomSidebarBackground();
+            }
+        };
+    }
+    
+    if (sidebarOverlay && sidebar) {
+        sidebarOverlay.onclick = () => {
+            sidebar.classList.remove('mobile-open');
+            sidebarOverlay.classList.remove('active');
+        };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        setRandomSidebarBackground();
+        
+        // FİX 4: Şifre Göster/Gizle Butonu JavaScript Mantığı
+        const togglePassBtn = document.getElementById('togglePasswordBtn');
+        const passInput = document.getElementById('passwordInput');
+        if(togglePassBtn && passInput) {
+            togglePassBtn.onclick = () => {
+                const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passInput.setAttribute('type', type);
+                togglePassBtn.querySelector('.eye-on').style.display = type === 'password' ? 'block' : 'none';
+                togglePassBtn.querySelector('.eye-off').style.display = type === 'password' ? 'none' : 'block';
+            };
+        }
+    });
+
+    async function goToRandomManga(e) {
+        e.preventDefault();
+        const btn = e.currentTarget;
+        const textSpan = btn.querySelector('.nav-text') || btn; 
+        const originalContent = textSpan.innerHTML;
+        textSpan.innerHTML = 'LOADING...';
+        btn.style.pointerEvents = 'none';
+
+        try {
+            const response = await fetch(`/data.json?v=${window.coreCacheVersion || Date.now()}`);
+            const data = await response.json();
+            if (data && data.series && data.series.length > 0) {
+                const randomIndex = Math.floor(Math.random() * data.series.length);
+                const randomManga = data.series[randomIndex];
+                window.location.href = `/manga/${randomManga.slug}`;
+            } else {
+                alert('Library is empty!');
+                textSpan.innerHTML = originalContent;
+                btn.style.pointerEvents = 'auto';
+            }
+        } catch (error) {
+            console.error("Random seri çekilirken hata:", error);
+            textSpan.innerHTML = originalContent;
+            btn.style.pointerEvents = 'auto';
+        }
+    }
+
+    // 🖼️ Avatar değişince sayfadaki TÜM avatarları anında güncelle
+    // (önceden üstteki profil simgesi ancak sayfa yenilenince değişiyordu)
+    window.applyAvatarEverywhere = function (url) {
+        const src = url || '/favicon.png';
+        try { localStorage.setItem('user_avatar_url', src); } catch (e) {}
+        const img = `<img src="${src}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        ['profileBtnTrigger', 'dropdownAvatarEl', 'profileAvatar', 'currentUserAvatar'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = img;
+        });
+        const prev = document.getElementById('currentAvatarPreview');
+        if (prev) prev.src = src;
+    };
+
+    // 🤝 ARKADAŞ DAVETİ: ?ref=KullaniciAdi ile gelindiyse, kayıt olana kadar
+    // hatırla (localStorage). Yeni bir davet linkiyle tekrar gelirse günceller.
+    (function () {
+        const ref = new URLSearchParams(location.search).get('ref');
+        if (ref) { try { localStorage.setItem('pending_ref', ref.trim()); } catch (e) {} }
+    })();
+
+    // 📣 SOSYAL ÖDÜL: sitedeki herhangi bir Discord / Telegram topluluk linkine
+    // tıklanınca ödül (Discord → Pulse, Telegram → Rainbow) otomatik açılır.
+    // Galerideki "Share on Telegram" (t.me/share) bilerek hariç tutuldu.
+    document.addEventListener('click', function (e) {
+        const a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.hasAttribute('data-no-claim')) return;
+        const href = a.getAttribute('href') || '';
+        const platform = /discord\.gg\/|discord\.com\/invite\//i.test(href) ? 'discord'
+                       : (/\/\/t\.me\/(?!share)/i.test(href) ? 'telegram' : null);
+        if (!platform) return;
+        const fd = new FormData();
+        fd.append('action', 'claim_social_reward');
+        fd.append('platform', platform);
+        if (navigator.sendBeacon) navigator.sendBeacon('/upload.php', fd);
+        else fetch('/upload.php', { method: 'POST', body: fd, credentials: 'include', keepalive: true }).catch(() => {});
+    }, true);
+
+    // 🔔 BİLDİRİM ZİLİ: bildirimleri çeker, açılır listeyi doldurur, zile
+    // basınca hepsini okundu işaretler (Discord/Instagram tarzı), 60 saniyede
+    // bir sessizce yeni bildirim var mı kontrol eder.
+    window.initNotifications = (function () {
+        let initialized = false;
+        let pollTimer = null;
+
+        const ICONS = {
+            reply: '',
+            new_chapter: '<svg viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+            new_series: '<svg viewBox="0 0 24 24" fill="none" stroke="#5b9dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 8v6M9 11h6"/></svg>',
+            gift: '<svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+            champion: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg>',
+        };
+
+        function timeAgo(dateStr) {
+            // Sunucu "Y-m-d H:i:s" (UTC-benzeri, sunucu saati) döndürüyor.
+            const past = new Date(String(dateStr).replace(' ', 'T'));
+            if (isNaN(past)) return '';
+            const diffMin = Math.max(0, (Date.now() - past.getTime()) / 60000);
+            if (diffMin < 1) return 'Just now';
+            if (diffMin < 60) return Math.floor(diffMin) + ' minutes ago';
+            const diffH = diffMin / 60;
+            if (diffH < 24) return Math.floor(diffH) + (Math.floor(diffH) === 1 ? ' hour ago' : ' hours ago');
+            const diffD = diffH / 24;
+            if (diffD < 2) return 'Yesterday';
+            if (diffD < 30) return Math.floor(diffD) + ' days ago';
+            return past.toLocaleDateString();
+        }
+
+        function renderList(notifications) {
+            const list = document.getElementById('notifList');
+            if (!list) return;
+            if (!notifications || notifications.length === 0) {
+                list.innerHTML = '<p class="notif-empty">No notifications yet.<br>Read chapters, reply to comments, and climb the leaderboard!</p>';
+                return;
+            }
+            list.innerHTML = notifications.map(n => {
+                // 📖 Yeni seri/bölüm bildirimlerinde de (yorum yanıtındaki gibi) gerçek
+                // görsel var artık — ama o zaman avatar değil, seri KAPAĞI, o yüzden
+                // ayrı bir sınıf (notif-cover) ile daire yerine hafif köşeli gösteriliyor.
+                const media = n.image_url
+                    ? `<img class="notif-avatar${n.type !== 'reply' ? ' notif-cover' : ''}" src="${n.image_url}" alt="">`
+                    : `<div class="notif-icon">${ICONS[n.type] || ''}</div>`;
+                return `<a class="notif-item${n.is_read == 0 ? ' unread' : ''}" href="${n.link}" data-id="${n.id}">
+                    ${media}
+                    <div class="notif-body"><div class="notif-text">${n.text}</div><div class="notif-time">${timeAgo(n.created_at)}</div></div>
+                </a>`;
+            }).join('');
+        }
+
+        function updateBadge(count) {
+            const badge = document.getElementById('notifBadge');
+            if (!badge) return;
+            if (count > 0) { badge.textContent = count > 99 ? '99+' : count; badge.style.display = 'flex'; }
+            else { badge.style.display = 'none'; }
+        }
+
+        async function fetchNotifications() {
+            try {
+                const res = await fetch(`/upload.php?fetch=notifications&v=${Date.now()}`, { credentials: 'include', cache: 'no-store' });
+                const data = await res.json();
+                renderList(data.notifications);
+                updateBadge(data.unread_count || 0);
+            } catch (e) {}
+        }
+
+        function markAllRead() {
+            updateBadge(0);
+            document.querySelectorAll('#notifList .notif-item.unread').forEach(el => el.classList.remove('unread'));
+            const fd = new FormData();
+            fd.append('action', 'mark_notifications_read');
+            fetch('/upload.php', { method: 'POST', body: fd, credentials: 'include' }).catch(() => {});
+        }
+
+        return function init() {
+            if (initialized) return;
+            initialized = true;
+
+            fetchNotifications();
+            pollTimer = setInterval(fetchNotifications, 60000);
+
+            const bell = document.getElementById('notifBellBtn');
+            const panel = document.getElementById('notifPanel');
+            if (bell && panel) {
+                bell.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const opening = !panel.classList.contains('active');
+                    panel.classList.toggle('active');
+                    if (opening) markAllRead();
+                });
+                document.addEventListener('click', (e) => {
+                    if (panel.classList.contains('active') && !panel.contains(e.target) && !bell.contains(e.target)) {
+                        panel.classList.remove('active');
+                    }
+                });
+            }
+            const markAllBtn = document.getElementById('notifMarkAll');
+            if (markAllBtn) markAllBtn.addEventListener('click', (e) => { e.stopPropagation(); markAllRead(); });
+        };
+    })();
+
+    // 🔦 Bildirimden #comment-123 ile gelindiyse: yorumu bulup kaydır + parlat.
+    // Yanıtlar (replies) varsayılan olarak "display:none" ile katlanmış duruyor —
+    // hedef bir yanıtsa, üstündeki katlı kutuları önce açığa çıkarıyoruz,
+    // yoksa DOM'da var ama görünmez olduğu için kaydırma işe yaramaz.
+    (function () {
+        const m = location.hash.match(/^#comment-([\w.-]+)$/);
+        if (!m) return;
+        const targetId = 'comment-' + m[1];
+        let tries = 0;
+        const iv = setInterval(() => {
+            const el = document.getElementById(targetId);
+            tries++;
+            if (el) {
+                clearInterval(iv);
+                // Katlı (display:none) üst kapsayıcıları aç
+                let node = el.parentElement;
+                while (node) {
+                    if (node.style && node.style.display === 'none') node.style.display = 'block';
+                    node = node.parentElement;
+                }
+                setTimeout(() => {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.classList.add('comment-highlight-flash');
+                    setTimeout(() => el.classList.remove('comment-highlight-flash'), 2600);
+                }, 50); // katlı kutu açıldıktan sonra düzen otursun diye kısa bir bekleme
+            } else if (tries > 25) {
+                clearInterval(iv); // ~7.5 saniye denedi, muhtemelen yorum silinmiş — sessizce vazgeç
+            }
+        }, 300);
+    })();
+
+    // DashCards: ödül alınmamışsa menüde kırmızı nokta (en fazla 10 dakikada bir sorar)
+    (function() {
+        const dot = document.getElementById('cardsNewDot');
+        const link = document.getElementById('cardsNavLink');
+        if (!dot || !link) return;
+        let logged = false, role = 'user';
+        try { logged = localStorage.getItem('user_logged_in') === 'true'; role = localStorage.getItem('user_role') || 'user'; } catch (e) {}
+        const cardsPublic = true;
+        if (!(cardsPublic || (logged && role === 'admin'))) return;
+        link.style.display = '';   // Cards herkese açık: misafirler de menüde görür (önizleme modu)
+        if (!logged) return;       // kırmızı nokta sadece üyeler için
+        const show = (v) => { dot.style.display = (v && location.pathname.indexOf('/cards') !== 0) ? 'block' : 'none'; };
+        let c = null;
+        try { c = JSON.parse(localStorage.getItem('cards_dot') || 'null'); } catch (e) {}
+        if (c && Date.now() - c.t < 10 * 60 * 1000) { show(c.v); return; }
+        fetch('/cards_api.php?fetch=dot&v=' + Date.now(), { credentials: 'include' })
+            .then(r => r.json())
+            .then(d => {
+                if (d && d.status === 'success') {
+                    try { localStorage.setItem('cards_dot', JSON.stringify({ t: Date.now(), v: d.dot ? 1 : 0 })); } catch (e) {}
+                    show(d.dot);
+                }
+            })
+            .catch(() => {});
+    })();
+
+    // 🔥 GALERİ V2: yeni paylaşım varsa menüde kırmızı nokta.
+    // Sunucuya en fazla 10 dakikada bir soruyor, arada önbellekten gösteriyor.
+    (function() {
+        const dot = document.getElementById('galNewDot');
+        if (!dot || location.pathname.indexOf('/gallery') === 0) return;
+        const showIfNew = (latest) => {
+            const seen = localStorage.getItem('gallery_seen_latest') || '';
+            dot.style.display = (latest && latest > seen) ? 'block' : 'none';
+        };
+        const lastCheck = parseInt(localStorage.getItem('gallery_latest_checked') || '0', 10);
+        const cached = localStorage.getItem('gallery_latest_cache');
+        if (Date.now() - lastCheck < 10 * 60 * 1000 && cached !== null) { showIfNew(cached); return; }
+        fetch('/upload.php?fetch=gallery_latest&v=' + Date.now())
+            .then(r => r.json())
+            .then(data => {
+                localStorage.setItem('gallery_latest_checked', String(Date.now()));
+                localStorage.setItem('gallery_latest_cache', data.latest || '');
+                showIfNew(data.latest);
+            })
+            .catch(() => {});
+    })();
+
+    (function() {
+
+        // 🕒 Sunucunun GERÇEK oturum durumu (PHP tarafında, 30 gün hareketsizlik
+        // kontrolünden geçmiş). NOT: sadece bilgi amaçlı — localStorage'ı BURADA
+        // silmiyoruz (bir önceki sürüm bunu yapıyordu ve bazı durumlarda yeni
+        // girişi anında geçersiz kılıyordu). Asıl zaman aşımı zorlaması sunucu
+        // tarafında (üstteki last_seen kontrolünde) zaten oluyor.
+        const serverSessionValid = false;
+        const isLoggedCache = localStorage.getItem('user_logged_in') === 'true';
+        const cachedInitial = localStorage.getItem('user_initial') || ''; 
+        const cachedName = localStorage.getItem('user_name') || ''; 
+        const cachedRole = localStorage.getItem('user_role') || 'user'; 
+        
+        if (isLoggedCache) {
+            document.getElementById('profileMenuContainer').style.display = 'block';
+            document.getElementById('guestAuthArea').style.display = 'none';
+
+            // 🔒 GERÇEK oturum kontrolü: localStorage "giriş yapılmışsın" diyor
+            // ama tarayıcı kapatılıp açılınca gerçek çerez farklı olabilir.
+            // Bu her zaman taze, önbelleğe alınmayan bir kontrol — bulursa
+            // arayüzü hemen düzeltip misafir haline döndürür.
+            fetch(`/upload.php?fetch=check_session&v=${Date.now()}`, { credentials: 'include', cache: 'no-store' })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data.logged_in) {
+                        ['user_logged_in','user_initial','user_name','user_role','myLibrary','notif_enabled','user_avatar_url','user_avatar_checked','user_frame_color','user_frame_style','my_bookmarks'].forEach(k => localStorage.removeItem(k));
+                        document.getElementById('profileMenuContainer').style.display = 'none';
+                        document.getElementById('guestAuthArea').style.display = 'flex';
+                    }
+                })
+                .catch(() => {}); // ağ hatasında dokunma, yanlışlıkla kimseyi atmayalım
+            
+            // 🔥 PROFİL FOTOĞRAFI: önce önbellekteki (varsa) görseli anında göster,
+            // sonra arka planda taze veriyi çekip güncelle
+            const cachedAvatar = localStorage.getItem('user_avatar_url') || '/favicon.png';
+            if(document.getElementById('profileBtnTrigger')) document.getElementById('profileBtnTrigger').innerHTML = `<img src="${cachedAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+            document.getElementById('dropdownAvatarEl').innerHTML = `<img src="${cachedAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+            document.getElementById('dropdownEmailEl').innerText = cachedName;
+
+            // 🎃 Mevsimlik avatar çerçevesi (etkinlik stilini seçmişse): önce önbellekten anında,
+            // sonra aşağıdaki taze kontrolle güncellenir. Aynı mantık badges.js'te de var — bu
+            // sayfa badges.js yüklemediği için (site geneli) burada küçük bir kopyası var.
+            // Hiçbir çizgisel ikon YOK, sadece renkli ışık parçacığı (küçük boyutta ikon "emoji" gibi okunuyordu).
+            function hdrFrameExtra(style) {
+                if (style === 'halloween') return `<div class="m18fx-orbit"><div class="m18fx-p m18fx-ember i0"></div><div class="m18fx-p m18fx-ember i1"></div><div class="m18fx-p m18fx-ember i2"></div></div>`;
+                if (style === 'valentine') return `<div class="m18fx-orbit"><div class="m18fx-p m18fx-love i0"></div><div class="m18fx-p m18fx-love i1"></div><div class="m18fx-p m18fx-love i2"></div></div>`;
+                if (style === 'newyear') return `<div class="m18fx-orbit"><div class="m18fx-p m18fx-frost i0"></div><div class="m18fx-p m18fx-frost i1"></div><div class="m18fx-p m18fx-frost i2"></div></div><div class="m18fx-top-snow"></div>`;
+                return '';
+            }
+            function applyHeaderFrame(color, style) {
+                const t = document.getElementById('profileBtnTrigger');
+                if (!t) return;
+                t.querySelectorAll(':scope > .m18fx-orbit, :scope > .m18fx-top-snow').forEach(n => n.remove());
+                if (color && /^#[0-9a-fA-F]{3,8}$/.test(color)) {
+                    t.classList.add('m18-framed');
+                    t.style.setProperty('--fc', color);
+                    t.insertAdjacentHTML('beforeend', hdrFrameExtra(style));
+                } else { t.classList.remove('m18-framed'); t.style.removeProperty('--fc'); }
+            }
+            window.applyHeaderFrame = applyHeaderFrame;
+            applyHeaderFrame(localStorage.getItem('user_frame_color'), localStorage.getItem('user_frame_style'));
+
+            // ⚡ Avatarı en fazla 10 dakikada bir sunucudan kontrol et (her sayfada değil)
+            const avatarChecked = parseInt(localStorage.getItem('user_avatar_checked') || '0', 10);
+            if (cachedName && Date.now() - avatarChecked > 10 * 60 * 1000) {
+                fetch(`/upload.php?fetch=my_avatar&v=${Date.now()}`, { credentials: 'include' })
+                    .then(r => r.json())
+                    .then(data => {
+                        localStorage.setItem('user_avatar_checked', String(Date.now()));
+                        const freshAvatar = data.avatar_url || '/favicon.png';
+                        localStorage.setItem('user_avatar_url', freshAvatar);
+                        localStorage.setItem('user_frame_color', data.frame_color || '');
+                        localStorage.setItem('user_frame_style', data.frame_color ? (data.name_style || '') : '');
+                        applyHeaderFrame(data.frame_color || '', data.name_style || '');
+                        if(document.getElementById('profileBtnTrigger')) document.getElementById('profileBtnTrigger').innerHTML = `<img src="${freshAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+                        document.getElementById('dropdownAvatarEl').innerHTML = `<img src="${freshAvatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+                    })
+                    .catch(() => {});
+            }
+
+            if (cachedRole === 'admin') {
+                const adminBtnHtml = `<a href="/admin.php" class="dropdown-item" style="color: #ffca28;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>Admin Dashboard</a><div class="dropdown-divider"></div>`;
+                const logoutBtn = document.getElementById('logoutBtnTrigger');
+                if(logoutBtn) logoutBtn.insertAdjacentHTML('beforebegin', adminBtnHtml);
+            }
+            
+            const sidebarLibBtn = document.getElementById('sidebarLibraryBtn');
+            if (sidebarLibBtn) {
+                sidebarLibBtn.style.display = 'flex';
+            }
+
+            // 🔔 Bildirim zili: sadece giriş yapmış üyelere görünür
+            const notifMenu = document.getElementById('notifMenuContainer');
+            if (notifMenu) { notifMenu.style.display = 'flex'; if (window.initNotifications) initNotifications(); }
+        } else {
+            document.getElementById('profileMenuContainer').style.display = 'none';
+            document.getElementById('guestAuthArea').style.display = 'flex';
+        }
+
+        const profileBtnTrigger = document.getElementById('profileBtnTrigger');
+        const profileDropdown = document.getElementById('profileDropdown');
+        
+        if(profileBtnTrigger) {
+            profileBtnTrigger.onclick = (e) => {
+                e.stopPropagation(); 
+                
+                const hour = new Date().getHours();
+                let greeting = "Welcome Back";
+                if(hour >= 5 && hour < 12) greeting = "Good Morning";
+                else if(hour >= 12 && hour < 18) greeting = "Good Afternoon";
+                else if(hour >= 18 && hour < 22) greeting = "Good Evening";
+                else greeting = "Night Owl";
+                
+                const greetingEl = document.getElementById('dropdownGreetingEl');
+                if(greetingEl) greetingEl.innerText = greeting;
+
+                if (!profileDropdown.classList.contains('active')) {
+                    if (randomCoversArray && randomCoversArray.length > 0) {
+                        const randomImg = randomCoversArray[Math.floor(Math.random() * randomCoversArray.length)];
+                        const bannerBg = document.getElementById('dropdownBannerBg');
+                        if(bannerBg) bannerBg.style.backgroundImage = `url('${randomImg}')`;
+                    }
+                }
+                
+                profileDropdown.classList.toggle('active');
+            };
+        }
+        
+        document.addEventListener('click', (e) => {
+            if (profileDropdown && profileDropdown.classList.contains('active') && !profileDropdown.contains(e.target) && !profileBtnTrigger.contains(e.target)) {
+                profileDropdown.classList.remove('active');
+            }
+        });
+
+        const logoutBtn = document.getElementById('logoutBtnTrigger');
+        if(logoutBtn) {
+            logoutBtn.onclick = () => {
+                if(typeof window.globalLogout === 'function') {
+                    window.globalLogout();
+                } else {
+                    localStorage.setItem('user_logged_in', 'false');
+                    const fdLo = new FormData(); fdLo.append('action', 'logout');
+                    const goHome = () => { window.location.href = '/'; };
+                    fetch('/upload.php', { method: 'POST', body: fdLo, credentials: 'include', keepalive: true }).then(goHome, goHome);
+                    setTimeout(goHome, 1200);
+                }
+            };
+        }
+
+        const authModal = document.getElementById('authModal');
+        const svgLogin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 48px; height: 48px;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>`;
+        const svgSignup = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 48px; height: 48px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>`;
+
+        // 🔑 Giriş penceresindeki paneller: normal / şifremi unuttum / kod gösterimi
+        function setAuthPanel(panel) {
+            document.getElementById('authForm').style.display = panel === 'auth' ? 'block' : 'none';
+            document.getElementById('toggleAuthWrap').style.display = panel === 'auth' ? 'block' : 'none';
+            document.getElementById('forgotPwWrap').style.display = panel === 'auth' ? 'block' : 'none';
+            { const dcw = document.getElementById('dcWrap'); if (dcw) dcw.style.display = panel === 'auth' ? 'block' : 'none'; }
+            document.getElementById('recoverForm').style.display = panel === 'recover' ? 'block' : 'none';
+            document.getElementById('recoverPwForm').style.display = panel === 'recoverPw' ? 'block' : 'none';
+            document.getElementById('recoverCodeForm').style.display = panel === 'recoverCode' ? 'block' : 'none';
+            document.getElementById('recoveryCodeBox').style.display = panel === 'code' ? 'block' : 'none';
+            document.getElementById('authAlert').style.display = 'none';
+        }
+
+        window.showRecoveryCode = function(code, onContinue) {
+            if (!authModal) return;
+            authModal.classList.add('active');
+            setAuthPanel('code');
+            document.getElementById('authTitle').innerText = 'Your Recovery Code';
+            document.getElementById('authSubtitle').innerText = 'One more step to protect your account';
+            document.getElementById('authIcon').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>`;
+            document.getElementById('recoveryCodeText').textContent = code;
+            const chk = document.getElementById('recoverySavedCheck');
+            const cont = document.getElementById('recoveryContinueBtn');
+            const copy = document.getElementById('recoveryCopyBtn');
+            chk.checked = false; cont.disabled = true; cont.style.opacity = '.5';
+            chk.onchange = () => { cont.disabled = !chk.checked; cont.style.opacity = chk.checked ? '1' : '.5'; };
+            copy.textContent = 'Copy code';
+            copy.onclick = async () => {
+                try { await navigator.clipboard.writeText(code); copy.textContent = 'Copied ✓'; }
+                catch (e) { prompt('Copy your recovery code:', code); }
+            };
+            cont.onclick = () => { if (!cont.disabled) { authModal.classList.remove('active'); onContinue && onContinue(); } };
+        };
+
+        window.openRecoverPassword = function() {
+            if (!authModal) return;
+            authModal.classList.add('active');
+            setAuthPanel('recover');
+            document.getElementById('authTitle').innerText = 'Reset Password';
+            document.getElementById('authSubtitle').innerText = 'Confirm your username and email';
+            document.getElementById('authIcon').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>`;
+            document.getElementById('recoverForm').reset();
+        };
+
+        window.openAuthModal = function(mode) {
+            if(!authModal) return;
+            authModal.classList.add('active');
+            setAuthPanel('auth');
+            document.getElementById('authSubtitle').innerText = 'Ready to dive into spicy manhwas?';
+            document.getElementById('forgotPwWrap').style.display = mode === 'signup' ? 'none' : 'block';
+            const isSignup = (mode === 'signup');
+            
+            document.getElementById('usernameGroup').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('authTitle').innerText = isSignup ? "Create Account" : "Welcome Back";
+            document.getElementById('btnText').innerText = isSignup ? "Sign Up" : "Log In";
+            document.getElementById('authIcon').innerHTML = isSignup ? svgSignup : svgLogin;
+            document.getElementById('toggleText').innerText = isSignup ? "Have an account?" : "New here?";
+            
+            const tLink = document.getElementById('toggleLink');
+            tLink.innerText = isSignup ? "Log In" : "Sign Up";
+            tLink.onclick = (e) => { e.preventDefault(); openAuthModal(isSignup ? 'login' : 'signup'); };
+
+            const uInput = document.getElementById('usernameInput');
+            const eInput = document.getElementById('emailInput');
+            
+            if(isSignup) {
+                uInput.setAttribute('required', 'true');
+                eInput.placeholder = "Email Address (Optional)";
+                eInput.removeAttribute('required');
+            } else {
+                uInput.removeAttribute('required');
+                eInput.placeholder = "Username OR Email";
+                eInput.setAttribute('required', 'true');
+            }
+            
+            // FİX 5: Pencere açıldığında şifre alanını güvenlik için temizle ve göz ikonunu resetle
+            const pInput = document.getElementById('passwordInput');
+            const pToggle = document.getElementById('togglePasswordBtn');
+            if (pInput) {
+                pInput.value = '';
+                pInput.setAttribute('type', 'password');
+            }
+            if (pToggle) {
+                pToggle.querySelector('.eye-on').style.display = 'block';
+                pToggle.querySelector('.eye-off').style.display = 'none';
+            }
+
+            document.getElementById('authAlert').style.display = 'none';
+        };
+
+        const lBtn = document.getElementById('loginBtnTrigger');
+        const sBtn = document.getElementById('signupBtnTrigger');
+        const mAuthBtn = document.getElementById('mobileAuthBtn'); 
+        const cBtn = document.getElementById('closeAuthBtn');
+        
+        if(lBtn) lBtn.onclick = (e) => { e.preventDefault(); openAuthModal('login'); };
+        if(sBtn) sBtn.onclick = (e) => { e.preventDefault(); openAuthModal('signup'); };
+        if(mAuthBtn) mAuthBtn.onclick = (e) => { e.preventDefault(); openAuthModal('login'); }; 
+        // 🎴 Cards misafir önizlemesinden gelenler (/?auth=login|signup&next=cards): giriş penceresi kendiliğinden açılır, giriş sonrası /cards'a dönülür
+        window.cardsAfterAuth = () => { let back = false; try { back = sessionStorage.getItem('cards_return') === '1'; sessionStorage.removeItem('cards_return'); } catch (e) {} if (back) window.location.href = '/cards'; else window.location.reload(); };
+        (function () {
+            const q = new URLSearchParams(location.search), a = q.get('auth');
+            if (a === 'login' || a === 'signup') { if (q.get('next') === 'cards') { try { sessionStorage.setItem('cards_return', '1'); } catch (e) {} } setTimeout(() => openAuthModal(a), 150); }   // ?auth=login: giriş penceresi kendiliğinden açılır (Discord ekranından da gelinir)
+        })();
+        
+        if(cBtn) cBtn.onclick = () => { if(authModal) authModal.classList.remove('active'); };
+
+        // 🔑 Şifremi unuttum akışı (kullanıcı adı + e-posta → yeni şifre)
+        const fpLink = document.getElementById('forgotPwLink');
+        if (fpLink) fpLink.onclick = (e) => { e.preventDefault(); openRecoverPassword(); };
+        ['recBackLink', 'recPwBackLink', 'recCodeBackLink'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.onclick = (e) => { e.preventDefault(); openAuthModal('login'); };
+        });
+        const useCode = document.getElementById('recUseCodeLink');
+        if (useCode) useCode.onclick = (e) => {
+            e.preventDefault();
+            setAuthPanel('recoverCode');
+            document.getElementById('authTitle').innerText = 'Recovery Code';
+            document.getElementById('authSubtitle').innerText = 'Use the code you saved earlier';
+            document.getElementById('recoverCodeForm').reset();
+        };
+
+        // 1. adım: doğrula
+        const recForm = document.getElementById('recoverForm');
+        if (recForm) recForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('recUsername').value.trim();
+            const mail = document.getElementById('recEmail').value.trim();
+            if (!u || !mail) { showAuthMessage('Please fill in both fields.', 'error'); return; }
+            const btn = document.getElementById('recSubmitBtn');
+            btn.disabled = true;
+            try {
+                const fd = new FormData();
+                fd.append('action', 'recover_verify');
+                fd.append('username', u);
+                fd.append('email', mail);
+                const res = await fetch('/upload.php', { method: 'POST', body: fd, credentials: 'include' });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    setAuthPanel('recoverPw');
+                    document.getElementById('authTitle').innerText = 'New Password';
+                    document.getElementById('authSubtitle').innerText = 'Almost done';
+                    document.getElementById('recoverPwForm').reset();
+                } else {
+                    showAuthMessage(data.message || 'Something went wrong.', 'error');
+                    if (data.no_email) setTimeout(() => useCode && useCode.click(), 2500);
+                }
+            } catch (err) { showAuthMessage('Connection error, please try again.', 'error'); }
+            finally { btn.disabled = false; }
+        };
+
+        // 2. adım: yeni şifre
+        const recPwForm = document.getElementById('recoverPwForm');
+        if (recPwForm) recPwForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const p1 = document.getElementById('recNewPw').value;
+            const p2 = document.getElementById('recNewPw2').value;
+            if (p1.length < 6) { showAuthMessage('New password must be at least 6 characters.', 'error'); return; }
+            if (p1 !== p2) { showAuthMessage('New passwords do not match.', 'error'); return; }
+            const btn = document.getElementById('recPwSubmitBtn');
+            btn.disabled = true;
+            try {
+                const fd = new FormData();
+                fd.append('action', 'recover_set_password');
+                fd.append('new_password', p1);
+                const res = await fetch('/upload.php', { method: 'POST', body: fd, credentials: 'include' });
+                const data = await res.json();
+                if (data.status === 'success') { openAuthModal('login'); showAuthMessage(data.message, 'success'); }
+                else { showAuthMessage(data.message || 'Something went wrong.', 'error'); if (data.expired) setTimeout(() => openRecoverPassword(), 2000); }
+            } catch (err) { showAuthMessage('Connection error, please try again.', 'error'); }
+            finally { btn.disabled = false; }
+        };
+
+        // Yedek yol: kurtarma kodu
+        const recCodeForm = document.getElementById('recoverCodeForm');
+        if (recCodeForm) recCodeForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('recCodeUsername').value.trim();
+            const code = document.getElementById('recCode').value.trim();
+            const p1 = document.getElementById('recCodeNewPw').value;
+            const p2 = document.getElementById('recCodeNewPw2').value;
+            if (!u || !code || !p1) { showAuthMessage('Please fill in all fields.', 'error'); return; }
+            if (p1.length < 6) { showAuthMessage('New password must be at least 6 characters.', 'error'); return; }
+            if (p1 !== p2) { showAuthMessage('New passwords do not match.', 'error'); return; }
+            const btn = document.getElementById('recCodeSubmitBtn');
+            btn.disabled = true;
+            try {
+                const fd = new FormData();
+                fd.append('action', 'recover_password');
+                fd.append('username', u);
+                fd.append('recovery_code', code);
+                fd.append('new_password', p1);
+                const res = await fetch('/upload.php', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    if (data.recovery_code) showRecoveryCode(data.recovery_code, () => { openAuthModal('login'); showAuthMessage('Password reset! Log in with your new password.', 'success'); });
+                    else { openAuthModal('login'); showAuthMessage(data.message, 'success'); }
+                } else { showAuthMessage(data.message || 'Something went wrong.', 'error'); }
+            } catch (err) { showAuthMessage('Connection error, please try again.', 'error'); }
+            finally { btn.disabled = false; }
+        };
+
+        function showAuthMessage(msg, type) {
+            const alertBox = document.getElementById('authAlert');
+            if(!alertBox) return;
+            alertBox.style.display = 'flex';
+            alertBox.className = 'auth-alert ' + type;
+            
+            const errSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+            const succSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+            
+            alertBox.innerHTML = (type === 'error' ? errSvg : succSvg) + ' <span>' + msg + '</span>';
+        }
+
+        const dcBtn = document.getElementById('discordAuthBtn');
+        if (dcBtn) dcBtn.addEventListener('click', function() {
+            const q = [];
+            try {
+                const r = localStorage.getItem('pending_ref'); if (r) q.push('ref=' + encodeURIComponent(r));   // 🤝 davet kodu
+                if (sessionStorage.getItem('cards_return') === '1') { sessionStorage.removeItem('cards_return'); q.push('next=' + encodeURIComponent('/cards')); }
+                else q.push('next=' + encodeURIComponent(location.pathname + location.search));
+            } catch (e) {}
+            this.href = '/discord_login.php' + (q.length ? '?' + q.join('&') : '');
+        });
+
+        const authForm = document.getElementById('authForm');
+        if(authForm) {
+            authForm.onsubmit = async function(e) {
+                e.preventDefault(); 
+                const passInput = document.getElementById('passwordInput').value;
+                const isSignup = document.getElementById('usernameGroup').style.display === 'block';
+                const submitBtn = document.getElementById('authSubmitBtn');
+                const btnText = document.getElementById('btnText');
+                const originalText = btnText.innerText;
+
+                btnText.innerText = "Processing..."; 
+                submitBtn.disabled = true;
+                document.getElementById('authAlert').style.display = 'none'; 
+
+                const fd = new FormData();
+                if (isSignup) {
+                    fd.append('action', 'register');
+                    fd.append('username', document.getElementById('usernameInput').value.trim());
+                    fd.append('email', document.getElementById('emailInput').value.trim());
+                    fd.append('password', passInput);
+                    fd.append('ref', localStorage.getItem('pending_ref') || ''); // 🤝 arkadaş davet kodu
+                } else {
+                    fd.append('action', 'login');
+                    fd.append('identifier', document.getElementById('emailInput').value.trim()); 
+                    fd.append('password', passInput);
+                }
+
+                try {
+                    const res = await fetch(`/upload.php?v=${window.coreCacheVersion || Date.now()}`, { method: 'POST', body: fd });
+                    const rawText = await res.text(); 
+                    let data;
+                    try { data = JSON.parse(rawText); } 
+                    catch (err) { showAuthMessage("Server Error. Check console.", "error"); return; }
+
+                    if(data.status === 'success') {
+                        showAuthMessage(data.message, "success");
+                        const displayUser = isSignup ? document.getElementById('usernameInput').value.trim() : data.username;
+                        localStorage.setItem('user_logged_in', 'true');
+                        localStorage.setItem('user_initial', displayUser.charAt(0).toUpperCase());
+                        localStorage.setItem('user_name', displayUser);
+                        localStorage.removeItem('user_frame_color'); localStorage.removeItem('user_frame_style'); localStorage.removeItem('user_avatar_checked'); // yeni kullanıcı: taze kontrol
+                        
+                        if(data.role) {
+                            localStorage.setItem('user_role', data.role);
+                        } else {
+                            localStorage.setItem('user_role', 'user');
+                        }
+                        
+                        if (!isSignup) {
+                            if (data.library) {
+                                localStorage.setItem('my_bookmarks', typeof data.library === 'string' ? data.library : JSON.stringify(data.library));
+                            }
+                            if (data.history) {
+                                try {
+                                    let hData = typeof data.history === 'string' ? JSON.parse(data.history) : data.history;
+                                    if (hData && typeof hData === 'object' && !Array.isArray(hData)) {
+                                        Object.keys(hData).forEach(hKey => {
+                                            localStorage.setItem(hKey, typeof hData[hKey] === 'object' ? JSON.stringify(hData[hKey]) : hData[hKey]);
+                                        });
+                                    }
+                                } catch(e) {}
+                            }
+                        }
+                        if (isSignup && data.recovery_code && window.showRecoveryCode) {
+                            setTimeout(() => window.showRecoveryCode(data.recovery_code, () => window.cardsAfterAuth()), 700);
+                        } else {
+                            setTimeout(() => { window.cardsAfterAuth(); }, 1000);
+                        }
+                    } else { showAuthMessage(data.message, "error"); }
+                } catch (err) { showAuthMessage("Network error. Cannot connect.", "error");
+                } finally { btnText.innerText = originalText; submitBtn.disabled = false; }
+            };
+        }
+
+        let mangaDataForSearch = [];
+        const desktopSearch = document.getElementById('desktopSearchInput');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        const desktopDropdown = document.getElementById('desktopSearchDropdown');
+        const mobileDropdown = document.getElementById('mobileSearchDropdown');
+
+        async function fetchSearchData() {
+            if (mangaDataForSearch.length === 0) {
+                try {
+                    const res = await fetch(`/data.json?v=${window.coreCacheVersion || Date.now()}`);
+                    const data = await res.json();
+                    mangaDataForSearch = data.series || [];
+                } catch(e) {}
+            }
+        }
+
+        function renderLiveSearch(query, dropdownEl) {
+            query = query.toLowerCase().trim();
+            dropdownEl.innerHTML = '';
+            let results = [];
+            let isPopular = false;
+
+            if (query === '') { results = mangaDataForSearch.slice(0, 3); isPopular = true; } 
+            else {
+                results = mangaDataForSearch.filter(m => {
+                    const tMatch = m.title && m.title.toLowerCase().includes(query);
+                    const aMatch = m.author && m.author.toLowerCase().includes(query);
+                    const altMatch = m.alt_titles && m.alt_titles.toLowerCase().includes(query);
+                    return tMatch || aMatch || altMatch;
+                }).slice(0, 5); 
+            }
+
+            if (results.length === 0) {
+                dropdownEl.innerHTML = `<div class="search-dropdown-title" style="text-align:center; padding:20px; border:none; color:#888;">No series found</div>`;
+            } else {
+                const titleHtml = isPopular ? `<div class="search-dropdown-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ff3e3e" style="vertical-align:-2px; margin-right:5px; filter:drop-shadow(0 0 3px #ff3e3e);"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>POPULAR SERIES</div>` : `<div class="search-dropdown-title">RESULTS</div>`;
+                dropdownEl.insertAdjacentHTML('beforeend', titleHtml);
+                results.forEach(manga => {
+                    
+                    // 🔥 GÖRSEL YOLU (KLASÖR) DÜZELTMESİ BURADA 🔥
+                    let safeCover = window.mediaUrl(manga.cover || manga.cover_image || '');
+                    
+                    dropdownEl.innerHTML += `
+                        <a href="/manga/${m18EscHtml(manga.slug)}" class="search-result-item">
+                            <img src="${m18EscHtml(safeCover)}" class="search-result-img" alt="${m18EscHtml(manga.title)}">
+                            <div class="search-result-info">
+                                <div class="search-result-name">${m18EscHtml(manga.title)}</div>
+                                <div class="search-result-meta">${m18EscHtml(manga.status)} • ${m18EscHtml(manga.releaseYear || '')}</div>
+                            </div>
+                        </a>`;
+                });
+            }
+            dropdownEl.classList.add('active');
+        }
+
+        if (desktopSearch && desktopDropdown) {
+            desktopSearch.addEventListener('focus', async () => { await fetchSearchData(); renderLiveSearch(desktopSearch.value, desktopDropdown); });
+            desktopSearch.addEventListener('input', (e) => { renderLiveSearch(e.target.value, desktopDropdown); });
+            desktopSearch.addEventListener('keyup', (e) => {
+                if(e.key === 'Enter' && e.target.value.trim() !== '') window.location.href = `/manhwa?q=${encodeURIComponent(e.target.value.trim())}`;
+            });
+        }
+
+        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+        const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
+        const closeSearchBtn = document.getElementById('closeSearchBtn');
+
+        if(mobileSearchBtn) {
+            mobileSearchBtn.onclick = () => {
+                if(mobileSearchOverlay) mobileSearchOverlay.classList.add('active');
+                setTimeout(() => { if(mobileSearchInput) mobileSearchInput.focus(); }, 100);
+            };
+        }
+        if(closeSearchBtn) {
+            closeSearchBtn.onclick = () => {
+                if(mobileSearchOverlay) mobileSearchOverlay.classList.remove('active');
+                if(mobileDropdown) mobileDropdown.classList.remove('active');
+            };
+        }
+        if (mobileSearchInput && mobileDropdown) {
+            mobileSearchInput.addEventListener('focus', async () => { await fetchSearchData(); renderLiveSearch(mobileSearchInput.value, mobileDropdown); });
+            mobileSearchInput.addEventListener('input', (e) => { renderLiveSearch(e.target.value, mobileDropdown); });
+            mobileSearchInput.addEventListener('keyup', (e) => { 
+                if(e.key === 'Enter' && e.target.value.trim() !== '') window.location.href = `/manhwa?q=${encodeURIComponent(e.target.value.trim())}`; 
+            });
+        }
+        document.addEventListener('click', (e) => { if (desktopDropdown && !e.target.closest('.search-box')) desktopDropdown.classList.remove('active'); });
+    })();
+
+    // ⬆️ YUKARI ÇIK — belli bir mesafe (600px) kaydırılınca beliriyor
+    (function () {
+        const btn = document.getElementById('backToTopBtn');
+        if (!btn) return;
+        window.addEventListener('scroll', () => { btn.classList.toggle('visible', window.scrollY > 600); }, { passive: true });
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+</script>
+
+
+
+    <script type="application/javascript">
+    (function() {
+        function randStr(e,t){for(var n="",r=t||"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",o=0;o<e;o++)n+=r.charAt(Math.floor(Math.random()*r.length));return n}function generateContent(){return void 0===generateContent.val&&(generateContent.val="document.dispatchEvent("+randStr(4*Math.random()+3)+");"),generateContent.val}try{Object.defineProperty(document.currentScript,"innerHTML",{get:generateContent}),Object.defineProperty(document.currentScript,"textContent",{get:generateContent})}catch(e){};
+
+        //version 9.0.0
+
+        var adConfig = {
+        "ads_host": "a.pemsrv.com",
+        "syndication_host": "s.pemsrv.com",
+        "idzone": 5965540,
+        "popup_fallback": false,
+        "popup_force": false,
+        "chrome_enabled": true,
+        "new_tab": true,
+        "frequency_period": 15,
+        "frequency_count": 1,
+        "trigger_method": 3,
+        "trigger_class": "",
+        "trigger_delay": 0,
+        "capping_enabled": true,
+        "tcf_enabled": true,
+        "only_inline": false
+    };
+
+    window.document.querySelectorAll||(document.querySelectorAll=document.body.querySelectorAll=Object.querySelectorAll=function(e,o,t,i,n){var r=document,a=r.createStyleSheet();for(n=r.all,o=[],t=(e=e.replace(/\[for\b/gi,"[htmlFor").split(",")).length;t--;){for(a.addRule(e[t],"k:v"),i=n.length;i--;)n[i].currentStyle.k&&o.push(n[i]);a.removeRule(0)}return o});var popMagic={version:9,cookie_name:"",url:"",config:{},open_count:0,top:null,browser:null,venor_loaded:!1,venor:!1,tcfData:null,remoteLicensedDomains:["exdynsrv.com","exosrv.com","exoclick.com","opoxv.com","exacdn.com","pemsrv.com"],configTpl:{ads_host:"",syndication_host:"",idzone:"",frequency_period:720,frequency_count:1,trigger_method:1,trigger_class:"",popup_force:!1,popup_fallback:!1,chrome_enabled:!0,new_tab:!1,cat:"",tags:"",el:"",sub:"",sub2:"",sub3:"",block_ad_types:"",only_inline:!1,trigger_delay:0,capping_enabled:!0,tcf_enabled:!1,cookieconsent:!0,should_fire:function(){return!0},on_redirect:null},isAdsDomainLicensed:function(){for(var e=this.config.ads_host,o=this.remoteLicensedDomains.concat([".local","localhost","127.0.0.1"]),t=0;t<o.length;t++){var i=o[t];if("string"==typeof i)if("."===i.charAt(0)){var n=i,r=i.substring(1);if(e.slice(-n.length)===n||e===r)return!0}else{var a=e===i,c="."+i,p=e.slice(-c.length)===c;if(a||p)return!0}}return!1},init:function(e){if(void 0!==e.idzone&&e.idzone){void 0===e.customTargeting&&(e.customTargeting=[]),window.customTargeting=e.customTargeting||null;var o=Object.keys(e.customTargeting).filter(function(e){return e.search("ex_")>=0});for(var t in o.length&&o.forEach(function(e){return this.configTpl[e]=null}.bind(this)),this.configTpl)Object.prototype.hasOwnProperty.call(this.configTpl,t)&&(void 0!==e[t]?this.config[t]=e[t]:this.config[t]=this.configTpl[t]);if(void 0!==this.config.idzone&&""!==this.config.idzone){!0!==this.config.only_inline&&this.isAdsDomainLicensed()&&this.loadHosted();var i=this;this.checkTCFConsent(function(){"complete"===document.readyState?i.preparePopWait():i.addEventToElement(window,"load",i.preparePop)})}}},getCountFromCookie:function(){if(!this.config.cookieconsent)return 0;var e=popMagic.getCookie(popMagic.cookie_name),o=void 0===e?0:parseInt(e);return isNaN(o)&&(o=0),o},getLastOpenedTimeFromCookie:function(){var e=popMagic.getCookie(popMagic.cookie_name),o=null;if(e){var t=parseInt(e.split(";")[1]);o=t>0?t:0}return isNaN(o)&&(o=null),o},shouldShow:function(e){if(e=e||!1,!popMagic.config.capping_enabled){var o=!0,t=popMagic.config.should_fire;try{e||"function"!=typeof t||(o=Boolean(t()))}catch(e){console.error("Error executing should fire callback function:",e)}return o&&0===popMagic.open_count}if(popMagic.open_count>=popMagic.config.frequency_count)return!1;var i=popMagic.getCountFromCookie(),n=popMagic.getLastOpenedTimeFromCookie(),r=Math.floor(Date.now()/1e3),a=n+popMagic.config.trigger_delay;return!(n&&a>r)&&(popMagic.open_count=i,!(i>=popMagic.config.frequency_count))},venorShouldShow:function(){return popMagic.venor_loaded&&"0"===popMagic.venor},setAsOpened:function(e){var o=e?e.target||e.srcElement:null,t={id:"",tagName:"",classes:"",text:"",href:"",elm:""};void 0!==o&&null!=o&&(t={id:void 0!==o.id&&null!=o.id?o.id:"",tagName:void 0!==o.tagName&&null!=o.tagName?o.tagName:"",classes:void 0!==o.classList&&null!=o.classList?o.classList:"",text:void 0!==o.outerText&&null!=o.outerText?o.outerText:"",href:void 0!==o.href&&null!=o.href?o.href:"",elm:o});var i=new CustomEvent("creativeDisplayed-"+popMagic.config.idzone,{detail:t});if(document.dispatchEvent(i),popMagic.config.capping_enabled){var n=1;n=0!==popMagic.open_count?popMagic.open_count+1:popMagic.getCountFromCookie()+1;var r=Math.floor(Date.now()/1e3);popMagic.config.cookieconsent&&popMagic.setCookie(popMagic.cookie_name,n+";"+r,popMagic.config.frequency_period)}else++popMagic.open_count},loadHosted:function(){var e=document.createElement("script");for(var o in e.type="application/javascript",e.async=!0,e.src="//"+this.config.ads_host+"/popunder1000.js",e.id="popmagicldr",this.config)Object.prototype.hasOwnProperty.call(this.config,o)&&"ads_host"!==o&&"syndication_host"!==o&&e.setAttribute("data-exo-"+o,this.config[o]);var t=document.getElementsByTagName("body").item(0);t.firstChild?t.insertBefore(e,t.firstChild):t.appendChild(e)},preparePopWait:function(){setTimeout(popMagic.preparePop,400)},preparePop:function(){if("object"!=typeof exoJsPop101||!Object.prototype.hasOwnProperty.call(exoJsPop101,"add")){if(popMagic.top=self,popMagic.top!==self)try{top.document.location.toString()&&(popMagic.top=top)}catch(e){}if(popMagic.cookie_name="zone-cap-"+popMagic.config.idzone,popMagic.config.capping_enabled||(document.cookie=popMagic.cookie_name+"=;expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/"),popMagic.shouldShow(!0)){var e=new XMLHttpRequest;e.onreadystatechange=function(){e.readyState==XMLHttpRequest.DONE&&(popMagic.venor_loaded=!0,200==e.status?popMagic.venor=e.responseText:popMagic.venor="0")};var o="https:"!==document.location.protocol&&"http:"!==document.location.protocol?"https:":document.location.protocol;e.open("GET",o+"//"+popMagic.config.syndication_host+"/venor.php",!0);try{e.send()}catch(e){popMagic.venor_loaded=!0}}if(popMagic.buildUrl(),popMagic.browser=popMagic.browserDetector.getBrowserInfo(),popMagic.config.chrome_enabled||!popMagic.browser.isChrome){var t=popMagic.getPopMethod(popMagic.browser);popMagic.addEvent("click",t)}}},getPopMethod:function(e){return popMagic.config.popup_force||popMagic.config.popup_fallback&&e.isChrome&&e.version>=68&&!e.isMobile?popMagic.methods.popup:e.isMobile?popMagic.methods.default:e.isChrome?popMagic.methods.chromeTab:popMagic.methods.default},checkTCFConsent:function(e){if(this.config.tcf_enabled&&"function"==typeof window.__tcfapi){var o=this;window.__tcfapi("addEventListener",2,function(t,i){i&&(o.tcfData=t,"tcloaded"!==t.eventStatus&&"useractioncomplete"!==t.eventStatus||(window.__tcfapi("removeEventListener",2,function(){},t.listenerId),e()))})}else e()},buildUrl:function(){var e,o="https:"!==document.location.protocol&&"http:"!==document.location.protocol?"https:":document.location.protocol,t=top===self?document.URL:document.referrer,i={type:"inline",name:"popMagic",ver:this.version},n="";customTargeting&&Object.keys(customTargeting).length&&("object"==typeof customTargeting?Object.keys(customTargeting):customTargeting).forEach(function(o){"object"==typeof customTargeting?e=customTargeting[o]:Array.isArray(customTargeting)&&(e=scriptEl.getAttribute(o));var t=o.replace("data-exo-","");n+="&"+t+"="+e});var r=this.tcfData&&this.tcfData.gdprApplies&&!0===this.tcfData.gdprApplies?1:0;this.url=o+"//"+this.config.syndication_host+"/v1/link.php?cat="+this.config.cat+"&idzone="+this.config.idzone+"&type=8&p="+encodeURIComponent(t)+"&sub="+this.config.sub+(""!==this.config.sub2?"&sub2="+this.config.sub2:"")+(""!==this.config.sub3?"&sub3="+this.config.sub3:"")+"&block=1&el="+this.config.el+"&tags="+this.config.tags+(""!==this.config.block_ad_types?"&block_ad_types="+this.config.block_ad_types:"")+"&scr_info="+function(e){var o=e.type+"|"+e.name+"|"+e.ver;return encodeURIComponent(btoa(o))}(i)+n+"&gdpr="+r+"&cb="+Math.floor(1e9*Math.random()),this.tcfData&&this.tcfData.tcString?this.url+="&gdpr_consent="+encodeURIComponent(this.tcfData.tcString):this.url+="&cookieconsent="+this.config.cookieconsent},addSuvtValueToUrl:function(e){var o=popMagic.getCookie("__suvt");if(o){var t=-1!==e.indexOf("?")?"&":"?";return e+t+"suvt="+o}return e},isAgegoAvailable:function(){return"undefined"!=typeof Promise&&void 0!==window.AGEGO},addAgeGoToken:function(e){return popMagic.isAgegoAvailable()?Promise.race([window.AGEGO("getVerificationToken"),new Promise(function(e){o=setTimeout(function(){e(null)},500)})]).then(function(t){if(clearTimeout(o),t&&t.token){var i=-1===e.indexOf("?")?"?":"&";return e+i+"ag_token="+encodeURIComponent(t.token)}return e}).catch(function(){return clearTimeout(o),e}):Promise.resolve(e);var o},addEventToElement:function(e,o,t){e.addEventListener?e.addEventListener(o,t,!1):e.attachEvent?(e["e"+o+t]=t,e[o+t]=function(){e["e"+o+t](window.event)},e.attachEvent("on"+o,e[o+t])):e["on"+o]=e["e"+o+t]},getTriggerClasses:function(){var e,o=[];-1===popMagic.config.trigger_class.indexOf(",")?e=popMagic.config.trigger_class.split(" "):e=popMagic.config.trigger_class.replace(/\s/g,"").split(",");for(var t=0;t<e.length;t++)""!==e[t]&&o.push("."+e[t]);return o},addEvent:function(e,o){var t;if("3"!=popMagic.config.trigger_method)if("2"!=popMagic.config.trigger_method||""==popMagic.config.trigger_class)if("4"!=popMagic.config.trigger_method||""==popMagic.config.trigger_class)if("5"!=popMagic.config.trigger_method||""==popMagic.config.trigger_class)popMagic.addEventToElement(document,e,o);else{var i="a"+popMagic.getTriggerClasses().map(function(e){return":not("+e+")"}).join("");t=document.querySelectorAll(i);for(var n=0;n<t.length;n++)popMagic.addEventToElement(t[n],e,o)}else{var r=popMagic.getTriggerClasses();popMagic.addEventToElement(document,e,function(e){r.some(function(o){return null!==e.target.closest(o)})||o.call(e.target,e)})}else{var a=popMagic.getTriggerClasses();for(t=document.querySelectorAll(a.join(", ")),n=0;n<t.length;n++)popMagic.addEventToElement(t[n],e,o)}else for(t=document.querySelectorAll("a"),n=0;n<t.length;n++)popMagic.addEventToElement(t[n],e,o)},setCookie:function(e,o,t){if(!this.config.cookieconsent)return!1;t=parseInt(t,10);var i=new Date;i.setMinutes(i.getMinutes()+parseInt(t));var n=encodeURIComponent(o)+"; expires="+i.toUTCString()+"; path=/";document.cookie=e+"="+n},getCookie:function(e){if(!this.config.cookieconsent)return!1;var o,t,i,n=document.cookie.split(";");for(o=0;o<n.length;o++)if(t=n[o].substr(0,n[o].indexOf("=")),i=n[o].substr(n[o].indexOf("=")+1),(t=t.replace(/^\s+|\s+$/g,""))===e)return decodeURIComponent(i)},randStr:function(e,o){for(var t="",i=o||"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",n=0;n<e;n++)t+=i.charAt(Math.floor(Math.random()*i.length));return t},isValidUserEvent:function(e){return!(!("isTrusted"in e)||!e.isTrusted||"ie"===popMagic.browser.name||"safari"===popMagic.browser.name)||0!=e.screenX&&0!=e.screenY},isValidHref:function(e){if(void 0===e||""==e)return!1;return!/\s?javascript\s?:/i.test(e)},findLinkToOpen:function(e){var o=e,t=!1;try{for(var i=0;i<20&&!o.getAttribute("href")&&o!==document&&"html"!==o.nodeName.toLowerCase();)o=o.parentNode,i++;var n=o.getAttribute("target");n&&-1!==n.indexOf("_blank")||(t=o.getAttribute("href"))}catch(e){}return popMagic.isValidHref(t)||(t=!1),t||window.location.href},getPuId:function(){return"ok_"+Math.floor(89999999*Math.random()+1e7)},executeOnRedirect:function(){try{popMagic.config.capping_enabled||"function"!=typeof popMagic.config.on_redirect||popMagic.config.on_redirect()}catch(e){console.error("Error executing on redirect callback:",e)}},browserDetector:{browserDefinitions:[["firefox",/Firefox\/([0-9.]+)(?:\s|$)/],["opera",/Opera\/([0-9.]+)(?:\s|$)/],["opera",/OPR\/([0-9.]+)(:?\s|$)$/],["edge",/Edg(?:e|)\/([0-9._]+)/],["ie",/Trident\/7\.0.*rv:([0-9.]+)\).*Gecko$/],["ie",/MSIE\s([0-9.]+);.*Trident\/[4-7].0/],["ie",/MSIE\s(7\.0)/],["safari",/Version\/([0-9._]+).*Safari/],["chrome",/(?!Chrom.*Edg(?:e|))Chrom(?:e|ium)\/([0-9.]+)(:?\s|$)/],["chrome",/(?!Chrom.*OPR)Chrom(?:e|ium)\/([0-9.]+)(:?\s|$)/],["bb10",/BB10;\sTouch.*Version\/([0-9.]+)/],["android",/Android\s([0-9.]+)/],["ios",/Version\/([0-9._]+).*Mobile.*Safari.*/],["yandexbrowser",/YaBrowser\/([0-9._]+)/],["crios",/CriOS\/([0-9.]+)(:?\s|$)/]],isChromeOrChromium:function(){var e=window.navigator,o=(e.userAgent||"").toLowerCase(),t=e.vendor||"";if(-1!==o.indexOf("crios"))return!0;if(e.userAgentData&&Array.isArray(e.userAgentData.brands)&&e.userAgentData.brands.length>0){var i=e.userAgentData.brands,n=i.some(function(e){return"Google Chrome"===e.brand}),r=i.some(function(e){return"Chromium"===e.brand})&&2===i.length;return n||r}var a=!!window.chrome,c=-1!==o.indexOf("edg"),p=!!window.opr||-1!==o.indexOf("opr"),s=!(!e.brave||!e.brave.isBrave),g=-1!==o.indexOf("vivaldi"),l=-1!==o.indexOf("yabrowser"),d=-1!==o.indexOf("samsungbrowser"),u=-1!==o.indexOf("ucbrowser");return a&&"Google Inc."===t&&!c&&!p&&!s&&!g&&!l&&!d&&!u},getBrowserInfo:function(){var e=window.navigator.userAgent,o={name:"other",version:"1.0",versionNumber:1,isChrome:this.isChromeOrChromium(),isMobile:!!e.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WebOS|Windows Phone/i)};for(var t in this.browserDefinitions){var i=this.browserDefinitions[t];if(i[1].test(e)){var n=i[1].exec(e),r=n&&n[1].split(/[._]/).slice(0,3),a=Array.prototype.slice.call(r,1).join("")||"0";r&&r.length<3&&Array.prototype.push.apply(r,1===r.length?[0,0]:[0]),o.name=i[0],o.version=r.join("."),o.versionNumber=parseFloat(r[0]+"."+a);break}}return o}},methods:{default:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e))return!0;var o=e.target||e.srcElement,t=popMagic.findLinkToOpen(o),i=popMagic.addSuvtValueToUrl(popMagic.url);return window.open(t,"_blank"),popMagic.setAsOpened(e),popMagic.executeOnRedirect(),popMagic.isAgegoAvailable()?popMagic.addAgeGoToken(i).then(function(e){popMagic.top.document.location=e}):popMagic.top.document.location=i,void 0!==e.preventDefault&&(e.preventDefault(),e.stopPropagation()),!0},chromeTab:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e))return!0;if(void 0===e.preventDefault)return!0;e.preventDefault(),e.stopPropagation();var o=popMagic.addSuvtValueToUrl(popMagic.url),t=top.window.document.createElement("a"),i=e.target||e.srcElement;t.href=popMagic.findLinkToOpen(i),document.getElementsByTagName("body")[0].appendChild(t);var n=new MouseEvent("click",{bubbles:!0,cancelable:!0,view:window,screenX:0,screenY:0,clientX:0,clientY:0,ctrlKey:!0,altKey:!1,shiftKey:!1,metaKey:!0,button:0});n.preventDefault=void 0,t.dispatchEvent(n),t.parentNode.removeChild(t),popMagic.executeOnRedirect(),popMagic.isAgegoAvailable()?popMagic.addAgeGoToken(o).then(function(e){window.open(e,"_self")}):window.open(o,"_self"),popMagic.setAsOpened(e)},popup:function(e){if(!popMagic.shouldShow()||!popMagic.venorShouldShow()||!popMagic.isValidUserEvent(e))return!0;var o="";if(popMagic.config.popup_fallback&&!popMagic.config.popup_force){var t=Math.max(Math.round(.8*window.innerHeight),300);o="menubar=1,resizable=1,width="+Math.max(Math.round(.7*window.innerWidth),300)+",height="+t+",top="+(window.screenY+100)+",left="+(window.screenX+100)}var i=document.location.href,n=window.open(i,popMagic.getPuId(),o);popMagic.setAsOpened(e),setTimeout(function(){popMagic.isAgegoAvailable()?popMagic.addAgeGoToken(popMagic.url).then(function(e){n.location.href=e,popMagic.executeOnRedirect()}):(n.location.href=popMagic.url,popMagic.executeOnRedirect())},200),void 0!==e.preventDefault&&(e.preventDefault(),e.stopPropagation())}}};    popMagic.init(adConfig);
+    })();
+    </script>
+
+    <div class="nf-wrap">
+        <h1 class="nf-code">404</h1>
+        <div class="nf-title">Oops, this page took a wrong turn</div>
+        <p class="nf-msg">The series you are looking for might have been deleted or the link is invalid.</p>
+        <a class="nf-home" href="/">Back to Homepage</a>
+
+                    <div class="nf-sub">Popular right now</div>
+            <div class="nf-grid">
+                                    <a class="nf-card" href="/manga/wireless-onahole">
+                        <img src="https://cdn.manhwa18dash.com/mangas/wireless-onahole/cover.webp" alt="Wireless Onahole" loading="lazy">
+                        <span>Wireless Onahole</span>
+                    </a>
+                                    <a class="nf-card" href="/manga/the-professors-secret-account">
+                        <img src="https://cdn.manhwa18dash.com/mangas/the-professors-secret-account/cover.webp" alt="The Professor&#039;s Secret Account" loading="lazy">
+                        <span>The Professor&#039;s Secret Account</span>
+                    </a>
+                                    <a class="nf-card" href="/manga/love-quest">
+                        <img src="https://cdn.manhwa18dash.com/mangas/love-quest/cover.webp" alt="Love Quest" loading="lazy">
+                        <span>Love Quest</span>
+                    </a>
+                                    <a class="nf-card" href="/manga/secret-class">
+                        <img src="https://cdn.manhwa18dash.com/mangas/secret-class/cover.webp" alt="Secret Class" loading="lazy">
+                        <span>Secret Class</span>
+                    </a>
+                                    <a class="nf-card" href="/manga/brave-new-world">
+                        <img src="https://cdn.manhwa18dash.com/mangas/brave-new-world/cover.webp" alt="A Wonderful New World" loading="lazy">
+                        <span>A Wonderful New World</span>
+                    </a>
+                                    <a class="nf-card" href="/manga/sticky-rangers">
+                        <img src="https://cdn.manhwa18dash.com/mangas/sticky-rangers/cover.webp" alt="Sticky Rangers" loading="lazy">
+                        <span>Sticky Rangers</span>
+                    </a>
+                            </div>
+            </div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d916146619141c88fec70f6d51ccf27","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a65d0ab5892740e6',t:'MTc5NjU3ODQ3MQ==',u:'01a24c6bef4471ca93cdc75bcdd3b548',ut:'ChFgUou-2p2x-T25LoWZiqixt3ytftKjqt_vkPYqyQ-aSinD46S7jvXed2YRYq2If11Ft6U8lX7Qz3r_7jNjZEk3tNpUGKdKfSK7ZerHtO4YbffcYHxAUBHA3Tb2KuSozUyq8V14GbEnqXN3X-dD1qKtjSn26BfTHYPO_LVnXqmEiUB4QNNX3R8WEUnmWyS3-g',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a65d0ab5892740e6',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

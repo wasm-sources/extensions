@@ -1,0 +1,38 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.inkapk",
+    "name": "Inkapk",
+    "lang": "pt",
+    "versionCode": 65,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 8541224312340631016,
+      "name": "Inkapk",
+      "lang": "pt-BR",
+      "baseUrl": "https://inkapk.net",
+      "chapterMode": "mangaAjax",
+      "mangaDetailsSelectorTitle": ".ink-det-title",
+      "mangaDetailsSelectorAuthor": ".lbl:contains(Autor) + span",
+      "mangaDetailsSelectorArtist": ".lbl:contains(Arte) + span",
+      "mangaDetailsSelectorStatus": ".lbl:contains(Status) + span",
+      "mangaDetailsSelectorDescription": ".ink-det-desc",
+      "mangaDetailsSelectorThumbnail": ".ink-det-cover img",
+      "mangaDetailsSelectorGenre": ".ink-det-genres .ink-genre-pill",
+      "filterGenresSelector": ".ink-genre-bar",
+      "mangaSubString": "obras",
+      "genreDirectory": "obras-genre",
+      "chapterDateFormat": "MMMM d, yyyy",
+      "chapterDateLocale": "pt-BR",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "all"
+      },
+      "quirks": [
+        "rateLimited"
+      ]
+    }
+  ]
+}

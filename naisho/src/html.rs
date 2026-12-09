@@ -1,0 +1,76 @@
+use ext_common::api::SourceError;
+use scraper::{ElementRef, Html, Node, Selector};
+use url::Url;
+
+pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+    Selector::parse(css)
+        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
+}
+
+pub fn jsoup_text(el: ElementRef<'_>) -> String {
+    let raw: String = el.text().collect();
+    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+pub fn own_text(el: ElementRef<'_>) -> String {
+    let raw: String = el
+        .children()
+        .filter_map(|child| match child.value() {
+            Node::Text(text) => Some(text.text.as_ref()),
+            Node::Element(element) if element.name() == "br" => Some(" "),
+            _ => None,
+        })
+        .collect();
+    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+    let parsed = Url::parse(response_url)
+        .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
+    if let Ok(selector) = Selector::parse("base[href]")
+        && let Some(base) = doc.select(&selector).next()
+        && let Some(href) = base.attr("href").map(str::trim)
+        && !href.is_empty()
+        && let Ok(joined) = parsed.join(href)
+    {
+        return Ok(joined);
+    }
+    Ok(parsed)
+}
+
+pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+    match el.attr(attr).map(str::trim) {
+        Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
+        _ => String::new(),
+    }
+}
+
+pub fn strip_domain(raw_url: &str) -> String {
+    Url::parse(raw_url).map_or_else(
+        |_| raw_url.to_owned(),
+        |parsed| {
+            let mut out = parsed.path().to_owned();
+            if let Some(query) = parsed.query() {
+                out.push('?');
+                out.push_str(query);
+            }
+            out
+        },
+    )
+}
+
+pub fn first_with<'a, F>(doc: &'a Html, mut predicate: F) -> Option<ElementRef<'a>>
+where
+    F: FnMut(ElementRef<'a>) -> bool,
+{
+    let selector = Selector::parse("*").ok()?;
+    doc.select(&selector).find(|element| predicate(*element))
+}
+
+pub fn first_named<'a>(doc: &'a Html, name: &str) -> Option<ElementRef<'a>> {
+    first_with(doc, |element| element.attr("wire:name") == Some(name))
+}
+
+pub fn is_tag(el: ElementRef<'_>, tag: &str) -> bool {
+    el.value().name() == tag
+}

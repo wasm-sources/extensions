@@ -1,0 +1,33 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.tr.sacguzellik",
+    "name": "Saç Güzellik",
+    "lang": "tr",
+    "versionCode": 62,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 4941374504327278648,
+      "name": "Saç Güzellik",
+      "lang": "tr",
+      "baseUrl": "https://www.sacguzellik.com",
+      "mangaSubString": "seri-oku",
+      "genreDirectory": "seri-turleri",
+      "filterGenresSelector": ".mgcr-modern-archive__genre-cloud",
+      "mangaDetailsSelectorTitle": "#mgcr-series-title",
+      "mangaDetailsSelectorThumbnail": ".mgcr-modern-card__cover img",
+      "mangaDetailsSelectorStatus": ".mgcr-modern-card__fact:has(span:containsOwn(Durum)) strong",
+      "mangaDetailsSelectorGenre": ".mgcr-modern-card__genres a",
+      "seriesTypeSelector": ".mgcr-modern-card__fact:has(span:containsOwn(Tür)) strong",
+      "chapterUrlSelector": "a:not(:has(img))",
+      "chapterDateFormat": "dd/MM/yyyy",
+      "quirks": [
+        "originalThumbnails",
+        "noticeForLoginRequired",
+        "ratingBeforeSynopsis"
+      ],
+      "altNameSelector": ".mgcr-modern-manga__alternative"
+    }
+  ]
+}

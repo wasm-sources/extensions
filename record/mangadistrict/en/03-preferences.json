@@ -1,0 +1,62 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 2964723819258267786
+ },
+ "result": [
+  {
+   "type": "CheckBoxPreference",
+   "key": "REMOVE_TITLE_VERSION",
+   "title": "Remove version information from entry titles",
+   "summary": "This removes version tags like “(Official)” or “(Doujinshi)” from entry titles and helps identify duplicate entries in your library. To update existing entries, remove them from your library (unfavorite) and refresh manually. You might also want to clear the database in advanced settings.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "REMOVE_TITLE_CUSTOM_en",
+   "title": "Custom regex to be removed from title",
+   "summary": "",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "CheckBoxPreference",
+   "key": "NO_REMOVE_TITLE_BROWSING",
+   "title": "Don't apply title cleaning in browsing/search results",
+   "summary": "Don't apply the 2 options above when browsing or searching for manga, but still apply them in manga details.",
+   "visible": false,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "IMG_RES",
+   "title": "Image quality",
+   "summary": "%s\nRefresh entry to update the chapter list.",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "all",
+   "default": "all",
+   "entries": [
+    "All",
+    "High quality",
+    "Full quality"
+   ],
+   "entryValues": [
+    "all",
+    "high",
+    "full"
+   ]
+  }
+ ],
+ "recordedAt": 1796498997032
+}

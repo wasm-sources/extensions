@@ -1,0 +1,323 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 6484561431658238800
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Name",
+   "default": ""
+  },
+  {
+   "type": "Select",
+   "name": "Type",
+   "values": [
+    "Any",
+    "Japanese Manga",
+    "Korean Manhwa",
+    "Chinese Manhua",
+    "European Manga",
+    "American Manga",
+    "HongKong Manga",
+    "Other Manga"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Completed Series",
+   "values": [
+    "Either",
+    "Yes",
+    "No"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Author",
+   "filters": [
+    {
+     "type": "Select",
+     "name": "Method",
+     "values": [
+      "contain",
+      "begin",
+      "end"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Text",
+     "name": "Author",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Artist",
+   "filters": [
+    {
+     "type": "Select",
+     "name": "Method",
+     "values": [
+      "contain",
+      "begin",
+      "end"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Text",
+     "name": "Artist",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Rating",
+   "filters": [
+    {
+     "type": "Select",
+     "name": "Method",
+     "values": [
+      "is",
+      "less than",
+      "more than"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Select",
+     "name": "Rating",
+     "values": [
+      "any star",
+      "no star",
+      "1 star",
+      "2 stars",
+      "3 stars",
+      "4 stars",
+      "5 stars"
+     ],
+     "default": 0
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Release year",
+   "filters": [
+    {
+     "type": "Select",
+     "name": "Method",
+     "values": [
+      "on",
+      "before",
+      "after"
+     ],
+     "default": 0
+    },
+    {
+     "type": "Text",
+     "name": "Release year",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Genre",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Action",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Adventure",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Comedy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Drama",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Fantasy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Martial Arts",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shounen",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Horror",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Supernatural",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Harem",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Psychological",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Romance",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "School Life",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shoujo",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mystery",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sci-fi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Seinen",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Tragedy",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ecchi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sports",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Slice of Life",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mature",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shoujo Ai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Webtoons",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Doujinshi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "One Shot",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Smut",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Yaoi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Josei",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Historical",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shounen Ai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Gender Bender",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Adult",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Yuri",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Mecha",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Lolicon",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shotacon",
+     "default": "IGNORE"
+    }
+   ]
+  }
+ ],
+ "recordedAt": 1796584958468
+}

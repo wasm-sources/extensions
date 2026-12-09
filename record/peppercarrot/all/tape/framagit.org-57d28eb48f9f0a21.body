@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html class="gl-system ui-indigo with-top-bar with-header page-with-panels  user-logged-out" lang="en">
+<head prefix="og: http://ogp.me/ns#">
+<meta charset="utf-8">
+<meta content="IE=edge" http-equiv="X-UA-Compatible">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>core/mod-header.php:4 · Search · GitLab</title>
+<link as="font" crossorigin="" href="/assets/gitlab-sans/GitLabSans-9892dc17af892e03de41625c0ee325117a3b8ee4ba6005f3a3eac68510030aed.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-sans/GitLabSans-Italic-f96f17332d67b21ada2dfba5f0c0e1d5801eab99330472057bf18edd93d4ccf7.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-mono/GitLabMono-29c2152dac8739499dd0fe5cd37a486ebcc7d4798c9b6d3aeab65b3172375b05.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-mono/GitLabMono-Italic-af36701a2188df32a9dcea12e0424c380019698d4f76da9ad8ea2fd59432cf83.woff2" rel="preload">
+
+<script>
+//<![CDATA[
+window.gon={};gon.api_version="v4";gon.default_avatar_url="https://framagit.org/assets/no_avatar-849f9c04a3a0d0cea2424ae97b27447dc64a7dbfae83c036c45b403392f0e8ba.png";gon.max_file_size=12;gon.asset_host=null;gon.webpack_public_path="/assets/webpack/";gon.relative_url_root="";gon.user_color_mode="gl-system";gon.user_color_scheme="white";gon.user_dark_color_scheme="dark";gon.markdown_surround_selection=null;gon.markdown_automatic_lists=null;gon.markdown_maintain_indentation=null;gon.math_rendering_limits_enabled=true;gon.recaptcha_api_server_url="https://www.recaptcha.net/recaptcha/api.js";gon.recaptcha_sitekey="";gon.gitlab_url="https://framagit.org";gon.promo_url="https://about.gitlab.com";gon.forum_url="https://forum.gitlab.com";gon.docs_url="https://docs.gitlab.com";gon.revision="1d622aeef06";gon.feature_category="global_search";gon.gitlab_logo="/assets/gitlab_logo-2957169c8ef64c58616a1ac3f4fc626e8a35ce4eb3ed31bb0d873712f2a041a0.png";gon.secure=true;gon.sprite_icons="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg";gon.sprite_file_icons="/assets/file_icons/file_icons-90de312d3dbe794a19dee8aee171f184ff69ca9c9cf9fe37e8b254e84c3a1543.svg";gon.illustrations_path="/assets/illustrations-abf0747f9891deb08a469a5f72715538ac6f7b700051333c9c5d86bffcbd1fc3.svg";gon.emoji_sprites_css_path="/assets/emoji_sprites-b3b28849b403d04e166be59f8b522445fa8397e605ab649337c5a419fb564cc5.css";gon.emoji_backend_version=4;gon.test_env=false;gon.disable_animations=false;gon.suggested_label_colors={"#cc338b":"Magenta-pink","#dc143c":"Crimson","#c21e56":"Rose red","#cd5b45":"Dark coral","#ed9121":"Carrot orange","#eee600":"Titanium yellow","#009966":"Green-cyan","#8fbc8f":"Dark sea green","#6699cc":"Blue-gray","#e6e6fa":"Lavender","#9400d3":"Dark violet","#330066":"Deep violet","#36454f":"Charcoal grey","#808080":"Gray"};gon.first_day_of_week=1;gon.time_display_relative=true;gon.time_display_format=0;gon.ee=false;gon.jh=false;gon.dot_com=false;gon.uf_error_prefix="UF";gon.pat_prefix="glpat-";gon.aggregation_max_page_size=500;gon.fluid_layout=false;gon.keyboard_shortcuts_enabled=true;gon.emoji_autocomplete_enabled=true;gon.broadcast_message_dismissal_path=null;gon.diagramsnet_url="https://embed.diagrams.net";gon.features={"uiForOrganizations":false,"pageBreadcrumbsInTopBar":false,"orgSwitcher":false,"findAndReplace":false,"removeMonitorMetrics":true,"workItemsClientSideBoards":false,"hideUnpinnedSidebarItems":false,"workItemFeaturesField":true};
+//]]>
+</script>
+
+<script>
+//<![CDATA[
+const root = document.documentElement;
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  root.classList.add('gl-dark');
+}
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (e.matches) {
+    root.classList.add('gl-dark');
+  } else {
+    root.classList.remove('gl-dark');
+  }
+});
+
+//]]>
+</script>
+
+
+
+
+<meta content="light dark" name="color-scheme">
+<link rel="stylesheet" href="/assets/application-df5bda75fdb94e7f3e9e97781f24b25015267fef9c8ef3211582a22b5ea85b20.css" media="(prefers-color-scheme: light)" />
+<link rel="stylesheet" href="/assets/application_dark-9dd677c6a298fab7e531dba016fb0a735940f68684f595a6e3714658bace6b32.css" media="(prefers-color-scheme: dark)" />
+<link rel="stylesheet" href="/assets/page_bundles/search-a2867fce95655ca0e03ab25ee54cd353a3c577bd9a8a811ac65cceb841742bde.css" /><link rel="stylesheet" href="/assets/page_bundles/commit_description-9e7efe20f0cef17d0606edabfad0418e9eb224aaeaa2dae32c817060fa60abcc.css" /><link rel="stylesheet" href="/assets/page_bundles/design_management-7f46da841f39673afa8cb0c263561c7ed7ba5bb19b8d0a13b37215783c4c904d.css" /><link rel="stylesheet" href="/assets/page_bundles/issuable_list-2011c09d156c199953618a4f91d5e4977cbe0e55950809e0520ff63f69a4a658.css" /><link rel="stylesheet" href="/assets/page_bundles/issues_list-1d9cdbbaf9469f9073c410dc7a7f2543b02071773aa332daf63803eaaec87e62.css" /><link rel="stylesheet" href="/assets/page_bundles/issues_show-ec954ae4932e0bfe7383adee3c75f53c5985c6edea62c7ae4370cb1f6e85a91a.css" /><link rel="stylesheet" href="/assets/page_bundles/notes_shared-80d039cfdb92eed90319ba1bdbb1dabaf7bc8b543e73f33d4220f670654a1546.css" /><link rel="stylesheet" href="/assets/page_bundles/work_items-30f28543d983bf5c7928f79cdcb693d7c7f00693c97e291e572bd70a50c197c7.css" />
+<link rel="stylesheet" href="/assets/tailwind-879f3bf274471894e1cfadbe48d904f3a6d45b59f2264ee1d6cf47c45a0e712b.css" />
+
+
+<link rel="stylesheet" href="/assets/fonts-deb7ad1d55ca77c0172d8538d53442af63604ff490c74acc2859db295c125bdb.css" />
+<link rel="stylesheet" href="/assets/highlight/themes/white-2512b051af2aba63354e3a6e6b8a574e666261ddbe54bd95982cd545577c0f9b.css" media="(prefers-color-scheme: light)" />
+<link rel="stylesheet" href="/assets/highlight/themes/dark-2cd9f35b637538c7bbc5f728be89f8c7974eb1ad73216406c15852cf2581206c.css" media="(prefers-color-scheme: dark)" />
+
+
+<script>
+//<![CDATA[
+window.snowplowOptions = {"namespace":"gl","hostname":"framagit.org:443","postPath":"/-/collect_events","forceSecureTracker":true,"appId":"gitlab_sm"};
+gl = window.gl || {};
+gl.snowplowStandardContext = {"schema":"iglu:com.gitlab/gitlab_standard/jsonschema/1-1-8","data":{"environment":"self-managed","source":"gitlab-rails","client_type":"browser","client_name":"chrome","correlation_id":"01M96QCC7TXDZWWTTQC4QX1QPX","extra":{},"user_id":null,"global_user_id":null,"user_type":null,"is_gitlab_team_member":null,"namespace_id":12937,"ultimate_parent_namespace_id":12937,"project_id":76196,"feature_enabled_by_namespace_ids":null,"realm":"self-managed","deployment_type":"self-managed","context_generated_at":"2026-12-06T22:25:21.478Z","organization_id":1}};
+gl.snowplowPseudonymizedPageUrl = "https://framagit.org/search?project_id=masked_project_id\u0026search=masked_search";
+gl.maskedDefaultReferrerUrl = null;
+gl.ga4MeasurementId = 'G-ENFH3X7M5Y';
+gl.duoEvents = [];
+gl.onlySendDuoEvents = true;
+
+
+//]]>
+</script>
+
+
+
+<script src="/assets/webpack/runtime.badd6bdb.bundle.js" defer="defer"></script>
+<script src="/assets/webpack/vue3_runtime.0e984f22.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/gitlab_ui.d36f5e00.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/framework.2e4fe7c2.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/main_shared.a204bc70.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/16542.3f3b9d90.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/81957.638ad2ab.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/33480.6df4a556.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/68097.a5c27226.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/6368.b30463b3.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/18052.f013cbe1.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/super_sidebar.57396d1e.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/main.2ef51941.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/14662.a5aa16c9.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/pages.search.show.66aa60e4.chunk.js" defer="defer"></script>
+
+<meta content="object" property="og:type">
+<meta content="GitLab" property="og:site_name">
+<meta content="core/mod-header.php:4 · Search · GitLab" property="og:title">
+<meta content="41 blobs for term &#39;core/mod-header.php:4&#39;" property="og:description">
+<meta content="https://framagit.org/uploads/-/system/project/avatar/76196/2021-07-26_screenshot_190404_net.jpg?v=1795595603" property="og:image">
+<meta content="64" property="og:image:width">
+<meta content="64" property="og:image:height">
+<meta content="https://framagit.org/search?project_id=76196&amp;search=core/mod-header.php:4" property="og:url">
+<meta content="summary" property="twitter:card">
+<meta content="core/mod-header.php:4 · Search · GitLab" property="twitter:title">
+<meta content="41 blobs for term &#39;core/mod-header.php:4&#39;" property="twitter:description">
+<meta content="https://framagit.org/uploads/-/system/project/avatar/76196/2021-07-26_screenshot_190404_net.jpg?v=1795595603" property="twitter:image">
+<meta property="twitter:label1" content="Project"><meta property="twitter:data1" content="peppercarrot/website-2021">
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="B6-Aw2t8Lcw8A9oO26ZMrBwZ0ZVf728iawVnV1eFspO-8bwaNKxapZfB5UytoNjEr4FGp4O2-ztSsjsnXAOZRQ" />
+<meta name="csp-nonce" />
+<meta name="action-cable-url" content="/-/cable" />
+<link crossorigin="use-credentials" href="/-/manifest.json" rel="manifest">
+<link rel="icon" type="image/png" href="/uploads/-/system/appearance/favicon/1/git.png" id="favicon" data-original-href="/uploads/-/system/appearance/favicon/1/git.png" />
+<link rel="apple-touch-icon" type="image/x-icon" href="/assets/apple-touch-icon-b049d4bc0dd9626f31db825d61880737befc7835982586d015bded10b4435460.png" />
+<link crossorigin="use-credentials" href="/search/opensearch.xml" rel="search" title="Search GitLab" type="application/opensearchdescription+xml">
+
+
+<!-- Matomo -->
+<script>
+//<![CDATA[
+var _paq = window._paq = window._paq || [];
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+;
+(function() {
+  var u="//stats.framasoft.org/";
+  _paq.push(['setTrackerUrl', u+'matomo.php']);
+  _paq.push(['setSiteId', "29"]);
+  var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+  g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+})();
+
+
+//]]>
+</script><noscript><p><img src="//stats.framasoft.org/matomo.php?idsite=29" style="border:0;" alt="" /></p></noscript>
+<!-- End Matomo Code -->
+
+
+<meta content="41 blobs for term &#39;core/mod-header.php:4&#39;" name="description">
+<meta content="#F4F0FF" media="(prefers-color-scheme: light)" name="theme-color">
+<meta content="#25202F" media="(prefers-color-scheme: dark)" name="theme-color">
+</head>
+
+<body class="tab-width-8 gl-browser-chrome gl-platform-android" data-group="peppercarrot" data-group-full-path="peppercarrot" data-namespace-id="12937" data-page="search:show" data-project="website-2021" data-project-full-path="peppercarrot/website-2021" data-project-id="76196">
+<div id="js-tooltips-container"></div>
+
+<script>
+//<![CDATA[
+gl = window.gl || {};
+gl.client = {"isChrome":true,"isAndroid":true};
+
+
+//]]>
+</script>
+
+
+<header class="super-topbar js-super-topbar"></header>
+<div class="layout-page js-page-layout page-with-super-sidebar">
+<script>
+//<![CDATA[
+const outer = document.createElement('div');
+outer.style.visibility = 'hidden';
+outer.style.overflow = 'scroll';
+document.body.appendChild(outer);
+const inner = document.createElement('div');
+outer.appendChild(inner);
+const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+outer.parentNode.removeChild(outer);
+document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+
+//]]>
+</script><aside class="js-super-sidebar super-sidebar super-sidebar-loading" data-command-palette="{&quot;project_files_url&quot;:&quot;/peppercarrot/website-2021/-/files/main?format=json&quot;,&quot;project_blob_url&quot;:&quot;/peppercarrot/website-2021/-/blob/main&quot;}" data-is-saas="false" data-sidebar="{&quot;is_logged_in&quot;:false,&quot;compare_plans_url&quot;:&quot;https://about.gitlab.com/pricing&quot;,&quot;current_menu_items&quot;:[],&quot;current_context_header&quot;:null,&quot;support_path&quot;:&quot;https://contact.framasoft.org&quot;,&quot;display_whats_new&quot;:false,&quot;show_version_check&quot;:null,&quot;search&quot;:{&quot;search_context&quot;:{&quot;group&quot;:{&quot;id&quot;:12937,&quot;name&quot;:&quot;peppercarrot&quot;,&quot;full_name&quot;:&quot;peppercarrot&quot;},&quot;group_metadata&quot;:{&quot;issues_path&quot;:&quot;/groups/peppercarrot/-/issues&quot;,&quot;mr_path&quot;:&quot;/groups/peppercarrot/-/merge_requests&quot;},&quot;project&quot;:{&quot;id&quot;:76196,&quot;name&quot;:&quot;website&quot;},&quot;project_metadata&quot;:{&quot;mr_path&quot;:&quot;/peppercarrot/website-2021/-/merge_requests&quot;,&quot;issues_path&quot;:&quot;/peppercarrot/website-2021/-/issues&quot;},&quot;code_search&quot;:true,&quot;scope&quot;:null,&quot;for_snippets&quot;:null}},&quot;panel_type&quot;:&quot;search&quot;,&quot;shortcut_links&quot;:[{&quot;title&quot;:&quot;Snippets&quot;,&quot;href&quot;:&quot;/explore/snippets&quot;,&quot;css_class&quot;:&quot;dashboard-shortcuts-snippets&quot;},{&quot;title&quot;:&quot;Groups&quot;,&quot;href&quot;:&quot;/explore/groups&quot;,&quot;css_class&quot;:&quot;dashboard-shortcuts-groups&quot;},{&quot;title&quot;:&quot;Projects&quot;,&quot;href&quot;:&quot;/explore/projects&quot;,&quot;css_class&quot;:&quot;dashboard-shortcuts-projects&quot;}],&quot;has_terms&quot;:true,&quot;allow_signup&quot;:&quot;true&quot;,&quot;pinned_items&quot;:[]}"></aside>
+
+
+<div class="broadcast-wrapper gl-rounded-lg gl-overflow-hidden">
+
+
+
+</div>
+<div class="panels-container gl-flex gl-gap-3">
+<div class="content-panels gl-flex-1 gl-w-full gl-flex gl-gap-0 gl-relative js-content-panels gl-@container/content-panels">
+<div class="paneled-view static-panel js-static-panel js-paneled-view content-wrapper">
+<div class="panel-header gl-@container/panel">
+<div class="panel-header-inner js-panel-header-inner">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Search","item":"https://framagit.org/search?project_id=76196\u0026search=core/mod-header.php:4"}]}
+
+
+</script>
+<div data-testid="breadcrumb-links" id="js-vue-page-breadcrumbs-wrapper">
+<div data-breadcrumbs-json="[{&quot;text&quot;:&quot;Search&quot;,&quot;href&quot;:&quot;/search?project_id=76196\u0026search=core/mod-header.php:4&quot;,&quot;avatarPath&quot;:null}]" id="js-vue-page-breadcrumbs"></div>
+<div id="js-injected-page-breadcrumbs"></div>
+</div>
+<div id="js-page-breadcrumbs-extra"></div>
+
+
+
+<div class="panel-header-inner-actions">
+
+
+<div class="panel-header-inner-actions-portal-target js-panel-actions-portal-target"></div>
+</div>
+</div>
+</div>
+<div class="panel-content">
+<div class="panel-content-inner js-static-panel-inner">
+<div class="alert-wrapper alert-wrapper-top-space gl-flex gl-flex-col gl-gap-3 container-fluid container-limited">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+<div class="container-fluid container-limited ">
+<main class="content gl-@container/panel" id="content-body">
+<div id="js-drawer-container"></div>
+<div class="flash-container flash-container-page sticky" data-testid="flash-container">
+<div id="js-global-alerts"></div>
+</div>
+
+
+
+<input type="hidden" name="project_id" id="project_id" value="76196" autocomplete="off" />
+<div data-default-branch-name="main" id="js-search-topbar"></div>
+<div class="results @md/panel:gl-flex">
+<div data-advanced-search-available="false" data-group-initial-json="null" data-navigation-json="{&quot;blobs&quot;:{&quot;label&quot;:&quot;Code&quot;,&quot;scope&quot;:&quot;blobs&quot;,&quot;data&quot;:{&quot;testid&quot;:&quot;code-tab&quot;},&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=blobs\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:true,&quot;count&quot;:&quot;41&quot;},&quot;work_items&quot;:{&quot;label&quot;:&quot;Work items&quot;,&quot;scope&quot;:&quot;work_items&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=work_items\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=work_items\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;merge_requests&quot;:{&quot;label&quot;:&quot;Merge requests&quot;,&quot;scope&quot;:&quot;merge_requests&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=merge_requests\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=merge_requests\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;wiki_blobs&quot;:{&quot;label&quot;:&quot;Wiki&quot;,&quot;scope&quot;:&quot;wiki_blobs&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=wiki_blobs\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=wiki_blobs\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;commits&quot;:{&quot;label&quot;:&quot;Commits&quot;,&quot;scope&quot;:&quot;commits&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=commits\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=commits\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;notes&quot;:{&quot;label&quot;:&quot;Comments&quot;,&quot;scope&quot;:&quot;notes&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=notes\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=notes\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;milestones&quot;:{&quot;label&quot;:&quot;Milestones&quot;,&quot;scope&quot;:&quot;milestones&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=milestones\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=milestones\u0026search=core%2Fmod-header.php%3A4&quot;},&quot;users&quot;:{&quot;label&quot;:&quot;Users&quot;,&quot;scope&quot;:&quot;users&quot;,&quot;data&quot;:null,&quot;link&quot;:&quot;/search?project_id=76196\u0026scope=users\u0026search=core%2Fmod-header.php%3A4&quot;,&quot;active&quot;:false,&quot;count_link&quot;:&quot;/search/count?project_id=76196\u0026scope=users\u0026search=core%2Fmod-header.php%3A4&quot;}}" data-project-initial-json="{&quot;id&quot;:76196,&quot;namespace_id&quot;:12937,&quot;name&quot;:&quot;website&quot;,&quot;name_with_namespace&quot;:&quot;peppercarrot / website&quot;,&quot;full_path&quot;:&quot;peppercarrot/website-2021&quot;}" data-ref="main" data-search-level="project" data-search-type="basic" data-work-item-types-json="[{&quot;name&quot;:&quot;incident&quot;,&quot;label&quot;:&quot;Incident&quot;,&quot;icon_name&quot;:&quot;work-item-incident&quot;},{&quot;name&quot;:&quot;issue&quot;,&quot;label&quot;:&quot;Issue&quot;,&quot;icon_name&quot;:&quot;work-item-issue&quot;},{&quot;name&quot;:&quot;task&quot;,&quot;label&quot;:&quot;Task&quot;,&quot;icon_name&quot;:&quot;work-item-task&quot;},{&quot;name&quot;:&quot;ticket&quot;,&quot;label&quot;:&quot;Ticket&quot;,&quot;icon_name&quot;:&quot;work-item-ticket&quot;}]" data-zoekt-available="false" id="js-search-sidebar"></div>
+<div class="gl-w-full gl-grow gl-min-w-0">
+<div class="search-results-status gl-items-start gl-justify-between gl-my-4 @sm/panel:gl-flex">
+<div>
+<span>Showing 1 - 20 of 41 code results for <span> <code>core/mod-header.php:4</code> </span></span>
+<span>in</span>
+<div class="gl-inline-block">
+<div data-field-name="repository_ref" data-project-id="76196" data-ref="main" id="js-blob-ref-switcher"></div>
+</div>
+<span>of <a class="search-wrap-f-md-down" href="/peppercarrot/website-2021">peppercarrot / website</a></span>
+</div>
+<div class="gl-flex gl-gap-3 gl-mt-3 @sm/panel:gl-mt-0">
+<button id="js-open-mobile-filters" class="gl-button btn btn-md btn-default @md/panel:gl-hidden gl-grow @md/panel:gl-grow-0" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="filter-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#filter"></use></svg>
+<span class="gl-button-text">
+Filters
+
+</span>
+
+</button></div>
+</div>
+
+<div class="section">
+<div class="search-results js-search-results">
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="1" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot">po/_catalog.pot
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/_catalog.pot&quot;,&quot;gfm&quot;:&quot;`po/_catalog.pot`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/_catalog.pot">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="1080" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/_catalog.pot#L1080" id="blame-L1080" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="1080" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot#L1080" id="blob-L1080">
+1080
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="1081" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/_catalog.pot#L1081" id="blame-L1081" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="1081" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot#L1081" id="blob-L1081">
+1081
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="1082" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/_catalog.pot#L1082" id="blame-L1082" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="1082" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot#L1082" id="blob-L1082">
+1082
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="1083" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/_catalog.pot#L1083" id="blame-L1083" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="1083" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot#L1083" id="blob-L1083">
+1083
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="1084" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/_catalog.pot#L1084" id="blame-L1084" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="1084" href="/peppercarrot/website-2021/-/blob/main/po/_catalog.pot#L1084" id="blob-L1084">
+1084
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr ""</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="2" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/at.po">po/at.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/at.po&quot;,&quot;gfm&quot;:&quot;`po/at.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/at.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="866" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/at.po#L866" id="blame-L866" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="866" href="/peppercarrot/website-2021/-/blob/main/po/at.po#L866" id="blob-L866">
+866
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="867" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/at.po#L867" id="blame-L867" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="867" href="/peppercarrot/website-2021/-/blob/main/po/at.po#L867" id="blob-L867">
+867
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="868" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/at.po#L868" id="blame-L868" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="868" href="/peppercarrot/website-2021/-/blob/main/po/at.po#L868" id="blob-L868">
+868
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="869" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/at.po#L869" id="blame-L869" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="869" href="/peppercarrot/website-2021/-/blob/main/po/at.po#L869" id="blob-L869">
+869
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="870" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/at.po#L870" id="blame-L870" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="870" href="/peppercarrot/website-2021/-/blob/main/po/at.po#L870" id="blob-L870">
+870
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="3" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/br.po">po/br.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/br.po&quot;,&quot;gfm&quot;:&quot;`po/br.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/br.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="814" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/br.po#L814" id="blame-L814" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="814" href="/peppercarrot/website-2021/-/blob/main/po/br.po#L814" id="blob-L814">
+814
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="815" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/br.po#L815" id="blame-L815" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="815" href="/peppercarrot/website-2021/-/blob/main/po/br.po#L815" id="blob-L815">
+815
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="816" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/br.po#L816" id="blame-L816" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="816" href="/peppercarrot/website-2021/-/blob/main/po/br.po#L816" id="blob-L816">
+816
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="817" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/br.po#L817" id="blame-L817" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="817" href="/peppercarrot/website-2021/-/blob/main/po/br.po#L817" id="blob-L817">
+817
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="818" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/br.po#L818" id="blame-L818" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="818" href="/peppercarrot/website-2021/-/blob/main/po/br.po#L818" id="blob-L818">
+818
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="4" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/ca.po">po/ca.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/ca.po&quot;,&quot;gfm&quot;:&quot;`po/ca.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/ca.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="848" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ca.po#L848" id="blame-L848" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="848" href="/peppercarrot/website-2021/-/blob/main/po/ca.po#L848" id="blob-L848">
+848
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="849" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ca.po#L849" id="blame-L849" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="849" href="/peppercarrot/website-2021/-/blob/main/po/ca.po#L849" id="blob-L849">
+849
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="850" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ca.po#L850" id="blame-L850" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="850" href="/peppercarrot/website-2021/-/blob/main/po/ca.po#L850" id="blob-L850">
+850
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="851" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ca.po#L851" id="blame-L851" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="851" href="/peppercarrot/website-2021/-/blob/main/po/ca.po#L851" id="blob-L851">
+851
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="852" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ca.po#L852" id="blame-L852" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="852" href="/peppercarrot/website-2021/-/blob/main/po/ca.po#L852" id="blob-L852">
+852
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="5" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/cn.po">po/cn.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/cn.po&quot;,&quot;gfm&quot;:&quot;`po/cn.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/cn.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="804" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cn.po#L804" id="blame-L804" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="804" href="/peppercarrot/website-2021/-/blob/main/po/cn.po#L804" id="blob-L804">
+804
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="805" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cn.po#L805" id="blame-L805" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="805" href="/peppercarrot/website-2021/-/blob/main/po/cn.po#L805" id="blob-L805">
+805
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="806" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cn.po#L806" id="blame-L806" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="806" href="/peppercarrot/website-2021/-/blob/main/po/cn.po#L806" id="blob-L806">
+806
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="807" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cn.po#L807" id="blame-L807" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="807" href="/peppercarrot/website-2021/-/blob/main/po/cn.po#L807" id="blob-L807">
+807
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="808" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cn.po#L808" id="blame-L808" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="808" href="/peppercarrot/website-2021/-/blob/main/po/cn.po#L808" id="blob-L808">
+808
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "小辣椒与萝卜头"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="6" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/cs.po">po/cs.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/cs.po&quot;,&quot;gfm&quot;:&quot;`po/cs.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/cs.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="843" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cs.po#L843" id="blame-L843" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="843" href="/peppercarrot/website-2021/-/blob/main/po/cs.po#L843" id="blob-L843">
+843
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="844" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cs.po#L844" id="blame-L844" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="844" href="/peppercarrot/website-2021/-/blob/main/po/cs.po#L844" id="blob-L844">
+844
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="845" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cs.po#L845" id="blame-L845" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="845" href="/peppercarrot/website-2021/-/blob/main/po/cs.po#L845" id="blob-L845">
+845
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="846" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cs.po#L846" id="blame-L846" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="846" href="/peppercarrot/website-2021/-/blob/main/po/cs.po#L846" id="blob-L846">
+846
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="847" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/cs.po#L847" id="blame-L847" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="847" href="/peppercarrot/website-2021/-/blob/main/po/cs.po#L847" id="blob-L847">
+847
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="7" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/de.po">po/de.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/de.po&quot;,&quot;gfm&quot;:&quot;`po/de.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/de.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="856" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/de.po#L856" id="blame-L856" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="856" href="/peppercarrot/website-2021/-/blob/main/po/de.po#L856" id="blob-L856">
+856
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="857" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/de.po#L857" id="blame-L857" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="857" href="/peppercarrot/website-2021/-/blob/main/po/de.po#L857" id="blob-L857">
+857
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="858" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/de.po#L858" id="blame-L858" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="858" href="/peppercarrot/website-2021/-/blob/main/po/de.po#L858" id="blob-L858">
+858
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="859" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/de.po#L859" id="blame-L859" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="859" href="/peppercarrot/website-2021/-/blob/main/po/de.po#L859" id="blob-L859">
+859
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="860" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/de.po#L860" id="blame-L860" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="860" href="/peppercarrot/website-2021/-/blob/main/po/de.po#L860" id="blob-L860">
+860
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="8" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/eo.po">po/eo.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/eo.po&quot;,&quot;gfm&quot;:&quot;`po/eo.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/eo.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="848" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/eo.po#L848" id="blame-L848" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="848" href="/peppercarrot/website-2021/-/blob/main/po/eo.po#L848" id="blob-L848">
+848
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="849" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/eo.po#L849" id="blame-L849" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="849" href="/peppercarrot/website-2021/-/blob/main/po/eo.po#L849" id="blob-L849">
+849
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="850" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/eo.po#L850" id="blame-L850" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="850" href="/peppercarrot/website-2021/-/blob/main/po/eo.po#L850" id="blob-L850">
+850
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="851" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/eo.po#L851" id="blame-L851" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="851" href="/peppercarrot/website-2021/-/blob/main/po/eo.po#L851" id="blob-L851">
+851
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="852" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/eo.po#L852" id="blame-L852" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="852" href="/peppercarrot/website-2021/-/blob/main/po/eo.po#L852" id="blob-L852">
+852
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pipro kaj Karoĉjo"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="9" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/es.po">po/es.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/es.po&quot;,&quot;gfm&quot;:&quot;`po/es.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/es.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="854" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/es.po#L854" id="blame-L854" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="854" href="/peppercarrot/website-2021/-/blob/main/po/es.po#L854" id="blob-L854">
+854
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="855" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/es.po#L855" id="blame-L855" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="855" href="/peppercarrot/website-2021/-/blob/main/po/es.po#L855" id="blob-L855">
+855
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="856" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/es.po#L856" id="blame-L856" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="856" href="/peppercarrot/website-2021/-/blob/main/po/es.po#L856" id="blob-L856">
+856
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="857" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/es.po#L857" id="blame-L857" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="857" href="/peppercarrot/website-2021/-/blob/main/po/es.po#L857" id="blob-L857">
+857
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="858" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/es.po#L858" id="blame-L858" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="858" href="/peppercarrot/website-2021/-/blob/main/po/es.po#L858" id="blob-L858">
+858
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pimienta&amp;amp;Zanahoria"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="10" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/fa.po">po/fa.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/fa.po&quot;,&quot;gfm&quot;:&quot;`po/fa.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/fa.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="760" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fa.po#L760" id="blame-L760" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="760" href="/peppercarrot/website-2021/-/blob/main/po/fa.po#L760" id="blob-L760">
+760
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="761" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fa.po#L761" id="blame-L761" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="761" href="/peppercarrot/website-2021/-/blob/main/po/fa.po#L761" id="blob-L761">
+761
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="762" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fa.po#L762" id="blame-L762" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="762" href="/peppercarrot/website-2021/-/blob/main/po/fa.po#L762" id="blob-L762">
+762
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="763" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fa.po#L763" id="blame-L763" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="763" href="/peppercarrot/website-2021/-/blob/main/po/fa.po#L763" id="blob-L763">
+763
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="764" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fa.po#L764" id="blame-L764" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="764" href="/peppercarrot/website-2021/-/blob/main/po/fa.po#L764" id="blob-L764">
+764
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr ""</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="11" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/fr.po">po/fr.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/fr.po&quot;,&quot;gfm&quot;:&quot;`po/fr.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/fr.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="852" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fr.po#L852" id="blame-L852" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="852" href="/peppercarrot/website-2021/-/blob/main/po/fr.po#L852" id="blob-L852">
+852
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="853" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fr.po#L853" id="blame-L853" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="853" href="/peppercarrot/website-2021/-/blob/main/po/fr.po#L853" id="blob-L853">
+853
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="854" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fr.po#L854" id="blame-L854" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="854" href="/peppercarrot/website-2021/-/blob/main/po/fr.po#L854" id="blob-L854">
+854
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="855" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fr.po#L855" id="blame-L855" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="855" href="/peppercarrot/website-2021/-/blob/main/po/fr.po#L855" id="blob-L855">
+855
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="856" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/fr.po#L856" id="blame-L856" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="856" href="/peppercarrot/website-2021/-/blob/main/po/fr.po#L856" id="blob-L856">
+856
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="12" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/ga.po">po/ga.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/ga.po&quot;,&quot;gfm&quot;:&quot;`po/ga.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/ga.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="872" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ga.po#L872" id="blame-L872" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="872" href="/peppercarrot/website-2021/-/blob/main/po/ga.po#L872" id="blob-L872">
+872
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="873" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ga.po#L873" id="blame-L873" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="873" href="/peppercarrot/website-2021/-/blob/main/po/ga.po#L873" id="blob-L873">
+873
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="874" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ga.po#L874" id="blame-L874" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="874" href="/peppercarrot/website-2021/-/blob/main/po/ga.po#L874" id="blob-L874">
+874
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="875" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ga.po#L875" id="blame-L875" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="875" href="/peppercarrot/website-2021/-/blob/main/po/ga.po#L875" id="blob-L875">
+875
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="876" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ga.po#L876" id="blame-L876" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="876" href="/peppercarrot/website-2021/-/blob/main/po/ga.po#L876" id="blob-L876">
+876
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="13" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/gc.po">po/gc.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/gc.po&quot;,&quot;gfm&quot;:&quot;`po/gc.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/gc.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="774" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gc.po#L774" id="blame-L774" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="774" href="/peppercarrot/website-2021/-/blob/main/po/gc.po#L774" id="blob-L774">
+774
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="775" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gc.po#L775" id="blame-L775" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="775" href="/peppercarrot/website-2021/-/blob/main/po/gc.po#L775" id="blob-L775">
+775
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="776" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gc.po#L776" id="blame-L776" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="776" href="/peppercarrot/website-2021/-/blob/main/po/gc.po#L776" id="blob-L776">
+776
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="777" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gc.po#L777" id="blame-L777" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="777" href="/peppercarrot/website-2021/-/blob/main/po/gc.po#L777" id="blob-L777">
+777
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="778" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gc.po#L778" id="blame-L778" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="778" href="/peppercarrot/website-2021/-/blob/main/po/gc.po#L778" id="blob-L778">
+778
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr ""</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="14" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/gd.po">po/gd.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/gd.po&quot;,&quot;gfm&quot;:&quot;`po/gd.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/gd.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="880" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gd.po#L880" id="blame-L880" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="880" href="/peppercarrot/website-2021/-/blob/main/po/gd.po#L880" id="blob-L880">
+880
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="881" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gd.po#L881" id="blame-L881" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="881" href="/peppercarrot/website-2021/-/blob/main/po/gd.po#L881" id="blob-L881">
+881
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="882" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gd.po#L882" id="blame-L882" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="882" href="/peppercarrot/website-2021/-/blob/main/po/gd.po#L882" id="blob-L882">
+882
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="883" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gd.po#L883" id="blame-L883" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="883" href="/peppercarrot/website-2021/-/blob/main/po/gd.po#L883" id="blob-L883">
+883
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="884" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gd.po#L884" id="blame-L884" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="884" href="/peppercarrot/website-2021/-/blob/main/po/gd.po#L884" id="blob-L884">
+884
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Peabar&amp;nbsp;⁊&amp;nbsp;Curran"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="15" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/gl.po">po/gl.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/gl.po&quot;,&quot;gfm&quot;:&quot;`po/gl.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/gl.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="853" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gl.po#L853" id="blame-L853" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="853" href="/peppercarrot/website-2021/-/blob/main/po/gl.po#L853" id="blob-L853">
+853
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="854" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gl.po#L854" id="blame-L854" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="854" href="/peppercarrot/website-2021/-/blob/main/po/gl.po#L854" id="blob-L854">
+854
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="855" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gl.po#L855" id="blame-L855" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="855" href="/peppercarrot/website-2021/-/blob/main/po/gl.po#L855" id="blob-L855">
+855
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="856" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gl.po#L856" id="blame-L856" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="856" href="/peppercarrot/website-2021/-/blob/main/po/gl.po#L856" id="blob-L856">
+856
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="857" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/gl.po#L857" id="blame-L857" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="857" href="/peppercarrot/website-2021/-/blob/main/po/gl.po#L857" id="blob-L857">
+857
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="16" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/hr.po">po/hr.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/hr.po&quot;,&quot;gfm&quot;:&quot;`po/hr.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/hr.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="848" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hr.po#L848" id="blame-L848" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="848" href="/peppercarrot/website-2021/-/blob/main/po/hr.po#L848" id="blob-L848">
+848
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="849" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hr.po#L849" id="blame-L849" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="849" href="/peppercarrot/website-2021/-/blob/main/po/hr.po#L849" id="blob-L849">
+849
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="850" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hr.po#L850" id="blame-L850" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="850" href="/peppercarrot/website-2021/-/blob/main/po/hr.po#L850" id="blob-L850">
+850
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="851" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hr.po#L851" id="blame-L851" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="851" href="/peppercarrot/website-2021/-/blob/main/po/hr.po#L851" id="blob-L851">
+851
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="852" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hr.po#L852" id="blame-L852" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="852" href="/peppercarrot/website-2021/-/blob/main/po/hr.po#L852" id="blob-L852">
+852
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Paprika i Mrkvica"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="17" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/hu.po">po/hu.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/hu.po&quot;,&quot;gfm&quot;:&quot;`po/hu.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/hu.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="849" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hu.po#L849" id="blame-L849" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="849" href="/peppercarrot/website-2021/-/blob/main/po/hu.po#L849" id="blob-L849">
+849
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="850" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hu.po#L850" id="blame-L850" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="850" href="/peppercarrot/website-2021/-/blob/main/po/hu.po#L850" id="blob-L850">
+850
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="851" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hu.po#L851" id="blame-L851" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="851" href="/peppercarrot/website-2021/-/blob/main/po/hu.po#L851" id="blob-L851">
+851
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="852" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hu.po#L852" id="blame-L852" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="852" href="/peppercarrot/website-2021/-/blob/main/po/hu.po#L852" id="blob-L852">
+852
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="853" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/hu.po#L853" id="blame-L853" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="853" href="/peppercarrot/website-2021/-/blob/main/po/hu.po#L853" id="blob-L853">
+853
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="18" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/id.po">po/id.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/id.po&quot;,&quot;gfm&quot;:&quot;`po/id.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/id.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="793" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/id.po#L793" id="blame-L793" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="793" href="/peppercarrot/website-2021/-/blob/main/po/id.po#L793" id="blob-L793">
+793
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="794" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/id.po#L794" id="blame-L794" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="794" href="/peppercarrot/website-2021/-/blob/main/po/id.po#L794" id="blob-L794">
+794
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="795" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/id.po#L795" id="blame-L795" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="795" href="/peppercarrot/website-2021/-/blob/main/po/id.po#L795" id="blob-L795">
+795
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="796" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/id.po#L796" id="blame-L796" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="796" href="/peppercarrot/website-2021/-/blob/main/po/id.po#L796" id="blob-L796">
+796
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="797" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/id.po#L797" id="blame-L797" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="797" href="/peppercarrot/website-2021/-/blob/main/po/id.po#L797" id="blob-L797">
+797
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="19" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/it.po">po/it.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/it.po&quot;,&quot;gfm&quot;:&quot;`po/it.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/it.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="856" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/it.po#L856" id="blame-L856" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="856" href="/peppercarrot/website-2021/-/blob/main/po/it.po#L856" id="blob-L856">
+856
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="857" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/it.po#L857" id="blame-L857" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="857" href="/peppercarrot/website-2021/-/blob/main/po/it.po#L857" id="blob-L857">
+857
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="858" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/it.po#L858" id="blame-L858" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="858" href="/peppercarrot/website-2021/-/blob/main/po/it.po#L858" id="blob-L858">
+858
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="859" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/it.po#L859" id="blame-L859" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="859" href="/peppercarrot/website-2021/-/blob/main/po/it.po#L859" id="blob-L859">
+859
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="860" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/it.po#L860" id="blame-L860" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="860" href="/peppercarrot/website-2021/-/blob/main/po/it.po#L860" id="blob-L860">
+860
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "Pepper&amp;Carrot"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+<div class="js-blob-result gl-mt-3 gl-mb-5" data-testid="result-item-content">
+<div class="file-holder file-holder-top-border">
+<div class="js-file-title file-title" data-testid="file-title-content">
+<a class="gl-font-bold !gl-text-link" data-event-tracking="click_search_result" data-event-label="blobs" data-event-value="20" data-event-additional="{&quot;search_type&quot;:&quot;basic&quot;}" href="/peppercarrot/website-2021/-/blob/main/po/ja.po">po/ja.po
+</a><button class="gl-button btn btn-icon btn-sm btn-default btn-default-tertiary " title="Copy file path" aria-label="Copy file path" aria-live="polite" data-toggle="tooltip" data-placement="bottom" data-container="body" data-html="true" data-clipboard-text="{&quot;text&quot;:&quot;po/ja.po&quot;,&quot;gfm&quot;:&quot;`po/ja.po`&quot;}" type="button"><svg class="s16 gl-icon gl-button-icon " data-testid="copy-to-clipboard-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#copy-to-clipboard"></use></svg>
+
+</button>
+</div>
+<div class="file-content code term" data-testid="file-text-content">
+<div class="file-content code js-syntax-highlight" id="search-blob-content">
+<div class="blob-content" data-path="po/ja.po">
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="835" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ja.po#L835" id="blame-L835" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="835" href="/peppercarrot/website-2021/-/blob/main/po/ja.po#L835" id="blob-L835">
+835
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC1" class="line" data-lang="plaintext"></span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="836" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ja.po#L836" id="blame-L836" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="836" href="/peppercarrot/website-2021/-/blob/main/po/ja.po#L836" id="blob-L836">
+836
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC2" class="line" data-lang="plaintext">#. This string is used in header, logo info and metadata.</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="837" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ja.po#L837" id="blame-L837" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="837" href="/peppercarrot/website-2021/-/blob/main/po/ja.po#L837" id="blob-L837">
+837
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC3" class="line" data-lang="plaintext">#: core/miniFantasyTheater.php:256 core/mod-header.php:4</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="838" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ja.po#L838" id="blame-L838" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="838" href="/peppercarrot/website-2021/-/blob/main/po/ja.po#L838" id="blob-L838">
+838
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC4" class="line" data-lang="plaintext">msgid "Pepper&amp;amp;Carrot"</span>
+</code></pre>
+</div>
+<div class="line_holder code-search-line gl-flex">
+<div class="line-numbers">
+<div class="gl-flex">
+<span class="diff-line-num gl-pl-3">
+<a class="has-tooltip" data-line-number="839" data-track-action="click_link" data-track-label="git_blame" data-track-property="search_result" href="/peppercarrot/website-2021/-/blame/main/po/ja.po#L839" id="blame-L839" title="View blame">
+<svg class="s16" data-testid="git-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#git"></use></svg>
+</a>
+</span>
+<span class="diff-line-num !gl-grow gl-pr-3">
+<a class="!gl-flex gl-items-center gl-justify-end" data-line-number="839" href="/peppercarrot/website-2021/-/blob/main/po/ja.po#L839" id="blob-L839">
+839
+</a>
+</span>
+</div>
+</div>
+<pre class="code highlight !gl-grow"><code><span id="LC5" class="line" data-lang="plaintext">msgstr "ペッパー＆キャロット"</span></code></pre>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+</div>
+<div class="gl-pagination gl-mt-3">
+<ul class="gl-justify-center">
+<li aria-disabled="true" aria-hidden="true" class="disabled">
+<span class="gl-pagination-item" data-testid="kaminari-pagination-prev">
+<svg class="s16" data-testid="chevron-lg-left-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#chevron-lg-left"></use></svg>
+
+</span>
+</li>
+
+<li class="js-pagination-page active js-first-button">
+<a aria-current="page" class="gl-pagination-item active" data-testid="kaminari-pagination-item" href="/search?project_id=76196&amp;search=core%2Fmod-header.php%3A4">1</a>
+</li>
+
+<li class="js-pagination-page sibling !gl-hidden @md/panel:!gl-block">
+<a rel="next" class="gl-pagination-item" data-testid="kaminari-pagination-item" href="/search?page=2&amp;project_id=76196&amp;search=core%2Fmod-header.php%3A4">2</a>
+</li>
+
+<li class="js-pagination-page js-last-button !gl-hidden @md/panel:!gl-block">
+<a class="gl-pagination-item" data-testid="kaminari-pagination-item" href="/search?page=3&amp;project_id=76196&amp;search=core%2Fmod-header.php%3A4">3</a>
+</li>
+
+<li>
+<a rel="next" class="gl-pagination-item" data-testid="kaminari-pagination-next" aria-label="Go to next page" href="/search?page=2&amp;project_id=76196&amp;search=core%2Fmod-header.php%3A4"><svg class="s16" data-testid="chevron-lg-right-icon"><use href="/assets/icons-c33971e20f30a791de3ca935bad7098d65eac64b537ff98fed28c2589f917fd9.svg#chevron-lg-right"></use></svg>
+
+</a></li>
+
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+</main>
+</div>
+
+
+</div>
+
+
+</div>
+</div>
+<div class="paneled-view-portal" id="contextual-panel-portal"></div>
+</div>
+</div>
+
+</div>
+
+
+<script>
+//<![CDATA[
+if ('loading' in HTMLImageElement.prototype) {
+  document.querySelectorAll('img.lazy').forEach(img => {
+    img.loading = 'lazy';
+    let imgUrl = img.dataset.src;
+    // Only adding width + height for avatars for now
+    // Keep this logic in sync with appendWidthToAvatarUrl in
+    // app/assets/javascripts/vue_shared/components/user_avatar/utils.js
+    if (imgUrl.indexOf('/avatar/') > -1 && !imgUrl.includes('width=')) {
+      const targetWidth = img.getAttribute('width') || img.width;
+      imgUrl += imgUrl.includes('?') ? `&width=${targetWidth}` : `?width=${targetWidth}`;
+    }
+    img.src = imgUrl;
+    img.removeAttribute('data-src');
+    img.classList.remove('lazy');
+    img.classList.add('js-lazy-loaded');
+    img.dataset.testid = 'js-lazy-loaded-content';
+  });
+}
+
+//]]>
+</script>
+<script>
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+

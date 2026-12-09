@@ -1,0 +1,27 @@
+[package]
+name = "mangafire"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait = "0.1.92"
+base64 = "0.22"
+ext-common = { path = "../ext-common" }
+futures-util = "0.3"
+percent-encoding = "2"
+regex = "1"
+scraper = "0.29"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio = { version = "1.54.1", features = ["sync", "time"] }
+url = "2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros"] }

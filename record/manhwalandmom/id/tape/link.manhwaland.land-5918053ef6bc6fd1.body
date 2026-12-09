@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Halaman tidak ditemukan | Manhwaland</title>
+  <meta name="description" content="Halaman yang kamu cari tidak ditemukan. Kembali ke beranda Manhwaland untuk lanjut baca manhwa favoritmu.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0f0d1a">
+  <link rel="canonical" href="https://beta.mwland.my/">
+  <style>
+    :root {
+      --bg: #0f0d1a;
+      --bg-2: #1a1630;
+      --text: #f4f2ff;
+      --muted: #a9a3c7;
+      --accent: #ff4d8d;
+      --accent-2: #8b5cf6;
+      --panel: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(139, 92, 246, 0.25), transparent 60%),
+        radial-gradient(900px 500px at 110% 110%, rgba(255, 77, 141, 0.2), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      padding: 48px 28px 40px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    /* panel komik di belakang angka 404 */
+    .panel {
+      position: relative;
+      display: inline-block;
+      padding: 8px 28px;
+      margin-bottom: 20px;
+      border: 3px solid var(--text);
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      background: var(--bg-2);
+      box-shadow: 6px 6px 0 var(--accent);
+    }
+    .code {
+      font-size: clamp(72px, 22vw, 128px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .bubble {
+      position: absolute;
+      top: -18px;
+      right: -26px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transform: rotate(8deg);
+    }
+    h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 auto 28px;
+      max-width: 420px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(255, 77, 141, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 77, 141, 0.45); }
+    .cta:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .cta svg { width: 18px; height: 18px; }
+    .brand {
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .brand strong { color: var(--text); }
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="panel" aria-hidden="true">
+      <span class="code">404</span>
+      <span class="bubble">Eh?!</span>
+    </div>
+    <h1>Chapter ini hilang entah ke mana</h1>
+    <p>Link yang kamu buka sudah tidak aktif atau salah ketik. Tenang, manhwa favoritmu masih aman di beranda.</p>
+    <a class="cta" href="https://beta.mwland.my">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      Kembali ke beranda
+    </a>
+    <div class="brand"><strong>Manhwaland</strong> · link.manhwaland.land</div>
+  </main>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a46588c6cf881',t:'MTc5NjU0OTQ1Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a46588c6cf881',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e2b675bd017841558ab9d5648c0e92c3","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

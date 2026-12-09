@@ -1,0 +1,1297 @@
+<!doctype html>
+<!--[if lt IE 8 ]><html lang="bg" class="ie7"> <![endif]-->
+<!--[if IE 8 ]><html lang="bg" class="ie8"> <![endif]-->
+<!--[if IE 9 ]><html lang="bg" class="ie9"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html lang="bg"> <!--<![endif]-->
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+        <title>Манга на Български | Манга директория
+</title>
+        <meta name="description" content="Може да четете вашите любими манги преведени на Български език благодарение на Utskukushii Team
+"/>
+        <meta name="keywords" content="manga,read manga,read manga online,manga online,online manga,manga reader, manga scans,english manga,naruto manga,bleach manga, one piece manga,manga chapter,read free manga,free manga,read free manga online,manga viewer
+"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+                
+        <meta name="google-site-verification" content="" />
+        
+                                <link rel="shortcut icon" href="https://manga.utsukushii-bg.com/uploads/favicon.png">
+                
+        <link rel="canonical" href="https://utsukushii-bg.com"/>
+
+        <link rel="stylesheet" href="https://utsukushii-bg.com/css/bootswatch/darkly/bootstrap.min.css"/>
+        <link rel="stylesheet" href="https://utsukushii-bg.com/css/style.css"/>
+        <link rel="stylesheet" href="https://utsukushii-bg.com/css/font-awesome.min.css"/>
+
+        <script src="https://utsukushii-bg.com/js/vendor/modernizr-2.6.2-respond-1.1.0.min.js"></script>
+        <script src="https://utsukushii-bg.com/js/vendor/jquery-1.11.0.min.js"></script>
+        <script src="https://utsukushii-bg.com/js/vendor/bootstrap.min.js"></script>
+        <script src="https://utsukushii-bg.com/js/vendor/jquery.autocomplete.min.js"></script>
+        <script src="https://utsukushii-bg.com/js/main.js"></script>
+
+        
+        <script>
+    var type = "image";
+    var cat = "";
+    var catName = "";
+    var alpha = "";
+    var author = "";
+    var artist = "";
+    var tag = "";
+    var sortBy = "name";
+    var asc = true;
+
+    var ascIcon = '<i class="fa fa-sort-amount-asc"></i>';
+    var descIcon = '<i class="fa fa-sort-amount-desc"></i>';
+
+    $(document).ready(function(){
+        href=window.location.href;
+        tab = href.split('/');
+        if(tab[tab.length-2] == 'category'){
+            cat = tab[tab.length-1];
+            cat = cat.charAt(0).toUpperCase()+ cat.substr(1);
+            $('.filter-text').text(cat + ' Manga');
+        } else if(tab[tab.length-2] == 'author'){
+            author = tab[tab.length-1];
+            $('.filter-text').text('Author: ' + author.replace(/%20/g," "));
+        } else if(tab[tab.length-2] == 'artist'){
+            artist = tab[tab.length-1];
+            $('.filter-text').text('Artist: ' + artist.replace(/%20/g," "));
+        } else if(tab[tab.length-2] == 'tag'){
+            tag = tab[tab.length-1];
+            $('.filter-text').text('Tag: ' + tag.replace(/%20/g," "));
+        }
+    });
+
+    // change filter type
+    $(document).on('click', '#filter-types .btn-group', function(e) {
+        newType = $(this).find('input').attr('id');
+        if (type != newType) {
+            type = newType;
+            changeMangaList(type);
+        }
+    });
+
+    // sort
+    $(document).on('click', '#sort-types .btn-group', function(e) {
+        $('#sort-types').find('i').remove();
+        
+        newSortBy = $(this).find('input').attr('id');
+        if (sortBy == newSortBy) {
+            asc = !asc;
+            if(asc) {
+                $(this).find('input').after(ascIcon);
+            } else {
+                $(this).find('input').after(descIcon);
+            }
+        } else {
+            sortBy = newSortBy;
+            asc = true;
+            $(this).find('input').after(ascIcon);
+        }
+
+        getMangaList(1);
+    });
+
+    // filter by category
+    $(document).on('click', '.category', function(e) {
+        e.preventDefault();
+
+        alpha = "";
+        author = "";
+        artist = "";
+        tag = "";
+        cat = $(this).attr('href').split('cat=')[1];
+        catName = $(this).text();
+        getMangaList(1);
+    });
+
+    // filter by alphabet
+    $(document).on('click', '.alphabet', function(e) {
+        e.preventDefault();
+
+        cat = "";
+        author = "";
+        artist = "";
+        tag = "";
+        catName = "";
+        alpha = $(this).attr('href').split('alpha=')[1];
+        getMangaList(1);
+    });
+    
+    // paginate
+    $(document).on('click', '.pagination a', function(e) {
+        e.preventDefault();
+
+        var page = $(this).attr('href').split('page=')[1];
+        getMangaList(page);
+    });
+
+    function getMangaList(page) {
+        $('#waiting').show();
+        
+        $.ajax({
+            url: "https://utsukushii-bg.com/filterList",
+            data: {'page': page, 'cat': cat, 'alpha': alpha, 'sortBy': sortBy, 'asc': asc, 'author': author, 'artist': artist, 'tag': tag}
+        }).done(function(data) {
+            $('#waiting').hide();
+            $('.content').html(data);
+            
+            $('.filter-text').text('');
+            if(catName != "") {
+                $('.filter-text').text(catName + ' Manga');
+            } else if (alpha != "") {
+                $('.filter-text').text(alpha);
+            }
+        });
+    }
+
+    function changeMangaList(type) {
+        $('#waiting').show();
+        
+        $.ajax({
+            url: 'https://utsukushii-bg.com/changeMangaList',
+            data: {'type': type}
+        }).done(function(data) {
+            $('#waiting').hide();
+            $('.type-content').html(data);
+            
+            if (type == 'text') {
+                $('.image-version-sidebar').hide();
+                $('.text-version-sidebar').show();
+            } else if (type == 'image') {
+                cat = "";
+                catName = "";
+                alpha = "";
+                author = "";
+                artist = "";
+                tag = "";
+                sortBy = "name";
+                asc = true;
+                $('.filter-text').text('');
+
+                $('.image-version-sidebar').show();
+                $('.text-version-sidebar').hide();
+            }
+        });
+    }
+</script>
+
+<script src="https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/jquery.raty.min.js" type="text/javascript" charset="utf-8"></script>
+
+        <!--[if lt IE 9]>
+        <script src="https://utsukushii-bg.com/js/vendor/html5shiv.js"></script>
+        <script src="https://utsukushii-bg.com/js/vendor/respond.min.js"></script>
+        <![endif]-->
+        <script>if (window != top)
+    top.location.href = location.href</script>
+    </head>
+    <body class="">
+        <!--[if lt IE 7]>
+            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+                <!-- Google Analytics -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', "UA-9275937-6", 'auto');
+  ga('send', 'pageview');
+
+</script>        
+        <div class="wrapper">
+            <!-- Website Menu -->
+            <nav class="navbar navbar-default" role="navigation">
+    <div class=" container-fluid ">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                <span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+            </button> 
+            <h1 class="" style="margin:0;">
+                <a class="navbar-brand" href="https://utsukushii-bg.com">
+                                        Utsukushii Team
+                                    </a>
+            </h1>
+        </div>
+        <div class="navbar-custom-menu">
+            <ul class="nav navbar-nav  navbar-right ">
+                                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-user"></i> <span class="caret"></span></a>
+                    <ul class="dropdown-menu profil-menu">
+                                                <li>
+                            <a href="https://utsukushii-bg.com/auth/register">
+                                <i class="fa fa-pencil-square-o"></i> Абонирай се
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://utsukushii-bg.com/auth/login">
+                                <i class="fa fa-sign-in"></i> Влез
+                            </a>
+                        </li>
+                                            </ul>
+                </li>
+                                <li class="search dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-search"></i></a>
+                  
+                    <div class="dropdown-menu">
+                                                <form class="navbar-form">
+                            <div class="navbar-form  navbar-right " role="search">
+                                <div class="form-group">
+                                    <input id="autocomplete" class="form-control" type="text" placeholder="Търси..." style="border-radius:0;"/>
+                                </div>
+                            </div>
+                        </form>
+                             
+                      
+                        
+                    </div>
+                     
+                </li>
+                 
+                               
+                <!-- Notifications Menu -->
+                                                                <li>
+     <a href="https://utsukushii-bg.com/random" title="Бутон на късмета">
+      <i class="fa fa-random " title="Бутон на късмета"></i>
+    </a>
+</li>
+            </ul>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar-menu">
+            <!-- menu -->
+            <ul class="nav navbar-nav  navbar-right ">
+                                <li >
+     <a href="https://utsukushii-bg.com"
+      title="Манга">
+      <i class="fa fa-home"></i>
+                Манга
+    </a>
+</li>
+<li >
+     <a href="https://utsukushii-bg.com/manga-list"
+      title="Списък">
+      <i class="fa fa-th-large"></i>
+                Списък
+    </a>
+</li>
+<li >
+     <a href="https://utsukushii-bg.com/latest-release"
+      title="Последно добавени">
+      <i class="fa fa-list"></i>
+                Последно добавени
+    </a>
+</li>
+
+                            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .searching {
+        background-image: url('https://utsukushii-bg.com/images/ajax-loader.gif');
+        background-position: 95% 50%;
+        background-repeat: no-repeat;
+    }
+</style>
+<script>
+    $('#autocomplete').autocomplete({
+        serviceUrl: "https://utsukushii-bg.com/search",
+        onSearchStart: function (query) {
+            $('#autocomplete').addClass('searching');
+        },
+        onSearchComplete: function (query, suggestions) {
+            $('#autocomplete').removeClass('searching');
+        },
+        onSelect: function (suggestion) {
+            showURL = "https://utsukushii-bg.com/manga/SELECTION";
+            window.location.href = showURL.replace('SELECTION', suggestion.data);
+        }
+    });
+</script>
+            <!--/ Website Menu -->
+
+            <div class=" container-fluid ">
+                <!-- row -->
+                <div class="row">
+                    <div class="col-sm-12">
+                                            </div>
+                </div>
+                <!--/ row -->
+
+                <!-- row -->
+                <div class="row"> 
+                    <div class="col-sm-4 col-sm-push-8">
+                        <div id="filter-types" class="btn-group btn-group-justified" role="group" data-toggle="buttons" style="margin-bottom: 10px">
+    <div class="btn-group" role="group">
+        <label class="btn btn-primary">
+            <input type="radio" name="filter-type" id="text" />
+            <i class="fa fa-file-text-o"></i> Текст
+        </label>
+    </div>
+    <div class="btn-group" role="group">
+        <label class="btn btn-primary active">
+            <input type="radio" name="filter-type" id="image" />
+            <i class="fa fa-image"></i> Изображение
+        </label>
+    </div>
+</div>
+
+<div class="image-version-sidebar">
+    <div class="panel panel-default">
+        <div class="panel-heading">Сортиране на Манга по жанр</div>
+        <div class="panel-body">
+            <ul class="list-category">
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=1" class="category">Екшън</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=2" class="category">Приключенски</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=3" class="category">Комедия</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=5" class="category">Драма</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=7" class="category">Фентъзи</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=10" class="category">Исторически</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=11" class="category">Ужаси</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=12" class="category">Джосей</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=13" class="category">Бойни изкуства</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=15" class="category">Меха</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=16" class="category">Мистерия</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=17" class="category">Самостоятелна/Пилотна глава</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=18" class="category">Психологически</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=19" class="category">Романтика</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=20" class="category">Училищни</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=21" class="category">Научна фантастика</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=22" class="category">Сейнен</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=23" class="category">Шоджо</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=27" class="category">Реализъм</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=28" class="category">Спорт</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=29" class="category">Свръхестествено</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=30" class="category">Трагедия</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=34" class="category">Йокаи</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=35" class="category">Паралелна вселена</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=36" class="category">Супер сили</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=37" class="category">Пародия</a></li>
+                                <li><a href="https://utsukushii-bg.com/manga-list?cat=38" class="category">Шонен</a></li>
+                            </ul>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">Сортиране на Манга по азбучен ред</div>
+        <div class="panel-body">
+            <div class="list-alphabet">
+                <a href="https://utsukushii-bg.com/manga-list?alpha=Other" class="alphabet">#</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=A" class="alphabet">A</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=B" class="alphabet">B</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=C" class="alphabet">C</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=D" class="alphabet">D</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=E" class="alphabet">E</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=F" class="alphabet">F</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=G" class="alphabet">G</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=H" class="alphabet">H</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=I" class="alphabet">I</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=J" class="alphabet">J</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=K" class="alphabet">K</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=L" class="alphabet">L</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=M" class="alphabet">M</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=N" class="alphabet">N</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=O" class="alphabet">O</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=P" class="alphabet">P</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=Q" class="alphabet">Q</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=R" class="alphabet">R</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=S" class="alphabet">S</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=T" class="alphabet">T</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=U" class="alphabet">U</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=V" class="alphabet">V</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=W" class="alphabet">W</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=X" class="alphabet">X</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=Y" class="alphabet">Y</a>
+                                <a href="https://utsukushii-bg.com/manga-list?alpha=Z" class="alphabet">Z</a>
+                            </div>
+        </div>
+    </div>
+        <div class="panel panel-default">
+        <div class="panel-heading">Потърси Манга по тагове</div>
+        <div class="panel-body">
+            <div class="tag-links">
+                                <a href="https://utsukushii-bg.com/manga-list/tag/the-breaker">the breaker</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/razbivacht">разбивачът</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-na-blgarski">манга на български</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-bg">манга бг</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/blgarski-komiks">български комикс</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga">manga</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/komiks">комикс</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/otbor-za-prevod-na-manga">отбор за превод на манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/prevod-na-manga">превод на манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/otbor-utskushi">отбор уцкуши</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/otbor-utskushii">отбор уцкушии</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/utsukushii-team">utsukushii team</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/yaponski">японски</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/yaponski-komiks">японски комикс</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/koreyski-komiks">корейски комикс</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/bg">бг</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/bg-manga">бг манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/anime">аниме</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/anime-bg-subs">аниме бг субс</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/bg-subs">bg subs</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/blgarski-fen-prevod">български фен превод</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/fen-prevod">фен превод</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/otaku-bg">отаку бг</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/feyri-teyl">фейри тейл</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/kleymor">клеймор</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/claymore">claymore</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/fairy-tail">fairy tail</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/yaponska-manga">японска манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/koreyska-manga">корейска манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/mankhva">манхва</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/mankhua">манхуа</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-bg-subs">manga bg subs</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/koe-no-katachi">koe no katachi</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/oblikt-na-glasa">обликът на гласа</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/a-silent-voice">a silent voice</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/a-silent-voice-bg">a silent voice bg</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/koe-no-katachi-bg">koe no katachi bg</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/boyni-izkustva">бойни изкуства</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tormoz">тормоз</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shounen">шоунен</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-shounen">манга шоунен</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shounen-manga">шоунен манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokyo-ghoul-manga-bg">tokyo ghoul manga bg</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokio-gul">токио гул</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokiyski-gul">токийски гул</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokyo-ghoul-na-blgarski">tokyo ghoul на български</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokio-gul-manga">токио гул манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokiyski-gul-bg-manga">токийски гул бг манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/tokio">Токио</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/gulove">гулове</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/gul">гул</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/kaneki-ken">канеки кен</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/khide">хиде</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/khide-i-kaneki">хиде и канеки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/kaneki">канеки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/blgarski-prevod-na-manga">български превод на манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/prevod-na-manga-bg">превод на манга бг</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shoudzho">шоуджо</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shoudzho-manga">шоуджо манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shodzho-manga">шоджо манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/uanshot">уаншот</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/edna-glava">една глава</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-s-edna-glava">манга с една глава</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/pilotna-glava">пилотна глава</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/miori">миори</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/kaori">каори</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/bliznachki">близначки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/predskazaniya">предсказания</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-uanshot">манга уаншот</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-oneshot">manga oneshot</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/one-shot">one-shot</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/manga-one-shot">manga one-shot</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/one-shot-manga">one-shot манга</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/politseyski">полицейски</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/robot">робот</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/gladuvane">гладуване</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/khorr">хорър</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/satana">Сатана</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/komediya">комедия</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/parodiya">пародия</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/lovets-na-glavi">ловец на глави</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/nishimiya">нишимия</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/ishida">ишида</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/glukhota">глухота</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/zhestomimichen-ezik">жестомимичен език</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/gildiya">гилдия</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/natsu">нацу</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/lusi">луси</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/khapi">хапи</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/uendi">уенди</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/grey">грей</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/elza">елза</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/erza">ерза</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/another">another</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag">進撃の巨人</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/mey-misaki">мей мисаки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/sakakibara">сакакибара</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/proklyatie">проклятие</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/kler">клеър</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/khayao-miyadzaki">хаяо миядзаки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/studio-gibli">студио гибли</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/nausika">наусика</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/yokai">йокаи</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/uan-pnch-men">уан пънч мен</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/one-punch-man-bg">one punch man bg</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/one-punch-man-bg-subs">one punch man bg subs</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/samo-edin-udar">само един удар</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/sayuki">саюки</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/sayuki-bg-manga">sayuki bg manga</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/yokay">йокай</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/shingeki-no-kyojin">shingeki no kyojin</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/atakata-na-titanite">атаката на титаните</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/bounty-hunters">bounty hunters</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/human-enhancement">human enhancement</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/solty">solty</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/soltyrei">soltyrei</a>
+                                <a href="https://utsukushii-bg.com/manga-list/tag/red-lady">red lady</a>
+                            </div>
+        </div>
+    </div>
+    </div>
+<div class="text-version-sidebar" style="display: none;">
+    <div class="alert alert-danger">
+        <h6><em>Сортиране на Манга по азбучен ред</em></h6>
+        <div>
+            <span class="alphabetic media disabled unknown">#</span>
+                        <span class="alphabetic media disabled A">A</span>
+                        <span class="alphabetic media disabled B">B</span>
+                        <span class="alphabetic media disabled C">C</span>
+                        <span class="alphabetic media disabled D">D</span>
+                        <span class="alphabetic media disabled E">E</span>
+                        <span class="alphabetic media disabled F">F</span>
+                        <span class="alphabetic media disabled G">G</span>
+                        <span class="alphabetic media disabled H">H</span>
+                        <span class="alphabetic media disabled I">I</span>
+                        <span class="alphabetic media disabled J">J</span>
+                        <span class="alphabetic media disabled K">K</span>
+                        <span class="alphabetic media disabled L">L</span>
+                        <span class="alphabetic media disabled M">M</span>
+                        <span class="alphabetic media disabled N">N</span>
+                        <span class="alphabetic media disabled O">O</span>
+                        <span class="alphabetic media disabled P">P</span>
+                        <span class="alphabetic media disabled Q">Q</span>
+                        <span class="alphabetic media disabled R">R</span>
+                        <span class="alphabetic media disabled S">S</span>
+                        <span class="alphabetic media disabled T">T</span>
+                        <span class="alphabetic media disabled U">U</span>
+                        <span class="alphabetic media disabled V">V</span>
+                        <span class="alphabetic media disabled W">W</span>
+                        <span class="alphabetic media disabled X">X</span>
+                        <span class="alphabetic media disabled Y">Y</span>
+                        <span class="alphabetic media disabled Z">Z</span>
+                    </div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-sm-8 col-sm-pull-4">
+                        
+                        <div class="col-sm-12">
+                            <div id="waiting" style="display: none;" class=" pull-right ">
+    <img src="https://utsukushii-bg.com/images/ajax-loader.gif" />
+</div>
+
+<h2 class="widget-title">Манга директория</h2>
+<hr/>
+
+<div class="type-content">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="filter-text pull-left"></div>
+            <div class="pull-right">
+                Сортирай по:
+                <div id="sort-types" class="btn-group" role="group" data-toggle="buttons">
+                    <div class="btn-group" role="group">
+                        <label class="btn btn-default active">
+                            <input type="radio" name="sort-type" id="name" /> АЯ
+                        </label>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <label class="btn btn-default">
+                            <input type="radio" name="sort-type" id="views" /> Гледания
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="content">
+            <div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/sins" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/sins/cover/cover_250x350.jpg' alt='-SINS-'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/sins" class="chart-title"><strong>-SINS-</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-16" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-16').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1583
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Комедия, Самостоятелна/Пилотна глава, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/sins/1">#1 Грехове</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/100-wa-yasu-sugiru" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/100-wa-yasu-sugiru/cover/cover_250x350.jpg' alt='$100 wa Yasu Sugiru'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/100-wa-yasu-sugiru" class="chart-title"><strong>$100 wa Yasu Sugiru</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-15" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-15').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1057
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Исторически, Мистерия, Самостоятелна/Пилотна глава, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/100-wa-yasu-sugiru/1">#1 100 долара са твърде малко</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/another" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/another/cover/cover_250x350.jpg' alt='Another'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/another" class="chart-title"><strong>Another</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-11" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-11').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 2852
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Ужаси, Мистерия, Училищни, Сейнен, Свръхестествено
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/another/20">#20 След  &bdquo;Трагедията&ldquo;</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/claymore" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/claymore/cover/cover_250x350.jpg' alt='Claymore'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/claymore" class="chart-title"><strong>Claymore</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                            
+                            <span class="label label-primary">Ongoing</span>
+                              
+                            </div>
+            <div class="readOnly-5" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-5').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 6670
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Фентъзи, Йокаи, Супер сили
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/claymore/87">#87 Плачът на земята, част 5</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/fairy-tail" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/fairy-tail/cover/cover_250x350.jpg' alt='Fairy Tail'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/fairy-tail" class="chart-title"><strong>Fairy Tail</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                            
+                            <span class="label label-primary">Ongoing</span>
+                              
+                            </div>
+            <div class="readOnly-6" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-6').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 8242
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Комедия, Фентъзи
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/fairy-tail/275">#275 Пияният ястреб</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/fasting" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/fasting/cover/cover_250x350.jpg' alt='Fasting'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/fasting" class="chart-title"><strong>Fasting</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-17" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-17').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1308
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Ужаси, Самостоятелна/Пилотна глава
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/fasting/1">#1 Гладуване</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/flags" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/flags/cover/cover_250x350.jpg' alt='Flags'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/flags" class="chart-title"><strong>Flags</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-13" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-13').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 899
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/flags/8">#8 Последната битка: към славата!</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/heavy-mecha-blues" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/heavy-mecha-blues/cover/cover_250x350.jpg' alt='Heavy Mecha Blues'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/heavy-mecha-blues" class="chart-title"><strong>Heavy Mecha Blues</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-18" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-18').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 943
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Самостоятелна/Пилотна глава, Научна фантастика, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/heavy-mecha-blues/1">#1 Heavy Mecha Blues</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/joousama-no-jikenbo" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/joousama-no-jikenbo/cover/cover_250x350.jpg' alt='Joou-sama no Jikenbo'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/joousama-no-jikenbo" class="chart-title"><strong>Joou-sama no Jikenbo</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-20" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-20').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 875
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Мистерия, Самостоятелна/Пилотна глава, Шоджо
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/joousama-no-jikenbo/1">#1 Случаят на Нейно Величество</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/kagijin" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/kagijin/cover/cover_250x350.jpg' alt='Kagijin'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/kagijin" class="chart-title"><strong>Kagijin</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-12" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-12').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1184
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Комедия, Научна фантастика, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/kagijin/17">#17 Как Да Летиш в Небето</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/koe-no-katachi" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/koe-no-katachi/cover/cover_250x350.jpg' alt='Koe no Katachi'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/koe-no-katachi" class="chart-title"><strong>Koe no Katachi</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-3" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-3').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 7050
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Драма, Романтика, Реализъм
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/koe-no-katachi/62-1">#62-1 Бонус глава: Специална книга към филма</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/nausicaa-of-the-valley-of-the-wind" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/nausicaa-of-the-valley-of-the-wind/cover/cover_250x350.jpg' alt='Nausicaa of the Valley of the Wind'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/nausicaa-of-the-valley-of-the-wind" class="chart-title"><strong>Nausicaa of the Valley of the Wind</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-7" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-7').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1656
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Драма, Научна фантастика
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/nausicaa-of-the-valley-of-the-wind/7">#7 Том 7</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/nibun-no-ichi" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/nibun-no-ichi/cover/cover_250x350.jpg' alt='Nibun no Ichi'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/nibun-no-ichi" class="chart-title"><strong>Nibun no Ichi</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-21" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-21').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 875
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Самостоятелна/Пилотна глава, Психологически, Шоджо
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/nibun-no-ichi/1">#1 Една втора</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/one-punch-man" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/one-punch-man/cover/cover_250x350.jpg' alt='One Punch-Man'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/one-punch-man" class="chart-title"><strong>One Punch-Man</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-default">Dropped</span>
+                            
+                              
+                            </div>
+            <div class="readOnly-14" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-14').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 5866
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Комедия, Научна фантастика, Сейнен, Супер сили
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/one-punch-man/28">#28 28-ми удар: Вали, затова...</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/saiyuki" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/saiyuki/cover/cover_250x350.jpg' alt='Saiyuki'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/saiyuki" class="chart-title"><strong>Saiyuki</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-8" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-8').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1551
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Комедия, Фентъзи, Йокаи
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/saiyuki/55">#55 Падение, въздигане</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/shingeki-no-kyojin" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/shingeki-no-kyojin/cover/cover_250x350.jpg' alt='Shingeki No Kyojin'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/shingeki-no-kyojin" class="chart-title"><strong>Shingeki No Kyojin</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-27" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-27').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 1370
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Приключенски, Драма, Фентъзи, Ужаси, Бойни изкуства, Мистерия, Свръхестествено, Супер сили, Шонен
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/shingeki-no-kyojin/48">#48 Някой</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/solty-rei-aka-no-shukujo" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/solty-rei-aka-no-shukujo/cover/cover_250x350.jpg' alt='Solty Rei: Aka no Shukujo'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/solty-rei-aka-no-shukujo" class="chart-title"><strong>Solty Rei: Aka no Shukujo</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-29" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-29').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 734
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Научна фантастика
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/solty-rei-aka-no-shukujo/6">#6 Бонус / Омаке</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/the-breaker" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/the-breaker/cover/cover_250x350.jpg' alt='The Breaker'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/the-breaker" class="chart-title"><strong>The Breaker</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-default">Dropped</span>
+                            
+                              
+                            </div>
+            <div class="readOnly-23" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-23').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 3371
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Комедия, Бойни изкуства, Училищни, Свръхестествено
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/the-breaker/1">#1 Том 1</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/the-crow-city-of-angels" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/the-crow-city-of-angels/cover/cover_250x350.jpg' alt='The Crow: City of Angels'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/the-crow-city-of-angels" class="chart-title"><strong>The Crow: City of Angels</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-success">Complete</span>
+                              
+                            </div>
+            <div class="readOnly-25" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-25').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 2226
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/the-crow-city-of-angels/3">#3 Гарванът: Град на ангели - Глава трета</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="col-sm-6">
+    <div class="media" style="margin-bottom: 20px;">
+        <div class="media-left">
+            <a href="https://utsukushii-bg.com/manga/tokyo-ghoul" class="thumbnail">
+                <img width="100" src='http://utsukushii-bg.com/uploads/manga/tokyo-ghoul/cover/cover_250x350.jpg' alt='Tokyo Ghoul'>
+            </a>
+        </div>
+        <div class="media-body">
+                        <h5 class="media-heading"><a href="https://utsukushii-bg.com/manga/tokyo-ghoul" class="chart-title"><strong>Tokyo Ghoul</strong></a></h5>
+              <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                                          <span class="label label-default">Dropped</span>
+                            
+                              
+                            </div>
+            <div class="readOnly-22" style="display: inline-block;"></div> <span style="vertical-align: middle;">5</span>
+            <script>$('.readOnly-22').raty({path: "https://utsukushii-bg.com/packages/escapeboy/jraty/raty/lib/img", readOnly: true, score: "5"});</script>
+            <div>
+                <i class="fa fa-eye"></i> 7402
+            </div>
+                  
+            
+                        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 95%;">
+                Екшън, Драма, Ужаси, Мистерия, Психологически, Сейнен, Свръхестествено
+            </div>
+                                                <div style="position: absolute; bottom: 20px">
+                <a href="https://utsukushii-bg.com/manga/tokyo-ghoul/11">#11 Маска</a>
+            </div>
+                    </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        <ul class="pagination">
+        
+                    <li class="disabled"><span>&laquo;</span></li>
+        
+        
+                    
+            
+            
+                                                                        <li class="active"><span>1</span></li>
+                                                                                <li><a href="https://utsukushii-bg.com/manga-list?page=2">2</a></li>
+                                                        
+        
+                    <li><a href="https://utsukushii-bg.com/manga-list?page=2" rel="next">&raquo;</a></li>
+            </ul>
+
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+                <!--/ row -->
+
+                <div class="row"> 
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="manga-footer">
+                                <!-- menu -->
+                                <ul class=" pull-right ">
+                                                                        <li >
+     <a href="https://utsukushii-bg.com"
+      title="Начало">
+           Начало
+    </a>
+</li>
+<li >
+     <a href="https://utsukushii-bg.com/manga-list"
+      title="Списък">
+           Списък
+    </a>
+</li>
+<li >
+     <a href="https://utsukushii-bg.com/latest-release"
+      title="Последно добавени">
+           Последно добавени
+    </a>
+</li>
+
+                                                                    </ul>
+                                &copy;&nbsp;2026&nbsp;
+                                <a href="https://utsukushii-bg.com">Utsukushii Team</a>
+                                &nbsp;
+                                <a href="https://utsukushii-bg.com/contact-us" title="Свържи се с нас"><i class="fa fa-envelope-square"></i></a>
+                                &nbsp;
+                                <a href="https://utsukushii-bg.com/feed" title="RSS feed" style="color: #FF9900"><i class="fa fa-rss-square"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+                <script>
+                    $(document).ready(function () {
+                        var url = window.location.href;
+                        var element = $('ul.nav a').filter(function () {
+                            if (url.charAt(url.length - 1) == '/') {
+                                url = url.substring(0, url.length - 1);
+                            }
+
+                            return this.href == url;
+                        }).parent();
+
+                        if (element.is('li')) {
+                            element.addClass('active');
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+    <link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.css" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.js"></script>
+<script>
+window.addEventListener("load", function(){
+window.cookieconsent.initialise({
+  "palette": {
+    "popup": {
+      "background": "#000"
+    },
+    "button": {
+      "background": "#f1d600"
+    }
+  },
+  "content": {
+    "href": "http://manga.utsukushii-bg.com/cookiepolici"
+  }
+})});
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.flowermanga",
+    "name": "FlowerManga.net",
+    "lang": "pt",
+    "versionCode": 66,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 2421010180391442293,
+      "name": "FlowerManga.net",
+      "lang": "pt-BR",
+      "baseUrl": "https://flowermangas.net",
+      "chapterMode": "mangaAjax",
+      "chapterDateSelector": ".chapter-release-date .timediff",
+      "chapterDateFormat": "dd.MM.yyyy",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "excludeUploads"
+      },
+      "quirks": [
+        "rateLimited"
+      ]
+    }
+  ]
+}

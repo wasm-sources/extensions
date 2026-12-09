@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-QL6YSDRWEV"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-QL6YSDRWEV');
+	</script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta charset="UTF-8">
+	<meta name="description" content="h漫分享小站">
+	<meta name="keywords" content="h漫,嗶咔,18h,紳士,成人漫畫,H圖,H本子,j圖, pica">
+	<meta name="juicyads-site-verification" content="92d1559a83b75fab2761a7256444d42d"><!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+	<meta name="Trafficstars" content="86195">
+	<meta name="95a281dba6bf112f69068dcdcd0cbf6b184a7f69" content="95a281dba6bf112f69068dcdcd0cbf6b184a7f69" />
+	<meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>JComic</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="/view/css/bootstrap.min.css?aa" rel="stylesheet">
+	<!-- Custom CSS: You can use this stylesheet to override any Bootstrap styles and/or apply your own styles -->
+    <link href="/view/css/custom.css?20220214" rel="stylesheet">
+	<!--<link rel="preload" href="/view/fonts/glyphicons-halflings-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">-->
+
+	
+	<script src="/view/jquery.js"></script>
+	<script src="/view/jquery.lazyload.js"></script>
+	<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script>
+	<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-87476157-1', 'auto');
+	 
+	ga('send', 'pageview');	  
+	  
+	  
+	$(function() {
+		$("img.lazy").lazyload({
+			threshold : 5000
+		});
+	});
+	
+	/*
+	var mq = window.matchMedia("(min-width: 800px)");
+	//var mq2 = window.matchMedia("(max-width: 799px)");
+
+	 mq.addListener(WidthChange);
+	 //mq2.addListener(WidthChange);
+	// media query event handler
+	$( document ).ready(function() {
+	if (matchMedia) {
+	  WidthChange(mq);
+	}
+	});
+	*/
+
+	// media query change
+	/*
+	function WidthChange(mq) {
+	  if (mq.matches) {
+		$( ".adbannerD" ).css({'display':'block'});
+		$( ".adbannerM" ).css({'display':'none'});
+		
+		console.log("desktop");
+
+	  } else {
+		$( ".adbannerM" ).css({'display':'block'});
+		$( ".adbannerD" ).css({'display':'none'});
+		
+		console.log("mobile");
+	  }
+
+	}
+	*/
+	function search(){
+	var search = document.getElementById('search').value;
+	if (search)
+		window.location = '/search/'+search;
+	}
+	function setCookie(cname, cvalue, exdays) {
+	  const d = new Date();
+	  d.setTime(d.getTime() + (exdays*24*60*60*1000));
+	  let expires = "expires="+ d.toUTCString();
+	  document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+	}
+	function getCookie(cname) {
+	  let name = cname + "=";
+	  let decodedCookie = decodeURIComponent(document.cookie);
+	  let ca = decodedCookie.split(';');
+	  for(let i = 0; i <ca.length; i++) {
+		let c = ca[i];
+		while (c.charAt(0) == ' ') {
+		  c = c.substring(1);
+		}
+		if (c.indexOf(name) == 0) {
+		  return c.substring(name.length, c.length);
+		}
+	  }
+	  return "";
+	}
+	</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Set up the Intersection Observer
+    // rootMargin "800px" means: "Start decoding and downloading when the image is 800 pixels away from the screen"
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                let img = entry.target;
+                let lockedStr = img.getAttribute('data-locked');
+                
+                if (lockedStr) {
+                    try {
+                        // 1. Strip the junk prefix
+                        let cleanStr = lockedStr.replace("JCOMIC_TRAPS_", "");
+                        
+                        // 2. Reverse back to Base64
+                        let unreversed = cleanStr.split('').reverse().join('');
+                        
+                        // 3. Decode and load the image
+                        img.src = atob(unreversed);
+                        
+                        // Clean up
+                        img.removeAttribute('data-locked');
+                    } catch (error) {
+                        console.error("Failed to unlock image.");
+                    }
+                }
+                
+                // Stop observing the image once it has been triggered
+                observer.unobserve(img);
+            }
+        });
+    }, { rootMargin: "800px 0px 800px 0px" });
+
+    // Find all protected images and attach the observer
+    const images = document.querySelectorAll('.jcomic-img');
+    images.forEach(img => {
+        imageObserver.observe(img);
+    });
+});
+</script>
+</head>
+ <!-- Navigation -->
+    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">   
+	
+        <div class="container">
+            <!-- Logo and responsive toggle -->
+            <div class="navbar-header">
+                
+                <a class="navbar-brand d-none" href="/">
+                	<span class="glyphicon glyphicon-fire"></span> 
+                	JComic
+                </a>
+				<div class="form-inline navbar-right" style="display:flex">
+					<input class="form-control" type="search" id="search" name="search" placeholder="Search" aria-label="Search">
+					<button class="btn btn-outline-success my-2 my-sm-0" id="search-btn" onclick="search();">Search</button>
+				  </div>
+				  
+            </div>
+			
+            <!-- Navbar links -->
+			
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        
+                    </li>
+                </ul>
+				
+            </div>
+			
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+ <body><div class="container">
+
+
+<!--new popunder-->
+<!--trafficstar-->
+ <script type="text/javascript" src="//cdn.tsyndicate.com/sdk/v1/p.js" data-ts-spot="a63e28e8c21b476a98ec409de0599d7b" data-ts-categories="Anime,Manga,Games,Adult Games" async defer></script><!--new popunder end-->
+<!-- Heading -->
+        <div class="row">
+		<nav aria-label="breadcrumb">
+		  <ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">主頁</a></li>
+			<li class="breadcrumb-item"><a href="/eps/(C93) 娼姫物語 1">(C93) 娼姫物語 1</a></li><li class="breadcrumb-item active" aria-current="page">第1集</li> 	    </ol>
+		</nav>
+          <h1>(C93) 娼姫物語 1 (28)</h1><a href="/author/Finecraft69 (6ro-)"><button type="button" class="btn btn-primary">Finecraft69 (6ro-)<span class="badge badge-light"></span></button></a><b style='color:white'>5b371d5bc778dd1f312efb9a</b>		<p class='comic-category'>分類: </p><a href="/cat/短篇"><button type="button" class="btn btn-primary">短篇<span class="badge badge-light"></span></button></a><p id="eps">第1集</p>        </div>
+		<!--
+<a href="https://www.liquidfire.mobi/redirect?sl=16&t=dr&track=99275_184109&siteid=184109" target="_blank" class="float hidden" id="popclick">
+	<p class="fa my-float">支持營運 一天一按<br><br>サポート業務 1日1回押す</p>
+</a>
+-->
+ <script>
+document.title = document.title+" - "+$("h1").text()+" "+$("#author").text();
+if(getCookie("lq_check")!=1){
+	$('#popclick').removeClass('hidden');
+}
+	$('#popclick').on('click', function(evt) {
+    console.log(getCookie("lq_check"));
+	setCookie("lq_check",1,1);
+	$('#popclick').addClass('hidden');
+	ga('send', 'event', 'Banner', 'click', 'lq_banner');
+	//$('#popclick').hide();❎
+    //return false;//Returning false prevents the event from continuing up the chain
+	});
+</script><div class="container">
+
+<div class="row col-lg-12 col-md-12 col-xs-12">
+<button type="button" class="btn btn-primary" disabled>上一章<span class="badge badge-light"></span></button><a href="/eps/(C93) 娼姫物語 1"><button type="button" class="btn btn-primary">章節列表<span class="badge badge-light"></span></button></a><button type="button" class="btn btn-primary" disabled>下一章<span class="badge badge-light"></span></button></div>
+</div>
+<div class="row col-lg-12 col-md-12 col-xs-12">
+<div class="col-sm-12 col-xm-12 col-centered adbannerD" style="padding-top:5px">
+			<!-- JuicyAds v3.0 -->
+			<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script><ins id="563554" data-width="300" data-height="112"></ins>
+			<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':563554});</script>
+			
+		<!--JuicyAds END-->
+		</div>
+		<img class="img-responsive comic-thumb jcomic-img" src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF00.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF00.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=83c81c97c5456db5980d68e2f884cb427a221106a6f33ff568088c34cbb97b37';" alt="Page 1"><img class="img-responsive comic-thumb jcomic-img" src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF01.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF01.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=949f3000871191b276a681c30f5224535e952835c95ee4384d6ac3ad54bedac9';" alt="Page 2"><img class="img-responsive comic-thumb jcomic-img" src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF02.jpg" onerror="this.onerror=null;this.src='https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF02.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=184ec2184a88ca34e98a20e8a88395ce84733197ea01b0053b597b5d454587be';" alt="Page 3"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF03.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF03.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=c1eb6420d9ac070c1378f25c00a3864f500b4fd3b433e26f5c5d50c5b15dc96a" alt="Page 4"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF04.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF04.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=9ba604e4235cb62b2d20c5986d3e61fd92decbe85fd66ead73fa2c2b7f79f2bf" alt="Page 5"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF05.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF05.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=369a13d8417f676666cf96061efcb92cf5017fb1a340ccf25cd6ef88ebb5f5f4" alt="Page 6"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF06.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF06.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=40c1dc07f31d167f73e316fe00647e321ca2c11a503638f9e732af0cf49c27ed" alt="Page 7"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF07.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF07.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=5b0bb68731aeab35517f5d43806ca43a701644b06c3bc269110a69d253a1e06e" alt="Page 8"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF08.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF08.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=8dd28cc3b9ed45aac0d39663448a618f9df1d995f10da94ae8cb580a1c1d4f2a" alt="Page 9"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF09.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF09.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=89c82c6d7b8289e8236a6e54c712214dfc82abf0c848012ec0b37d994111da4c" alt="Page 10"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF10.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF10.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=a92d814078e882faf901ff3f3ba3c79f96e08a76eb5f01085fb8b9c3ce4fc0b3" alt="Page 11"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF11.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF11.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=3ef937b5470fc94dd4a3d4669be0b22b8540d498e7d27b1da3a318986f5bc64c" alt="Page 12"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF12.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF12.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=dc73d939fa588c5ae84587e413bff667e20f8cda2d87cabdba469e664f0ed86f" alt="Page 13"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF13.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF13.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=8c034c84cdaa39cfeb31d378b301cc39b35bba562cf3f049130b361b3cd08602" alt="Page 14"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF14.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF14.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=3886608277e00a9ce6dc8ca6587efcd8de9808aaefd7111806febef1b36aa6a5" alt="Page 15"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF15.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF15.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=4b46ec7c18fe462b538b5610daf6f2132dfbd36f6152884f6aef6b062134e6c9" alt="Page 16"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF16.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF16.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=c66df849647823657195a5cfbe8b2c1ed670269c0324dfb6ae0d737895f6ff5e" alt="Page 17"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF17.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF17.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=f1f078afa62546541e3be4cee9baeae7764d7f52b37cae8b049b3dea8e43a3b9" alt="Page 18"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF18.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF18.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=cba21b6797f28be07c2557376175fa5dea1e93529dfbbc81698ac5da882aa3df" alt="Page 19"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF19.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF19.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=e484a27b18f1cd9ce344f64c6d92d2a3463b571221fe63f3a47ec8c4ef6bc295" alt="Page 20"><div class="col-sm-12 col-xm-12 col-centered adbannerD" style="padding-top:5px">
+			<!-- JuicyAds v3.0 -->
+			<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script><ins id="563554" data-width="300" data-height="112"></ins>
+			<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':563554});</script>
+			
+		<!--JuicyAds END-->
+		</div>
+		<img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF20.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF20.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=bb2c84df9065d69878d19a897c5cd9b69b68cee3e977f8cc6e7a6f7935fd4160" alt="Page 21"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF21.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF21.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=f44755a07ff1500ef066973ce470eb7a4e0c6345e041fe6f0053e00be4133c6e" alt="Page 22"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF22.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF22.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=86f970365d74da99ec3e4c7b35d74d952da9e8ccc450b9674b54061b9f97ff92" alt="Page 23"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF23.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF23.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=a47f8c880594ddb7b68cd0e1a6b6374c1a19ea23190453c0e036f9654c2b79f1" alt="Page 24"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF24.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF24.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=51dfed9da90f9c5793405bceb8a7974f031cd0d0df8008fbbcd8fdd9b96ea871" alt="Page 25"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF25.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF25.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=5f0cfa6ae6c37c4e47682c6512740d2dfcf282022800fb5b2a2b85f8713e2a42" alt="Page 26"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF26.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF26.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=de66f1edd0872d58068c0ded17cafb701bc113ac77fc67a707b1d9141e90d868" alt="Page 27"><img class="img-responsive comic-thumb jcomic-img lazy-page" data-src="https://img.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF27.jpg" data-fallback="https://images.jcomic.net/5b371d5bc778dd1f312efb9a/1/HF27.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=32de8d9ca8be546b5273a4298ca41d16%2F20261207%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261207T061757Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=60&amp;X-Amz-Signature=b52ad77ee5c527c6a2b47d8221042759e881621b6d42ee4168d1e883cb415f92" alt="Page 28"></div>
+<div class="container">
+<div class="row col-lg-12 col-md-12 col-xs-12">
+<button type="button" class="btn btn-primary" disabled>上一章<span class="badge badge-light"></span></button><a href="/eps/(C93) 娼姫物語 1"><button type="button" class="btn btn-primary">章節列表<span class="badge badge-light"></span></button></a><button type="button" class="btn btn-primary" disabled>下一章<span class="badge badge-light"></span></button></div>
+</div>
+</div>
+        <div class="copyright">
+        	<div class="container">
+        		<p>Copyright &copy; JComic.net 2017</p>
+        	</div>
+        </div>
+	</footer>
+
+	
+    <!-- jQuery
+    <script src="js/jquery-1.11.3.min.js"></script>
+ -->
+    <!-- Bootstrap Core JavaScript -->
+    <script src="/view/js/bootstrap.min.js"></script>
+<style>
+  img.lazy-page {
+    min-height: 500px;
+    width: 100%;
+    background: #1a1a1a;
+  }
+</style>
+
+<script>
+(function () {
+  function initComicLoader() {
+    const MAX_CONCURRENT = 8;
+    const PRELOAD_AHEAD = 10; // Preload 10 pages ahead (e.g., viewing page 30 loads up to page 40)
+    let activeLoads = 0;
+    const queue = [];
+    const allLazy = Array.from(document.querySelectorAll("img.lazy-page"));
+    let highestTargetIndex = PRELOAD_AHEAD - 1; // Initial preload: first 10 lazy pages
+
+    function enqueueRange(maxIdx) {
+      const limit = Math.min(maxIdx, allLazy.length - 1);
+      for (let i = 0; i <= limit; i++) {
+        const img = allLazy[i];
+        if (img && img.dataset.queued !== "1" && img.dataset.src) {
+          img.dataset.queued = "1";
+          observer.unobserve(img);
+          queue.push(img);
+        }
+      }
+      processQueue();
+    }
+
+    function processQueue() {
+      while (activeLoads < MAX_CONCURRENT && queue.length > 0) {
+        const img = queue.shift();
+        if (!img.dataset.src) continue;
+
+        activeLoads++;
+        img.onload = function () {
+          img.classList.remove("lazy-page");
+          img.style.minHeight = "auto";
+          activeLoads--;
+          processQueue();
+        };
+        img.onerror = function () {
+          if (img.dataset.fallback) {
+            const fb = img.dataset.fallback;
+            img.removeAttribute("data-fallback");
+            img.src = fb;
+            return;
+          }
+          activeLoads--;
+          processQueue();
+        };
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        let updated = false;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const idx = allLazy.indexOf(entry.target);
+            if (idx !== -1) {
+              // When the user scrolls near idx, preload up to idx + PRELOAD_AHEAD (10 pages ahead)
+              const newTarget = idx + PRELOAD_AHEAD;
+              if (newTarget > highestTargetIndex) {
+                highestTargetIndex = newTarget;
+                updated = true;
+              }
+            }
+          }
+        });
+        if (updated) {
+          enqueueRange(highestTargetIndex);
+        }
+      },
+      { rootMargin: "1500px 0px" }
+    );
+
+    allLazy.forEach(function (img) {
+      observer.observe(img);
+    });
+
+    // Load only the initial 10 lazy pages on page open, then stop until scrolling
+    enqueueRange(highestTargetIndex);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initComicLoader);
+  } else {
+    initComicLoader();
+  }
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"127f9ba9c7e9426db5b5cdf8c544659c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<html>
+

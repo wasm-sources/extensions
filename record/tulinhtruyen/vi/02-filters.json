@@ -1,0 +1,91 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 5308336236041321626
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Sắp xếp theo",
+   "values": [
+    "Lượt xem nhiều nhất (Top View)",
+    "Chương mới cập nhật",
+    "Mới đăng gần đây",
+    "Tên truyện (A-Z)"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Trạng thái",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Đang tiến hành",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Đã hoàn thành",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Tạm ngưng",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Đã hủy",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Xuất xứ",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga (Nhật Bản)",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa (Hàn Quốc)",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua (Trung Quốc)",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Truyện tranh Việt",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796610047331
+}

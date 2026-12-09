@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script id="agc-anti-mirror">
+(function (cfg) {
+    function isAllowed(h) {
+        h = String(h || '').toLowerCase().replace(/\.$/, '');
+        return cfg.hosts.indexOf(h) !== -1 || cfg.wild.some(function (suffix) {
+            return h.slice(-suffix.length) === suffix;
+        });
+    }
+
+    var host = location.hostname.toLowerCase().replace(/\.$/, '');
+    var allowed = isAllowed(host);
+
+    // URL navigasi asli dari performance entry (proxy kadang mengubah location lewat history API), cadangan location.
+    var url = location;
+    try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav && nav.name) { url = new URL(nav.name); }
+    } catch (e) {}
+
+    var path = url.pathname;
+    var proxied = false;
+    [cfg.home, cfg.home.indexOf('www.') === 0 ? cfg.home.slice(4) : 'www.' + cfg.home].forEach(function (h) {
+        ['/_cdn/' + h, '/' + h].forEach(function (p) {
+            if (path.toLowerCase().indexOf(p) === 0 && (path.length === p.length || path.charAt(p.length) === '/')) {
+                path = path.slice(p.length) || '/';
+                proxied = true;
+            }
+        });
+    });
+
+    // Dipasang dalam iframe oleh domain yang tidak diizinkan? (induk lintas origin tidak bisa dibaca → pakai ancestorOrigins)
+    var framer = '';
+    if (window.top !== window.self) {
+        try {
+            framer = window.top.location.hostname;
+        } catch (e) {
+            try { framer = new URL(location.ancestorOrigins[0]).hostname; } catch (e2) { framer = '?'; }
+        }
+    }
+    var framed = framer !== '' && framer !== location.hostname && !isAllowed(framer);
+
+    if (allowed && !proxied && !framed) { return; }
+
+    var target = cfg.origin + path + url.search + url.hash;
+    var report = !allowed ? host : (framed && framer !== '?' ? framer : '');
+    try {
+        if (report && navigator.sendBeacon) {
+            var data = new FormData();
+            data.append('host', report);
+            navigator.sendBeacon(cfg.report, data);
+        }
+    } catch (e) {}
+
+    if (framed) {
+        try { window.top.location.replace(target); return; } catch (e) {}
+        document.documentElement.style.display = 'none';
+        return;
+    }
+    location.replace(target);
+})({"home":"www.manhwaindo.my","origin":"https://www.manhwaindo.my","hosts":["www.manhwaindo.my","manhwaindo.my"],"wild":[".translate.goog"],"report":"https://www.manhwaindo.my/wp-admin/admin-ajax.php?action=agc_am_report"});
+</script>
+    <title>Daftar Komik — ManhwaIndo | Manga, Manhwa &#038; Manhua Lengkap</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="description" content="Jelajahi daftar komik ManhwaIndo: manga, manhwa, dan manhua bahasa Indonesia lengkap. Filter sesuai genre, status, dan tipe favoritmu.">
+<link rel="canonical" href="https://www.manhwaindo.my/series/">
+<meta name="agc-trace" content="7257dd7ff3db">
+<script id="agc-slow-connection-boot">
+window.agcSlowConnection = window.agcSlowConnection || function () {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+
+    if (! c) {
+        return false;
+    }
+
+    if (c.saveData) {
+        return true;
+    }
+
+    return c.effectiveType === 'slow-2g' || c.effectiveType === '2g' || c.effectiveType === '3g';
+};
+</script>
+    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//i.88cdn.cloud' />
+<link rel='dns-prefetch' href='//v7.kiryuu.to' />
+<link rel='dns-prefetch' href='//cvr.voratoon.id' />
+<link rel='dns-prefetch' href='//klik.top' />
+<link rel='dns-prefetch' href='//aksesin.top' />
+<link rel='dns-prefetch' href='//gacor.zone' />
+<link rel='dns-prefetch' href='//mamba.top-vip.online' />
+<link rel='dns-prefetch' href='//kps.link-mantap.ink' />
+<link rel='dns-prefetch' href='//wongso.top-vip.online' />
+<link rel='dns-prefetch' href='//cek.to' />
+<link rel='preconnect' href='https://imgx-id.gmbr.pro' />
+<link rel='preconnect' href='https://upload.gmbr.pro' />
+<link rel='preconnect' href='https://kacu.gmbr.pro' />
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Feed" href="https://www.manhwaindo.my/feed/" />
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Comments Feed" href="https://www.manhwaindo.my/comments/feed/" />
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ManhwaIndo">
+<meta property="og:title" content="Daftar Komik — ManhwaIndo | Manga, Manhwa &#038; Manhua Lengkap">
+<meta property="og:description" content="Jelajahi daftar komik ManhwaIndo: manga, manhwa, dan manhua bahasa Indonesia lengkap. Filter sesuai genre, status, dan tipe favoritmu.">
+<meta property="og:url" content="https://www.manhwaindo.my/series/">
+<meta property="og:image" content="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daftar Komik — ManhwaIndo | Manga, Manhwa &#038; Manhua Lengkap">
+<meta name="twitter:description" content="Jelajahi daftar komik ManhwaIndo: manga, manhwa, dan manhua bahasa Indonesia lengkap. Filter sesuai genre, status, dan tipe favoritmu.">
+<meta name="twitter:image" content="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox.png">
+<link rel="alternate" type="application/rss+xml" title="ManhwaIndo &raquo; Manga Feed" href="https://www.manhwaindo.my/series/feed/" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.manhwaindo.my/#website","url":"https://www.manhwaindo.my/","name":"ManhwaIndo","inLanguage":"id-ID"},{"@type":"CollectionPage","@id":"https://www.manhwaindo.my/series/#collection","name":"Daftar Komik","url":"https://www.manhwaindo.my/series/","description":"Jelajahi daftar komik ManhwaIndo: manga, manhwa, dan manhua bahasa Indonesia lengkap. Filter sesuai genre, status, dan tipe favoritmu.","inLanguage":"id-ID"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.manhwaindo.my/"},{"@type":"ListItem","position":2,"name":"Daftar Komik","item":"https://www.manhwaindo.my/series/"}]}]}</script>
+    <script id="agc-image-fallback">
+    (function () {
+        document.addEventListener('error', function (event) {
+            var img = event.target;
+            if (!img || img.tagName !== 'IMG' || img.dataset.agcFallback) return;
+            // 1.28.0: Mode Hemat sedang mencoba proxy berikutnya / gambar asli untuk gambar ini (hemat.js). Dulu kotak
+            // "gagal dimuat" langsung menggantikan <img>, jadi janji "otomatis kembali ke gambar asli" tidak jalan.
+            if (img.dataset.agcHemat === '1' && img.dataset.agcProxy !== 'original') return;
+            img.dataset.agcFallback = '1';
+
+            var original = img.currentSrc || img.src;
+            var fallback = document.createElement('div');
+            fallback.className = 'agc-img-fallback' + (img.className ? ' ' + img.className : '');
+            fallback.setAttribute('role', 'img');
+            fallback.setAttribute('aria-label', 'Gambar gagal dimuat');
+            fallback.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="2" y2="22"/><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"/><line x1="13.5" x2="6" y1="13.5" y2="21"/><line x1="18" x2="21" y1="12" y2="15"/><path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"/><path d="M21 15V5a2 2 0 0 0-2-2H9"/></svg><span>Gambar gagal dimuat. Klik untuk coba lagi.</span>';
+
+            fallback.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                img.dataset.agcFallback = '';
+                img.src = original + (original.indexOf('?') === -1 ? '?' : '&') + 'agc_retry=' + Date.now();
+                if (fallback.parentNode) {
+                    fallback.parentNode.replaceChild(img, fallback);
+                }
+            });
+
+            if (img.parentNode) {
+                img.parentNode.replaceChild(fallback, img);
+            }
+        }, true);
+    })();
+    </script>
+    <style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style type="text/css">@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:normal;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/opsz/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'DM Sans';font-style:italic;font-weight:100 1000;src:url(/cf-fonts/v/dm-sans/5.2.8/latin-ext/opsz/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+<link rel='stylesheet' id='agc-child-ui-base-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui-base.css?ver=1.28.0' media='all' />
+<link rel='stylesheet' id='agc-child-ui-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui.css?ver=1.28.0' media='all' />
+<link rel='stylesheet' id='agc-child-ui-pages-css' href='https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/css/ui-pages.css?ver=1.28.0' media='all' />
+<link rel="https://api.w.org/" href="https://www.manhwaindo.my/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.manhwaindo.my/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel="icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.manhwaindo.my/wp-content/uploads/2026/09/cropped-manhwaindox-270x270.png" />
+	<meta name="d2984f7e3822dfdfd7af82ed0f5a10281850c3b6" content="d2984f7e3822dfdfd7af82ed0f5a10281850c3b6" />	</head>
+<body class="archive post-type-archive post-type-archive-manga wp-embed-responsive wp-theme-manhwaindo-v11 wp-child-theme-manhwaindo-child bm-has-bottomnav">
+    <a class="agc-skip" href="#agc-content">Langsung ke konten</a>
+    <div class="bm-app">
+	<header class="bm-header" x-data="{ showUserMenu: false }">
+	<div class="bm-header__bar" x-data="mangaSearchComponent()" @click.outside="query = ''; showRecent = false" @keydown.escape="showSearch = false">
+		<button type="button" class="bm-icon-btn bm-only-mobile" data-agc-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+		<a class="bm-logo" href="https://www.manhwaindo.my/" rel="home">
+							<span>ManhwaIndo</span>
+					</a>
+					<nav class="bm-nav" aria-label="Menu utama">
+				<ul id="menu-menu-atas" class="bm-nav__list"><li id="menu-item-3083" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-3083"><a href="https://www.manhwaindo.my">Home</a></li>
+<li id="menu-item-13451" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13451"><a href="https://www.manhwaindo.my/explore/">Explore</a></li>
+<li id="menu-item-13452" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13452"><a href="https://www.manhwaindo.my/history/">History</a></li>
+<li id="menu-item-13453" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13453"><a href="https://www.manhwaindo.my/bookmark/">Bookmark</a></li>
+<li id="menu-item-13454" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13454"><a href="https://www.manhwaindo.my/a-z/">A-Z</a></li>
+<li id="menu-item-86870" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86870"><a href="https://www.manhwaindo.my/request/">Request</a></li>
+</ul>			</nav>
+				<div class="bm-header__tools">
+			<a href="https://www.manhwaindo.my/?agc_random=1" class="bm-icon-btn bm-hide-mobile-alt" title="Series acak" aria-label="Buka series acak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></a>
+			<button type="button" class="bm-icon-btn bm-only-mobile" @click="toggleSearch()" :aria-expanded="showSearch ? 'true' : 'false'" aria-controls="bm-search" aria-label="Cari"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+			<div id="bm-search" class="bm-search" :class="showSearch ? 'is-open' : ''">
+				<form role="search" method="get" class="bm-search__form" action="https://www.manhwaindo.my/" @submit="remember(query)">
+					<label class="bm-sr" for="bm-search-input">Cari judul series</label>
+					<span class="bm-search__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+					<input id="bm-search-input" type="search" name="s" class="bm-search__input" placeholder="Cari judul series..." value=""
+						x-model="query" x-ref="searchInput" @focus="showRecent = true" autocomplete="off"
+						@keydown.arrow-down.prevent="moveActive(1)" @keydown.arrow-up.prevent="moveActive(-1)" @keydown.enter="openActive($event)">
+				</form>
+				<div class="bm-search__results" x-show="results.length || query.length > 0 || (showRecent && recent.length > 0)" x-cloak aria-live="polite">
+					<template x-if="showRecent && query.length === 0 && recent.length > 0">
+						<div>
+							<p class="bm-search__msg">Pencarian terakhir</p>
+							<template x-for="term in recent" :key="term">
+								<button type="button" class="bm-search__recent" @click="query = term; showRecent = false"><span x-text="term"></span></button>
+							</template>
+						</div>
+					</template>
+					<template x-if="query.length > 0 && query.length < 2"><p class="bm-search__msg">Ketik minimal 2 karakter untuk mencari.</p></template>
+					<template x-if="loading">
+						<div class="bm-search__msg" style="display:grid;gap:8px"><div class="bm-skel" style="height:44px"></div><div class="bm-skel" style="height:44px"></div><div class="bm-skel" style="height:44px"></div></div>
+					</template>
+					<template x-if="!loading && error && query.length > 1">
+						<div class="bm-search__msg" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Gagal memuat. Coba lagi.</span><button type="button" class="bm-btn bm-btn--secondary bm-btn--sm" @click="fetchResults()">Coba Lagi</button></div>
+					</template>
+					<template x-if="!loading && !error && results.length === 0 && query.length > 1">
+						<div class="bm-search__msg bm-search__empty">
+							<p>Tidak ada hasil untuk <b x-text="query"></b>.</p>
+							<div class="bm-search__empty-actions">
+																	<a class="bm-btn bm-btn--primary bm-btn--sm" :href="'https://www.manhwaindo.my/?s=' + encodeURIComponent(query) + '#agc-request'" @click="remember(query)">Request Series</a>
+																									<a class="bm-btn bm-btn--secondary bm-btn--sm" href="https://manhwaland.io/" target="_blank" rel="nofollow noopener">Cek di ManhwaLand</a>
+															</div>
+						</div>
+					</template>
+					<div role="listbox" aria-label="Hasil pencarian" x-show="results.length">
+						<template x-for="(item, index) in results" :key="item.url">
+							<a :href="item.url" role="option" class="bm-search__item" :class="index === activeIndex ? 'is-active' : ''" :aria-selected="index === activeIndex ? 'true' : 'false'" @click="remember(query); $event.stopPropagation()">
+								<img :src="item.thumbnail || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2736%27 height=%2754%27/%3E'" alt="" width="36" height="54" loading="lazy">
+								<span style="flex:1;min-width:0;font-size:14px;font-weight:600" x-text="item.title"></span>
+								<span class="bm-badge bm-badge--sm" x-show="item.chapter" x-text="'Ch. ' + item.chapter"></span>
+							</a>
+						</template>
+					</div>
+				</div>
+			</div>
+							<a href="https://www.manhwaindo.my/login/" class="bm-login">Login</a>
+					</div>
+	</div>
+	<nav id="site-navigation" class="bm-menu-panel" aria-label="Menu utama HP">
+					<ul id="menu-menu-atas-1" class="menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-3083"><a href="https://www.manhwaindo.my">Home</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13451"><a href="https://www.manhwaindo.my/explore/">Explore</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13452"><a href="https://www.manhwaindo.my/history/">History</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13453"><a href="https://www.manhwaindo.my/bookmark/">Bookmark</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13454"><a href="https://www.manhwaindo.my/a-z/">A-Z</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-86870"><a href="https://www.manhwaindo.my/request/">Request</a></li>
+</ul>			</nav>
+</header>
+<span id="agc-content" tabindex="-1"></span>
+
+<script>
+function mangaSearchComponent() {
+    return {
+        query: '',
+        results: [],
+        loading: false,
+        error: false,
+        activeIndex: -1,
+        recent: [],
+        showRecent: false,
+        showSearch: false,
+        timeout: null,
+		showResults: false,
+
+        loadRecent() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('agc_recent_search') || '[]');
+                this.recent = Array.isArray(saved) ? saved : [];
+            } catch (e) {
+                this.recent = [];
+            }
+        },
+
+        remember(term) {
+            term = (term || '').trim();
+
+            if (term.length < 2) {
+                return;
+            }
+
+            this.recent = [term].concat(this.recent.filter(item => item !== term)).slice(0, 5);
+
+            try {
+                localStorage.setItem('agc_recent_search', JSON.stringify(this.recent));
+            } catch (e) {
+                // abaikan bila localStorage tidak tersedia
+            }
+        },
+
+        toggleSearch() {
+            this.showSearch = !this.showSearch;
+
+            if (this.showSearch) {
+                this.$nextTick(() => {
+                    if (this.$refs.searchInput) {
+                        this.$refs.searchInput.focus();
+                    }
+                });
+            }
+        },
+
+        moveActive(delta) {
+            if (!this.results.length) {
+                return;
+            }
+
+            this.activeIndex = (this.activeIndex + delta + this.results.length) % this.results.length;
+        },
+
+        openActive(event) {
+            const item = this.results[this.activeIndex];
+
+            if (item && item.url) {
+                if (event) {
+                    event.preventDefault();
+                }
+
+                window.location.href = item.url;
+                return true;
+            }
+
+            // Tanpa pilihan aktif: biarkan Enter melakukan submit form pencarian.
+            return false;
+        },
+
+        async fetchResults() {
+            if (this.query.length < 2) {
+                this.results = [];
+                this.error = false;
+                this.loading = false; // F15: spinner tidak macet saat input dipendekkan.
+                this.activeIndex = -1;
+                return;
+            }
+
+            const query = this.query;
+            this.loading = true;
+            this.error = false;
+
+            try {
+                const response = await fetch(`https://www.manhwaindo.my/wp-admin/admin-ajax.php?action=manga_search&q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = Array.isArray(data) ? data : [];
+            } catch (e) {
+                if (query !== this.query) {
+                    return;
+                }
+
+                this.results = [];
+                this.error = true;
+            } finally {
+                if (query === this.query) {
+                    this.loading = false;
+                    this.activeIndex = -1;
+                }
+            }
+        },
+
+        init() {
+            this.loadRecent();
+
+            this.$watch('query', value => {
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => {
+                    this.fetchResults();
+                }, 300);
+            });
+        }
+    }
+}
+</script>
+
+	<main id="main" class="bm-container bm-stack bm-stack--page">
+		<div class="bm-slot" data-slot="klan_top" style="--bm-slot-h:100px;--bm-slot-h-lg:90px"><span class="bm-slot__label">Iklan · <a class="bm-slot__vip" href="https://www.manhwaindo.my/vip/">Hilangkan iklan</a></span><div class="klan klan-top"><a href="https://cek.to/manhwaindoo36"
+   rel="nofollow noopener"
+   target="_blank">
+    <picture>
+        <!-- Mobile -->
+        <source
+            media="(max-width: 768px)"
+            srcset="https://i.ibb.co.com/sdQCtj8F/Bandar36-Banner-Iklan-GIF-720x180-2.gif">
+
+        <!-- Desktop / fallback -->
+        <img
+            src="https://i.88cdn.cloud/EVG8NlJKOL2z.gif"
+            alt="Advertisement Bandar36"
+            width="100%"
+            height="auto"
+            loading="lazy"
+            decoding="async"
+            style="display:block; width:100%; height:auto;">
+    </picture>
+</a>
+
+<a href="https://cek.to/manhwahoki/"><img alt="Iklan" src="https://i.88cdn.cloud/tOqCsmARgD8i.gif" width="550" height="68" loading="lazy"></a>
+<a href="https://klik.zeus.fun/Mindo"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/tWwZ1eVIvo9T/K728x901_20260930_180211_904.gif" width="550" height="68" loading="lazy"></a>
+<a href="https://gacor.zone/scomanhwa"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/BBW5KHUZQqRS/banner-iklan-sigacor88_20261001_201621_419.gif" width="550" height="68" loading="lazy"></a>
+<a href="https://menujupenta.site/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-pentaslot_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://akseskaiko.cam/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-kaikoslot_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://terbangrusia.site/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-rusia777_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://kegz.site/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-gaza88_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://goratu.site/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-ratu89_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://bergurukecina.fun/cn7"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-cina777_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://injd.site/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-judi89_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://goid.space/login"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-indo666_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://orangarab.fun/777"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/2026-01-21-16h20m16s-attachments/Anime-arab777_20260121_173019.gif" loading="lazy" width="550" height="68"></a>
+
+
+
+
+<a href="https://aksesin.top/mhwindomcd"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/yLrQH5uB0XeJ/macaudewa_20261002_185049_395.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://aksesin.top/mhwinhkd"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/yLrQH5uB0XeJ/hokidewa_20261002_185049_477.gif" loading="lazy" width="550" height="68"></a>
+
+
+
+
+
+
+<a href="https://klik.top/z7tkf"><img alt="Iklan" src="https://i.88cdn.cloud/AhhKcBA7sxjr.gif" loading="lazy" width="550" height="68"></a>
+
+<a href="https://klik.top/manhwaindo"><img alt="Iklan" src="https://i.88cdn.cloud/CrxYRNACNTfQ.gif" loading="lazy" width="550" height="68"></a>
+
+<a href="https://klik.best/n0Yeoq"><img alt="Iklan" src="https://i.88cdn.cloud/hCarndpnRgQA.gif" loading="lazy" width="550" height="68"></a>
+
+<a href="https://dw.zeus.fun/3Kmk7u"><img alt="Iklan" src="https://i.88cdn.cloud/Hdl0jQdRvWDh.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://bts-alt.link/manhwaindo"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/FnbavgnHCI5Y/KomikIndo_20261005_143330_072.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://linkbio.it.com/momoplay013"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/cisO8F9Z0KfR/momoplay720x90_20261017_171948_782.gif" loading="lazy" width="550" height="68"></a>
+
+<a href="https://mamba.top-vip.online/WINx12"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/OxBcoVmCzRzX/MAMBA_720x90_white_20261011_105906_405.gif" loading="lazy" width="550" height="68"></a>
+<a href="https://kps.link-mantap.ink/vip10a302"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/Bs1R6B4X8DeR/Banner-728x90_20260216_122448_114.webp" loading="lazy" width="550" height="68"></a>
+<a href="https://wongso.top-vip.online/WOGs22"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/Bs1R6B4X8DeR/wongso_720x90_white_20260216_122448_979.webp" loading="lazy" width="550" height="68"></a>
+<a href=" https://gacor.vin/manhwabm"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/rp7677BWUI2i/https---gudang88_vip-uploads-images-bm88-iklan-banner_20261122_103604_877.gif" loading="lazy" width="550" height="68"></a></div></div>		    <div class="bm-archive" x-data="{ mode: (function () { try { return localStorage.getItem('view_mode') || 'grid'; } catch (e) { return 'grid'; } })() }" x-init="$watch('mode', function (v) { try { localStorage.setItem('view_mode', v); } catch (e) {} })">
+    <div class="bm-filterbar" x-data="{ open: window.innerWidth >= 1024 }" @keydown.escape.window="if (open && window.innerWidth < 1024) { open = false; $refs.toggle.focus(); }">
+        <h1 class="bm-page-title">Daftar Komik</h1>
+        <div class="bm-toolbar">
+            <button type="button" class="bm-btn bm-btn--secondary bm-filter-btn" x-ref="toggle" aria-haspopup="dialog" aria-controls="bm-filter-panel" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open; if (open) { $nextTick(() => { if (window.innerWidth < 1024) { $refs.panel.focus(); } }); }">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                Filter
+                <span class="bm-filter-btn__count" aria-label="1 filter aktif">1</span>            </button>
+            <a class="bm-icon-btn bm-az" href="https://www.manhwaindo.my/az-list/" aria-label="Daftar Komik A–Z" title="Daftar Komik A–Z">A–Z</a>
+                <div class="bm-viewtoggle" role="group" aria-label="Mode tampilan">
+        <button type="button" class="bm-viewtoggle__btn" aria-label="Tampilan kisi" :aria-pressed="mode !== 'list' ? 'true' : 'false'" aria-pressed="true" @click="mode = 'grid'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+        <button type="button" class="bm-viewtoggle__btn" aria-label="Tampilan daftar" :aria-pressed="mode === 'list' ? 'true' : 'false'" aria-pressed="false" @click="mode = 'list'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="3" y="14" width="6" height="6" rx="1.5"/><path d="M13 6h8M13 9h5M13 16h8M13 19h5"/></svg></button>
+    </div>
+            </div>
+
+                    <div class="bm-chips bm-active-filters">
+                                    <a href="https://www.manhwaindo.my/series/" class="bm-chip is-active" title="Hapus filter ini">
+                        <span>Urutan: Terbaru Ditambahkan</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>                        <span class="bm-sr">(hapus)</span>
+                    </a>
+                                <a href="https://www.manhwaindo.my/series/" class="bm-btn bm-btn--ghost bm-btn--sm">Reset Filter</a>
+            </div>
+        
+        <div class="bm-sheet-backdrop" x-show="open" x-cloak @click="open = false"></div>
+        <form method="get" action="https://www.manhwaindo.my/series/" id="bm-filter-panel" class="bm-filter" x-ref="panel" tabindex="-1" x-show="open" x-cloak :role="window.innerWidth < 1024 ? 'dialog' : 'region'" :aria-modal="window.innerWidth < 1024 ? 'true' : null" aria-label="Filter Daftar Komik">
+                        <div class="bm-filter__head">
+                <h2 class="bm-filter__title">Filter</h2>
+                <button type="button" class="bm-icon-btn bm-icon-btn--plain" @click="open = false; $refs.toggle.focus()" aria-label="Tutup filter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="bm-filter__body">
+                <div class="bm-filter__fields">
+                    <div class="bm-field">
+                        <label class="bm-label" for="bm-f-title">Judul</label>
+                        <input class="bm-input" type="text" id="bm-f-title" name="title" placeholder="Judul" value="">
+                    </div>
+                    <div class="bm-field">
+                        <label class="bm-label" for="bm-f-author">Penulis</label>
+                        <input class="bm-input" type="text" id="bm-f-author" name="author" placeholder="Penulis" value="">
+                    </div>
+                    <div class="bm-field">
+                        <label class="bm-label" for="bm-f-artist">Artist</label>
+                        <input class="bm-input" type="text" id="bm-f-artist" name="artist" placeholder="Artist" value="">
+                    </div>
+                    <div class="bm-field">
+                        <label class="bm-label" for="bm-f-sort">Urutkan</label>
+                        <select class="bm-input" name="sort" id="bm-f-sort">
+                                                            <option value="modified" >Update Terbaru</option>
+                                                            <option value="title" >Judul A–Z</option>
+                                                            <option value="date"  selected='selected'>Terbaru Ditambahkan</option>
+                                                            <option value="views" >Paling Banyak Dibaca</option>
+                                                    </select>
+                    </div>
+                </div>
+                <fieldset class="bm-fieldset">
+                    <legend class="bm-label">Status</legend>
+                    <div class="bm-chips">
+                        <label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="status" value="" checked><span>Semua</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="status" value="Ongoing"><span>Ongoing</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="status" value="Completed"><span>Completed</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="status" value="Hiatus"><span>Hiatus</span></label>                    </div>
+                </fieldset>
+                <fieldset class="bm-fieldset">
+                    <legend class="bm-label">Tipe</legend>
+                    <div class="bm-chips">
+                        <label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="" checked><span>Semua</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="Manga"><span>Manga</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="Manhua"><span>Manhua</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="Manhwa"><span>Manhwa</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="Comic"><span>Comic</span></label><label class="bm-chip bm-choice"><input class="bm-choice__input" type="radio" name="type" value="Novel"><span>Novel</span></label>                    </div>
+                </fieldset>
+                                    <fieldset class="bm-fieldset">
+                        <legend class="bm-label">Genre</legend>
+                        <div class="bm-chips">
+                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value=""><span></span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="4-koma"><span>4-Koma</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="action"><span>Action</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="adaptation"><span>Adaptation</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="adult"><span>Adult</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="adventure"><span>Adventure</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="animal"><span>Animal</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="animals"><span>Animals</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="apocalypse"><span>apocalypse</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="beasts"><span>Beasts</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="bocil"><span>Bocil</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="boys-love"><span>Boys&#039; Love</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="childhood-friends"><span>Childhood Friends</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="comedy"><span>Comedy</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="comic"><span>Comic</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="cooking"><span>Cooking</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="crime"><span>Crime</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="crossdressing"><span>Crossdressing</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="dark-fantasy"><span>Dark Fantasy</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="demon"><span>Demon</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="demons"><span>Demons</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="doujinshi"><span>Doujinshi</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="drama"><span>Drama</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="drama-supernatural"><span>Drama Supernatural</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="ecchi"><span>Ecchi</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="entertainment"><span>Entertainment</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="fantas"><span>Fantas</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="fantasy"><span>Fantasy</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="fight"><span>Fight</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="fighting"><span>Fighting</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="full-color"><span>Full Color</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="game"><span>Game</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="games"><span>Games</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="gender-bender"><span>Gender Bender</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="genderswap"><span>Genderswap</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="ghosts"><span>Ghosts</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="girls"><span>Girls</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="girls-love"><span>Girls&#039; Love</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="gore"><span>gore</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="gyaru"><span>Gyaru</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="harem"><span>Harem</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="hentai"><span>HENTAI</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="hero"><span>Hero</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="historical"><span>Historical</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="horror"><span>Horror</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="incest"><span>Incest</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="isekai"><span>Isekai</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="ishuzoku-tsuihou-concafe"><span>Ishuzoku Tsuihou Concafe</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="josei"><span>Josei</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="joseiw"><span>Josei(W)</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="kids"><span>Kids</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="leveling"><span>Leveling</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="life"><span>Life</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="loli"><span>Loli</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="lolicon"><span>Lolicon</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="long-strip"><span>Long Strip</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="magic"><span>Magic</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="magical-girls"><span>Magical Girls</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="manhwa"><span>Manhwa</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="martial"><span>Martial</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="martial-art"><span>Martial Art</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="martial-arts"><span>Martial Arts</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="mature"><span>Mature</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="mecha"><span>Mecha</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="medical"><span>Medical</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="military"><span>Military</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="mirror"><span>Mirror</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="monster-girls"><span>Monster Girls</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="monsters"><span>Monsters</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="murim"><span>Murim</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="music"><span>Music</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="mystery"><span>Mystery</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="office"><span>Office</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="office-workers"><span>Office Workers</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="one-shot"><span>One-Shot</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="oneshot"><span>Oneshot</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="philosophical"><span>Philosophical</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="police"><span>Police</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="post-apocalyptic"><span>Post-Apocalyptic</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="project"><span>Project</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="psychological"><span>Psychological</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="regression"><span>Regression</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="reincarnation"><span>Reincarnation</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="revenge"><span>Revenge</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="rofan"><span>Rofan</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="romance"><span>Romance</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="royalty"><span>Royalty</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="school"><span>School</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="school-life"><span>School Life</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="sci-fi"><span>Sci-fi</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="seinen"><span>Seinen</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="seinenm"><span>Seinen(M)</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="seinin"><span>Seinin</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="sexual-violence"><span>Sexual Violence</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shotacon"><span>Shotacon</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shoujo"><span>Shoujo</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shoujo-ai"><span>Shoujo Ai</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shoujog"><span>Shoujo(G)</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shounen"><span>Shounen</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shounen-ai"><span>Shounen Ai</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="shounenb"><span>Shounen(B)</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="slice-of-life"><span>Slice of Life</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="smut"><span>Smut</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="sport"><span>Sport</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="sports"><span>Sports</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="super-power"><span>Super Power</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="superhero"><span>Superhero</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="supernatural"><span>Supernatural</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="supranatural"><span>Supranatural</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="survival"><span>Survival</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="system"><span>System</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="thriller"><span>Thriller</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="time-travel"><span>Time Travel</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="traged"><span>Traged</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="tragedy"><span>Tragedy</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="transmigration"><span>Transmigration</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="vampire"><span>Vampire</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="video-games"><span>Video Games</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="villainess"><span>Villainess</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="web-comic"><span>Web Comic</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="webtoon"><span>Webtoon</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="webtoons"><span>Webtoons</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="wuxia"><span>Wuxia</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="xianxia"><span>Xianxia</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="yaoi"><span>Yaoi</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="yuri"><span>Yuri</span></label>                                                            <label class="bm-chip bm-choice"><input class="bm-choice__input" type="checkbox" name="genre[]" value="zombies"><span>Zombies</span></label>                                                    </div>
+                    </fieldset>
+                            </div>
+            <div class="bm-filter__actions">
+                <a href="https://www.manhwaindo.my/series/" class="bm-btn bm-btn--secondary">Reset Filter</a>
+                <button type="submit" class="bm-btn bm-btn--primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>                    Cari
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <p class="bm-count">Menampilkan <b>10,799</b> series — halaman 1.</p>    <ul class="bm-grid bm-archive-grid" :class="mode === 'list' ? 'is-list' : ''">    <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/i-love-amy/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/i/i-love-amy/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="eager" fetchpriority="high">
+                                    <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">I Love Amy</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/kamudo-kaze-no-kamudo/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/k/kamudo-kaze-no-kamudo/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">KAMUDO &#8211; Kaze no Kamudo</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/suna-mahou-de-suna-no-oukoku-wo-tsukurou-sabaku-ni-tsuihou-sareta-kara-ganbatte-sokoku-ijou-no-kokka-wo-tatete-mita/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/s/suna-mahou-de-suna-no-oukoku-wo-tsukurou-sabaku-ni-tsuihou-sareta-kara-ganbatte-sokoku-ijou-no-kokka-wo-tatete-mita/thumbnail.jpg" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">Suna Mahou de Suna no Oukoku wo Tsukurou: Sabaku ni Tsuihou Sareta kara Ganbatte Sokoku Ijou no Kokka wo Tatete Mita</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/return-of-the-sword-god-rank-civil-servant/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/r/return-of-the-sword-god-rank-civil-servant/thumbnail.png" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 96</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Return of the Sword God-Rank Civil Servant</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/otome-game-no-akuyaku-kizoku-ni-tensei-shita-node-kane-no-chikara-de-main-heroine-o-kattemita/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/o/otome-game-no-akuyaku-kizoku-ni-tensei-shita-node-kane-no-chikara-de-main-heroine-o-kattemita/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">Otome Game no Akuyaku Kizoku ni Tensei Shita node, Kane no Chikara de Main Heroine o Kattemita.</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/man-of-the-aftermath/">
+        <span class="bm-cover">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 6</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Man Of The Aftermath</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/arigatou-cheat-tonzura-youjo-wa-my-pace-ni-isekai-o-tannou-suru-koto-ni-shimashita/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/a/arigatou-cheat-tonzura-youjo-wa-my-pace-ni-isekai-o-tannou-suru-koto-ni-shimashita/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                                    <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Arigatou Cheat! Tonzura Youjo wa My Pace ni Isekai o Tannou Suru koto ni shimashita</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/rise-of-the-living-forge/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/r/rise-of-the-living-forge/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 8</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Rise of The Living Forge</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/mermaid-trap/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/m/mermaid-trap/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 3</span>            <span class="bm-badge bm-badge--manhwa bm-badge--sm bm-cover__br">Manhwa</span>        </span>
+        <span class="bm-card__title">Mermaid Trap</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/saikai-no-yuusha/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/s/saikai-no-yuusha/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 5</span>            <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">Saikai no Yuusha</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/watashi-datte-seishun-shitai-desu-yo-hontou-wa/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/w/watashi-datte-seishun-shitai-desu-yo-hontou-wa/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 6</span>            <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">Watashi Datte Seishun Shitai Desu yo, Hontou wa.</span>
+            </a>
+    </li>
+        <li class="bm-card-wrap">
+    <a class="bm-card series" href="https://www.manhwaindo.my/series/obake-over-care/">
+        <span class="bm-cover">
+                            <img src="http://imgx-id.gmbr.pro/uploads/manga-images/o/obake-over-care/thumbnail.webp" alt="" width="200" height="300" decoding="async" loading="lazy">
+                        <span class="bm-badge bm-badge--sm bm-cover__tl">Ch. 1</span>            <span class="bm-badge bm-badge--manga bm-badge--sm bm-cover__br">Manga</span>        </span>
+        <span class="bm-card__title">OBAKE OVER CARE</span>
+            </a>
+    </li>
+    </ul><nav class="bm-pager" aria-label="Halaman"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="https://www.manhwaindo.my/series/page/2/?sort=date">2</a><span class="page-numbers dots">&hellip;</span><a class="page-numbers" href="https://www.manhwaindo.my/series/page/900/?sort=date">900</a><a class="next page-numbers" href="https://www.manhwaindo.my/series/page/2/?sort=date"><span aria-hidden="true">›</span><span class="bm-sr">Halaman berikutnya</span></a></nav>    </div>
+    			</main>
+
+	<footer class="bm-footer">
+	<div class="bm-footer__inner">
+							<nav class="bm-footer__nav" aria-label="Informasi situs">
+									<a href="https://www.manhwaindo.my/kontak/?topik=dmca">DMCA</a>
+									<a href="https://www.manhwaindo.my/kontak/">Kontak</a>
+							</nav>
+						<span class="bm-footer__copy">Copyright &copy; 2026 <a href="https://www.manhwaindo.my/" rel="home">ManhwaIndo</a>. Seluruh hak cipta dilindungi.</span>
+	</div>
+</footer>
+</div>
+
+	<div class="bm-float klan-float-bottom" data-slot="klan_floating_bottom" style="--bm-slot-h:50px;--bm-slot-h-lg:90px" x-data="{ show: true }" x-show="show">
+		<div class="bm-float__inner">
+			<span class="bm-slot__label">Iklan</span>
+			<div class="klan"><a href="https://tapme.ink/VIPmanhwaindo"><img alt="Iklan" src="https://kacu.gmbr.pro/ID/mizu.gif" width="550" height="68" loading="lazy"></a>
+
+<a href="https://gacor.zone/mwinodkko"><img alt="Iklan" src="https://upload.gmbr.pro/uploads/BBW5KHUZQqRS/banner-iklan-koko88_20261001_201621_381.gif" width="550" height="68" loading="lazy"></a></div>
+			<button type="button" class="bm-float__close" aria-label="Tutup iklan" title="Tutup iklan" @click="show = false">
+				<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+			</button>
+		</div>
+	</div>
+
+<nav class="bm-bottomnav" aria-label="Navigasi bawah">
+			<a href="https://www.manhwaindo.my/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+			<a href="https://www.manhwaindo.my/explore/" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Daftar Komik</a>
+			<a href="https://www.manhwaindo.my/bookmark/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Bookmark</a>
+			<a href="https://www.manhwaindo.my/history/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+	</nav>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/manhwaindo-child/*","/wp-content/themes/manhwaindo-v1.1/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="agc-child-user-data-js-before">
+window.agcUser = {"loggedIn":false,"id":0,"nonce":"","rateNonce":"","historyNonce":"","bookmarkNonce":"","ajaxUrl":"https:\/\/www.manhwaindo.my\/wp-admin\/admin-ajax.php"};
+//# sourceURL=agc-child-user-data-js-before
+</script>
+<script id="agc-child-user-data-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/user-data.js?ver=1.28.0"></script>
+<script id="agc-child-site-js-before">
+window.agcSite = {"fadeImages":true};
+//# sourceURL=agc-child-site-js-before
+</script>
+<script data-wp-strategy="defer" defer id="agc-child-site-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/site.js?ver=1.28.0"></script>
+<script data-wp-strategy="defer" defer id="alpine-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-v1.1/js/alpine-js.min.js"></script>
+<script id="agc-child-slot-js-before">
+window.agcSlot = {"collapse":false,"wait":4000,"margin":200,"cta":{"url":"https://www.manhwaindo.my/vip/","text":"Baca tanpa iklan dengan VIP"}};
+//# sourceURL=agc-child-slot-js-before
+</script>
+<script data-wp-strategy="defer" defer id="agc-child-slot-js" src="https://www.manhwaindo.my/wp-content/themes/manhwaindo-child/assets/js/slot.js?ver=1.28.0"></script>
+    <script id="agc-lazy-ads">
+    (function () {
+        var frames = document.querySelectorAll('.klan iframe, .klan-float-bottom iframe');
+        if (!frames.length || !('IntersectionObserver' in window)) return;
+        var placeholders = [];
+        frames.forEach(function (frame) {
+            if (!frame.getAttribute('src')) return;
+            var ph = document.createElement('div');
+            ph.className = 'agc-lazy-ad' + (frame.className ? ' ' + frame.className : '');
+            ph.style.minHeight = (parseInt(frame.getAttribute('height'), 10) || 90) + 'px';
+            ph._agcFrame = frame;
+            frame.parentNode.replaceChild(ph, frame);
+            placeholders.push(ph);
+        });
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var ph = entry.target;
+                var frame = ph._agcFrame;
+                if (!frame) return;
+                // Kembalikan iframe asli agar atribut ukuran/kelas ikut dipertahankan.
+                frame.setAttribute('loading', 'lazy');
+                frame.setAttribute('title', 'Iklan');
+                ph.parentNode.replaceChild(frame, ph);
+                observer.unobserve(ph);
+            });
+        }, { rootMargin: '300px 0px' });
+        placeholders.forEach(function (ph) { observer.observe(ph); });
+    })();
+    </script>
+        <div class="agc-toast-wrap" id="agc-toast-wrap" role="status" aria-live="polite"></div>
+    <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4494601,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4494601&101" alt="free geoip" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+
+
+<script type="text/javascript">
+var puShown1 = false;
+var PopWidth1 = 200;
+var PopHeight1 = 100;
+var PopFocus1 = 0;
+var _Top = null;
+
+function GetWindowHeight1() {
+    var myHeight = 0;
+
+    if (typeof (_Top.window.innerHeight) == 'number') {
+        myHeight = _Top.window.innerHeight;
+    } else if (_Top.document.documentElement && _Top.document.documentElement.clientHeight) {
+        myHeight = _Top.document.documentElement.clientHeight;
+    } else if (_Top.document.body && _Top.document.body.clientHeight) {
+        myHeight = _Top.document.body.clientHeight;
+    }
+
+    return myHeight;
+}
+
+function GetWindowWidth1() {
+    var myWidth = 0;
+
+    if (typeof (_Top.window.innerWidth) == 'number') {
+        myWidth = _Top.window.innerWidth;
+    } else if (_Top.document.documentElement && _Top.document.documentElement.clientWidth) {
+        myWidth = _Top.document.documentElement.clientWidth;
+    } else if (_Top.document.body && _Top.document.body.clientWidth) {
+        myWidth = _Top.document.body.clientWidth;
+    }
+
+    return myWidth;
+}
+
+function GetWindowTop1() {
+    return (_Top.window.screenTop != undefined)
+        ? _Top.window.screenTop
+        : _Top.window.screenY;
+}
+
+function GetWindowLeft1() {
+    return (_Top.window.screenLeft != undefined)
+        ? _Top.window.screenLeft
+        : _Top.window.screenX;
+}
+
+function doOpen1(url) {
+    var popURL = "about:blank";
+    var popID = "ad_" + Math.floor(89999999 * Math.random() + 10000000);
+
+    var pxLeft = (
+        GetWindowLeft1() +
+        (GetWindowWidth1() / 1) -
+        (PopWidth1 / 2)
+    );
+
+    var pxTop = (
+        GetWindowTop1() +
+        (GetWindowHeight1() / 1) -
+        (PopHeight1 / 2)
+    );
+
+    if (puShown1 == true) {
+        return true;
+    }
+
+    var PopWin = _Top.window.open(
+        popURL,
+        popID,
+        'toolbar=0,scrollbars=1,location=1,statusbar=1,menubar=0,resizable=1,' +
+        'top=' + pxTop +
+        ',left=' + pxLeft +
+        ',width=' + PopWidth1 +
+        ',height=' + PopHeight1
+    );
+
+    if (PopWin) {
+        puShown1 = true;
+
+        if (PopFocus1 == 0) {
+            PopWin.blur();
+
+            if (navigator.userAgent.toLowerCase().indexOf("applewebkit") > -1) {
+                _Top.window.blur();
+                _Top.window.focus();
+            }
+        }
+
+        PopWin.Init = function (e) {
+            with (e) {
+                Params = e.Params;
+
+                Main = function () {
+                    if (typeof window.mozPaintCount != "undefined") {
+                        var x = window.open("about:blank");
+                        x.close();
+                    }
+
+                    var popURL = Params.PopURL;
+
+                    try {
+                        opener.window.focus();
+                    } catch (err) {}
+
+                    window.location = popURL;
+                }
+
+                Main();
+            }
+        };
+
+        PopWin.Params = {
+            PopURL: url
+        };
+
+        PopWin.Init(PopWin);
+    }
+
+    return PopWin;
+}
+
+function setCookie1(name, value, time) {
+    var expires = new Date();
+    expires.setTime(expires.getTime() + time);
+
+    document.cookie =
+        name + '=' + value +
+        '; path=/;' +
+        ' expires=' + expires.toGMTString();
+}
+
+function getCookie1(name) {
+    var cookies = document.cookie.toString().split('; ');
+
+    for (var n = 0; n < cookies.length; n++) {
+        var cookie = cookies[n].split('=');
+        var c_name = cookie[0];
+        var c_value = cookie[1];
+
+        if (c_name == name) {
+            return c_value;
+        }
+    }
+
+    return null;
+}
+
+/* URL TUJUAN POPUNDER */
+function generateURL1() {
+    var URLs = [
+        "https://linkfast.vip/babe88?utm_medium=ADS&utm_source=MHI&utm_campaign=popads"
+    ];
+
+    return URLs[Math.floor(Math.random() * URLs.length)];
+}
+
+function initPu1() {
+    _Top = self;
+
+    if (top != self) {
+        try {
+            if (top.document.location.toString()) {
+                _Top = top;
+            }
+        } catch (err) {}
+    }
+
+    if (document.attachEvent) {
+        document.attachEvent('onclick', checkTarget);
+    } else if (document.addEventListener) {
+        document.addEventListener('click', checkTarget, false);
+    }
+}
+
+function checkTarget(e) {
+    /* Jangan tampilkan lagi jika cookie masih aktif */
+    if (getCookie1('popundr1')) return;
+
+    var event = e || window.event;
+    var target = event.target || event.srcElement;
+
+    /* Telusuri parent sampai menemukan tag <a> */
+    while (target && target.tagName !== 'A') {
+        target = target.parentNode;
+    }
+
+    if (!target || target.tagName !== 'A') return;
+
+    var link = target.getAttribute('href');
+
+    if (!link) return;
+
+    /*
+     * Hanya jalankan popunder untuk link internal:
+     * - URL mengandung hostname yang sama
+     * - atau merupakan relative URL
+     */
+    var isInternal =
+        link.indexOf(location.hostname) !== -1 ||
+        link.indexOf('http') !== 0;
+
+    if (isInternal) {
+        doOpen1(generateURL1());
+
+        /* Batasi popunder satu kali setiap 15 menit */
+        setCookie1(
+            'popundr1',
+            1,
+            15 * 60 * 1000
+        );
+    }
+}
+
+initPu1();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65a462f1c639d02',t:'MTc5NjU0OTQ1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65a462f1c639d02',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+<!-- Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com -->

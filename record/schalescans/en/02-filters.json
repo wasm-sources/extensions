@@ -1,0 +1,76 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 135437514280789093
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Site",
+   "values": [
+    "All",
+    "Main site",
+    "R18 site"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Content rating",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Safe",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Suggestive",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Erotica",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pornographic",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Status",
+   "values": [
+    "All",
+    "Ongoing",
+    "Completed",
+    "Oneshot",
+    "Hiatus",
+    "Dropped"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Sort by",
+   "values": [
+    "Latest release",
+    "Recently added",
+    "A to Z"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796608717997
+}

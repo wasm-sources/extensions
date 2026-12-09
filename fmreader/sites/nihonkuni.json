@@ -1,0 +1,37 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ja.mangagun",
+    "name": "NihonKuni",
+    "lang": "ja",
+    "versionCode": 4,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 3811800324362294701,
+      "name": "NihonKuni",
+      "lang": "ja",
+      "baseUrl": "https://nihonkuni.com",
+      "popularSelector": "div.manga-grid div.manga-card",
+      "nextPageSelector": ".page-link.next",
+      "infoElementSelector": "div.manga-detail-container",
+      "genreSelector": "li:has(.fa-tags) a.btn-danger",
+      "descriptionSelector": ".description-text-content",
+      "thumbnailSelector": "img.manga-cover-image",
+      "altNameSelector": "li:has(.fa-clone) .info-field-value",
+      "altName": "Alternative Name: ",
+      "quirks": [
+        "smartlinkCookie",
+        "fullListUrlParams",
+        "nextPageHasHref",
+        "nihonKuniMangaCard",
+        "trimStyleUrlQuotes",
+        "nihonKuniTitle",
+        "nihonKuniSlugUrl",
+        "stripDescriptionBlocks",
+        "nihonKuniChapters",
+        "nihonKuniPages"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 — Halaman Tidak Ditemukan — Susunova</title>
+    <link rel="preload" as="style" href="https://susunova.xyz/build/assets/app-DWxwtOea.css" /><link rel="stylesheet" href="https://susunova.xyz/build/assets/app-DWxwtOea.css" /></head>
+
+<body class="flex h-full min-h-screen flex-col items-center justify-center bg-gray-50 px-4 dark:bg-gray-950">
+    <div class="w-full max-w-md text-center">
+        <p class="text-7xl">🔍</p>
+
+        <p class="mt-4 text-sm font-semibold uppercase tracking-widest text-brand-600">Error 404</p>
+
+        <h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-100">Halaman Tidak Ditemukan</h1>
+
+        <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Halaman yang kamu cari tidak ada, mungkin sudah dipindahkan atau dihapus.</p>
+
+        <div class="mt-8 flex flex-col items-center gap-3">
+            <a href="https://susunova.xyz"
+                class="rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+                🌙 Kembali ke Beranda
+            </a>
+
+            <p class="text-xs text-gray-400">
+                Kamu akan diarahkan otomatis dalam <span id="error-countdown">5</span> detik...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var seconds = 5;
+            var label = document.getElementById('error-countdown');
+
+            var timer = setInterval(function() {
+                seconds--;
+                if (label) label.textContent = seconds;
+                if (seconds <= 0) clearInterval(timer);
+            }, 1000);
+
+            setTimeout(function() {
+                var ref = document.referrer;
+                var sameOrigin = ref && ref.indexOf(window.location.origin) === 0;
+                var isSelf = ref === window.location.href;
+
+                window.location.href = (sameOrigin && !isSelf) ? ref : "https://susunova.xyz";
+            }, 5000);
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"553e9c89f3294b7d913a5c75a454660a","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a65e6f0a2c1526da',t:'MTc5NjU5MzA2Ng==',u:'01a24d4aa33b7100b65b63d1920f1aa4',ut:'CkXJEkEbLqfnJF-2sogyO3V3x82avy-eqW8RJmzl62ti0jexhF_r_ZYNzk5jreDpnUVe7TeZ8rplzadvWt2eVhInw2gcJ6BmTSGYMe-BUBgnTXMWzsoNroAmI6EAq9GORzVgsukMyCD4xoEL2Of5TRL4La7W9tLu2TS5I4wKo7ey32Tv83zWMTNtN5Qwgm4jrg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a65e6f0a2c1526da',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+
+</html>

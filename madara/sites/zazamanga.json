@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.zazamanga",
+    "name": "Zazamanga",
+    "lang": "en",
+    "versionCode": 66,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 1264036757248780997,
+      "name": "Zazamanga",
+      "lang": "en",
+      "baseUrl": "https://www.zazamanga.com",
+      "mangaDetailsSelectorStatus": "div.summary-heading:contains(Status) + div",
+      "mangaDetailsSelectorGenre": "div.post-content div.tags a",
+      "nextPageSelector": "ul.pagination > li:last-child:not(.disabled) > a[href]",
+      "chapterListSelector": "div.wp-manga-chapter",
+      "quirks": [
+        "htmlArchive",
+        "queryPageArchive",
+        "advancedSearchOnly",
+        "highlightSynopsis",
+        "filterFromSearch",
+        "normalizeChapterDeeplink"
+      ],
+      "mangaIdSelector": "#comment-wrapper[data-model=comics]",
+      "mangaIdAttribute": "data-id",
+      "archivePageParameter": "page"
+    }
+  ]
+}

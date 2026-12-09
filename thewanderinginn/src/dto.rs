@@ -1,0 +1,37 @@
+#[derive(serde::Deserialize)]
+pub struct TermDto {
+    pub id: i64,
+    pub name: String,
+    pub slug: String,
+}
+
+#[derive(serde::Deserialize)]
+pub struct PostDto {
+    #[serde(rename = "date_gmt")]
+    pub date_gmt: String,
+    pub title: RenderedDto,
+    #[serde(rename = "class_list")]
+    pub class_list: Vec<String>,
+}
+
+impl PostDto {
+    pub fn is_locked(&self) -> bool {
+        self.class_list
+            .iter()
+            .any(|class| class == "post-password-required")
+    }
+
+    pub fn date(&self) -> i64 {
+        crate::parse_instant(&format!("{}Z", self.date_gmt))
+    }
+}
+
+#[derive(serde::Deserialize)]
+pub struct PageDto {
+    pub content: RenderedDto,
+}
+
+#[derive(serde::Deserialize)]
+pub struct RenderedDto {
+    pub rendered: String,
+}

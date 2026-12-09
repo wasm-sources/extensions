@@ -1,0 +1,87 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2602706581383358969
+ },
+ "result": [
+  {
+   "type": "Text",
+   "name": "Author",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Artist",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Year of Released",
+   "default": ""
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Canceled",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "On Hold",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Upcoming",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Order By",
+   "values": [
+    "Relevance",
+    "Latest",
+    "A-Z",
+    "Rating",
+    "Trending",
+    "Most Views",
+    "New"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Adult Content",
+   "values": [
+    "All",
+    "None",
+    "Only"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796498921579
+}

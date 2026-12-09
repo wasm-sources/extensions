@@ -1,0 +1,1846 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+    <title>Gensura</title>
+    <meta name="description" content="Welcome to Gensura">
+    
+
+
+
+    
+    <link rel="icon" type="image/x-icon" href="/media/site_assests/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/media/site_assests/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/media/site_assests/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/media/site_assests/favicons/favicon_apple-touch-icon.png">
+    
+
+
+<script src="/static/ads/js/utils.ba414ec6bb23.js"></script>
+
+
+    <!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e857e22ab9944123a59691bdb5dc7a27"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+
+    
+
+<link rel="stylesheet" type="text/css" href="/static/css/dist/styles.c19251e2bd9e.css">
+
+    <!-- Load Site-Specific Dynamic CSS -->
+    <link rel="stylesheet" type="text/css" href="/dynamic-theme.css">
+
+    <link href="/static/fontawesome/css/all.min.b7afd69ef09b.css" rel="stylesheet" />
+
+
+
+
+    <script id="data_variables" type="application/json">{"pages_count": 37}</script>
+    <script>
+        const data_variables = JSON.parse(document.getElementById('data_variables').textContent);
+    </script>
+
+
+    <link rel="stylesheet" href="/static/comments/css/custom.02958b3eb9b0.css">
+    <style>
+        /* #search-input:-webkit-autofill {
+          box-shadow: 0 0 0 50px #ffffff inset;
+        }
+        input:-webkit-autofill {
+          box-shadow: 0 0 0 50px #ffffff inset;
+        } */
+    </style>
+    <style>
+        .box-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* number of lines to show */
+                    line-clamp: 2; 
+            -webkit-box-orient: vertical;
+        }
+        .c-image-hover {
+            overflow: hidden
+        }
+        
+        .c-image-hover img {
+            -webkit-transition: transform .5s,filter .5s;
+            -moz-transition: transform .5s,filter .5s;
+            -o-transition: transform .5s,filter .5s;
+            transition: transform .5s,filter .5s
+        }
+        
+        .c-image-hover:hover img {
+            -webkit-transform: scale(1.1);
+            -moz-transform: scale(1.1);
+            -ms-transform: scale(1.1);
+            -o-transform: scale(1.1);
+            zoom:1;-webkit-filter: brightness(.7);
+            filter: brightness(.7)
+        }
+        
+        @keyframes fadeForLazyload {
+            0% {
+                opacity: .3;
+            }
+        
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        @-webkit-keyframes fadeForLazyload {
+            0% {
+                opacity: .3
+            }
+        
+            100% {
+                opacity: 1
+            }
+        }
+        
+        img.lazyload,img.lazyloading {
+            height: 0!important;
+            overflow: hidden!important;
+            background-color: #f5f5f5
+        }
+        
+        img.lazyloaded {
+            padding-top: 0!important;
+            background-color: #f5f5f5
+        }
+        
+        .effect-fade.lazyloaded {
+            animation: fadeForLazyload .5s linear;
+            /* -webkit-animation:fadeForLazyload .5s linear; */
+        }
+    </style>
+    <script>
+        const ROOT_URL = "https://gensura.net";
+        const authenticated = '0';
+        const csrftoken = "O1FLN98HkC3LmnMwRsLwf2kG1pxpOqOrm73IofuQRtJI4dVvnEAi6MX4jsG9EKC1";
+    </script>
+    <style>
+        .alert {
+            visibility: visible;
+            animation: fade-in 0.5s;
+        }
+        .alert.hide {
+            visibility: hidden;
+            animation: fade-out 0.5s;
+        }
+
+        @keyframes fade-out {
+            from {
+                visibility: visible;
+                opacity: 100%;
+                transform: translateX(0px);
+            }
+            to {
+                visibility: hidden;
+                opacity: 0%;
+                transform: translateX(-10px);
+            }
+        }
+
+        @keyframes fade-in {
+            from {
+                visibility: hidden;
+                opacity: 0%;
+                transform: translateX(-10px);
+            }
+            to {
+                visibility: visible;
+                opacity: 100%;
+                transform: translateX(0px);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/mangareader/css/darkmode.bc066985b96f.css">
+    <link rel="stylesheet" href="/static/mangareader/css/sidebar.b61314c42db5.css">
+
+    <style>
+        /* Add to your CSS or in a style tag */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Ensure header stays fixed at top */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+    </style>
+    <script>
+        const urls = {
+            lazySearch: "/lazy-search",
+            updateViews: "/update-views",
+        };
+    </script>
+    <style>
+        [x-cloak] { 
+            display: none !important;
+        }
+    </style>
+    <script>
+        function showNotification(message, type = 'info', duration = 3000) {
+            // Remove existing notification if present
+            const existingNotification = document.getElementById('tw-notification');
+            if (existingNotification) existingNotification.remove();
+
+            // Map notification types to Tailwind classes
+            const typeClasses = {
+                info: 'bg-blue-50 border-blue-500 text-blue-800',
+                warning: 'bg-yellow-50 border-yellow-500 text-yellow-800',
+                error: 'bg-red-50 border-red-500 text-red-800',
+                success: 'bg-green-50 border-green-500 text-green-800'
+            };
+
+            const borderClass = typeClasses[type] || typeClasses.info;
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.id = 'tw-notification';
+            notification.className = `fixed top-4 right-4 z-50 min-w-[300px] max-w-md border-primary bg-base-200 text-base-content border-l-4 rounded-lg shadow-lg transform transition-transform duration-300 translate-x-full`;
+            notification.innerHTML = `
+                <div class="flex items-start p-4">
+                    <div class="flex-1 text-sm font-medium">
+                        ${message}
+                    </div>
+                    <button id="tw-notification-close" class="ml-4 text-lg font-bold leading-none hover:opacity-75 focus:outline-none">
+                        &times;
+                    </button>
+                </div>
+            `;
+
+            // Add to DOM
+            document.body.appendChild(notification);
+
+            // Show animation
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+                notification.classList.add('translate-x-0');
+            }, 10);
+
+            // Close functionality
+            const closeBtn = document.getElementById('tw-notification-close');
+            closeBtn.addEventListener('click', hideNotification);
+
+            // Auto-hide after duration
+            let timeoutId;
+            if (duration > 0) {
+                timeoutId = setTimeout(hideNotification, duration);
+            }
+
+            function hideNotification() {
+                notification.classList.remove('translate-x-0');
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }
+
+            return notification;
+        }
+    </script>
+
+        
+        
+        
+    <script src="/static/ratings/js/ratings.8f16f43a3035.js" defer></script>
+    <script>
+        document.addEventListener('rating:login-required', (event) => {
+            popNotification('You have to login first.')
+        });
+    </script>
+
+
+        <!-- Alpine Plugins -->
+        <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+        <!-- Alpine Core -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+"
+            crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <div x-cloak x-data="sidebar()" class="flex flex-col h-screen">
+            <!-- Header Bar -->
+            <header class="bg-base-100">
+                <div class="shadow border-b border-primary z-20 content-center h-16 md:h-20 lg:h-auto">
+                    <div class="flex items-center justify-between p-2 md:p-4">
+                        <div class="flex items-center">
+                            <button 
+                                @click="toggleSidebar" 
+                                class="text-primary focus:text-accent md:hover:text-accent mr-2 md:mr-5 cursor-pointer"
+                            >
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                            </button>
+                            <div class="self-center">
+                                <a href="/">
+                                
+                                <!-- Logo with separate light/dark versions -->
+                                    <img
+                                        x-cloak
+                                        x-data="themeImage(
+                                            '/media/site_assests/logos/logo.png', 
+                                            ''
+                                        )"
+                                        :src="src"
+                                        alt="Company Logo"
+                                        class="h-7 md:h-10 lg:h-12 max-w-44 sm:max-w-48 md:w-max-52 lg:max-w-56 xl:max-w-60"
+                                    >
+                                
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Desktop Search -->
+                        <div class="hidden md:flex items-center flex-1 max-w-2xl mx-8">
+                            <!-- components/search_bar.html -->
+<div x-data="searchPageComponent()" 
+     class="relative w-full">
+    <form @submit.prevent="submitSearch" class="relative">
+        <div class="relative rounded-full shadow-sm">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            
+            <input type="text"
+                   name="q"
+                   x-model="query"
+                   @input.debounce.300ms="liveSearch"
+                   @keydown.escape="clearSearch"
+                   placeholder="Search..."
+                   class="block w-full pl-10 pr-10 py-3 border border-primary rounded-full leading-5 bg-base-100 placeholder-base-content focus:outline-none focus:ring-1 focus:ring-accent focus:border-primary sm:text-sm text-base-content">
+            
+            <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                <button type="submit" 
+                        :disabled="isLoading"
+                        class="p-2 rounded-md text-base-content hover:text-accent focus:outline-none disabled:opacity-50 cursor-pointer">
+                    <template x-if="!isLoading">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </template>
+                    <template x-if="isLoading">
+                        <svg class="animate-spin h-5 w-5 text-base-content" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </template>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+                        </div>
+                        
+                        <div class="flex items-center ml-auto">
+                            <!-- Mobile Search Trigger -->
+                            <div class="md:hidden">
+                                <button @click="$store.search.toggle()" 
+                                        class="p-2 rounded-full text-base-content active:text-primary active:bg-base-300">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <div x-cloak x-data="darkMode" class="flex items-center">
+                                <div class="md:hover:bg-primary active:bg-primary rounded-full place-self-center cursor-pointer p-1">
+                                    <div @click="toggleTheme"
+                                        class="w-10 h-10 justify-items-center content-center rounded-full text-primary border border-primary bg-base-100 transition-colors"
+                                        :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+                                        <svg x-show="!isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                        fill="currentColor">
+                                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                                        </svg>
+                                        <svg x-show="isDark" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                        fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                                            clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="hidden lg:block">
+                                <div class="flex gap-2 relative">
+                                    
+<a class="border border-base-300 py-1 px-3 rounded-full place-self-center bg-primary text-primary-content hover:bg-accent"
+    href="/login/">
+    <div class="text-xl font-medium whitespace-nowrap">Login</div>
+</a>
+                                    
+<a class="border border-primary py-1 px-3 rounded-full place-self-center hover:bg-base-300 text-base-content"
+    href="/singup/">
+    <div class="text-xl font-medium whitespace-nowrap">Sing Up</div>
+</a>
+                                </div>
+                            </div>
+                            <div class="active:text-accent rounded-full place-self-center cursor-pointer lg:hidden">
+                                <a href="/login/">
+                                    <div class="w-10 h-10 justify-items-center content-center rounded-full active:text-accent active:border-accent text-primary border border-primary bg-base-100 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Search Bar -->
+                <div x-data x-show="$store.search.isOpen" 
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 -translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 -translate-y-2"
+                    class="md:hidden">
+                    <div class="max-w-7xl mx-auto px-4 py-3">
+                        <!-- components/search_bar.html -->
+<div x-data="searchPageComponent()" 
+     class="relative w-full">
+    <form @submit.prevent="submitSearch" class="relative">
+        <div class="relative rounded-full shadow-sm">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            
+            <input type="text"
+                   name="q"
+                   x-model="query"
+                   @input.debounce.300ms="liveSearch"
+                   @keydown.escape="clearSearch"
+                   placeholder="Search..."
+                   class="block w-full pl-10 pr-10 py-3 border border-primary rounded-full leading-5 bg-base-100 placeholder-base-content focus:outline-none focus:ring-1 focus:ring-accent focus:border-primary sm:text-sm text-base-content">
+            
+            <div class="absolute inset-y-0 right-0 flex items-center pr-2">
+                <button type="submit" 
+                        :disabled="isLoading"
+                        class="p-2 rounded-md text-base-content hover:text-accent focus:outline-none disabled:opacity-50 cursor-pointer">
+                    <template x-if="!isLoading">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </template>
+                    <template x-if="isLoading">
+                        <svg class="animate-spin h-5 w-5 text-base-content" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </template>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Main Sidebar (Full) -->
+                <aside
+                    x-show="sidebarOpen"
+                    x-bind:class="{
+                        'w-64': sidebarOpen,
+                        'w-0': !sidebarOpen
+                    }"
+                    class="bg-primary text-primary-content font-semibold text-lg sidebar-transition overflow-hidden fixed lg:static h-full z-30 hidden lg:block"
+                >                
+                    <nav class="p-4">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="/most-popular/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-6 w-6 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M23 6L13.5 15.5L9.5 11.5L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M17 6H23V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="h-6">Popular</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/newest/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-6 w-6 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                    <span class="h-6">Newest</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/best-rated/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-6 w-6 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                                        <path d="M12 4.5L14.2 9.2L19.2 9.9L15.6 13.4L16.4 18.4L12 16L7.6 18.4L8.4 13.4L4.8 9.9L9.8 9.2L12 4.5Z" fill="currentColor"/>
+                                    </svg>
+                                    <span class="h-6">Best Rated</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/most-view/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-6 w-6 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                    <span class="h-6">Most View</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Mini Sidebar (Desktop only when collapsed) -->
+                <aside 
+                    x-show="!sidebarOpen"
+                    class="bg-primary text-primary-content w-16 sidebar-transition overflow-hidden fixed lg:static h-full z-30 hidden lg:block"
+                >                
+                    <nav class="px-2 py-4">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="/most-popular/" class="cursor-pointer flex items-center justify-center p-3 rounded hover:bg-accent transition-colors duration-200" title="Dashboard">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path d="M23 6L13.5 15.5L9.5 11.5L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M17 6H23V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a hhref="/newest/" class="cursor-pointer flex items-center justify-center p-3 rounded hover:bg-accent transition-colors duration-200" title="Profile">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/best-rated/" class="cursor-pointer flex items-center justify-center p-3 rounded hover:bg-accent transition-colors duration-200" title="Documents">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                                        <path d="M12 4.5L14.2 9.2L19.2 9.9L15.6 13.4L16.4 18.4L12 16L7.6 18.4L8.4 13.4L4.8 9.9L9.8 9.2L12 4.5Z" fill="currentColor"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/most-view/" class="cursor-pointer flex items-center justify-center p-3 rounded hover:bg-accent transition-colors duration-200" title="Settings">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Mobile Sidebar (Full) -->
+                <aside 
+                    x-show="sidebarOpen && window.innerWidth < 1024"
+                    :class="sidebarOpen ? 'w-64' : 'w-0'"
+                    class="bg-primary text-primary-content sidebar-transition overflow-hidden fixed h-full z-30 lg:hidden top-16 md:top-20"
+                >
+                    <nav class="p-4">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="/most-popular/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-5 w-5 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M23 6L13.5 15.5L9.5 11.5L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M17 6H23V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Popular</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/newest/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-5 w-5 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                    <span>Newest</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/best-rated/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-5 w-5 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+                                        <path d="M12 4.5L14.2 9.2L19.2 9.9L15.6 13.4L16.4 18.4L12 16L7.6 18.4L8.4 13.4L4.8 9.9L9.8 9.2L12 4.5Z" fill="currentColor"/>
+                                    </svg>
+                                    <span>Best Rated</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/most-view/" class="cursor-pointer flex items-center p-3 rounded hover:bg-accent transition-colors duration-200">
+                                    <svg class="h-5 w-5 mr-3" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                                    </svg>
+                                    <span>Most View</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Mobile Overlay - Gray translucent -->
+                <div 
+                    x-show="sidebarOpen && window.innerWidth < 1024" 
+                    @click="toggleSidebar"
+                    class="fixed inset-0 bg-base-300/70 z-20 lg:hidden top-16 md:top-20"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                ></div>
+
+                <!-- Main Content -->
+                <main id="main_element" class="flex-1 overflow-auto bg-base-100">
+                    
+<div class="p-6">
+    <div class="flex gap-4 flex-col md:flex-row">
+        <div class="md:basis-1/4 lg:basis-1/5">
+            <div class="w-fit m-auto">
+                <a href="/manga/karakaix-2/1/">
+                    <img class="w-96 m-auto" src="/media/uploads/images/197223968643/thumbnail.webp" width="355" height="500">
+                </a>
+                <a href="/manga/karakaix-2/1/">
+                    <p class="w-full text-xl text-primary-content bg-primary hover:bg-accent rounded-md py-2 mt-3 text-center">
+                        Read Now
+                    </p>
+                </a>
+            </div>
+        </div>
+        <div class="md:basis-3/4 lg:basis-4/5 text-base-content">
+            <input id="serie-code" type="hidden" value="197223968643">
+            <input type="hidden" name="csrfmiddlewaretoken" value="O1FLN98HkC3LmnMwRsLwf2kG1pxpOqOrm73IofuQRtJI4dVvnEAi6MX4jsG9EKC1">
+            <div class="">
+                <h1 class="text-2xl font-semibold">Karakaix 2</h1>
+                
+                <h2 class="text-lg font-medium">からかいっくす2</h2>
+                
+                <div class="my-2">
+                    
+<div 
+    x-data="starRating(JSON.parse('{\u0022currentRating\u0022: 0, \u0022objectId\u0022: 823, \u0022contentType\u0022: \u0022mangareader.serie\u0022, \u0022showText\u0022: true, \u0022ratingCount\u0022: 0, \u0022averageRating\u0022: 0, \u0022isAuthenticated\u0022: false}'))"
+    class="star-rating"
+>
+    <div class="flex items-center">
+        <template x-for="star in 5" :key="star">
+            <svg 
+                @click="setRating(star)"
+                @mouseenter="hoverStar(star)"
+                @mouseleave="resetHover()"
+                xmlns="http://www.w3.org/2000/svg" 
+                class="h-6 w-6 transition-colors duration-150"
+                :class="{
+                    'text-yellow-400': star <= (hoverRating || averageRating),
+                    'text-gray-300': star > (hoverRating || averageRating)
+                }"
+                fill="currentColor" 
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="0" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+        </template>
+        
+        <template x-if="showText && (ratingCount > 0)">
+            <span class="ml-2 text-sm text-base-content">
+                <span x-text="averageRating"></span>
+                (<span x-text="ratingCount"></span> ratings)
+            </span>
+        </template>
+        
+        <template x-if="showText && (ratingCount === 0)">
+            <span class="ml-2 text-sm text-base-content">No ratings yet</span>
+        </template>
+    </div>
+    
+    <!-- Show user's rating if they have one -->
+    <template x-if="currentRating > 0 && showText">
+        <div class="text-primary text-sm mt-1 cursor-auto">
+            Your rating: <span x-text="currentRating"></span>
+        </div>
+    </template>
+
+    <!-- Hidden form for submission -->
+    <form 
+        x-ref="ratingForm"
+        method="post" 
+        action="/rating/submit/"
+        class="hidden"
+        hx-post="/rating/submit/"
+        hx-target="closest .star-rating"
+        hx-swap="outerHTML"
+    >
+        <input type="hidden" name="csrfmiddlewaretoken" value="O1FLN98HkC3LmnMwRsLwf2kG1pxpOqOrm73IofuQRtJI4dVvnEAi6MX4jsG9EKC1">
+        <input type="hidden" name="object_id" :value="objectId">
+        <input type="hidden" name="content_type" :value="contentType">
+        <input type="hidden" name="rating" :value="currentRating">
+    </form>
+</div>
+                </div>
+            </div>
+            <div class="mt-1">
+                <table class="border-separate border-spacing-y-1">
+                    <tbody class="font-medium">
+                        
+                        <tr>
+                            <td class="w-24 sm:w-28 lg:w-32">Authors:</td>
+                            <td>
+                            
+                                <a href="/authors/haruna-mao/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Haruna Mao</span></a>
+                            
+                                <a href="/authors/ukyochu/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Ukyochu</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        
+                        
+                        <tr>
+                            <td>Circle:</td>
+                            <td>
+                            
+                                <a href="/circles/shinohara-heavy-industry/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Shinohara Heavy Industry</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        
+                        <tr>
+                            <td class="align-top">Tags:</td>
+                            <td class="flex flex-wrap gap-2">
+                            
+                                <a href="/tags/impregnation/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Impregnation</span></a>
+                            
+                                <a href="/tags/kodomo-doushi/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Kodomo Doushi</span></a>
+                            
+                                <a href="/tags/kodomo-only/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Kodomo Only</span></a>
+                            
+                                <a href="/tags/lolicon/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Lolicon</span></a>
+                            
+                                <a href="/tags/nakadashi/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Nakadashi</span></a>
+                            
+                                <a href="/tags/schoolboy-uniform/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Schoolboy Uniform</span></a>
+                            
+                                <a href="/tags/schoolgirl-uniform/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Schoolgirl Uniform</span></a>
+                            
+                                <a href="/tags/shotacon/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Shotacon</span></a>
+                            
+                                <a href="/tags/sole-female/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Sole Female</span></a>
+                            
+                                <a href="/tags/sole-male/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Sole Male</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        
+                        <tr>
+                            <td>Categories:</td>
+                            <td>
+                            
+                                <a href="/categories/doujinshi/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Doujinshi</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        
+                        <tr>
+                            <td>Parody:</td>
+                            <td>
+                            
+                                <a href="/parodies/karakai-jouzu-no-takagi-san/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Karakai Jouzu No Takagi-san</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        
+                        <tr>
+                            <td>Characters:</td>
+                            <td>
+                            
+                                <a href="/characters/nishikata/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Nishikata</span></a>
+                            
+                                <a href="/characters/takagi/"><span class="bg-primary text-primary-content rounded-2xl px-2 py-1 whitespace-nowrap">Takagi</span></a>
+                            
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Pages:</td>
+                            <td>
+                                <span class="">37</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Views:</td>
+                            <td>
+                                <span class="">6742</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="flex gap-2 mt-5">
+                <button id="bookmark-buttom" class="bg-primary hover:bg-accent text-white text-lg rounded-md px-3 py-2 ">
+                    <i class="fa-regular fa-bookmark"></i><span class="ml-2">Bookmark</span>
+                </button>
+                <button id="report-buttom" class="bg-gray-600 hover:bg-gray-800 text-white text-lg rounded-md px-3 py-2" onclick="openModal(this, 'report-modal', bindReportSubmit)">
+                    <i class="fa-solid fa-flag"></i><span class="ml-2">Report</span>
+                    <template id="report-modal">
+                        <div class="mx-auto mt-24 w-full md:w-1/4 px-6">
+                            <div class="bg-white p-5 rounded-xl relative">
+                                <div>
+                                <h2 class="text-2xl mb-4">Report Series</h2>
+                                <form id="report-form" action="/report" method="post">
+                                    <input type="hidden" name="serie" value="197223968643" id="id_serie">
+                                    <div class="block pb-2">
+                                    <label class="block text-lg font-medium" for="id_username">Reason:</label>
+                                    <select name="type" class="p-2 rounded-lg" id="id_type">
+  <option value="1">Broken Images</option>
+
+  <option value="2">Wrong or Missing Description</option>
+
+  <option value="3">Other</option>
+
+</select>
+                                    </div>
+                                    <div class="block pb-4">
+                                    <label class="block text-lg font-medium" for="id_username">Details:</label>
+                                    <textarea name="info" cols="40" rows="6" class="max-w-full border border-gray-300 px-3 py-1 rounded-xl" required id="id_info">
+</textarea>
+                                    </div>
+                                    <ul id="report-message" class="mb-3 text-pink-700">
+                
+                                    </ul>
+                                    <div class="text-center">
+                                    <button class="bg-pink-700 hover:bg-pink-900 py-1 px-3 rounded-full text-xl text-white font-medium whitespace-nowrap">Report</button>
+                                    </div>
+                                </form>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="flex gap-4 flex-col md:flex-row"> -->
+    
+    <div class="mt-5 flex flex-col gap-1">
+        <h2 class="text-xl font-semibold text-primary">Karakaix</h2>
+        <ul>
+            
+                <li class="my-1 text-lg text-base-content "><a href="/manga/karakaix/">#1 Karakaix</a></li>
+            
+                <li class="my-1 text-lg text-base-content font-semibold"><a href="/manga/karakaix-2/">#2 Karakaix 2</a></li>
+            
+        </ul>
+    </div>
+    
+    <div class="mt-10 bg-base-300 text-base-content p-3 rounded-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-1 md:gap-2">
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/1/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/1ad18970cb50b8f0c395-t.webp" width="1280" height="1801">
+                        1
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/2/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/04fa029360bd14e6f4f7-t.webp" width="1280" height="1873">
+                        2
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/3/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/97670c7911dc1b4494ea-t.webp" width="1280" height="1864">
+                        3
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/4/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/88223d0a336712fddff8-t.webp" width="1280" height="1830">
+                        4
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/5/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/6fcf7202ce3ece429942-t.webp" width="1280" height="1830">
+                        5
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/6/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/73f2b196de9976d831a9-t.webp" width="1280" height="1828">
+                        6
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/7/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/51152c11946941d0b150-t.webp" width="1280" height="1830">
+                        7
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/8/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/1986b72175ff7ad5847c-t.webp" width="1280" height="1827">
+                        8
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/9/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/cae0b94be0b83f57e298-t.webp" width="1280" height="1825">
+                        9
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/10/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/c162562b55b5b9304e42-t.webp" width="1280" height="1825">
+                        10
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/11/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/a190cf9c69eb0a0df7df-t.webp" width="1280" height="1829">
+                        11
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/12/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/1d840a1a510d02253e1d-t.webp" width="1280" height="1823">
+                        12
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/13/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/30439f235d4cd297f758-t.webp" width="1280" height="1828">
+                        13
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/14/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/9e5d8e7c57dd6c0297f2-t.webp" width="1280" height="1835">
+                        14
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/15/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/e7d89419dbaa23920eef-t.webp" width="1280" height="1828">
+                        15
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="img-thumb">
+                <a href="/manga/karakaix-2/16/">
+                    <div class="text-center">
+                        <img class="w-full" src="/media/uploads/images/197223968643/701599224728/70e99f8da7c412090bf9-t.webp" width="1280" height="1828">
+                        16
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/17/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/dbf65db8d55b2d8d837d-t.webp" width="1280" height="1823">
+                        17
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/18/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/9cef5141e046495210ce-t.webp" width="1280" height="1831">
+                        18
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/19/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/851b9f0b4c7dcd133439-t.webp" width="1280" height="1824">
+                        19
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/20/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/17ff2ffaa4b64ff893df-t.webp" width="1280" height="1836">
+                        20
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/21/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/beaf90308f42773e4bfa-t.webp" width="1280" height="1855">
+                        21
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/22/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/d8ee8581a6c46c969b9d-t.webp" width="1280" height="1830">
+                        22
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/23/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/76ec3533df8cd7a96030-t.webp" width="1280" height="1825">
+                        23
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/24/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/dd81f1f0c7f8ea2e07ae-t.webp" width="1280" height="1826">
+                        24
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/25/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/fd8d68c3b32bd5e37c0d-t.webp" width="1280" height="1824">
+                        25
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/26/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/d6e4ead9886a7246c42c-t.webp" width="1280" height="1824">
+                        26
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/27/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/0542b1138e5350d8bbef-t.webp" width="1280" height="1823">
+                        27
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/28/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/4c91a7c67730c5f66e14-t.webp" width="1280" height="1825">
+                        28
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/29/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/3aa79632f0056a64c3cb-t.webp" width="1280" height="1830">
+                        29
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/30/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/7583f0ed9460c6e6e75d-t.webp" width="1280" height="1826">
+                        30
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/31/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/abd1d14695c22737867c-t.webp" width="1280" height="1823">
+                        31
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/32/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/f68d4af4028b92989342-t.webp" width="1280" height="1830">
+                        32
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/33/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/405f195e06b02c17011d-t.webp" width="1280" height="1826">
+                        33
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/34/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/dd70f1ffd5faec5cf600-t.webp" width="1280" height="1833">
+                        34
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/35/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/9508121507a76a59f6e3-t.webp" width="1280" height="1828">
+                        35
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/36/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/52cb82a33fd6b6309a3a-t.webp" width="1280" height="1865">
+                        36
+                    </div>
+                </a>
+            </div>
+            
+        
+            
+            <div class="hidden lazy-img-thumb">
+                <a href="/manga/karakaix-2/37/">
+                    <div class="text-center">
+                        <img class="w-full" data-src="/media/uploads/images/197223968643/701599224728/02446295137e275527bc-t.webp" width="1280" height="1869">
+                        37
+                    </div>
+                </a>
+            </div>
+            
+        
+        </div>
+                
+        <div class="flex gap-2  text-sm font-semibold justify-center mt-2">
+            <div id="load-more" class="border-2 px-2 py-1 rounded-full cursor-pointer"><i class="fa-solid fa-spinner"></i> Load More</div>
+            <div id="load-all" class="border-2 px-2 py-1 rounded-full cursor-pointer"><i class="fa-solid fa-arrow-turn-down"></i> Show All</div>
+            <div id="load-back" class="hidden border-2 px-2 py-1 rounded-full cursor-pointer"><i class="fa-solid fa-turn-up"></i> Hide</div>
+        </div>
+        
+    </div>
+    <div class="flex gap-2 place-content-center mt-10 flex-wrap">
+        
+    </div>
+    <div class="mt-8">
+        
+
+<div id="comments-section">
+    <h3 class="text-xl font-semibold text-base-content mb-6">Comments</h3>
+    
+    <div class="mb-6">
+    
+        <div class="bg-base-200 border border-primary rounded-lg p-4">
+             <p class="text-base-content">Please sign in to post a comment.</p>
+        </div>
+    
+    </div>
+
+    <div id="comments-list">
+        <div hx-get="/section/mangareader/serie/823/"
+            hx-trigger="load"
+            class="min-h-[10px]">
+            <div class="text-center py-4">
+                <div class="inline-block animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-primary"></div>
+                <p class="mt-2 text-base-content">Loading comments...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+    <div class="mt-10">
+        <h2 class="text-2xl font-semibold my-2">You May Also Like</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-2 xl:gap-3">
+            
+            <div class="">
+                <a href="/manga/karakaix/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/20500977522/thumbnail.webp"
+                width="355" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Karakaix</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 5934
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 34
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/boku-no-harem-academia-3-wa-ochako-hen-arata-na-sex-friend/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/829789609430/thumbnail.webp"
+                width="352" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Boku no Harem Academia: 3-wa Ochako Hen &quot;Arata na SEX Friend&quot;</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 7177
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 56
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/yumeko-bet/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/28546054920/thumbnail.webp"
+                width="352" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Yumeko BET</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 520
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 16
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/boku-no-harem-academia-bakugou-mama-to-no-natsuyasumi-zenpen/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/100399275993/thumbnail.webp"
+                width="353" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Boku no Harem Academia Bakugou Mama to no Natsuyasumi &quot;Zenpen&quot;</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 6616
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 36
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/boku-no-harem-academia-4-wa-koakuma-no-itazura/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/862776503858/thumbnail.webp"
+                width="352" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Boku no Harem Academia: 4-wa &quot;Koakuma no Itazura&quot;</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 4858
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 57
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/shouta-kun-chi-no-chijo-dragon/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/782418116216/thumbnail.webp"
+                width="352" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Shouta-kun-chi no Chijo Dragon</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1335
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 26
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/empire-hard-core-2021-winter/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/85900754149/thumbnail.webp"
+                width="346" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">EMPIRE HARD CORE 2021 WINTER</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1861
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 25
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/ijiri-jouzu-no-nagatoro-san/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/4976605032/thumbnail.webp"
+                width="350" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Ijiri Jouzu no Nagatoro-san</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 2258
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 23
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/sisuana-sister-hole/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/846880370470/thumbnail.webp"
+                width="354" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">SISUANA - sister hole</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 2410
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 25
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/saimin-seishidou-4-ninshin-taiken-shidou-shi/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/853278302000/thumbnail.webp"
+                width="354" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Saimin Seishidou 4: Ninshin Taiken Shidou (Shi)</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1509
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 35
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/saimin-seishidou-3-miyajima-sakura-to-kase-masafumi-no-baai/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/129382517490/thumbnail.webp"
+                width="355" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Saimin Seishidou 3 Miyajima Sakura to Kase Masafumi no Baai</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1727
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 42
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/sisuana-sister-hole-3/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/555702239056/thumbnail.webp"
+                width="354" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">SISUANA - sister hole 3</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1951
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 35
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/jk-bitch-no-renai-soudan-colorized/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/679741628612/thumbnail.webp"
+                width="350" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">JK Bitch no Renai Soudan - Colorized</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1811
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 32
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+            <div class="">
+                <a href="/manga/chotto-dake-ai-ga-omoi-dark-elf-ga-isekai-kara-oikakete-kita-2/" class="text-base-content">
+    <div class="p-3 bg-base-300 rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/262180109770/thumbnail.webp"
+                width="354" height="500">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Chotto dake Ai ga Omoi Dark Elf ga Isekai kara Oikakete Kita 2</h2>
+            </div>
+            <div class="m-auto">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+            <div class="flex justify-between text-sm">
+                <div>
+                    <i class="fa-regular fa-eye"></i> 1618
+                </div>
+                <div>
+                    <i class="fa-regular fa-images"></i> 39
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+            </div>
+            
+        </div>
+    </div>
+    <div class="flex gap-2 place-content-center flex-wrap mt-10" data-nosnippet>
+        <div style="align-self: center; background-color: lightgray; width:320px; height:100px;">
+            <div style="margin: auto; width: fit-content;">
+            <div id="zone-listing-bottom-page-1"
+    
+    >
+    <div class="w-full flex justify-center items-center"
+        style="">
+        <div class="ad-banner">
+        
+    <div class="fade-in transition-opacity duration-500"><div id="frame" style="width: 320px;margin: auto;z-index: 99998;height: auto">
+    <iframe data-aa='2435579' src='//ad.a-ads.com/2435579/?size=320x100'
+        style='border:0; padding:0; width:320px; height:100px; overflow:hidden;display: block;margin: auto'></iframe>
+</div></div>
+    <script>updateBannerCookie("1");</script>
+
+        </div>
+    </div>
+    
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                </main>
+            </div>
+        </div>
+        <script src="/static/mangareader/js/sidebar.2b9efc6d5c1a.js"></script>
+        <script src="/static/mangareader/js/darkmode.f11b6b14be75.js"></script>
+        <script src="/static/mangareader/js/main.a32845ebb517.js"></script>
+        <script src="/static/mangareader/js/search.b59772849467.js"></script>
+        
+    <script src="/static/mangareader/js/serie.574d02d82a7a.js"></script>
+    
+    <script src="/static/visits/js/visit-tracker.e9a38afc21c3.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.VisitTracker) {
+            VisitTracker.recordVisit(823, 'mangareader', 'serie', '/api/record/');
+        }
+    });
+    </script>
+    
+
+    </body>
+</html>

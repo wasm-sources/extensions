@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/enchiladaweb/assets/img/Avatar.png">
+    <title>404 - Page not found · EnchiladaWEB</title>
+
+    <!-- Usa la ubicación real del CSS -->
+    <link rel="stylesheet" href="/enchiladaweb/assets/css/theme.css">
+  </head>
+  <body>
+    
+      <header class="scan-header">
+  <div class="scan-header__inner">
+    <a class="scan-logo" href="/enchiladaweb/">
+      <img src="/enchiladaweb/assets/img/header_home.png" alt="Logo del scan en 2.5 Dimensiones">
+    </a>
+
+    <form class="scan-search" onsubmit="return false" role="search" aria-label="Buscar por título o tags">
+      <input id="homeSearch" type="search" placeholder="Buscar título o tag…">
+      <button type="button" id="homeSearchBtn">Buscar</button>
+    </form>
+
+    <div class="header-actions">
+
+      <div class="social-dropdown-wrapper">
+        <button class="scan-cta">Donar</button>
+        <div class="social-dropdown-panel">
+          <h4>¡Apoya al Scan!</h4>
+          <div class="social-grid">
+            <a href="https://www.patreon.com/EnchiladasNoSekai" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-patreon.png" alt="Patreon">
+              <span>Patreon</span>
+            </a>
+            <a href="https://ko-fi.com/spyxkomi" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-kofi.png" alt="Ko-Fi">
+              <span>Ko-fi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-dropdown-wrapper">
+        <button class="scan-cta">¡Síguenos!</button>
+        <div class="social-dropdown-panel">
+          <h4>Nuestras Redes</h4>
+          <div class="social-grid">
+            <a href="https://www.facebook.com/share/18Eh2jhSCq/?mibextid=wwXIfr" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-facebook.png" alt="Facebook">
+            </a>
+            <a href="https://x.com/EnchiladaScan" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-x.png" alt="X (Twitter)">
+            </a>
+            <a href="https://discord.gg/uZ6q23tmxg" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-discord.png" alt="Discord">
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbBvhS317Emy4oKuqX1v" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-whatsapp.png" alt="WhatsApp">
+            </a>
+            <a href="https://tmohentai.com/groups/5255" target="_blank" class="social-item">
+              <img src="/enchiladaweb/assets/img/rs/icon-tmoh.png" alt="TMO-H">
+            </a>
+            <div class="social-item social-dummy">
+              <img src="/enchiladaweb/assets/img/rs/relleno.png" alt="Decoración">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<script>
+  (function () {
+    /* Lógica de Búsqueda Original */
+    var q = document.getElementById('homeSearch');
+    var btn = document.getElementById('homeSearchBtn');
+    if (q && btn) {
+      function matches(card, needle) {
+        needle = needle.toLowerCase();
+        var t = (card.dataset.title || '').toLowerCase();
+        var tags = (card.dataset.tags || '').toLowerCase();
+        return t.includes(needle) || tags.includes(needle);
+      }
+      function apply() {
+        var needle = (q.value || '').trim();
+        var cards = document.querySelectorAll('.card[data-title][data-tags]');
+        if (!cards.length) return;
+        cards.forEach(function (c) {
+          c.style.display = matches(c, needle) ? '' : 'none';
+        });
+      }
+      btn.addEventListener('click', apply);
+      q.addEventListener('keydown', function (e) { if (e.key === 'Enter') apply(); });
+    }
+
+    /* NUEVA LÓGICA: Controla MÚLTIPLES botones desplegables sin chocar */
+    const wrappers = document.querySelectorAll('.social-dropdown-wrapper');
+
+    wrappers.forEach(wrapper => {
+      const btnAction = wrapper.querySelector('.scan-cta');
+      const panel = wrapper.querySelector('.social-dropdown-panel');
+
+      if (btnAction && panel) {
+        btnAction.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Cierra cualquier otro panel que esté abierto
+          wrappers.forEach(w => {
+            const otherPanel = w.querySelector('.social-dropdown-panel');
+            if (otherPanel !== panel) otherPanel.classList.remove('show');
+          });
+          // Abre o cierra el panel al que le diste clic
+          panel.classList.toggle('show');
+        });
+      }
+    });
+
+    // Cierra los menús si haces clic en cualquier otra parte de la página
+    document.addEventListener('click', (e) => {
+      wrappers.forEach(wrapper => {
+        const panel = wrapper.querySelector('.social-dropdown-panel');
+        const btnAction = wrapper.querySelector('.scan-cta');
+        if (panel && !panel.contains(e.target) && e.target !== btnAction) {
+          panel.classList.remove('show');
+        }
+      });
+    });
+
+  })();
+</script>
+    
+    <div class="extra-page">
+  <h1>404 - Página no encontrada</h1>
+  
+  <p>No se encuentra la página que estás buscando, te recomendamos volver al inicio.</p>
+  
+  <a href="/enchiladaweb/">
+    <img src="/enchiladaweb/images/404.jpg" alt="Error 404" style="width: 400px; margin-top: 20px;" />
+  </a>
+
+  <a class="btn-back" href="/enchiladaweb/">Volver al inicio</a>
+
+</div>
+
+
+    <script>
+      (function() {
+        document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+        });
+
+        document.addEventListener('keydown', function(e) {
+          // Bloquea F12 (Inspeccionar)
+          if (e.key === 'F12') e.preventDefault();
+          
+          if (e.ctrlKey && (e.key === 's' || e.key === 'u' || e.key === 'S' || e.key === 'U')) {
+            e.preventDefault();
+          }
+
+          if (e.key === 'PrintScreen') {
+            navigator.clipboard.writeText('Las capturas de pantalla están deshabilitadas.');
+            e.preventDefault();
+          }
+        });
+
+        document.addEventListener('dragstart', function(e) {
+          e.preventDefault();
+        });
+      })();
+  </script>
+  </body>
+</html>

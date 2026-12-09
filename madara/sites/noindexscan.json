@@ -1,0 +1,46 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.pt.noindexscan",
+    "name": "Hanami Heaven",
+    "lang": "pt",
+    "versionCode": 68,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 987786689720213769,
+      "name": "Hanami Heaven",
+      "lang": "pt-BR",
+      "baseUrl": "https://hanamiheaven.org",
+      "mangaSubString": "todas-as-obras",
+      "orderQueryParameter": "ordem",
+      "searchQueryParameter": "busca",
+      "nextPageSelector": ".mch-catalogue__pages a.next",
+      "archiveSelector": "li.mch-catalogue-card:not(:has(.mch-catalogue-card__meta span:contains(Novel)))",
+      "archiveUrlSelector": ".mch-catalogue-card__title a",
+      "mangaDetailsSelectorTitle": "#mch-work-title",
+      "mangaDetailsSelectorStatus": ".mch-work__status",
+      "mangaDetailsSelectorDescription": "#mch-work-synopsis",
+      "mangaDetailsSelectorThumbnail": ".mch-work__cover img",
+      "quirks": [
+        "htmlArchive",
+        "queryPageArchive",
+        "workCatalogueFilters",
+        "isoChapterDates",
+        "portugueseStatusAliases",
+        "normalizeChapterDeeplink"
+      ],
+      "archivePageParameter": "pagina",
+      "homePath": "/todas-as-obras/",
+      "popularOrder": "rating",
+      "latestOrder": "",
+      "archiveIdAttribute": "data-work-id",
+      "mangaDetailsSelectorAuthor": ".mch-work__metadata div:has(> dt:contains(Autor)) a",
+      "mangaDetailsSelectorArtist": ".mch-work__metadata div:has(> dt:contains(Artista)) a",
+      "mangaDetailsSelectorGenre": ".mch-work__metadata div:has(> dt:contains(Gêneros)) a",
+      "mangaDetailsSelectorTag": ".mch-work__metadata div:has(> dt:contains(Tags)) a",
+      "seriesTypeSelector": ".mch-work__metadata div:has(> dt:contains(Tipo)) dd",
+      "altNameSelector": ".mch-work__metadata div:has(> dt:contains(Nome alternativo)) dd"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1536742225206613908
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Order By",
+   "values": [
+    "Relevance",
+    "Latest",
+    "A-Z",
+    "Rating",
+    "Trending",
+    "Most Views",
+    "New"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Canceled",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "On Hold",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Upcoming",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Genres",
+   "filters": []
+  },
+  {
+   "type": "CheckBox",
+   "name": "Match all selected genres",
+   "default": true
+  },
+  {
+   "type": "Select",
+   "name": "Content Rating",
+   "values": [
+    "All (include 18+)",
+    "Exclude 18+",
+    "Only 18+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Text",
+   "name": "Author",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Artist",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Year of Released",
+   "default": ""
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796498651483
+}

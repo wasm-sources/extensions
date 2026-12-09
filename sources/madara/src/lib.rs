@@ -13,6 +13,7 @@ mod settings;
 mod site_browse;
 mod site_chapters;
 mod site_parse;
+mod toonfr_date;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 

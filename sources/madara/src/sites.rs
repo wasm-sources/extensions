@@ -214,6 +214,7 @@ pub enum Quirk {
     VipEarlyAccess,
     WorkCatalogueFilters,
     YearlessChapterDates,
+    ParisChapterDates,
     ClassicViewCookie,
     ArchiveTotalCount,
     MhclMathUnlock,
@@ -403,8 +404,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 201);
-        assert_eq!(sites, 209);
+        assert_eq!(files, 202);
+        assert_eq!(sites, 210);
     }
 
     #[test]

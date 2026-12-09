@@ -319,6 +319,14 @@ pub(crate) fn chapter_metadata(
 }
 
 pub(crate) fn chapter_date(label: &str, site: &Site, now: i64) -> i64 {
+    if site.has(Quirk::ParisChapterDates) {
+        return crate::toonfr_date::parse(
+            label,
+            &site.chapter_date_format,
+            &site.chapter_date_locale,
+            now,
+        );
+    }
     let parsed = date::parse(
         label,
         &site.chapter_date_format,

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검색 | PandaToons</title>
+<meta name="description" content="한국 만화, 웹툰, 만화를 한국어와 영어로 무료로 읽어보세요. 매일 업데이트되는 최신 화와 인기작을 만나보세요.">
+<link rel="stylesheet" href="/assets/style.css?v=13">
+</head>
+<body class="">
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="/">PandaToons</a>
+
+    <div class="bar-collapse" id="barCollapse">
+      <nav>
+        <a href="/browse">둘러보기</a>
+        <a href="/adult">성인</a>
+        <a href="/search">검색</a>
+      </nav>
+      <span class="spacer"></span>
+      <div class="util">
+        <form class="inline" method="post" action="/set-nsfw">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <select name="nsfw_limit" onchange="this.form.submit()" title="노출 수위">
+                          <option value="0" selected>전체</option>
+                          <option value="1" >성인</option>
+                          <option value="2" >노골적</option>
+                      </select>
+        </form>
+        <form class="inline" method="post" action="/set-lang">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <select name="lang" onchange="this.form.submit()">
+            <option value="ko" selected>🇰🇷 한국어</option>
+            <option value="en" >🇬🇧 English</option>
+          </select>
+        </form>
+        <form class="inline" method="post" action="/set-theme">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <input type="hidden" name="theme" value="dark">
+          <button class="link" type="submit">어둡게</button>
+        </form>
+                  <a href="/u/login">로그인</a>
+          <a href="/u/register">가입</a>
+              </div>
+    </div>
+
+    
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script>
+(function(){
+  var b=document.getElementById('burger'), c=document.getElementById('barCollapse');
+  if(b&&c){
+    b.addEventListener('click', function(){
+      var open=c.classList.toggle('open');
+      b.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open?'true':'false');
+    });
+  }
+  var ub=document.getElementById('userMenuBtn'), ud=document.getElementById('userMenuDrop');
+  if(ub&&ud){
+    ub.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open=ud.hidden;
+      ud.hidden=!open;
+      ub.setAttribute('aria-expanded', open?'true':'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!ud.hidden && !ud.contains(e.target) && e.target!==ub){ ud.hidden=true; ub.setAttribute('aria-expanded','false'); }
+    });
+  }
+})();
+</script>
+<main>
+<h1>검색</h1>
+<form class="filters" method="get" action="/search">
+  <input type="hidden" name="searched" value="1">
+  <div class="row">
+    <label class="row-label">제목 / 영문 / 다른 제목</label>
+    <input type="text" name="q" value="love">
+  </div>
+  <div class="row">
+    <label class="row-label">작가 / 그림 작가</label>
+    <div class="person-search">
+      <input type="text" name="person" value="" placeholder="이름">
+      <span class="checks">
+        <label><input type="checkbox" name="by[]" value="author" checked> <span>작가</span></label>
+        <label><input type="checkbox" name="by[]" value="artist" checked> <span>그림</span></label>
+      </span>
+    </div>
+  </div>
+  <div class="row checks">
+    <label class="row-label">등급</label>
+          <label><input type="checkbox" name="rating[]" value="0" checked> <span>전체</span></label>
+          <label><input type="checkbox" name="rating[]" value="1" checked> <span>자극적</span></label>
+          <label><input type="checkbox" name="rating[]" value="2" checked> <span>성인</span></label>
+          <label><input type="checkbox" name="rating[]" value="3" checked> <span>노골적</span></label>
+      </div>
+  <div class="row checks">
+    <label class="row-label">장르</label>
+          <label><input type="checkbox" name="genre[]" value="1" > <span>액션</span></label>
+          <label><input type="checkbox" name="genre[]" value="2" > <span>모험</span></label>
+          <label><input type="checkbox" name="genre[]" value="3" > <span>코미디</span></label>
+          <label><input type="checkbox" name="genre[]" value="4" > <span>드라마</span></label>
+          <label><input type="checkbox" name="genre[]" value="5" > <span>판타지</span></label>
+          <label><input type="checkbox" name="genre[]" value="13" > <span>역사</span></label>
+          <label><input type="checkbox" name="genre[]" value="6" > <span>공포</span></label>
+          <label><input type="checkbox" name="genre[]" value="15" > <span>무협</span></label>
+          <label><input type="checkbox" name="genre[]" value="16" > <span>성인</span></label>
+          <label><input type="checkbox" name="genre[]" value="7" > <span>미스터리</span></label>
+          <label><input type="checkbox" name="genre[]" value="14" > <span>심리</span></label>
+          <label><input type="checkbox" name="genre[]" value="8" > <span>로맨스</span></label>
+          <label><input type="checkbox" name="genre[]" value="9" > <span>SF</span></label>
+          <label><input type="checkbox" name="genre[]" value="10" > <span>일상</span></label>
+          <label><input type="checkbox" name="genre[]" value="11" > <span>스포츠</span></label>
+          <label><input type="checkbox" name="genre[]" value="12" > <span>스릴러</span></label>
+      </div>
+  <div class="row inline-row">
+    <span class="field">
+      <label>독자층</label>
+      <select name="demographic">
+        <option value="">전체</option>
+                  <option value="0" >조세이</option>
+                  <option value="1" >세이넨</option>
+                  <option value="2" >소녀</option>
+                  <option value="3" >소년</option>
+              </select>
+    </span>
+    <span class="field">
+      <label>상태</label>
+      <select name="status">
+        <option value="">전체</option>
+                  <option value="0" >연재중</option>
+                  <option value="1" >완결</option>
+                  <option value="2" >휴재</option>
+                  <option value="3" >중단</option>
+                  <option value="4" >공개 예정</option>
+              </select>
+    </span>
+    <span class="field">
+      <label>유형</label>
+      <select name="type">
+        <option value="">전체</option>
+                  <option value="5" >Comic</option>
+                  <option value="2" >Manga</option>
+                  <option value="3" >Manhua</option>
+                  <option value="1" >Manhwa</option>
+                  <option value="4" >Webtoon</option>
+              </select>
+    </span>
+    <span class="field">
+      <label>연도</label>
+      <input type="number" name="year" value="">
+    </span>
+    <button type="submit">검색</button>
+  </div>
+</form>
+    <div class="grid">
+                <a class="card" href="/manhwa/ggjnms1Phd59">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/b37d028f440361e9.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">러브 퀘스트</div>
+          <div class="sub">5.0 (1)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/40H89b2wBRnK">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/f9300b6ac8dc621f.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">오늘부터 친구먹자</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/2iJVfOobXNk9">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/9ac2c46a98709ac4.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">연애 한도 초과</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/U53Hs6I5wJ8M">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/a129027313e758ad.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">취화점</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/zKEgR6DBpOTX">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/21bb691c31ca6146.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">사랑합니다 아주많이</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/dnCSRBmDM5t9">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/cddd7d24a37f9a47.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">러브 앤 리스크</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/T01kPyEFUiCc">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/8a7ccf90eb4aa94b.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">러브가챠!</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/10bIxfd0ic7z">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/ba0104f3d467eeee.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">아이스 러브</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/p2nDzMUzXGAS">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/a1d772525345dce2.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">러브 초이스</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/Yl6OhHXwgzRQ">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/ebda7fb97458bcd5.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">애제자</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/DHmF8HFJNejV">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/591eb40b9455bdbb.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">나의 첫사랑</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/WO1AtM12iEjf">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/d44ee30c708664d3.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">두근두근 페어링</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/su1ndrZOURz4">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/29ed7611946c31e5.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">마이러브돌</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/uZQ5PLzq8b6n">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/e978a0202a9c7e73.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">짝사랑</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/5FgEgMVVPyOs">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/fe00058396d8aabd.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">미친 사랑</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/aNhjUCeTMAB3">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/31bc2e8616c5ddf6.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">러브미</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/hXKEsf56cJTU">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/17c77b60c45c1367.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">대표님의 삐뚤어진 사랑</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/nAiYw5UPHw3a">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/814f03316fd93f30.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">사랑을 찾아서</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/dr9syIzFdk2f">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/a4dce167cc44bd9d.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">애인모드</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/raXdhCZXBUlW">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/9a2f8dfd60c179cc.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">연애공식</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/T60xuZ2Nw45M">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/0bb73a689a79eee0.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">고해정사</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/gDPPQGRFXB6N">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/52e6ae256cb7925d.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">오늘부터 친구먹자</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+                <a class="card" href="/manhwa/W1U981Lxk8as">
+                  <img class="cover" src="https://s1.pandatoons.com/s/m/cover/bf48d429dcc35eae.jpg" alt="" loading="lazy" decoding="async">
+                <div class="meta">
+          <div class="title">아줌마는 위장취업 중</div>
+          <div class="sub">0.0 (0)</div>
+        </div>
+      </a>
+      </div>
+</main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img class="foot-logo-img" src="/images/logo.png?v=13" alt="PandaToons" height="150">
+      <p class="muted small foot-desc">최신 한국 만화, 웹툰, 만화를 가장 빠르게 만나보세요. 로맨스, 판타지, 액션, 무협 등 다양한 장르의 인기작과 신작을 매일 업데이트하며, 원하는 작품을 서재에 저장하고 새 화가 올라오면 바로 알림을 받아볼 수 있습니다.</p>
+    </div>
+    <nav class="foot-links">
+      <a href="/browse">둘러보기</a>
+      <a href="/adult">성인</a>
+      <a href="/search">검색</a>
+              <a href="/cdn-cgi/l/email-protection#87e4e8e9f3e6e4f3c7f7e6e9e3e6f3e8e8e9f4a9e4e8ea">문의</a>
+          </nav>
+  </div>
+  <div class="foot-bottom muted small">
+    © 2026 PandaToons. 모든 권리 보유.  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0608704e27934fa39c4be5d91bf273ca","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

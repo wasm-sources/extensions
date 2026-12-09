@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandaToons</title>
+<meta name="description" content="한국 만화, 웹툰, 만화를 한국어와 영어로 무료로 읽어보세요. 매일 업데이트되는 최신 화와 인기작을 만나보세요.">
+<link rel="stylesheet" href="/assets/style.css?v=13">
+</head>
+<body class="">
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="/">PandaToons</a>
+
+    <div class="bar-collapse" id="barCollapse">
+      <nav>
+        <a href="/browse">둘러보기</a>
+        <a href="/adult">성인</a>
+        <a href="/search">검색</a>
+      </nav>
+      <span class="spacer"></span>
+      <div class="util">
+        <form class="inline" method="post" action="/set-nsfw">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <select name="nsfw_limit" onchange="this.form.submit()" title="노출 수위">
+                          <option value="0" selected>전체</option>
+                          <option value="1" >성인</option>
+                          <option value="2" >노골적</option>
+                      </select>
+        </form>
+        <form class="inline" method="post" action="/set-lang">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <select name="lang" onchange="this.form.submit()">
+            <option value="ko" selected>🇰🇷 한국어</option>
+            <option value="en" >🇬🇧 English</option>
+          </select>
+        </form>
+        <form class="inline" method="post" action="/set-theme">
+          <input type="hidden" name="csrf" value="fbd373e1722c1f99ed7b5651d1fbb040a3c80b9eb3116a2404bce71137c4dfda">
+          <input type="hidden" name="theme" value="dark">
+          <button class="link" type="submit">어둡게</button>
+        </form>
+                  <a href="/u/login">로그인</a>
+          <a href="/u/register">가입</a>
+              </div>
+    </div>
+
+    
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script>
+(function(){
+  var b=document.getElementById('burger'), c=document.getElementById('barCollapse');
+  if(b&&c){
+    b.addEventListener('click', function(){
+      var open=c.classList.toggle('open');
+      b.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open?'true':'false');
+    });
+  }
+  var ub=document.getElementById('userMenuBtn'), ud=document.getElementById('userMenuDrop');
+  if(ub&&ud){
+    ub.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open=ud.hidden;
+      ud.hidden=!open;
+      ub.setAttribute('aria-expanded', open?'true':'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!ud.hidden && !ud.contains(e.target) && e.target!==ub){ ud.hidden=true; ub.setAttribute('aria-expanded','false'); }
+    });
+  }
+})();
+</script>
+<main>
+<h1>404</h1>
+<p class="muted">페이지를 찾을 수 없습니다.</p>
+<p><a href="/">홈으로</a></p>
+</main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img class="foot-logo-img" src="/images/logo.png?v=13" alt="PandaToons" height="150">
+      <p class="muted small foot-desc">최신 한국 만화, 웹툰, 만화를 가장 빠르게 만나보세요. 로맨스, 판타지, 액션, 무협 등 다양한 장르의 인기작과 신작을 매일 업데이트하며, 원하는 작품을 서재에 저장하고 새 화가 올라오면 바로 알림을 받아볼 수 있습니다.</p>
+    </div>
+    <nav class="foot-links">
+      <a href="/browse">둘러보기</a>
+      <a href="/adult">성인</a>
+      <a href="/search">검색</a>
+              <a href="/cdn-cgi/l/email-protection#4b2824253f2a283f0b3b2a252f2a3f2424253865282426">문의</a>
+          </nav>
+  </div>
+  <div class="foot-bottom muted small">
+    © 2026 PandaToons. 모든 권리 보유.  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0608704e27934fa39c4be5d91bf273ca","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

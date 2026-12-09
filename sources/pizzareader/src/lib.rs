@@ -11,11 +11,13 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{ReaderDto, ResultDto, ResultsDto};
-use crate::sites::{MangaUrl, Site, source_id};
+use crate::sites::{MangaUrl, Site};
 
 mod dto;
 mod parse;
 pub mod sites;
+#[cfg(target_arch = "wasm32")]
+mod wasm;
 
 const API_PATH: &str = "/api";
 
@@ -33,16 +35,14 @@ impl PizzaReader {
         let display_name = format!("{} ({})", config.name, config.lang.to_uppercase());
         Self {
             info: SourceInfo {
-                id: config
-                    .id
-                    .unwrap_or_else(|| source_id(config.name, config.lang, config.version_id)),
-                name: config.name.to_owned(),
-                lang: config.lang.to_owned(),
+                id: config.id,
+                name: config.name.clone(),
+                lang: config.lang.clone(),
                 supports_latest: true,
                 is_configurable: false,
                 display_name,
-                base_url: Some(config.base_url.to_owned()),
-                home_url: Some(config.base_url.to_owned()),
+                base_url: Some(config.base_url.clone()),
+                home_url: Some(config.base_url.clone()),
             },
             site: config,
             net,
@@ -71,7 +71,19 @@ impl PizzaReader {
         Ok(url.to_string())
     }
 
+    fn normalize_url(&self, url: &str) -> String {
+        if self.site.force_https
+            && let Ok(mut parsed) = Url::parse(url)
+            && parsed.scheme() == "http"
+            && parsed.set_scheme("https").is_ok()
+        {
+            return parsed.into();
+        }
+        url.to_owned()
+    }
+
     async fn read<T: DeserializeOwned>(&self, url: String) -> Result<T, SourceError> {
+        let url = self.normalize_url(&url);
         let response = self.net.send(Request::get(url)).await?.success()?;
         serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json: {error}")))
@@ -97,6 +109,7 @@ impl PizzaReader {
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        let url = self.normalize_url(url);
         Ok(self
             .net
             .send(Request::get(url))
@@ -253,6 +266,27 @@ impl Source for PizzaReader {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::sites::source_id;
+
+    #[test]
+    fn force_https_upgrades_http_urls_only_when_enabled() {
+        let net = Net::Tape("unused".into());
+        let clock: Clock = Arc::new(|| 0);
+        let ddt = PizzaReader::new(sites::site("ddtteam").unwrap(), net.clone(), clock.clone());
+        let fmteam = PizzaReader::new(sites::site("fmteam").unwrap(), net, clock);
+        assert_eq!(
+            ddt.normalize_url("http://ddt.hastateam.com/api/comics"),
+            "https://ddt.hastateam.com/api/comics"
+        );
+        assert_eq!(
+            ddt.normalize_url("https://ddt.hastateam.com/api/comics"),
+            "https://ddt.hastateam.com/api/comics"
+        );
+        assert_eq!(
+            fmteam.normalize_url("http://fmteam.fr/api/comics"),
+            "http://fmteam.fr/api/comics"
+        );
+    }
 
     #[test]
     fn source_ids_match_the_recorded_sites() {

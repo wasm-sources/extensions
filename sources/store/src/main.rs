@@ -58,22 +58,26 @@ fn publish_wasm(paths: &Paths, krate: &str) -> Result<(String, String)> {
 }
 
 fn icon_url(paths: &Paths, pkg: &str) -> Result<String> {
-    let mut parts = pkg.rsplit('.');
-    let (Some(dir), Some(lang)) = (parts.next(), parts.next()) else {
-        return Err(format!("bad package name {pkg}"));
-    };
-    let icon = paths
-        .rust
-        .join("../src")
-        .join(lang)
-        .join(dir)
-        .join("res/mipmap-xxxhdpi/ic_launcher.png");
+    let icons = paths.rust.join("../icons");
     let target = paths.out.join("icon");
     std::fs::create_dir_all(&target).map_err(fail)?;
-    if icon.is_file() {
-        std::fs::copy(&icon, target.join(format!("{pkg}.png"))).map_err(fail)?;
+    let custom = icons.join(format!("{pkg}.png"));
+    if custom.is_file() {
+        std::fs::copy(&custom, target.join(format!("{pkg}.png"))).map_err(fail)?;
+        return Ok(format!("{}/icon/{pkg}.png", paths.base_url));
     }
-    Ok(format!("{}/icon/{pkg}.png", paths.base_url))
+    let default_src = icons.join("default.png");
+    if !default_src.is_file() {
+        return Err(format!(
+            "missing icon for {pkg} and {}",
+            default_src.display()
+        ));
+    }
+    let default_dst = target.join("default.png");
+    if !default_dst.is_file() {
+        std::fs::copy(&default_src, &default_dst).map_err(fail)?;
+    }
+    Ok(format!("{}/icon/default.png", paths.base_url))
 }
 
 fn entry(
@@ -282,6 +286,12 @@ mod tests {
             out.join(format!("wasm/{}.wasm", sha256_hex(b"engine")))
                 .is_file()
         );
+        for entry in entries {
+            let url = entry["resources"]["iconUrl"].as_str().unwrap();
+            let rel = url.strip_prefix("https://example.org/store/").unwrap();
+            assert!(out.join(rel).is_file(), "missing published icon {rel}");
+        }
+        assert!(out.join("icon/default.png").is_file());
         assert!(entries.iter().any(|e| e["packageName"]
             == "eu.kanade.tachiyomi.extension.en.comix"
             && e.get("descriptor").is_none()));

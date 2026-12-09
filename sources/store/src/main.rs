@@ -8,6 +8,7 @@ use sha2::{Digest, Sha256};
 
 const ENGINE: u32 = 1;
 const LIB: &str = "1.6";
+const LANDING_HTML: &str = include_str!("../index.html");
 
 type Result<T> = std::result::Result<T, String>;
 
@@ -175,8 +176,8 @@ fn build_index(paths: &Paths, key: &SigningKey, sequence: u64) -> Result<Vec<u8>
         extensions.extend(crate_entries(paths, &krate)?);
     }
     let index = json!({
-        "name": "Suwayomi Rust extensions",
-        "badgeLabel": "RS",
+        "name": "WASM Sources",
+        "badgeLabel": "WASM",
         "signingKey": STANDARD.encode(key.verifying_key().as_bytes()),
         "contact": {"website": paths.base_url},
         "sequence": sequence,
@@ -207,9 +208,14 @@ fn run(args: &[String]) -> Result<usize> {
     let signature = STANDARD.encode(key.sign(&bytes).to_bytes());
     std::fs::write(paths.out.join("index.json.sig"), signature).map_err(fail)?;
     let index: Value = serde_json::from_slice(&bytes).map_err(fail)?;
-    Ok(index["extensionList"]["extensions"]
+    let count = index["extensionList"]["extensions"]
         .as_array()
-        .map_or(0, Vec::len))
+        .map_or(0, Vec::len);
+    let html = LANDING_HTML
+        .replace("__INDEX_URL__", &format!("{}/index.json", paths.base_url))
+        .replace("__COUNT__", &count.to_string());
+    std::fs::write(paths.out.join("index.html"), html).map_err(fail)?;
+    Ok(count)
 }
 
 fn main() -> std::process::ExitCode {

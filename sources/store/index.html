@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WASM Sources — Extension Store</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0f1117; --card: #161b22; --border: #30363d; --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f6f8fa; --card: #ffffff; --border: #d0d7de; --fg: #1f2328; --muted: #656d76; --accent: #0969da; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    main { width: 100%; max-width: 640px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    p { margin: 0 0 20px; color: var(--muted); line-height: 1.5; }
+    .url-box { display: flex; gap: 8px; margin-bottom: 20px; }
+    input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+    button { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    ol { margin: 0 0 20px; padding-left: 20px; line-height: 1.7; }
+    footer { font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WASM Sources</h1>
+    <p>Signed WebAssembly (<code>wasm32-wasip2</code>) extension store compatible with <a href="https://github.com/koma-reader/koma-server">Koma Server</a>. Currently serving <strong>__COUNT__</strong> extensions.</p>
+    <div class="url-box">
+      <input id="repo-url" type="text" readonly value="__INDEX_URL__">
+      <button id="copy-btn" type="button">Copy URL</button>
+    </div>
+    <ol>
+      <li>Open your Koma Server WebUI.</li>
+      <li>Go to <strong>Settings &rarr; Browse &rarr; Extension repositories</strong>.</li>
+      <li>Click <strong>Add repository</strong> and paste the URL above.</li>
+    </ol>
+    <footer>
+      <span>Format: signed Ed25519 WASM store</span>
+      <span><a href="__INDEX_URL__">index.json</a> &middot; <a href="https://github.com/wasm-sources/extensions">GitHub</a></span>
+    </footer>
+  </main>
+  <script>
+    const btn = document.getElementById('copy-btn');
+    const input = document.getElementById('repo-url');
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(input.value);
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy URL'; }, 1800);
+    });
+  </script>
+</body>
+</html>

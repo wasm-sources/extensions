@@ -1,0 +1,179 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 1720654391539317254
+ },
+ "result": [
+  {
+   "type": "ListPreference",
+   "key": "pref_content_rating",
+   "title": "Content Rating",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "safe",
+   "default": "safe",
+   "entries": [
+    "Safe",
+    "Fifteen Plus",
+    "Eighteen Plus"
+   ],
+   "entryValues": [
+    "safe",
+    "fifteenplus",
+    "eighteenplus"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_pornographic",
+   "title": "Show pornographic",
+   "summary": "Sexually explicit content",
+   "visible": false,
+   "enabled": true,
+   "currentValue": true,
+   "default": true
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_disturbing",
+   "title": "Show disturbing",
+   "summary": "Series marked disturbing, such as graphic violence or abuse",
+   "visible": false,
+   "enabled": true,
+   "currentValue": true,
+   "default": true
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "pref_genre_id_exclude",
+   "title": "Exclude Genres",
+   "summary": "",
+   "visible": true,
+   "enabled": false,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [],
+   "entryValues": []
+  },
+  {
+   "type": "MultiSelectListPreference",
+   "key": "pref_format_exclude",
+   "title": "Exclude Formats",
+   "summary": "",
+   "visible": true,
+   "enabled": true,
+   "currentValue": [],
+   "default": [],
+   "dialogTitle": null,
+   "dialogMessage": null,
+   "entries": [
+    "Manga",
+    "Manhwa",
+    "Manhua",
+    "Comic",
+    "Other"
+   ],
+   "entryValues": [
+    "Manga",
+    "Manhwa",
+    "Manhua",
+    "Comic",
+    "Other"
+   ]
+  },
+  {
+   "type": "ListPreference",
+   "key": "pref_source_display_mode",
+   "title": "Source Display Selection",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "all",
+   "default": "all",
+   "entries": [
+    "Show All (Official + Scanlations)",
+    "Official Sources Only"
+   ],
+   "entryValues": [
+    "all",
+    "official"
+   ]
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_edition",
+   "title": "Show edition name in title",
+   "summary": null,
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_source",
+   "title": "Show source name in title",
+   "summary": null,
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_clean_title",
+   "title": "Clean title",
+   "summary": "Removes extra brackets or parentheses in title (Disables others)",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_details",
+   "title": "Show details in description",
+   "summary": "Rating, content rating, format, languages, year, volumes, views and links",
+   "visible": true,
+   "enabled": true,
+   "currentValue": true,
+   "default": true
+  },
+  {
+   "type": "SwitchPreference",
+   "key": "data_saver_default",
+   "title": "Data saver",
+   "summary": null,
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "chapter_title_mode",
+   "title": "Chapter title format",
+   "summary": "How the chapter title should be displayed",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "optional",
+   "default": "optional",
+   "entries": [
+    "Title only (e.g. 'Manga Title' / 'Ch.5')",
+    "Ch.X + title (e.g. 'Ch.5 Manga Title')",
+    "Vol.X Ch.Y (e.g. 'Vol.1 Ch.5')",
+    "Vol.X Ch.Y + title (e.g. 'Vol.1 Ch.5 Manga Title')"
+   ],
+   "entryValues": [
+    "optional",
+    "always",
+    "vol_local",
+    "vol_chapter"
+   ]
+  }
+ ],
+ "recordedAt": 1796817396327
+}

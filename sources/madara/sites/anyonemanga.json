@@ -1,0 +1,37 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ar.anyonemanga",
+    "name": "Anyone Manga",
+    "lang": "ar",
+    "versionCode": 1,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 2056490261402651047,
+      "name": "Anyone Manga",
+      "lang": "ar",
+      "baseUrl": "https://anyonemanga.com",
+      "chapterMode": "mangaAjax",
+      "chapterDateFormat": "MM/dd/yyyy",
+      "chapterDateLocale": "root",
+      "archiveSelector": ".am-manga-card",
+      "searchCardSelector": ".am-manga-card",
+      "archiveUrlSelector": ".am-manga-card__title a",
+      "mangaDetailsSelectorTitle": ".am-manga-hero__title",
+      "mangaDetailsSelectorAuthor": ".am-manga-meta tr:has(td:matchesOwn(Author\\(s\\))) td:nth-child(2) a",
+      "mangaDetailsSelectorArtist": ".am-manga-meta tr:has(td:matchesOwn(Artist\\(s\\))) td:nth-child(2) a",
+      "mangaDetailsSelectorStatus": ".am-manga-meta tr:has(td:matchesOwn(Status)) td:nth-child(2)",
+      "mangaDetailsSelectorDescription": ".am-manga-summary__text",
+      "mangaDetailsSelectorThumbnail": ".am-manga-hero__cover img",
+      "mangaDetailsSelectorGenre": ".am-genres-wrap a",
+      "seriesTypeSelector": ".am-manga-meta tr:has(td:matchesOwn(Type)) td:nth-child(2)",
+      "altNameSelector": ".am-manga-meta tr:has(td:matchesOwn(Alternative)) td:nth-child(2)",
+      "quirks": [
+        "htmlArchive",
+        "slugArchiveId",
+        "encryptedSrcImage"
+      ]
+    }
+  ]
+}

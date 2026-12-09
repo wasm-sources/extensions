@@ -99,6 +99,11 @@ fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> 
             return Some(doc.url(el, attr).map_or_else(String::new, Into::into));
         }
     }
+    if site.has(Quirk::EncryptedSrcImage)
+        && let Some(url) = doc.url(el, "data-encrypted-src")
+    {
+        return Some(url.into());
+    }
     if site.quirks.contains(&Quirk::AbsoluteImageCandidates) {
         for attr in [
             "data-src",

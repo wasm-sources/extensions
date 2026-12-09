@@ -218,6 +218,7 @@ pub enum Quirk {
     ArchiveTotalCount,
     MhclMathUnlock,
     ProgressiveReaderFallback,
+    EncryptedSrcImage,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -402,8 +403,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 200);
-        assert_eq!(sites, 208);
+        assert_eq!(files, 201);
+        assert_eq!(sites, 209);
     }
 
     #[test]

@@ -1,0 +1,138 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1008382500205235233
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Sort By",
+   "values": [
+    "Relevance",
+    "Popular (Total Views)",
+    "Popular (Average Views)",
+    "Popular (Today)",
+    "Popular (Week)",
+    "Popular (Month)",
+    "Latest",
+    "Books count",
+    "Created at"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Content Rating",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Safe",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Fifteen Plus",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Eighteen Plus",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Format",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Comic",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Other",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Status",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Ongoing",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Completed",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Hiatus",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Cancelled",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Text",
+   "name": "Year (e.g. 2024, 2024-2026, or 2024+)",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Chapters (e.g. 1-20, 21-100, 101+)",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Person (e.g. ONE, -Kokou no Hashiguchi)",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Group (e.g. Asura Scans, -The Hours Between)",
+   "default": ""
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1796817435362
+}

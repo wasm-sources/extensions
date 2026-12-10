@@ -3,6 +3,9 @@ name: Rust extension store
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'host/**'
+      - '.github/workflows/host.yml'
   workflow_dispatch:
 
 permissions:

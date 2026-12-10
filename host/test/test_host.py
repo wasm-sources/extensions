@@ -5,6 +5,7 @@ import sys
 import tempfile
 import threading
 import time
+import zipfile
 from pathlib import Path
 from typing import cast
 
@@ -448,6 +449,57 @@ def run_tests(client: Client) -> None:
     second = client.wait(31)
     check("concurrent 30 answered", first.get("id") == 30, str(first))
     check("concurrent 31 answered", second.get("id") == 31, str(second))
+
+    with tempfile.TemporaryDirectory(prefix="suwayomi-jar-test-") as jar_dir:
+        test_jar = Path(jar_dir) / "sample.jar"
+        manifest_xml = (
+            '<?xml version="1.0" encoding="utf-8"?>'
+            '<manifest xmlns:android="http://schemas.android.com/apk/res/android"'
+            ' package="eu.kanade.tachiyomi.extension.en.sample"'
+            ' android:versionCode="42"'
+            ' android:versionName="1.4.2">'
+            '<uses-feature android:name="tachiyomi.extension"/>'
+            '<application android:label="Tachiyomi: Sample">'
+            '<meta-data android:name="tachiyomi.extension.class" android:value=".Sample"/>'
+            '<meta-data android:name="tachiyomi.extension.nsfw" android:value="0"/>'
+            "</application>"
+            "</manifest>"
+        )
+        with zipfile.ZipFile(test_jar, "w") as zf:
+            zf.writestr("AndroidManifest.xml", manifest_xml)
+        inspected = client.call(32, "jar.inspect", {"jarPath": str(test_jar)})
+        inspected_res = result_dict(inspected)
+        check(
+            "jar.inspect pkgName",
+            inspected_res.get("pkgName") == "eu.kanade.tachiyomi.extension.en.sample",
+            str(inspected),
+        )
+        check(
+            "jar.inspect versionName/versionCode/label",
+            inspected_res.get("versionName") == "1.4.2"
+            and inspected_res.get("versionCode") == 42
+            and inspected_res.get("label") == "Tachiyomi: Sample",
+            str(inspected),
+        )
+        check(
+            "jar.inspect reqFeatures",
+            inspected_res.get("reqFeatures") == ["tachiyomi.extension"],
+            str(inspected),
+        )
+        check(
+            "jar.inspect metaData",
+            inspected_res.get("metaData")
+            == {
+                "tachiyomi.extension.class": ".Sample",
+                "tachiyomi.extension.nsfw": "0",
+            },
+            str(inspected),
+        )
+        check(
+            "jar.inspect signatureHash null",
+            "signatureHash" in inspected_res and inspected_res.get("signatureHash") is None,
+            str(inspected),
+        )
 
     if EXT_JAR is not None and EXT_CLASS is not None and EXT_JAR and EXT_CLASS:
         real = client.call(40, "ext.load", {"jarPath": EXT_JAR, "className": EXT_CLASS})

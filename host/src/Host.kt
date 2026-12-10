@@ -25,6 +25,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import okhttp3.CacheControl
 import suwayomi.tachidesk.manga.impl.extension.Extension
+import suwayomi.tachidesk.manga.impl.util.AndroidManifestParser
 import suwayomi.tachidesk.manga.impl.util.PackageTools
 import suwayomi.tachidesk.manga.impl.util.network.isHostUnreachable
 import uy.kohesive.injekt.Injekt
@@ -35,6 +36,7 @@ import java.io.OutputStream
 import java.nio.file.Path
 import kotlin.io.path.nameWithoutExtension
 import java.util.concurrent.ConcurrentHashMap
+import java.util.zip.ZipFile
 
 class Host(
     private val writer: ResponseWriter,
@@ -53,6 +55,8 @@ class Host(
             "host.hello" -> hello()
             "apk.inspect" -> apkInspect(params)
             "apk.toJar" -> apkToJar(params)
+            "jar.inspect" -> jarInspect(params)
+            "jar.prepare" -> jarPrepare(params)
             "ext.load" -> extLoad(params)
             "ext.unload" -> extUnload(params)
             "source.info" -> sourceInfo(params)
@@ -115,6 +119,49 @@ class Host(
             put("iconPath", JsonNull)
         }
     }
+
+    private fun jarInspect(params: JsonObject): JsonObject {
+        val jar = Path.of(requiredString(params, "jarPath"))
+        val manifest = parseJarManifest(jar)
+        val metadata = Extension.ExtensionPackage.Jar(jar, manifest).metadata
+        return buildJsonObject {
+            put("pkgName", metadata.packageName)
+            put("versionName", metadata.versionName)
+            put("versionCode", metadata.versionCode)
+            put("label", metadata.label)
+            put(
+                "reqFeatures",
+                buildJsonArray { metadata.reqFeatures.forEach { add(JsonPrimitive(it)) } },
+            )
+            put(
+                "metaData",
+                buildJsonObject {
+                    manifest.application?.metaData.orEmpty().forEach { entry ->
+                        put(entry.name, entry.value)
+                    }
+                },
+            )
+            put("signatureHash", JsonNull)
+        }
+    }
+
+    private suspend fun jarPrepare(params: JsonObject): JsonObject {
+        val jar = Path.of(requiredString(params, "jarPath"))
+        val prepared =
+            Extension.ExtensionPackage.Jar(jar, parseJarManifest(jar))
+                .prepareJarAndIcons(Path.of(extensionsRoot))
+        return buildJsonObject {
+            put("jarPath", prepared.toAbsolutePath().toString())
+            put("assetsDir", jar.resolveSibling("${jar.nameWithoutExtension}_assets").toAbsolutePath().toString())
+            put("iconPath", JsonNull)
+        }
+    }
+
+    private fun parseJarManifest(jar: Path): AndroidManifestParser.AndroidManifest =
+        ZipFile(jar.toFile()).use { zip ->
+            val entry = zip.getEntry("AndroidManifest.xml") ?: throw RpcException(-32000, "AndroidManifest.xml not found in $jar", null)
+            zip.getInputStream(entry).use { AndroidManifestParser.parse(it) }
+        }
 
     private suspend fun extLoad(params: JsonObject): JsonArray {
         val jarPath = requiredString(params, "jarPath")

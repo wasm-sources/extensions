@@ -1,0 +1,39 @@
+name: Extension host
+
+on:
+  push:
+    tags:
+      - "host-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install kotlinc
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/kotlin-compiler.zip" https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip
+          unzip -q "$RUNNER_TEMP/kotlin-compiler.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/kotlinc/bin" >> "$GITHUB_PATH"
+      - name: Build extension-host.jar
+        run: bash host/build.sh
+      - name: Compute sha256
+        run: |
+          (cd host/build && sha256sum extension-host.jar > extension-host.jar.sha256)
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/host-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            host/build/extension-host.jar
+            host/build/extension-host.jar.sha256

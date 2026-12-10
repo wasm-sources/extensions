@@ -1,0 +1,105 @@
+package suwayomi.tachidesk.host
+
+import eu.kanade.tachiyomi.network.NetworkHelper
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import okhttp3.Headers
+import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
+import java.io.File
+import java.io.IOException
+import java.security.MessageDigest
+
+class HttpTape(
+    private val dir: File,
+    private val replay: Boolean,
+) : Interceptor {
+    private val json = Json { prettyPrint = true }
+
+    override fun intercept(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val name = tapeName(request)
+        val meta = File(dir, "$name.json")
+        val body = File(dir, "$name.body")
+        if (replay || meta.exists()) return play(request, meta, body)
+        val response = chain.proceed(request)
+        val bytes = response.body.bytes()
+        dir.mkdirs()
+        body.writeBytes(bytes)
+        meta.writeText(
+            json.encodeToString(
+                kotlinx.serialization.json.JsonObject.serializer(),
+                buildJsonObject {
+                    put("method", request.method)
+                    put("request", request.url.toString())
+                    put("url", response.request.url.toString())
+                    put("code", response.code)
+                    put("message", response.message)
+                    put(
+                        "headers",
+                        buildJsonArray {
+                            response.headers.forEach { (k, v) -> add(buildJsonArray { add(kotlinx.serialization.json.JsonPrimitive(k)); add(kotlinx.serialization.json.JsonPrimitive(v)) }) }
+                        },
+                    )
+                },
+            ),
+        )
+        return response.newBuilder().body(bytes.toResponseBody(response.body.contentType())).build()
+    }
+
+    private fun play(
+        request: Request,
+        meta: File,
+        body: File,
+    ): Response {
+        if (!meta.exists()) throw IOException("tape: no recording for ${request.method} ${request.url}")
+        val m = json.parseToJsonElement(meta.readText()).jsonObject
+        val headers =
+            Headers.Builder().apply {
+                m.getValue("headers").jsonArray.forEach { addUnsafeNonAscii(it.jsonArray[0].jsonPrimitive.content, it.jsonArray[1].jsonPrimitive.content) }
+            }.build()
+        return Response.Builder()
+            .request(request.newBuilder().url(m.getValue("url").jsonPrimitive.content).build())
+            .protocol(Protocol.HTTP_1_1)
+            .code(m.getValue("code").jsonPrimitive.int)
+            .message(m.getValue("message").jsonPrimitive.content)
+            .headers(headers)
+            .body(body.readBytes().toResponseBody(headers["Content-Type"]?.toMediaTypeOrNull()))
+            .build()
+    }
+
+    private fun tapeName(request: Request): String {
+        val buffer = Buffer()
+        request.body?.writeTo(buffer)
+        val digest = MessageDigest.getInstance("SHA-256")
+        digest.update("${request.method} ${request.url}\n".toByteArray())
+        digest.update(buffer.readByteArray())
+        val hex = digest.digest().joinToString("") { "%02x".format(it) }.take(16)
+        return "${request.url.host}-$hex"
+    }
+}
+
+fun installHttpTape() {
+    val dir = System.getenv("HOST_HTTP_TAPE") ?: return
+    val replay = System.getenv("HOST_HTTP_TAPE_MODE") == "replay"
+    val network = uy.kohesive.injekt.Injekt.getInstance<NetworkHelper>(NetworkHelper::class.java)
+    val builder =
+        NetworkHelper::class.java.getDeclaredMethod("getBaseClientBuilder").let {
+            it.isAccessible = true
+            it.invoke(network) as OkHttpClient.Builder
+        }
+    val client = builder.addInterceptor(HttpTape(File(dir), replay)).build()
+    NetworkHelper::class.java.getDeclaredField("client\$delegate").apply { isAccessible = true }.set(network, lazyOf(client))
+}

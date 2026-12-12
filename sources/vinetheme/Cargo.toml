@@ -1,0 +1,30 @@
+[package]
+name = "vinetheme"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aes-gcm = { version = "0.10.3", default-features = false, features = ["aes", "alloc"] }
+async-trait = "0.1.92"
+base64 = "0.22.1"
+chrono = "0.4.45"
+ext-common = { version = "0.1.0", path = "../ext-common", features = ["nextjs"] }
+hmac = "0.13.0"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+md-5 = "0.10.6"
+scraper = "0.29.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["sync"] }
+url = "2.5.9"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros"] }

@@ -1,6 +1,6 @@
 mod dto;
 mod markdown;
-mod nextjs;
+use ext_common::nextjs;
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;

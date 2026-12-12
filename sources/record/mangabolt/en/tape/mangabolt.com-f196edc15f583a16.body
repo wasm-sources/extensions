@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-release-view="grid">
+<head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse manga in English by title, genre, status and type. Find your next manga to read for free on MangaBolt.">
+        <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://mangabolt.com/search">    <meta property="og:type" content="website">
+    <meta property="og:title" content="Manga Search Results | MangaBolt">
+    <meta property="og:description" content="Browse manga in English by title, genre, status and type. Find your next manga to read for free on MangaBolt.">
+    <meta property="og:url" content="https://mangabolt.com/search">    <meta property="og:site_name" content="MangaBolt">
+    <meta name="twitter:card" content="summary_large_image">
+            <meta property="og:image" content="https://mangabolt.com/theme-a/identity/mangabolt-icon.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+        <meta property="og:image:alt" content="Manga Search Results | MangaBolt">
+        <meta name="twitter:image" content="https://mangabolt.com/theme-a/identity/mangabolt-icon.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+        <title>Manga Search Results | MangaBolt</title>
+    <script data-cfasync="false">(() => {
+    'use strict';
+    const root = document.documentElement;
+     
+    try {
+        const raw = localStorage.getItem('client-comic-reader.settings.v1');
+        if (raw !== null && raw.length <= 50000) {
+            const saved = JSON.parse(raw);
+            const strings = ['theme', 'mode', 'direction', 'fit', 'readerBackground'];
+            const booleans = ['pageGaps', 'pinNavigation', 'compactControls', 'showBackToTop'];
+            if (saved && typeof saved === 'object' && !Array.isArray(saved)
+                && strings.every((key) => !Object.hasOwn(saved, key) || typeof saved[key] === 'string')
+                && booleans.every((key) => !Object.hasOwn(saved, key) || typeof saved[key] === 'boolean')
+                && (!Object.hasOwn(saved, 'pageSpacing') || Number.isFinite(saved.pageSpacing))) {
+                root.dataset.theme = saved.theme === 'light' ? 'light' : 'dark';
+            }
+        }
+    } catch {   }
+    try {
+        const view = localStorage.getItem('client-comic-reader.recent-view.v1');
+        if (view === 'grid' || view === 'list') root.dataset.releaseView = view;
+    } catch {   }
+})();
+</script>
+    <link rel="stylesheet" href="https://mangabolt.com/theme-a/site.css?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+    <link rel="stylesheet" href="https://mangabolt.com/theme-a/discovery-cards.css?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+    <link rel="stylesheet" href="https://mangabolt.com/theme-a/public-shared.css?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+    <meta name="theme-color" content="#141821">
+<link rel="icon" type="image/png" sizes="32x32" href="https://mangabolt.com/theme-a/identity/favicon-32x32.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+<link rel="icon" type="image/png" sizes="16x16" href="https://mangabolt.com/theme-a/identity/favicon-16x16.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+<link rel="apple-touch-icon" sizes="180x180" href="https://mangabolt.com/theme-a/identity/mangabolt-icon.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+            <script>(function(s){s.dataset.zone='10676916',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='11744342',s.src='https://dd133.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-ZKJ7STQBX9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="msvalidate.01" content="F41FF87D83614CF363B39167D72D2F58" />
+<meta name="google-site-verification" content="hi368FeV10Q02XlFw4o5uk2d3deP9Nd3ImfS1D0_3_g" />
+    </head>
+<body class="has-quick-nav">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="https://mangabolt.com" aria-label="MangaBolt home">
+            <img class="brand-image" src="https://mangabolt.com/theme-a/identity/mangabolt-icon.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" width="40" height="40" alt="" decoding="async">
+<span class="brand-copy"><span class="brand-wordmark">MangaBolt</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation" data-primary-navigation>
+                            <a href="/" class="" >Home</a>
+                            <a href="/directory" class="active"  aria-current="page" >Discover</a>
+                            <a href="/recent" class="" >Latest</a>
+                            <a href="/new-manga" class="" >New manga</a>
+                            <a href="/library" class="" >Bookmarks</a>
+                            <a href="/contact" class="" >Contact us</a>
+                    </nav>
+        <div class="header-tools">
+            <form class="header-search" action="https://mangabolt.com/search" method="get" role="search" data-live-search data-suggestions-url="https://mangabolt.com/api/v1/search-suggestions" data-search-placeholder="https://mangabolt.com/theme-a/cover-placeholder.svg?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd">
+                <label class="sr-only" for="header-query">Search manga</label>
+                <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4.5 4.5"/></svg>
+</span>
+                <input id="header-query" type="search" name="q" maxlength="200" value="love" placeholder="Find a manga…">
+                <div class="live-search-panel" data-search-panel hidden><ul id="header-search-results" role="listbox" aria-label="Manga suggestions" data-search-results></ul><p data-search-message role="status" aria-live="polite"></p></div>
+            </form>
+            <button class="icon-button control-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+                <span class="theme-toggle__light"><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.8v1.6m0 13.2v1.6M1.8 10h1.6m13.2 0h1.6M4.2 4.2l1.1 1.1m9.4 9.4 1.1 1.1m0-11.6-1.1 1.1m-9.4 9.4-1.1 1.1"/></svg>
+</span>
+                <span class="theme-toggle__dark"><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.9 13.1A7.2 7.2 0 0 1 6.9 3.1 7.4 7.4 0 1 0 16.9 13.1Z"/></svg>
+</span>
+            </button>
+                        <button class="icon-button control-button header-menu-toggle" type="button" data-header-menu-toggle aria-expanded="false" aria-controls="site-header-menu" aria-label="Open menu">
+                <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+</span>
+                <span class="update-badge" data-update-count hidden aria-hidden="true"></span>
+            </button>
+                    </div>
+        <nav class="header-menu" id="site-header-menu" data-header-menu hidden aria-label="Menu">
+                            <a href="/"  >Home</a>
+                            <a href="/directory"  aria-current="page"  >Discover</a>
+                            <a href="/recent"  >Latest</a>
+                            <a href="/new-manga"  >New manga</a>
+                            <a href="/library"   data-update-bookmarks="Bookmarks" >Bookmarks <span class="update-badge" data-update-count hidden aria-hidden="true"></span></a>
+                            <a href="/contact"  >Contact us</a>
+                    </nav>
+        <span class="sr-only" data-update-live role="status" aria-live="polite"></span>
+    </div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile shortcuts" style="--quick-nav-items: 5">
+            <a href="/" title="Home" ><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2.5 9 7.5-6.5L17.5 9M5 7v10h4v-5h3v5h3V7"/></svg>
+<span class="mobile-nav__label">Home</span></a>
+            <a href="/directory" title="Discover"  aria-current="page" ><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4.5 4.5"/></svg>
+<span class="mobile-nav__label">Discover</span></a>
+            <a href="/recent" title="Latest" ><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h12M4 10h8M4 15h6m3-2 2.5 2.5L18 13"/></svg>
+<span class="mobile-nav__label">Latest</span></a>
+            <a href="/new-manga" title="New manga" ><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3v14M3 10h14"/></svg>
+<span class="mobile-nav__label">New manga</span></a>
+            <a href="/library" title="Bookmarks" ><svg class="ui-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h10v13l-5-3.2-5 3.2Z"/></svg>
+<span class="mobile-nav__label">Bookmarks</span></a>
+    </nav>
+<main id="main-content" class="container" tabindex="-1">
+    <aside class="browser-data-notice" data-browser-data-notice hidden aria-label="Browser storage notice">
+        <p data-browser-data-message role="status" aria-live="polite"></p>
+        <div><a href="https://mangabolt.com/library">Open bookmarks</a><button type="button" data-dismiss-browser-data aria-label="Dismiss browser storage notice">Dismiss</button></div>
+    </aside>
+    <p class="sr-only" data-saved-status role="status" aria-live="polite"></p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+        <li><a href="https://mangabolt.com">Home</a></li>
+                    <li aria-hidden="true">›</li>
+            <li><span aria-current="page">Search Manga</span></li>
+            </ol>
+</nav>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mangabolt.com/"},{"@type":"ListItem","position":2,"name":"Search Manga","item":"https://mangabolt.com/search"}]}</script>
+<header class="page-heading"><div><span class="eyebrow">Browse the catalog</span><h1>Search Manga</h1><p>Find a Manga title, or browse by genre, status and type.</p></div></header>
+<form class="catalog-search" action="/search" method="get" role="search">
+    <label class="sr-only" for="catalog-query">Search by title</label><input class="text-input" id="catalog-query" type="search" name="q" maxlength="200" value="love" placeholder="Search manga titles…">
+    <details class="filter-details"  open >
+        <summary>Filters <span aria-hidden="true">＋</span></summary>
+        <div class="filter-fields">
+            <div class="filter-panel-heading"><span>Filter options</span><button class="filter-close" type="button" data-close-filters aria-label="Close filters" title="Close filters" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            <fieldset class="genre-choices"><legend>Genres <small>(matches all selected)</small></legend>
+                <label><input type="checkbox" name="genre[]" value="Action" > Action</label><label><input type="checkbox" name="genre[]" value="Adventure" > Adventure</label><label><input type="checkbox" name="genre[]" value="Cars" > Cars</label><label><input type="checkbox" name="genre[]" value="Comedy" > Comedy</label><label><input type="checkbox" name="genre[]" value="Dementia" > Dementia</label><label><input type="checkbox" name="genre[]" value="Demons" > Demons</label><label><input type="checkbox" name="genre[]" value="Doujinshi" > Doujinshi</label><label><input type="checkbox" name="genre[]" value="Drama" > Drama</label><label><input type="checkbox" name="genre[]" value="Ecchi" > Ecchi</label><label><input type="checkbox" name="genre[]" value="Fantasy" > Fantasy</label><label><input type="checkbox" name="genre[]" value="Game" > Game</label><label><input type="checkbox" name="genre[]" value="Gender Bender" > Gender Bender</label><label><input type="checkbox" name="genre[]" value="Harem" > Harem</label><label><input type="checkbox" name="genre[]" value="Historical" > Historical</label><label><input type="checkbox" name="genre[]" value="Horror" > Horror</label><label><input type="checkbox" name="genre[]" value="Isekai" > Isekai</label><label><input type="checkbox" name="genre[]" value="Josei" > Josei</label><label><input type="checkbox" name="genre[]" value="Kids" > Kids</label><label><input type="checkbox" name="genre[]" value="Magic" > Magic</label><label><input type="checkbox" name="genre[]" value="Martial Arts" > Martial Arts</label><label><input type="checkbox" name="genre[]" value="Mecha" > Mecha</label><label><input type="checkbox" name="genre[]" value="Military" > Military</label><label><input type="checkbox" name="genre[]" value="Music" > Music</label><label><input type="checkbox" name="genre[]" value="Mystery" > Mystery</label><label><input type="checkbox" name="genre[]" value="Parody" > Parody</label><label><input type="checkbox" name="genre[]" value="Police" > Police</label><label><input type="checkbox" name="genre[]" value="Psychological" > Psychological</label><label><input type="checkbox" name="genre[]" value="Romance" > Romance</label><label><input type="checkbox" name="genre[]" value="Samurai" > Samurai</label><label><input type="checkbox" name="genre[]" value="School" > School</label><label><input type="checkbox" name="genre[]" value="Sci-Fi" > Sci-Fi</label><label><input type="checkbox" name="genre[]" value="Seinen" > Seinen</label><label><input type="checkbox" name="genre[]" value="Shoujo" > Shoujo</label><label><input type="checkbox" name="genre[]" value="Shoujo Ai" > Shoujo Ai</label><label><input type="checkbox" name="genre[]" value="Shounen" > Shounen</label><label><input type="checkbox" name="genre[]" value="Shounen Ai" > Shounen Ai</label><label><input type="checkbox" name="genre[]" value="Slice of Life" > Slice of Life</label><label><input type="checkbox" name="genre[]" value="Space" > Space</label><label><input type="checkbox" name="genre[]" value="Sports" > Sports</label><label><input type="checkbox" name="genre[]" value="Supernatural" > Supernatural</label><label><input type="checkbox" name="genre[]" value="Super Power" > Super Power</label><label><input type="checkbox" name="genre[]" value="Thriller" > Thriller</label><label><input type="checkbox" name="genre[]" value="Tragedy" > Tragedy</label><label><input type="checkbox" name="genre[]" value="Vampire" > Vampire</label><label><input type="checkbox" name="genre[]" value="Yaoi" > Yaoi</label><label><input type="checkbox" name="genre[]" value="Yuri" > Yuri</label>            </fieldset>
+                        <div class="filter-field"><label for="filter-status">Status</label><select class="text-input" id="filter-status" name="status">
+                <option value="">All statuses</option>                                                <option value="discontinued" >discontinued</option><option value="finished" >finished</option><option value="Ongoing" >Ongoing</option><option value="on hiatus" >on hiatus</option><option value="publishing" >publishing</option>            </select></div>            <div class="filter-field"><label for="filter-type">Type</label><select class="text-input" id="filter-type" name="type">
+                <option value="">All types</option>                                                <option value="doujinshi" >doujinshi</option><option value="manga" >manga</option><option value="Manga" >Manga</option><option value="manhua" >manhua</option><option value="novel" >novel</option><option value="oel" >oel</option><option value="one-shot" >one-shot</option><option value="unknown" >unknown</option>            </select></div>            <div class="filter-field"><label for="filter-sort">Sort by</label><select class="text-input" id="filter-sort" name="sort">
+                                                                <option value="title" selected>Title A–Z</option><option value="newest" >Newest added</option><option value="updated" >Recently updated</option>            </select></div>            <button class="button secondary" type="submit">Apply filters</button>
+        </div>
+    </details>
+        <button class="button primary" type="submit">Search</button>
+    <a class="button secondary" href="/search">Clear all</a></form>
+<nav class="letter-list" aria-label="Browse by first letter"><a href="/search?q=love&amp;sort=title">All</a>
+<a href="/search?q=love&amp;sort=title&amp;letter=%23" >#</a><a href="/search?q=love&amp;sort=title&amp;letter=A" >A</a><a href="/search?q=love&amp;sort=title&amp;letter=B" >B</a><a href="/search?q=love&amp;sort=title&amp;letter=C" >C</a><a href="/search?q=love&amp;sort=title&amp;letter=D" >D</a><a href="/search?q=love&amp;sort=title&amp;letter=E" >E</a><a href="/search?q=love&amp;sort=title&amp;letter=F" >F</a><a href="/search?q=love&amp;sort=title&amp;letter=G" >G</a><a href="/search?q=love&amp;sort=title&amp;letter=H" >H</a><a href="/search?q=love&amp;sort=title&amp;letter=I" >I</a><a href="/search?q=love&amp;sort=title&amp;letter=J" >J</a><a href="/search?q=love&amp;sort=title&amp;letter=K" >K</a><a href="/search?q=love&amp;sort=title&amp;letter=L" >L</a><a href="/search?q=love&amp;sort=title&amp;letter=M" >M</a><a href="/search?q=love&amp;sort=title&amp;letter=N" >N</a><a href="/search?q=love&amp;sort=title&amp;letter=O" >O</a><a href="/search?q=love&amp;sort=title&amp;letter=P" >P</a><a href="/search?q=love&amp;sort=title&amp;letter=Q" >Q</a><a href="/search?q=love&amp;sort=title&amp;letter=R" >R</a><a href="/search?q=love&amp;sort=title&amp;letter=S" >S</a><a href="/search?q=love&amp;sort=title&amp;letter=T" >T</a><a href="/search?q=love&amp;sort=title&amp;letter=U" >U</a><a href="/search?q=love&amp;sort=title&amp;letter=V" >V</a><a href="/search?q=love&amp;sort=title&amp;letter=W" >W</a><a href="/search?q=love&amp;sort=title&amp;letter=X" >X</a><a href="/search?q=love&amp;sort=title&amp;letter=Y" >Y</a><a href="/search?q=love&amp;sort=title&amp;letter=Z" >Z</a></nav>
+<nav class="genre-links" aria-label="Browse by genre"><a href="https://mangabolt.com/genres/action-64cff1319d2fd2cb">Action <small>2973</small></a><a href="https://mangabolt.com/genres/adventure-9a3c16424750cbde">Adventure <small>1653</small></a><a href="https://mangabolt.com/genres/cars-9e499e4cdaf42f92">Cars <small>1</small></a><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy <small>4086</small></a><a href="https://mangabolt.com/genres/dementia-eb403cad8269bf3f">Dementia <small>4</small></a><a href="https://mangabolt.com/genres/demons-bd2a88c5ee97737d">Demons <small>31</small></a><a href="https://mangabolt.com/genres/doujinshi-2bdd14f88eec1b48">Doujinshi <small>6</small></a><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama <small>3217</small></a><a href="https://mangabolt.com/genres/ecchi-7322f2b65a684d62">Ecchi <small>954</small></a><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy <small>2702</small></a><a href="https://mangabolt.com/genres/game-5c412a262086b970">Game <small>18</small></a><a href="https://mangabolt.com/genres/gender-bender-12b7f9398ce920f9">Gender Bender <small>87</small></a><a href="https://mangabolt.com/genres/harem-fa42346095c93353">Harem <small>599</small></a><a href="https://mangabolt.com/genres/historical-7be303f8f3cb5566">Historical <small>519</small></a><a href="https://mangabolt.com/genres/horror-271a22f75d73e13f">Horror <small>627</small></a><a href="https://mangabolt.com/genres/isekai-595b77302778561f">Isekai <small>104</small></a><a href="https://mangabolt.com/genres/josei-667edb009f897a8b">Josei <small>299</small></a><a href="https://mangabolt.com/genres/kids-8f5abd926df783c8">Kids <small>5</small></a><a href="https://mangabolt.com/genres/magic-ed1a5a81b8121ad1">Magic <small>58</small></a><a href="https://mangabolt.com/genres/martial-arts-7dc1d981910d1ae3">Martial Arts <small>278</small></a><a href="https://mangabolt.com/genres/mecha-86c6f21aa41b38f2">Mecha <small>104</small></a><a href="https://mangabolt.com/genres/military-b96da71c6bdcdbdf">Military <small>32</small></a><a href="https://mangabolt.com/genres/music-6eb00b4b2614a144">Music <small>24</small></a><a href="https://mangabolt.com/genres/mystery-9ed9b84aa0a7d0ba">Mystery <small>927</small></a><a href="https://mangabolt.com/genres/parody-d28ce796d313114e">Parody <small>13</small></a><a href="https://mangabolt.com/genres/police-2efeeeb01318ac94">Police <small>12</small></a><a href="https://mangabolt.com/genres/psychological-988894c5b35c99aa">Psychological <small>691</small></a><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance <small>3685</small></a><a href="https://mangabolt.com/genres/samurai-031cfd72a8550309">Samurai <small>21</small></a><a href="https://mangabolt.com/genres/school-6cd2e331855da821">School <small>703</small></a><a href="https://mangabolt.com/genres/sci-fi-19437ff645c91301">Sci-Fi <small>857</small></a><a href="https://mangabolt.com/genres/seinen-9931afeb6cc3f933">Seinen <small>2327</small></a><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo <small>1226</small></a><a href="https://mangabolt.com/genres/shoujo-ai-9d31fe47a56076aa">Shoujo Ai <small>117</small></a><a href="https://mangabolt.com/genres/shounen-d71b993009c3d57f">Shounen <small>2851</small></a><a href="https://mangabolt.com/genres/shounen-ai-12eb810e47de0150">Shounen Ai <small>59</small></a><a href="https://mangabolt.com/genres/slice-of-life-28654d68e09fa093">Slice of Life <small>1901</small></a><a href="https://mangabolt.com/genres/space-20eac5aae274985f">Space <small>9</small></a><a href="https://mangabolt.com/genres/sports-9b1f5daf0a3d610e">Sports <small>340</small></a><a href="https://mangabolt.com/genres/supernatural-fe29726a1809673d">Supernatural <small>2059</small></a><a href="https://mangabolt.com/genres/super-power-05c2547beab9a4cc">Super Power <small>48</small></a><a href="https://mangabolt.com/genres/thriller-9360404e4f35ac20">Thriller <small>178</small></a><a href="https://mangabolt.com/genres/tragedy-afc51426a0ecf987">Tragedy <small>116</small></a><a href="https://mangabolt.com/genres/vampire-ef177717b2d61a6a">Vampire <small>22</small></a><a href="https://mangabolt.com/genres/yaoi-984d21ef2c67daed">Yaoi <small>13</small></a><a href="https://mangabolt.com/genres/yuri-5af45e38fe555dd5">Yuri <small>52</small></a></nav><p class="result-count">294 manga
+ · Q: love  · Sort: title </p>
+<div class="series-grid directory-grid"> <article class="series-card">
+    <a class="cover-link" href="/series/1EFRQneoPnmLoCYF3DFUNSLy/kimi-wo-aisuru-ki-wa-nai-to-itta-jiki-koushaku-sama-ga-nazeka-dekiai-shitekimasu" aria-label="Open &quot;Kimi wo Aisuru Ki wa Nai&quot; to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/10154.jpeg?h=019fcbd0-ee94-72df-8749-f7e5caa83a50" alt="Cover for &quot;Kimi wo Aisuru Ki wa Nai&quot; to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/1EFRQneoPnmLoCYF3DFUNSLy/kimi-wo-aisuru-ki-wa-nai-to-itta-jiki-koushaku-sama-ga-nazeka-dekiai-shitekimasu">&quot;Kimi wo Aisuru Ki wa Nai&quot; to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/cvPHcMKjv0s3K6X0FaVzf60O/kimi-wo-aisuru-koto-wa-nai-to-itta-koori-no-majutsushi-sama-no-kataomoi-aite-ga-hensou-shita-watashi-datta" aria-label="Open &quot;Kimi wo Aisuru Koto wa Nai&quot; to Itta Koori no Majutsushi-sama no Kataomoi Aite ga, Hensou shita Watashi Datta">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/9352.jpeg?h=019ac00a-daf8-7bbc-b22e-3623821559c6" alt="Cover for &quot;Kimi wo Aisuru Koto wa Nai&quot; to Itta Koori no Majutsushi-sama no Kataomoi Aite ga, Hensou shita Watashi Datta" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/cvPHcMKjv0s3K6X0FaVzf60O/kimi-wo-aisuru-koto-wa-nai-to-itta-koori-no-majutsushi-sama-no-kataomoi-aite-ga-hensou-shita-watashi-datta">&quot;Kimi wo Aisuru Koto wa Nai&quot; to Itta Koori no Majutsushi-sama no Kataomoi Aite ga, Hensou shita Watashi Datta</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/n19ys89p3mXSSyksFbT72WqM/omae-gotoki-ga-maou-ni-kateru-to-omouna-to-yuusha-party-wo-tsuihou-sareta-node-outo-de-kimama-ni-kurashitai-the-comic" aria-label="Open &quot;Omae Gotoki ga Maou ni Kateru to Omouna&quot; to Yuusha Party wo Tsuihou sareta node, Outo de Kimama ni Kurashitai the Comic">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/6306.jpeg" alt="Cover for &quot;Omae Gotoki ga Maou ni Kateru to Omouna&quot; to Yuusha Party wo Tsuihou sareta node, Outo de Kimama ni Kurashitai the Comic" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/n19ys89p3mXSSyksFbT72WqM/omae-gotoki-ga-maou-ni-kateru-to-omouna-to-yuusha-party-wo-tsuihou-sareta-node-outo-de-kimama-ni-kurashitai-the-comic">&quot;Omae Gotoki ga Maou ni Kateru to Omouna&quot; to Yuusha Party wo Tsuihou sareta node, Outo de Kimama ni Kurashitai the Comic</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/action-64cff1319d2fd2cb">Action</a></li>
+                    <li><a href="https://mangabolt.com/genres/adventure-9a3c16424750cbde">Adventure</a></li>
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-ai-9d31fe47a56076aa">Shoujo Ai</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/WAZuIxEZineszrxxF4TOanBc/1-love-9" aria-label="Open 1 Love 9">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/22.jpg" alt="Cover for 1 Love 9" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/WAZuIxEZineszrxxF4TOanBc/1-love-9">1 Love 9</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/ecchi-7322f2b65a684d62">Ecchi</a></li>
+                    <li><a href="https://mangabolt.com/genres/harem-fa42346095c93353">Harem</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/seinen-9931afeb6cc3f933">Seinen</a></li>
+                    <li><a href="https://mangabolt.com/genres/slice-of-life-28654d68e09fa093">Slice of Life</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/5xf21CmxltCOO0OL9KlE7avb/10-nenkan-tomodachi-dato-omotteta-otokonoko-ni-kokuhaku-sareru-ohanashi" aria-label="Open 10-nenkan Tomodachi dato Omotteta Otokonoko ni Kokuhaku sareru Ohanashi">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/9233.jpeg?h=0199affa-0e36-7df0-85ba-f34160a4da6e" alt="Cover for 10-nenkan Tomodachi dato Omotteta Otokonoko ni Kokuhaku sareru Ohanashi" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/5xf21CmxltCOO0OL9KlE7avb/10-nenkan-tomodachi-dato-omotteta-otokonoko-ni-kokuhaku-sareru-ohanashi">10-nenkan Tomodachi dato Omotteta Otokonoko ni Kokuhaku sareru Ohanashi</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/ecchi-7322f2b65a684d62">Ecchi</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/school-6cd2e331855da821">School</a></li>
+                    <li><a href="https://mangabolt.com/genres/shounen-d71b993009c3d57f">Shounen</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/2VzwtMhPO7xHS1haupk9p2xC/14-sai-no-koi" aria-label="Open 14-sai no Koi">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/38.jpg" alt="Cover for 14-sai no Koi" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/2VzwtMhPO7xHS1haupk9p2xC/14-sai-no-koi">14-sai no Koi</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/school-6cd2e331855da821">School</a></li>
+                    <li><a href="https://mangabolt.com/genres/seinen-9931afeb6cc3f933">Seinen</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/HEvnjPRHkBjVGulSvwo2YHue/17-21-fujimoto-tatsuki-tanpenshuu" aria-label="Open 17-21: Fujimoto Tatsuki Tanpenshuu">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/6977.jpeg" alt="Cover for 17-21: Fujimoto Tatsuki Tanpenshuu" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/HEvnjPRHkBjVGulSvwo2YHue/17-21-fujimoto-tatsuki-tanpenshuu">17-21: Fujimoto Tatsuki Tanpenshuu</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/action-64cff1319d2fd2cb">Action</a></li>
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/JonD5m7IDUVHzNtLHFQJ4sBf/49-kaime-no-kokuhaku" aria-label="Open 49-kaime no Kokuhaku">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/6964.jpeg" alt="Cover for 49-kaime no Kokuhaku" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/JonD5m7IDUVHzNtLHFQJ4sBf/49-kaime-no-kokuhaku">49-kaime no Kokuhaku</a></h3>
+        <p class="card-meta">one-shot · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/TS8D8b41EPFhRCa0lz2tZ3aJ/99-kai-danzai-sareta-loop-reijou-desu-ga-konse-wa-chouzetsu-aisare-mode-desu-tte-shin-no-chikara-ni-mezamete-hajimaru-100-kaime-no-jinsei" aria-label="Open 99-kai Danzai sareta Loop Reijou desu ga Konse wa &quot;Chouzetsu Aisare Mode&quot; desu tte!? Shin no Chikara ni Mezamete Hajimaru 100-kaime no Jinsei">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/8305.jpeg" alt="Cover for 99-kai Danzai sareta Loop Reijou desu ga Konse wa &quot;Chouzetsu Aisare Mode&quot; desu tte!? Shin no Chikara ni Mezamete Hajimaru 100-kaime no Jinsei" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/TS8D8b41EPFhRCa0lz2tZ3aJ/99-kai-danzai-sareta-loop-reijou-desu-ga-konse-wa-chouzetsu-aisare-mode-desu-tte-shin-no-chikara-ni-mezamete-hajimaru-100-kaime-no-jinsei">99-kai Danzai sareta Loop Reijou desu ga Konse wa &quot;Chouzetsu Aisare Mode&quot; desu tte!? Shin no Chikara ni Mezamete Hajimaru 100-kaime no Jinsei</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/TA89e6aiTNwMuIVEii9PzqM7/ai-ga-shinu-no-wa-kimi-no-sei" aria-label="Open Ai ga Shinu no wa Kimi no Sei">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/7157.jpeg" alt="Cover for Ai ga Shinu no wa Kimi no Sei" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/TA89e6aiTNwMuIVEii9PzqM7/ai-ga-shinu-no-wa-kimi-no-sei">Ai ga Shinu no wa Kimi no Sei</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/3P3QGEN4YJPiXxIoUjGEWK6t/ai-no-seikatsu" aria-label="Open Ai no Seikatsu">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/9865.jpeg?h=019d893d-1169-7518-92c0-bf26dfa36a2a" alt="Cover for Ai no Seikatsu" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/3P3QGEN4YJPiXxIoUjGEWK6t/ai-no-seikatsu">Ai no Seikatsu</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/josei-667edb009f897a8b">Josei</a></li>
+                    <li><a href="https://mangabolt.com/genres/psychological-988894c5b35c99aa">Psychological</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/slice-of-life-28654d68e09fa093">Slice of Life</a></li>
+                    <li><a href="https://mangabolt.com/genres/tragedy-afc51426a0ecf987">Tragedy</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/xQA1l35IiE2aCCcep2HLCBD4/aishite-knight" aria-label="Open Aishite Knight">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/5527.jpeg" alt="Cover for Aishite Knight" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/xQA1l35IiE2aCCcep2HLCBD4/aishite-knight">Aishite Knight</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/BqSKC0IJiKjBcwmAxhv0UCHs/aishiteru-game-wo-owarasetai" aria-label="Open Aishiteru Game wo Owarasetai">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/6580.jpeg" alt="Cover for Aishiteru Game wo Owarasetai" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/BqSKC0IJiKjBcwmAxhv0UCHs/aishiteru-game-wo-owarasetai">Aishiteru Game wo Owarasetai</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/L38JbWaFpA2QYfI6YqCHYPq2/akb49-renai-kinshi-jourei" aria-label="Open AKB49 - Renai Kinshi Jourei">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/165.jpg" alt="Cover for AKB49 - Renai Kinshi Jourei" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/L38JbWaFpA2QYfI6YqCHYPq2/akb49-renai-kinshi-jourei">AKB49 - Renai Kinshi Jourei</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shounen-d71b993009c3d57f">Shounen</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/W7KRfI3LmsthfFzFo0ULScOa/akuma-to-love-song" aria-label="Open Akuma to Love Song">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/184.jpg" alt="Cover for Akuma to Love Song" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/W7KRfI3LmsthfFzFo0ULScOa/akuma-to-love-song">Akuma to Love Song</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/GheUsvIvOsj7YdbrjJWBr66q/akumade-sukisugiru-dake" aria-label="Open Akumade Sukisugiru dake">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/10442.jpeg?h=01a158e0-dd68-7e9a-9d77-fe8c63f0a506" alt="Cover for Akumade Sukisugiru dake" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/GheUsvIvOsj7YdbrjJWBr66q/akumade-sukisugiru-dake">Akumade Sukisugiru dake</a></h3>
+        <p class="card-meta">one-shot · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/action-64cff1319d2fd2cb">Action</a></li>
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/magic-ed1a5a81b8121ad1">Magic</a></li>
+                    <li><a href="https://mangabolt.com/genres/psychological-988894c5b35c99aa">Psychological</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/school-6cd2e331855da821">School</a></li>
+                    <li><a href="https://mangabolt.com/genres/supernatural-fe29726a1809673d">Supernatural</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/XxHz6ITBANQcnyqe5eEsHgJq/akuyaku-no-goreisoku-no-dounika-shitai-nichijou" aria-label="Open Akuyaku no Goreisoku no Dounika Shitai Nichijou">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/9473.jpeg?h=019bc2c6-9c15-77d8-b8b4-c34e9a45ed44" alt="Cover for Akuyaku no Goreisoku no Dounika Shitai Nichijou" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/XxHz6ITBANQcnyqe5eEsHgJq/akuyaku-no-goreisoku-no-dounika-shitai-nichijou">Akuyaku no Goreisoku no Dounika Shitai Nichijou</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/josei-667edb009f897a8b">Josei</a></li>
+                    <li><a href="https://mangabolt.com/genres/slice-of-life-28654d68e09fa093">Slice of Life</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/MtJesBc8KEynQS7c2C1Q3Wuz/akuyaku-reijou-desu-ga-kouryaku-taishou-no-yousu-ga-ijousugiru-comic" aria-label="Open Akuyaku Reijou desu ga Kouryaku Taishou no Yousu ga Ijousugiru @comic">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/6162.jpeg" alt="Cover for Akuyaku Reijou desu ga Kouryaku Taishou no Yousu ga Ijousugiru @comic" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/MtJesBc8KEynQS7c2C1Q3Wuz/akuyaku-reijou-desu-ga-kouryaku-taishou-no-yousu-ga-ijousugiru-comic">Akuyaku Reijou desu ga Kouryaku Taishou no Yousu ga Ijousugiru @comic</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/RQ5woeUtBLjD990mLwYHjJyn/akuyaku-reijou-to-akuyaku-reisoku-ga-deatte-koi-ni-ochita-nara-nanashi-no-seirei-to-keiyaku-shite-oidasareta-reijou-wa-kyou-mo-reisoku-to-kisoiatteiru-you-desu" aria-label="Open Akuyaku Reijou to Akuyaku Reisoku ga, Deatte Koi ni Ochita nara: Nanashi no Seirei to Keiyaku shite Oidasareta Reijou wa, Kyou mo Reisoku to Kisoiatteiru you desu">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/7111.jpeg" alt="Cover for Akuyaku Reijou to Akuyaku Reisoku ga, Deatte Koi ni Ochita nara: Nanashi no Seirei to Keiyaku shite Oidasareta Reijou wa, Kyou mo Reisoku to Kisoiatteiru you desu" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/RQ5woeUtBLjD990mLwYHjJyn/akuyaku-reijou-to-akuyaku-reisoku-ga-deatte-koi-ni-ochita-nara-nanashi-no-seirei-to-keiyaku-shite-oidasareta-reijou-wa-kyou-mo-reisoku-to-kisoiatteiru-you-desu">Akuyaku Reijou to Akuyaku Reisoku ga, Deatte Koi ni Ochita nara: Nanashi no Seirei to Keiyaku shite Oidasareta Reijou wa, Kyou mo Reisoku to Kisoiatteiru you desu</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/ETvAQCHqW233pbOI7tIQ3UBU/akuyaku-reijou-wa-dekiai-route-ni-hairimashita" aria-label="Open Akuyaku Reijou wa Dekiai Route ni Hairimashita!?">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/7208.jpeg" alt="Cover for Akuyaku Reijou wa Dekiai Route ni Hairimashita!?" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/ETvAQCHqW233pbOI7tIQ3UBU/akuyaku-reijou-wa-dekiai-route-ni-hairimashita">Akuyaku Reijou wa Dekiai Route ni Hairimashita!?</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/gFaU1Wq5XizjYbwqqHp5MFM2/amagami-love-goes-on" aria-label="Open Amagami - Love Goes On!">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/214.jpg" alt="Cover for Amagami - Love Goes On!" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/gFaU1Wq5XizjYbwqqHp5MFM2/amagami-love-goes-on">Amagami - Love Goes On!</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/ecchi-7322f2b65a684d62">Ecchi</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/seinen-9931afeb6cc3f933">Seinen</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/W3G1wUI1WBuazwacxBQED6JH/amano-kun-to-koi-nante-shinai" aria-label="Open Amano-kun to Koi nante Shinai!">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/9322.jpeg?h=019a73c0-d5b3-741d-9b38-6e9738936767" alt="Cover for Amano-kun to Koi nante Shinai!" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/W3G1wUI1WBuazwacxBQED6JH/amano-kun-to-koi-nante-shinai">Amano-kun to Koi nante Shinai!</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/HmrzC9qH4BwQLTVgKNAA0yF3/anata-no-ai-nado-irimasen" aria-label="Open Anata no Ai nado Irimasen">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/10239.jpeg?h=01a06dec-18bc-7533-89b3-a0387cb1fc22" alt="Cover for Anata no Ai nado Irimasen" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/HmrzC9qH4BwQLTVgKNAA0yF3/anata-no-ai-nado-irimasen">Anata no Ai nado Irimasen</a></h3>
+        <p class="card-meta">manga · publishing</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/fantasy-542855513e4f74d0">Fantasy</a></li>
+                    <li><a href="https://mangabolt.com/genres/josei-667edb009f897a8b">Josei</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+    </ul>
+            </div>
+</article>
+ <article class="series-card">
+    <a class="cover-link" href="/series/Ccb6S83et0cWNS2gXyJPklwN/baby-love" aria-label="Open Baby Love">
+        <img src="https://cdn.mangabolt.com/file/mangapill/i/402.jpg" alt="Cover for Baby Love" width="240" height="320" loading="lazy">
+    </a>
+    <div class="card-copy">
+        <h3><a href="/series/Ccb6S83et0cWNS2gXyJPklwN/baby-love">Baby Love</a></h3>
+        <p class="card-meta">manga · finished</p>
+        <ul class="genre-link-list card-genres" aria-label="Genres">
+                    <li><a href="https://mangabolt.com/genres/comedy-85f1c8c8e324b6be">Comedy</a></li>
+                    <li><a href="https://mangabolt.com/genres/drama-da72bf5bbca4ca33">Drama</a></li>
+                    <li><a href="https://mangabolt.com/genres/romance-3bc3567a7fc6511a">Romance</a></li>
+                    <li><a href="https://mangabolt.com/genres/shoujo-6fec73284cfd55ba">Shoujo</a></li>
+    </ul>
+            </div>
+</article>
+</div>
+<nav class="pagination" aria-label="Page navigation">
+        <span aria-disabled="true">← Previous</span>                                <span class="page-number" aria-current="page">1</span>                                <a class="page-number" href="https://mangabolt.com/search?q=love&amp;sort=title&amp;page=2" aria-label="Page 2">2</a>                                <a class="page-number" href="https://mangabolt.com/search?q=love&amp;sort=title&amp;page=3" aria-label="Page 3">3</a>                    <span aria-hidden="true">…</span>            <a class="page-number" href="https://mangabolt.com/search?q=love&amp;sort=title&amp;page=13" aria-label="Page 13">13</a>                <a rel="next" href="https://mangabolt.com/search?q=love&amp;sort=title&amp;page=2">Next →</a>    </nav>
+</main>
+<footer class="site-footer container">
+    <div><a class="brand brand--footer" href="https://mangabolt.com" aria-label="MangaBolt home"><img class="brand-image" src="https://mangabolt.com/theme-a/identity/mangabolt-icon.png?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" width="40" height="40" alt="" decoding="async">
+<span class="brand-copy"><span class="brand-wordmark">MangaBolt</span></span>
+</a><small>Read manga online</small></div>
+    <nav aria-label="Footer"><a href="/directory" >Discover</a><a href="/recent" >Recent chapters</a><a href="/search"  aria-current="page" >Search</a><a href="/requests" >Request a manga</a></nav>
+</footer>
+<script src="https://mangabolt.com/theme-a/image-recovery.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd"  async ></script>
+<script src="https://mangabolt.com/theme-a/guest-storage.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" defer></script>
+<script src="https://mangabolt.com/theme-a/site.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" defer></script>
+<script src="https://mangabolt.com/theme-a/navigation.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" defer></script>
+<script src="https://mangabolt.com/theme-a/live-search.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" defer></script>
+<script src="https://mangabolt.com/theme-a/guest-updates.js?v=94572e7a45d7414829d6908fac3bd015cb25cc7e20d6cfe50f0d7757888e10bd" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"ad506afc5a0e48f0b3d0772ea0b0b1a7","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68d3caa2fab3e44',t:'MTc5NzA4MzgzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68d3caa2fab3e44',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,486 @@
+<html>
+<head>
+<link rel="icon" type="image/png" href="./favicon.png">
+<!--<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">-->
+<meta name="viewport" content="width=device-width, minimum-scale=1.0">
+<title>Vinnie Veritas CCC</title>
+
+ 
+<link type="text/css" rel="stylesheet" href="main.css">
+</head>
+
+
+<script>
+
+/*
+
+
+let m_textOverVideo = new Array();
+let m_textOverVideoSmall = new Array();
+let m_imgOver = new Array();
+
+function changeLang(languageCode) {
+	
+	console.log("changeLang", languageCode);
+	
+    Array.from(document.getElementsByClassName('crazylan')).forEach(function (elem) {
+        if (elem.classList.contains('crazylan-' + languageCode)) {
+             elem.style.display = 'block';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+	
+	Array.from(document.getElementsByClassName('videolan')).forEach(function (elem) {
+        if (elem.classList.contains('videolan-' + languageCode)) {
+             elem.style.display = 'inline';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+}
+
+
+function dasResize()
+{
+	if(window.innerWidth < 600)
+	{
+		for(let i = 0; i < m_textOverVideo.length; i++)
+		{
+			m_textOverVideo[i].style.fontSize = "60px";
+			m_textOverVideo[i].style.textAlign = "center";
+			m_textOverVideo[i].style.paddingLeft = "0px";
+		}
+		for(let i = 0; i < m_textOverVideoSmall.length; i++)
+		{
+			m_textOverVideoSmall[i].style.fontSize = "20px";
+			m_textOverVideoSmall[i].style.textAlign = "center";
+			m_textOverVideoSmall[i].style.paddingLeft = "0px";
+			
+			console.log("600 m_textOverVideoSmall " + m_textOverVideoSmall[i].style.paddingLeft);
+			
+		}
+		for(let i = 0; i < m_imgOver.length; i++)
+		{
+			m_imgOver[i].style.maxWidth = window.innerWidth+"px";
+			
+		}
+		
+	}
+	else
+	{
+		for(let i = 0; i < m_textOverVideo.length; i++)
+		{
+			m_textOverVideo[i].style.fontSize = "70px";
+			m_textOverVideo[i].style.textAlign = "left";
+			m_textOverVideo[i].style.paddingLeft = "30px";
+		}
+		for(let i = 0; i < m_textOverVideoSmall.length; i++)
+		{
+			m_textOverVideoSmall[i].style.fontSize = "25px";
+			m_textOverVideoSmall[i].style.textAlign = "left";
+			m_textOverVideoSmall[i].style.paddingLeft = "30px";
+			
+			console.log("m_textOverVideoSmall " + m_textOverVideoSmall[i].style.paddingLeft);
+		}
+		for(let i = 0; i < m_imgOver.length; i++)
+		{
+			m_imgOver[i].style.maxWidth = "600px";
+			
+		}
+	}
+}
+
+function dasStart()
+{
+	
+	let _el = document.getElementById("textovervideo");
+	
+	if(_el)
+	{
+		m_textOverVideo.push(_el);
+	}
+	
+	_el = document.getElementById("textovervideoSmallEn");
+	
+	if(_el)
+	{
+		m_textOverVideoSmall.push(_el);
+	
+	}
+	
+	_el = document.getElementById("textovervideoSmallEs");
+	
+	if(_el)
+	{
+		m_textOverVideoSmall.push(_el);
+	
+	}
+	
+	_el = document.getElementById("imgover");
+	
+	if(_el)
+	{
+		m_imgOver.push(_el);
+	}
+	
+	
+	
+	
+	
+	window.addEventListener("resize", dasResize);
+	
+	dasResize();
+	
+	changeLang("en");
+	
+	
+	
+
+	
+	
+}
+
+
+function dasScroll()
+{
+	if(window.scrollX)
+	{
+		window.scroll(0, window.scrollY);
+	}
+}
+
+*/
+
+/*
+
+Seleccion automatica de lenguaje
+
+const selector = document.getElementById('langSelector');
+selector.addEventListener('change', function (evt) {
+    changeLanguage(this.value);
+});
+
+// detect initial browser language
+const lang = navigator.userLanguage || navigator.language || 'en-EN';
+const startLang = Array.from(selector.options).map(opt => opt.value).find(val => lang.includes(val)) || 'en';
+changeLanguage(startLang);
+
+*/
+
+let curLang = "en";
+
+function getCookie(name) {
+  // Add a semicolon and space to the beginning of the cookie string
+  // to ensure consistent parsing, even for the first cookie.
+  const nameEQ = name + "=";
+  const ca = document.cookie.split(';'); // Split all cookies into an array
+
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    // Trim leading whitespace from the cookie string
+    while (c.charAt(0) === ' ') {
+      c = c.substring(1);
+    }
+    // Check if this cookie starts with the desired name
+    if (c.indexOf(nameEQ) === 0) {
+      // Return the decoded value of the cookie
+      return decodeURIComponent(c.substring(nameEQ.length, c.length));
+    }
+  }
+  return 0; // Return null if the cookie is not found
+}
+
+
+function dasStart()
+{
+	let _la = "en";
+	if(getCookie("cccLang"))
+	{
+		_la = getCookie("cccLang")
+
+	}
+	changeLang(_la);
+
+	let _dark = "no";
+
+	if(getCookie("cccDark"))
+	{
+		_dark = getCookie("cccDark")
+
+	}
+
+	if(_dark === "no")
+	{
+		exitDarkMode();
+	}
+	else
+	{
+		enterDarkMode();
+	}
+	
+}
+
+function dasScroll()
+{
+
+
+}
+
+function changeLang(languageCode) {
+
+	document.cookie = "cccLang=" + languageCode + "; path=/";
+
+	curLang = languageCode;
+	
+	console.log("changeLang", languageCode);
+	
+    Array.from(document.getElementsByClassName('crazylan')).forEach(function (elem) {
+        if (elem.classList.contains('crazylan-' + languageCode)) {
+             elem.style.display = 'block';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+	
+	Array.from(document.getElementsByClassName('videolan')).forEach(function (elem) {
+        if (elem.classList.contains('videolan-' + languageCode)) {
+             elem.style.display = 'inline';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+
+/*
+	DISQUS.reset({
+    reload: true,
+    config: function () {
+        let windowHref = window.location.href;
+
+		windowHref = windowHref.replaceAll(".php", "_"+curLang+".php");
+
+		this.page.url = windowHref;  // Replace PAGE_URL with your page's canonical URL variable
+		
+		let _pathname = window.location.pathname;
+		_pathname = _pathname.replaceAll("/", "");
+		_pathname = _pathname.replaceAll(".php", "_"+curLang);
+
+		
+		
+		this.page.identifier = _pathname; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+		
+		console.log("disqus stuff reset", windowHref, _pathname);
+    }
+});
+*/
+}
+
+function goToArch()
+{
+window.location.href = "./archiveIndex.php";
+
+}
+
+function enterDarkMode()
+{
+	Array.from(document.getElementsByClassName('lightmode')).forEach(function (elem) {
+        
+             elem.style.display = 'none';
+        
+    });
+
+	Array.from(document.getElementsByClassName('darkmode')).forEach(function (elem) {
+        
+             elem.style.display = 'inline';
+        
+    });
+
+	document.body.style.backgroundColor = "#000000";
+
+	document.cookie = "cccDark=yes; path=/";
+
+}
+
+function exitDarkMode()
+{
+	Array.from(document.getElementsByClassName('lightmode')).forEach(function (elem) {
+        
+             elem.style.display = 'inline';
+        
+    });
+
+	Array.from(document.getElementsByClassName('darkmode')).forEach(function (elem) {
+        
+             elem.style.display = 'none';
+        
+    });
+
+	document.body.style.backgroundColor = "#FFFFFF";
+
+	document.cookie = "cccDark=no; path=/";
+
+}
+
+function goToVV()
+{
+
+window.location.href = "https://www.vinnieveritas.com";
+}
+
+function goToAbout()
+{
+window.location.href = "./about.php";
+	
+}
+
+function goToIndex()
+{
+window.location.href = "./index.php";
+
+}
+
+</script>
+
+<body onload="dasStart();" onscroll="dasScroll();">
+
+
+<div class="cccmenu" >
+<!--<img onclick="changeLang('en');" class="lanicon" src="./img/united-kingdom.png"/>
+<img onclick="changeLang('es');"  class="lanicon" src="./img/spain.png"/>-->
+<div class="cccmenuTitle">
+	<div class="cccmenuOptTitle crazylan crazylan-en" onclick="goToIndex()">
+CCC:The city of opportunities.
+	</div>
+	<div class="cccmenuOptTitle crazylan crazylan-es" onclick="goToIndex()">
+CCC:La ciudad de las oportunidades.
+	</div>
+</div>
+<div class="cccmenuOptions">
+	
+	
+	
+	<div class="cccmenuOpt" onclick="goToVV()">VVCOM</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="goToAbout()">About</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="goToAbout()">Info</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="goToArch()">Archive</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="goToArch()">Archivo</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="changeLang('es');">Spanish</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="changeLang('en');">English</div>
+</div>
+</div>
+
+<div id="cccStartId" class="cccMain">
+<br>
+<br>
+<br>
+<!--<img class="cccComic crazylan crazylan-en" src="./comics/CCC291_en.jpg">
+<img class="cccComic crazylan crazylan-es" src="./comics/CCC291.jpg">-->
+
+<div class="cccComicParent">
+<img class="cccComic crazylan crazylan-es" src="./comics/CCCr027.jpg">
+<img class="cccComic crazylan crazylan-en" src="./comics/CCCr027E.jpg">
+
+</div>
+
+<div class="cccControls">
+	<img class="cccControlButtonNoA" onclick="goToArch()" src="./img/button_archive.png">
+	<a href="CCC026.php"><img class="cccControlButton" src="./img/button_back.png"></a>
+	<a href="javascript:console.log('nadaPressed');"><img class="cccControlButton" src="./img/button_next.png"></a>
+	<a href="javascript:console.log('nadaPressed');"><img class="cccControlButton" src="./img/button_last.png"></a>
+</div>
+
+<div class="cccColumns">
+	<div class="cccLeft">
+		<div class="cccData01 crazylan crazylan-en">
+		CCC 027 Posted by Vinnie on 12-2026
+		</div>
+		<div class="cccData01 crazylan crazylan-es">
+		CCC 027 Publicado por Vinnie el 12-2026
+		</div>
+		<div class="cccData02 crazylan crazylan-en">
+		Thanks for your help in Patreon (:
+		</div>
+		<div class="cccData02 crazylan crazylan-es">
+		Gracias por ayudarme en Patreon (:
+		</div>
+
+		<!--
+		<div class="cccDisquis">
+		<div id="disqus_thread"></div>
+		</div>
+		-->
+
+		<script defer src="https://ftp.hiperbolia.com/comentario.js"></script>
+		<comentario-comments theme="light"></comentario-comments>
+	</div>
+
+	<div class="cccRight">
+		<a href="https://www.instagram.com/vinnieve/"><img class="cccIcon" src="./img/button_insta.png"></a>
+		<a href="https://www.vinnieveritas.com"><img class="cccIcon" src="./img/button_vvcom.png"></a>
+		<!--<a href="https://ko-fi.com/vinnieveritas"><img class="cccIcon" src="./img/button_donate.png"></a>-->
+		<a href="https://www.patreon.com/VinnieVeritas"><img class="cccIcon" src="./img/button_patreon.png"></a>
+		<!--<a href="https://www.hollowgames.com.mx"><img class="cccIcon" src="./img/button_rss.png"></a>-->
+	</div>
+</div>
+
+<div class="lightmode" onclick="enterDarkMode()">
+	Enter Dark Mode
+</div>
+
+<div class="darkmode" onclick="exitDarkMode()">
+	Exit Dark Mode
+</div>
+
+<div>
+Powered by <a href="https://www.hollowgames.com.mx"> Hollow Games </a> &nbsp; Vinnie Veritas © 2025
+</div>
+
+</div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    
+
+	/*
+    var disqus_config = function () {
+
+	let windowHref = window.location.href;
+
+	windowHref = windowHref.replaceAll(".php", "_"+curLang+".php");
+
+    this.page.url = windowHref;  // Replace PAGE_URL with your page's canonical URL variable
+    
+	let _pathname = window.location.pathname;
+	_pathname = _pathname.replaceAll("/", "");
+	_pathname = _pathname.replaceAll(".php", "_"+curLang);
+
+	
+	
+	this.page.identifier = _pathname; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    
+	console.log("disqus stuff", window.location.href, _pathname);
+	
+	};
+    
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://vvcom.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+	*/
+</script>
+<!--
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+-->
+
+
+</body>
+
+
+</html>

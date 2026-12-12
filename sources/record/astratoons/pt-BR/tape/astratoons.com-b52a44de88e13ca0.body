@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHFF1ENZSD"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WHFF1ENZSD');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    
+    
+<script>
+(function () {
+    var ROXO = '#7b6bff', TRACO = '#4a4a54', MIOLO = '#2b2b32';
+    var PADRAO = { capa: [250, 350], avatar: [128, 128], banner: [1200, 400], fundo: [1200, 400], imagem: [320, 240] };
+    // ícones desenhados numa caixa 100x100
+    var ICONES = {
+        capa: '<rect x="22" y="12" width="56" height="76" rx="6" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+              '<path d="M34 14v72M44 56h22M44 66h14" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M56 12h14v26l-7-6-7 6z" fill="' + ROXO + '"/>',
+        avatar: '<circle cx="50" cy="40" r="19" fill="#3e3e47"/><path d="M12 106c0-25 17-41 38-41s38 16 38 41z" fill="#3e3e47"/>',
+        banner: '<path d="M8 80 36 44l18 22 12-14 26 28z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<circle cx="70" cy="24" r="9" fill="' + ROXO + '"/>',
+        imagem: '<rect x="12" y="18" width="76" height="64" rx="9" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+                '<path d="M21 73l19-21 12 12 9-9 18 18" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="64" cy="38" r="7" fill="' + ROXO + '"/>',
+        // folha com relógio roxo (ainda não chegou / volta daqui a pouco)
+        pagina: '<path d="M30 8h28l18 18v60a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<path d="M58 8v12a6 6 0 0 0 6 6h12M36 44h22M36 56h28M36 68h14" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="74" cy="76" r="17" fill="#1e1e1e" stroke="' + ROXO + '" stroke-width="4"/>' +
+                '<path d="M74 67v10l7 4" fill="none" stroke="' + ROXO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    var ESTRELAS = [[.08, .3], [.17, .74], [.3, .16], [.7, .84], [.83, .2], [.92, .62]];
+
+    function n(v) { return Math.round(v * 1000) / 1000; }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function fundo(l, a) {
+        return '<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>' +
+            '<radialGradient id="b"><stop offset="0" stop-color="' + ROXO + '" stop-opacity=".22"/><stop offset="1" stop-color="' + ROXO + '" stop-opacity="0"/></radialGradient></defs>' +
+            '<rect width="' + l + '" height="' + a + '" fill="url(#f)"/>';
+    }
+
+    // data URI do desenho; l/a = caixa da <img> que o CSS define (0 = automática: usa o tamanho padrão do tipo)
+    function svg(tipo, rotulo, l, a) {
+        var W, H, corpo;
+        if (tipo === 'pagina') {
+            W = 800; H = 560;
+            corpo = fundo(W, H) +
+                '<rect x="20" y="20" width="760" height="520" rx="16" fill="none" stroke="#34343c" stroke-width="2" stroke-dasharray="8 10"/>' +
+                '<circle cx="400" cy="210" r="130" fill="url(#b)"/>' +
+                '<g transform="translate(340 150) scale(1.2)">' + ICONES.pagina + '</g>' +
+                '<g font-family="Poppins,Segoe UI,Roboto,Helvetica,Arial,sans-serif" text-anchor="middle">' +
+                '<text x="400" y="338" font-size="30" font-weight="600" fill="#e0e0e0">Página indisponível no momento</text>' +
+                (rotulo ? '<text x="400" y="378" font-size="20" fill="#8a8a95">' + esc(rotulo) + '</text>' : '') + '</g>';
+        } else {
+            if (!PADRAO[tipo]) tipo = 'imagem';
+            var cabe = l >= 24 && a >= 24;
+            W = cabe ? Math.round(l) : PADRAO[tipo][0];
+            H = cabe ? Math.round(a) : PADRAO[tipo][1];
+            var m = Math.min(W, H), avatar = tipo === 'avatar';
+            var s = avatar ? m * 0.86 : m * 0.46, x = (W - s) / 2, y = avatar ? H - s : (H - s) / 2;
+            corpo = fundo(W, H) + '<circle cx="' + n(W / 2) + '" cy="' + n(y + s * (avatar ? 0.4 : 0.5)) + '" r="' + n(s * 0.9) + '" fill="url(#b)"/>';
+            if (tipo === 'banner' || tipo === 'fundo') {
+                for (var i = 0; i < ESTRELAS.length; i++) {
+                    corpo += '<circle cx="' + n(W * ESTRELAS[i][0]) + '" cy="' + n(H * ESTRELAS[i][1]) + '" r="' + n(Math.max(1.5, H * 0.009)) + '" fill="' + ROXO + '" opacity=".4"/>';
+                }
+            }
+            if (ICONES[tipo]) corpo += '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s / 100) + ')">' + ICONES[tipo] + '</g>';
+        }
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + corpo + '</svg>');
+    }
+
+    // Caixa que o CSS dá à <img> quebrada. A quebrada mostra o texto alternativo, então largura/altura automáticas
+    // dependem dele: mede com e sem o alt; se mudar (ou for pequena), não serve e o desenho usa o tamanho padrão.
+    // Mede todas de uma vez (lê, escreve, lê, escreve) pra não recalcular o layout imagem por imagem.
+    function medir(imgs) {
+        var antes = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        var alts = imgs.map(function (i) { var t = i.getAttribute('alt'); i.setAttribute('alt', ''); return t; });
+        var depois = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        imgs.forEach(function (i, k) { if (alts[k] === null) i.removeAttribute('alt'); else i.setAttribute('alt', alts[k]); });
+        return antes.map(function (c, k) {
+            return c[0] >= 24 && c[1] >= 24 && c[0] === depois[k][0] && c[1] === depois[k][1] ? c : null;
+        });
+    }
+
+    function tipoDe(img, caixa) {
+        var marca = img.closest('[data-falha]');
+        if (marca) return marca.getAttribute('data-falha');
+        if (img.closest('.bloco-rede')) return '';
+        var la = img.getAttribute('width'), al = img.getAttribute('height');
+        if ((la && +la <= 2) || (al && +al <= 2)) return '';
+        if (img.getAttribute('aria-hidden') === 'true') return 'ocultar';
+        if (img.closest('[data-paginas]')) return 'pagina';
+        var pai = img.parentElement, classes = (img.getAttribute('class') || '') + ' ' + ((pai && pai.getAttribute('class')) || '');
+        if (/avatar/i.test(img.alt) || /avatar/i.test(img.getAttribute('src') || '') || /(^|\s)rounded-full(\s|$)/.test(classes)) return 'avatar';
+        if (!caixa) return 'imagem';
+        var p = caixa[0] / caixa[1];
+        return p >= 1.3 ? 'banner' : (p <= 0.85 ? 'capa' : 'imagem');
+    }
+
+    // troca uma <img> pelo desenho; tipo e caixa são opcionais (sem eles, deduz e mede)
+    function trocar(img, tipo, caixa) {
+        if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+        if (caixa === undefined) caixa = (tipo === 'pagina' || tipo === 'ocultar') ? null : medir([img])[0];
+        tipo = tipo || tipoDe(img, caixa);
+        if (tipo !== 'pagina' && tipo !== 'ocultar' && !PADRAO[tipo]) return;
+        img.setAttribute('data-sem-imagem', tipo);
+        if (tipo === 'ocultar') { img.style.visibility = 'hidden'; return; }
+        var url = svg(tipo, img.alt, caixa ? caixa[0] : 0, caixa ? caixa[1] : 0);
+        img.__semImagem = url;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        var pai = img.parentNode;
+        if (pai && pai.tagName === 'PICTURE') {
+            Array.prototype.slice.call(pai.querySelectorAll('source')).forEach(function (s) { s.remove(); });
+        }
+        img.src = url;
+    }
+
+    // enquanto a página carrega o CSS pode não ter chegado: esconde a quebrada e troca no DOMContentLoaded
+    var fila = document.readyState === 'loading' ? [] : null;
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG') return;
+        var src = img.getAttribute('src');
+        if (img.__semImagem && src === img.__semImagem) return;  // o próprio desenho falhou: fica assim
+        if (fila) {
+            if (img.__semImagemVis === undefined) { img.__semImagemVis = img.style.visibility; img.style.visibility = 'hidden'; }
+            img.__semImagemSrc = src;
+            if (fila.indexOf(img) === -1) fila.push(img);
+            return;
+        }
+        trocar(img);
+    }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+        var f = fila;
+        fila = null;
+        if (!f) return;
+        var quebradas = f.filter(function (img) {
+            if (img.getAttribute('src') === img.__semImagemSrc) return true;
+            // o endereço mudou depois do erro (outro script trocou): devolve como estava
+            if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+            return false;
+        });
+        var caixas = medir(quebradas);
+        quebradas.forEach(function (img, k) { trocar(img, '', caixas[k]); });
+    });
+
+    window.astraSemImagem = { svg: svg, trocar: trocar };
+})();
+</script>
+
+    <title>Minha Ídola Favorita Pega O Último Trem</title>
+
+    
+        
+        <link rel="shortcut icon" href="https://arquivos.astratoons.com/site/01KB1NNW9HGRDGR2Q2W6RJ0VSZ.png">
+    
+
+    
+    
+    <style type="text/css">@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin/300/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/300/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/300/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/400/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/500/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/600/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/700/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin/800/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/800/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/800/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin/900/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/900/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/900/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    
+    <link rel="stylesheet" href="/static/css/site.css?v=20261203a">
+
+    
+    
+</head>
+
+<body class="flex min-h-screen flex-col ">
+
+    
+    
+    <div class="fundo-vivo" data-fundo-vivo aria-hidden="true">
+        <div class="fundo-vivo-secao"><div class="fundo-vivo-tela" data-container></div></div>
+    </div>
+    <script src="/static/js/fundo_vivo.js?v=20261201f" defer></script>
+    
+
+    
+        
+
+
+
+<header class="sticky top-0 z-40 border-b border-white/[0.06] bg-black/55 backdrop-blur-md">
+    <div class="container-amplo flex h-16 items-center gap-3">
+        <button id="mobileMenuToggle" type="button" class="-ml-1.5 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-lg text-texto hover:bg-white/5 hover:text-white" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu-nav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <a href="/" class="flex min-w-0 shrink items-center text-white hover:text-white">
+            
+                
+                <img src="https://arquivos.astratoons.com/miniaturas/3d/3dfef2e5a131d8f1c14f599a3b8e51c830eeb60e.png" alt="Astraverse Logo" class="h-9 w-auto max-w-[160px] object-contain sm:max-w-[180px]">
+            
+        </a>
+
+        
+        <div class="busca-ao-vivo relative ml-auto hidden w-72 lg:block xl:w-96">
+            <form method="get" action="/search/" autocomplete="off" role="search">
+                <input id="live-search-input-desktop" data-url-busca="/search/live-search/" type="search" name="query" placeholder="Pesquisar comics..." aria-label="Pesquisar" class="campo h-9 pr-9">
+                <button type="submit" class="absolute inset-y-0 right-0 px-3 text-suave hover:text-white" aria-label="Buscar"><i class="fas fa-search"></i></button>
+            </form>
+            <div id="live-search-results-desktop" class="absolute inset-x-0 top-full z-50 mt-1 hidden max-h-[70vh] overflow-y-auto rounded-lg border border-campo-borda bg-card shadow-xl"></div>
+        </div>
+
+        <div class="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+            
+            <button type="button" data-abrir-busca aria-controls="busca-celular" aria-expanded="false" class="group/lupa inline-flex size-11 items-center justify-center rounded-lg text-texto hover:bg-white/5 hover:text-white lg:hidden" aria-label="Pesquisar">
+                <span class="group-aria-expanded/lupa:hidden"><i class="fas fa-search"></i></span><span class="hidden group-aria-expanded/lupa:inline"><i class="fas fa-times"></i></span>
+            </button>
+            
+                <a href="/accounts/login/" class="btn-fantasma btn-pequeno text-sm"><i class="fas fa-sign-in-alt"></i> <span class="hidden sm:inline">Entrar</span></a>
+                <a href="/accounts/signup/" class="btn-primario btn-pequeno hidden text-sm sm:inline-flex">Registrar</a>
+            
+        </div>
+    </div>
+    
+    <div id="busca-celular" class="hidden border-t border-borda px-4 py-3 lg:hidden [&.aberta]:block">
+        <div class="busca-ao-vivo relative">
+            <form method="get" action="/search/" autocomplete="off" role="search">
+                <input id="live-search-input-mobile" data-url-busca="/search/live-search/" type="search" name="query" placeholder="Pesquisar comics..." aria-label="Pesquisar" class="campo h-11 pr-11">
+                <button type="submit" class="absolute inset-y-0 right-0 px-4 text-suave hover:text-white" aria-label="Buscar"><i class="fas fa-search"></i></button>
+            </form>
+            <div id="live-search-results-mobile" class="absolute inset-x-0 top-full z-50 mt-1 hidden max-h-[65dvh] overflow-y-auto rounded-lg border border-campo-borda bg-card shadow-xl"></div>
+        </div>
+    </div>
+</header>
+
+
+<div id="menu-fundo" class="invisible fixed inset-0 z-[60] bg-black/65 opacity-0 transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none [&.aberto]:visible [&.aberto]:opacity-100" aria-hidden="true"></div>
+
+
+
+<div id="mobile-menu-nav" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" class="invisible fixed inset-y-0 left-0 z-[70] flex w-[min(22rem,calc(100vw-2.5rem))] -translate-x-full flex-col border-r border-white/[0.08] bg-black shadow-2xl shadow-black/70 outline-none transition-[translate,visibility] duration-[260ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none [&.aberto]:visible [&.aberto]:translate-x-0">
+    <div class="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/[0.06] pl-4 pr-2.5">
+        <a href="/" class="flex min-w-0 items-center text-white hover:text-white">
+            
+                <img src="https://arquivos.astratoons.com/miniaturas/3d/3dfef2e5a131d8f1c14f599a3b8e51c830eeb60e.png" alt="Astraverse Logo" class="h-8 w-auto max-w-[160px] object-contain">
+            
+        </a>
+        <button type="button" data-fechar-menu class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-lg text-suave hover:bg-white/5 hover:text-white" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        
+        
+            <div class="rounded-xl border border-white/[0.08] bg-black p-3">
+                <div class="flex items-center gap-3">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white/[0.06] text-xl text-suave ring-1 ring-white/10"><i class="fas fa-user"></i></span>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-white">Visitante</p>
+                        <p class="text-xs text-suave">Entre para salvar sua estante e ganhar XP.</p>
+                    </div>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                    <a href="/accounts/login/" class="btn-secundario min-h-11 px-3"><i class="fas fa-sign-in-alt"></i> Entrar</a>
+                    <a href="/accounts/signup/" class="btn-primario min-h-11 px-3"><i class="fas fa-user-plus"></i> Registrar</a>
+                </div>
+            </div>
+        
+
+        
+        <nav class="mt-4" aria-label="Menu principal">
+            <p class="rotulo-painel">Navegar</p>
+            <div class="mt-1 grid gap-0.5">
+                <a href="/" class="item-painel"><i class="fas fa-home"></i> Início</a>
+                <a href="/manga/todos/" class="item-painel"><i class="fas fa-book-open"></i> Biblioteca</a>
+                <a href="/ranking/" class="item-painel"><i class="fas fa-trophy"></i> Ranking</a>
+                <a href="/subscriptions/loja/" class="item-painel"><i class="fas fa-store"></i> Loja</a>
+                <a href="/anuncie/" class="item-painel"><i class="fas fa-bullhorn"></i> Anuncie aqui</a>
+            </div>
+        </nav>
+
+        
+        
+    </div>
+</div>
+
+    
+
+    
+    <div class="avisos-flutuantes" data-avisos aria-live="polite">
+        
+    </div>
+
+    <main class="flex-1">
+        
+<input type="hidden" name="csrfmiddlewaretoken" value="QyWL84oRjRDbBxuFw8b8ODyaYQJN2LvFnwPqu35G54H2sYQf59buDSwKempofmGD">
+
+
+
+<section class="relative overflow-hidden">
+    
+        
+        <img src="https://arquivos.astratoons.com/miniaturas/a2/a233db5eaca4248ffdcdf4b5cdea934ef966f99e.webp" alt="" class="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-xl" aria-hidden="true">
+    
+    <div class="absolute inset-0 bg-gradient-to-b from-fundo/40 via-fundo/80 to-fundo"></div>
+
+    <div class="container-amplo relative grid grid-cols-[110px_minmax(0,1fr)] items-end gap-4 py-6 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6 sm:py-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8">
+        <div class="relative aspect-[2/3] overflow-hidden rounded-xl shadow-2xl border border-borda bg-card">
+            
+                
+                <img src="https://arquivos.astratoons.com/miniaturas/f9/f98f389d803eaf2e6f343873928bebbdbe128408.webp" alt="Minha Ídola Favorita Pega O Último Trem Capa" class="size-full object-cover">
+            
+            
+        </div>
+
+        <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="etiqueta bg-black/60 text-white">Manhwa (Coreano)</span>
+                
+                    <span class="etiqueta text-white" style="background-color: #f59e0b;">Hiato</span>
+                    
+                
+                
+            </div>
+            <h1 class="mt-2 line-clamp-2 text-xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl ">Minha Ídola Favorita Pega O Último Trem</h1>
+            <p class="mt-1 truncate text-xs italic text-suave sm:text-sm" title="내 최애는 막차를 탄다">내 최애는 막차를 탄다</p>
+
+            <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-suave sm:text-sm">
+                <span class="font-semibold text-amber-300"><i class="fas fa-star"></i> 10,0</span>
+                <span><i class="fas fa-eye"></i> 258.012</span>
+                <span><i class="fas fa-heart"></i> <span id="followers-count-display">905</span></span>
+                <span><i class="fas fa-layer-group"></i> 91 cap.</span>
+                
+            </p>
+
+            
+                
+                    <div class="mt-3 hidden flex-wrap gap-1.5 sm:flex">
+                        <a href="/manga/todos/?genero=drama" class="etiqueta-neutra hover:bg-white/15 hover:text-white">Drama</a><a href="/manga/todos/?genero=romance" class="etiqueta-neutra hover:bg-white/15 hover:text-white">Romance</a>
+                    </div>
+                
+            
+
+            
+            <div class="mt-5 hidden flex-wrap gap-2 sm:flex">
+                
+
+    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/1/" class="btn-primario flex-1 sm:flex-none"><i class="fas fa-play"></i> Começar a ler</a>
+
+
+    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/" class="btn-secundario flex-1 sm:flex-none" title="Último capítulo"><i class="fas fa-forward"></i> Cap. 91</a>
+
+
+    <a href="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/" class="btn-secundario"><i class="far fa-heart"></i> Favoritar</a>
+
+
+    
+        <a href="https://comic.naver.com/webtoon/list?titleId=834896" target="_blank" rel="noopener noreferrer" class="btn-secundario" title="Ler a raw original em Naver Webtoon"><i class="fas fa-globe"></i> Raw</a>
+    
+
+
+            </div>
+        </div>
+
+        
+        <div class="col-span-2 flex flex-wrap gap-2 sm:hidden">
+            
+
+    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/1/" class="btn-primario flex-1 sm:flex-none"><i class="fas fa-play"></i> Começar a ler</a>
+
+
+    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/" class="btn-secundario flex-1 sm:flex-none" title="Último capítulo"><i class="fas fa-forward"></i> Cap. 91</a>
+
+
+    <a href="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/" class="btn-secundario"><i class="far fa-heart"></i> Favoritar</a>
+
+
+    
+        <a href="https://comic.naver.com/webtoon/list?titleId=834896" target="_blank" rel="noopener noreferrer" class="btn-secundario" title="Ler a raw original em Naver Webtoon"><i class="fas fa-globe"></i> Raw</a>
+    
+
+
+        </div>
+        
+            
+                <div class="col-span-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
+                    <a href="/manga/todos/?genero=drama" class="etiqueta-neutra shrink-0">Drama</a><a href="/manga/todos/?genero=romance" class="etiqueta-neutra shrink-0">Romance</a>
+                </div>
+            
+        
+    </div>
+</section>
+
+
+<div class="container-amplo grid grid-cols-1 gap-6 pb-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_360px] lg:gap-x-8">
+    <div class="min-w-0 space-y-6 lg:col-start-1 lg:row-start-1">
+        
+            <div class="cartao p-5 sm:p-6" data-sinopse>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-suave">Sinopse</h2>
+                <div class="texto-rico relative mt-2 max-h-36 overflow-hidden text-sm sm:text-base [&.aberta]:max-h-none" data-sinopse-texto>
+                    <p>"Encontrá-la no último trem de novo hoje, se ao menos eu pudesse falar com ela!"</p><p>O estudante universitário Lee Yeowoon trabalha até tarde e pega o último trem todas as noites. A cada vez, ele encontra Shin Haein, uma mulher carregando um violão. Como por acaso, como por obra do destino, os dois continuam se encontrando e descobrem que seu artista favorito é o músico indie "Long Afternoon". Eles se aproximam gradualmente e assim a história começa.</p>
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-card to-transparent [.aberta_&]:hidden" data-sinopse-sombra></div>
+                </div>
+                <button type="button" class="mt-2 hidden text-sm font-semibold text-destaque-claro hover:text-white" data-sinopse-botao>Ler mais</button>
+            </div>
+        
+
+        
+
+
+
+
+
+<a href="/anuncie/" class="group my-6 flex items-center justify-between gap-4 rounded-xl border border-dashed border-borda bg-card/40 px-4 py-3 text-suave transition hover:border-destaque/60 hover:text-white sm:px-6 sm:py-4">
+    <span class="flex min-w-0 items-center gap-3">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destaque/15 text-destaque-claro"><i class="fas fa-bullhorn"></i></span>
+        <span class="min-w-0">
+            <span class="block truncate text-sm font-semibold text-texto group-hover:text-white">Seu banner aqui</span>
+            <span class="block truncate text-xs">Página da obra · a partir de 120 moedas por dia</span>
+        </span>
+    </span>
+    <span class="btn-secundario btn-pequeno shrink-0">Anuncie aqui</span>
+</a>
+
+
+        
+    </div>
+
+    
+    
+    <aside class="grid min-w-0 content-start gap-4 sm:grid-cols-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid-cols-1 lg:self-start">
+        
+            <div class="cartao p-4">
+                <h3 class="text-sm font-semibold text-white"><span class="text-destaque-claro"><i class="fas fa-globe"></i></span> Raw original</h3>
+                <p class="mt-1 text-xs text-suave">Apoie os autores lendo na fonte oficial.</p>
+                <ul class="mt-3 space-y-2">
+                    
+                        <li><a href="https://comic.naver.com/webtoon/list?titleId=834896" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-lg border border-borda bg-white/5 px-3 py-2 text-sm text-texto transition hover:border-destaque/60 hover:text-white">
+                            <span class="min-w-0 truncate font-semibold">Naver Webtoon</span>
+                            <span class="flex shrink-0 items-center gap-2 text-xs text-suave">KR <i class="fas fa-up-right-from-square"></i></span>
+                        </a></li>
+                    
+                        <li><a href="https://www.webtoons.com/en/romance/my-bias-gets-on-the-last-train/list?title_no=7857" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-lg border border-borda bg-white/5 px-3 py-2 text-sm text-texto transition hover:border-destaque/60 hover:text-white">
+                            <span class="min-w-0 truncate font-semibold">Webtoon</span>
+                            <span class="flex shrink-0 items-center gap-2 text-xs text-suave">EN <i class="fas fa-up-right-from-square"></i></span>
+                        </a></li>
+                    
+                </ul>
+            </div>
+        
+
+        <div class="cartao p-4">
+            <h3 class="border-b border-borda pb-2 text-sm font-semibold text-white">Detalhes</h3>
+            <dl class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+                <dt class="text-suave">Autor</dt><dd class="truncate text-right text-white" title="JIXKSEE">JIXKSEE</dd>
+                <dt class="text-suave">Artista</dt><dd class="truncate text-right text-white" title="JIXKSEE">JIXKSEE</dd>
+                
+                
+                
+                <dt class="text-suave">Capítulos</dt><dd class="text-right text-white">91</dd>
+                <dt class="text-suave">Visualizações</dt><dd class="text-right text-white">258.012</dd>
+            </dl>
+        </div>
+
+        
+            <div class="cartao p-4">
+                <h3 class="text-sm font-semibold text-white">Dia de lançamento</h3>
+                <div class="mt-3 grid grid-cols-7 gap-1">
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">SEG</span>
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">TER</span>
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">QUA</span>
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">QUI</span>
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">SEX</span>
+                    
+                        <span class="bg-destaque text-white flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">SÁB</span>
+                    
+                        <span class="bg-sec text-suave flex aspect-square items-center justify-center rounded-full text-[10px] font-bold">DOM</span>
+                    
+                </div>
+                
+            </div>
+        
+
+        
+
+
+
+        
+    </aside>
+
+    <div class="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
+        
+        <section id="capitulos" class="scroll-mt-20" data-capitulos data-obra="1" data-url-marcar="/manga/api/marcar-lidos/" data-logado="" data-login="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="titulo-secao">Capítulos</h2>
+                    
+                </div>
+                <a href="#avisos" class="btn-fantasma btn-pequeno"><i class="fas fa-bullhorn"></i> Avisos</a>
+            </div>
+
+            
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+                <form method="GET" action="#capitulos" class="flex min-w-0 flex-1 gap-2 sm:max-w-xs">
+                    
+                    <input type="search" name="q_chapter" class="campo h-9" placeholder="Buscar capítulo..." value="">
+                    <button type="submit" class="btn-secundario h-9 px-3" title="Buscar"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="flex gap-1">
+                    <a href="?sort=desc#capitulos" title="Mais novos primeiro" class="btn-primario size-9 p-0"><i class="fas fa-arrow-down-wide-short"></i></a>
+                    <a href="?sort=asc#capitulos" title="Mais antigos primeiro" class="btn-secundario size-9 p-0"><i class="fas fa-arrow-up-short-wide"></i></a>
+                </div>
+                <div class="flex gap-1 sm:ml-auto">
+                    <button type="button" data-selecionar class="btn-secundario h-9 text-sm"><i class="far fa-check-square"></i> Selecionar</button>
+                    <button type="button" data-tudo-lido class="btn-fantasma h-9 text-sm" title="Marcar todos os capítulos da obra como lidos"><i class="fas fa-check-double"></i> <span class="hidden sm:inline">Tudo lido</span></button>
+                </div>
+            </div>
+
+            
+            <div data-barra-selecao class="sticky top-16 z-20 mt-3 hidden flex-wrap items-center gap-2 rounded-xl border border-destaque/50 bg-navbar/95 p-2 shadow-xl backdrop-blur">
+                <span class="px-2 text-sm font-semibold text-white"><span data-n-selecionados>0</span> selecionados</span>
+                <button type="button" data-selecionar-pagina class="btn-fantasma btn-pequeno">Todos da página</button>
+                <span class="hidden text-[11px] text-suave lg:inline">Dica: Shift + clique marca um intervalo</span>
+                <div class="ml-auto flex flex-wrap gap-1.5">
+                    <button type="button" data-acao-lido="1" class="btn-primario btn-pequeno"><i class="fas fa-eye"></i> Marcar como lido</button>
+                    <button type="button" data-acao-lido="0" class="btn-secundario btn-pequeno"><i class="fas fa-eye-slash"></i> Não lido</button>
+                    <button type="button" data-cancelar-selecao class="btn-fantasma btn-pequeno" aria-label="Cancelar seleção"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            
+                <ul class="group/lista mt-3 grid grid-cols-1 gap-2 3xl:grid-cols-2" data-lista>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="65" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="65" aria-label="Selecionar capítulo 41">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/41/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/c0/c028308102461629519882ca29fa3ea57158b053.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 41</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.440</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 41 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="64" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="64" aria-label="Selecionar capítulo 40">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/40/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/4b/4b77e5ff0d8fb732ecc2bead891323da94df4625.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 40</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.298</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 40 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="63" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="63" aria-label="Selecionar capítulo 39">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/39/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/3b/3b9c8f6322c1e1a2a145683a42d4c290de502f63.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 39</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.330</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 39 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="62" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="62" aria-label="Selecionar capítulo 38">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/38/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/48/4845228910f284c6c8a0a289f7b671980ffa33d8.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 38</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.294</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 38 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="61" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="61" aria-label="Selecionar capítulo 37">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/37/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/cc/cc6f2d565f484ab2e4bb803d6f96b12fcef5ee80.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 37</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.311</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 37 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="60" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="60" aria-label="Selecionar capítulo 36">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/36/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/c4/c4cdc49167a95d135bd532869c41ca31bf9e120e.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 36</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.311</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 36 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="59" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="59" aria-label="Selecionar capítulo 35">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/35/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/44/4461a3594d74ee66773a1e6b587df11540fa41b7.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 35</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.268</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 35 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="58" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="58" aria-label="Selecionar capítulo 34">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/34/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/21/21b6a77a7ea589667f74c340942d4b5d30f664b8.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 34</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.225</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 34 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="2066" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="2066" aria-label="Selecionar capítulo 33">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/33/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/c9/c9ebfa650273a81aaf6d6706c5819d318e100d48.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 33</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 01/12/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.218</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 33 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="2065" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="2065" aria-label="Selecionar capítulo 32">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/32/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/15/152305befaf02ce371015fea42c6d14d0ace45b1.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 32</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 01/12/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.265</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 32 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="2064" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="2064" aria-label="Selecionar capítulo 31">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/31/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/7b/7bdd24cbcab51aa6841153af1f348efa61660b28.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 31</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 01/12/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.599</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 31 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="53" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="53" aria-label="Selecionar capítulo 30">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/30/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/22/224a9b2fe581c987d175494d90562a7c6b380855.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 30</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.281</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 30 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="52" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="52" aria-label="Selecionar capítulo 29">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/29/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/1e/1e0273f025750b29a22090092405623a014e1743.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 29</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.213</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 29 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="51" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="51" aria-label="Selecionar capítulo 28">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/28/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/39/397109c744bac5e66b3a36f369ad0c07c59e12a9.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 28</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.244</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 28 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="50" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="50" aria-label="Selecionar capítulo 27">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/27/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/6d/6df31ba5a4b1e7948c981e3e3378c6a2394a44c2.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 27</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.198</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 27 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="49" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="49" aria-label="Selecionar capítulo 26">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/26/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/bf/bf511553c06e80ea2fea00e348be9e38ee47ce09.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 26</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.252</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 26 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="48" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="48" aria-label="Selecionar capítulo 25">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/25/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/b1/b1b18cb458754160e30829fba762e8c90899564d.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 25</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.307</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 25 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="47" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="47" aria-label="Selecionar capítulo 24">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/24/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/d5/d59c3b776259cfb2eb0593cbe1e9eb349b5bf247.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 24</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.324</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 24 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="46" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="46" aria-label="Selecionar capítulo 23">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/23/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/89/89b3dc1259ceb9bd7e00569c6341bee06a5707eb.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 23</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.610</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 23 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="45" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="45" aria-label="Selecionar capítulo 22">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/22/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/b2/b21958f5c306f58c8f168bb250e1ece28a01e8e7.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 22</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.286</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 22 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="44" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="44" aria-label="Selecionar capítulo 21">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/21/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/08/08e31136c5b33f5cfef064482281641fd2bab269.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 21</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.289</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 21 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="43" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="43" aria-label="Selecionar capítulo 20">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/20/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/a3/a3376f429a7951fb10a7d89f668f7e30ba8a73e2.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 20</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.278</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 20 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="42" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="42" aria-label="Selecionar capítulo 19">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/19/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/d8/d8bf3dda5bbc958cd72b17209ad8bd18096abde6.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 19</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.297</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 19 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="41" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="41" aria-label="Selecionar capítulo 18">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/18/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/d2/d226e96d807ed3c2fa7f5a87758d1fdc1e11f7c8.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 18</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.265</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 18 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                        
+                        <li class="group/cap flex min-w-0 items-center gap-3 rounded-xl border bg-card p-2 pr-2.5 transition hover:border-destaque/60 sm:gap-4 border-borda group-[.selecionando]/lista:cursor-pointer" data-cap="40" data-lido="0">
+                            <label class="hidden shrink-0 cursor-pointer items-center pl-1 group-[.selecionando]/lista:flex" title="Selecionar">
+                                <input type="checkbox" class="size-5" data-check value="40" aria-label="Selecionar capítulo 17">
+                            </label>
+                            <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/17/" data-link-cap class="flex min-w-0 flex-1 items-center gap-3 text-texto hover:text-white sm:gap-4">
+                                <div class="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-sec sm:h-14 sm:w-24">
+                                    
+                                        
+                                            
+                                            <img src="https://arquivos.astratoons.com/miniaturas/f3/f3d42eaab1656a3ba8ecc756b087485c9e878ff0.jpg" alt="" class="size-full object-cover transition group-data-[lido=1]/cap:opacity-35" loading="lazy">
+                                        
+                                    
+                                    <span class="absolute inset-0 hidden items-center justify-center text-lg text-white/90 group-data-[lido=1]/cap:flex" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="flex min-w-0 items-center gap-2 font-semibold text-white transition group-data-[lido=1]/cap:text-suave">
+                                        <span class="truncate">Capítulo 17</span>
+                                        
+                                        
+                                    </p>
+                                    <p class="mt-0.5 flex gap-x-3 truncate text-xs text-suave">
+                                        <span><i class="far fa-clock"></i> 27/11/2025</span>
+                                        <span><i class="fas fa-eye"></i> 1.219</span>
+                                    </p>
+                                </div>
+                            </a>
+                            <button type="button" data-alternar-lido class="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20 text-xs text-transparent transition hover:border-destaque-claro hover:text-destaque-claro group-data-[lido=1]/cap:border-destaque group-data-[lido=1]/cap:bg-destaque group-data-[lido=1]/cap:text-white group-[.selecionando]/lista:hidden" title="Marcar como lido / não lido" aria-label="Marcar capítulo 17 como lido ou não lido">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </li>
+                    
+                </ul>
+                
+
+
+<nav aria-label="Paginação" class="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm">
+    
+        <a href="?page=1" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Primeira">«</a>
+        <a href="?page=2" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Anterior">‹</a>
+    
+
+    
+        
+            <a href="?page=1" class="btn-secundario btn-pequeno size-9 p-0">1</a>
+        
+    
+        
+            <a href="?page=2" class="btn-secundario btn-pequeno size-9 p-0">2</a>
+        
+    
+        
+            <span class="btn-primario btn-pequeno size-9 p-0" aria-current="page">3</span>
+        
+    
+        
+            <a href="?page=4" class="btn-secundario btn-pequeno size-9 p-0">4</a>
+        
+    
+
+    
+        <a href="?page=4" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Próxima">›</a>
+        <a href="?page=4" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Última">»</a>
+    
+</nav>
+
+
+            
+        </section>
+
+        
+            <section id="avisos" class="scroll-mt-20">
+                <h2 class="titulo-secao">Avisos</h2>
+                <div class="cartao texto-rico mt-5 p-5"><p>Obra em hiatos sem data de retorno ainda , então quando voltar avisamos no discord</p></div>
+            </section>
+        
+
+        <div class="space-y-10 pt-14 sm:pt-16">
+            
+
+<div class="border-b border-borda pb-6" id="reactions-container-37-1"
+     data-reacoes data-url="/api/toggle-reaction/" data-url-login="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/">
+    <h3 class="text-center text-lg font-semibold text-white">O que você achou?</h3>
+    <div class="mt-4 flex flex-wrap justify-center gap-3 sm:gap-6">
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="love" data-page-id="37-1"
+                aria-label="Amei" title="Amei"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/06_astral_coracao.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Amei</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-love">71</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="wow" data-page-id="37-1"
+                aria-label="Surpresa" title="Surpresa"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/03_astral_surpresa.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Surpresa</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-wow">0</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="upvote" data-page-id="37-1"
+                aria-label="Legal" title="Legal"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/05_astral_oculos.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Legal</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-upvote">1</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="funny" data-page-id="37-1"
+                aria-label="Engraçado" title="Engraçado"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/04_astral_rindo.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Engraçado</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-funny">0</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="sad" data-page-id="37-1"
+                aria-label="Triste" title="Triste"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/02_astral_triste.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Triste</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-sad">0</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="angry" data-page-id="37-1"
+                aria-label="Brava" title="Brava"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/01_astral_brava.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Brava</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-37-1-angry">1</span>
+            </button>
+        
+    </div>
+    
+        <p class="mt-3 text-center text-sm text-suave"><a href="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/">Faça login</a> para reagir.</p>
+    
+</div>
+
+
+            
+
+
+<section id="comentarios" class="scroll-mt-20">
+    
+    
+        <div class="">
+            
+                
+                <div data-qorum-astra class="pt-6"
+                     data-key="pk_458e1dc35d4d56337255b66b2dae43f3" data-qorum-url="https://useqorum.com" data-ref="obra-1" data-titulo="Minha Ídola Favorita Pega O Último Trem"
+                     data-logado="" data-eu=""
+                     data-mod="" data-hosts-imagem="arquivos.astratoons.com,astratoons.com"
+                     data-token-url="/qorum-token/" data-imagem-url="/comments/imagem/"
+                     data-login-url="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/%23comentarios"
+                     data-avatar-padrao="/static/images/default_avatar.svg"
+                     >
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
+                            <i class="far fa-comments text-suave" aria-hidden="true"></i> Comentários
+                            <span data-total class="rounded-md bg-white/[0.08] px-2 py-0.5 text-sm font-semibold text-suave">0</span>
+                        </h2>
+                        <label class="flex items-center gap-2 text-xs text-suave">
+                            <span class="whitespace-nowrap">Ordenar</span>
+                            <select data-ordem class="campo h-9 w-auto py-0 pr-8 text-xs">
+                                <option value="newest">Mais recentes</option>
+                                <option value="likes_desc">Mais curtidos</option>
+                                <option value="oldest">Mais antigos</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="mt-5" data-escrever>
+                        
+                            <div class="aviso-info">
+                                <i class="fas fa-info-circle mt-0.5"></i>
+                                <span>Você precisa <a href="/accounts/login/?next=/minha-idola-favorita-pega-o-ultimo-trem/%23comentarios" class="font-semibold">fazer login</a> para comentar.</span>
+                            </div>
+                        
+                    </div>
+
+                    <p data-aviso class="mt-4 hidden rounded-lg border border-white/[0.08] bg-black px-4 py-3 text-sm text-suave"></p>
+                    <div class="mt-6 space-y-4" data-lista aria-live="polite">
+                        <p class="py-6 text-center text-sm text-suave" data-carregando><i class="fas fa-circle-notch fa-spin"></i> Carregando comentários...</p>
+                    </div>
+                    <div class="mt-5 text-center">
+                        <button type="button" data-mais class="btn-secundario hidden whitespace-nowrap">Carregar mais comentários</button>
+                    </div>
+                </div>
+                
+                <script src="/static/js/comentarios_qorum.js?v=20261201c" defer></script>
+            
+        </div>
+    
+</section>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+    </main>
+
+    
+        
+
+<footer class="relative mt-16 border-t border-white/[0.06] bg-black">
+    <div class="container-amplo flex flex-col items-center gap-4 py-8 text-center text-sm text-suave md:flex-row md:justify-between md:text-left">
+        <div class="space-y-1">
+            <p>© 2026 NX Projetos. Todos os direitos reservados.</p>
+            
+                <div class="text-xs text-suave/80">Desenvolvido por Stalkerz e Corrigido por Spectro</div>
+            
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <a href="/dmca/" class="text-suave hover:text-white">DMCA</a>
+            <a href="/politica-de-privacidade/" class="text-suave hover:text-white">Política de Privacidade</a>
+            <a href="/termos-de-uso/" class="text-suave hover:text-white">Termos de Uso</a>
+            
+            
+        </nav>
+    </div>
+</footer>
+
+    
+
+    
+    
+
+    <script src="/static/js/site.js?v=20261201a" defer></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    function csrf() { var c = document.querySelector('input[name="csrfmiddlewaretoken"]'); return c ? c.value : ''; }
+
+    // Sinopse: "Ler mais" só quando passa da altura
+    var sin = document.querySelector('[data-sinopse-texto]');
+    if (sin && sin.scrollHeight > sin.clientHeight + 8) {
+        var b = document.querySelector('[data-sinopse-botao]');
+        b.classList.remove('hidden');
+        b.addEventListener('click', function () { var aberta = sin.classList.toggle('aberta'); b.textContent = aberta ? 'Ler menos' : 'Ler mais'; });
+    } else if (sin) {
+        var s = document.querySelector('[data-sinopse-sombra]'); if (s) s.remove();
+    }
+
+    // ---------- Marcar como lido (um, vários com seleção, ou a obra inteira) ----------
+    var sec = document.querySelector('[data-capitulos]');
+    if (sec) {
+        var lista = sec.querySelector('[data-lista]');
+        var barra = sec.querySelector('[data-barra-selecao]');
+        var ultimoClicado = null;
+        function precisaLogin() { if (!sec.dataset.logado) { location.href = sec.dataset.login; return true; } return false; }
+        function checks() { return lista ? Array.prototype.slice.call(lista.querySelectorAll('[data-check]')) : []; }
+        function contar() { sec.querySelector('[data-n-selecionados]').textContent = checks().filter(function (c) { return c.checked; }).length; }
+        function atualizarProgresso(delta) {
+            var t = sec.querySelector('[data-total-lidos]'); if (!t) return;
+            var total = Number(sec.querySelector('[data-total-caps]').textContent) || 1;
+            var n = Math.max(0, Math.min(total, Number(t.textContent) + delta));
+            t.textContent = n;
+            sec.querySelector('[data-barra-lidos]').style.width = (n * 100 / total) + '%';
+        }
+        function marcar(corpo, lido) {
+            return fetch(sec.dataset.urlMarcar, {
+                method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf() },
+                body: JSON.stringify(Object.assign({ lido: lido }, corpo))
+            }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
+                var delta = 0;
+                d.capitulos.forEach(function (id) {
+                    var li = sec.querySelector('[data-cap="' + id + '"]');
+                    if (li && li.dataset.lido !== (lido ? '1' : '0')) { li.dataset.lido = lido ? '1' : '0'; delta += lido ? 1 : -1; }
+                });
+                if (corpo.obra) {
+                    var t = sec.querySelector('[data-total-lidos]');
+                    if (t) { t.textContent = lido ? sec.querySelector('[data-total-caps]').textContent : 0; atualizarProgresso(0); }
+                } else atualizarProgresso(delta);
+                return d;
+            });
+        }
+        function modo(ligar) {
+            if (lista) lista.classList.toggle('selecionando', ligar);
+            barra.classList.toggle('hidden', !ligar);
+            barra.classList.toggle('flex', ligar);
+            if (!ligar) checks().forEach(function (c) { c.checked = false; });
+            contar();
+        }
+
+        sec.querySelector('[data-selecionar]').addEventListener('click', function () {
+            if (precisaLogin()) return;
+            modo(!(lista && lista.classList.contains('selecionando')));
+        });
+        sec.querySelector('[data-cancelar-selecao]').addEventListener('click', function () { modo(false); });
+        sec.querySelector('[data-selecionar-pagina]').addEventListener('click', function () {
+            var todos = checks(), marcarTodos = todos.some(function (c) { return !c.checked; });
+            todos.forEach(function (c) { c.checked = marcarTodos; }); contar();
+        });
+        if (lista) {
+            // no modo seleção, clicar na linha marca em vez de abrir; Shift + clique marca o intervalo
+            lista.addEventListener('click', function (e) {
+                if (!lista.classList.contains('selecionando')) return;
+                var li = e.target.closest('[data-cap]'); if (!li) return;
+                var check = li.querySelector('[data-check]');
+                if (e.target !== check) { e.preventDefault(); check.checked = !check.checked; }
+                var todos = checks();
+                if (e.shiftKey && ultimoClicado) {
+                    var a = todos.indexOf(ultimoClicado), b = todos.indexOf(check);
+                    todos.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(function (c) { c.checked = check.checked; });
+                }
+                ultimoClicado = check;
+                contar();
+            });
+            lista.addEventListener('click', function (e) {
+                var botao = e.target.closest('[data-alternar-lido]'); if (!botao) return;
+                if (precisaLogin()) return;
+                var li = botao.closest('[data-cap]');
+                botao.disabled = true;
+                marcar({ capitulos: [Number(li.dataset.cap)] }, li.dataset.lido !== '1').catch(function () {}).finally(function () { botao.disabled = false; });
+            });
+        }
+        sec.querySelectorAll('[data-acao-lido]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var ids = checks().filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); });
+                if (!ids.length) return;
+                b.disabled = true;
+                marcar({ capitulos: ids }, b.dataset.acaoLido === '1').then(function () { modo(false); }).catch(function () { alert('Não deu pra salvar. Tente de novo.'); }).finally(function () { b.disabled = false; });
+            });
+        });
+        sec.querySelector('[data-tudo-lido]').addEventListener('click', function () {
+            if (precisaLogin()) return;
+            if (!confirm('Marcar todos os capítulos desta obra como lidos?')) return;
+            marcar({ obra: Number(sec.dataset.obra) }, true).then(function () { sec.querySelectorAll('[data-cap]').forEach(function (li) { li.dataset.lido = '1'; }); }).catch(function () { alert('Não deu pra salvar. Tente de novo.'); });
+        });
+    }
+
+    // Favoritar (os dois botões: PC e celular)
+    document.querySelectorAll('[data-favoritar]').forEach(function (favoritar) {
+        favoritar.addEventListener('click', function () {
+            var contador = document.getElementById('followers-count-display');
+            favoritar.disabled = true;
+            fetch(favoritar.dataset.apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf() },
+                body: JSON.stringify({ manga_id: favoritar.dataset.mangaId })
+            })
+                .then(function (r) { if (!r.ok) throw new Error('Erro no servidor'); return r.json(); })
+                .then(function (d) {
+                    var adicionou = d.action === 'added';
+                    document.querySelectorAll('[data-favoritar]').forEach(function (b) {
+                        b.querySelector('.follow-text').textContent = adicionou ? 'Favoritado' : 'Favoritar';
+                        b.querySelector('[data-icone]').innerHTML = adicionou ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+                        b.classList.toggle('text-pink-300', adicionou);
+                    });
+                    if (contador) {
+                        var n = parseInt(contador.textContent.replace(/\D/g, '')) || 0;
+                        contador.textContent = Math.max(0, n + (adicionou ? 1 : -1));
+                    }
+                })
+                .catch(function (e) { console.error('Erro ao favoritar:', e); })
+                .finally(function () { favoritar.disabled = false; });
+        });
+    });
+
+});
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68d62fe6ac5fd68',t:'MTc5NzA4NTQwMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68d62fe6ac5fd68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e1edc3e81470486c83412edc608eb8ae","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

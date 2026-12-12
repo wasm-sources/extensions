@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHFF1ENZSD"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WHFF1ENZSD');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    
+    
+<script>
+(function () {
+    var ROXO = '#7b6bff', TRACO = '#4a4a54', MIOLO = '#2b2b32';
+    var PADRAO = { capa: [250, 350], avatar: [128, 128], banner: [1200, 400], fundo: [1200, 400], imagem: [320, 240] };
+    // ícones desenhados numa caixa 100x100
+    var ICONES = {
+        capa: '<rect x="22" y="12" width="56" height="76" rx="6" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+              '<path d="M34 14v72M44 56h22M44 66h14" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M56 12h14v26l-7-6-7 6z" fill="' + ROXO + '"/>',
+        avatar: '<circle cx="50" cy="40" r="19" fill="#3e3e47"/><path d="M12 106c0-25 17-41 38-41s38 16 38 41z" fill="#3e3e47"/>',
+        banner: '<path d="M8 80 36 44l18 22 12-14 26 28z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<circle cx="70" cy="24" r="9" fill="' + ROXO + '"/>',
+        imagem: '<rect x="12" y="18" width="76" height="64" rx="9" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+                '<path d="M21 73l19-21 12 12 9-9 18 18" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="64" cy="38" r="7" fill="' + ROXO + '"/>',
+        // folha com relógio roxo (ainda não chegou / volta daqui a pouco)
+        pagina: '<path d="M30 8h28l18 18v60a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<path d="M58 8v12a6 6 0 0 0 6 6h12M36 44h22M36 56h28M36 68h14" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="74" cy="76" r="17" fill="#1e1e1e" stroke="' + ROXO + '" stroke-width="4"/>' +
+                '<path d="M74 67v10l7 4" fill="none" stroke="' + ROXO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    var ESTRELAS = [[.08, .3], [.17, .74], [.3, .16], [.7, .84], [.83, .2], [.92, .62]];
+
+    function n(v) { return Math.round(v * 1000) / 1000; }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function fundo(l, a) {
+        return '<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>' +
+            '<radialGradient id="b"><stop offset="0" stop-color="' + ROXO + '" stop-opacity=".22"/><stop offset="1" stop-color="' + ROXO + '" stop-opacity="0"/></radialGradient></defs>' +
+            '<rect width="' + l + '" height="' + a + '" fill="url(#f)"/>';
+    }
+
+    // data URI do desenho; l/a = caixa da <img> que o CSS define (0 = automática: usa o tamanho padrão do tipo)
+    function svg(tipo, rotulo, l, a) {
+        var W, H, corpo;
+        if (tipo === 'pagina') {
+            W = 800; H = 560;
+            corpo = fundo(W, H) +
+                '<rect x="20" y="20" width="760" height="520" rx="16" fill="none" stroke="#34343c" stroke-width="2" stroke-dasharray="8 10"/>' +
+                '<circle cx="400" cy="210" r="130" fill="url(#b)"/>' +
+                '<g transform="translate(340 150) scale(1.2)">' + ICONES.pagina + '</g>' +
+                '<g font-family="Poppins,Segoe UI,Roboto,Helvetica,Arial,sans-serif" text-anchor="middle">' +
+                '<text x="400" y="338" font-size="30" font-weight="600" fill="#e0e0e0">Página indisponível no momento</text>' +
+                (rotulo ? '<text x="400" y="378" font-size="20" fill="#8a8a95">' + esc(rotulo) + '</text>' : '') + '</g>';
+        } else {
+            if (!PADRAO[tipo]) tipo = 'imagem';
+            var cabe = l >= 24 && a >= 24;
+            W = cabe ? Math.round(l) : PADRAO[tipo][0];
+            H = cabe ? Math.round(a) : PADRAO[tipo][1];
+            var m = Math.min(W, H), avatar = tipo === 'avatar';
+            var s = avatar ? m * 0.86 : m * 0.46, x = (W - s) / 2, y = avatar ? H - s : (H - s) / 2;
+            corpo = fundo(W, H) + '<circle cx="' + n(W / 2) + '" cy="' + n(y + s * (avatar ? 0.4 : 0.5)) + '" r="' + n(s * 0.9) + '" fill="url(#b)"/>';
+            if (tipo === 'banner' || tipo === 'fundo') {
+                for (var i = 0; i < ESTRELAS.length; i++) {
+                    corpo += '<circle cx="' + n(W * ESTRELAS[i][0]) + '" cy="' + n(H * ESTRELAS[i][1]) + '" r="' + n(Math.max(1.5, H * 0.009)) + '" fill="' + ROXO + '" opacity=".4"/>';
+                }
+            }
+            if (ICONES[tipo]) corpo += '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s / 100) + ')">' + ICONES[tipo] + '</g>';
+        }
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + corpo + '</svg>');
+    }
+
+    // Caixa que o CSS dá à <img> quebrada. A quebrada mostra o texto alternativo, então largura/altura automáticas
+    // dependem dele: mede com e sem o alt; se mudar (ou for pequena), não serve e o desenho usa o tamanho padrão.
+    // Mede todas de uma vez (lê, escreve, lê, escreve) pra não recalcular o layout imagem por imagem.
+    function medir(imgs) {
+        var antes = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        var alts = imgs.map(function (i) { var t = i.getAttribute('alt'); i.setAttribute('alt', ''); return t; });
+        var depois = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        imgs.forEach(function (i, k) { if (alts[k] === null) i.removeAttribute('alt'); else i.setAttribute('alt', alts[k]); });
+        return antes.map(function (c, k) {
+            return c[0] >= 24 && c[1] >= 24 && c[0] === depois[k][0] && c[1] === depois[k][1] ? c : null;
+        });
+    }
+
+    function tipoDe(img, caixa) {
+        var marca = img.closest('[data-falha]');
+        if (marca) return marca.getAttribute('data-falha');
+        if (img.closest('.bloco-rede')) return '';
+        var la = img.getAttribute('width'), al = img.getAttribute('height');
+        if ((la && +la <= 2) || (al && +al <= 2)) return '';
+        if (img.getAttribute('aria-hidden') === 'true') return 'ocultar';
+        if (img.closest('[data-paginas]')) return 'pagina';
+        var pai = img.parentElement, classes = (img.getAttribute('class') || '') + ' ' + ((pai && pai.getAttribute('class')) || '');
+        if (/avatar/i.test(img.alt) || /avatar/i.test(img.getAttribute('src') || '') || /(^|\s)rounded-full(\s|$)/.test(classes)) return 'avatar';
+        if (!caixa) return 'imagem';
+        var p = caixa[0] / caixa[1];
+        return p >= 1.3 ? 'banner' : (p <= 0.85 ? 'capa' : 'imagem');
+    }
+
+    // troca uma <img> pelo desenho; tipo e caixa são opcionais (sem eles, deduz e mede)
+    function trocar(img, tipo, caixa) {
+        if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+        if (caixa === undefined) caixa = (tipo === 'pagina' || tipo === 'ocultar') ? null : medir([img])[0];
+        tipo = tipo || tipoDe(img, caixa);
+        if (tipo !== 'pagina' && tipo !== 'ocultar' && !PADRAO[tipo]) return;
+        img.setAttribute('data-sem-imagem', tipo);
+        if (tipo === 'ocultar') { img.style.visibility = 'hidden'; return; }
+        var url = svg(tipo, img.alt, caixa ? caixa[0] : 0, caixa ? caixa[1] : 0);
+        img.__semImagem = url;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        var pai = img.parentNode;
+        if (pai && pai.tagName === 'PICTURE') {
+            Array.prototype.slice.call(pai.querySelectorAll('source')).forEach(function (s) { s.remove(); });
+        }
+        img.src = url;
+    }
+
+    // enquanto a página carrega o CSS pode não ter chegado: esconde a quebrada e troca no DOMContentLoaded
+    var fila = document.readyState === 'loading' ? [] : null;
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG') return;
+        var src = img.getAttribute('src');
+        if (img.__semImagem && src === img.__semImagem) return;  // o próprio desenho falhou: fica assim
+        if (fila) {
+            if (img.__semImagemVis === undefined) { img.__semImagemVis = img.style.visibility; img.style.visibility = 'hidden'; }
+            img.__semImagemSrc = src;
+            if (fila.indexOf(img) === -1) fila.push(img);
+            return;
+        }
+        trocar(img);
+    }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+        var f = fila;
+        fila = null;
+        if (!f) return;
+        var quebradas = f.filter(function (img) {
+            if (img.getAttribute('src') === img.__semImagemSrc) return true;
+            // o endereço mudou depois do erro (outro script trocou): devolve como estava
+            if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+            return false;
+        });
+        var caixas = medir(quebradas);
+        quebradas.forEach(function (img, k) { trocar(img, '', caixas[k]); });
+    });
+
+    window.astraSemImagem = { svg: svg, trocar: trocar };
+})();
+</script>
+
+    <title>Biblioteca - Astraverse</title>
+
+    
+        
+        <link rel="shortcut icon" href="https://arquivos.astratoons.com/site/01KB1NNW9HGRDGR2Q2W6RJ0VSZ.png">
+    
+
+    
+    
+    <style type="text/css">@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/300/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin/300/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/300/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/400/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/500/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/600/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/700/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin/800/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/800/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/800/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/900/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin/900/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/900/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    
+    <link rel="stylesheet" href="/static/css/site.css?v=20261203a">
+
+    
+    
+</head>
+
+<body class="flex min-h-screen flex-col ">
+
+    
+    
+    <div class="fundo-vivo" data-fundo-vivo aria-hidden="true">
+        <div class="fundo-vivo-secao"><div class="fundo-vivo-tela" data-container></div></div>
+    </div>
+    <script src="/static/js/fundo_vivo.js?v=20261201f" defer></script>
+    
+
+    
+        
+
+
+
+<header class="sticky top-0 z-40 border-b border-white/[0.06] bg-black/55 backdrop-blur-md">
+    <div class="container-amplo flex h-16 items-center gap-3">
+        <button id="mobileMenuToggle" type="button" class="-ml-1.5 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-lg text-texto hover:bg-white/5 hover:text-white" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu-nav">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <a href="/" class="flex min-w-0 shrink items-center text-white hover:text-white">
+            
+                
+                <img src="https://arquivos.astratoons.com/miniaturas/3d/3dfef2e5a131d8f1c14f599a3b8e51c830eeb60e.png" alt="Astraverse Logo" class="h-9 w-auto max-w-[160px] object-contain sm:max-w-[180px]">
+            
+        </a>
+
+        
+        <div class="busca-ao-vivo relative ml-auto hidden w-72 lg:block xl:w-96">
+            <form method="get" action="/search/" autocomplete="off" role="search">
+                <input id="live-search-input-desktop" data-url-busca="/search/live-search/" type="search" name="query" placeholder="Pesquisar comics..." aria-label="Pesquisar" class="campo h-9 pr-9">
+                <button type="submit" class="absolute inset-y-0 right-0 px-3 text-suave hover:text-white" aria-label="Buscar"><i class="fas fa-search"></i></button>
+            </form>
+            <div id="live-search-results-desktop" class="absolute inset-x-0 top-full z-50 mt-1 hidden max-h-[70vh] overflow-y-auto rounded-lg border border-campo-borda bg-card shadow-xl"></div>
+        </div>
+
+        <div class="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+            
+            <button type="button" data-abrir-busca aria-controls="busca-celular" aria-expanded="false" class="group/lupa inline-flex size-11 items-center justify-center rounded-lg text-texto hover:bg-white/5 hover:text-white lg:hidden" aria-label="Pesquisar">
+                <span class="group-aria-expanded/lupa:hidden"><i class="fas fa-search"></i></span><span class="hidden group-aria-expanded/lupa:inline"><i class="fas fa-times"></i></span>
+            </button>
+            
+                <a href="/accounts/login/" class="btn-fantasma btn-pequeno text-sm"><i class="fas fa-sign-in-alt"></i> <span class="hidden sm:inline">Entrar</span></a>
+                <a href="/accounts/signup/" class="btn-primario btn-pequeno hidden text-sm sm:inline-flex">Registrar</a>
+            
+        </div>
+    </div>
+    
+    <div id="busca-celular" class="hidden border-t border-borda px-4 py-3 lg:hidden [&.aberta]:block">
+        <div class="busca-ao-vivo relative">
+            <form method="get" action="/search/" autocomplete="off" role="search">
+                <input id="live-search-input-mobile" data-url-busca="/search/live-search/" type="search" name="query" placeholder="Pesquisar comics..." aria-label="Pesquisar" class="campo h-11 pr-11">
+                <button type="submit" class="absolute inset-y-0 right-0 px-4 text-suave hover:text-white" aria-label="Buscar"><i class="fas fa-search"></i></button>
+            </form>
+            <div id="live-search-results-mobile" class="absolute inset-x-0 top-full z-50 mt-1 hidden max-h-[65dvh] overflow-y-auto rounded-lg border border-campo-borda bg-card shadow-xl"></div>
+        </div>
+    </div>
+</header>
+
+
+<div id="menu-fundo" class="invisible fixed inset-0 z-[60] bg-black/65 opacity-0 transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none [&.aberto]:visible [&.aberto]:opacity-100" aria-hidden="true"></div>
+
+
+
+<div id="mobile-menu-nav" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" class="invisible fixed inset-y-0 left-0 z-[70] flex w-[min(22rem,calc(100vw-2.5rem))] -translate-x-full flex-col border-r border-white/[0.08] bg-black shadow-2xl shadow-black/70 outline-none transition-[translate,visibility] duration-[260ms] ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none [&.aberto]:visible [&.aberto]:translate-x-0">
+    <div class="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/[0.06] pl-4 pr-2.5">
+        <a href="/" class="flex min-w-0 items-center text-white hover:text-white">
+            
+                <img src="https://arquivos.astratoons.com/miniaturas/3d/3dfef2e5a131d8f1c14f599a3b8e51c830eeb60e.png" alt="Astraverse Logo" class="h-8 w-auto max-w-[160px] object-contain">
+            
+        </a>
+        <button type="button" data-fechar-menu class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-lg text-suave hover:bg-white/5 hover:text-white" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        
+        
+            <div class="rounded-xl border border-white/[0.08] bg-black p-3">
+                <div class="flex items-center gap-3">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white/[0.06] text-xl text-suave ring-1 ring-white/10"><i class="fas fa-user"></i></span>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-white">Visitante</p>
+                        <p class="text-xs text-suave">Entre para salvar sua estante e ganhar XP.</p>
+                    </div>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                    <a href="/accounts/login/" class="btn-secundario min-h-11 px-3"><i class="fas fa-sign-in-alt"></i> Entrar</a>
+                    <a href="/accounts/signup/" class="btn-primario min-h-11 px-3"><i class="fas fa-user-plus"></i> Registrar</a>
+                </div>
+            </div>
+        
+
+        
+        <nav class="mt-4" aria-label="Menu principal">
+            <p class="rotulo-painel">Navegar</p>
+            <div class="mt-1 grid gap-0.5">
+                <a href="/" class="item-painel"><i class="fas fa-home"></i> Início</a>
+                <a href="/manga/todos/" class="item-painel" aria-current="page"><i class="fas fa-book-open"></i> Biblioteca</a>
+                <a href="/ranking/" class="item-painel"><i class="fas fa-trophy"></i> Ranking</a>
+                <a href="/subscriptions/loja/" class="item-painel"><i class="fas fa-store"></i> Loja</a>
+                <a href="/anuncie/" class="item-painel"><i class="fas fa-bullhorn"></i> Anuncie aqui</a>
+            </div>
+        </nav>
+
+        
+        
+    </div>
+</div>
+
+    
+
+    
+    <div class="avisos-flutuantes" data-avisos aria-live="polite">
+        
+    </div>
+
+    <main class="flex-1">
+        
+<section class="container-amplo py-6 sm:py-8">
+    <div>
+        <h1 class="titulo-secao">Biblioteca</h1>
+        <p class="mt-3 text-sm text-suave">176 obras</p>
+    </div>
+
+    
+
+
+
+
+
+<a href="/anuncie/" class="group my-6 flex items-center justify-between gap-4 rounded-xl border border-dashed border-borda bg-card/40 px-4 py-3 text-suave transition hover:border-destaque/60 hover:text-white sm:px-6 sm:py-4">
+    <span class="flex min-w-0 items-center gap-3">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destaque/15 text-destaque-claro"><i class="fas fa-bullhorn"></i></span>
+        <span class="min-w-0">
+            <span class="block truncate text-sm font-semibold text-texto group-hover:text-white">Seu banner aqui</span>
+            <span class="block truncate text-xs">Topo da Biblioteca · a partir de 100 moedas por dia</span>
+        </span>
+    </span>
+    <span class="btn-secundario btn-pequeno shrink-0">Anuncie aqui</span>
+</a>
+
+
+    
+
+    <form method="get" id="form-biblioteca" class="mt-5">
+        
+        
+
+        
+        <div class="flex flex-col gap-2 sm:flex-row">
+            <div class="relative flex-1">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-suave"><i class="fas fa-search"></i></span>
+                <input type="search" name="q" value="" placeholder="Buscar por título ou nome alternativo..." class="campo h-11 pl-10">
+            </div>
+            <div class="flex gap-2">
+                <input type="hidden" name="ordem" value="atualizadas">
+                <details class="relative min-w-0 flex-1 sm:w-56 sm:flex-none" data-dropdown>
+                    <summary class="campo flex h-11 cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden" aria-label="Ordenar">
+                        <span class="flex min-w-0 items-center gap-2"><span class="text-suave"><i class="fas fa-arrow-down-wide-short"></i></span><span class="truncate">Atualizadas agora</span></span>
+                        <span class="shrink-0 text-xs text-suave transition [[open]_&]:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="absolute right-0 z-40 mt-1.5 w-full min-w-56 overflow-hidden rounded-xl border border-borda bg-card py-1 shadow-2xl" role="menu">
+                        
+                            <a href="?ordem=atualizadas" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm bg-destaque/15 font-semibold text-white">
+                                Atualizadas agora<span class="text-destaque-claro"><i class="fas fa-check"></i></span>
+                            </a>
+                        
+                            <a href="?ordem=novas" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Adicionadas recentemente
+                            </a>
+                        
+                            <a href="?ordem=vistas" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Mais vistas
+                            </a>
+                        
+                            <a href="?ordem=nota" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Melhor nota
+                            </a>
+                        
+                            <a href="?ordem=capitulos" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Mais capítulos
+                            </a>
+                        
+                            <a href="?ordem=az" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Título (A-Z)
+                            </a>
+                        
+                            <a href="?ordem=za" role="menuitem" class="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm text-texto hover:bg-white/5 hover:text-white">
+                                Título (Z-A)
+                            </a>
+                        
+                    </div>
+                </details>
+                <button type="button" data-abrir-filtros class="btn-secundario h-11 lg:hidden">
+                    <i class="fas fa-sliders-h"></i> Filtros
+                </button>
+                <div class="hidden h-11 shrink-0 rounded-lg border border-campo-borda bg-campo p-1 sm:flex" role="group" aria-label="Exibição">
+                    <a href="?ordem=atualizadas" class="flex w-9 items-center justify-center rounded-md bg-destaque text-white hover:text-white" title="Grade" aria-label="Grade"><i class="fas fa-th-large"></i></a>
+                    <a href="?ordem=atualizadas&amp;modo=lista" class="flex w-9 items-center justify-center rounded-md text-suave hover:text-white" title="Lista" aria-label="Lista"><i class="fas fa-list"></i></a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="-mx-4 mt-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+            <div class="flex w-max gap-2">
+                <a href="?ordem=atualizadas" class="btn btn-pequeno rounded-full border border-destaque bg-destaque text-white hover:text-white">Todos <span class="text-xs opacity-70">176</span></a>
+                
+                    <a href="?ordem=atualizadas&amp;tipo=MH" class="btn btn-pequeno rounded-full border border-borda bg-card text-suave hover:border-destaque/60 hover:text-white">Manhwa <span class="text-xs opacity-70">161</span></a>
+                
+                    <a href="?ordem=atualizadas&amp;tipo=MU" class="btn btn-pequeno rounded-full border border-borda bg-card text-suave hover:border-destaque/60 hover:text-white">Manhua <span class="text-xs opacity-70">6</span></a>
+                
+                    <a href="?ordem=atualizadas&amp;tipo=WT" class="btn btn-pequeno rounded-full border border-borda bg-card text-suave hover:border-destaque/60 hover:text-white">Webtoon <span class="text-xs opacity-70">8</span></a>
+                
+                    <a href="?ordem=atualizadas&amp;tipo=novel" class="btn btn-pequeno rounded-full border border-borda bg-card text-suave hover:border-destaque/60 hover:text-white">Novel <span class="text-xs opacity-70">1</span></a>
+                
+            </div>
+        </div>
+
+        
+        
+
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
+            
+            <div id="fundo-filtros" class="invisible fixed inset-0 z-[60] bg-black/60 opacity-0 transition-[opacity,visibility] duration-200 [&.aberto]:visible [&.aberto]:opacity-100 lg:hidden" data-fechar-filtros></div>
+            <aside id="painel-filtros" class="invisible fixed inset-x-0 bottom-0 z-[70] flex max-h-[85dvh] translate-y-full flex-col rounded-t-2xl border-t border-borda bg-navbar transition-[translate,visibility] duration-300 [&.aberto]:visible [&.aberto]:translate-y-0 lg:visible lg:sticky lg:top-20 lg:z-auto lg:max-h-[calc(100dvh-6rem)] lg:translate-y-0 lg:self-start lg:rounded-2xl lg:border lg:bg-card" aria-label="Filtros">
+                <div class="flex items-center justify-between border-b border-borda px-4 py-3">
+                    <p class="font-bold text-white"><span class="text-destaque-claro"><i class="fas fa-sliders-h"></i></span> Filtros</p>
+                    <button type="button" data-fechar-filtros class="inline-flex size-9 items-center justify-center rounded-lg text-suave hover:bg-white/5 hover:text-white lg:hidden" aria-label="Fechar filtros"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="flex-1 space-y-6 overflow-y-auto p-4">
+                    <fieldset>
+                        <legend class="text-xs font-bold uppercase tracking-wider text-suave">Status</legend>
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="status" value="OG" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Em andamento</span>
+                                </label>
+                            
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="status" value="CP" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Completo</span>
+                                </label>
+                            
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="status" value="HT" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Hiato</span>
+                                </label>
+                            
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" name="status" value="CL" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Cancelado</span>
+                                </label>
+                            
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="text-xs font-bold uppercase tracking-wider text-suave">Gêneros</legend>
+                        
+                            <input type="search" data-filtra-generos placeholder="Procurar gênero..." class="campo mt-2 h-9 text-xs" aria-label="Procurar gênero">
+                        
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            
+                                <label class="cursor-pointer" data-genero="artes marciais">
+                                    <input type="checkbox" name="genero" value="artes-marciais" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Artes Marciais <span class="opacity-60">25</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="aventura">
+                                    <input type="checkbox" name="genero" value="aventura" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Aventura <span class="opacity-60">104</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="ação">
+                                    <input type="checkbox" name="genero" value="acao" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Ação <span class="opacity-60">149</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="comedia">
+                                    <input type="checkbox" name="genero" value="comedia" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">comedia <span class="opacity-60">16</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="crime">
+                                    <input type="checkbox" name="genero" value="crime" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Crime <span class="opacity-60">2</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="cultivo">
+                                    <input type="checkbox" name="genero" value="cultivo" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Cultivo <span class="opacity-60">2</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="dança">
+                                    <input type="checkbox" name="genero" value="danca" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Dança <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="drama">
+                                    <input type="checkbox" name="genero" value="drama" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Drama <span class="opacity-60">77</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="ecchi">
+                                    <input type="checkbox" name="genero" value="ecchi" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">ecchi <span class="opacity-60">5</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="esporte">
+                                    <input type="checkbox" name="genero" value="esporte" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">esporte <span class="opacity-60">2</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="fantasia">
+                                    <input type="checkbox" name="genero" value="fantasia" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Fantasia <span class="opacity-60">118</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="harem">
+                                    <input type="checkbox" name="genero" value="harem" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">harem <span class="opacity-60">3</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="histórico">
+                                    <input type="checkbox" name="genero" value="historico" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Histórico <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="isekai">
+                                    <input type="checkbox" name="genero" value="isekai" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Isekai <span class="opacity-60">12</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="iskai">
+                                    <input type="checkbox" name="genero" value="iskai" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">iskai <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="magia">
+                                    <input type="checkbox" name="genero" value="magia" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Magia <span class="opacity-60">43</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="misterio">
+                                    <input type="checkbox" name="genero" value="misterio" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">misterio <span class="opacity-60">9</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="monstros">
+                                    <input type="checkbox" name="genero" value="monstros" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Monstros <span class="opacity-60">5</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="murim">
+                                    <input type="checkbox" name="genero" value="murim" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Murim <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="reencarnação">
+                                    <input type="checkbox" name="genero" value="reencarnacao" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">reencarnação <span class="opacity-60">24</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="regressão">
+                                    <input type="checkbox" name="genero" value="regressao" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Regressão <span class="opacity-60">21</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="romance">
+                                    <input type="checkbox" name="genero" value="romance" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Romance <span class="opacity-60">15</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="sci-fi">
+                                    <input type="checkbox" name="genero" value="sci-fi" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">sci-fi <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="seinen">
+                                    <input type="checkbox" name="genero" value="seinen" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">seinen <span class="opacity-60">5</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="shounen">
+                                    <input type="checkbox" name="genero" value="shounen" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">shounen <span class="opacity-60">48</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="silence">
+                                    <input type="checkbox" name="genero" value="silence" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">silence <span class="opacity-60">3</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="slice of life">
+                                    <input type="checkbox" name="genero" value="slice-of-life" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Slice of Life <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="sobrenatural">
+                                    <input type="checkbox" name="genero" value="sobrenatural" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Sobrenatural <span class="opacity-60">48</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="super poderes">
+                                    <input type="checkbox" name="genero" value="super-poderes" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">super poderes <span class="opacity-60">12</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="suspense">
+                                    <input type="checkbox" name="genero" value="suspense" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">suspense <span class="opacity-60">6</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="tragédia">
+                                    <input type="checkbox" name="genero" value="tragedia" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">Tragédia <span class="opacity-60">1</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="troca de gênero">
+                                    <input type="checkbox" name="genero" value="troca-de-genero" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">troca de gênero <span class="opacity-60">2</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="viagem no tempo">
+                                    <input type="checkbox" name="genero" value="viagem-no-tempo" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">viagem no tempo <span class="opacity-60">9</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="vida cotidiana">
+                                    <input type="checkbox" name="genero" value="vida-cotidiana" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">vida cotidiana <span class="opacity-60">2</span></span>
+                                </label>
+                            
+                                <label class="cursor-pointer" data-genero="vida escolar">
+                                    <input type="checkbox" name="genero" value="vida-escolar" class="peer sr-only" data-envia >
+                                    <span class="inline-flex items-center gap-1.5 rounded-full border border-borda bg-white/5 px-3 py-1.5 text-xs font-medium text-suave transition hover:border-destaque/60 hover:text-white peer-checked:border-destaque peer-checked:bg-destaque peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-destaque">vida escolar <span class="opacity-60">12</span></span>
+                                </label>
+                            
+                        </div>
+                        <p class="mt-2 text-[11px] text-suave">Com mais de um gênero marcado, aparecem as obras que têm todos.</p>
+                    </fieldset>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-t border-borda p-4 lg:hidden">
+                    <a href="/manga/todos/" class="btn-secundario">Limpar</a>
+                    <button type="submit" class="btn-primario">Ver resultados</button>
+                </div>
+            </aside>
+
+            
+            <div class="min-w-0">
+                
+                    
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 3xl:grid-cols-7">
+                            
+                                <article class="group min-w-0">
+                                    <a href="/comissao-de-comercio-justo/" title="Comissão de Comércio Justo" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/b3/b375a440b4bc1effaea4bb28390aa02da8ae91ef.webp" alt="Capa de Comissão de Comércio Justo" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Comissão de Comércio Justo"><a href="/comissao-de-comercio-justo/" class="text-white hover:text-destaque-claro">Comissão de Comércio Justo</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">39 cap. · Drama · há 11 horas</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-neto-genial-do-rei-dos-agiotas/" title="O Neto Genial do Rei dos Agiotas" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/3d/3ddc893b3c2781a6a34fac1d68997a11f898e603.webp" alt="Capa de O Neto Genial do Rei dos Agiotas" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Neto Genial do Rei dos Agiotas"><a href="/o-neto-genial-do-rei-dos-agiotas/" class="text-white hover:text-destaque-claro">O Neto Genial do Rei dos Agiotas</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">130 cap. · Drama · há 12 horas</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/test/" title="Test" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <span class="flex size-full items-center justify-center text-3xl text-suave"><i class="fas fa-image"></i></span>
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Novel</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Test"><a href="/test/" class="text-white hover:text-destaque-claro">Test</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">1 cap. · há 1 dia</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/me-escolha-gacha-ilimitado/" title="Me Escolha, Gacha Ilimitado!" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/0f/0f56f1e20843f34afba4091fedb676dcb6d3a0b5.webp" alt="Capa de Me Escolha, Gacha Ilimitado!" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Me Escolha, Gacha Ilimitado!"><a href="/me-escolha-gacha-ilimitado/" class="text-white hover:text-destaque-claro">Me Escolha, Gacha Ilimitado!</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">231 cap. · Aventura · há 2 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-mundo-e-poder-e-dinheiro/" title="O Mundo é Poder e Dinheiro" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/73/7316c597c5c67b9f0f6152a94b0b54fd65f9acf6.webp" alt="Capa de O Mundo é Poder e Dinheiro" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Mundo é Poder e Dinheiro"><a href="/o-mundo-e-poder-e-dinheiro/" class="text-white hover:text-destaque-claro">O Mundo é Poder e Dinheiro</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">76 cap. · Ação · há 3 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/meu-sistema-dragao/" title="Meu Sistema Dragão" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/5c/5c98f67f9c6563117e71059f8e3b2111212afb7c.webp" alt="Capa de Meu Sistema Dragão" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhua</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Meu Sistema Dragão"><a href="/meu-sistema-dragao/" class="text-white hover:text-destaque-claro">Meu Sistema Dragão</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">166 cap. · Ação · há 3 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/reiniciando-a-masmorra/" title="Reiniciando a Masmorra" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/68/6890be1c84b712f2b2c25922bad3f44e9e5bafcf.webp" alt="Capa de Reiniciando a Masmorra" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Reiniciando a Masmorra"><a href="/reiniciando-a-masmorra/" class="text-white hover:text-destaque-claro">Reiniciando a Masmorra</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">245 cap. · Aventura · há 5 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-filho-mais-novo-dos-chaebol/" title="O Filho mais Novo dos Chaebol" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/11/1102209ce3ba8344364e1cd3aa7a257610a37dc4.webp" alt="Capa de O Filho mais Novo dos Chaebol" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 9,1</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Filho mais Novo dos Chaebol"><a href="/o-filho-mais-novo-dos-chaebol/" class="text-white hover:text-destaque-claro">O Filho mais Novo dos Chaebol</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">190 cap. · Drama · há 5 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/simulacao-de-namoro-fantasma/" title="Simulação de Namoro Fantasma" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/71/716ee7dd20bc58203f61dfe7304ad01c1069f510.webp" alt="Capa de Simulação de Namoro Fantasma" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 9,9</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Simulação de Namoro Fantasma"><a href="/simulacao-de-namoro-fantasma/" class="text-white hover:text-destaque-claro">Simulação de Namoro Fantasma</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">68 cap. · Drama · há 5 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/um-homem-de-verdade/" title="Um Homem de Verdade" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/29/29e993c4e29dfef3a939cb409c204ee0cd17be1f.webp" alt="Capa de Um Homem de Verdade" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 8,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Um Homem de Verdade"><a href="/um-homem-de-verdade/" class="text-white hover:text-destaque-claro">Um Homem de Verdade</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">80 cap. · Drama · há 5 dias</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/preso-no-mesmo-dia-por-10000-anos/" title="Preso no Mesmo Dia por 10000 anos" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/71/71ffc8aac8f40367fd64b403a39bf8425c8ba48b.webp" alt="Capa de Preso no Mesmo Dia por 10000 anos" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhua</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Preso no Mesmo Dia por 10000 anos"><a href="/preso-no-mesmo-dia-por-10000-anos/" class="text-white hover:text-destaque-claro">Preso no Mesmo Dia por 10000 anos</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">228 cap. · Ação · há 1 semana</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-doutor-g%C3%AAnio-lee-mujin/" title="O Doutor Gênio Lee Mujin" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/23/23c7eafc4f7fe6b8282d0f2c32e16773f92f7588.webp" alt="Capa de O Doutor Gênio Lee Mujin" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Doutor Gênio Lee Mujin"><a href="/o-doutor-g%C3%AAnio-lee-mujin/" class="text-white hover:text-destaque-claro">O Doutor Gênio Lee Mujin</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">44 cap. · há 1 semana</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-cacador-de-destinos-rank-f/" title="O Caçador de Destinos Rank F" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/91/914e5954c03ef80ce4a11c9919d21b09b833d972.webp" alt="Capa de O Caçador de Destinos Rank F" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Caçador de Destinos Rank F"><a href="/o-cacador-de-destinos-rank-f/" class="text-white hover:text-destaque-claro">O Caçador de Destinos Rank F</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">105 cap. · Aventura · há 1 semana</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-figurante-da-novel/" title="O Figurante da Novel" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/9e/9ee7d61baa778df045f87a132da74581921fd4d5.webp" alt="Capa de O Figurante da Novel" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Figurante da Novel"><a href="/o-figurante-da-novel/" class="text-white hover:text-destaque-claro">O Figurante da Novel</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">180 cap. · Aventura · há 2 semanas</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/secretamente-mais-poderoso-que-o-heroi/" title="Secretamente Mais Poderoso que o Herói" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/06/06db6f1620d87da10724b77af15b497cb162e0b9.webp" alt="Capa de Secretamente Mais Poderoso que o Herói" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Secretamente Mais Poderoso que o Herói"><a href="/secretamente-mais-poderoso-que-o-heroi/" class="text-white hover:text-destaque-claro">Secretamente Mais Poderoso que o Herói</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">145 cap. · Aventura · há 1 mês</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/cacador-de-ilusoes-de-outro-mundo/" title="Caçador de Ilusões de Outro Mundo" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/dd/ddb92585417391b44e0faaa0b6d1c14023c957e4.webp" alt="Capa de Caçador de Ilusões de Outro Mundo" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Caçador de Ilusões de Outro Mundo"><a href="/cacador-de-ilusoes-de-outro-mundo/" class="text-white hover:text-destaque-claro">Caçador de Ilusões de Outro Mundo</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">81 cap. · Ação · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/quem-e-essa-garota/" title="Quem é essa Garota?" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/1e/1ec5ada3a0aab0231b16cb2296ef17dfd2142a3e.webp" alt="Capa de Quem é essa Garota?" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 9,3</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Quem é essa Garota?"><a href="/quem-e-essa-garota/" class="text-white hover:text-destaque-claro">Quem é essa Garota?</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">71 cap. · Drama · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/deus-do-campo-de-batalha/" title="Deus do Campo de Batalha" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/cd/cd7cc5c77c48980f1328423bf1479c27d657bc7f.webp" alt="Capa de Deus do Campo de Batalha" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Deus do Campo de Batalha"><a href="/deus-do-campo-de-batalha/" class="text-white hover:text-destaque-claro">Deus do Campo de Batalha</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">334 cap. · Ação · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/estou-desistindo-do-grupo-do-heroi/" title="Estou Desistindo do Grupo do herói" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/cb/cb4754021f535ae6b534d45c6df3acec5cf29516.webp" alt="Capa de Estou Desistindo do Grupo do herói" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Estou Desistindo do Grupo do herói"><a href="/estou-desistindo-do-grupo-do-heroi/" class="text-white hover:text-destaque-claro">Estou Desistindo do Grupo do herói</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">107 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-cavaleiro-prodigio-com-tempo-limitado/" title="O Cavaleiro Prodígio com Tempo Limitado" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/60/6073e60abec679a3e7dbbbde155afc9fdb1fe70b.webp" alt="Capa de O Cavaleiro Prodígio com Tempo Limitado" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Cavaleiro Prodígio com Tempo Limitado"><a href="/o-cavaleiro-prodigio-com-tempo-limitado/" class="text-white hover:text-destaque-claro">O Cavaleiro Prodígio com Tempo Limitado</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">165 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-vilao-a-ser-morto/" title="O Vilão a Ser Morto" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/ae/aed28897c6dd3fdb5d8459106043f4cd9f5a0928.webp" alt="Capa de O Vilão a Ser Morto" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Vilão a Ser Morto"><a href="/o-vilao-a-ser-morto/" class="text-white hover:text-destaque-claro">O Vilão a Ser Morto</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">253 cap. · Ação · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-melhor-homem-no-comando/" title="O Melhor Homem no Comando" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/5a/5a977d5dd9dfa365ff557d41c82caaffaa0bc3eb.webp" alt="Capa de O Melhor Homem no Comando" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Melhor Homem no Comando"><a href="/o-melhor-homem-no-comando/" class="text-white hover:text-destaque-claro">O Melhor Homem no Comando</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">202 cap. · Artes Marciais · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/me-tornei-um-tirano-em-um-jogo-de-defesa/" title="Me Tornei um Tirano em um Jogo de Defesa" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/0d/0dc9d24ecca7d8efc0e2d9e3154f92e5616aa9b3.webp" alt="Capa de Me Tornei um Tirano em um Jogo de Defesa" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Me Tornei um Tirano em um Jogo de Defesa"><a href="/me-tornei-um-tirano-em-um-jogo-de-defesa/" class="text-white hover:text-destaque-claro">Me Tornei um Tirano em um Jogo de Defesa</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">195 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/guia-de-sobrevivencia-do-extra-da-academia/" title="Guia de Sobrevivência do Extra da Academia" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/b3/b30cee712d79b0f52a4e9bb51a8e1fe9712c18ed.webp" alt="Capa de Guia de Sobrevivência do Extra da Academia" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Guia de Sobrevivência do Extra da Academia"><a href="/guia-de-sobrevivencia-do-extra-da-academia/" class="text-white hover:text-destaque-claro">Guia de Sobrevivência do Extra da Academia</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">125 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-deus-do-caos-todo-poderoso/" title="O Deus do Caos Todo Poderoso" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/5f/5fb668515d192f3406b29672301a9b6116422d8a.webp" alt="Capa de O Deus do Caos Todo Poderoso" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Deus do Caos Todo Poderoso"><a href="/o-deus-do-caos-todo-poderoso/" class="text-white hover:text-destaque-claro">O Deus do Caos Todo Poderoso</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">115 cap. · Artes Marciais · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/aparencias/" title="Aparências" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/6c/6cbf93c59542b04d56c1e3b678ac856af7688295.webp" alt="Capa de Aparências" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            
+                                        </div>
+                                        
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Aparências"><a href="/aparencias/" class="text-white hover:text-destaque-claro">Aparências</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">625 cap. · Artes Marciais · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/os-planos-do-mercenario-regressado/" title="Os Planos Do Mercenário Regressado" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/a9/a9e4e6676f84dc8878d30896c679cf06e4906111.webp" alt="Capa de Os Planos Do Mercenário Regressado" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Os Planos Do Mercenário Regressado"><a href="/os-planos-do-mercenario-regressado/" class="text-white hover:text-destaque-claro">Os Planos Do Mercenário Regressado</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">106 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-filho-mais-novo-do-mestre-espadachim/" title="O Filho Mais Novo Do Mestre Espadachim" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/25/25b234194054ab05b5e782a40d1f9a1dbf238382.webp" alt="Capa de O Filho Mais Novo Do Mestre Espadachim" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Filho Mais Novo Do Mestre Espadachim"><a href="/o-filho-mais-novo-do-mestre-espadachim/" class="text-white hover:text-destaque-claro">O Filho Mais Novo Do Mestre Espadachim</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">212 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/o-regressor-da-familia-caida/" title="O Regressor da Família Caída" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/7e/7e5a3d43358bdc8d644d36f255d8392f07bc1cce.webp" alt="Capa de O Regressor da Família Caída" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="O Regressor da Família Caída"><a href="/o-regressor-da-familia-caida/" class="text-white hover:text-destaque-claro">O Regressor da Família Caída</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">151 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                                <article class="group min-w-0">
+                                    <a href="/vinganca-do-cao-de-caca-dos-baskerville/" title="Vingança do Cão de Caça dos Baskerville" class="relative block aspect-[5/7] overflow-hidden rounded-xl border border-borda bg-card">
+                                        <img src="https://arquivos.astratoons.com/miniaturas/21/21839b5db542534104dc02e8d82f0a99962daf64.webp" alt="Capa de Vingança do Cão de Caça dos Baskerville" class="size-full object-cover transition duration-300 group-hover:scale-105" loading="lazy">
+                                        
+                                        
+                                        <div class="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate bg-black/70 text-white shadow backdrop-blur-sm">Manhwa</span>
+                                            <span class="etiqueta block max-w-[calc(50%-2px)] truncate text-white shadow" style="background-color: #1e6a3a;">Em Dia</span>
+                                        </div>
+                                        <span class="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-amber-300 backdrop-blur-sm"><i class="fas fa-star"></i> 10,0</span>
+                                    </a>
+                                    <h2 class="mt-2 truncate text-sm font-semibold" title="Vingança do Cão de Caça dos Baskerville"><a href="/vinganca-do-cao-de-caca-dos-baskerville/" class="text-white hover:text-destaque-claro">Vingança do Cão de Caça dos Baskerville</a></h2>
+                                    <p class="mt-0.5 truncate text-xs text-suave">183 cap. · Aventura · há 2 meses</p>
+                                </article>
+                            
+                        </div>
+                    
+                    
+
+
+<nav aria-label="Paginação" class="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm">
+    
+
+    
+        
+            <span class="btn-primario btn-pequeno size-9 p-0" aria-current="page">1</span>
+        
+    
+        
+            <a href="?page=2&amp;ordem=atualizadas" class="btn-secundario btn-pequeno size-9 p-0">2</a>
+        
+    
+        
+            <a href="?page=3&amp;ordem=atualizadas" class="btn-secundario btn-pequeno size-9 p-0">3</a>
+        
+    
+        
+    
+        
+    
+        
+            <span class="px-1 text-suave">…</span>
+            <a href="?page=6&amp;ordem=atualizadas" class="btn-secundario btn-pequeno size-9 p-0">6</a>
+            
+        
+    
+
+    
+        <a href="?page=2&amp;ordem=atualizadas" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Próxima">›</a>
+        <a href="?page=6&amp;ordem=atualizadas" class="btn-secundario btn-pequeno size-9 p-0" aria-label="Última">»</a>
+    
+</nav>
+
+
+                
+            </div>
+        </div>
+    </form>
+</section>
+
+    </main>
+
+    
+        
+
+<footer class="relative mt-16 border-t border-white/[0.06] bg-black">
+    <div class="container-amplo flex flex-col items-center gap-4 py-8 text-center text-sm text-suave md:flex-row md:justify-between md:text-left">
+        <div class="space-y-1">
+            <p>© 2026 NX Projetos. Todos os direitos reservados.</p>
+            
+                <div class="text-xs text-suave/80">Desenvolvido por Stalkerz e Corrigido por Spectro</div>
+            
+        </div>
+
+        <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <a href="/dmca/" class="text-suave hover:text-white">DMCA</a>
+            <a href="/politica-de-privacidade/" class="text-suave hover:text-white">Política de Privacidade</a>
+            <a href="/termos-de-uso/" class="text-suave hover:text-white">Termos de Uso</a>
+            
+            
+        </nav>
+    </div>
+</footer>
+
+    
+
+    
+    
+
+    <script src="/static/js/site.js?v=20261201a" defer></script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('form-biblioteca');
+    var painel = document.getElementById('painel-filtros');
+    var fundo = document.getElementById('fundo-filtros');
+    var celular = matchMedia('(max-width: 1023px)');
+
+    // No PC marcar um filtro já aplica; no celular aplica no "Ver resultados" (dá pra marcar vários antes)
+    form.querySelectorAll('[data-envia]').forEach(function (campo) {
+        campo.addEventListener('change', function () {
+            if (!celular.matches) form.requestSubmit();
+        });
+    });
+    // Busca vazia não vai pro endereço
+    form.addEventListener('submit', function () {
+        var q = form.querySelector('input[name=q]');
+        if (q && !q.value.trim()) q.disabled = true;
+    });
+
+    function filtros(abrir) {
+        painel.classList.toggle('aberto', abrir);
+        fundo.classList.toggle('aberto', abrir);
+        document.body.classList.toggle('overflow-hidden', abrir);
+    }
+    document.querySelectorAll('[data-abrir-filtros]').forEach(function (b) { b.addEventListener('click', function () { filtros(true); }); });
+    document.querySelectorAll('[data-fechar-filtros]').forEach(function (b) { b.addEventListener('click', function () { filtros(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') filtros(false); });
+
+    var procura = document.querySelector('[data-filtra-generos]');
+    if (procura) procura.addEventListener('input', function () {
+        var t = procura.value.trim().toLowerCase();
+        document.querySelectorAll('[data-genero]').forEach(function (g) { g.classList.toggle('hidden', !!t && g.dataset.genero.indexOf(t) === -1); });
+    });
+});
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e1edc3e81470486c83412edc608eb8ae","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68d62929b3cfd68',t:'MTc5NzA4NTM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68d62929b3cfd68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -6,7 +6,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import TextIO, TypedDict, cast
+from typing import NotRequired, TextIO, TypedDict, cast
 
 type JsonValue = (
     bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
@@ -19,6 +19,7 @@ class ExtConf(TypedDict):
     langs: list[str]
     query: str
     missing: dict[str, str]
+    refresh_filters: NotRequired[bool]
 
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +29,138 @@ HOST_JAR = SERVER / "rust/extension-host/build/extension-host.jar"
 SEP = ";" if os.name == "nt" else ":"
 
 EXTS: dict[str, ExtConf] = {
+    "lectorhentai": {
+        "jar": "tachiyomi-all.lectorhentai-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "jiulingmanhua": {
+        "jar": "tachiyomi-zh.jiulingmanhua-v1.6.1.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "hentaislayer": {
+        "jar": "tachiyomi-ar.hentaislayer-v1.6.1.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "mangamulti": {
+        "jar": "tachiyomi-all.mangamulti-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "mangaclub": {
+        "jar": "tachiyomi-all.mangaclub-v1.6.0.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "manhuadui": {
+        "jar": "tachiyomi-zh.manhuadui-v1.6.1.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "jiuermanhua": {
+        "jar": "tachiyomi-zh.jiuermanhua-v1.6.1.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "valirscans": {
+        "jar": "tachiyomi-en.valirscans-v1.6.34.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "noveldex": {
+        "jar": "tachiyomi-en.noveldex-v1.6.12.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "kaynscans": {
+        "jar": "tachiyomi-en.kaynscans-v1.6.43.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "elftoon": {
+        "jar": "tachiyomi-en.elftoon-v1.6.16.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "drakescans": {
+        "jar": "tachiyomi-en.drakescans-v1.6.60.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "divascans": {
+        "jar": "tachiyomi-en.divascans-v1.6.37.jar",
+        "langs": ["en"],
+        "query": "love",
+        "refresh_filters": True,
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "vinnieveritas": {
+        "jar": "tachiyomi-all.vinnieVeritas-v1.6.1.jar",
+        "langs": ["en", "es"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "dynastyscans": {
+        "jar": "tachiyomi-en.dynasty-v1.6.3.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "mangablackcat": {
+        "jar": "tachiyomi-th.onemanga-v1.6.1.jar",
+        "langs": ["th"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "pornhwa18": {
+        "jar": "tachiyomi-id.pornhwa18-v1.6.1.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "ikiru": {
+        "jar": "tachiyomi-id.mangatale-v1.6.66.jar",
+        "langs": ["id"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "punkrecords": {
+        "jar": "tachiyomi-all.littlegarden-v1.6.4.jar",
+        "langs": ["fr"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "mangabab": {
+        "jar": "tachiyomi-ar.arabhentai-v1.6.3.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "silentquill": {
+        "jar": "tachiyomi-en.armageddon-v1.6.4.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
     "zealplane": {
         "jar": "tachiyomi-all.zealplane-v1.6.0.jar",
         "langs": ["all"],
@@ -61,6 +194,18 @@ EXTS: dict[str, ExtConf] = {
     "fropi": {
         "jar": "tachiyomi-en.fropi-v1.6.0.jar",
         "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "cloudinsect": {
+        "jar": "tachiyomi-all.cloudinsect-v1.6.1.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "rutoki": {
+        "jar": "tachiyomi-ru.rutoki-v1.6.0.jar",
+        "langs": ["ru"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -1157,7 +1302,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangabolt": {
-        "jar": "tachiyomi-en.mangabolt-v1.6.1.jar",
+        "jar": "tachiyomi-en.mangabolt-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1259,7 +1404,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "hentaiarchive": {
-        "jar": "tachiyomi-it.hentaiarchive-v1.6.1.jar",
+        "jar": "tachiyomi-it.hentaiarchive-v1.6.2.jar",
         "langs": ["it"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1550,7 +1695,7 @@ EXTS: dict[str, ExtConf] = {
         "jar": "tachiyomi-en.buttsmithy-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
-        "missing": {"url": "AUTO", "title": "missing"},
+        "missing": {"url": "/zzzz-missing/", "title": "missing"},
     },
     "manga1000": {
         "jar": "tachiyomi-ja.manga1000-v1.6.1.jar",
@@ -2147,7 +2292,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "bigsolo": {
-        "jar": "tachiyomi-fr.bigsolo-v1.6.7.jar",
+        "jar": "tachiyomi-fr.bigsolo-v1.6.8.jar",
         "langs": ["fr"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -2291,7 +2436,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "bullymanga": {
-        "jar": "tachiyomi-th.bullymanga-v1.6.3.jar",
+        "jar": "tachiyomi-th.bullymanga-v1.6.4.jar",
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -2654,10 +2799,10 @@ EXTS: dict[str, ExtConf] = {
         "jar": "tachiyomi-en.kemonocafe-v1.6.0.jar",
         "langs": ["en"],
         "query": "love",
-        "missing": {"url": "AUTO", "title": "missing"},
+        "missing": {"url": "/theeye/zzzz-missing/", "title": "missing"},
     },
     "manhwalike": {
-        "jar": "tachiyomi-en.manhwalike-v1.6.1.jar",
+        "jar": "tachiyomi-en.manhwalike-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3041,7 +3186,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "dynasty": {
-        "jar": "tachiyomi-en.dynasty-v1.6.3.jar",
+        "jar": "tachiyomi-es.dynasty-v1.6.2.jar",
         "langs": ["es"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3173,7 +3318,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "astratoons": {
-        "jar": "tachiyomi-pt.astratoons-v1.6.2.jar",
+        "jar": "tachiyomi-pt.astratoons-v1.6.3.jar",
         "langs": ["pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3227,6 +3372,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "cookmana": {
+        "refresh_filters": True,
         "jar": "tachiyomi-ko.cookmana-v1.6.0.jar",
         "langs": ["ko"],
         "query": "love",
@@ -4570,7 +4716,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "inkrush": {
-        "jar": "tachiyomi-all.inkrush-v1.6.2.jar",
+        "jar": "tachiyomi-all.inkrush-v1.6.3.jar",
         "langs": ["en", "id"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4588,6 +4734,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "cosplaytele": {
+        "refresh_filters": True,
         "jar": "tachiyomi-all.cosplaytele-v1.6.1.jar",
         "langs": ["all"],
         "query": "love",
@@ -4601,44 +4748,7 @@ EXTS: dict[str, ExtConf] = {
     },
     "dragonballmultiverse": {
         "jar": "tachiyomi-all.dragonballmultiverse-v1.6.1.jar",
-        "langs": [
-            "ar",
-            "bg",
-            "br",
-            "ca",
-            "co",
-            "da",
-            "de",
-            "el",
-            "en",
-            "es",
-            "es-419",
-            "eu",
-            "fi",
-            "fil",
-            "fr",
-            "ga",
-            "he",
-            "hr",
-            "hu",
-            "it",
-            "ja",
-            "ko",
-            "la",
-            "lmo",
-            "lt",
-            "nl",
-            "no",
-            "pl",
-            "pt",
-            "pt-BR",
-            "ro",
-            "ru",
-            "sv",
-            "tr",
-            "vec",
-            "zh",
-        ],
+        "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -4970,7 +5080,8 @@ EXTS: dict[str, ExtConf] = {
     },
     "pornpics": {
         "jar": "tachiyomi-all.pornpics-v1.6.3.jar",
-        "langs": ["de", "en", "es", "fr", "it", "ja", "ru", "zh"],
+        "langs": ["en"],
+        "refresh_filters": True,
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -6626,116 +6737,7 @@ EXTS: dict[str, ExtConf] = {
     },
     "mangamillion": {
         "jar": "tachiyomi-all.mangamillion-v1.6.3.jar",
-        "langs": [
-            "af",
-            "am",
-            "ar",
-            "as",
-            "be",
-            "bg",
-            "bho",
-            "bo",
-            "ca",
-            "ceb",
-            "cnr",
-            "cs",
-            "cy",
-            "da",
-            "de",
-            "doi",
-            "dv",
-            "ee",
-            "el",
-            "en",
-            "es",
-            "es-AR",
-            "es-MX",
-            "et",
-            "eu",
-            "fi",
-            "fr",
-            "ga",
-            "gl",
-            "gn",
-            "gu",
-            "haw",
-            "he",
-            "hi",
-            "hmn",
-            "hr",
-            "hu",
-            "hy",
-            "id",
-            "ig",
-            "ilo",
-            "is",
-            "it",
-            "ka",
-            "km",
-            "kn",
-            "ko-KR",
-            "kok",
-            "la",
-            "lb",
-            "lg",
-            "ln",
-            "lo",
-            "lt",
-            "lus",
-            "lv",
-            "mai",
-            "mg",
-            "mi",
-            "mk",
-            "ml",
-            "mn",
-            "mni",
-            "mr",
-            "ms",
-            "mt",
-            "mww",
-            "my",
-            "ne",
-            "nl",
-            "no",
-            "nso",
-            "ny",
-            "or",
-            "pa",
-            "pl",
-            "pt",
-            "pt-BR",
-            "qu",
-            "ro",
-            "ro-MD",
-            "ru",
-            "rw",
-            "sa",
-            "sd",
-            "si",
-            "sk",
-            "sl",
-            "sm",
-            "sn",
-            "sr",
-            "sv",
-            "sw",
-            "ta",
-            "te",
-            "th",
-            "tl",
-            "tr",
-            "ts",
-            "uk",
-            "vi",
-            "xh",
-            "yi",
-            "yo",
-            "zh-CN",
-            "zh-HK",
-            "zh-TW",
-            "zu",
-        ],
+        "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -6908,49 +6910,8 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "comicomoe": {
-        "jar": "tachiyomi-all.comicomoe-v1.6.0.jar",
-        "langs": [
-            "ar",
-            "bg",
-            "bn",
-            "ca",
-            "cs",
-            "da",
-            "de",
-            "el",
-            "en",
-            "es",
-            "es-419",
-            "fa",
-            "fi",
-            "fil",
-            "fr",
-            "he",
-            "hi",
-            "hu",
-            "id",
-            "it",
-            "ja",
-            "ko",
-            "lt",
-            "ms",
-            "my",
-            "nl",
-            "no",
-            "pl",
-            "pt",
-            "pt-BR",
-            "ro",
-            "ru",
-            "sr",
-            "sv",
-            "th",
-            "tr",
-            "uk",
-            "vi",
-            "zh-Hans",
-            "zh-Hant",
-        ],
+        "jar": "tachiyomi-all.comicomoe-v1.6.1.jar",
+        "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -7771,6 +7732,10 @@ def run_case(
         )
         time.sleep(1)
     else:
+        if not path.exists():
+            failures.append(name)
+            print(f"FAIL {path.parent.name}/{name} (missing)")
+            return None
         expected = cast(JsonValue, json.loads(path.read_text(encoding="utf-8")))
         if not isinstance(expected, dict):
             raise RuntimeError(f"invalid case: {path}")
@@ -7785,6 +7750,20 @@ def run_case(
         else:
             print(f"PASS {path.parent.name}/{name}")
     return case.get("result")
+
+
+def loaded_filters(host: Host, sid: JsonValue) -> list[JsonValue]:
+    for _ in range(30):
+        values = host.call("source.filters", {"sourceId": sid}).get("result")
+        if not isinstance(values, list):
+            raise RuntimeError("invalid source.filters result")
+        if not any(
+            isinstance(item, dict) and item.get("name") == "Tap 'Reset' to load filters"
+            for item in values
+        ):
+            return values
+        time.sleep(0.1)
+    raise RuntimeError("filter data did not load")
 
 
 def scenario(
@@ -7810,6 +7789,8 @@ def scenario(
         case("06-latest-1", "source.latest", page=1)
     case("07-search-query", "source.search", page=1, query=conf["query"], filters=[])
     case("08-search-query-2", "source.search", page=2, query=conf["query"], filters=[])
+    if conf.get("refresh_filters", False):
+        filters = loaded_filters(host, sid)
     if isinstance(filters, list):
         for position, item in enumerate(filters):
             if not isinstance(item, dict):

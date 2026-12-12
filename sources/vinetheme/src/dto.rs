@@ -1,0 +1,417 @@
+use std::collections::HashSet;
+
+use chrono::DateTime;
+use ext_common::api::{SChapter, SManga};
+use serde::Deserialize;
+use serde_json::{Map, Value};
+use url::Url;
+
+use crate::description::{Markdown, html_text};
+
+const COMIC_TYPES: [&str; 4] = ["MANHWA", "MANHUA", "MANGA", "WEBTOON"];
+const LOCKED_ICON: &str = "\u{1F512}";
+const UNLOCKED_ICON: &str = "\u{1F513}";
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ApiSeries {
+    #[serde(default)]
+    pub data: Vec<MangaDto>,
+    pub meta: Option<Pagination>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Pagination {
+    #[serde(default)]
+    pub has_more: bool,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MangaDto {
+    pub id: String,
+    pub title: String,
+    pub cover_image: Option<String>,
+    #[serde(default)]
+    pub slug: String,
+    pub url_slug: Option<String>,
+    #[serde(default)]
+    pub status: String,
+    #[serde(rename = "type", default)]
+    pub kind: String,
+    #[serde(default)]
+    pub origin: String,
+    #[serde(default)]
+    pub rating: f64,
+    pub rating_count: Option<i64>,
+    #[serde(default)]
+    pub is_hot: bool,
+    #[serde(default)]
+    pub is_mature: bool,
+    pub sale_percent: Option<i64>,
+    pub original_title: Option<String>,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    pub description: Option<String>,
+    #[serde(default)]
+    pub genres: Vec<GenreDto>,
+    #[serde(default)]
+    pub tags: Vec<GenreDto>,
+    pub team: Option<TeamDto>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GenreDto {
+    #[serde(default)]
+    pub name: String,
+    pub genre: Option<GenreSlugDto>,
+    pub count: Option<i64>,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct GenreSlugDto {
+    #[serde(default)]
+    pub slug: String,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct TeamDto {
+    pub name: Option<String>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChapterDto {
+    pub id: String,
+    pub number: f64,
+    pub title: Option<String>,
+    pub published_at: Option<String>,
+    #[serde(default)]
+    pub is_locked: bool,
+    pub coin_price: Option<i64>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DetailDto {
+    pub series: MangaDto,
+    #[serde(default)]
+    pub chapters: Vec<ChapterDto>,
+    #[serde(default = "first_page")]
+    pub total_pages: i64,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RelatedDto {
+    #[serde(default)]
+    pub similar_series: Vec<MangaDto>,
+}
+
+#[derive(Deserialize)]
+pub struct ChapterDetailDto {
+    pub chapter: ChapterPagesDto,
+}
+
+#[derive(Deserialize)]
+pub struct ChapterPagesDto {
+    #[serde(default)]
+    pub pages: Vec<Value>,
+}
+
+#[derive(Deserialize)]
+pub struct JsonLdScriptDto {
+    #[serde(rename = "__html")]
+    pub html: String,
+}
+
+#[derive(Deserialize)]
+pub struct JsonLdBookDto {
+    pub author: Option<JsonLdPersonDto>,
+}
+
+#[derive(Deserialize)]
+pub struct JsonLdPersonDto {
+    pub name: Option<String>,
+}
+
+fn first_page() -> i64 {
+    1
+}
+
+fn is_object_with(value: &Value, key: &str) -> bool {
+    value
+        .as_object()
+        .is_some_and(|object| object.contains_key(key))
+}
+
+fn is_novel(series: Option<&Value>) -> bool {
+    series
+        .and_then(Value::as_object)
+        .and_then(|series| series.get("type"))
+        .and_then(Value::as_str)
+        .is_some_and(|kind| kind.to_ascii_uppercase().contains("NOVEL"))
+}
+
+#[must_use]
+pub fn detail_predicate(value: &Value) -> bool {
+    is_object_with(value, "series")
+        && is_object_with(value, "chapters")
+        && !is_novel(value.get("series"))
+}
+
+#[must_use]
+pub fn related_predicate(value: &Value) -> bool {
+    is_object_with(value, "similarSeries")
+}
+
+#[must_use]
+pub fn chapter_predicate(value: &Value) -> bool {
+    value
+        .get("chapter")
+        .is_some_and(|chapter| is_object_with(chapter, "pages"))
+}
+
+#[must_use]
+pub fn json_ld_predicate(value: &Value) -> bool {
+    value
+        .get("__html")
+        .and_then(Value::as_str)
+        .is_some_and(|html| html.contains(r#""@type":"Book""#))
+}
+
+fn to_label(raw: &str) -> String {
+    raw.to_lowercase()
+        .split('_')
+        .map(|word| {
+            let mut chars = word.chars();
+            chars.next().map_or_else(String::new, |first| {
+                first.to_uppercase().chain(chars).collect()
+            })
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+pub(super) fn strip_emoji(text: &str) -> String {
+    text.chars()
+        .filter(|c| c.is_ascii() || c.is_alphabetic())
+        .collect::<String>()
+        .trim()
+        .to_owned()
+}
+
+fn status_code(status: &str) -> i32 {
+    match status {
+        "ONGOING" | "UPCOMING" => 1,
+        "COMPLETED" => 2,
+        "HIATUS" => 6,
+        "DROPPED" | "CANCELLED" | "DISCONTINUED" => 5,
+        _ => 0,
+    }
+}
+
+fn memo(pairs: &[(&str, &str)]) -> Map<String, Value> {
+    pairs
+        .iter()
+        .map(|(key, value)| ((*key).to_owned(), Value::String((*value).to_owned())))
+        .collect()
+}
+
+impl GenreDto {
+    fn display_name(&self) -> String {
+        let name = if self.name.trim().is_empty() {
+            self.genre.as_ref().map_or("", |genre| genre.slug.as_str())
+        } else {
+            self.name.as_str()
+        };
+        let name = strip_emoji(name);
+        match self.count {
+            Some(count) => format!("{name} ({count})"),
+            None => name,
+        }
+    }
+}
+
+impl MangaDto {
+    #[must_use]
+    pub fn is_comic(&self) -> bool {
+        COMIC_TYPES.contains(&self.kind.as_str())
+    }
+
+    #[must_use]
+    pub fn to_smanga(
+        &self,
+        base: &Url,
+        memo_slug: Option<&str>,
+        fallback_slug: &str,
+        author: Option<String>,
+    ) -> SManga {
+        let slug = [
+            self.url_slug.as_deref().unwrap_or(""),
+            memo_slug.unwrap_or(""),
+            fallback_slug,
+        ]
+        .into_iter()
+        .find(|candidate| !candidate.trim().is_empty())
+        .unwrap_or(self.slug.as_str());
+        SManga {
+            url: self.id.clone(),
+            title: Some(self.title.clone()),
+            thumbnail_url: self
+                .cover_image
+                .as_deref()
+                .and_then(|cover| base.join(cover).ok())
+                .map(|url| url.to_string()),
+            author,
+            description: self.description_markdown(),
+            genre: self.genre_text(),
+            status: status_code(&self.status),
+            memo: memo(&[("id", self.id.as_str()), ("slug", slug)]),
+            ..SManga::default()
+        }
+    }
+
+    fn genre_text(&self) -> Option<String> {
+        let mut genres = Vec::new();
+        if !self.kind.trim().is_empty() {
+            genres.push(to_label(&self.kind));
+        }
+        if !self.origin.trim().is_empty() {
+            genres.push(to_label(&self.origin));
+        }
+        if self.is_mature {
+            genres.push("Mature".to_owned());
+        }
+        genres.extend(self.genres.iter().map(GenreDto::display_name));
+        genres.extend(self.tags.iter().map(GenreDto::display_name));
+        let mut seen = HashSet::new();
+        genres.retain(|genre| seen.insert(genre.clone()));
+        if genres.is_empty() {
+            None
+        } else {
+            Some(genres.join(", "))
+        }
+    }
+
+    fn description_markdown(&self) -> Option<String> {
+        let mut md = Markdown::default();
+        md.rating(
+            (self.rating > 0.0).then_some(self.rating / 2.0),
+            self.rating_count,
+        );
+        let mut info = Vec::new();
+        if self.is_hot {
+            info.push("Featured".to_owned());
+        }
+        if self.is_mature {
+            info.push("Mature".to_owned());
+        }
+        if let Some(sale) = self.sale_percent.filter(|sale| *sale > 0) {
+            info.push(format!("Sale: {sale}%"));
+        }
+        for text in &info {
+            md.info(text);
+        }
+        md.field("Type", &to_label(&self.kind));
+        md.field("Origin", &to_label(&self.origin));
+        md.separator();
+        if let Some(description) = &self.description {
+            md.description(&html_text(description));
+        }
+        let title = self.title.to_lowercase();
+        let aliases: Vec<String> = self
+            .original_title
+            .iter()
+            .chain(self.aliases.iter())
+            .filter(|alias| alias.trim().to_lowercase() != title)
+            .cloned()
+            .collect();
+        md.alt_titles(&aliases);
+        md.build()
+    }
+}
+
+impl ChapterDto {
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "SChapter.chapter_number is f32"
+    )]
+    #[must_use]
+    pub fn chapter_number(&self) -> f32 {
+        self.number as f32
+    }
+
+    #[must_use]
+    pub fn to_schapter(&self, manga_slug: &str, team: Option<&str>) -> SChapter {
+        let number = self.number.to_string();
+        let title = match self.title.as_deref() {
+            Some(title) if !title.trim().is_empty() && title != number => title.to_owned(),
+            _ => format!("Chapter {number}"),
+        };
+        let coin_price = self.coin_price.unwrap_or(i64::from(self.is_locked));
+        let name = if self.is_locked {
+            format!("{LOCKED_ICON} {title}")
+        } else if coin_price != 0 {
+            format!("{UNLOCKED_ICON} {title}")
+        } else {
+            title
+        };
+        let memo = [
+            ("id".to_owned(), Value::String(self.id.clone())),
+            ("slug".to_owned(), Value::String(manga_slug.to_owned())),
+            ("number".to_owned(), Value::String(number)),
+            ("isLocked".to_owned(), Value::Bool(self.is_locked)),
+        ]
+        .into_iter()
+        .collect();
+        SChapter {
+            url: self.id.clone(),
+            name,
+            chapter_number: self.chapter_number(),
+            scanlator: team.map(str::to_owned),
+            date_upload: self
+                .published_at
+                .as_deref()
+                .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
+                .map_or(0, |date| date.timestamp_millis()),
+            memo,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn labels_and_status_follow_the_site_values() {
+        assert_eq!(to_label("MANHWA"), "Manhwa");
+        assert_eq!(to_label("SLICE_OF_LIFE"), "Slice Of Life");
+        assert_eq!(status_code("COMPLETED"), 2);
+        assert_eq!(status_code("HIATUS"), 6);
+        assert_eq!(status_code("UNKNOWN"), 0);
+        assert_eq!(strip_emoji("🔥 Action™ 2"), "Action 2");
+    }
+
+    #[test]
+    fn locked_chapters_get_a_lock_icon() {
+        let chapter = ChapterDto {
+            id: "c1".to_owned(),
+            number: 15.0,
+            title: None,
+            published_at: None,
+            is_locked: true,
+            coin_price: None,
+        };
+        let converted = chapter.to_schapter("slug", None);
+        assert_eq!(converted.name, format!("{LOCKED_ICON} Chapter 15"));
+        assert_eq!(converted.chapter_number, 15.0);
+        assert_eq!(
+            converted.memo.get("number"),
+            Some(&Value::String("15".to_owned()))
+        );
+    }
+}

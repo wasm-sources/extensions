@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Based on MangaDex -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Danh sách truyện  - Kuro Neko</title>
+    <link href="/css/app.css" rel="stylesheet">
+    <meta name="action_token" content="5Be4IEYWAeXpKwskkUeID4hkmGjfnVHrc1YSXHNO">
+    <meta name="robots" content="index, follow">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-54WZTG89MT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-54WZTG89MT');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
+        <script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var l=window,c="a749c226a90a87c91574099586079695",t=[["siteId",921+84-203+589+5205244],["minBid",0.0002],["popundersPerIP","0:1"],["delayBetween",20],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],b=["d3d3LmNkbjRhZHMuY29tL3l0d2Vlbi51bWQuY3Nz","ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvZXJ1ZUtUL3FzcGEubWluLmpz","d3d3LnB6dmJ6c3lheXpxeWEuY29tL3p0d2Vlbi51bWQuY3Nz","d3d3LmpyZ2x0aGd6LmNvbS9Da1EvdXNwYS5taW4uanM="],d=-1,p,y,r=function(){clearTimeout(y);d++;if(b[d]&&!(1822741504000<(new Date).getTime()&&1<d)){p=l.document.createElement("script");p.type="text/javascript";p.async=!0;var u=l.document.getElementsByTagName("script")[0];p.src="https://"+atob(b[d]);p.crossOrigin="anonymous";p.onerror=r;p.onload=function(){clearTimeout(y);l[c.slice(0,16)+c.slice(0,16)]||r()};y=setTimeout(r,5E3);u.parentNode.insertBefore(p,u)}};if(!l[c]){try{Object.freeze(l[c]=t)}catch(e){}r()}})();
+/*]]>/* */
+</script>
+
+            <style >[wire\:loading], [wire\:loading\.delay], [wire\:loading\.inline-block], [wire\:loading\.inline], [wire\:loading\.block], [wire\:loading\.flex], [wire\:loading\.table], [wire\:loading\.grid], [wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short], [wire\:loading\.delay\.long], [wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest] {display:none;}[wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}input:-webkit-autofill, select:-webkit-autofill, textarea:-webkit-autofill {animation-duration: 50000s;animation-name: livewireautofill;}@keyframes livewireautofill { from {} }</style>
+</head>
+<body x-data class="dark bg-stone-900 text-white mb-8">
+<div class="navbar-wrap fixed flex justify-center h-[56px]">
+    <div class="nav-bar flex flex-grow justify-end w-full items-center gap-2 px-4">
+        
+        <div class="flex min-w-fit mr-auto items-center">
+            
+            <a href="/" class="flex items-center">
+                <img src="/imgs/logo.png" alt="Web Logo" class="w-auto h-[48px]">
+                <span class="ml-3 font-bold text-2xl hidden md:block">KuroNeko</span>
+            </a>
+        </div>
+        
+        <div class="flex justify-end lg:transition-[flex-grow] lg:max-w-[50rem] flex-grow" x-data="{ pMenu: false }">
+            
+            <div class="w-full md:w-1/2 md:max-w-sm items-center flex relative ml-auto z-70" x-data="listFilers">
+                <input x-model="params.keyword" @keyup.enter="doQuery(1)"
+                       class="flex h-8 border border-stone-200 px-3 py-1 text-sm shadow-sm
+                    placeholder:text-white focus-visible:outline-none focus-visible:ring-1
+                    dark:focus-visible:ring-primary-color border-none
+                    focus-visible:ring-primary-color bg-zinc-700/50 backdrop-blur-md w-[70%]
+                    rounded-md ml-auto focus-visible:w-full transition-all"
+                       id="search" name="search" type="text" placeholder="Tìm kiếm...">
+                <span class="absolute flex items-center justify-center right-0">
+                    <button class="bg-transparent" type="submit" @click="doQuery(1)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round"
+                             class="lucide lucide-search-icon mx-3 text-main-text">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </button>
+                </span>
+            </div>
+                            <button @click.stop="pMenu = !pMenu" :aria-expanded="pMenu ? 'true' : 'false'"
+                        class=" ml-2 md:ml-4 cursor-pointer bg-primary-bg rounded-full flex items-center justify-center"
+                        style="min-width: 40px; min-height: 40px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                         fill="none" viewBox="0 0 24 24" class="icon large text-icon-contrast text-undefined"
+                         id="avatar">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8"></path>
+                    </svg>
+                </button>
+            
+            <!-- Profile dropdown -->
+            <div x-cloak x-show="pMenu" x-transition.opacity.duration.200ms x-trap.inert.noscroll="pMenu"
+                 x-on:keydown.esc.window="pMenu = false" x-on:click.self="pMenu = false"
+                 class="fixed inset-0 z-30 bg-black/30"
+                 role="dialog" aria-modal="true" aria-labelledby="profileModal">
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[1440px] px-4 relative">
+                        <!-- Modal Dialog -->
+                        <div x-show="pMenu"
+                             x-transition:enter="transition ease-out duration-200 delay-100 motion-reduce:transition-opacity"
+                             x-transition:enter-start="opacity-0 scale-110"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="origin-top-right absolute mt-[4rem] right-[2rem] rounded-md shadow-lg max-h-[calc(100vh-6rem)] overflow-y-auto">
+                            <div
+                                class="flex flex-col bg-model-bg text-white min-w-[256px] max-w-[320px] p-6 rounded-lg">
+                                                                    <a href="/login" class="rounded px-4 py-2 text-lg hover:bg-stone-700/30"
+                                       role="menuitem">Đăng nhập</a>
+                                    <a href="/register" class="rounded px-4 py-2 text-lg hover:bg-stone-700/30"
+                                       role="menuitem">Đăng ký</a>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="navbar-background" style="opacity: 0"></div>
+</div>
+    <div x-data="listFilers" class="mt-[5rem]">
+        <div class="flex justify-center mb-6">
+            <div class="w-full max-w-[1440px] px-4 lg:px-5">
+                <div class="flex justify-between mt-8 mb-4 items-center">
+                    <h2 class="text-2xl">Danh sách truyện</h2>
+                    <select @change="doQuery()"
+                            class="border-2 border-gray-100 dark:border-gray-600 rounded py-1 pl-3 pr-8 bg-white dark:bg-gray-900"
+                            name="sort" x-model="params.sort">
+                        <option value="-updated_at">Mới cập nhật</option>
+                        <option value="-created_at">Mới nhất</option>
+                        <option value="created_at">Cũ nhất</option>
+                        <option value="-views">Xem nhiều</option>
+                        <option value="name">A-Z</option>
+                        <option value="-name">Z-A</option>
+                    </select>
+                </div>
+
+                                    <div class="grid lg:grid-cols-6 md:grid-cols-4 sm:grid-cols-4 grid-cols-2 gap-4">
+                                                    <a href="/truyen/tong-hop-truyen-meo-tra-xanh" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/765596a2-889a-4e3f-a8da-c5554ba9899a-1796751145.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Comedy</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Comic</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 61</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tổng hợp &quot;Truyện Mèo Trà Xanh&quot;
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 20:36:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tusyn-mam-mong-huy-diet" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/af617447-55c2-4f87-b2a0-24c7b9aae1b2-1791284894.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Adult</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BDSM</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Breast Sucking</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Deepthroat</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 22</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            [Tusyn] Mầm Mống Hủy Diệt
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 20:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tong-hop-oneshot-hololive-cua-kokemomo" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/f1c2ba7a-5738-4fa8-969b-f3673fa38163-1796819825.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Vtuber</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Short Hentai</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tổng hợp Oneshot (Hololive) của Kokemomo
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Kokemomo
+                              </span>
+            <span class="timeago" datetime="2026-12-09 19:36:59">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/ban-gai-quen-qua-mang-lan-dau-yeu-da-bi-cam-sung" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/24866dc7-22fa-4da8-96bc-cd36812991f1-1796817686.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Deepthroat</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 8</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Bạn gái quen qua mạng ~ Lần đầu yêu đã bị cắm sừng
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 19:04:17">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/no-le-cong-viec-va-co-vo-gyaru-nha-ben" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/0236e5ff-d955-4f09-85b6-daf0e6b169ea-1796817174.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 6</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nô Lệ Công Việc và Cô Vợ Gyaru Nhà Bên
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 18:52:54">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/hoc-vien-suy-doi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/2de23886-1da7-4986-9eba-36c0af06dcde-1796780117.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BBM</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 20</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Học Viện Suy Đồi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 18:45:19">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/honmono-love-doll" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/374e3eaf-cd8a-435d-bbff-677c54813641-1796815320.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Impregnation</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Honmono Love Doll
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 18:39:20">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nhat-ky-song-chung-voi-co-nang-pakomi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/5cd72a9b-51c3-4102-8fbe-7c942a1733cc-1794727337.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Paizuri</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Twintails</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Prostitution</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nhật ký sống chung với cô nàng Pakomi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 16:17:56">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/quai-thu-dam-duc-ham-muon-an-giau-trong-linh-vat" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/36c8306f-db42-44cb-a3f3-7c2ae4f4cca1-1796793361.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BBM</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Doujinshi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">School Uniform</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">SchoolGirl</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 4</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Quái thú dâm dục ~Ham muốn ẩn giấu trong linh vật~
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nu-tu-kep-nguc-dan-loi-den-con-duong-cua-ke-manh" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/8e78a197-4909-4d2d-9785-b641ad6ca1ee-1796793366.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nun</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Paizuri</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rimjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Shota</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nữ tu kẹp ngực ~Dẫn lối đến con đường của kẻ mạnh~
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/dich-chuyen-sang-the-gioi-khac-nu-sinh-trung-hoc-con-trung" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/924ecb1b-9165-4ea5-b842-05560f3d886a-1796793364.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bestiality</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Incest</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Control</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Pregnant</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rape</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 7</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Dịch chuyển sang thế giới khác × Nữ sinh trung học × Côn trùng
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nha-tu-tai-thiet-chuong-trinh-huan-luyen-chuyen-biet-danh-cho-nu-ac-nhan" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/ad446fca-918c-47ce-8964-df5a3933bcff-1796792881.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bondage</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Group</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Break</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Sex Toys</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nhà tù tái thiết ~Chương trình huấn luyện chuyên biệt dành cho nữ ác nhân~
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:20:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/dung-dich-vu-gai-goi-ai-ngo-la-ban-hoc-cu-ngay-6-cua-lam-tinh-kieu-polynesian" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/1728f443-ed26-46a9-9526-eb63bbd52bb6-1796648881.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cunnilingus</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Femdom</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Pregnant</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 4</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Dùng dịch vụ gái gọi ai ngờ là bạn học cũ - ngày 6 của làm tình kiểu Polynesian
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/natural" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/255dc0eb-2d2b-4ceb-8cb4-1466f03f10c1.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Che ít</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Comedy</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Femdom</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Handjob</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 4</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Natural
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Đang cập nhật
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/neu-muon-tro-thanh-ban-trai-co-ay-cau-phai-du-nhau-voi-ban-cua-co" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/49338698-83a1-4c09-bf42-95074b2af92e-1796791022.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cosplay</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Exhibitionism</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Facesitting</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 15</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nếu muốn trở thành bạn trai cô ấy, cậu phải đụ nhau với bạn của cổ
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 12:02:57">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/ponchi-2" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/6a9f1964-52b9-4ef8-a5d9-060306a7057a-1796783927.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Pregnant</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Dark Skin</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            [ぽんち/Ponchi]爆乳臨月ボテメイドさん
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 09:42:22">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/aoharu-torare-bakunyuu-onna-kyoushi-ona-honami-hen" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/11bc1253-ba6c-4d85-ad5c-28e1c0b6cb5b-1796719546.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Control</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Pantyhose</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Teacher</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">DILF</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            AOHARU TORARE Bakunyuu Onna Kyoushi Ona Honami Hen
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-09 09:38:12">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/hama-no-miko-ingoku-ni-otsu-3" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/4bdd8f15-4297-4fbf-8ead-c21bd465c0a2-1796743676.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 42</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Hama no Miko Ingoku ni Otsu 3
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:30:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tong-hop-sech-con-trung-cua-suisen-toilet" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/0146f59d-e913-4068-a90b-5b9336ac88a0-1796642164.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Insect</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Pregnant</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Vaginal birth</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tổng hợp sếch côn trùng của Suisen Toilet
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:10:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tuyen-tap-san-lung-bai-tre-cua-skyfreedom" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/4c6bfc15-59ef-4a90-b23b-5f5dc4ff2c51-1796656081.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cunnilingus</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Không che</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Paizuri</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Shota</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Sweating</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 2</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tuyển Tập &quot;Săn Lùng Bái Tre&quot; Của Skyfreedom
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:10:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nghiet-hai-duc-trieu" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/d06f937a-6100-4496-abfc-324e3c67d76e-1796201704.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">3D Hentai</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">AI Generated</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nghiệt Hải Dục Triều
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:06:27">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/sennen-no-ure-ana" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/b5185e47-9eb4-4fe8-92d8-0e63c1f6e61b-1754471163.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Doujinshi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Dragon</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Furry</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 3</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Sennen no Ure Ana🐲
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Tubasa
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:06:16">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/co-ban-gai-ngoc-nghech-cua-toi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/d5acecc5-4eab-4384-bbcd-2e6a751d980d-1787971388.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">3D Hentai</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Dirty Old Man</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rape</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cô bạn gái ngốc nghêch của tôi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:03:24">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/an-va-joe" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/f5646bce-2d3d-4974-ae3f-0c7f2e537e6a-1779376793.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">3D Hentai</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rape</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            An và Kiều
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 22:00:49">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/co-vo-that-that-cua-toi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/1acee26c-9b27-439b-a586-2739422e8b2f-1782731048.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">3D Hentai</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Manhua</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Manhwa</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rape</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 2</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cô vợ Thất Thất của tôi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 21:58:11">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/onahole-cua-okayu" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/8dc331b7-e463-43af-b5ff-33d71deb993d-1796740090.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BreastJobs</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Catgirl</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Handjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Kemonomimi</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 7</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Onahole của Okayu
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 21:30:43">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/toi-da-tro-thanh-ban-chich-cua-me-ban-toi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/4d795aa8-7404-4370-970f-35012faaada6-1796738373.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Exhibitionism</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Condom</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 9</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tôi đã trở thành bạn chịch của mẹ bạn tôi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 21:19:06">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nguoi-chong-may-man" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/56159afb-bab2-4028-ae72-7246cfb27775-1796739412.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BBW</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 26</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            người chồng may mắn
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 21:16:52">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/con-xin-loi-vi-da-duoc-sinh-ra" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/0e2179d4-e8f4-4623-a882-bab0910fca20-1796735761.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Daughter</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Father</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Incest</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Lolicon</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Break</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 8</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Con xin lỗi vì đã được sinh ra.
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 20:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/quan-tra" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/d3404f81-6dbe-40ec-92ad-ab6a0c2ad83c-1796737353.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Elf</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Guro</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Rape</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Quán trà
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 20:18:07">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/arcanis-transformation" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/a4aa2c26-a7d2-48b9-8ab6-c9769fef00e1-1796731170.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Furry</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Không che</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Oneshot</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 2</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Arcanis Transformation
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 19:01:55">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/y-kun" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/3ac6fae8-2ece-4d30-ad27-fea5e8d7fc2a-1786101780.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Break</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Control</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 6</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Y-kun
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 14:18:54">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/crush-cua-toi-la-mot-dua-lang-lo" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/20a04ee0-8f8d-498c-be34-53373921e517-1784289601.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">SchoolGirl</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Teacher</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Harem</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Crush Của Tôi Là Một Đứa Lẳng Lơ
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 11:23:22">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/du-da-duoc-moi-nguoi-tan-tinh-nuoi-duong-nhu-mot-con-nguoi-nhung-xin-loi-gio-toi-da-tro-thanh-do-choi-tinh-duc" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/37633da6-48cc-4d4c-9d8b-f26d6279dd0b-1796699769.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blackmail</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Deepthroat</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Garter belt</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 26</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Dù đã được mọi người tận tình nuôi dưỡng như một con người, nhưng xin lỗi, giờ tôi đã trở thành đồ chơi tình dục
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 10:30:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/bi-thuat-nhu-giao-cua-wadatsumi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/71f95d02-e4d0-485f-aa10-b496235eb077-1796699772.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Doujinshi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Paizuri</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Bí thuật nhũ giao của Wadatsumi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 10:30:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/co-nang-gyaru-hon-lao-khong-the-chong-lai-ten-otaku-dang-ghet" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/7356eab0-2bc3-4f5e-ba13-3ce80c94b7e8-1796699767.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Deepthroat</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Fingering</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mind Break</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 6</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cô nàng Gyaru hỗn láo không thể chống lại tên Otaku đáng ghét
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 10:30:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/van-con-uot-sung" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/687d9495-5c7e-4082-b742-b033f9916be5-1796699764.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Doujinshi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Incest</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Mother</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Vẫn còn ướt sũng
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 10:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/toi-da-tro-thanh-do-choi-tinh-duc-cua-bo-3-co-dau-phuc-tung" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/8e904e22-2c9e-4810-9808-d23e694072c9-1796699762.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bondage</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Sex Toys</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Yaoi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blindfold</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tôi Đã Trở Thành Đồ Chơi Tình Dục Của Bố! 3 ~Cô Dâu Phục Tùng~
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 10:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/cach-bien-ban-chich-senpai-nung-lon-cua-toi-tro-thanh-ban-gai" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/d8d7949b-20aa-4e6f-baa2-b4a3a75fe20a-1796669538.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 10</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cách biến bạn chịch Senpai nứng lồn của tôi trờ thành bạn gái
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 02:11:20">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tieng-goi-cua-vuc-tham" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/5aeb3c8f-a319-43f6-8028-846d9cf62b7d-1796668245.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Angel</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Creampie</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 4</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tiếng Gọi Của Vực Thẳm
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 01:33:54">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/from-far-farm" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/87fc96aa-8261-4778-8b81-6a9e7b9d3c2c-1789829906.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Animal girl</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Che ít</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Furry</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Huge Boobs</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 5</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            FROM FAR FARM
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-08 01:30:24">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/isekai-tensei-shite-nouryoku-de-h-na-koto-suru-hanashi" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/ecb880ec-273e-4a39-aad5-f1a38085f601-1796505446.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Adventure</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Angel</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Animal girl</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 41</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Isekai Tensei Shite Nouryoku de H na Koto suru Hanashi
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 23:01:44">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nhan-loai-deu-nam-trong-ban-tay-ta" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/54abb1fb-aa83-429a-a75a-4346dcb768b3-1796405155.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Comedy</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">DemonGirl</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Lolicon</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Fantasy</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 2</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nhân Loại Đều Nằm Trong Bàn Tay Ta!!
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 22:46:50">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/sua-lai-buc-tuong-biet-nung-lon" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/a6034aaa-7ebe-464a-bc2a-48694354c5e1-1796655515.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Horns</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Monster Girl</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Tail</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Sửa Lại Bức Tượng Biết Nứng Lồn!!
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 22:01:59">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/your-sex-is-due" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/38d8283b-2e07-4631-9a3d-f2b8bf95742f-1796648884.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Deepthroat</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Glasses</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Sweating</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 4</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Your sex is due!
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 20:20:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tinh-ai-bi-mat" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/1a51c136-e00e-4fb0-83ef-97663f610fe1-1796642161.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Footjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Handjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">NTR</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Small Boobs</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 3</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tình Ái Bí Mật
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 20:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/click-chuot-khap-co-the-em" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/96b09161-bb61-41f8-b5ab-e4154364d38b-1795525681.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Có che</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Osananajimi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Romance</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">School Uniform</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 3</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Click chuột khắp cơ thể em
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 20:10:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/tsuki-no-ura-de-aimashou-let-s-meet-on-the-dark-side-of-the-moon" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/299f0f0c-1447-4f5d-ad56-2f02aa8966cb-1796734682.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Lolicon</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Stockings</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 12</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tsuki no Ura de Aimashou
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 19:46:38">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/nha-cua-ba" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/3e870273-f930-4bf5-9195-384fb8be8b19-1796473196.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bald</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bikini</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 21</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Nhà của Bà
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 18:56:19">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/chi-noel-hang-xom-song-o-nha-ben" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/7d7f77ff-be8d-455c-bf08-8327e3fc41e9-1796642102.png">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Blowjob</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Breast Sucking</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BreastJobs</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bukkake</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 5</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Chị Noel hàng xóm ở nhà bên
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 18:17:23">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/vikala-chan-to-ichaicha-suru-hon-18-satsume" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/a1c723c8-852f-4969-8b17-ee41d6edf098-1796627282.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Lolicon</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Kemonomimi</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Vikala-chan to Ichaicha Suru Hon 18 Satsume
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 14:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/co-chi-sau-khi-uong-thu-nuoc-dang-ngo-lien-tro-nen-cuc-ky-dam-dang" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/85340a54-b43f-408a-a3f0-3e6f6a6a3102-1796620089.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Condom</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Incest</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Sister</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cô chị sau khi uống thứ nước đáng ngờ liền trở nên cực kỳ dâm đãng
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/toi-da-bi-co-nang-jirai-kei-de-thuong-hut-can-ca-tinh-dich-lan-tien-bac" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/b07ec9eb-b484-49e4-84c9-202533a2b0f3-1796620092.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Full Color</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Glasses</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Twintails</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Stocking</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Tôi đã bị cô nàng Jirai-kei dễ thương hút cạn cả tinh dịch lẫn tiền bạc
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:25:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/loi-song-truy-lac" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/1106cf30-75a4-497e-9625-92b08cb41e8b-1796620084.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Anal</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Femdom</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Footjob</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 16</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Lối sống trụy lạc
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:20:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/cho-den-khi-nguoi-vo-da-co-chong-quay-tro-lai-noi-lam-viec-bi-ntr-va-sa-nga-phan-2" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/9d5da045-7938-4109-a711-a49d08da824a-1796620087.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BBW</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Business Suit</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 6</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cho đến khi người vợ đã có chồng quay trở lại nơi làm việc bị NTR và sa ngã – Phần 2
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:20:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/cuon-truyen-nhay-mua-cuc-ky-dam-dang-cung-vu-cong-aiko" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/87daad80-1cf5-400f-845d-509108d5ead8-1796620081.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Nakadashi</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">X-ray</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Collar</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Piercing</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Heart Pupils</span>
+                                                                    </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Cuốn truyện nhảy múa cực kỳ dâm đãng cùng vũ công Aiko.
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:15:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/dua-con-gai-do-vo" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/e2d04c14-03e4-424a-92cf-5a85181f5936-1796483761.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BBM</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Penis</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Bondage</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Daughter</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Insect</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 10</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Đứa con gái &quot;đổ vỏ &quot;
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 12:10:00">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/sex-in-solitude-since-i-m-invisible-i-can-cheat-on-married-women-and-young-girls-without-consequences" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/7d5bf491-643d-4129-a6e4-bd0c87c45f83-1796577362.webp">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Cheating</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Chikan</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Fingering</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Group</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 14</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Sex in Solitude: Since I&#039;m Invisible, I Can Cheat on Married Women and Young Girls Without Consequences
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 00:25:01">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/su-diet-vong-cua-the-ngoai-toi-cuong-nu-tong" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/5eb128f5-03fd-47eb-a07b-4b7935c8f40e-1796577713.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">AI Generated</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">BDSM</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Ass</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Big Breasts</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 32</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Sự Diệt Vong Của Thế Ngoại Tối Cường Nữ Tông
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Unknown
+                              </span>
+            <span class="timeago" datetime="2026-12-07 00:20:57">...</span>
+        </div>
+    </div>
+</a>
+                                                    <a href="/truyen/kyoushi-to-mama-to-koibito-no-kao" class="group">
+    <div class="overflow-hidden rounded-t-md w-full flex justify-center aspect-[3/4]">
+        <div class="w-full h-full relative transition-all overflow-hidden">
+            <img class="w-full h-full shadow group-hover:scale-105 transition-all"
+                 src="https://img.shousetsu.dev/images/covers/10c7954d-3db4-44ef-bc6b-a72fcc8d2d03-1755861361.jpg">
+            <div
+                class="bg-gradient-to-t from-black/70 via-main-background/40 to-transparent h-1/6 absolute w-full bottom-0 group-hover:h-full transition-all object-cover"></div>
+                            <div class="absolute bottom-3 left-1">
+                    <div class="flex flex-wrap gap-1 items-center">
+                                                                            <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Ahegao</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Breast Sucking</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Milf</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Shota</span>
+                                                    <span
+                                class="bg-stone-500 text-main-text rounded-full px-2 py-0.5 text-[0.625rem] text-nowrap hidden group-hover:block transition-all">Teacher</span>
+                                                                            <span class="hidden group-hover:block text-sm">+ 1</span>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+    <div class="gap-y-1 mt-1">
+        <h1 class="text-white md:text-base text-sm group-hover:text-main-accent line-clamp-1 text-ellipsis font-medium">
+            Kyoushi to Mama to Koibito no Kao
+        </h1>
+        <div class="text-main-text/50 flex justify-between md:text-xs text-[0.5rem]">
+             <span>
+                                      Mifune Seijirou
+                              </span>
+            <span class="timeago" datetime="2026-12-06 22:30:00">...</span>
+        </div>
+    </div>
+</a>
+                                            </div>
+                                <div class="mt-6 flex justify-center">
+                    <ul class="flex gap-2">
+        <a href="https://mimihentai.net/danh-sach?page=1" class="flex items-center justify-center w-10 h-10 overflow-hidden rounded-full !px-0 hover:bg-[#5d5d5d5c] transition-all disabled">
+            <li>Đầu</li>
+        </a>
+                                    <a href="https://mimihentai.net/danh-sach?page=1" class="flex items-center justify-center w-10 h-10 overflow-hidden rounded-full !px-0 hover:bg-[#5d5d5d5c] transition-all bg-[#5d5d5d5c]">
+                    <li>1</li>
+                </a>
+                                                <a href="https://mimihentai.net/danh-sach?page=2" class="flex items-center justify-center w-10 h-10 overflow-hidden rounded-full !px-0 hover:bg-[#5d5d5d5c] transition-all">
+                    <li>2</li>
+                </a>
+                                                <a href="https://mimihentai.net/danh-sach?page=3" class="flex items-center justify-center w-10 h-10 overflow-hidden rounded-full !px-0 hover:bg-[#5d5d5d5c] transition-all">
+                    <li>3</li>
+                </a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <li class="p-2">...</li>
+                            <a href="https://mimihentai.net/danh-sach?page=733" class="flex items-center justify-center w-10 h-10 overflow-hidden rounded-full !px-0 hover:bg-[#5d5d5d5c] transition-all">
+            <li>Cuối</li>
+        </a>
+    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="/js/app.js" defer></script>
+<script src="/vendor/livewire/livewire.js?id=9a36ebbddb8dd0aa91b1" data-turbo-eval="false" data-turbolinks-eval="false" ></script><script data-turbo-eval="false" data-turbolinks-eval="false" >window.livewire = new Livewire();window.Livewire = window.livewire;window.livewire_app_url = '';window.livewire_token = '5Be4IEYWAeXpKwskkUeID4hkmGjfnVHrc1YSXHNO';window.deferLoadingAlpine = function (callback) {window.addEventListener('livewire:load', function () {callback();});};let started = false;window.addEventListener('alpine:initializing', function () {if (! started) {window.livewire.start();started = true;}});document.addEventListener("DOMContentLoaded", function () {if (! started) {window.livewire.start();started = true;}});</script>
+<script src="https://unpkg.com/webp-hero@0.0.1/dist-cjs/polyfills.js"></script>
+<script src="https://unpkg.com/webp-hero@0.0.1/dist-cjs/webp-hero.bundle.js"></script>
+<script src="https://www.google.com/recaptcha/api.js?render=" async defer></script>
+<script>
+    var webpMachine = new webpHero.WebpMachine()
+    webpMachine.polyfillDocument()
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b4e0f62b11744edc8f87e0a86673f03a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

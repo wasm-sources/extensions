@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHFF1ENZSD"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WHFF1ENZSD');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    
+    
+<script>
+(function () {
+    var ROXO = '#7b6bff', TRACO = '#4a4a54', MIOLO = '#2b2b32';
+    var PADRAO = { capa: [250, 350], avatar: [128, 128], banner: [1200, 400], fundo: [1200, 400], imagem: [320, 240] };
+    // ícones desenhados numa caixa 100x100
+    var ICONES = {
+        capa: '<rect x="22" y="12" width="56" height="76" rx="6" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+              '<path d="M34 14v72M44 56h22M44 66h14" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M56 12h14v26l-7-6-7 6z" fill="' + ROXO + '"/>',
+        avatar: '<circle cx="50" cy="40" r="19" fill="#3e3e47"/><path d="M12 106c0-25 17-41 38-41s38 16 38 41z" fill="#3e3e47"/>',
+        banner: '<path d="M8 80 36 44l18 22 12-14 26 28z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<circle cx="70" cy="24" r="9" fill="' + ROXO + '"/>',
+        imagem: '<rect x="12" y="18" width="76" height="64" rx="9" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4"/>' +
+                '<path d="M21 73l19-21 12 12 9-9 18 18" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="64" cy="38" r="7" fill="' + ROXO + '"/>',
+        // folha com relógio roxo (ainda não chegou / volta daqui a pouco)
+        pagina: '<path d="M30 8h28l18 18v60a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="' + MIOLO + '" stroke="' + TRACO + '" stroke-width="4" stroke-linejoin="round"/>' +
+                '<path d="M58 8v12a6 6 0 0 0 6 6h12M36 44h22M36 56h28M36 68h14" fill="none" stroke="' + TRACO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="74" cy="76" r="17" fill="#1e1e1e" stroke="' + ROXO + '" stroke-width="4"/>' +
+                '<path d="M74 67v10l7 4" fill="none" stroke="' + ROXO + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    var ESTRELAS = [[.08, .3], [.17, .74], [.3, .16], [.7, .84], [.83, .2], [.92, .62]];
+
+    function n(v) { return Math.round(v * 1000) / 1000; }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    function fundo(l, a) {
+        return '<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>' +
+            '<radialGradient id="b"><stop offset="0" stop-color="' + ROXO + '" stop-opacity=".22"/><stop offset="1" stop-color="' + ROXO + '" stop-opacity="0"/></radialGradient></defs>' +
+            '<rect width="' + l + '" height="' + a + '" fill="url(#f)"/>';
+    }
+
+    // data URI do desenho; l/a = caixa da <img> que o CSS define (0 = automática: usa o tamanho padrão do tipo)
+    function svg(tipo, rotulo, l, a) {
+        var W, H, corpo;
+        if (tipo === 'pagina') {
+            W = 800; H = 560;
+            corpo = fundo(W, H) +
+                '<rect x="20" y="20" width="760" height="520" rx="16" fill="none" stroke="#34343c" stroke-width="2" stroke-dasharray="8 10"/>' +
+                '<circle cx="400" cy="210" r="130" fill="url(#b)"/>' +
+                '<g transform="translate(340 150) scale(1.2)">' + ICONES.pagina + '</g>' +
+                '<g font-family="Poppins,Segoe UI,Roboto,Helvetica,Arial,sans-serif" text-anchor="middle">' +
+                '<text x="400" y="338" font-size="30" font-weight="600" fill="#e0e0e0">Página indisponível no momento</text>' +
+                (rotulo ? '<text x="400" y="378" font-size="20" fill="#8a8a95">' + esc(rotulo) + '</text>' : '') + '</g>';
+        } else {
+            if (!PADRAO[tipo]) tipo = 'imagem';
+            var cabe = l >= 24 && a >= 24;
+            W = cabe ? Math.round(l) : PADRAO[tipo][0];
+            H = cabe ? Math.round(a) : PADRAO[tipo][1];
+            var m = Math.min(W, H), avatar = tipo === 'avatar';
+            var s = avatar ? m * 0.86 : m * 0.46, x = (W - s) / 2, y = avatar ? H - s : (H - s) / 2;
+            corpo = fundo(W, H) + '<circle cx="' + n(W / 2) + '" cy="' + n(y + s * (avatar ? 0.4 : 0.5)) + '" r="' + n(s * 0.9) + '" fill="url(#b)"/>';
+            if (tipo === 'banner' || tipo === 'fundo') {
+                for (var i = 0; i < ESTRELAS.length; i++) {
+                    corpo += '<circle cx="' + n(W * ESTRELAS[i][0]) + '" cy="' + n(H * ESTRELAS[i][1]) + '" r="' + n(Math.max(1.5, H * 0.009)) + '" fill="' + ROXO + '" opacity=".4"/>';
+                }
+            }
+            if (ICONES[tipo]) corpo += '<g transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + n(s / 100) + ')">' + ICONES[tipo] + '</g>';
+        }
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + corpo + '</svg>');
+    }
+
+    // Caixa que o CSS dá à <img> quebrada. A quebrada mostra o texto alternativo, então largura/altura automáticas
+    // dependem dele: mede com e sem o alt; se mudar (ou for pequena), não serve e o desenho usa o tamanho padrão.
+    // Mede todas de uma vez (lê, escreve, lê, escreve) pra não recalcular o layout imagem por imagem.
+    function medir(imgs) {
+        var antes = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        var alts = imgs.map(function (i) { var t = i.getAttribute('alt'); i.setAttribute('alt', ''); return t; });
+        var depois = imgs.map(function (i) { return [i.offsetWidth, i.offsetHeight]; });
+        imgs.forEach(function (i, k) { if (alts[k] === null) i.removeAttribute('alt'); else i.setAttribute('alt', alts[k]); });
+        return antes.map(function (c, k) {
+            return c[0] >= 24 && c[1] >= 24 && c[0] === depois[k][0] && c[1] === depois[k][1] ? c : null;
+        });
+    }
+
+    function tipoDe(img, caixa) {
+        var marca = img.closest('[data-falha]');
+        if (marca) return marca.getAttribute('data-falha');
+        if (img.closest('.bloco-rede')) return '';
+        var la = img.getAttribute('width'), al = img.getAttribute('height');
+        if ((la && +la <= 2) || (al && +al <= 2)) return '';
+        if (img.getAttribute('aria-hidden') === 'true') return 'ocultar';
+        if (img.closest('[data-paginas]')) return 'pagina';
+        var pai = img.parentElement, classes = (img.getAttribute('class') || '') + ' ' + ((pai && pai.getAttribute('class')) || '');
+        if (/avatar/i.test(img.alt) || /avatar/i.test(img.getAttribute('src') || '') || /(^|\s)rounded-full(\s|$)/.test(classes)) return 'avatar';
+        if (!caixa) return 'imagem';
+        var p = caixa[0] / caixa[1];
+        return p >= 1.3 ? 'banner' : (p <= 0.85 ? 'capa' : 'imagem');
+    }
+
+    // troca uma <img> pelo desenho; tipo e caixa são opcionais (sem eles, deduz e mede)
+    function trocar(img, tipo, caixa) {
+        if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+        if (caixa === undefined) caixa = (tipo === 'pagina' || tipo === 'ocultar') ? null : medir([img])[0];
+        tipo = tipo || tipoDe(img, caixa);
+        if (tipo !== 'pagina' && tipo !== 'ocultar' && !PADRAO[tipo]) return;
+        img.setAttribute('data-sem-imagem', tipo);
+        if (tipo === 'ocultar') { img.style.visibility = 'hidden'; return; }
+        var url = svg(tipo, img.alt, caixa ? caixa[0] : 0, caixa ? caixa[1] : 0);
+        img.__semImagem = url;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        var pai = img.parentNode;
+        if (pai && pai.tagName === 'PICTURE') {
+            Array.prototype.slice.call(pai.querySelectorAll('source')).forEach(function (s) { s.remove(); });
+        }
+        img.src = url;
+    }
+
+    // enquanto a página carrega o CSS pode não ter chegado: esconde a quebrada e troca no DOMContentLoaded
+    var fila = document.readyState === 'loading' ? [] : null;
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG') return;
+        var src = img.getAttribute('src');
+        if (img.__semImagem && src === img.__semImagem) return;  // o próprio desenho falhou: fica assim
+        if (fila) {
+            if (img.__semImagemVis === undefined) { img.__semImagemVis = img.style.visibility; img.style.visibility = 'hidden'; }
+            img.__semImagemSrc = src;
+            if (fila.indexOf(img) === -1) fila.push(img);
+            return;
+        }
+        trocar(img);
+    }, true);
+    document.addEventListener('DOMContentLoaded', function () {
+        var f = fila;
+        fila = null;
+        if (!f) return;
+        var quebradas = f.filter(function (img) {
+            if (img.getAttribute('src') === img.__semImagemSrc) return true;
+            // o endereço mudou depois do erro (outro script trocou): devolve como estava
+            if (img.__semImagemVis !== undefined) { img.style.visibility = img.__semImagemVis; img.__semImagemVis = undefined; }
+            return false;
+        });
+        var caixas = medir(quebradas);
+        quebradas.forEach(function (img, k) { trocar(img, '', caixas[k]); });
+    });
+
+    window.astraSemImagem = { svg: svg, trocar: trocar };
+})();
+</script>
+
+    <title>Minha Ídola Favorita Pega O Último Trem - Capítulo 91</title>
+
+    
+        
+        <link rel="shortcut icon" href="https://arquivos.astratoons.com/site/01KB1NNW9HGRDGR2Q2W6RJ0VSZ.png">
+    
+
+    
+    
+    <style type="text/css">@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/300/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/300/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:300;src:url(/cf-fonts/s/poppins/5.2.7/latin/300/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/400/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:400;src:url(/cf-fonts/s/poppins/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/500/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/600/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:600;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/700/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:700;src:url(/cf-fonts/s/poppins/5.2.7/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin/800/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/800/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:800;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/800/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/900/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/900/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:900;src:url(/cf-fonts/s/poppins/5.2.7/latin/900/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    
+    <link rel="stylesheet" href="/static/css/site.css?v=20261203a">
+
+    
+    
+</head>
+
+<body class="flex min-h-screen flex-col leitor-pagina">
+
+    
+    
+
+    
+
+    
+    <div class="avisos-flutuantes" data-avisos aria-live="polite">
+        
+    </div>
+
+    <main class="flex-1">
+        
+
+<div class="fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent"><div data-progresso-leitura class="h-full w-0 bg-destaque-claro"></div></div>
+
+
+<nav id="barra-leitor" class="fixed inset-x-0 top-0 z-40 border-b border-borda bg-navbar/95 backdrop-blur transition-transform duration-300">
+    <div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-5">
+        <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/90/" data-anterior class="btn-secundario btn-pequeno size-9 p-0 sm:w-auto sm:px-3 " title="Capítulo anterior"><i class="fas fa-chevron-left"></i><span class="hidden sm:inline">Anterior</span></a>
+
+        <div class="flex min-w-0 flex-1 items-center justify-center gap-2.5">
+            <a href="/minha-idola-favorita-pega-o-ultimo-trem/" class="hidden shrink-0 sm:block" title="Minha Ídola Favorita Pega O Último Trem"><img src="https://arquivos.astratoons.com/miniaturas/7d/7d1f3cf866482f6a1902766d446299c95cfefc44.webp" alt="" class="h-10 w-7 rounded object-cover"></a>
+            <div class="min-w-0 text-center sm:text-left">
+                <a href="/minha-idola-favorita-pega-o-ultimo-trem/" class="block truncate text-sm font-semibold text-white hover:text-destaque-claro sm:text-base">Minha Ídola Favorita Pega O Último Trem</a>
+                
+                <details class="relative inline-block max-w-full" data-dropdown data-lista-caps>
+                    <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md px-1.5 py-0.5 text-xs text-suave hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden" aria-label="Lista de capítulos">
+                        <span data-cap-atual>Capítulo 91</span>
+                        <span class="text-[10px] transition [[open]_&]:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="fixed inset-x-3 top-[3.75rem] z-50 overflow-hidden rounded-xl border border-borda bg-card text-left shadow-2xl sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72">
+                        <div class="border-b border-borda p-2">
+                            <input type="search" data-filtra-caps placeholder="Buscar capítulo..." class="campo h-9 text-xs" aria-label="Buscar capítulo" inputmode="decimal">
+                        </div>
+                        <ul class="max-h-[60dvh] overflow-y-auto py-1" data-itens-caps>
+                            
+                                
+                                <li data-num="91">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white atual">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 91</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="90">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/90/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/90/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 90</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="89">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/89/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/89/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 89</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="88">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/88/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/88/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 88</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="87">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/87/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/87/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 87</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="86">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/86/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/86/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 86</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="85">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/85/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/85/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 85</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="84">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/84/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/84/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 84</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="83">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/83/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/83/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 83</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="82">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/82/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/82/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 82</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="81">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/81/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/81/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 81</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="80">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/80/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/80/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 80</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="79">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/79/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/79/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 79</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="78">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/78/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/78/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 78</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="77">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/77/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/77/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 77</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="76">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/76/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/76/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 76</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="75">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/75/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/75/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 75</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="74">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/74/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/74/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 74</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="73">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/73/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/73/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 73</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="72">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/72/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/72/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 72</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="71">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/71/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/71/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 71</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="70">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/70/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/70/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 70</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="69">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/69/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/69/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 69</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="68">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/68/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/68/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 68</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="67">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/67/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/67/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 67</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="66">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/66/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/66/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 66</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="65">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/65/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/65/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 65</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="64">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/64/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/64/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 64</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="63">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/63/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/63/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 63</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="62">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/62/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/62/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 62</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="61">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/61/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/61/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 61</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="60">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/60/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/60/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 60</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="59">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/59/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/59/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 59</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="58">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/58/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/58/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 58</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="57">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/57/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/57/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 57</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="56">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/56/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/56/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 56</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="55">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/55/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/55/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 55</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="54">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/54/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/54/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 54</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="53">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/53/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/53/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 53</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="52">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/52/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/52/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 52</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="51">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/51/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/51/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 51</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="50">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/50/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/50/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 50</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="49">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/49/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/49/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 49</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="48">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/48/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/48/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 48</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="47">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/47/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/47/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 47</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="46">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/46/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/46/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 46</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="45">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/45/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/45/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 45</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="44">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/44/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/44/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 44</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="43">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/43/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/43/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 43</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="42">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/42/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/42/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 42</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="41">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/41/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/41/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 41</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="40">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/40/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/40/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 40</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="39">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/39/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/39/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 39</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="38">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/38/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/38/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 38</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="37">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/37/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/37/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 37</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="36">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/36/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/36/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 36</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="35">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/35/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/35/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 35</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="34">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/34/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/34/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 34</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="33">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/33/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/33/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 33</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="32">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/32/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/32/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 32</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="31">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/31/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/31/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 31</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="30">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/30/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/30/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 30</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="29">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/29/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/29/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 29</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="28">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/28/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/28/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 28</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="27">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/27/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/27/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 27</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="26">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/26/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/26/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 26</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="25">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/25/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/25/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 25</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="24">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/24/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/24/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 24</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="23">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/23/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/23/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 23</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="22">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/22/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/22/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 22</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="21">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/21/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/21/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 21</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="20">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/20/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/20/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 20</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="19">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/19/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/19/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 19</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="18">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/18/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/18/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 18</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="17">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/17/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/17/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 17</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="16">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/16/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/16/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 16</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="15">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/15/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/15/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 15</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="14">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/14/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/14/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 14</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="13">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/13/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/13/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 13</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="12">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/12/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/12/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 12</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="11">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/11/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/11/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 11</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="10">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/10/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/10/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 10</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="9">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/9/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/9/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 9</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="8">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/8/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/8/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 8</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="7">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/7/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/7/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 7</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="6">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/6/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/6/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 6</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="5">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/5/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/5/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 5</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="4">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/4/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/4/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 4</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="3">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/3/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/3/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 3</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="2">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/2/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/2/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 2</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                                
+                                <li data-num="1">
+                                    <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/1/" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/1/" class="flex items-center gap-2 px-3 py-2 text-sm text-texto hover:bg-white/5 hover:text-white [&.atual]:bg-destaque/20 [&.atual]:font-semibold [&.atual]:text-white ">
+                                        <span class="min-w-0 flex-1 truncate ">Capítulo 1</span>
+                                        
+                                        
+                                    </a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        
+            <button type="button" data-musica class="hidden size-9 shrink-0 items-center justify-center rounded-full text-suave hover:text-white sm:flex [&.tocando]:text-destaque-claro" title="Tocar trilha sonora"><span data-icone-musica><i class="fas fa-music"></i></span></button>
+        
+        <button type="button" data-abrir-opcoes class="btn-fantasma btn-pequeno size-9 p-0" title="Opções de leitura" aria-label="Opções de leitura"><i class="fas fa-sliders-h"></i></button>
+        <a href="" data-proximo class="btn-primario btn-pequeno size-9 p-0 sm:w-auto sm:px-3 pointer-events-none opacity-40" title="Próximo capítulo"><span class="hidden sm:inline">Próximo</span><i class="fas fa-chevron-right"></i></a>
+    </div>
+</nav>
+
+<div id="leitor" class="pt-14 sm:pt-16" style="--larg: 768px; --espaco: 0px; --brilho: 1;">
+    
+    <div data-capitulos-lidos>
+        <section data-capitulo data-numero="91" data-url="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/"
+                 data-titulo="Minha Ídola Favorita Pega O Último Trem - Capítulo 91"
+                 data-proximo=""
+                 data-anterior="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/90/">
+            <div data-paginas class="mx-auto flex w-full flex-col" style="max-width: var(--larg); gap: var(--espaco);">
+                
+                    
+                        
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwMS53ZWJwIn06cmRQNmtLX1I4b0JTR3JBclBMbkpSYzJaeWFxZVhISFIySFBnMm5PNWh0OA==/" alt="Página 1 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwMi53ZWJwIn06OVIyamlldGRxT2JhUGNWT0x6MncxZVJETHExak5ZQjQ2VzRpZGtVS2lOQQ==/" alt="Página 2 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwMy53ZWJwIn06bDIyWG90S3Nwb2NqdXREeVRiaTVtXzV0ckQyQmNwZy1yVHJlVE5URDlLSQ==/" alt="Página 3 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwNC53ZWJwIn06cnBGVkFyM2pmdWZRTnpEb2c1TFpoN2tUT3JFZWtqZmxvbG1ENng4NWlwbw==/" alt="Página 4 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwNS53ZWJwIn06UGdwZm5CTW92Z3kxdWFwZTdkWktwZGRlMTBsMTdBeWF6X284VGdPMkNXNA==/" alt="Página 5 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwNi53ZWJwIn06UVdoSEVDYkVpeFlpLWlzOWdwZEE5VkNvdXI3Mk1RbE5rUTV6TWJmQzU3QQ==/" alt="Página 6 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwNy53ZWJwIn06ODZKVm0weVkxcDcxdzVyS2V3VWs2cVp2aUt5SXYzTFZ4clMtcWZnRE1RTQ==/" alt="Página 7 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwOC53ZWJwIn06dHktMGd1VFhWR0RuR21CTk9UN3NNV21rd0hPUk9pWi1Mc1BEdHhHd1NRRQ==/" alt="Página 8 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIwOS53ZWJwIn06NldJSkFxWi1ZR3QzbjA3VEFybV9IazFIMHVCYU9ERWF2QzRhbXRLWFhScw==/" alt="Página 9 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxMC53ZWJwIn06NkkzM3hZS1hYM1hYTGdNMlVmQ1htVnU1SmV6Rl9zeC1fZVMxcC1XNDZnYw==/" alt="Página 10 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxMS53ZWJwIn06VGRveDJnV0tHMUdVS2pfSjRQZjI1UXB2OUc4aVZqRkZzODMtV19QbmNEMA==/" alt="Página 11 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxMi53ZWJwIn06VWNtbC1YVFhldHpoeEZNaExnY210X1hIcWhzb3p1SFJuX3ZiSW5OS2otSQ==/" alt="Página 12 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxMy53ZWJwIn06c19GUDNwaWlPbWVIaWF2b3BNVHg3SjA2dkwteEFic1YyVm1KM1I5c0NKQQ==/" alt="Página 13 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxNC53ZWJwIn06VWF2bGlVWlRQblFTVVkyUU91bFl3aUxJNG1OVmJYWFBqY0lYLTFRejdqbw==/" alt="Página 14 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxNS53ZWJwIn06c1lyX2N0cW55N3RSNUFSay1YVEQ1b2VBZkhRWC1qeElOVEZOamZBZjlKbw==/" alt="Página 15 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxNi53ZWJwIn06WUoySlE0Nkd3YnVJVFZuVVBzbVQ5c0JxcUJSY09WODY2REdXTEFKUEFwUQ==/" alt="Página 16 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxNy53ZWJwIn06OW15YjdNY2JjTmIwaDFjTlpRU3FWV0UyZEFCZEIwc21WcVRyQkd1MGgzdw==/" alt="Página 17 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxOC53ZWJwIn06X1ZhQ3VlX3NfX0FpU0lOVjRzYjA4ZTZkWWI4cDBmaVJZZVFUZGNrZVNXSQ==/" alt="Página 18 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIxOS53ZWJwIn06WXlzYTdEbkltaENfV2hOR2NyWXFXVmhybzM2TzNCYW4wVWZiQnh2dm5yWQ==/" alt="Página 19 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyMC53ZWJwIn06M0FPTHV6MWxaSFkxNjlMMXFqRTJ2MmZHN1EyZzZfdDI4WDNrUTlWbERLSQ==/" alt="Página 20 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyMS53ZWJwIn06dVNoQWFPZW1ZbkVuMWNrSDJfX1BiNVd3eG9yZHNMQ2JQUklmYUVHcFhHZw==/" alt="Página 21 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyMi53ZWJwIn06VVVwWENXYW84T1FaeEJzN0h4RHQtM0c2NzdFSG15RXlWZWNKNzE5MGUxMA==/" alt="Página 22 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyMy53ZWJwIn06dkd3V3ZJdGt0ZUtDZlBRYlg3Vk9SVHZZdWVTSDVJZ0hiaUlRMktQajJSQQ==/" alt="Página 23 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyNC53ZWJwIn06RjFFMnZ2LTNxZG1DVkhpNkk5VGZWekNYVTFMYWU4cmprMDVpbHk4SXJwdw==/" alt="Página 24 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyNS53ZWJwIn06XzNJU2ltcUJrekxJVlhQenRSaDJwanhGbXdXRXlNX3FJZEJWWnNqQ0dLUQ==/" alt="Página 25 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyNi53ZWJwIn06cjN2cTU3eDVCU2RkRkJ1ZW0zMGlsSjJJQnpkWmRCbHd2R0dBcGVDazdOWQ==/" alt="Página 26 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyNy53ZWJwIn06WnRXSVVYX3ZiSC1sdFVkVlNDeU9Bc2ZMUF9CTFFUeDhaYXFZcXJ1RjE0RQ==/" alt="Página 27 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyOC53ZWJwIn06MXlETkNLakRwd256a3BwbG8tWXM2RGZIMG5yVDlSN2hLS1l2OHFCSVNicw==/" alt="Página 28 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIyOS53ZWJwIn06SGpnME5CaXNNZ2ZPNC15LXhFOGd2SjFmRTFEeFFyM2cydTNvV0lkb2Vacw==/" alt="Página 29 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzMC53ZWJwIn06dXVhVGphbUh6a0RCWmtsUXQyNjZhdkFueTk5ZHQ3ODNPaTlrTUV2c25LYw==/" alt="Página 30 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzMS53ZWJwIn06Y09TMWR0dmxTeHlCUWdncEVVWUNVUzhZT2xIZFZNV2U5MHNLNzBzeVlkOA==/" alt="Página 31 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzMi53ZWJwIn06TXJWVDRuMmRUcW11UzFiWWpQampkR2lBV3AxdFFZTmwya2JTVXpMbkFYcw==/" alt="Página 32 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzMy53ZWJwIn06aDZqNUNRUThBWG8wU3MxZHg3MnZ6UThXN0tsVm5sallrdm1HMzl5UzhFMA==/" alt="Página 33 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzNC53ZWJwIn06NHVtbUJPZWlMNE9faWRDRFN0cUNONWRzNTZtVGRIeVJWellfdlRXVk1yTQ==/" alt="Página 34 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzNS53ZWJwIn06QTFYT0I2Y0E3bWlFSmhSWXVoTURhRE9NQTN1Um90enZXWThXTDItbGpsWQ==/" alt="Página 35 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzNi53ZWJwIn06V2ptVUkzQmZKdjYzYldsREw1UkExemR3R0R3M3dWcUV0aHp6aGluM3pMMA==/" alt="Página 36 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzNy53ZWJwIn06eVQ5U25KRVZ0dXFJR083VHZ3RE1hb1VtX2FONEdDUHhNdEt2WS1XRDllMA==/" alt="Página 37 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzOC53ZWJwIn06VGNNUnpQakUxejdycUpNdTBHUGFFM3VleVdrLTNuRkxUTXBsVXJfWGJuNA==/" alt="Página 38 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICIzOS53ZWJwIn06TGtPNWtRQ0dOb0EzVWloUnFfOTBZWFk4bEh2d3psWmdHak1QTmZ5bV9yMA==/" alt="Página 39 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0MC53ZWJwIn06QnFPek11Q1Vid0Y1SU0wWWxsZllsemtvSFNnX25YNnhGa1BfTko0bVJENA==/" alt="Página 40 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0MS53ZWJwIn06Nl9GZlkwSC14cElTdkJQTVdnMWJnSmhHSURrbHRUSE9vYzFmNi1uX0pnVQ==/" alt="Página 41 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0Mi53ZWJwIn06eVBsRjFMa2NicXo1OHJUOWdZT3U4Q1F6WkVvanlzWWd5RDBQZ3FkVlJNWQ==/" alt="Página 42 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0My53ZWJwIn06RnpyUVN5ZzVCNGtCcUkzTFNJcnJmd203cjBMYk81WWtzanZBM3dlejJEbw==/" alt="Página 43 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0NC53ZWJwIn06eXpsdG1mSGV2YVpfUlBoak1KdmpHekFlLV94Z3EtNV9qNWxEU0puN3ctYw==/" alt="Página 44 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0NS53ZWJwIn06Y2tNbEtERF9yOU5wQnJMaS1uU2hGWmJmbDF2Q3lId1FXcGZPdllkLXdCUQ==/" alt="Página 45 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0Ni53ZWJwIn06OUlBb1NWeFVoQnJMNmllRWxmYzJtWVVPenNiUHpKRWxSRzVMNlVTeUdpSQ==/" alt="Página 46 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0Ny53ZWJwIn06WXlySi1RendzREtBbXdURjJCUmU5N3d1ZUFrMEJubVBEOUtvTGZzcHZCdw==/" alt="Página 47 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0OC53ZWJwIn06bmlDSFZGMXpGMXNNbG1ac1VsWlFlM0lFTWpaa1F0Y1dQVmpKeTVTRXpSMA==/" alt="Página 48 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI0OS53ZWJwIn06Q2QzZkdoMVI5R3VzWjRLeDlDRHR6Nnk0eE4yMndUcDMxYWs2bEVnaE81RQ==/" alt="Página 49 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1MC53ZWJwIn06cVVQUW9VekpYTFM0aVBhdzJqdDhCYWJjWWRqZ0w2eVpoX053cDd2Wndlaw==/" alt="Página 50 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1MS53ZWJwIn06ZDhOYkZBeVZGeHE4UUlDaWtnMTJOOFNxOTQwT0lPbGFSVDNkUWE3b3R6UQ==/" alt="Página 51 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1Mi53ZWJwIn06UmJaRUFubWwzaXh3WTNXX1B2Y2VrNFBKRXlkbEpWNXpSbUZtdHlNZ2tEYw==/" alt="Página 52 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1My53ZWJwIn06R0pPMHZTcVpwQzdISnZQNEVwd1huaVZzeTltcmJndmhwRG1vUkZTUEtKOA==/" alt="Página 53 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1NC53ZWJwIn06eGR0Q1gxckZQRDFMWnA4YVk3T3JlYzBOUEYtMUFWc3FxYjRjX1RJeHQ5QQ==/" alt="Página 54 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1NS53ZWJwIn06V0UxWGFnTHJnckI4SkJFTlZHOXJuSjZWWUY2WVBDNXhWbEV2Wl9udWgwbw==/" alt="Página 55 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1Ni53ZWJwIn06UTlCWHdicDRiVzVldFJsR2RhV011c2FKTllESDlubkJrbGNqWXlIanJIWQ==/" alt="Página 56 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1Ny53ZWJwIn06VjMtNGtIbTVZZDlFNlRCTUtBRmtCWGU1MHk1ZGxqYjhKMHVuMG5lOFpjdw==/" alt="Página 57 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1OC53ZWJwIn06ZjczaElqSU9vVkt2NF84ZktoSjk1ZTZ4UnlodlhabGpsbWV4eTdnUm9ybw==/" alt="Página 58 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI1OS53ZWJwIn06Wl81SGFMdnk2b1ZfM3JVSlRYYXEzelRYZGtuSVZqdk5tbGpGSV9XV3l3cw==/" alt="Página 59 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2MC53ZWJwIn06MlZMcWhQVnJITnhkWUQtTGFJSzVuYnlTZldyWUNXSHQ5dkFHTzluZGNVaw==/" alt="Página 60 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2MS53ZWJwIn06OHhJUFBnYW9nUXE5eGJ6dlZRTU0xLWFoZFBSdDBSd2Y2c0J3SEltM1RZWQ==/" alt="Página 61 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2Mi53ZWJwIn06OXJTQ2dMMzF4cm1Zc0d2V2xSbUlvY3pTRkUzcE0zNmtIQ1RZZVIxVjhsdw==/" alt="Página 62 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2My53ZWJwIn06RlVfYU5EZ2EyNG4xc2dBYmlucUo3b2dEVkRUQk1Gdm03Z3FpalBMMnY1aw==/" alt="Página 63 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2NC53ZWJwIn06QkRGMGVqU081ZFJyNFd0OHFRRndRU1hLRTN0VF8tYjRKMW5FU0o2a1RMOA==/" alt="Página 64 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2NS53ZWJwIn06Rm12T3FwTjlheXlPMFVtQWRIUHB3RzlZNnF1d1ZWYnEteTZsaGI3OEx3cw==/" alt="Página 65 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2Ni53ZWJwIn06RlFzSm9SUmdBMTBQT2N3VDh1MVpWMlh5cWxCUFQtdF9qU2lleno0S1dHRQ==/" alt="Página 66 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2Ny53ZWJwIn06Q0xOcUsyTmc0YVJTakg5aVpfU2pkdFJjTGdTakplY0QtNVcwd1pZc2hTTQ==/" alt="Página 67 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                            <img class="block w-full bg-card [filter:brightness(var(--brilho))]" src="/manga/cdn/eyJtYW5nYV9zbHVnIjogIm1pbmhhLWlkb2xhLWZhdm9yaXRhLXBlZ2Etby11bHRpbW8tdHJlbSIsICJjaGFwdGVyX251bWJlciI6ICI5MSIsICJzbGljZV9maWxlbmFtZSI6ICI2OC53ZWJwIn06X0w2VkhqZ1dPNEtFQXF5V2VWeFo4UmFMaVVZNnVkQ1p3SFhyTkdIbDdBZw==/" alt="Página 68 do capítulo 91" loading="lazy" decoding="async">
+                            
+                        
+                    
+                
+            </div>
+        </section>
+    </div>
+
+    
+    <div data-fim-leitura class="mx-auto hidden max-w-3xl px-4 py-10 text-center text-sm text-suave">
+        <span data-carregando class="hidden"><i class="fas fa-spinner fa-spin"></i> Carregando o próximo capítulo...</span>
+    </div>
+
+    
+    <div data-contador-paginas class="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 rounded-full bg-black/70 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur"></div>
+
+    <div data-rodape-capitulo>
+        <div class="container-site max-w-3xl">
+
+
+
+
+<div class="@container my-6" data-vitrine style="--ar-pc: 1600/260; --ar-cel: 800/300;">
+    <div class="relative aspect-(--ar-cel) overflow-hidden rounded-xl border border-borda bg-card @3xl:aspect-(--ar-pc)">
+        
+            <a href="/vitrine/ir/2/" target="_blank" rel="noopener sponsored nofollow" data-vitrine-item
+               class="absolute inset-0 block transition-opacity duration-500 opacity-100" title="Rpg Mesa">
+                
+                    <img src="https://arquivos.astratoons.com/vitrine/u3/47370e8704c54204.webp" alt="Rpg Mesa" class="size-full object-cover @3xl:hidden" loading="lazy" decoding="async" data-vitrine-arte="cel">
+                    <img src="https://arquivos.astratoons.com/vitrine/u3/c716d33da8e54ea3.webp" alt="Rpg Mesa" class="hidden size-full object-cover @3xl:block" loading="lazy" decoding="async" data-vitrine-arte="pc">
+                
+            </a>
+        
+        
+    </div>
+    <p class="mt-1.5 flex justify-end gap-3 text-[11px] text-suave">
+        <span>Divulgação · <a href="/anuncie/" class="text-suave underline-offset-2 hover:text-white hover:underline">Anuncie aqui</a></span>
+        <a href="/subscriptions/plans/" class="text-suave underline-offset-2 hover:text-vip hover:underline">Sem divulgações no VIP</a>
+    </p>
+</div>
+
+</div>
+
+        
+        <div class="container-site mt-6 flex max-w-3xl items-center justify-between gap-3">
+            
+                <a href="/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/90/" class="btn-secundario flex-1 sm:flex-none"><i class="fas fa-chevron-left"></i> Anterior</a>
+            
+            <a href="/minha-idola-favorita-pega-o-ultimo-trem/" class="btn-fantasma hidden sm:inline-flex"><i class="fas fa-list"></i> Capítulos</a>
+            <span></span>
+        </div>
+        <div class="container-site mt-4 flex max-w-3xl justify-center">
+            <button type="button" data-abrir-reporte class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs text-suave transition hover:bg-white/5 hover:text-white"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Algo errado neste capítulo? Reportar</button>
+        </div>
+
+        <section id="interactions-section" class="container-site mt-10 max-w-4xl space-y-10 pb-24">
+            <input type="hidden" name="csrfmiddlewaretoken" value="UJ1noNNjx4M0K2CAPg5x7FE0I005iCmDrHU2KMu8jhQRBtYaoh5TWUCAYwGGvdxB">
+            
+
+<div class="border-b border-borda pb-6" id="reactions-container-34-24963"
+     data-reacoes data-url="/api/toggle-reaction/" data-url-login="/accounts/login/?next=/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/">
+    <h3 class="text-center text-lg font-semibold text-white">O que você achou?</h3>
+    <div class="mt-4 flex flex-wrap justify-center gap-3 sm:gap-6">
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="love" data-page-id="34-24963"
+                aria-label="Amei" title="Amei"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/06_astral_coracao.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Amei</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-love">42</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="wow" data-page-id="34-24963"
+                aria-label="Surpresa" title="Surpresa"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/03_astral_surpresa.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Surpresa</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-wow">0</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="upvote" data-page-id="34-24963"
+                aria-label="Legal" title="Legal"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/05_astral_oculos.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Legal</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-upvote">1</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="funny" data-page-id="34-24963"
+                aria-label="Engraçado" title="Engraçado"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/04_astral_rindo.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Engraçado</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-funny">0</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="sad" data-page-id="34-24963"
+                aria-label="Triste" title="Triste"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/02_astral_triste.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Triste</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-sad">1</span>
+            </button>
+        
+            <button type="button"
+                class="reaction-button group flex min-w-[72px] flex-col items-center gap-1.5 bg-transparent px-1.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-50 "
+                data-reaction-type="angry" data-page-id="34-24963"
+                aria-label="Brava" title="Brava"
+                disabled>
+                
+                    <img src="https://arquivos.astratoons.com/reactions/01_astral_brava.png" alt="" class="size-12 object-contain transition group-hover:scale-110 group-[.active]:scale-110 group-[.active]:drop-shadow-[0_0_12px_rgb(123_107_255/0.7)] sm:size-14" loading="lazy">
+                
+                <span class="whitespace-nowrap text-xs font-medium text-suave group-[.active]:text-destaque-claro">Brava</span>
+                <span class="text-xs font-bold text-white" id="reaction-count-34-24963-angry">0</span>
+            </button>
+        
+    </div>
+    
+        <p class="mt-3 text-center text-sm text-suave"><a href="/accounts/login/?next=/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/">Faça login</a> para reagir.</p>
+    
+</div>
+
+
+            
+
+
+<section id="comentarios" class="scroll-mt-20">
+    
+    
+        <div class="">
+            
+                
+                <div data-qorum-astra class="pt-6"
+                     data-key="pk_458e1dc35d4d56337255b66b2dae43f3" data-qorum-url="https://useqorum.com" data-ref="cap-24963" data-titulo="Minha Ídola Favorita Pega O Último Trem - Capítulo 91"
+                     data-logado="" data-eu=""
+                     data-mod="" data-hosts-imagem="arquivos.astratoons.com,astratoons.com"
+                     data-token-url="/qorum-token/" data-imagem-url="/comments/imagem/"
+                     data-login-url="/accounts/login/?next=/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/%23comentarios"
+                     data-avatar-padrao="/static/images/default_avatar.svg"
+                     >
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
+                            <i class="far fa-comments text-suave" aria-hidden="true"></i> Comentários
+                            <span data-total class="rounded-md bg-white/[0.08] px-2 py-0.5 text-sm font-semibold text-suave">0</span>
+                        </h2>
+                        <label class="flex items-center gap-2 text-xs text-suave">
+                            <span class="whitespace-nowrap">Ordenar</span>
+                            <select data-ordem class="campo h-9 w-auto py-0 pr-8 text-xs">
+                                <option value="newest">Mais recentes</option>
+                                <option value="likes_desc">Mais curtidos</option>
+                                <option value="oldest">Mais antigos</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="mt-5" data-escrever>
+                        
+                            <div class="aviso-info">
+                                <i class="fas fa-info-circle mt-0.5"></i>
+                                <span>Você precisa <a href="/accounts/login/?next=/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/%23comentarios" class="font-semibold">fazer login</a> para comentar.</span>
+                            </div>
+                        
+                    </div>
+
+                    <p data-aviso class="mt-4 hidden rounded-lg border border-white/[0.08] bg-black px-4 py-3 text-sm text-suave"></p>
+                    <div class="mt-6 space-y-4" data-lista aria-live="polite">
+                        <p class="py-6 text-center text-sm text-suave" data-carregando><i class="fas fa-circle-notch fa-spin"></i> Carregando comentários...</p>
+                    </div>
+                    <div class="mt-5 text-center">
+                        <button type="button" data-mais class="btn-secundario hidden whitespace-nowrap">Carregar mais comentários</button>
+                    </div>
+                </div>
+                
+                <script src="/static/js/comentarios_qorum.js?v=20261201c" defer></script>
+            
+        </div>
+    
+</section>
+
+
+        </section>
+    </div>
+</div>
+
+
+    <audio id="bgm-audio" loop preload="metadata" class="hidden" src="https://arquivos.astratoons.com/capitulo_musicas/01M3FD4C6ERV03630JZ9D02AHB.mp3"></audio>
+
+
+
+<div class="fixed bottom-5 right-4 z-40 flex flex-col gap-2.5 sm:right-5">
+    <button type="button" data-auto-botao class="hidden size-12 items-center justify-center rounded-full bg-destaque text-lg text-white shadow-xl transition hover:scale-105" title="Rolagem automática"><span data-auto-icone><i class="fas fa-play"></i></span></button>
+    
+        <button type="button" data-musica class="flex size-12 items-center justify-center rounded-full bg-sec text-lg text-white shadow-xl transition hover:scale-105 [&.tocando]:bg-destaque" title="Tocar trilha sonora"><span data-icone-musica><i class="fas fa-music"></i></span></button>
+    
+    <button type="button" id="scrollTopBtn" class="pointer-events-none flex size-12 translate-y-2 items-center justify-center rounded-full bg-[#161616] text-lg text-white opacity-0 shadow-xl transition hover:scale-105 [&.visivel]:pointer-events-auto [&.visivel]:translate-y-0 [&.visivel]:opacity-100" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+</div>
+
+
+<div data-fundo-opcoes class="invisible fixed inset-0 z-[60] bg-black/50 opacity-0 transition-[opacity,visibility] duration-200 [&.aberto]:visible [&.aberto]:opacity-100"></div>
+<aside data-painel-opcoes class="invisible fixed inset-x-0 bottom-0 z-[70] max-h-[85dvh] translate-y-full overflow-y-auto rounded-t-2xl border-t border-borda bg-navbar p-5 shadow-2xl transition-[translate,visibility] duration-300 [&.aberto]:visible [&.aberto]:translate-y-0 sm:inset-x-auto sm:inset-y-0 sm:right-0 sm:max-h-none sm:w-96 sm:translate-x-full sm:translate-y-0 sm:rounded-none sm:border-l sm:border-t-0 sm:[&.aberto]:translate-x-0" aria-label="Opções de leitura">
+    <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white"><span class="text-destaque-claro"><i class="fas fa-sliders-h"></i></span> Opções de leitura</h2>
+        <button type="button" data-fechar-opcoes class="inline-flex size-9 items-center justify-center rounded-lg text-suave hover:bg-white/5 hover:text-white" aria-label="Fechar"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="mt-5 space-y-6 text-sm">
+        
+        <div class="space-y-4" data-secao-audio>
+            <p class="text-xs font-bold uppercase tracking-wider text-suave">Áudio</p>
+            
+                <button type="button" data-musica class="btn-secundario w-full whitespace-nowrap [&.tocando]:border-destaque [&.tocando]:bg-destaque [&.tocando]:text-white" title="Tocar trilha sonora"><span data-icone-musica><i class="fas fa-music"></i></span> <span data-texto-musica>Tocar a música do capítulo</span></button>
+            
+            <div>
+                <div class="flex items-center justify-between gap-3">
+                    <span class="font-semibold text-white">Volume</span>
+                    <span class="text-xs tabular-nums text-suave" data-volume-pct>60%</span>
+                </div>
+                <div class="mt-2 flex items-center gap-3">
+                    <button type="button" data-mudo class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-suave hover:bg-white/5 hover:text-white" title="Sem som" aria-label="Sem som"><i class="fas fa-volume-down" data-icone-volume></i></button>
+                    <input type="range" min="0" max="1" step="0.05" value="0.6" data-volume-musica class="w-full accent-[#7b6bff]" aria-label="Volume da música">
+                </div>
+            </div>
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+                <span><span class="block font-semibold text-white">Música nos capítulos</span><span class="block text-xs text-suave">Desligada, os botões de música somem e nada toca.</span></span>
+                <input type="checkbox" data-opcao-audio="ligada" class="peer sr-only">
+                <span class="relative h-6 w-11 shrink-0 rounded-full bg-sec transition peer-checked:bg-destaque peer-disabled:opacity-40 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+            </label>
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+                <span><span class="block font-semibold text-white">Começar sozinha</span><span class="block text-xs text-suave">Toca ao abrir o capítulo. Se o navegador segurar, começa no primeiro toque na tela.</span></span>
+                <input type="checkbox" data-opcao-audio="auto" class="peer sr-only">
+                <span class="relative h-6 w-11 shrink-0 rounded-full bg-sec transition peer-checked:bg-destaque peer-disabled:opacity-40 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+            </label>
+        </div>
+        <fieldset>
+            <legend class="text-xs font-bold uppercase tracking-wider text-suave">Modo de leitura</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2" data-opcao="modo">
+                <button type="button" data-valor="vertical" class="btn-secundario aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white"><i class="fas fa-arrows-up-down"></i> Rolagem</button>
+                <button type="button" data-valor="paginado" class="btn-secundario aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white"><i class="fas fa-book-open"></i> Página a página</button>
+            </div>
+        </fieldset>
+
+        <label class="flex cursor-pointer items-center justify-between gap-4" data-so-vertical>
+            <span><span class="block font-semibold text-white">Rolagem infinita</span><span class="block text-xs text-suave">No fim do capítulo, o próximo já carrega embaixo.</span></span>
+            <input type="checkbox" data-opcao-check="infinito" class="peer sr-only">
+            <span class="relative h-6 w-11 shrink-0 rounded-full bg-sec transition peer-checked:bg-destaque after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+        </label>
+
+        <fieldset>
+            <legend class="text-xs font-bold uppercase tracking-wider text-suave">Largura das páginas</legend>
+            <div class="mt-2 grid grid-cols-4 gap-2" data-opcao="largura">
+                <button type="button" data-valor="560px" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Estreita</button>
+                <button type="button" data-valor="768px" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Média</button>
+                <button type="button" data-valor="1024px" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Larga</button>
+                <button type="button" data-valor="100%" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Tela toda</button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend class="text-xs font-bold uppercase tracking-wider text-suave">Espaço entre as páginas</legend>
+            <div class="mt-2 grid grid-cols-3 gap-2" data-opcao="espaco">
+                <button type="button" data-valor="0px" class="btn-secundario text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Nenhum</button>
+                <button type="button" data-valor="8px" class="btn-secundario text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Pequeno</button>
+                <button type="button" data-valor="28px" class="btn-secundario text-xs aria-pressed:border-destaque aria-pressed:bg-destaque aria-pressed:text-white">Grande</button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend class="text-xs font-bold uppercase tracking-wider text-suave">Fundo</legend>
+            <div class="mt-2 grid grid-cols-4 gap-2" data-opcao="fundo">
+                <button type="button" data-valor="#000000" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:ring-2 aria-pressed:ring-destaque"><span class="size-3 rounded-full border border-white/30 bg-black"></span> Preto</button>
+                <button type="button" data-valor="#0d0d0d" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:ring-2 aria-pressed:ring-destaque"><span class="size-3 rounded-full border border-white/30 bg-fundo"></span> Escuro</button>
+                <button type="button" data-valor="#2a2a2a" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:ring-2 aria-pressed:ring-destaque"><span class="size-3 rounded-full border border-white/30 bg-[#111111]"></span> Cinza</button>
+                <button type="button" data-valor="#f4f4f5" class="btn-secundario px-2 text-xs aria-pressed:border-destaque aria-pressed:ring-2 aria-pressed:ring-destaque"><span class="size-3 rounded-full border border-white/30 bg-zinc-100"></span> Claro</button>
+            </div>
+        </fieldset>
+
+        <label class="block">
+            <span class="flex justify-between text-xs font-bold uppercase tracking-wider text-suave">Brilho <span data-brilho-valor class="normal-case tracking-normal">100%</span></span>
+            <input type="range" min="40" max="100" step="5" data-opcao-faixa="brilho" class="mt-3 w-full accent-destaque">
+        </label>
+
+        <div data-so-vertical>
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+                <span><span class="block font-semibold text-white">Rolagem automática</span><span class="block text-xs text-suave">Mostra um botão ▶ pra rolar sozinho. Tocar na tela pausa.</span></span>
+                <input type="checkbox" data-opcao-check="auto" class="peer sr-only">
+                <span class="relative h-6 w-11 shrink-0 rounded-full bg-sec transition peer-checked:bg-destaque after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+            </label>
+            <label class="mt-3 block">
+                <span class="flex justify-between text-xs text-suave">Velocidade <span data-velocidade-valor>3</span></span>
+                <input type="range" min="1" max="10" step="1" data-opcao-faixa="velocidade" class="mt-2 w-full accent-destaque">
+            </label>
+        </div>
+
+        <label class="flex cursor-pointer items-center justify-between gap-4">
+            <span><span class="block font-semibold text-white">Esconder a barra ao rolar</span><span class="block text-xs text-suave">A barra do topo volta quando você sobe.</span></span>
+            <input type="checkbox" data-opcao-check="esconder" class="peer sr-only">
+            <span class="relative h-6 w-11 shrink-0 rounded-full bg-sec transition peer-checked:bg-destaque after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"></span>
+        </label>
+
+        <div class="rounded-lg bg-white/5 p-3 text-xs text-suave">
+            <p class="font-semibold text-texto">Atalhos</p>
+            <p class="mt-1">← / → troca de página (página a página) ou de capítulo · Espaço liga/pausa a rolagem automática · O abre as opções</p>
+        </div>
+        <button type="button" data-restaurar class="btn-fantasma w-full text-suave">Voltar ao padrão</button>
+    </div>
+    <button type="button" data-abrir-reporte class="btn-secundario mt-8 w-full whitespace-nowrap"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Reportar problema no capítulo</button>
+</aside>
+
+
+<div data-reporte class="fixed inset-0 z-[80] hidden items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4 [&.aberto]:flex" role="dialog" aria-modal="true" aria-labelledby="reporte-titulo">
+    <div class="max-h-[90dvh] w-full overflow-y-auto rounded-t-2xl border border-borda bg-navbar p-5 shadow-2xl sm:max-w-lg sm:rounded-2xl">
+        <div class="flex items-center justify-between gap-3">
+            <h2 id="reporte-titulo" class="text-lg font-bold text-white"><i class="fas fa-triangle-exclamation mr-1.5 text-amber-400" aria-hidden="true"></i>Reportar um problema</h2>
+            <button type="button" data-fechar-reporte class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-suave hover:bg-white/5 hover:text-white" aria-label="Fechar"><i class="fas fa-times"></i></button>
+        </div>
+        <p class="mt-1 text-xs text-suave">Capítulo 91 de Minha Ídola Favorita Pega O Último Trem</p>
+        
+            <p class="mt-5 text-sm text-suave">Entre na sua conta pra reportar um problema neste capítulo.</p>
+            <div class="mt-5 flex flex-wrap justify-end gap-2">
+                <button type="button" data-fechar-reporte class="btn-secundario whitespace-nowrap">Fechar</button>
+                <a href="/accounts/login/?next=/manga/minha-idola-favorita-pega-o-ultimo-trem/capitulo/91/" class="btn-primario whitespace-nowrap">Entrar</a>
+            </div>
+        
+    </div>
+</div>
+
+    </main>
+
+    
+
+    
+    
+
+    <script src="/static/js/site.js?v=20261201a" defer></script>
+    
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var leitor = document.getElementById('leitor');
+    var lista = document.querySelector('[data-capitulos-lidos]');
+    var barra = document.getElementById('barra-leitor');
+    var topo = document.getElementById('scrollTopBtn');
+    var progresso = document.querySelector('[data-progresso-leitura]');
+
+    // ---------- Preferências (ficam no navegador de quem lê) ----------
+    var PADRAO = { modo: 'vertical', infinito: true, largura: '768px', espaco: '0px', fundo: '#0d0d0d', brilho: 100, auto: false, velocidade: 3, esconder: true };
+    var op = Object.assign({}, PADRAO);
+    try { Object.assign(op, JSON.parse(localStorage.getItem('astra-leitor') || '{}')); } catch (e) {}
+    function salvar() { try { localStorage.setItem('astra-leitor', JSON.stringify(op)); } catch (e) {} }
+
+    function aplicar() {
+        leitor.style.setProperty('--larg', op.largura);
+        leitor.style.setProperty('--espaco', op.modo === 'paginado' ? '0px' : op.espaco);
+        leitor.style.setProperty('--brilho', op.brilho / 100);
+        document.body.style.backgroundColor = op.fundo;
+        document.querySelectorAll('[data-opcao]').forEach(function (g) {
+            g.querySelectorAll('[data-valor]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.valor === String(op[g.dataset.opcao]))); });
+        });
+        document.querySelectorAll('[data-opcao-check]').forEach(function (c) { c.checked = !!op[c.dataset.opcaoCheck]; });
+        document.querySelectorAll('[data-opcao-faixa]').forEach(function (f) { f.value = op[f.dataset.opcaoFaixa]; });
+        document.querySelector('[data-brilho-valor]').textContent = op.brilho + '%';
+        document.querySelector('[data-velocidade-valor]').textContent = op.velocidade;
+        document.querySelectorAll('[data-so-vertical]').forEach(function (el) { el.classList.toggle('opacity-40', op.modo === 'paginado'); el.classList.toggle('pointer-events-none', op.modo === 'paginado'); });
+        document.querySelector('[data-auto-botao]').classList.toggle('hidden', !(op.auto && op.modo === 'vertical'));
+        document.querySelector('[data-auto-botao]').classList.toggle('flex', op.auto && op.modo === 'vertical');
+        if (!(op.auto && op.modo === 'vertical')) pararAuto();
+        modoPaginado(op.modo === 'paginado');
+        prepararInfinito();
+    }
+    document.querySelectorAll('[data-opcao]').forEach(function (g) {
+        g.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-valor]'); if (!b) return;
+            op[g.dataset.opcao] = b.dataset.valor; salvar(); aplicar();
+        });
+    });
+    document.querySelectorAll('[data-opcao-check]').forEach(function (c) { c.addEventListener('change', function () { op[c.dataset.opcaoCheck] = c.checked; salvar(); aplicar(); }); });
+    document.querySelectorAll('[data-opcao-faixa]').forEach(function (f) { f.addEventListener('input', function () { op[f.dataset.opcaoFaixa] = Number(f.value); salvar(); aplicar(); }); });
+    document.querySelector('[data-restaurar]').addEventListener('click', function () { op = Object.assign({}, PADRAO); salvar(); aplicar(); });
+
+    // Painel
+    var painel = document.querySelector('[data-painel-opcoes]'), fundoPainel = document.querySelector('[data-fundo-opcoes]');
+    function opcoes(abrir) { painel.classList.toggle('aberto', abrir); fundoPainel.classList.toggle('aberto', abrir); }
+    document.querySelector('[data-abrir-opcoes]').addEventListener('click', function () { opcoes(true); });
+    document.querySelector('[data-fechar-opcoes]').addEventListener('click', function () { opcoes(false); });
+    fundoPainel.addEventListener('click', function () { opcoes(false); });
+
+    // Seletor de capítulo
+    // Lista de capítulos: ao abrir, mostra o atual; o campo filtra pelo número
+    var listaCaps = document.querySelector('[data-lista-caps]');
+    listaCaps.addEventListener('toggle', function () {
+        if (!listaCaps.open) return;
+        var atual = listaCaps.querySelector('a.atual');
+        if (atual) atual.scrollIntoView({ block: 'center' });
+        var campo = listaCaps.querySelector('[data-filtra-caps]');
+        if (matchMedia('(pointer: fine)').matches) campo.focus();
+    });
+    listaCaps.querySelector('[data-filtra-caps]').addEventListener('input', function (e) {
+        var t = e.target.value.trim().toLowerCase();
+        listaCaps.querySelectorAll('[data-num]').forEach(function (li) { li.classList.toggle('hidden', !!t && li.dataset.num.toLowerCase().indexOf(t) === -1); });
+    });
+
+    // ---------- Barra, progresso e "voltar ao topo" ----------
+    var ultimoY = window.scrollY;
+    function capituloAtual() {
+        var caps = lista.querySelectorAll('[data-capitulo]'), atual = caps[0];
+        caps.forEach(function (c) { if (c.getBoundingClientRect().top < innerHeight * 0.4) atual = c; });
+        return atual;
+    }
+    window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        barra.classList.toggle('-translate-y-full', op.esconder && y > ultimoY && y > 100 && !painel.classList.contains('aberto'));
+        ultimoY = y;
+        topo.classList.toggle('visivel', y > 300);
+        var cap = capituloAtual(), r = cap.getBoundingClientRect();
+        var pct = op.modo === 'paginado' ? null : Math.min(100, Math.max(0, (innerHeight - r.top) / r.height * 100));
+        if (pct !== null) progresso.style.width = pct + '%';
+        if (cap.dataset.url !== location.pathname) trocarCapituloVisivel(cap);
+        talvezCarregar();
+    }, { passive: true });
+    topo.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // Quando a rolagem infinita entra noutro capítulo: título, endereço, setas e seletor acompanham
+    function trocarCapituloVisivel(cap) {
+        history.replaceState(null, '', cap.dataset.url);
+        document.title = cap.dataset.titulo;
+        var ant = document.querySelector('[data-anterior]'), prox = document.querySelector('[data-proximo]');
+        ant.href = cap.dataset.anterior || '#'; ant.classList.toggle('pointer-events-none', !cap.dataset.anterior); ant.classList.toggle('opacity-40', !cap.dataset.anterior);
+        prox.href = cap.dataset.proximo || '#'; prox.classList.toggle('pointer-events-none', !cap.dataset.proximo); prox.classList.toggle('opacity-40', !cap.dataset.proximo);
+        document.querySelectorAll('[data-itens-caps] a').forEach(function (a) { a.classList.toggle('atual', a.dataset.url === cap.dataset.url); });
+        document.querySelector('[data-cap-atual]').textContent = 'Capítulo ' + cap.dataset.numero;
+    }
+
+    // ---------- Canvas (dificulta baixar as páginas) ----------
+    // Página que não abre (ainda não chegou ao R2, apagada...): o canvas vira o desenho "Página indisponível no momento"
+    // (templates/includes/sem_imagem.html); no modo <img> quem troca é o ouvinte global do base.html
+    function semPagina(canvas) {
+        if (!canvas.parentNode || !window.astraSemImagem) return;
+        var img = document.createElement('img');
+        img.className = canvas.className.replace(/(^|\s)(chapter-image-canvas|min-h-52)(?=\s|$)/g, ' ').trim();
+        img.alt = canvas.getAttribute('aria-label') || '';
+        window.astraSemImagem.trocar(img, 'pagina');
+        canvas.replaceWith(img);
+    }
+    function carregarCanvas(raiz) {
+        raiz.querySelectorAll('.chapter-image-canvas:not([data-pronto])').forEach(function (canvas) {
+            canvas.dataset.pronto = '1';
+            canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+            fetch(canvas.dataset.srcUrl)
+                .then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + r.statusText); return r.blob(); })
+                .then(function (blob) {
+                    var url = URL.createObjectURL(blob), img = new Image();
+                    img.onload = function () {
+                        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+                        canvas.getContext('2d').drawImage(img, 0, 0);
+                        canvas.classList.remove('min-h-52'); URL.revokeObjectURL(url);
+                    };
+                    img.onerror = function () { URL.revokeObjectURL(url); semPagina(canvas); };
+                    img.src = url;
+                })
+                .catch(function (e) { console.warn('Página não carregou:', canvas.getAttribute('aria-label'), e.message || e); semPagina(canvas); });
+        });
+    }
+    carregarCanvas(document);
+    if (window.astraCofre) window.astraCofre.carregar(document);   // Proteção VIP (static/js/cofre_vip.js)
+
+    // ---------- Rolagem infinita ----------
+    var fim = document.querySelector('[data-fim-leitura]'), carregando = false, infinitoLigado = false;
+    var rodape = document.querySelector('[data-rodape-capitulo]');
+    function ultimoCap() { var c = lista.querySelectorAll('[data-capitulo]'); return c[c.length - 1]; }
+    function prepararInfinito() {
+        var ligado = op.infinito && op.modo === 'vertical' && !!ultimoCap().dataset.proximo;
+        var emendados = lista.querySelectorAll('[data-capitulo]').length > 1;
+        fim.classList.toggle('hidden', !ligado);
+        // o rodapé tem os comentários do 1º capítulo: some enquanto a rolagem infinita carrega e, se já emendou
+        // outros capítulos, vira um cartão de fim com o link dos comentários do último
+        rodape.classList.toggle('hidden', ligado || emendados);
+        var cartaoFim = document.querySelector('[data-cartao-fim]');
+        if (emendados && !ligado && !cartaoFim) {
+            var ult = ultimoCap();
+            cartaoFim = document.createElement('div');
+            cartaoFim.dataset.cartaoFim = '1';
+            cartaoFim.className = 'cartao mx-auto my-10 max-w-xl p-6 text-center';
+            cartaoFim.innerHTML = '<p class="font-semibold text-white">Você chegou ao fim: Capítulo ' + ult.dataset.numero + '</p>' +
+                '<div class="mt-4 flex flex-wrap justify-center gap-2"><a class="btn-primario" href="' + ult.dataset.url + '#comentarios"><i class="fas fa-comments"></i> Comentários</a>' +
+                '<a class="btn-secundario" href="/minha-idola-favorita-pega-o-ultimo-trem/"><i class="fas fa-list"></i> Capítulos</a></div>';
+            lista.after(cartaoFim);
+        }
+        infinitoLigado = ligado;
+    }
+    // Carrega o próximo quando a pessoa já ROLOU e passou de 75% do último capítulo
+    // (as imagens só ganham altura ao carregar; olhar só o fim da página carregaria o próximo na hora de abrir)
+    function talvezCarregar() {
+        if (!infinitoLigado || carregando || window.scrollY < 50) return;
+        var r = ultimoCap().getBoundingClientRect();
+        if ((innerHeight - r.top) / r.height > 0.75 || r.bottom < innerHeight * 1.5) carregarProximo();
+    }
+    function divisor(cap) {
+        var d = document.createElement('div');
+        d.className = 'mx-auto my-8 flex max-w-3xl items-center gap-3 px-4 text-sm text-suave';
+        d.innerHTML = '<span class="h-px flex-1 bg-borda"></span><span>Fim do capítulo ' + cap.dataset.numero +
+            ' · <a href="' + cap.dataset.url + '#comentarios">comentários</a></span><span class="h-px flex-1 bg-borda"></span>';
+        return d;
+    }
+    function carregarProximo() {
+        var ultimo = ultimoCap(), url = ultimo.dataset.proximo;
+        if (carregando || !url) return;
+        carregando = true;
+        fim.querySelector('[data-carregando]').classList.remove('hidden');
+        fetch(url, { credentials: 'same-origin' })
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var novo = doc.querySelector('[data-capitulo]');
+                ultimo.after(divisor(ultimo));
+                if (!novo) {
+                    // capítulo VIP bloqueado (ou erro): avisa e para por aqui
+                    var aviso = document.createElement('div');
+                    aviso.className = 'cartao mx-auto my-6 max-w-xl p-6 text-center';
+                    aviso.innerHTML = '<p class="font-semibold text-white">O próximo capítulo não pôde ser carregado aqui.</p><p class="mt-1 text-sm text-suave">Ele pode ser exclusivo para VIP.</p><a class="btn-primario mt-4" href="' + url + '">Abrir o capítulo</a>';
+                    lista.appendChild(aviso);
+                    ultimo.dataset.proximo = '';
+                } else {
+                    lista.appendChild(document.importNode(novo, true));
+                    carregarCanvas(lista);
+                    if (window.astraCofre) window.astraCofre.carregar(lista);
+                    if (op.modo === 'paginado') modoPaginado(true);
+                }
+            })
+            .catch(function () { /* tenta de novo quando o fim aparecer outra vez */ })
+            .finally(function () { carregando = false; fim.querySelector('[data-carregando]').classList.add('hidden'); prepararInfinito(); });
+    }
+
+    // ---------- Página a página ----------
+    var paginaAtual = 0, contador = document.querySelector('[data-contador-paginas]');
+    function paginas() { return Array.prototype.slice.call(lista.querySelector('[data-capitulo] [data-paginas]').children); }
+    function mostrarPagina(n) {
+        var ps = paginas(); if (!ps.length) return;
+        paginaAtual = Math.max(0, Math.min(ps.length - 1, n));
+        ps.forEach(function (p, i) { p.classList.toggle('hidden', i !== paginaAtual); });
+        contador.textContent = (paginaAtual + 1) + ' / ' + ps.length;
+        progresso.style.width = ((paginaAtual + 1) / ps.length * 100) + '%';
+        window.scrollTo({ top: 0 });
+    }
+    function modoPaginado(ligar) {
+        contador.classList.toggle('hidden', !ligar);
+        if (ligar) { mostrarPagina(paginaAtual); }
+        else paginas().forEach(function (p) { p.classList.remove('hidden'); });
+    }
+    function avancar(dir) {
+        var ps = paginas(), cap = lista.querySelector('[data-capitulo]');
+        if (dir > 0 && paginaAtual >= ps.length - 1) { if (cap.dataset.proximo) location.href = cap.dataset.proximo; return; }
+        if (dir < 0 && paginaAtual <= 0) { if (cap.dataset.anterior) location.href = cap.dataset.anterior; return; }
+        mostrarPagina(paginaAtual + dir);
+    }
+    lista.addEventListener('click', function (e) {
+        if (op.modo !== 'paginado' || e.target.closest('a,button')) return;
+        avancar(e.clientX < innerWidth / 3 ? -1 : 1);
+    });
+
+    // ---------- Rolagem automática ----------
+    var rodando = false, ultimoQuadro = null, sobra = 0, botaoAuto = document.querySelector('[data-auto-botao]');
+    function quadro(t) {
+        if (!rodando) return;
+        if (ultimoQuadro !== null) {
+            sobra += (t - ultimoQuadro) / 1000 * op.velocidade * 30;
+            var passo = Math.floor(sobra);
+            if (passo >= 1) { window.scrollBy(0, passo); sobra -= passo; }
+            if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2 && !carregando) pararAuto();
+        }
+        ultimoQuadro = t; requestAnimationFrame(quadro);
+    }
+    function iniciarAuto() { rodando = true; ultimoQuadro = null; botaoAuto.querySelector('[data-auto-icone]').innerHTML = '<i class="fas fa-pause"></i>'; requestAnimationFrame(quadro); }
+    function pararAuto() { rodando = false; if (botaoAuto) botaoAuto.querySelector('[data-auto-icone]').innerHTML = '<i class="fas fa-play"></i>'; }
+    botaoAuto.addEventListener('click', function () { rodando ? pararAuto() : iniciarAuto(); });
+    ['wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (rodando && !e.target.closest('[data-auto-botao]')) pararAuto(); }, { passive: true }); });
+
+    // ---------- Teclado ----------
+    document.addEventListener('keydown', function (e) {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].indexOf(e.target.tagName) !== -1 || e.target.closest('details[open]')) return;
+        if (e.key === 'Escape') { opcoes(false); return; }
+        if (e.key === 'o' || e.key === 'O') { opcoes(!painel.classList.contains('aberto')); return; }
+        if (e.key === ' ' && op.auto && op.modo === 'vertical') { e.preventDefault(); rodando ? pararAuto() : iniciarAuto(); return; }
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (op.modo === 'paginado') { avancar(e.key === 'ArrowRight' ? 1 : -1); return; }
+        var alvo = document.querySelector(e.key === 'ArrowLeft' ? '[data-anterior]' : '[data-proximo]');
+        if (alvo && !alvo.classList.contains('pointer-events-none')) location.href = alvo.href;
+    });
+
+    // ---------- Áudio (01/12): volume, "música nos capítulos" e "começar sozinha", guardados neste navegador ----------
+    var audio = document.getElementById('bgm-audio');
+    var botoesMusica = document.querySelectorAll('[data-musica]');
+    var cfgAudio = {ligada: true, auto: false};
+    try { Object.assign(cfgAudio, JSON.parse(localStorage.getItem('astra_musica_cfg') || '{}')); } catch (e) {}
+    var volume = document.querySelector('[data-volume-musica]'), volumePct = document.querySelector('[data-volume-pct]');
+    var iconeVolume = document.querySelector('[data-icone-volume]'), mudo = document.querySelector('[data-mudo]');
+    var volumeAntes = 0.6, salvo = null;
+    try { salvo = localStorage.getItem('astra_musica_volume'); } catch (e) {}
+    var vol = salvo !== null && !isNaN(parseFloat(salvo)) ? Math.min(1, Math.max(0, parseFloat(salvo))) : 0.6;
+
+    function mostrarVolume() {
+        volume.value = vol;
+        volumePct.textContent = Math.round(vol * 100) + '%';
+        iconeVolume.className = 'fas ' + (vol === 0 ? 'fa-volume-mute' : vol < 0.5 ? 'fa-volume-down' : 'fa-volume-up');
+        mudo.title = vol === 0 ? 'Voltar o som' : 'Sem som';
+        mudo.setAttribute('aria-label', mudo.title);
+        if (audio) audio.volume = vol;
+    }
+    function guardarVolume() { try { localStorage.setItem('astra_musica_volume', String(vol)); } catch (e) {} }
+    volume.addEventListener('input', function () { vol = parseFloat(volume.value); mostrarVolume(); guardarVolume(); });
+    mudo.addEventListener('click', function () {
+        if (vol > 0) { volumeAntes = vol; vol = 0; } else { vol = volumeAntes || 0.6; }
+        mostrarVolume();
+        guardarVolume();
+    });
+
+    function tocar() { if (audio && cfgAudio.ligada) return audio.play(); return Promise.reject(); }
+    function aplicarAudio() {
+        document.querySelectorAll('[data-opcao-audio]').forEach(function (c) {
+            c.checked = !!cfgAudio[c.dataset.opcaoAudio];
+            if (c.dataset.opcaoAudio === 'auto') c.disabled = !cfgAudio.ligada;
+        });
+        botoesMusica.forEach(function (b) { b.hidden = !cfgAudio.ligada; });
+        if (!cfgAudio.ligada && audio && !audio.paused) audio.pause();
+    }
+    document.querySelectorAll('[data-opcao-audio]').forEach(function (c) {
+        c.addEventListener('change', function () {
+            cfgAudio[c.dataset.opcaoAudio] = c.checked;
+            try { localStorage.setItem('astra_musica_cfg', JSON.stringify(cfgAudio)); } catch (e) {}
+            aplicarAudio();
+        });
+    });
+
+    if (audio) {
+        botoesMusica.forEach(function (b) {
+            b.addEventListener('click', function () { if (audio.paused) tocar().catch(function (e) { if (e) console.error('Áudio:', e); }); else audio.pause(); });
+        });
+        var atualizarMusica = function () {
+            var tocando = !audio.paused;
+            botoesMusica.forEach(function (b) {
+                b.classList.toggle('tocando', tocando);
+                b.title = tocando ? 'Pausar trilha sonora' : 'Tocar trilha sonora';
+                b.querySelector('[data-icone-musica]').innerHTML = tocando ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-music"></i>';
+                var texto = b.querySelector('[data-texto-musica]');
+                if (texto) texto.textContent = tocando ? 'Pausar a música' : 'Tocar a música do capítulo';
+            });
+        };
+        audio.addEventListener('play', atualizarMusica);
+        audio.addEventListener('pause', atualizarMusica);
+        // começar sozinha: o navegador costuma barrar som sem um toque antes; aí espera o primeiro toque/tecla
+        if (cfgAudio.ligada && cfgAudio.auto) {
+            tocar().catch(function () {
+                var primeiro = function (e) {
+                    if (e.target.closest && e.target.closest('[data-musica], [data-opcao-audio], [data-mudo]')) return;
+                    ['pointerdown', 'keydown'].forEach(function (t) { document.removeEventListener(t, primeiro, true); });
+                    if (cfgAudio.ligada && cfgAudio.auto && audio.paused) tocar().catch(function () {});
+                };
+                ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, primeiro, true); });
+            });
+        }
+    }
+    mostrarVolume();
+    aplicarAudio();
+
+    // ---------- Reporte de erro (01/12) ----------
+    var reporte = document.querySelector('[data-reporte]');
+    if (reporte) {
+        var abrirReporte = function () {
+            opcoes(false);
+            reporte.classList.add('aberto');
+            var primeiro = reporte.querySelector('[data-tipo], [data-fechar-reporte]');
+            if (primeiro) primeiro.focus();
+        };
+        var fecharReporte = function () { reporte.classList.remove('aberto'); };
+        document.querySelectorAll('[data-abrir-reporte]').forEach(function (b) { b.addEventListener('click', abrirReporte); });
+        reporte.querySelectorAll('[data-fechar-reporte]').forEach(function (b) { b.addEventListener('click', fecharReporte); });
+        reporte.addEventListener('click', function (e) { if (e.target === reporte) fecharReporte(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && reporte.classList.contains('aberto')) fecharReporte(); });
+
+        var formReporte = reporte.querySelector('[data-form-reporte]');
+        if (formReporte) {
+            var tipoReporte = '', textoReporte = formReporte.querySelector('[data-texto-reporte]');
+            var enviarReporte = formReporte.querySelector('[data-enviar-reporte]'), msgReporte = formReporte.querySelector('[data-msg-reporte]');
+            var conferirReporte = function () {
+                formReporte.querySelector('[data-conta-reporte]').textContent = textoReporte.value.length + '/1000';
+                enviarReporte.disabled = !tipoReporte || textoReporte.value.trim().length < 10;
+            };
+            var mostrarMsg = function (texto, ok) {
+                msgReporte.textContent = texto;
+                msgReporte.className = 'rounded-lg px-3 py-2 text-sm ' + (ok ? 'bg-emerald-500/10 text-emerald-300' : 'bg-red-500/10 text-red-300');
+            };
+            formReporte.querySelectorAll('[data-tipo]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    tipoReporte = b.dataset.tipo;
+                    formReporte.querySelectorAll('[data-tipo]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+                    conferirReporte();
+                });
+            });
+            textoReporte.addEventListener('input', conferirReporte);
+            formReporte.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (enviarReporte.disabled) return;
+                enviarReporte.disabled = true;
+                var token = document.querySelector('[name=csrfmiddlewaretoken]');
+                fetch(formReporte.dataset.url, {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: {'Content-Type': 'application/json', 'X-CSRFToken': token ? token.value : ''},
+                    body: JSON.stringify({tipo: tipoReporte, descricao: textoReporte.value})
+                }).then(function (r) {
+                    return r.json().catch(function () { return {ok: false, erro: 'Não deu certo (erro ' + r.status + ').'}; });
+                }).then(function (d) {
+                    mostrarMsg(d.ok ? d.mensagem : (d.erro || 'Não deu certo.'), d.ok);
+                    if (d.ok) { textoReporte.value = ''; setTimeout(fecharReporte, 1800); }
+                }).catch(function () {
+                    mostrarMsg('Falha de conexão. Tente de novo.', false);
+                }).then(conferirReporte);
+            });
+        }
+    }
+
+    aplicar();
+});
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e1edc3e81470486c83412edc608eb8ae","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68d63114f95fd68',t:'MTc5NzA4NTQwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68d63114f95fd68',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

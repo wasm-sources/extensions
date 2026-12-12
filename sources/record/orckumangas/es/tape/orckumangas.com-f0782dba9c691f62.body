@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es" class="bg-canvas">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06050b">
+<meta name="fad74b6161742e3552d6f5afc80b79fa1aa52c22" content="fad74b6161742e3552d6f5afc80b79fa1aa52c22"><meta name="monetag" content="f21f19076e17f3903758384b5fd3af44">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>Chicas del Zodiaco · OrckuMangas</title>
+<link rel="icon" href="assets/mascota/favicon.ico">
+<link rel="apple-touch-icon" href="assets/mascota/icono-fondo-192.png">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tailwind-v2.css?v=1793593786">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1993896655620514" crossorigin="anonymous"></script>
+</head>
+<body class="bg-canvas font-sans text-ink antialiased" data-csrf="161fee5d1258ea8393a813a64274a087b93f95383e739d5228593e92c62974a0" data-sesion="0" data-adulto="0">
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white">Saltar al contenido</a>
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur">
+  <div class="flex h-16 items-center gap-4 px-4 md:px-8 xl:px-12">
+    <a href="/" class="flex min-h-11 items-center gap-2 text-xl font-extrabold tracking-tight">Orcku<span class="-ml-1.5 text-brand-400">Mangas</span><span class="gem" aria-hidden="true"></span></a>
+    <nav class="ml-6 hidden items-center gap-1 lg:flex" aria-label="Principal">
+      <a href="/" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink-mute hover:text-ink">Inicio</a>
+      <a href="/biblioteca" aria-current="page" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink">Explorar<span class="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-500"></span></a>
+      <a href="/novelas" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink-mute hover:text-ink">Novelas</a>
+      <a href="/biblioteca?original=1" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink-mute hover:text-ink">Originales</a>
+      <a href="/ranking" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink-mute hover:text-ink">Ranking</a>
+      <a href="/scans" class="relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors text-ink-mute hover:text-ink">Scans</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <form role="search" action="/buscador" method="get" class="relative hidden md:block" data-busqueda>
+        <label for="hq" class="sr-only">Buscar series</label>
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-mute"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <input id="hq" name="q" type="search" autocomplete="off" placeholder="Buscar series…" role="combobox" aria-expanded="false" aria-controls="hqRes" aria-autocomplete="list" class="h-10 w-40 rounded-full border border-line bg-card pl-9 pr-4 text-sm text-ink placeholder:text-ink-mute transition-all focus:w-56 focus:border-brand-500 focus:outline-none xl:w-64 xl:focus:w-80">
+        <div id="hqRes" role="listbox" aria-label="Resultados de búsqueda" hidden class="absolute right-0 top-full z-50 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-2xl border border-line-hi bg-card p-1 shadow-2xl"></div>
+      </form>
+      <button type="button" id="mSearchBtn" class="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-card md:hidden" aria-label="Buscar" aria-expanded="false" aria-controls="mSearch"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="/login" class="hidden h-10 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-ink-soft hover:text-ink md:inline-flex"><span class="hidden xl:inline">Iniciar sesión</span><span class="xl:hidden">Entrar</span></a>
+      <a href="/register" class="hidden h-10 items-center whitespace-nowrap rounded-full bg-brand-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 md:inline-flex">Registro</a>
+    </div>
+  </div>
+  <form id="mSearch" role="search" action="/buscador" method="get" class="hidden px-4 pb-3 md:hidden" data-busqueda>
+    <label for="hq2" class="sr-only">Buscar series</label>
+    <input id="hq2" name="q" type="search" autocomplete="off" placeholder="Buscar series…" role="combobox" aria-expanded="false" aria-controls="hq2Res" aria-autocomplete="list" class="h-11 w-full rounded-full border border-line bg-card px-4 text-sm text-ink placeholder:text-ink-mute focus:border-brand-500 focus:outline-none">
+    <div id="hq2Res" role="listbox" aria-label="Resultados de búsqueda" hidden class="mt-2 overflow-hidden rounded-2xl border border-line-hi bg-card p-1"></div>
+  </form>
+</header>
+
+
+<main id="contenido">
+<section class="relative isolate overflow-hidden" data-ficha="24">
+  <img src="uploads/covers/manga_24_1786087676.webp" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" style="filter:blur(40px);transform:scale(1.4);opacity:.75" aria-hidden="true">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/75 to-canvas/30" aria-hidden="true"></div>
+  <div class="relative z-10 px-4 pb-8 pt-6 md:px-8 md:pb-12 xl:px-12">
+    <nav aria-label="Ruta" class="text-sm text-ink-mute"><ol class="flex flex-wrap items-center gap-x-2">
+      <li><a class="hover:text-ink" href="/">Inicio</a></li><li aria-hidden="true">/</li>
+      <li><a class="hover:text-ink" href="/biblioteca?type=manhwa">Manhwa</a></li><li aria-hidden="true">/</li>
+      <li aria-current="page" class="max-w-[60vw] truncate text-ink-soft">Chicas del Zodiaco</li></ol></nav>
+    <div class="mt-6 grid grid-cols-[8rem_1fr] gap-x-5 gap-y-5 sm:grid-cols-[11rem_1fr] md:grid-cols-[14rem_1fr] md:gap-x-10 ">
+      <div class="self-start overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10 md:row-span-2"><img src="uploads/covers/manga_24_1786087676.webp" alt="Portada de Chicas del Zodiaco" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide">
+          <span class="rounded-full border border-line-hi bg-canvas/60 px-3 py-1 text-ink-soft">Manhwa</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line-hi bg-canvas/60 px-3 py-1 text-ink-soft">En pausa</span>
+        </div>
+        <h1 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight [text-wrap:balance] sm:text-3xl md:text-5xl">Chicas del Zodiaco</h1>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-soft">
+          <span class="inline-flex items-center gap-1.5" title="Calificación"><svg viewBox="0 0 24 24" class="h-4 w-4 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg><span class="sr-only">Calificación: </span><strong class="text-ink" data-rating-avg>4.6</strong><span class="text-ink-mute">(<span data-rating-total>10</span> votos)</span></span>
+          <span class="inline-flex items-center gap-1.5" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>31,626 lecturas</span>          <span class="inline-flex items-center gap-1.5" title="Capítulos"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="sr-only">Capítulos: </span>51 capítulos</span>          <span class="inline-flex items-center gap-1.5" title="Año"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="sr-only">Año: </span>2025</span>        </div>
+      </div>
+      <div class="col-span-2 min-w-0 md:col-span-1 md:col-start-2">
+        <ul class="flex flex-wrap gap-2"><li><a href="/biblioteca?genre=1" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Acción</a></li><li><a href="/biblioteca?genre=2" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Aventura</a></li><li><a href="/biblioteca?genre=3" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Fantasía</a></li><li><a href="/biblioteca?genre=4" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Comedia</a></li><li><a href="/biblioteca?genre=5" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Romance</a></li><li><a href="/biblioteca?genre=12" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Drama</a></li><li><a href="/biblioteca?genre=18" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Escolar</a></li><li><a href="/biblioteca?genre=20" class="inline-flex min-h-9 items-center rounded-full border border-line-hi bg-canvas/50 px-4 text-sm text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Recuentos de la Vida</a></li></ul>
+        <div class="mt-4 max-w-3xl"><p id="syn" class="line-clamp-3 whitespace-pre-line text-ink-soft md:line-clamp-4">Nina, una gata que no consiguió clasificarse en el juego para determinar los doce dioses del zodiaco, quedando en 13ª posición. Debido a Nina, el juego del zodiaco se reinicia después de miles de años, y los doce dioses descienden sobre el mundo. Lee Woo-joo, un ordinario estudiante de instituto, es irresistiblemente nombrado juez de la competición y debe hacer que los doce dioses participen en el juego, pero los doce dioses han descendido sobre las chicas que rodean a Woo-joo? ¡Una alegre y encantadora acción de fantasía de chicas con superpoderes!</p><button type="button" id="synBtn" class="mt-1 min-h-11 text-sm font-semibold text-brand-400 hover:text-brand-300" hidden aria-expanded="false">Leer más</button></div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <a href="/capitulo?id=690" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-7 text-sm font-bold text-white transition-colors hover:bg-brand-700 sm:w-auto"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Empezar a leer</a>
+          <a href="/login" class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-line-hi bg-canvas/50 px-5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-white aria-pressed:border-brand-500 aria-pressed:text-brand-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg>Inicia sesión para guardar</a>
+          <button type="button" id="shareBtn" data-url="https://orckumangas.com/ficha?id=24" data-titulo="Chicas del Zodiaco" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line-hi bg-canvas/50 text-ink-soft transition-colors hover:border-brand-500 hover:text-white" aria-label="Compartir"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="grid grid-cols-[minmax(0,1fr)] gap-10 px-4 pt-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:px-12">
+  <div class="min-w-0">
+    <div id="tabs" role="tablist" aria-label="Secciones de la serie" class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto border-b border-line px-4 md:mx-0 md:px-0">
+      <button type="button" role="tab" id="tab-caps" data-key="caps" aria-controls="panel-caps" aria-selected="true" tabindex="0" class="relative min-h-12 shrink-0 px-4 text-sm font-bold text-ink-mute transition-colors hover:text-ink aria-selected:text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand-500 after:opacity-0 aria-selected:after:opacity-100">Capítulos (51)</button>
+      <button type="button" role="tab" id="tab-info" data-key="info" aria-controls="panel-info" aria-selected="false" tabindex="-1" class="relative min-h-12 shrink-0 px-4 text-sm font-bold text-ink-mute transition-colors hover:text-ink aria-selected:text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand-500 after:opacity-0 aria-selected:after:opacity-100">Información</button>
+      <button type="button" role="tab" id="tab-com" data-key="com" aria-controls="panel-com" aria-selected="false" tabindex="-1" class="relative min-h-12 shrink-0 px-4 text-sm font-bold text-ink-mute transition-colors hover:text-ink aria-selected:text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand-500 after:opacity-0 aria-selected:after:opacity-100">Comentarios (3)</button>
+    </div>
+
+    <div id="panel-caps" role="tabpanel" aria-labelledby="tab-caps" class="pt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <form method="get" action="/ficha" class="flex items-center gap-2" role="search">
+          <input type="hidden" name="id" value="24"><input type="hidden" name="order" value="desc">          <label for="jump" class="sr-only">Ir al capítulo número</label>
+          <input id="jump" name="ir" type="number" step="any" min="0" inputmode="decimal" placeholder="Ir al capítulo…" class="h-11 w-44 rounded-full border border-line bg-card px-4 text-sm text-ink placeholder:text-ink-mute focus:border-brand-500 focus:outline-none">
+          <button type="submit" class="h-11 rounded-full border border-line-hi px-5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-white">Ir</button>
+        </form>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="viewGroup" role="group" aria-label="Vista de capítulos" class="inline-flex rounded-full border border-line-hi p-1">
+            <button type="button" data-view="thumbs" aria-pressed="true" class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-soft transition-colors hover:text-white aria-pressed:bg-brand-500 aria-pressed:text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>Miniaturas</button>
+            <button type="button" data-view="list" aria-pressed="false" class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-soft transition-colors hover:text-white aria-pressed:bg-brand-500 aria-pressed:text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Lista</button>
+          </div>
+          <a href="/ficha?id=24&amp;order=asc" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-hi px-4 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-500 hover:text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>Más antiguos primero</a>
+        </div>
+      </div>
+      <ul id="chList" data-vista="thumbs" class="mt-4 grid gap-x-6 gap-y-1 md:grid-cols-2">
+        <li id="ch-720" class="rounded-xl">
+          <a href="/capitulo?id=720" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 31</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>112</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="720" aria-pressed="false" aria-label="Me gusta del capítulo 31"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">1</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-719" class="rounded-xl">
+          <a href="/capitulo?id=719" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 30</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>109</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="719" aria-pressed="false" aria-label="Me gusta del capítulo 30"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-718" class="rounded-xl">
+          <a href="/capitulo?id=718" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 29</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>94</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="718" aria-pressed="false" aria-label="Me gusta del capítulo 29"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-717" class="rounded-xl">
+          <a href="/capitulo?id=717" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 28</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>96</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="717" aria-pressed="false" aria-label="Me gusta del capítulo 28"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-716" class="rounded-xl">
+          <a href="/capitulo?id=716" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 27</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>93</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="716" aria-pressed="false" aria-label="Me gusta del capítulo 27"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-715" class="rounded-xl">
+          <a href="/capitulo?id=715" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 26</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>89</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="715" aria-pressed="false" aria-label="Me gusta del capítulo 26"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-714" class="rounded-xl">
+          <a href="/capitulo?id=714" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 25</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>103</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="714" aria-pressed="false" aria-label="Me gusta del capítulo 25"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-713" class="rounded-xl">
+          <a href="/capitulo?id=713" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 24</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>116</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="713" aria-pressed="false" aria-label="Me gusta del capítulo 24"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-712" class="rounded-xl">
+          <a href="/capitulo?id=712" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 23</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>120</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="712" aria-pressed="false" aria-label="Me gusta del capítulo 23"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-711" class="rounded-xl">
+          <a href="/capitulo?id=711" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 22</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translation</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>117</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="711" aria-pressed="false" aria-label="Me gusta del capítulo 22"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-710" class="rounded-xl">
+          <a href="/capitulo?id=710" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 21</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translations</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>127</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="710" aria-pressed="false" aria-label="Me gusta del capítulo 21"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-709" class="rounded-xl">
+          <a href="/capitulo?id=709" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 20</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>173</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="709" aria-pressed="false" aria-label="Me gusta del capítulo 20"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-708" class="rounded-xl">
+          <a href="/capitulo?id=708" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 19</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>119</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="708" aria-pressed="false" aria-label="Me gusta del capítulo 19"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-707" class="rounded-xl">
+          <a href="/capitulo?id=707" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 18</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>115</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="707" aria-pressed="false" aria-label="Me gusta del capítulo 18"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-706" class="rounded-xl">
+          <a href="/capitulo?id=706" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 17</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>134</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="706" aria-pressed="false" aria-label="Me gusta del capítulo 17"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-705" class="rounded-xl">
+          <a href="/capitulo?id=705" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 16</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>114</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="705" aria-pressed="false" aria-label="Me gusta del capítulo 16"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-704" class="rounded-xl">
+          <a href="/capitulo?id=704" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 15</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>119</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="704" aria-pressed="false" aria-label="Me gusta del capítulo 15"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-703" class="rounded-xl">
+          <a href="/capitulo?id=703" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 14</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>132</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="703" aria-pressed="false" aria-label="Me gusta del capítulo 14"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-702" class="rounded-xl">
+          <a href="/capitulo?id=702" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 13</span></span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>109</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="702" aria-pressed="false" aria-label="Me gusta del capítulo 13"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+        <li id="ch-701" class="rounded-xl">
+          <a href="/capitulo?id=701" class="group flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-card/70">
+            <span class="ch-miniatura relative block aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-card ring-1 ring-white/5 sm:w-40" aria-hidden="true">
+              <img src="uploads/covers/manga_24_1786087676.webp" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover ">
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="truncate text-sm font-semibold group-hover:text-brand-300 text-ink">Capítulo 12</span></span>
+              <span class="mt-0.5 block truncate text-xs text-ink-soft">Orckuro Translation</span>
+              <span class="mt-0.5 flex items-center gap-3 text-xs text-ink-mute"><span class="inline-flex items-center gap-1" title="Lecturas"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Lecturas: </span>121</span>
+                <button type="button" class="chapter-like-btn inline-flex min-h-8 items-center gap-1 transition-colors hover:text-white aria-pressed:text-brand-300" data-chapter-id="701" aria-pressed="false" aria-label="Me gusta del capítulo 12"><svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="heart" d="M12 20s-7-4.4-9-9.2C1.8 7.5 3.7 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.1 0 5 3 3.8 6.3C19 15.6 12 20 12 20z"/></svg><span class="chapter-like-count">0</span></button></span>
+              <span class="block text-xs tabular-nums text-ink-dim">Orckuro Translations · 26/03/2026</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Páginas de capítulos">
+        <a href="/ficha?id=24&amp;order=desc" class="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors border-line text-ink-soft hover:text-white">Cap. 50.1 - 32</a>
+        <a href="/ficha?id=24&amp;page=2&amp;order=desc" aria-current="page" class="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors border-brand-500 bg-brand-500 text-white">Cap. 31 - 12</a>
+        <a href="/ficha?id=24&amp;page=3&amp;order=desc" class="inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors border-line text-ink-soft hover:text-white">Cap. 11 - 1</a>
+      </nav>
+    </div>
+
+    <div id="panel-info" role="tabpanel" aria-labelledby="tab-info" class="pt-6" hidden>
+      <dl class="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Autor</dt><dd class="mt-1 text-sm text-ink">Major</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Artista</dt><dd class="mt-1 text-sm text-ink">Jiji</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Año</dt><dd class="mt-1 text-sm text-ink">2025</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Estado</dt><dd class="mt-1 text-sm text-ink">En pausa</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Tipo</dt><dd class="mt-1 text-sm text-ink">Manhwa</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Scan</dt><dd class="mt-1 text-sm text-ink"><a class="text-brand-400 hover:text-brand-300" href="/scan?id=1">Orckuro Translations</a></dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Idioma</dt><dd class="mt-1 text-sm text-ink">Español</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Capítulos</dt><dd class="mt-1 text-sm text-ink">51</dd></div>
+        <div class="border-b border-line pb-3"><dt class="text-xs font-bold uppercase tracking-wide text-ink-mute">Última actualización</dt><dd class="mt-1 text-sm text-ink">17/07/2026</dd></div>
+      </dl>
+      <fieldset class="mt-10 rounded-2xl border border-line bg-card p-5">
+        <legend class="px-2 text-sm font-bold">Califica esta serie</legend>
+        <p class="text-sm text-ink-soft"><a href="/login" class="font-semibold text-brand-400 hover:text-brand-300">Inicia sesión</a> para calificar esta serie.</p>
+      </fieldset>
+    </div>
+
+    <div id="panel-com" role="tabpanel" aria-labelledby="tab-com" class="pt-6" hidden>
+      <section id="comentarios" data-comentarios data-ref="manga_id=24" aria-labelledby="h-com"><p class="rounded-2xl border border-line bg-card p-4 text-center text-sm text-ink-soft"><a href="/login" class="font-semibold text-brand-400 hover:text-brand-300">Inicia sesión</a> para comentar.</p><div class="mt-8 flex items-center justify-between gap-3"><h2 id="h-com" class="text-lg font-extrabold">3 comentarios</h2><form method="get" action="/orckumangas/ficha"><input type="hidden" name="id" value="24"><input type="hidden" name="order" value="desc"><label for="comSort" class="sr-only">Ordenar comentarios</label><select id="comSort" name="comment_sort" data-autoenviar class="min-h-11 rounded-full border border-line-hi bg-card px-4 text-sm font-semibold text-ink-soft focus:border-brand-500 focus:outline-none"><option value="recientes" selected>Más recientes</option><option value="populares">Más populares</option></select><noscript><button type="submit" class="ml-2 min-h-11 rounded-full border border-line-hi px-4 text-sm">Ordenar</button></noscript></form></div><ul id="commentsContainer" class="mt-2"><li class="border-t border-line py-5 first:border-t-0 comment" id="comment-186" data-id="186" data-raw="Esperando 2 temporada"><div class="flex gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-700 text-sm font-bold"><img src="uploads/avatars/74a4edc194fb10e5e3872f74111ef386.png" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 text-sm"><a href="/perfil?user_id=285" class="font-bold hover:text-brand-300">Sebastián Behelit</a><span class="text-xs text-ink-mute">19/07/2026</span></p><div class="comment-content mt-1 break-words text-sm text-ink-soft" data-id="186">Esperando 2 temporada</div><div class="mt-2 flex flex-wrap items-center gap-1 text-xs font-semibold text-ink-mute"><button type="button" class="like-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="186" aria-pressed="false"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="likes-count">0</span><span class="sr-only"> me gusta</span></button><button type="button" class="dislike-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="186" aria-pressed="false"><span class="inline-block rotate-180"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg></span><span class="dislikes-count">0</span><span class="sr-only"> no me gusta</span></button></div><ul class="replies mt-2"></ul></div></div></li><li class="border-t border-line py-5 first:border-t-0 comment" id="comment-99" data-id="99" data-raw="Hola"><div class="flex gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-700 text-sm font-bold">G</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 text-sm"><a href="/perfil?user_id=220" class="font-bold hover:text-brand-300">Gocuyancha</a><span class="text-xs text-ink-mute">27/05/2026</span></p><div class="comment-content mt-1 break-words text-sm text-ink-soft" data-id="99">Hola</div><div class="mt-2 flex flex-wrap items-center gap-1 text-xs font-semibold text-ink-mute"><button type="button" class="like-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="99" aria-pressed="false"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="likes-count">0</span><span class="sr-only"> me gusta</span></button><button type="button" class="dislike-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="99" aria-pressed="false"><span class="inline-block rotate-180"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg></span><span class="dislikes-count">1</span><span class="sr-only"> no me gusta</span></button></div><ul class="replies mt-2 border-l border-line pl-4"><li class="mt-4 comment" id="comment-100" data-id="100" data-raw="Que te pasa? que quieres amigos? :v"><div class="flex gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-700 text-sm font-bold"><img src="uploads/avatars/user_7_1774229083.jpg" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 text-sm"><a href="/perfil?user_id=7" class="font-bold hover:text-brand-300">Mocoloco</a><span class="inline-flex items-center gap-1 rounded-full bg-brand-900/50 px-2 py-0.5 text-[10px] font-bold uppercase text-brand-300"><span class="gem" aria-hidden="true"></span>Nazgûl</span><span class="text-xs text-ink-mute">28/05/2026</span></p><div class="comment-content mt-1 break-words text-sm text-ink-soft" data-id="100">Que te pasa? que quieres amigos? :v</div><div class="mt-2 flex flex-wrap items-center gap-1 text-xs font-semibold text-ink-mute"><button type="button" class="like-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="100" aria-pressed="false"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="likes-count">0</span><span class="sr-only"> me gusta</span></button><button type="button" class="dislike-btn inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:text-white aria-pressed:text-brand-300" data-id="100" aria-pressed="false"><span class="inline-block rotate-180"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg></span><span class="dislikes-count">0</span><span class="sr-only"> no me gusta</span></button></div><ul class="replies mt-2"></ul></div></div></li></ul></div></div></li></ul></section><script src="/assets/comentarios-v2.js" defer></script>    </div>
+  </div>
+
+  <aside class="space-y-10" aria-label="Complementos">
+    <div class="flex justify-center"></div>
+    <section aria-labelledby="h-sim">
+      <h2 id="h-sim" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight"><span class="gem" aria-hidden="true"></span>Series similares</h2>
+      <ul class="mt-3">
+        <li class="border-t border-line first:border-t-0"><a href="/ficha?id=2" class="group flex items-center gap-3 py-3">
+          <span class="block w-12 shrink-0 overflow-hidden rounded-md"><img src="uploads/covers/manga_2_1786087670.webp" alt="" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold transition-colors group-hover:text-brand-300">Escuela de la Calle</span><span class="mt-0.5 flex items-center gap-1 text-xs text-ink-mute">Acción · <svg viewBox="0 0 24 24" class="h-3 w-3 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>5</span></span></a></li>
+        <li class="border-t border-line first:border-t-0"><a href="/ficha?id=105" class="group flex items-center gap-3 py-3">
+          <span class="block w-12 shrink-0 overflow-hidden rounded-md"><img src="uploads/covers/manga_105_1786087688.webp" alt="" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold transition-colors group-hover:text-brand-300">Martillo Fantasma</span><span class="mt-0.5 flex items-center gap-1 text-xs text-ink-mute">Acción · <svg viewBox="0 0 24 24" class="h-3 w-3 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>5</span></span></a></li>
+        <li class="border-t border-line first:border-t-0"><a href="/ficha?id=106" class="group flex items-center gap-3 py-3">
+          <span class="block w-12 shrink-0 overflow-hidden rounded-md"><img src="uploads/covers/manga_106_1786087688.webp" alt="" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold transition-colors group-hover:text-brand-300">Mi Respuesta</span><span class="mt-0.5 flex items-center gap-1 text-xs text-ink-mute">Fantasía · <svg viewBox="0 0 24 24" class="h-3 w-3 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>5</span></span></a></li>
+        <li class="border-t border-line first:border-t-0"><a href="/ficha?id=103" class="group flex items-center gap-3 py-3">
+          <span class="block w-12 shrink-0 overflow-hidden rounded-md"><img src="uploads/covers/manga_103_1786087687.webp" alt="" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold transition-colors group-hover:text-brand-300">Demonios Del Fin Del Mundo</span><span class="mt-0.5 flex items-center gap-1 text-xs text-ink-mute">Acción · <svg viewBox="0 0 24 24" class="h-3 w-3 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>—</span></span></a></li>
+        <li class="border-t border-line first:border-t-0"><a href="/ficha?id=54" class="group flex items-center gap-3 py-3">
+          <span class="block w-12 shrink-0 overflow-hidden rounded-md"><img src="uploads/covers/manga_54_1786087679.webp" alt="" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></span>
+          <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold transition-colors group-hover:text-brand-300">¡Soy el unico que puede verlo!</span><span class="mt-0.5 flex items-center gap-1 text-xs text-ink-mute">Romance · <svg viewBox="0 0 24 24" class="h-3 w-3 text-star" fill="currentColor" stroke="none" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>5</span></span></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-scan">
+      <h2 id="h-scan" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight"><span class="gem" aria-hidden="true"></span>Publicado por</h2>
+      <a href="/scan?id=1" class="group mt-3 flex items-center gap-3 rounded-2xl border border-line bg-card p-3 transition-colors hover:border-brand-500/60">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-700"><img src="uploads/scans/logo_1_1784476141.webp" alt="" loading="lazy" class="h-full w-full object-cover"></span>
+        <span class="min-w-0"><span class="block truncate text-sm font-bold group-hover:text-brand-300">Orckuro Translations</span><span class="block text-xs text-ink-mute">18 series · Grupo fundador</span></span></a>
+      <ul class="mt-3 grid grid-cols-4 gap-2"><li><a href="/ficha?id=106" class="block overflow-hidden rounded-lg ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400/70" title="Mi Respuesta"><img src="uploads/covers/manga_106_1786087688.webp" alt="Mi Respuesta" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></a></li><li><a href="/ficha?id=54" class="block overflow-hidden rounded-lg ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400/70" title="¡Soy el unico que puede verlo!"><img src="uploads/covers/manga_54_1786087679.webp" alt="¡Soy el unico que puede verlo!" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></a></li><li><a href="/ficha?id=199" class="block overflow-hidden rounded-lg ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400/70" title="Teto x Egen"><img src="uploads/covers/manga_199_1786087698.webp" alt="Teto x Egen" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></a></li><li><a href="/ficha?id=232" class="block overflow-hidden rounded-lg ring-1 ring-white/5 transition hover:ring-2 hover:ring-brand-400/70" title="The Girl Who&#039;s Bad at Expressing Herself"><img src="uploads/covers/manga_232_1791346271.webp" alt="The Girl Who&#039;s Bad at Expressing Herself" loading="lazy" decoding="async" class="aspect-[2/3] w-full object-cover"></a></li></ul>
+    </section>
+  </aside>
+</div>
+<script src="/assets/ficha-v2.js" defer></script>
+</main>
+
+<footer class="mt-20 border-t border-line bg-ground px-4 pb-28 pt-12 md:px-8 lg:pb-10 xl:px-12">
+  <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <a href="/" class="flex min-h-11 items-center gap-2 text-xl font-extrabold tracking-tight">Orcku<span class="-ml-1.5 text-brand-400">Mangas</span><span class="gem" aria-hidden="true"></span></a>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-ink-mute">Manga, manhwa y novelas en español, hechos por una comunidad de scans. Leer siempre es gratis.</p>
+      <p class="mt-4 flex items-center gap-3 text-xs text-ink-mute"><img src="assets/mascota/avatar-192.png" width="40" height="40" alt="" aria-hidden="true" loading="lazy" class="h-10 w-10 rounded-full bg-card-hi object-cover object-top"><span><b class="font-bold text-ink-soft">Mithra</b>, la archivista, cuida la biblioteca.</span></p>
+    </div>
+    <nav aria-label="Explorar"><h2 class="text-sm font-bold text-ink">Explorar</h2><ul class="mt-3 space-y-2 text-sm text-ink-mute">
+      <li><a class="touch-link hover:text-ink" href="/biblioteca">Explorar series</a></li><li><a class="touch-link hover:text-ink" href="/mi_lista">Mi lista</a></li><li><a class="touch-link hover:text-ink" href="/novelas">Novelas</a></li><li><a class="touch-link hover:text-ink" href="/ranking">Ranking</a></li><li><a class="touch-link hover:text-ink" href="/scans">Scans</a></li></ul></nav>
+    <nav aria-label="Comunidad"><h2 class="text-sm font-bold text-ink">Comunidad</h2><ul class="mt-3 space-y-2 text-sm text-ink-mute">
+      <li><a class="touch-link hover:text-ink" href="/tablon">El tablón</a></li><li><a class="touch-link hover:text-ink" href="/suscriptores">Suscriptores</a></li><li><a class="touch-link hover:text-ink" href="https://discord.gg/a6D6J4hGay" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a class="touch-link hover:text-ink" href="https://www.facebook.com/OrckuroTV2" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a class="touch-link hover:text-ink" href="https://orckumangas.com/downloads/OrckuApp.apk">Descargar la app</a></li></ul></nav>
+    <nav aria-label="Legal"><h2 class="text-sm font-bold text-ink">Legal</h2><ul class="mt-3 space-y-2 text-sm text-ink-mute">
+      <li><a class="touch-link hover:text-ink" href="/dmca">Derechos de autor y retiradas</a></li><li><a class="touch-link hover:text-ink" href="/privacidad">Política de privacidad</a></li><li><a class="touch-link hover:text-ink" href="/terminos">Términos de uso</a></li><li><a class="touch-link hover:text-ink" href="/contacto">Acerca de y contacto</a></li></ul></nav>
+  </div>
+  <p class="mt-10 border-t border-line pt-6 text-xs text-ink-dim">© 2026 OrckuMangas. Todo el contenido pertenece a sus autores y editoriales.</p>
+</footer>
+
+<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-canvas/95 backdrop-blur lg:hidden" style="padding-bottom:env(safe-area-inset-bottom)" aria-label="Navegación móvil">
+  <a href="/" class="relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold text-ink-mute"><svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a href="/biblioteca" aria-current="page" class="relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold text-brand-400"><span class="gem absolute top-1.5" style="right:calc(50% - 18px)" aria-hidden="true"></span><svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explorar</a>
+  <a href="/novelas" class="relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold text-ink-mute"><svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg>Novelas</a>
+  <a href="/mi_lista" class="relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold text-ink-mute"><svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Mi lista</a>
+  <a href="/login" class="relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold text-ink-mute"><svg viewBox="0 0 24 24" class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Cuenta</a>
+</nav>
+
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-24 z-[70] flex justify-center px-4 lg:bottom-8"></div>
+<script src="assets/sitio-v2.js?v=1791851360" defer></script>
+
+<script type="application/json" id="anuncio-datos" data-x="&lt;svg viewBox=&quot;0 0 24 24&quot; class=&quot;h-5 w-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6 6 18&quot;/&gt;&lt;/svg&gt;">{"id":2,"titulo":"Cambios en los anuncios","texto":"\u003Cp class=\u0022mt-2 first:mt-0\u0022\u003EPara cubrir el alojamiento y el mantenimiento del sitio, sumamos nuevos formatos de anuncios:\u003C\/p\u003E\u003Cul class=\u0022mt-3 space-y-1.5\u0022\u003E\u003Cli class=\u0022flex gap-2.5\u0022\u003E\u003Cspan class=\u0022gem mt-2 shrink-0\u0022 aria-hidden=\u0022true\u0022\u003E\u003C\/span\u003E\u003Cspan\u003EAl cambiar de página, a veces verás un anuncio a pantalla completa que puedes cerrar.\u003C\/span\u003E\u003C\/li\u003E\u003Cli class=\u0022flex gap-2.5\u0022\u003E\u003Cspan class=\u0022gem mt-2 shrink-0\u0022 aria-hidden=\u0022true\u0022\u003E\u003C\/span\u003E\u003Cspan\u003EEn el lector hay un banner al inicio, una barra pequeña sobre la navegación que se esconde mientras lees y un recuadro a mitad del capítulo. Todos se cierran con la X.\u003C\/span\u003E\u003C\/li\u003E\u003C\/ul\u003E\u003Cp class=\u0022mt-2 first:mt-0\u0022\u003ECuidamos que no interrumpan la lectura. Si alguno te molesta o no se puede cerrar, avísanos en el tablón o en Discord.\u003C\/p\u003E\u003Cp class=\u0022mt-2 first:mt-0\u0022\u003ELeer en OrckuMangas sigue y seguirá siendo gratis. Si quieres leer sin anuncios, puedes apoyarnos en Patreon.\u003C\/p\u003E","imagen":"","boton":"Apoyar en Patreon","enlace":"https:\/\/www.patreon.com\/cw\/OrckuroTranslations","fecha":"20 de noviembre de 2026"}</script>
+<script src="assets/anuncio-v2.js?v=1795217093" defer></script>
+
+<script>(function(s){s.dataset.zone='12311924',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='12311926',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(){try{if(sessionStorage.getItem('orcku_ab'))return;sessionStorage.setItem('orcku_ab','1')}catch(e){return}var c=document.createElement('div');c.className='adsbox ad-banner pub_300x250 textads banner-ads';c.style.cssText='position:absolute;left:-9999px;width:1px;height:1px';c.innerHTML='&nbsp;';document.body.appendChild(c);var enviar=function(b){var f=new FormData();f.append('b',b?'1':'0');try{navigator.sendBeacon('/api-php/adblock_ping.php',f)}catch(e){}};setTimeout(function(){var oculto=!c.offsetHeight||getComputedStyle(c).display==='none';c.remove();if(oculto){enviar(true);return}fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',{method:'HEAD',mode:'no-cors',cache:'no-store'}).then(function(){enviar(false)},function(){enviar(true)})},1500)})()</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cf3b650efe1744fc82937a89855355ee","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

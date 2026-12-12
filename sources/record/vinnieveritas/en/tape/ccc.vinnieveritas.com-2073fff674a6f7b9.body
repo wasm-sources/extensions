@@ -1,0 +1,290 @@
+<html>
+<head>
+<link rel="icon" type="image/png" href="./favicon.png">
+<!--<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">-->
+<meta name="viewport" content="width=device-width">
+<title>Vinnie Veritas CCC</title>
+
+ 
+<link type="text/css" rel="stylesheet" href="main.css">
+</head>
+
+
+<script>
+
+function getCookie(name) {
+  // Add a semicolon and space to the beginning of the cookie string
+  // to ensure consistent parsing, even for the first cookie.
+  const nameEQ = name + "=";
+  const ca = document.cookie.split(';'); // Split all cookies into an array
+
+  for (let i = 0; i < ca.length; i++) {
+    let c = ca[i];
+    // Trim leading whitespace from the cookie string
+    while (c.charAt(0) === ' ') {
+      c = c.substring(1);
+    }
+    // Check if this cookie starts with the desired name
+    if (c.indexOf(nameEQ) === 0) {
+      // Return the decoded value of the cookie
+      return decodeURIComponent(c.substring(nameEQ.length, c.length));
+    }
+  }
+  return 0; // Return null if the cookie is not found
+}
+
+
+function dasStart()
+{
+	let _la = "en";
+	if(getCookie("cccLang"))
+	{
+		_la = getCookie("cccLang")
+
+	}
+	changeLang(_la);
+
+	let _dark = "no";
+
+	if(getCookie("cccDark"))
+	{
+		_dark = getCookie("cccDark")
+
+	}
+
+	if(_dark === "no")
+	{
+		exitDarkMode();
+	}
+	else
+	{
+		enterDarkMode();
+	}
+
+}
+
+function dasScroll()
+{
+
+
+}
+
+function changeLang(languageCode) {
+
+	document.cookie = "cccLang=" + languageCode + "; path=/";
+	
+	console.log("changeLang", languageCode);
+	
+    Array.from(document.getElementsByClassName('crazylan')).forEach(function (elem) {
+        if (elem.classList.contains('crazylan-' + languageCode)) {
+             elem.style.display = 'block';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+	
+	Array.from(document.getElementsByClassName('videolan')).forEach(function (elem) {
+        if (elem.classList.contains('videolan-' + languageCode)) {
+             elem.style.display = 'inline';
+        }
+        else {
+             elem.style.display = 'none';
+        }
+    });
+}
+
+function changeToComic(_name)
+{
+	//console.log("change to comic ", _name);
+	window.location.href = "./"+_name+".php";
+}
+function enterDarkMode()
+{
+	Array.from(document.getElementsByClassName('lightmode')).forEach(function (elem) {
+        
+             elem.style.display = 'none';
+        
+    });
+
+	Array.from(document.getElementsByClassName('darkmode')).forEach(function (elem) {
+        
+             elem.style.display = 'inline';
+        
+    });
+
+	document.body.style.backgroundColor = "#000000";
+
+	document.cookie = "cccDark=yes; path=/";
+
+}
+
+function exitDarkMode()
+{
+	Array.from(document.getElementsByClassName('lightmode')).forEach(function (elem) {
+        
+             elem.style.display = 'inline';
+        
+    });
+
+	Array.from(document.getElementsByClassName('darkmode')).forEach(function (elem) {
+        
+             elem.style.display = 'none';
+        
+    });
+
+	document.body.style.backgroundColor = "#FFFFFF";
+
+	document.cookie = "cccDark=no; path=/";
+
+}
+
+function goToVV()
+{
+
+window.location.href = "https://www.vinnieveritas.com";
+}
+
+function goToAbout()
+{
+window.location.href = "./about.php";
+	
+}
+
+function goToArch()
+{
+window.location.href = "./archiveIndex.php";
+
+}
+
+function goToIndex()
+{
+window.location.href = "./index.php";
+
+}
+
+</script>
+
+<body onload="dasStart();" onscroll="dasScroll();">
+
+
+<div class="cccmenu" >
+<!--<img onclick="changeLang('en');" class="lanicon" src="./img/united-kingdom.png"/>
+<img onclick="changeLang('es');"  class="lanicon" src="./img/spain.png"/>-->
+<div class="cccmenuTitle">
+	<div class="cccmenuOptTitle crazylan crazylan-en" onclick="goToIndex()">
+CCC:The city of opportunities.
+	</div>
+	<div class="cccmenuOptTitle crazylan crazylan-es" onclick="goToIndex()">
+CCC:La ciudad de las oportunidades.
+	</div>
+</div>
+<div class="cccmenuOptions">
+	
+	
+	
+	<div class="cccmenuOpt" onclick="goToVV()">VVCOM</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="goToAbout()">About</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="goToAbout()">Info</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="goToArch()">Archive</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="goToArch()">Archivo</div>
+	<div class="cccmenuOpt crazylan crazylan-en" onclick="changeLang('es');">Spanish</div>
+	<div class="cccmenuOpt crazylan crazylan-es" onclick="changeLang('en');">English</div>
+</div>
+</div>
+
+<div id="cccStartId" class="cccMain">
+<br>
+<br>
+<br>
+
+
+
+
+
+<div class="cccColumnsInd">
+	<div class="cccLeftInd">
+		<div class="cccArchiveEntry" style="font-weight: bold">ESPAÑOL</div>
+		<div class="cccArchiveEntry" onclick='changeToComic("CCC027")'>#CCC CCC027</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC026")'>#CCC CCC026</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC025")'>#CCC CCC025</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC024")'>#CCC CCC024</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC023")'>#CCC CCC023</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC022")'>#CCC CCC022</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC021")'>#CCC CCC021</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC020")'>#CCC CCC020</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC019")'>#CCC CCC019</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC018")'>#CCC CCC018</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC017")'>#CCC CCC017</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC016")'>#CCC CCC016</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC015")'>#CCC CCC015</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC014")'>#CCC CCC014</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC013")'>#CCC CCC013</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC012")'>#CCC CCC012</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC011")'>#CCC CCC011</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC010")'>#CCC CCC010</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC009")'>#CCC CCC009</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC008")'>#CCC CCC008</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC007")'>#CCC CCC007</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC006")'>#CCC CCC006</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC005")'>#CCC CCC005</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC004")'>#CCC CCC004</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC003")'>#CCC CCC003</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC002")'>#CCC CCC002</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC001")'>#CCC CCC001</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC000")'>#CCC CCC000</div>
+	</div>
+
+	<div class="cccRightInd">
+		<div class="cccArchiveEntry" style="font-weight: bold">ENGLISH</div>
+		<div class="cccArchiveEntry" onclick='changeToComic("CCC027")'>#CCC CCC027</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC026")'>#CCC CCC026</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC025")'>#CCC CCC025</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC024")'>#CCC CCC024</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC023")'>#CCC CCC023</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC022")'>#CCC CCC022</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC021")'>#CCC CCC021</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC020")'>#CCC CCC020</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC019")'>#CCC CCC019</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC018")'>#CCC CCC018</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC017")'>#CCC CCC017</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC016")'>#CCC CCC016</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC015")'>#CCC CCC015</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC014")'>#CCC CCC014</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC013")'>#CCC CCC013</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC012")'>#CCC CCC012</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC011")'>#CCC CCC011</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC010")'>#CCC CCC010</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC009")'>#CCC CCC009</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC008")'>#CCC CCC008</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC007")'>#CCC CCC007</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC006")'>#CCC CCC006</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC005")'>#CCC CCC005</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC004")'>#CCC CCC004</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC003")'>#CCC CCC003</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC002")'>#CCC CCC002</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC001")'>#CCC CCC001</div>
+<div class="cccArchiveEntry" onclick='changeToComic("CCC000")'>#CCC CCC000</div>
+	</div>
+</div>
+
+<div class="lightmode" onclick="enterDarkMode()">
+	Enter Dark Mode
+</div>
+
+<div class="darkmode" onclick="exitDarkMode()">
+	Exit Dark Mode
+</div>
+
+<div>
+Powered by <a href="https://www.hollowgames.com.mx"> Hollow Games </a> &nbsp; Vinnie Veritas © 2025
+</div>
+
+</div>
+
+
+</body>
+
+
+
+</html>

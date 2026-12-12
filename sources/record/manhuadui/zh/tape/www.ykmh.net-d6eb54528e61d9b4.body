@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="renderer" content="webkit">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="MobileOptimized" content="320">
+    <meta name="applicable-device" content="pc">
+        <title>漫画列表        - 优酷漫画</title>
+    <meta http-equiv="mobile-agent" content="format=[wml|xhtml|html5]; url=https://m.ykmh.net/list/click/" /><link rel="miphtml" href="https://m.ykmh.net/list/click/">
+    <meta name="keywords" content="优酷漫画,日漫,日本漫画,少女漫画,漫画堆,漫画呗,漫画袋">
+<meta name="description" content="优酷漫画:海量日本漫画任你看,日漫追番必备精品网站,每天更新最快最全的日本热门漫画。精品日本漫画：一拳超人,海贼王,石纪元,进击的巨人,食戟之灵,境界触发者,鬼灭之刃,黑色五叶草。">
+<meta name="csrf-param" content="_csrf">
+    <meta name="csrf-token" content="W9NRuIdYBIKPzcttpnuyP72-73LSyvWvMgVEVgw-zgAB6zTB8R8y4_idriTMS_gJ9eGJCoeAgMN1biIgf2uvcQ==">
+
+<link href="/assets/3303684f/css/font-awesome.min.css" rel="stylesheet">
+<link href="/assets/b7824f4a/css/bootstrap.css" rel="stylesheet">
+<link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+<link href="/css/main.css" rel="stylesheet">
+<link href="/assets/f33986aa/css/common.css" rel="stylesheet">
+<link href="/assets/f33986aa/css/list.css" rel="stylesheet">
+<script src="/js/phone.js"></script>
+<script>;phone.check("https://m.ykmh.net");</script>
+    </head>
+<body class="clearfix">
+<!--[if lte IE 8]>
+<div class="ie8-warning-mask"></div>
+<div id="ie8-warning"><p>本页面采用HTML5+CSS3，您正在使用老版本 Internet Explorer ，在本页面的显示效果可能有差异。建议您升级到 <a
+        href="http://www.microsoft.com/china/windows/internet-explorer/" target="_blank">Internet Explorer 11</a>
+    或以下浏览器：
+    <br>
+    <a href="http://www.mozillaonline.com/"><img src="https://js.haotuyk.top/images/etc/browser-firefox.png" alt=""></a> /
+    <a href="http://www.baidu.com/s?wd=google%E6%B5%8F%E8%A7%88%E5%99%A8"><img src="https://js.haotuyk.top/images/etc/browser-chrome.png" alt=""></a> /
+    <a href="http://www.operachina.com/"><img src="https://js.haotuyk.top/images/etc/browser-opera.png" alt=""></a></p>
+</div>
+<![endif]-->
+<!--全站头部导航 开始-->
+<div class="mainNav">
+    <div class="mainNav_inner">
+        <div id="w4" class="mainNav_in_l"><a href="https://m.ykmh.net" target="_blank">优酷漫画</a></div>        <div class="mainNav_in_r" id="mainNav_in_r">
+            <ul class="user-login">
+                <li id="login_id_li"><a id="login_id" href="/login/">登录</a>|</li>
+                <li><a id="register_id" href="/register/">注册</a></li>
+            </ul>
+            <ul class="mainNav_dl user-action" id="mainNavDl">
+                <li>
+                    <img class="usr_im" id="avatar" src=""/>
+                    <a id="username" class="c_1" href="/member/" target="_blank"></a>                </li>
+                <li id="quit"><a href="/logout/">退出</a>|</li>
+                <li>
+                    <a href="/member/unread/">订阅<span class="c_2"  id="update_notice"> (<em id="update_count"></em>)</span></a>                    |
+                </li>
+                <li><a href="/member/" target="_blank">会员中心</a>|</li>
+                <li id="bookshelf">
+                    <span class="span_icon"></span><a class="c_1" href="/member/subscribe/">我的书架</a>                    <div class="book_wrap">
+                        <div class="book_open clearfix" id="bookOpen">
+                            <ul class="book_open_tabs tabs" id="head_nav_tab">
+                                <li class="font fl"><a href="#subscribe-list" data-toggle="tab">我的订阅</a></li>
+                                <li class="font fr active"><a href="#history-list" data-toggle="tab">观看历史</a></li>
+                            </ul>
+                            <span class="top"></span>
+                            <div class="head_nav_con tab-content" id="subscribe-list">
+                                <ul class="book_con_li">
+                                </ul>
+                            </div>
+                            <div class="head_nav_con tab-content active" id="history-list">
+                                <ul class="book_con_li">
+                                    <div class="no_content">你还没有观看过作品哦</div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+<!--全站头部导航 结束-->
+<!--head topTheme 开始-->
+<div class="topTheme autoHeight">
+    <div class="topTheme_inner autoHeight">
+        <div class="dmzj-logo">
+	<a class="logo" href="/"><img src="/images/ykmh_logo.png" alt="优酷漫画"></a>
+        </div>
+        
+        <!--搜素 开始-->
+        <div class="topTheme_in_search">
+            <div class="topTheme_in_search_input">
+                <div class="topTheme_search_input" tabindex="0" style="outline:none;">
+                    <input type="text" class="search_input_l" id="keywords" name="keywords" placeholder="请输入关键字..."
+                           autocomplete="off" style="color: rgb(153, 153, 153);">
+                    <input type="button" class="search_input_r" id="btnSearch" value="">
+                    <ul class="messagSjr autoHeight" style="display: none;" id="search-results"></ul>
+                </div>
+                <!--热门关键词-->
+                <ul id="w6" class="sear_keyword"><li data-key="1477"><a href="https://www.ykmh.net/manhua/Fatexyuejibenziheji/">Fate x 月姬本子合集</a></li>
+<li data-key="4933"><a href="https://www.ykmh.net/manhua/kuweizhihuashangdeyanlei/">枯萎之花上的眼泪</a></li>
+<li data-key="6"><a href="https://www.ykmh.net/manhua/yiquanchaoren/">一拳超人</a></li>
+<li data-key="465"><a href="https://www.ykmh.net/manhua/huifushushidechonglairensheng/">回复术士的重来人生</a></li>
+<li data-key="3787"><a href="https://www.ykmh.net/manhua/bushanchangyurenjiaowangdeguafuxuenvhezuzhoujiezhi/">不擅长与人交往的寡妇雪女和诅咒戒指</a></li>
+<li data-key="1254"><a href="https://www.ykmh.net/manhua/yuqingnvshendekewang/">欲情女神的渴望</a></li>
+<li data-key="8"><a href="https://www.ykmh.net/manhua/haizeiwang/">海贼王</a></li>
+<li data-key="5915"><a href="https://www.ykmh.net/manhua/youerzhihua/">诱饵之花</a></li>
+<li data-key="362"><a href="https://www.ykmh.net/manhua/zhongmodenvwushen/">终末的女武神</a></li>
+<li data-key="284"><a href="https://www.ykmh.net/manhua/zaiyishijiemigongkaihougong/">在异世界迷宫开后宫</a></li>
+<li data-key="7"><a href="https://www.ykmh.net/manhua/jinjidejuren/">进击的巨人</a></li>
+<li data-key="1731"><a href="https://www.ykmh.net/manhua/zangsongdefulilian/">葬送的芙莉莲</a></li></ul>                <!--热门关键词-->
+            </div>
+            <!--公告-->
+            <div class="announce">
+                            </div>
+            <!--公告 结束-->
+        </div>
+        <!--搜素 结束-->
+    </div>
+    <div class="topTheme_nav">
+        <!--主导航栏 开始-->
+        <div class="topTheme_nav_in">
+            <!--导航栏-->
+            <ul class="topTheme_nav_inl">
+                <li><a class="" href="/">首页</a></li>
+                <li><a class="" href="/list/shaonian/">少年</a></li>
+                <li><a class="" href="/list/shaonv/">少女</a></li>
+                <li><a class="" href="/list/qingnian/">青年</a></li>
+                <li><a class="" href="/list/lianzai/">连载</a></li>
+                <li><a class="" href="/list/wanjie/">完结</a></li>
+                <li><a class="" href="/update/">最近更新</a></li>
+                <li><a class="" href="/rank/">排行榜</a></li>
+                <li><a class="cur " href="/list/">全部漫画</a></li>
+            </ul>
+            <!--导航栏 结束-->
+            <!--上传漫画-->
+            <div class="topTheme_nav_inr">
+                <a href="/member/index/" target="_blank">上传漫画</a>            </div>
+            <!--上传漫画 结束-->
+        </div>
+
+    </div>
+    <!--topTheme 结束-->
+</div>
+<!--head topTheme 结束-->
+
+<div class="wrap_mhlist autoHeight">
+
+    <div class="wrap_mhlist_l con_left autoHeight">
+        <div class="wrap_list_head">
+            <div class="list_head_mid">
+                <div class="head_title">
+                    <span class="head_ico_o"></span>
+
+                    <h2>漫画<em class="c_3">列表</em></h2>
+                </div>
+                <ul class="pagination"><li class="first"><a href="/list/click/?page=1" data-page="0">首页</a></li>
+<li class="prev"><a href="/list/click/?page=1" data-page="0">上一页</a></li>
+<li><a href="/list/click/?page=1" data-page="0">1</a></li>
+<li class="active"><a href="/list/click/?page=2" data-page="1">2</a></li>
+<li><a href="/list/click/?page=3" data-page="2">3</a></li>
+<li><a href="/list/click/?page=4" data-page="3">4</a></li>
+<li><a href="/list/click/?page=5" data-page="4">5</a></li>
+<li><a href="/list/click/?page=6" data-page="5">6</a></li>
+<li class="next"><a href="/list/click/?page=3" data-page="2">下一页</a></li>
+<li class="last"><a href="/list/click/?page=211" data-page="210">尾页</a></li></ul>            </div>
+        </div>
+        <div class="wrap_list_con autoHeight">
+            <div class="autoHeight">
+            <span class="list_con_t">排序：</span>
+            <ul class="sorter clearfix">
+<li><a href="/list/post/?page=2" data-sort="post">按发布排序</a></li>
+<li><a href="/list/update/?page=2" data-sort="update">按更新排序</a></li>
+<li><a class="asc" href="/list/-click/?page=2" data-sort="-click">按点击排序</a></li>
+</ul>            <span class="comi_num">共<em class="c_6">7594</em>部漫画</span>
+            </div>
+            <div class="tab-con tab-content-selected autoHeight">
+                <div id="w0" class="list-view"><ul class='list_con_li clearfix'><li class="list-comic" data-key="737">    <a class="comic_img" href="https://www.ykmh.net/manhua/dianjuren/"><img src="https://js.haotuyk.top/images/cover/202012/16084653791po9SqFgOAv5_Z2M.jpg" alt="电锯人" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="电锯人">
+    <h3><a href="https://www.ykmh.net/manhua/dianjuren/">电锯人</a></h3>
+    <p>作者：藤本タツキ</p>
+    <p>类型：格斗/热血/魔幻</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/dianjuren/301051.html">第232话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/dianjuren/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="4712">    <a class="comic_img" href="https://www.ykmh.net/manhua/xiangwoqiqiu/"><img src="https://js.haotuyk.top/images/cover/202409/1725930204IDYcU7fBEEoEEzQ_.jpg" alt="向我乞求" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="向我乞求">
+    <h3><a href="https://www.ykmh.net/manhua/xiangwoqiqiu/">向我乞求</a></h3>
+    <p>作者：아이린 리베냐 이서</p>
+    <p>类型：#爱情/#TL</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/xiangwoqiqiu/299765.html">第67话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xiangwoqiqiu/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="344">    <a class="comic_img" href="https://www.ykmh.net/manhua/bukanyiji/"><img src="https://js.haotuyk.top/images/cover/201809/1535963933498pyDa6THGObsBa.jpg" alt="不堪一击" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="不堪一击">
+    <h3><a href="https://www.ykmh.net/manhua/bukanyiji/">不堪一击</a></h3>
+    <p>作者：色白好</p>
+    <p>类型：爱情/生活</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/bukanyiji/322470.html">第52话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/bukanyiji/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="10">    <a class="comic_img" href="https://www.ykmh.net/manhua/wodeyingxiongxueyuan/"><img src="https://js.haotuyk.top/images/cover/201807/1531391400t6AOUKc5XAAfy0xw.jpg" alt="我的英雄学院" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="我的英雄学院">
+    <h3><a href="https://www.ykmh.net/manhua/wodeyingxiongxueyuan/">我的英雄学院</a></h3>
+    <p>作者：堀越耕平</p>
+    <p>类型：热血/竞技/幻想</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/wodeyingxiongxueyuan/319115.html">特别短篇</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/wodeyingxiongxueyuan/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="13">    <a class="comic_img" href="https://www.ykmh.net/manhua/DrSTONEshijiyuan/"><img src="https://js.haotuyk.top/images/cover/201909/1568352751XO9TyKiPGOP0G-9s.jpg" alt="Dr.STONE 石纪元" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="Dr.STONE 石纪元">
+    <h3><a href="https://www.ykmh.net/manhua/DrSTONEshijiyuan/">Dr.STONE 石纪元</a></h3>
+    <p>作者：稻垣理一郎,Boichi</p>
+    <p>类型：冒险/魔幻</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/DrSTONEshijiyuan/51454.html">175话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/DrSTONEshijiyuan/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="620">    <a class="comic_img" href="https://www.ykmh.net/manhua/pingxingtiantang/"><img src="https://js.haotuyk.top/images/cover/201807/1531391417l50yhAyVUl2-OOBK.jpg" alt="平行天堂" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="平行天堂">
+    <h3><a href="https://www.ykmh.net/manhua/pingxingtiantang/">平行天堂</a></h3>
+    <p>作者：冈本伦</p>
+    <p>类型：魔法</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/pingxingtiantang/328079.html">第347话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/pingxingtiantang/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2035">    <a class="comic_img" href="https://www.ykmh.net/manhua/guaishou8hao/"><img src="https://js.haotuyk.top/images/cover/202108/1629478203VQDz4q6DvlLeK0Kx.jpg" alt="怪兽8号" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="怪兽8号">
+    <h3><a href="https://www.ykmh.net/manhua/guaishou8hao/">怪兽8号</a></h3>
+    <p>作者：松本直也</p>
+    <p>类型：冒险/热血</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/guaishou8hao/284623.html">最终话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/guaishou8hao/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="26">    <a class="comic_img" href="https://www.ykmh.net/manhua/zhoushuhuizhan/"><img src="https://js.haotuyk.top/images/cover/201907/1562643459x4dnhvVQlq-8cMkI.jpg" alt="咒术回战" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="咒术回战">
+    <h3><a href="https://www.ykmh.net/manhua/zhoushuhuizhan/">咒术回战</a></h3>
+    <p>作者：芥见下々</p>
+    <p>类型：冒险/奇幻</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/zhoushuhuizhan/207072.html">第147话 熊猫也会哭</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/zhoushuhuizhan/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="1068">    <a class="comic_img" href="https://www.ykmh.net/manhua/zhuanshengzhihouwobeimowangniaile/"><img src="https://js.haotuyk.top/images/cover/202103/1616722593s5PwoA6SheS6TrJx.jpg" alt="转生之后我被魔王溺爱了" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="转生之后我被魔王溺爱了">
+    <h3><a href="https://www.ykmh.net/manhua/zhuanshengzhihouwobeimowangniaile/">转生之后我被魔王溺爱了</a></h3>
+    <p>作者：フォクシーズ</p>
+    <p>类型：恋爱/纯爱</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/zhuanshengzhihouwobeimowangniaile/141725.html">第24话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/zhuanshengzhihouwobeimowangniaile/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="162">    <a class="comic_img" href="https://www.ykmh.net/manhua/heizhishi/"><img src="https://js.haotuyk.top/images/cover/201807/1530839688pWZfPJdLYBQZD-aE.jpg" alt="黑执事" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="黑执事">
+    <h3><a href="https://www.ykmh.net/manhua/heizhishi/">黑执事</a></h3>
+    <p>作者：枢梁</p>
+    <p>类型：治愈/魔法/耽美</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/heizhishi/325406.html">第230话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/heizhishi/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2977">    <a class="comic_img" href="https://www.ykmh.net/manhua/emodehana/"><img src="https://js.haotuyk.top/images/cover/202205/16517713981ldd6WiZW4NvZs_l.jpg" alt="恶魔的哈娜" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="恶魔的哈娜">
+    <h3><a href="https://www.ykmh.net/manhua/emodehana/">恶魔的哈娜</a></h3>
+    <p>作者：佚名</p>
+    <p>类型：#爱情/#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/emodehana/321034.html">第128话完结</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/emodehana/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="43">    <a class="comic_img" href="https://www.ykmh.net/manhua/yingfengtongxueqingchuanshangyifu/"><img src="https://js.haotuyk.top/images/cover/201902/1549366706VoEnVTEYibFU5DEt.jpg" alt="鹰峰同学请穿上衣服" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="鹰峰同学请穿上衣服">
+    <h3><a href="https://www.ykmh.net/manhua/yingfengtongxueqingchuanshangyifu/">鹰峰同学请穿上衣服</a></h3>
+    <p>作者：柊裕一</p>
+    <p>类型：欢乐向</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/yingfengtongxueqingchuanshangyifu/295452.html">第58话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/yingfengtongxueqingchuanshangyifu/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="101">    <a class="comic_img" href="https://www.ykmh.net/manhua/xiamuyourenzhang/"><img src="https://js.haotuyk.top/images/cover/201808/15345794256IYrUWKroM7rKwjF.jpg" alt="夏目友人帐" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="夏目友人帐">
+    <h3><a href="https://www.ykmh.net/manhua/xiamuyourenzhang/">夏目友人帐</a></h3>
+    <p>作者：绿川幸</p>
+    <p>类型：治愈/神鬼</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/xiamuyourenzhang/182596.html">21话后记</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xiamuyourenzhang/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="4632">    <a class="comic_img" href="https://www.ykmh.net/manhua/mowangnimou/"><img src="https://js.haotuyk.top/images/cover/202408/1724766220K4lWHLuvsVMpN1MM.jpg" alt="魔王逆谋" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="魔王逆谋">
+    <h3><a href="https://www.ykmh.net/manhua/mowangnimou/">魔王逆谋</a></h3>
+    <p>作者：다루룽</p>
+    <p>类型：#耽美/#奇幻</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/mowangnimou/196639.html">第68话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/mowangnimou/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="5911">    <a class="comic_img" href="https://www.ykmh.net/manhua/KissMeIfYouCan/"><img src="https://js.haotuyk.top/images/cover/202502/1739245953NnV43ZvjvRi6IWY4.jpg" alt="Kiss Me If You Can" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="Kiss Me If You Can">
+    <h3><a href="https://www.ykmh.net/manhua/KissMeIfYouCan/">Kiss Me If You Can</a></h3>
+    <p>作者：ZIG 마노 기호</p>
+    <p>类型：#耽美</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/KissMeIfYouCan/328377.html">第59话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/KissMeIfYouCan/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2590">    <a class="comic_img" href="https://www.ykmh.net/manhua/biezhaganwoashangrenxiaojie/"><img src="https://js.haotuyk.top/images/cover/202201/1641790552STwdFTq-YqaQ0-y_.jpg" alt="别榨干我啊，商人小姐！" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="别榨干我啊，商人小姐！">
+    <h3><a href="https://www.ykmh.net/manhua/biezhaganwoashangrenxiaojie/">别榨干我啊，商人小姐！</a></h3>
+    <p>作者：くつがえる</p>
+    <p>类型：冒险</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/biezhaganwoashangrenxiaojie/325650.html">第66.5话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/biezhaganwoashangrenxiaojie/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="6373">    <a class="comic_img" href="https://www.ykmh.net/manhua/seqingdecaomeiniunai/"><img src="https://js.haotuyk.top/images/cover/202506/1749357967RiYu6z_WLSW-bmCc.jpg" alt="色情的草莓牛奶" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="色情的草莓牛奶">
+    <h3><a href="https://www.ykmh.net/manhua/seqingdecaomeiniunai/">色情的草莓牛奶</a></h3>
+    <p>作者：연못</p>
+    <p>类型：#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/seqingdecaomeiniunai/306852.html">外传第9话(完结)</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/seqingdecaomeiniunai/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="3587">    <a class="comic_img" href="https://www.ykmh.net/manhua/jijiezhijiao/"><img src="https://js.haotuyk.top/images/cover/202306/1685948849dLfajgYPdMuM-Rzi.jpg" alt="季节之交" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="季节之交">
+    <h3><a href="https://www.ykmh.net/manhua/jijiezhijiao/">季节之交</a></h3>
+    <p>作者：佚名</p>
+    <p>类型：#爱情/#TL</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/jijiezhijiao/188810.html">第66话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/jijiezhijiao/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="1433">    <a class="comic_img" href="https://www.ykmh.net/manhua/lianzhedetaXaizhedeta/"><img src="https://js.haotuyk.top/images/cover/202102/1612721436TmdEpLJ8UrwH4GLB.jpg" alt="恋着的她X爱着的她" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="恋着的她X爱着的她">
+    <h3><a href="https://www.ykmh.net/manhua/lianzhedetaXaizhedeta/">恋着的她X爱着的她</a></h3>
+    <p>作者：藤坂空树</p>
+    <p>类型：泡泡</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/lianzhedetaXaizhedeta/83270.html">025集</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/lianzhedetaXaizhedeta/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="1314">    <a class="comic_img" href="https://www.ykmh.net/manhua/yuzhouxiongdi/"><img src="https://js.haotuyk.top/images/cover/202104/16184772356EUzPIRifROE6MaR.jpg" alt="宇宙兄弟" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="宇宙兄弟">
+    <h3><a href="https://www.ykmh.net/manhua/yuzhouxiongdi/">宇宙兄弟</a></h3>
+    <p>作者：小山宙哉</p>
+    <p>类型：科幻</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/yuzhouxiongdi/312336.html">第432话 机翻</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/yuzhouxiongdi/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2659">    <a class="comic_img" href="https://www.ykmh.net/manhua/xiangyaozhuruwodeyuwangjicisanfandijinrubuxingyaowanhuaile/"><img src="https://js.haotuyk.top/images/cover/202202/1644550277MpDbjR0Vz-UmwcwX.jpg" alt="想要注入我的欲望 几次三番地进入...不行，要玩坏了" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="想要注入我的欲望 几次三番地进入...不行，要玩坏了">
+    <h3><a href="https://www.ykmh.net/manhua/xiangyaozhuruwodeyuwangjicisanfandijinrubuxingyaowanhuaile/">想要注入我的欲望 几次三番地进入...不行，要玩坏了</a></h3>
+    <p>作者：ろじおね</p>
+    <p>类型：#爱情/#TL</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/xiangyaozhuruwodeyuwangjicisanfandijinrubuxingyaowanhuaile/127272.html">第3话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xiangyaozhuruwodeyuwangjicisanfandijinrubuxingyaowanhuaile/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="80">    <a class="comic_img" href="https://www.ykmh.net/manhua/mingzhentankenan/"><img src="https://js.haotuyk.top/images/cover/201804/1523645152nLdwMG_tc0CaJMAH.jpg" alt="名侦探柯南" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="名侦探柯南">
+    <h3><a href="https://www.ykmh.net/manhua/mingzhentankenan/">名侦探柯南</a></h3>
+    <p>作者：青山刚昌</p>
+    <p>类型：悬疑/都市</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/mingzhentankenan/328954.html">第1171话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/mingzhentankenan/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="6032">    <a class="comic_img" href="https://www.ykmh.net/manhua/xiangchengweiyinhuidemeimo/"><img src="https://js.haotuyk.top/images/cover/202503/1742131387p1-K65BSD2P7bCnk.jpg" alt="想成为淫秽的魅魔" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="想成为淫秽的魅魔">
+    <h3><a href="https://www.ykmh.net/manhua/xiangchengweiyinhuidemeimo/">想成为淫秽的魅魔</a></h3>
+    <p>作者：佚名</p>
+    <p>类型：#TL</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/xiangchengweiyinhuidemeimo/277081.html">外传1</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xiangchengweiyinhuidemeimo/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="4821">    <a class="comic_img" href="https://www.ykmh.net/manhua/fengxuhejiadequzixiang/"><img src="https://js.haotuyk.top/images/cover/202409/1727660415yDL8olulArctTqfy.jpg" alt="蜂须贺家的取子箱" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="蜂须贺家的取子箱">
+    <h3><a href="https://www.ykmh.net/manhua/fengxuhejiadequzixiang/">蜂须贺家的取子箱</a></h3>
+    <p>作者：露々々木もげら</p>
+    <p>类型：#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/fengxuhejiadequzixiang/265000.html">高校时代</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/fengxuhejiadequzixiang/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2197">    <a class="comic_img" href="https://www.ykmh.net/manhua/lianmuqinghua/"><img src="https://js.haotuyk.top/images/cover/202111/1636190175cBqRudpbi0p4KbFl.jpg" alt="恋母情话" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="恋母情话">
+    <h3><a href="https://www.ykmh.net/manhua/lianmuqinghua/">恋母情话</a></h3>
+    <p>作者：艶々</p>
+    <p>类型：#节操</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/lianmuqinghua/112386.html">第6话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/lianmuqinghua/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="5881">    <a class="comic_img" href="https://www.ykmh.net/manhua/xinkantaiguodoushizuotanxiaogedecuo/"><img src="https://js.haotuyk.top/images/cover/202502/1738513207RsyY3y8OpRInQuqh.jpg" alt="新刊太过××× 都是坐摊小哥的错" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="新刊太过××× 都是坐摊小哥的错">
+    <h3><a href="https://www.ykmh.net/manhua/xinkantaiguodoushizuotanxiaogedecuo/">新刊太过××× 都是坐摊小哥的错</a></h3>
+    <p>作者：むら茶木</p>
+    <p>类型：#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/xinkantaiguodoushizuotanxiaogedecuo/322030.html">追加3</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xinkantaiguodoushizuotanxiaogedecuo/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="1542">    <a class="comic_img" href="https://www.ykmh.net/manhua/R402/"><img src="https://js.haotuyk.top/images/cover/202105/1620447979IEZervmZciFTl2Zu.jpg" alt="R402" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="R402">
+    <h3><a href="https://www.ykmh.net/manhua/R402/">R402</a></h3>
+    <p>作者：中村卯月</p>
+    <p>类型：泡泡</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/R402/86490.html">001话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/R402/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="5853">    <a class="comic_img" href="https://www.ykmh.net/manhua/zaixiajidesangeyueli/"><img src="https://js.haotuyk.top/images/cover/202501/1736942958v6kSbce1B_i6-NF9.jpg" alt="在夏季的三个月里" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="在夏季的三个月里">
+    <h3><a href="https://www.ykmh.net/manhua/zaixiajidesangeyueli/">在夏季的三个月里</a></h3>
+    <p>作者：판매원</p>
+    <p>类型：#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/zaixiajidesangeyueli/323439.html">中秋特别篇</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/zaixiajidesangeyueli/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2210">    <a class="comic_img" href="https://www.ykmh.net/manhua/yinyuxiaoqu/"><img src="https://js.haotuyk.top/images/cover/202111/1636518305PPgAdOcuNiR5dwE0.jpg" alt="淫狱小区" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="淫狱小区">
+    <h3><a href="https://www.ykmh.net/manhua/yinyuxiaoqu/">淫狱小区</a></h3>
+    <p>作者：丈山雄为</p>
+    <p>类型：#其他</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/yinyuxiaoqu/309499.html">第7话AI机翻</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/yinyuxiaoqu/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="3781">    <a class="comic_img" href="https://www.ykmh.net/manhua/haibianzhiye/"><img src="https://js.haotuyk.top/images/cover/202308/1691853912G709tznQxGPDaCDJ.jpg" alt="海边之夜" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="海边之夜">
+    <h3><a href="https://www.ykmh.net/manhua/haibianzhiye/">海边之夜</a></h3>
+    <p>作者：으자</p>
+    <p>类型：#耽美</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/haibianzhiye/202620.html">外传</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/haibianzhiye/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="343">    <a class="comic_img" href="https://www.ykmh.net/manhua/BlushDCxintiaotequmimi/"><img src="https://js.haotuyk.top/images/cover/201808/15343877328_ikwkKJeqoIRT3a.jpg" alt="Blush-DC心跳特区~秘蜜~" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="Blush-DC心跳特区~秘蜜~">
+    <h3><a href="https://www.ykmh.net/manhua/BlushDCxintiaotequmimi/">Blush-DC心跳特区~秘蜜~</a></h3>
+    <p>作者：宫崎摩耶</p>
+    <p>类型：恋爱</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/BlushDCxintiaotequmimi/25621.html">第06话日文版</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/BlushDCxintiaotequmimi/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="5863">    <a class="comic_img" href="https://www.ykmh.net/manhua/xianxiajianmiandidixiazhanghaonanshiwozuitaoyandeweihunfu/"><img src="https://js.haotuyk.top/images/cover/202501/1737372019PEOl1kq7QOWqG4bn.jpg" alt="线下见面的地下账号男是我最讨厌的未婚夫" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="线下见面的地下账号男是我最讨厌的未婚夫">
+    <h3><a href="https://www.ykmh.net/manhua/xianxiajianmiandidixiazhanghaonanshiwozuitaoyandeweihunfu/">线下见面的地下账号男是我最讨厌的未婚夫</a></h3>
+    <p>作者：夏尾</p>
+    <p>类型：#TL</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/xianxiajianmiandidixiazhanghaonanshiwozuitaoyandeweihunfu/262928.html">短篇</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/xianxiajianmiandidixiazhanghaonanshiwozuitaoyandeweihunfu/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="1331">    <a class="comic_img" href="https://www.ykmh.net/manhua/quanzhilieren/"><img src="https://js.haotuyk.top/images/cover/201807/153139141921077hQ5S6mBpIzZ.jpg" alt="全职猎人" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="全职猎人">
+    <h3><a href="https://www.ykmh.net/manhua/quanzhilieren/">全职猎人</a></h3>
+    <p>作者：富坚义博</p>
+    <p>类型：科幻/热血/武侠</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/quanzhilieren/79239.html">390话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/quanzhilieren/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="256">    <a class="comic_img" href="https://www.ykmh.net/manhua/kuyugongcun/"><img src="https://js.haotuyk.top/images/cover/201807/1531392213iZ2LV9lUN_eY_pcm.jpg" alt="堀与宫村" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="堀与宫村">
+    <h3><a href="https://www.ykmh.net/manhua/kuyugongcun/">堀与宫村</a></h3>
+    <p>作者：萩原ダイスケ</p>
+    <p>类型：爱情/校园/搞笑</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/kuyugongcun/63630.html">page.122</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/kuyugongcun/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2737">    <a class="comic_img" href="https://www.ykmh.net/manhua/hougongkaizailihunshi/"><img src="https://js.haotuyk.top/images/cover/202203/1646885407SLhGM6mGQRbUd6g3.jpg" alt="后宫开在离婚时" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="后宫开在离婚时">
+    <h3><a href="https://www.ykmh.net/manhua/hougongkaizailihunshi/">后宫开在离婚时</a></h3>
+    <p>作者：稻叶みのり</p>
+    <p>类型：#爱情/#职场</p>
+    <p>状态：连载中</p>
+    <p>最新：<a href="/manhua/hougongkaizailihunshi/329036.html">第209话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/hougongkaizailihunshi/">开始阅读</a></span>
+
+
+</li>
+<li class="list-comic" data-key="2145">    <a class="comic_img" href="https://www.ykmh.net/manhua/liankuwa/"><img src="https://js.haotuyk.top/images/cover/202110/1634979171Ek9KoOBUoNFH_la7.jpg" alt="连裤袜" default="images/default/cover.png"></a>
+<span class="comic_list_det" title="连裤袜">
+    <h3><a href="https://www.ykmh.net/manhua/liankuwa/">连裤袜</a></h3>
+    <p>作者：冈田和人</p>
+    <p>类型：校园</p>
+    <p>状态：已完结</p>
+    <p>最新：<a href="/manhua/liankuwa/172533.html">第130话</a></p>
+    <a class="read_btn" href="https://www.ykmh.net/manhua/liankuwa/">开始阅读</a></span>
+
+
+</li></ul>
+<div class='bottom_page'><ul class="pagination"><li class="first"><a href="/list/click/?page=1" data-page="0">首页</a></li>
+<li class="prev"><a href="/list/click/?page=1" data-page="0">上一页</a></li>
+<li><a href="/list/click/?page=1" data-page="0">1</a></li>
+<li class="active"><a href="/list/click/?page=2" data-page="1">2</a></li>
+<li><a href="/list/click/?page=3" data-page="2">3</a></li>
+<li><a href="/list/click/?page=4" data-page="3">4</a></li>
+<li><a href="/list/click/?page=5" data-page="4">5</a></li>
+<li><a href="/list/click/?page=6" data-page="5">6</a></li>
+<li><a href="/list/click/?page=7" data-page="6">7</a></li>
+<li><a href="/list/click/?page=8" data-page="7">8</a></li>
+<li><a href="/list/click/?page=9" data-page="8">9</a></li>
+<li><a href="/list/click/?page=10" data-page="9">10</a></li>
+<li class="next"><a href="/list/click/?page=3" data-page="2">下一页</a></li>
+<li class="last"><a href="/list/click/?page=211" data-page="210">尾页</a></li></ul></div></div>            </div>
+
+        </div>
+    </div>
+    <div class="wrap_mhlist_r con_right autoHeight">
+        <div class="mhlist_r_search autoHeight">
+            <div class="mhlist_r_head">
+                <span class="head_ico_t"></span>
+
+                <h2>漫画<em class="c_3">检索</em></h2>
+                <span class="h_eng">RETRIEVE</span>
+            </div>
+
+            <div id="w1" class="mhlist_r_con"><div class="filter-header clearfix"><div class="filter-title"></div><ul class="filter-click"><li class="filter-clear"><a class="filter-link-clear" href="/list/">重新筛选</a></li></ul></div>
+<div class="filter-nav clearfix">
+<div class="filter-item clearfix"><label>按类型</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/ertong/">儿童漫画</a></li><li><a class="" href="/list/shaonian/">少年漫画</a></li><li><a class="" href="/list/shaonv/">少女漫画</a></li><li><a class="" href="/list/qingnian/">青年漫画</a></li></ul></div>
+<div class="filter-item clearfix"><label>按地区</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/riben/">日本</a></li><li><a class="" href="/list/dalu/">大陆</a></li><li><a class="" href="/list/hongkong/">香港</a></li><li><a class="" href="/list/taiwan/">台湾</a></li><li><a class="" href="/list/oumei/">欧美</a></li><li><a class="" href="/list/hanguo/">韩国</a></li><li><a class="" href="/list/qita/">其他</a></li></ul></div>
+<div class="filter-item clearfix"><label>按剧情</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/aiqing/">爱情</a></li><li><a class="" href="/list/juqing/">剧情</a></li><li><a class="" href="/list/huanlexiang/">欢乐向</a></li><li><a class="" href="/list/gedou/">格斗</a></li><li><a class="" href="/list/kehuan/">科幻</a></li><li><a class="" href="/list/weiniang/">伪娘</a></li><li><a class="" href="/list/jiecao/">节操</a></li><li><a class="" href="/list/kongbu/">恐怖</a></li><li><a class="" href="/list/xuanyi/">悬疑</a></li><li><a class="" href="/list/maoxian/">冒险</a></li><li><a class="" href="/list/xiaoyuan/">校园</a></li><li><a class="" href="/list/zhiyu/">治愈</a></li><li><a class="" href="/list/lianai/">恋爱</a></li><li><a class="" href="/list/qihuan/">奇幻</a></li><li><a class="" href="/list/rexue/">热血</a></li><li><a class="" href="/list/xianzhiji/">限制级</a></li><li><a class="" href="/list/mofa/">魔法</a></li><li><a class="" href="/list/hougong/">后宫</a></li><li><a class="" href="/list/mohuan/">魔幻</a></li><li><a class="" href="/list/qingxiaoshuo/">轻小说</a></li><li><a class="" href="/list/zhenhan/">震撼</a></li><li><a class="" href="/list/chunai/">纯爱</a></li><li><a class="" href="/list/shaonv/">少女</a></li><li><a class="" href="/list/zhanzheng/">战争</a></li><li><a class="" href="/list/wuxia/">武侠</a></li><li><a class="" href="/list/gaoxiao/">搞笑</a></li><li><a class="" href="/list/shengui/">神鬼</a></li><li><a class="" href="/list/jingji/">竞技</a></li><li><a class="" href="/list/huanxiang/">幻想</a></li><li><a class="" href="/list/shenmo/">神魔</a></li><li><a class="" href="/list/lingyi/">灵异</a></li><li><a class="" href="/list/baihe/">百合</a></li><li><a class="" href="/list/yundong/">运动</a></li><li><a class="" href="/list/tiyu/">体育</a></li><li><a class="" href="/list/jingsong/">惊悚</a></li><li><a class="" href="/list/richang/">日常</a></li><li><a class="" href="/list/shenshi/">绅士</a></li><li><a class="" href="/list/yanyi/">颜艺</a></li><li><a class="" href="/list/shenghuo/">生活</a></li><li><a class="" href="/list/sige/">四格</a></li><li><a class="" href="/list/mengxi/">萌系</a></li><li><a class="" href="/list/dushi/">都市</a></li><li><a class="" href="/list/tongren/">同人</a></li><li><a class="" href="/list/tuili/">推理</a></li><li><a class="" href="/list/danmei/">耽美</a></li><li><a class="" href="/list/mairou/">卖肉</a></li><li><a class="" href="/list/zhichang/">职场</a></li><li><a class="" href="/list/zhentan/">侦探</a></li><li><a class="" href="/list/zhandou/">战斗</a></li><li><a class="" href="/list/baoxiao/">爆笑</a></li><li><a class="" href="/list/zongcai/">总裁</a></li><li><a class="" href="/list/meishi/">美食</a></li><li><a class="" href="/list/xingzhuanhuan/">性转换</a></li><li><a class="" href="/list/lizhi/">励志</a></li><li><a class="" href="/list/xifangmohuan/">西方魔幻</a></li><li><a class="" href="/list/gaibian/">改编</a></li><li><a class="" href="/list/qita/">其他</a></li><li><a class="" href="/list/zhaixi/">宅系</a></li><li><a class="" href="/list/jizhan/">机战</a></li><li><a class="" href="/list/yinv/">乙女</a></li><li><a class="" href="/list/xiuji/">秀吉</a></li><li><a class="" href="/list/jianniang/">舰娘</a></li><li><a class="" href="/list/lishi/">历史</a></li><li><a class="" href="/list/lieqi/">猎奇</a></li><li><a class="" href="/list/shehui/">社会</a></li><li><a class="" href="/list/qingchun/">青春</a></li><li><a class="" href="/list/gaoqingdanxing/">高清单行</a></li><li><a class="" href="/list/dongfang/">东方</a></li><li><a class="" href="/list/juwei/">橘味</a></li><li><a class="" href="/list/yinyuewudao/">音乐舞蹈</a></li><li><a class="" href="/list/jiating/">家庭</a></li><li><a class="" href="/list/unknown/">ゆり</a></li><li><a class="" href="/list/caihong/">彩虹</a></li><li><a class="" href="/list/shaonian/">少年</a></li><li><a class="" href="/list/paopao/">泡泡</a></li><li><a class="" href="/list/gongdou/">宫斗</a></li><li><a class="" href="/list/dongzuo/">动作</a></li><li><a class="" href="/list/qingnian/">青年</a></li><li><a class="" href="/list/nuexin/">虐心</a></li><li><a class="" href="/list/fanai/">泛爱</a></li><li><a class="" href="/list/jijia/">机甲</a></li><li><a class="" href="/list/zhuangbi/">装逼</a></li><li><a class="" href="/list/aiqing2/">#愛情</a></li><li><a class="" href="/list/zhangtiao/">#長條</a></li><li><a class="" href="/list/chuanyue/">#穿越</a></li><li><a class="" href="/list/shenghuo2/">#生活</a></li><li><a class="" href="/list/TS/">TS</a></li><li><a class="" href="/list/danmei2/">#耽美</a></li><li><a class="" href="/list/hougong2/">#后宫</a></li><li><a class="" href="/list/jiecao2/">#节操</a></li><li><a class="" href="/list/qingxiaoshuo2/">#轻小说</a></li><li><a class="" href="/list/qihuan2/">#奇幻</a></li><li><a class="" href="/list/xuanyi2/">#悬疑</a></li><li><a class="" href="/list/xiaoyuan2/">#校园</a></li><li><a class="" href="/list/aiqing3/">#爱情</a></li><li><a class="" href="/list/baihe2/">#百合</a></li><li><a class="" href="/list/changtiao/">#长条</a></li><li><a class="" href="/list/maoxian2/">#冒险</a></li><li><a class="" href="/list/gaoxiao2/">#搞笑</a></li><li><a class="" href="/list/huanlexiang2/">#欢乐向</a></li><li><a class="" href="/list/zhichang2/">#职场</a></li><li><a class="" href="/list/shengui2/">#神鬼</a></li><li><a class="" href="/list/shengcun/">#生存</a></li><li><a class="" href="/list/zhiyu2/">#治愈</a></li><li><a class="" href="/list/jingji2/">#竞技</a></li><li><a class="" href="/list/meishi2/">#美食</a></li><li><a class="" href="/list/qita2/">#其他</a></li><li><a class="" href="/list/jizhan2/">#机战</a></li><li><a class="" href="/list/zhanzheng2/">#战争</a></li><li><a class="" href="/list/kehuan2/">#科幻</a></li><li><a class="" href="/list/sige2/">#四格</a></li><li><a class="" href="/list/wuxia2/">#武侠</a></li><li><a class="" href="/list/zhongsheng/">#重生</a></li><li><a class="" href="/list/xingzhuanhuan2/">#性转换</a></li><li><a class="" href="/list/rexue2/">#热血</a></li><li><a class="" href="/list/weiniang2/">#伪娘</a></li><li><a class="" href="/list/yishijie/">#异世界</a></li><li><a class="" href="/list/mengxi2/">#萌系</a></li><li><a class="" href="/list/gedou2/">#格斗</a></li><li><a class="" href="/list/lizhi2/">#励志</a></li><li><a class="" href="/list/dushi2/">#都市</a></li><li><a class="" href="/list/jingsong2/">#惊悚</a></li><li><a class="" href="/list/zhentan2/">#侦探</a></li><li><a class="" href="/list/jianniang2/">#舰娘</a></li><li><a class="" href="/list/yinyuewudao2/">#音乐舞蹈</a></li><li><a class="" href="/list/TL/">#TL</a></li><li><a class="" href="/list/AA/">#AA</a></li><li><a class="" href="/list/zhuansheng/">#转生</a></li><li><a class="" href="/list/mohuan2/">#魔幻</a></li><li><a class="" href="/list/unknown2/">---</a></li><li><a class="" href="/list/caise/">#彩色</a></li><li><a class="" href="/list/furui/">福瑞</a></li><li><a class="" href="/list/FATE/">#FATE</a></li><li><a class="" href="/list/xihuan/">西幻</a></li><li><a class="" href="/list/C99/">#C99</a></li><li><a class="" href="/list/C101/">#C101</a></li><li><a class="" href="/list/lishi2/">#历史</a></li><li><a class="" href="/list/C102/">#C102</a></li><li><a class="" href="/list/wuxiuzheng/">#无修正</a></li><li><a class="" href="/list/C103/">#C103</a></li><li><a class="" href="/list/dongfang2/">#东方</a></li><li><a class="" href="/list/lanmu/">栏目</a></li><li><a class="" href="/list/yishijie2/">异世界</a></li><li><a class="" href="/list/egao/">恶搞</a></li><li><a class="" href="/list/bazong/">霸总</a></li><li><a class="" href="/list/gufeng/">古风</a></li><li><a class="" href="/list/chuanyue2/">穿越</a></li><li><a class="" href="/list/xuanhuan/">玄幻</a></li><li><a class="" href="/list/rigeng/">日更</a></li><li><a class="" href="/list/xixie/">吸血</a></li><li><a class="" href="/list/luoli/">萝莉</a></li><li><a class="" href="/list/mangai/">漫改</a></li><li><a class="" href="/list/weimei/">唯美</a></li><li><a class="" href="/list/zhainanfunv/">宅男腐女</a></li><li><a class="" href="/list/laoshi/">老师</a></li><li><a class="" href="/list/youhuo/">诱惑</a></li><li><a class="" href="/list/zazhi/">杂志</a></li><li><a class="" href="/list/naodong/">脑洞</a></li><li><a class="" href="/list/qita3/">其它</a></li><li><a class="" href="/list/kongbu2/">#恐怖</a></li><li><a class="" href="/list/C105/">#C105</a></li><li><a class="" href="/list/quanmou/">权谋</a></li><li><a class="" href="/list/C107/">#C107</a></li><li><a class="" href="/list/C108/">#C108</a></li></ul></div>
+<div class="filter-item clearfix"><label>按受众</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/12suiyixia/">12岁以下</a></li><li><a class="" href="/list/12_18sui/">12-18岁</a></li><li><a class="" href="/list/18_25sui/">18-25岁</a></li><li><a class="" href="/list/25suiyishang/">25岁以上</a></li></ul></div>
+<div class="filter-item clearfix"><label>按年份</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/2000nianqian/">2000年前</a></li><li><a class="" href="/list/2001nian/">2001年</a></li><li><a class="" href="/list/2002nian/">2002年</a></li><li><a class="" href="/list/2003nian/">2003年</a></li><li><a class="" href="/list/2004nian/">2004年</a></li><li><a class="" href="/list/2005nian/">2005年</a></li><li><a class="" href="/list/2006nian/">2006年</a></li><li><a class="" href="/list/2007nian/">2007年</a></li><li><a class="" href="/list/2008nian/">2008年</a></li><li><a class="" href="/list/2009nian/">2009年</a></li><li><a class="" href="/list/2010nian/">2010年</a></li><li><a class="" href="/list/2011nian/">2011年</a></li><li><a class="" href="/list/2012nian/">2012年</a></li><li><a class="" href="/list/2013nian/">2013年</a></li><li><a class="" href="/list/2014nian/">2014年</a></li><li><a class="" href="/list/2015nian/">2015年</a></li><li><a class="" href="/list/2016nian/">2016年</a></li></ul></div>
+<div class="filter-item clearfix"><label>按性别</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/gender/">通用</a></li><li><a class="" href="/list/male/">男</a></li><li><a class="" href="/list/female/">女</a></li></ul></div>
+<div class="filter-item clearfix"><label>按字母</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/a/">A</a></li><li><a class="" href="/list/b/">B</a></li><li><a class="" href="/list/c/">C</a></li><li><a class="" href="/list/d/">D</a></li><li><a class="" href="/list/e/">E</a></li><li><a class="" href="/list/f/">F</a></li><li><a class="" href="/list/g/">G</a></li><li><a class="" href="/list/h/">H</a></li><li><a class="" href="/list/i/">I</a></li><li><a class="" href="/list/j/">J</a></li><li><a class="" href="/list/k/">K</a></li><li><a class="" href="/list/l/">L</a></li><li><a class="" href="/list/m/">M</a></li><li><a class="" href="/list/n/">N</a></li><li><a class="" href="/list/o/">O</a></li><li><a class="" href="/list/p/">P</a></li><li><a class="" href="/list/q/">Q</a></li><li><a class="" href="/list/r/">R</a></li><li><a class="" href="/list/s/">S</a></li><li><a class="" href="/list/t/">T</a></li><li><a class="" href="/list/u/">U</a></li><li><a class="" href="/list/v/">V</a></li><li><a class="" href="/list/w/">W</a></li><li><a class="" href="/list/x/">X</a></li><li><a class="" href="/list/y/">Y</a></li><li><a class="" href="/list/z/">Z</a></li><li><a class="" href="/list/1/">其他</a></li></ul></div>
+<div class="filter-item clearfix"><label>按进度</label><ul><li><a class="active" href="/list/">全部</a></li><li><a class="" href="/list/wanjie/">已完结</a></li><li><a class="" href="/list/lianzai/">连载中</a></li></ul></div></div>
+</div>        </div>
+        <!--AD 开始-->
+        <div class="banner_rank widthEigRight con_right">
+            <h2>人气排行</h2>
+            <ul class="rank_tabs tabs">
+
+                <li class="active"><a class="tab-option" href="#rank-click-week" data-hover="tab">周</a></li>
+                <li><a class="tab-option" href="#rank-click-month" data-hover="tab">月</a></li>
+            </ul>
+
+            <div class="tab-content active" id="rank-click-week">
+                <ul id="w2" class="autoHeight">    <li class="rank_tabs_first" title="和我推交缠、溺毙疯狂">
+        <sub></sub><em>01</em>
+        <a href="https://www.ykmh.net/manhua/hewotuijiaochannibifengkuang/"><img src="https://js.haotuyk.top/images/cover/202610/1793238683MUOxDe4Z9DwY1Hfq.jpg" width="70" height="90" alt="" default="images/default/cover.png"></a>        <span class="rank_first_con">
+            <a href="https://www.ykmh.net/manhua/hewotuijiaochannibifengkuang/" title="和我推交缠、溺毙疯狂">和我推交缠、溺毙疯狂</a>            <p>作者：<a href="/author/poco/">poco.</a></p>
+            <p>更新至<a href="/manhua/hewotuijiaochannibifengkuang/328296.html">第02话</a></p>
+        </span>
+    </li>
+
+    <li class="rank_tabs_li" title="本想找位大尺度按摩师，来的却是劣迹斑斑的发小">
+        <em class="c_5">2</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/benxiangzhaoweidachiduanmoshilaidequeshiliejibanbandefaxiao/" title="本想找位大尺度按摩师，来的却是劣迹斑斑的发小">本想找位大尺度按摩师，来的却是劣迹斑斑的发小</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/benxiangzhaoweidachiduanmoshilaidequeshiliejibanbandefaxiao/324600.html">短篇</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="鬼畜英雄">
+        <em class="c_5">3</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/guichuyingxiong/" title="鬼畜英雄">鬼畜英雄</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/guichuyingxiong/328113.html">第120话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="每晚，和哥哥的朋友">
+        <em class="c_5">4</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/meiwanhegegedepengyou/" title="每晚，和哥哥的朋友">每晚，和哥哥的朋友</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/meiwanhegegedepengyou/326864.html">第3话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="只是体检而已">
+        <em class="">5</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/zhishitijianeryi/" title="只是体检而已">只是体检而已</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/zhishitijianeryi/328519.html">圣诞特别篇 01</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="为黑帮男性朋友辅导">
+        <em class="">6</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/weiheibangnanxingpengyoufudao/" title="为黑帮男性朋友辅导">为黑帮男性朋友辅导</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/weiheibangnanxingpengyoufudao/328110.html">第8话(完结)</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="Fate x 月姬本子合集">
+        <em class="">7</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/Fatexyuejibenziheji/" title="Fate x 月姬本子合集">Fate x 月姬本子合集</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/Fatexyuejibenziheji/122911.html">October 3rd Set Patreon HxD</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="后宫开在离婚时">
+        <em class="">8</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/hougongkaizailihunshi/" title="后宫开在离婚时">后宫开在离婚时</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/hougongkaizailihunshi/329036.html">第209话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="被困后，与魔物的那些事">
+        <em class="">9</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/beikunhouyumowudeneixieshi/" title="被困后，与魔物的那些事">被困后，与魔物的那些事</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/beikunhouyumowudeneixieshi/328997.html">第23话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="偷心小姐别想逃">
+        <em class="">10</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/touxinxiaojiebiexiangtao/" title="偷心小姐别想逃">偷心小姐别想逃</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/touxinxiaojiebiexiangtao/327542.html">第5话(完)</a></span>
+    </li>
+</ul>            </div>
+            <div class="tab-content" id="rank-click-month">
+                <ul id="w3" class="autoHeight">    <li class="rank_tabs_first" title="和我推交缠、溺毙疯狂">
+        <sub></sub><em>01</em>
+        <a href="https://www.ykmh.net/manhua/hewotuijiaochannibifengkuang/"><img src="https://js.haotuyk.top/images/cover/202610/1793238683MUOxDe4Z9DwY1Hfq.jpg" width="70" height="90" alt="" default="images/default/cover.png"></a>        <span class="rank_first_con">
+            <a href="https://www.ykmh.net/manhua/hewotuijiaochannibifengkuang/" title="和我推交缠、溺毙疯狂">和我推交缠、溺毙疯狂</a>            <p>作者：<a href="/author/poco/">poco.</a></p>
+            <p>更新至<a href="/manhua/hewotuijiaochannibifengkuang/328296.html">第02话</a></p>
+        </span>
+    </li>
+
+    <li class="rank_tabs_li" title="鬼畜英雄">
+        <em class="c_5">2</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/guichuyingxiong/" title="鬼畜英雄">鬼畜英雄</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/guichuyingxiong/328113.html">第120话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="每晚，和哥哥的朋友">
+        <em class="c_5">3</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/meiwanhegegedepengyou/" title="每晚，和哥哥的朋友">每晚，和哥哥的朋友</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/meiwanhegegedepengyou/326864.html">第3话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="本想找位大尺度按摩师，来的却是劣迹斑斑的发小">
+        <em class="c_5">4</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/benxiangzhaoweidachiduanmoshilaidequeshiliejibanbandefaxiao/" title="本想找位大尺度按摩师，来的却是劣迹斑斑的发小">本想找位大尺度按摩师，来的却是劣迹斑斑的发小</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/benxiangzhaoweidachiduanmoshilaidequeshiliejibanbandefaxiao/324600.html">短篇</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="为黑帮男性朋友辅导">
+        <em class="">5</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/weiheibangnanxingpengyoufudao/" title="为黑帮男性朋友辅导">为黑帮男性朋友辅导</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/weiheibangnanxingpengyoufudao/328110.html">第8话(完结)</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="只是体检而已">
+        <em class="">6</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/zhishitijianeryi/" title="只是体检而已">只是体检而已</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/zhishitijianeryi/328519.html">圣诞特别篇 01</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="Fate x 月姬本子合集">
+        <em class="">7</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/Fatexyuejibenziheji/" title="Fate x 月姬本子合集">Fate x 月姬本子合集</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/Fatexyuejibenziheji/122911.html">October 3rd Set Patreon HxD</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="后宫开在离婚时">
+        <em class="">8</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/hougongkaizailihunshi/" title="后宫开在离婚时">后宫开在离婚时</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/hougongkaizailihunshi/329036.html">第209话</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="Cat Loss Syndrome">
+        <em class="">9</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/CatLossSyndrome/" title="Cat Loss Syndrome">Cat Loss Syndrome</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/CatLossSyndrome/327034.html">第6话（完结）</a></span>
+    </li>
+
+    <li class="rank_tabs_li" title="COMIC BAVEL 杂志合集">
+        <em class="">10</em>
+        <span class="rank_tabs_title"><a href="https://www.ykmh.net/manhua/COMICBAVELzazhiheji/" title="COMIC BAVEL 杂志合集">COMIC BAVEL 杂志合集</a></span>
+        <span class="rank_tabs_sec"><a href="/manhua/COMICBAVELzazhiheji/293220.html">2021年3月号 无修正</a></span>
+    </li>
+</ul>            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="foot">
+    <div class="foot_con">
+        
+                        <div class="copyr">
+            <h3>优酷漫画—版权所有</h3>
+<script src="/js/tjpc.js" language="JavaScript"></script>
+            <p>  </p>
+        </div>
+    </div>
+</div>
+<div class="side_public scroll-top" id="sidePublic">
+    <a href="javascript:SinMH.scrollTo(0);" id="returnTop" class="return-top"></a>
+    <!--<a href="/app" class="ewm" target="_blank"></a>-->
+    
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="alert-modal" id="alert-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容</div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" aria-label="Close">确 &nbsp; 定
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="confirm-modal" id="confirm-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容</div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary btn-confirm" data-dismiss="modal" aria-label="Confirm">确
+                    &nbsp; 定
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" aria-label="Close">取 &nbsp; 消
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="search-template" type="text/html">
+    <%if(items&&items.length>0){%>
+    <%for(var i = 0; i
+    <items.length;i++){
+    var item = items[i];
+    %>
+    <li title="<%=item.title%>" data-url="<%= item.uri %>">
+
+        <p class="pull-left">
+        [<a href="/author/id-<%= item.author_id %>/"><%=item.author%></a>]
+        <a href="<%= item.uri %>"><%=item.title%></a>
+        [<span class="<%=item.serialise==1?'text-danger':'text-success'%>"><%=item.serialise==1?'连载中':'已完结'%></span>]
+        </p>
+        <% if(item.last_chapter_id>0){ %>
+        <span class="pull-right">更新至：
+        <a href="<%= item.uri+ item.last_chapter_id%>.html"><%=item.last_chapter_name%></a></span>
+        <% } %>
+    </li>
+    <%}%>
+    <%}else{%>
+    <li>暂无搜索结果</li>
+    <%}%>
+</script>
+<script id="history-template" type="text/html">
+    <%if(list&&list.length>0){%>
+    <ul class="book_con_li">
+        <%for(var i = 0; i < list.length;i++){
+        if(i>15) break;
+        var item = list[i];
+        %>
+        <li>
+            <span class="tip"></span>
+            <a class="book_title" title="<%=item.comic_name%>" href="<%=item.comic_url%>"
+               target="_blank"><%=item.comic_name%></a>
+            <span class="book_l">看到</span>
+            <a class="book_num"
+               title="<%=item.read_chapter%>"
+               href="<%=item.read_chapter_url%>"
+               target="_blank"><%=item.read_chapter%></a>
+            <span class="book_clo" onclick="SinMH.removeHistory(<%=item.comic_id%>);">X</span></li>
+
+        <%}%>
+    </ul>
+    <a class="book_con_bottom" href="/member/history/" target="_blank">查看更多历史记录</a>    <%}else{%>
+    <div class="no_content">你还没有观看过作品哦</div>
+    <%}%>
+</script>
+<script id="subscribe-template" type="text/html">
+    <%if(list&&list.length>0){%>
+    <ul class="book_con_li">
+        <%for(var i = 0; i < list.length;i++){
+        if(i>15) break;
+        var item = list[i];
+        %>
+        <li>
+            <span class="tip"></span>
+            <a class="book_title wid" title="<%=item.comic_name%>" href="<%=item.comic_url%>" target="_blank"><%=item.comic_name%></a>
+            <% if(item.update_chapter!=null) { %>
+            <a class="book_num" title="<%=item.update_chapter%>" href="<%=item.update_chapter_url%>" target="_blank"><%=item.update_chapter%></a>
+            <% }
+            if(item.status == 0)%><span href="" class="subcribe_new"></span>
+        </li>
+
+        <%}%>
+    </ul>
+    <a class="book_con_bottom" href="/member/subscribe/" target="_blank">查看更多订阅</a>    <%}else{%>
+    <div class="no_content">你还没有订阅过作品哦</div>
+    <%}%>
+</script>
+
+<script src="/assets/9294551/jquery.js"></script>
+<script src="/assets/512ee43a/yii.js"></script>
+<script src="/assets/b7824f4a/js/bootstrap.js"></script>
+<script src="/plugins/toastr/toastr.min.js"></script>
+<script src="/plugins/baiduTemplate.js"></script>
+<script src="/plugins/jquery/jquery.cookie.js"></script>
+<script src="/plugins/jquery/jquery.image.js"></script>
+<script src="/plugins/jquery/jquery.lazyload.min.js"></script>
+<script src="/plugins/jquery/jquery.hotkeys.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.dropdown.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.tab.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/assets/f33986aa/js/theme.js"></script>
+<script>jQuery(function ($) {
+;SinMH.init();SinTheme.init();$("img").lazyload();
+});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1d2c74c0863a4bde9e6c18497f6f90a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

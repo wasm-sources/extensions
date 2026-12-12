@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="renderer" content="webkit">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="MobileOptimized" content="320">
+    <meta name="applicable-device" content="pc">
+        <title>搜索结果        - 92漫画网</title>
+    <meta http-equiv="mobile-agent" content="format=[wml|xhtml|html5]; url=http://h5.92mh.com/search/" /><link rel="miphtml" href="http://h5.92mh.com/search/">
+    <meta name="keywords" content="日本少女漫画，韩国恐怖漫画">
+<meta name="description" content="92漫画网提供最新最热门的日本连载漫画在线免费阅读,其中有进击的巨人,东京食尸鬼re,七原罪,政宗君的复仇等，90后的人最喜欢的漫画网就上90漫画网 www.92mh.com">
+
+<link href="/assets/3e9ba6b5/css/font-awesome.css" rel="stylesheet">
+<link href="/assets/d7081fbf/css/bootstrap.css" rel="stylesheet">
+<link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+<link href="/css/main.css" rel="stylesheet">
+<link href="/assets/cb77ea5f/css/common.css" rel="stylesheet">
+<link href="/assets/cb77ea5f/css/list.css" rel="stylesheet">
+<script src="/js/phone.js"></script>
+<script>;phone.check("http://h5.92mh.com");</script>
+    </head>
+<body class="clearfix">
+<!--[if lte IE 8]>
+<div class="ie8-warning-mask"></div>
+<div id="ie8-warning"><p>本页面采用HTML5+CSS3，您正在使用老版本 Internet Explorer ，在本页面的显示效果可能有差异。建议您升级到 <a
+        href="http://www.microsoft.com/china/windows/internet-explorer/" target="_blank">Internet Explorer 11</a>
+    或以下浏览器：
+    <br>
+    <a href="http://www.mozillaonline.com/"><img src="http://cover.alltucdn.cc/images/etc/browser-firefox.png" alt=""></a> /
+    <a href="http://www.baidu.com/s?wd=google%E6%B5%8F%E8%A7%88%E5%99%A8"><img src="http://cover.alltucdn.cc/images/etc/browser-chrome.png" alt=""></a> /
+    <a href="http://www.operachina.com/"><img src="http://cover.alltucdn.cc/images/etc/browser-opera.png" alt=""></a></p>
+</div>
+<![endif]-->
+<!--全站头部导航 开始-->
+<div class="mainNav">
+    <div class="mainNav_inner">
+                <div class="mainNav_in_r" id="mainNav_in_r">
+            <ul class="user-login">
+                <li id="login_id_li"><a id="login_id" href="/login/">登录</a>|</li>
+                <li><a id="register_id" href="/register/">注册</a></li>
+            </ul>
+            <ul class="mainNav_dl user-action" id="mainNavDl">
+                <li>
+                    <img class="usr_im" id="avatar" src=""/>
+                    <a id="username" class="c_1" href="/member/" target="_blank"></a>                </li>
+                <li id="quit"><a href="/logout/">退出</a>|</li>
+                <li>
+                    <a href="/member/unread/">订阅<span class="c_2"  id="update_notice"> (<em id="update_count"></em>)</span></a>                    |
+                </li>
+                <li><a href="/member/" target="_blank">会员中心</a>|</li>
+                <li id="bookshelf">
+                    <span class="span_icon"></span><a class="c_1" href="/member/subscribe/">我的书架</a>                    <div class="book_wrap">
+                        <div class="book_open clearfix" id="bookOpen">
+                            <ul class="book_open_tabs tabs" id="head_nav_tab">
+                                <li class="font fl"><a href="#subscribe-list" data-toggle="tab">我的订阅</a></li>
+                                <li class="font fr active"><a href="#history-list" data-toggle="tab">观看历史</a></li>
+                            </ul>
+                            <span class="top"></span>
+                            <div class="head_nav_con tab-content" id="subscribe-list">
+                                <ul class="book_con_li">
+                                </ul>
+                            </div>
+                            <div class="head_nav_con tab-content active" id="history-list">
+                                <ul class="book_con_li">
+                                    <div class="no_content">你还没有观看过作品哦</div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+<!--全站头部导航 结束-->
+<!--head topTheme 开始-->
+<div class="topTheme autoHeight">
+    <div class="topTheme_inner autoHeight">
+        <div class="dmzj-logo">
+            <a class="logo" href="/"><img src="http://www.92mh.com/images/92mh-pc.png" alt="" style="max-width: 100%; max-height: 100%; margin-top: 16px;"></a>        </div>
+        
+        <!--搜素 开始-->
+        <div class="topTheme_in_search">
+            <div class="topTheme_in_search_input">
+                <div class="topTheme_search_input" tabindex="0" style="outline:none;">
+                    <input type="text" class="search_input_l" id="keywords" name="keywords" placeholder="请输入关键字..."
+                           autocomplete="off" style="color: rgb(153, 153, 153);">
+                    <input type="button" class="search_input_r" id="btnSearch" value="">
+                    <ul class="messagSjr autoHeight" style="display: none;" id="search-results"></ul>
+                </div>
+                <!--热门关键词-->
+                <ul id="w6" class="sear_keyword"><li data-key="1212"><a href="http://www.92mh.com/manhua/1212/">暴夜</a></li>
+<li data-key="653"><a href="http://www.92mh.com/manhua/653/">魔咒</a></li>
+<li data-key="370"><a href="http://www.92mh.com/manhua/370/">魔法禁书目录</a></li>
+<li data-key="368"><a href="http://www.92mh.com/manhua/368/">不肯屈服的发小和想被攻略的我</a></li>
+<li data-key="515"><a href="http://www.92mh.com/manhua/515/">憧憬成为魔法少女</a></li>
+<li data-key="373"><a href="http://www.92mh.com/manhua/373/">魔都精兵的奴隶</a></li>
+<li data-key="2174"><a href="http://www.92mh.com/manhua/2174/">枯萎之花上的眼泪</a></li>
+<li data-key="1455"><a href="http://www.92mh.com/manhua/1455/">迷宫干</a></li>
+<li data-key="879"><a href="http://www.92mh.com/manhua/879/">鬼夜曲</a></li>
+<li data-key="504"><a href="http://www.92mh.com/manhua/504/">奈央，NTR</a></li>
+<li data-key="308"><a href="http://www.92mh.com/manhua/308/">鬼畜英雄</a></li>
+<li data-key="978"><a href="http://www.92mh.com/manhua/978/">季节之交</a></li></ul>                <!--热门关键词-->
+            </div>
+            <!--公告-->
+            <div class="announce">
+                            </div>
+            <!--公告 结束-->
+        </div>
+        <!--搜素 结束-->
+    </div>
+    <div class="topTheme_nav">
+        <!--主导航栏 开始-->
+        <div class="topTheme_nav_in">
+            <!--导航栏-->
+            <ul class="topTheme_nav_inl">
+                <li><a class="" href="/">首页</a></li>
+                <li><a class="" href="/list/shaonian/">少年</a></li>
+                <li><a class="" href="/list/shaonv/">少女</a></li>
+                <li><a class="" href="/list/qingnian/">青年</a></li>
+                <li><a class="" href="/list/lianzai/">连载</a></li>
+                <li><a class="" href="/list/wanjie/">完结</a></li>
+                <li><a class="" href="/update/">最近更新</a></li>
+                <li><a class="" href="/rank/">排行榜</a></li>
+                <li><a class="" href="/list/">全部漫画</a></li>
+            </ul>
+            <!--导航栏 结束-->
+            <!--上传漫画-->
+            <div class="topTheme_nav_inr">
+                <a href="/member/index/" target="_blank">上传漫画</a>            </div>
+            <!--上传漫画 结束-->
+        </div>
+
+    </div>
+    <!--topTheme 结束-->
+</div>
+<!--head topTheme 结束-->
+<div class="wrap_mhlist wrap_search autoHeight">
+    <div class="wrap_mhlist_l wrap_search_l con_left autoHeight">
+        <div class="wrap_list_head">
+            <div class="list_head_mid">
+                <div class="head_title">
+                    <span class="head_ico_o"></span>
+
+                    <h2>搜索<em class="c_3">结果</em></h2>
+                    <span class="h_eng">SEARCH</span>
+                </div>
+                <span class="comi_num">共找到<em class="c_6">29</em>条相关的结果</span>
+            </div>
+        </div>
+        <div class="wrap_list_con autoHeight">
+            <div class="tab-con autoHeight">
+                <div id="w0" class="search_con autoHeight"><ul class='list_con_li update_con autoHeight'><li class="list-comic" data-key="7693"><a class="image-link" href="http://www.92mh.com/manhua/7693/" title="3XLOVE"><img src="http://cover.alltucdn.cc/images/cover/202610/1793323868ei1ddlnPF__coIpN.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/7693/" title="3XLOVE">3XLOVE</a></p>
+
+<p class="auth">퍄퍄</p>
+<p class="newPage">第63话</p>
+
+
+</li>
+<li class="list-comic" data-key="7566"><a class="image-link" href="http://www.92mh.com/manhua/7566/" title="Love:Zero"><img src="http://cover.alltucdn.cc/images/cover/202607/17835638393XwXSv3LHj2r84DP.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/7566/" title="Love:Zero">Love:Zero</a></p>
+
+<p class="auth">팔가락 석호 이분홍</p>
+<p class="newPage">第35话</p>
+
+
+</li>
+<li class="list-comic" data-key="7370"><a class="image-link" href="http://www.92mh.com/manhua/7370/" title="HALOVER【天狱吻痕】"><img src="http://cover.alltucdn.cc/images/cover/202604/1776336640CT2KMzpm3wH2HN84.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/7370/" title="HALOVER【天狱吻痕】">HALOVER【天狱吻痕】</a></p>
+
+<p class="auth">红茶ティー</p>
+<p class="newPage">短篇</p>
+
+
+</li>
+<li class="list-comic" data-key="6689"><a class="image-link" href="http://www.92mh.com/manhua/6689/" title="ZERO LOVER"><img src="http://cover.alltucdn.cc/images/cover/202508/1756609229Qfq4wyxRRhM6M-g0.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/6689/" title="ZERO LOVER">ZERO LOVER</a></p>
+
+<p class="auth">ヒロハルヨシ</p>
+<p class="newPage">第06话</p>
+
+
+</li>
+<li class="list-comic" data-key="6542"><a class="image-link" href="http://www.92mh.com/manhua/6542/" title="Ready Shoot, For Love"><img src="http://cover.alltucdn.cc/images/cover/202507/1753247804rvJUgLaaPs8c8GHW.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/6542/" title="Ready Shoot, For Love">Ready Shoot, For Love</a></p>
+
+<p class="auth">미지</p>
+<p class="newPage">通知</p>
+
+
+</li>
+<li class="list-comic" data-key="6030"><a class="image-link" href="http://www.92mh.com/manhua/6030/" title="倒错绝顶危情lovers"><img src="http://cover.alltucdn.cc/images/cover/202503/1742130942ykPwBU0i3Pe96d1S.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/6030/" title="倒错绝顶危情lovers">倒错绝顶危情lovers</a></p>
+
+<p class="auth">轮子湖わこ</p>
+<p class="newPage">第05话</p>
+
+
+</li>
+<li class="list-comic" data-key="5929"><a class="image-link" href="http://www.92mh.com/manhua/5929/" title="Antilovers · Mind battle"><img src="http://cover.alltucdn.cc/images/cover/202502/1739931006vmRBbZwDS5SKOAR5.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/5929/" title="Antilovers · Mind battle">Antilovers · Mind battle</a></p>
+
+<p class="auth">淀川ゆお</p>
+<p class="newPage">第01话</p>
+
+
+</li>
+<li class="list-comic" data-key="5603"><a class="image-link" href="http://www.92mh.com/manhua/5603/" title="In LOVE"><img src="http://cover.alltucdn.cc/images/cover/201807/15313922171n-XrrExc9NHn9VH.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/5603/" title="In LOVE">In LOVE</a></p>
+
+<p class="auth">林哲也</p>
+<p class="newPage">04话</p>
+
+
+</li>
+<li class="list-comic" data-key="5435"><a class="image-link" href="http://www.92mh.com/manhua/5435/" title="HOLIDAY LOVE"><img src="http://cover.alltucdn.cc/images/cover/201807/1530835934mARh7iMgOywVMoze.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/5435/" title="HOLIDAY LOVE">HOLIDAY LOVE</a></p>
+
+<p class="auth">小山由香里,草壁爱丽莎</p>
+<p class="newPage">91话</p>
+
+
+</li>
+<li class="list-comic" data-key="5039"><a class="image-link" href="http://www.92mh.com/manhua/5039/" title="Chaos;Head Love Chu☆Chu！"><img src="http://cover.alltucdn.cc/images/cover/201906/1560351769rRXZoN0peo0iZVPG.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/5039/" title="Chaos;Head Love Chu☆Chu！">Chaos;Head Love Chu☆Chu！</a></p>
+
+<p class="auth">杜讲一郎</p>
+<p class="newPage">14话</p>
+
+
+</li>
+<li class="list-comic" data-key="4228"><a class="image-link" href="http://www.92mh.com/manhua/4228/" title="快感Love Fitting"><img src="http://cover.alltucdn.cc/images/cover/202106/16237317227sV9ESWjtxQz0bHl.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/4228/" title="快感Love Fitting">快感Love Fitting</a></p>
+
+<p class="auth">湯裸</p>
+<p class="newPage">特典</p>
+
+
+</li>
+<li class="list-comic" data-key="4206"><a class="image-link" href="http://www.92mh.com/manhua/4206/" title="小桃小慄 Love Love物語"><img src="http://cover.alltucdn.cc/images/cover/202107/1625193302Vh0zhxWK2B1PIZJF.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/4206/" title="小桃小慄 Love Love物語">小桃小慄 Love Love物語</a></p>
+
+<p class="auth">黑濑</p>
+<p class="newPage">第134话</p>
+
+
+</li>
+<li class="list-comic" data-key="3931"><a class="image-link" href="http://www.92mh.com/manhua/3931/" title="恋人穿梭"><img src="http://cover.alltucdn.cc/images/cover/202111/16365063424TFORm7fflYrqMQ0.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3931/" title="恋人穿梭">恋人穿梭</a></p>
+
+<p class="auth">임애주</p>
+<p class="newPage">第98话</p>
+
+
+</li>
+<li class="list-comic" data-key="3923"><a class="image-link" href="http://www.92mh.com/manhua/3923/" title="恋爱棱镜"><img src="http://cover.alltucdn.cc/images/cover/202111/1636938690i_Sz_PdtqPd9C2xh.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3923/" title="恋爱棱镜">恋爱棱镜</a></p>
+
+<p class="auth">东城麻美</p>
+<p class="newPage">第01话</p>
+
+
+</li>
+<li class="list-comic" data-key="3742"><a class="image-link" href="http://www.92mh.com/manhua/3742/" title="英雄战争Lovelock"><img src="http://cover.alltucdn.cc/images/cover/202105/1620981261XacccptBVO0JD2eU.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3742/" title="英雄战争Lovelock">英雄战争Lovelock</a></p>
+
+<p class="auth">シヒラ龙也</p>
+<p class="newPage">第32话</p>
+
+
+</li>
+<li class="list-comic" data-key="3458"><a class="image-link" href="http://www.92mh.com/manhua/3458/" title="提督love大井亲"><img src="http://cover.alltucdn.cc/images/cover/202104/1619654715Lo-10IsTGNkG7Upi.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3458/" title="提督love大井亲">提督love大井亲</a></p>
+
+<p class="auth">ななはむ</p>
+<p class="newPage">第43话</p>
+
+
+</li>
+<li class="list-comic" data-key="3365"><a class="image-link" href="http://www.92mh.com/manhua/3365/" title="精灵是女王大人"><img src="http://cover.alltucdn.cc/images/cover/202203/1646355776bIjXSKbF3GspfMbk.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3365/" title="精灵是女王大人">精灵是女王大人</a></p>
+
+<p class="auth">clover</p>
+<p class="newPage">第7话</p>
+
+
+</li>
+<li class="list-comic" data-key="3054"><a class="image-link" href="http://www.92mh.com/manhua/3054/" title="从零开始的LOVE LESSON"><img src="http://cover.alltucdn.cc/images/cover/202204/1648836312HhZPfihtQkZx2Jov.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/3054/" title="从零开始的LOVE LESSON">从零开始的LOVE LESSON</a></p>
+
+<p class="auth">秋捺缀</p>
+<p class="newPage">第3话</p>
+
+
+</li>
+<li class="list-comic" data-key="2844"><a class="image-link" href="http://www.92mh.com/manhua/2844/" title="iN LOVE♪"><img src="http://cover.alltucdn.cc/images/cover/202209/1662190225w3AYa8-at1luN--2.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/2844/" title="iN LOVE♪">iN LOVE♪</a></p>
+
+<p class="auth">林哲也</p>
+<p class="newPage">第20话</p>
+
+
+</li>
+<li class="list-comic" data-key="2571"><a class="image-link" href="http://www.92mh.com/manhua/2571/" title="GUNXCLOVER"><img src="http://cover.alltucdn.cc/images/cover/201809/1536419467iBkC8JH3CEy0XZsy.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/2571/" title="GUNXCLOVER">GUNXCLOVER</a></p>
+
+<p class="auth">山口ミコト,d.p</p>
+<p class="newPage">第60话试看</p>
+
+
+</li>
+<li class="list-comic" data-key="2319"><a class="image-link" href="http://www.92mh.com/manhua/2319/" title="Lovers High~我配对到了闺蜜的男友~"><img src="http://cover.alltucdn.cc/images/cover/202111/163590101909nDY6bs6oK7Ba5H.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/2319/" title="Lovers High~我配对到了闺蜜的男友~">Lovers High~我配对到了闺蜜的男友~</a></p>
+
+<p class="auth">安斋かりん 永冢未知流</p>
+<p class="newPage">第8话</p>
+
+
+</li>
+<li class="list-comic" data-key="2268"><a class="image-link" href="http://www.92mh.com/manhua/2268/" title="从波涛声之中绽放"><img src="http://cover.alltucdn.cc/images/cover/202412/1733104245wtzgvi7c48zYf9aV.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/2268/" title="从波涛声之中绽放">从波涛声之中绽放</a></p>
+
+<p class="auth">山田あこ</p>
+<p class="newPage">短篇</p>
+
+
+</li>
+<li class="list-comic" data-key="2170"><a class="image-link" href="http://www.92mh.com/manhua/2170/" title="恋爱FLOPS"><img src="http://cover.alltucdn.cc/images/cover/202411/1730684423F8cyxf8fAGOrs7Or.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/2170/" title="恋爱FLOPS">恋爱FLOPS</a></p>
+
+<p class="auth">Love Flops Project 石坂リューダイ</p>
+<p class="newPage">第03话</p>
+
+
+</li>
+<li class="list-comic" data-key="1555"><a class="image-link" href="http://www.92mh.com/manhua/1555/" title="LoveLive! flowers* -莲之空女学院学园偶像俱乐部-"><img src="http://cover.alltucdn.cc/images/cover/202406/17172078420N3oR9l-4Xa_mkXk.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/1555/" title="LoveLive! flowers* -莲之空女学院学园偶像俱乐部-">LoveLive! flowers* -莲之空女学院学园偶像俱乐部-</a></p>
+
+<p class="auth">つむみ 矢立肇</p>
+<p class="newPage">莲之空女学院学园偶像俱乐部- - 第16话</p>
+
+
+</li>
+<li class="list-comic" data-key="1429"><a class="image-link" href="http://www.92mh.com/manhua/1429/" title="茶堡darkness"><img src="http://cover.alltucdn.cc/images/cover/202404/1714117963BloQrytyy7shWtnY.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/1429/" title="茶堡darkness">茶堡darkness</a></p>
+
+<p class="auth">矢吹健太朗</p>
+<p class="newPage">出包Queens总选举</p>
+
+
+</li>
+<li class="list-comic" data-key="756"><a class="image-link" href="http://www.92mh.com/manhua/756/" title="YURI LOVE SLAVE～放学后的二人世界"><img src="http://cover.alltucdn.cc/images/cover/202112/1639547057g-hk2GR4w5TJbAUH.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/756/" title="YURI LOVE SLAVE～放学后的二人世界">YURI LOVE SLAVE～放学后的二人世界</a></p>
+
+<p class="auth">あらおし悠 铃音れな</p>
+<p class="newPage">第18话</p>
+
+
+</li>
+<li class="list-comic" data-key="650"><a class="image-link" href="http://www.92mh.com/manhua/650/" title="命运恋人Destiny Lovers"><img src="http://cover.alltucdn.cc/images/cover/202104/1619485896TqflN4KH1AFrwuNM.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/650/" title="命运恋人Destiny Lovers">命运恋人Destiny Lovers</a></p>
+
+<p class="auth">智弘カイ カズタカ</p>
+<p class="newPage">第159话</p>
+
+
+</li>
+<li class="list-comic" data-key="236"><a class="image-link" href="http://www.92mh.com/manhua/236/" title="love house"><img src="http://cover.alltucdn.cc/images/cover/202308/16931034751MfDwvNU0qM2iNY9.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/236/" title="love house">love house</a></p>
+
+<p class="auth">佚名</p>
+<p class="newPage">第27话</p>
+
+
+</li>
+<li class="list-comic" data-key="108"><a class="image-link" href="http://www.92mh.com/manhua/108/" title="strategic lovers"><img src="http://cover.alltucdn.cc/images/cover/202104/1619486255g1txyChK4arl71hI.jpg" width="135" height="179" alt="" default="images/default/cover.png"></a><p><a href="http://www.92mh.com/manhua/108/" title="strategic lovers">strategic lovers</a></p>
+
+<p class="auth">三色网户</p>
+<p class="newPage">第8话</p>
+
+
+</li></ul>
+<div class='bottom_page'></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="wrap_intro_r widthRight con_right">
+        <div class="srear_r_histo search_hot autoHeight">
+            <div class="srear_r_histo_h">
+                <span class="sg"></span>
+
+                <h2>热门<em class="c_3">搜索</em></h2>
+                <span class="h_eng">HOT</span>
+            </div>
+            <div id="w1" class="search_hot_con autoHeight"><a class="hot_c_0" href="http://www.92mh.com/manhua/1212/">暴夜</a>
+<a class="hot_c_1" href="http://www.92mh.com/manhua/653/">魔咒</a>
+<a class="hot_c_2" href="http://www.92mh.com/manhua/370/">魔法禁书目录</a>
+<a class="hot_c_3" href="http://www.92mh.com/manhua/368/">不肯屈服的发小和想被攻略的我</a>
+<a class="hot_c_4" href="http://www.92mh.com/manhua/515/">憧憬成为魔法少女</a>
+<a class="hot_c_5" href="http://www.92mh.com/manhua/373/">魔都精兵的奴隶</a>
+<a class="hot_c_6" href="http://www.92mh.com/manhua/2174/">枯萎之花上的眼泪</a>
+<a class="hot_c_0" href="http://www.92mh.com/manhua/1455/">迷宫干</a>
+<a class="hot_c_1" href="http://www.92mh.com/manhua/879/">鬼夜曲</a>
+<a class="hot_c_2" href="http://www.92mh.com/manhua/504/">奈央，NTR</a>
+<a class="hot_c_3" href="http://www.92mh.com/manhua/308/">鬼畜英雄</a>
+<a class="hot_c_4" href="http://www.92mh.com/manhua/978/">季节之交</a></div>
+        </div>
+
+        <div class="intro_r_ad"></div>
+        <div class="youn_mh_r widthEigRight">
+            <span class="sg"></span>
+
+            <h2>人气<em class="c_3">排行</em></h2>
+            <ul class="rank_tabs tabs">
+
+                <li class="active"><a class="tab-option" href="#popularity-click-week" data-hover="tab">周</a></li>
+                <li><a class="tab-option" href="#popularity-click-month" data-hover="tab">月</a></li>
+            </ul>
+
+            <div class="tab-content active" id="popularity-click-week">
+                <ul id="w2" class="autoHeight">    <li class="rank_tabs_first" title="喝下迷情药后首席骑士的暴走状态无法停下！">
+        <sub></sub><em>01</em>
+        <a href="http://www.92mh.com/manhua/7000/"><img src="http://cover.alltucdn.cc/images/cover/202512/17645509016E04uG-Stv4RFw2W.jpg" width="70" height="90" alt="" default="images/default/cover.png"></a>        <span class="rank_first_con">
+            <a href="http://www.92mh.com/manhua/7000/" title="喝下迷情药后首席骑士的暴走状态无法停下！">喝下迷情药后首席骑士的暴走状态无法停下！</a>            <p>作者：晴海にいな</p>
+            <p>点击：109</p>
+        </span>
+    </li>
+
+    <li class="rank_tabs_li" title="专情的碧池学妹">
+        <em class="c_5">2</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/575/" title="专情的碧池学妹">专情的碧池学妹</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+
+    <li class="rank_tabs_li" title="魔咒">
+        <em class="c_5">3</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/653/" title="魔咒">魔咒</a></span>
+        <span class="rank_tabs_sec">36</span>
+    </li>
+
+    <li class="rank_tabs_li" title="终末的女武神">
+        <em class="c_5">4</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/1198/" title="终末的女武神">终末的女武神</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+
+    <li class="rank_tabs_li" title="你们先走我断后">
+        <em class="">5</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/695/" title="你们先走我断后">你们先走我断后</a></span>
+        <span class="rank_tabs_sec">1</span>
+    </li>
+
+    <li class="rank_tabs_li" title="柯南">
+        <em class="">6</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/5328/" title="柯南">柯南</a></span>
+        <span class="rank_tabs_sec">2</span>
+    </li>
+
+    <li class="rank_tabs_li" title="见面之后5秒开始战斗">
+        <em class="">7</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/468/" title="见面之后5秒开始战斗">见面之后5秒开始战斗</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+
+    <li class="rank_tabs_li" title="为附身者的特惠">
+        <em class="">8</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/7154/" title="为附身者的特惠">为附身者的特惠</a></span>
+        <span class="rank_tabs_sec">1</span>
+    </li>
+
+    <li class="rank_tabs_li" title="独自一人的异世界攻略">
+        <em class="">9</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/256/" title="独自一人的异世界攻略">独自一人的异世界攻略</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+
+    <li class="rank_tabs_li" title="作为连环杀人魔的妻子活下来">
+        <em class="">10</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/7695/" title="作为连环杀人魔的妻子活下来">作为连环杀人魔的妻子活下来</a></span>
+        <span class="rank_tabs_sec">8</span>
+    </li>
+</ul>
+            </div>
+            <div class="tab-content" id="popularity-click-month">
+                <ul id="w3" class="autoHeight">    <li class="rank_tabs_first" title="每晚，和哥哥的朋友">
+        <sub></sub><em>01</em>
+        <a href="http://www.92mh.com/manhua/7704/"><img src="http://cover.alltucdn.cc/images/cover/202611/1794189337MQ8blkwyCzsa2-NO.jpg" width="70" height="90" alt="" default="images/default/cover.png"></a>        <span class="rank_first_con">
+            <a href="http://www.92mh.com/manhua/7704/" title="每晚，和哥哥的朋友">每晚，和哥哥的朋友</a>            <p>作者：佚名</p>
+            <p>点击：69</p>
+        </span>
+    </li>
+
+    <li class="rank_tabs_li" title="暴夜">
+        <em class="c_5">2</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/1212/" title="暴夜">暴夜</a></span>
+        <span class="rank_tabs_sec">67</span>
+    </li>
+
+    <li class="rank_tabs_li" title="恶食千金与嗜血公爵~那只魔物，就由我来炫进肚子里~">
+        <em class="c_5">3</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/570/" title="恶食千金与嗜血公爵~那只魔物，就由我来炫进肚子里~">恶食千金与嗜血公爵~那只魔物，就由我来炫进肚子里~</a></span>
+        <span class="rank_tabs_sec">1</span>
+    </li>
+
+    <li class="rank_tabs_li" title="喝下迷情药后首席骑士的暴走状态无法停下！">
+        <em class="c_5">4</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/7000/" title="喝下迷情药后首席骑士的暴走状态无法停下！">喝下迷情药后首席骑士的暴走状态无法停下！</a></span>
+        <span class="rank_tabs_sec">196</span>
+    </li>
+
+    <li class="rank_tabs_li" title="终末的女武神">
+        <em class="">5</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/1198/" title="终末的女武神">终末的女武神</a></span>
+        <span class="rank_tabs_sec">1</span>
+    </li>
+
+    <li class="rank_tabs_li" title="独自一人的异世界攻略">
+        <em class="">6</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/256/" title="独自一人的异世界攻略">独自一人的异世界攻略</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+
+    <li class="rank_tabs_li" title="在丧尸遍地的世界里建造后宫">
+        <em class="">7</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/2072/" title="在丧尸遍地的世界里建造后宫">在丧尸遍地的世界里建造后宫</a></span>
+        <span class="rank_tabs_sec">3</span>
+    </li>
+
+    <li class="rank_tabs_li" title="只是体检而已">
+        <em class="">8</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/7465/" title="只是体检而已">只是体检而已</a></span>
+        <span class="rank_tabs_sec">439</span>
+    </li>
+
+    <li class="rank_tabs_li" title="鬼畜英雄">
+        <em class="">9</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/308/" title="鬼畜英雄">鬼畜英雄</a></span>
+        <span class="rank_tabs_sec">31</span>
+    </li>
+
+    <li class="rank_tabs_li" title="专情的碧池学妹">
+        <em class="">10</em>
+        <span class="rank_tabs_title"><a href="http://www.92mh.com/manhua/575/" title="专情的碧池学妹">专情的碧池学妹</a></span>
+        <span class="rank_tabs_sec">0</span>
+    </li>
+</ul>            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<div class="foot">
+    <div class="foot_con">
+        
+                        <div class="copyr">
+            <h3>92漫画网—版权所有</h3>
+
+            <p> 浙ICP备16016706号 </p>
+        </div>
+    </div>
+</div>
+<div class="side_public scroll-top" id="sidePublic">
+    <a href="javascript:SinMH.scrollTo(0);" id="returnTop" class="return-top"></a>
+    <!--<a href="/app" class="ewm" target="_blank"></a>-->
+    
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="alert-modal" id="alert-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容</div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" aria-label="Close">确 &nbsp; 定
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="confirm-modal" id="confirm-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容</div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary btn-confirm" data-dismiss="modal" aria-label="Confirm">确
+                    &nbsp; 定
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" aria-label="Close">取 &nbsp; 消
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="display: none;">
+
+        
+</div>
+
+<script id="search-template" type="text/html">
+    <%if(items&&items.length>0){%>
+    <%for(var i = 0; i
+    <items.length;i++){
+    var item = items[i];
+    %>
+    <li title="<%=item.title%>" data-url="<%= item.uri %>">
+
+        <p class="pull-left">
+        [<a href="/author/id-<%= item.author_id %>/"><%=item.author%></a>]
+        <a href="<%= item.uri %>"><%=item.title%></a>
+        [<span class="<%=item.serialise==1?'text-danger':'text-success'%>"><%=item.serialise==1?'连载中':'已完结'%></span>]
+        </p>
+        <% if(item.last_chapter_id>0){ %>
+        <span class="pull-right">更新至：
+        <a href="<%= item.uri+ item.last_chapter_id%>.html"><%=item.last_chapter_name%></a></span>
+        <% } %>
+    </li>
+    <%}%>
+    <%}else{%>
+    <li>暂无搜索结果</li>
+    <%}%>
+</script>
+<script id="history-template" type="text/html">
+    <%if(list&&list.length>0){%>
+    <ul class="book_con_li">
+        <%for(var i = 0; i < list.length;i++){
+        if(i>15) break;
+        var item = list[i];
+        %>
+        <li>
+            <span class="tip"></span>
+            <a class="book_title" title="<%=item.comic_name%>" href="<%=item.comic_url%>"
+               target="_blank"><%=item.comic_name%></a>
+            <span class="book_l">看到</span>
+            <a class="book_num"
+               title="<%=item.read_chapter%>"
+               href="<%=item.read_chapter_url%>"
+               target="_blank"><%=item.read_chapter%></a>
+            <span class="book_clo" onclick="SinMH.removeHistory(<%=item.comic_id%>);">X</span></li>
+
+        <%}%>
+    </ul>
+    <a class="book_con_bottom" href="/member/history/" target="_blank">查看更多历史记录</a>    <%}else{%>
+    <div class="no_content">你还没有观看过作品哦</div>
+    <%}%>
+</script>
+<script id="subscribe-template" type="text/html">
+    <%if(list&&list.length>0){%>
+    <ul class="book_con_li">
+        <%for(var i = 0; i < list.length;i++){
+        if(i>15) break;
+        var item = list[i];
+        %>
+        <li>
+            <span class="tip"></span>
+            <a class="book_title wid" title="<%=item.comic_name%>" href="<%=item.comic_url%>" target="_blank"><%=item.comic_name%></a>
+            <% if(item.update_chapter!=null) { %>
+            <a class="book_num" title="<%=item.update_chapter%>" href="<%=item.update_chapter_url%>" target="_blank"><%=item.update_chapter%></a>
+            <% }
+            if(item.status == 0)%><span href="" class="subcribe_new"></span>
+        </li>
+
+        <%}%>
+    </ul>
+    <a class="book_con_bottom" href="/member/subscribe/" target="_blank">查看更多订阅</a>    <%}else{%>
+    <div class="no_content">你还没有订阅过作品哦</div>
+    <%}%>
+</script>
+
+<script src="/assets/213b93b8/jquery.js"></script>
+<script src="/assets/828cbf88/yii.js"></script>
+<script src="/assets/d7081fbf/js/bootstrap.js"></script>
+<script src="/plugins/toastr/toastr.min.js"></script>
+<script src="/plugins/baiduTemplate.js"></script>
+<script src="/plugins/jquery/jquery.cookie.js"></script>
+<script src="/plugins/jquery/jquery.image.js"></script>
+<script src="/plugins/jquery/jquery.lazyload.min.js"></script>
+<script src="/plugins/jquery/jquery.hotkeys.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.dropdown.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.tab.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/assets/cb77ea5f/js/theme.js"></script>
+<script>jQuery(function ($) {
+;SinMH.init();SinTheme.init();$("img").lazyload();
+});</script>
+<script type="text/javascript" src="/mip/tjpc.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"74bfdc25fb0d48789094737ff0a98dee","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

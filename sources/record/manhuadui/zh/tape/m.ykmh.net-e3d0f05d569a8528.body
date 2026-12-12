@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="renderer" content="webkit">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="MobileOptimized" content="320">
+    <meta name="applicable-device" content="mobile">
+        <title>漫画堆,漫画呗,漫画袋,日本漫画大全,日本漫画,无修漫画,在线日本漫画        - 优酷漫画</title>
+    <meta name="keywords" content="优酷漫画,日漫,日本漫画,少女漫画,漫画堆,漫画呗,漫画袋">
+<meta name="description" content="优酷漫画:海量日本漫画任你看,日漫追番必备精品网站,每天更新最快最全的日本热门漫画。精品日本漫画：一拳超人,海贼王,石纪元,进击的巨人,食戟之灵,境界触发者,鬼灭之刃,黑色五叶草。">
+<meta name="csrf-param" content="_csrf">
+    <meta name="csrf-token" content="dF_BGpJLk3jmeeaudvRda7LEbxCJMXdq0ZnsQ47u0PEWJp5g5jvWHrIvoOU7tioS9404VNEFPCu5z6IRyaidlQ==">
+
+<link href="/assets/d366af11/css/font-awesome.min.css" rel="stylesheet">
+<link href="/assets/75e698b7/css/bootstrap.css" rel="stylesheet">
+<link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+<link href="/css/main.css" rel="stylesheet">
+<link href="/assets/8c8b1322/css/common.css" rel="stylesheet">
+<link href="/assets/8c8b1322/css/index.css" rel="stylesheet">    </head>
+<body class="clearfix">
+<div class="header">
+    <!--搜索-->
+    <div id="search-box" style="display: none;">
+        <div class="serCh" id="serCh">
+            <form id="searchForm" action="">
+                <a href="javascript:void(0);" id="search-close" class="searClose"></a>
+                <a href="javascript:void(0);" class="searBtn" id="btn-search"></a>
+                <div class="serChinputBox"><input type="search" class="searInput" placeholder="漫画名或作者" id="keywords"></div>
+            </form>
+        </div>
+        <div class="messagSjr" id="message-sjr">
+            <ul class="keyTit" id="search-results"></ul>
+            <p id="hotTit">大家都在搜:</p>
+            <ul id="w7" class="tag"><li data-key="1477"><a href="https://m.ykmh.net/manhua/Fatexyuejibenziheji/">Fate x 月姬本子合集</a></li>
+<li data-key="4933"><a href="https://m.ykmh.net/manhua/kuweizhihuashangdeyanlei/">枯萎之花上的眼泪</a></li>
+<li data-key="6"><a href="https://m.ykmh.net/manhua/yiquanchaoren/">一拳超人</a></li>
+<li data-key="465"><a href="https://m.ykmh.net/manhua/huifushushidechonglairensheng/">回复术士的重来人生</a></li>
+<li data-key="3787"><a href="https://m.ykmh.net/manhua/bushanchangyurenjiaowangdeguafuxuenvhezuzhoujiezhi/">不擅长与人交往的寡妇雪女和诅咒戒指</a></li>
+<li data-key="1254"><a href="https://m.ykmh.net/manhua/yuqingnvshendekewang/">欲情女神的渴望</a></li>
+<li data-key="8"><a href="https://m.ykmh.net/manhua/haizeiwang/">海贼王</a></li>
+<li data-key="5915"><a href="https://m.ykmh.net/manhua/youerzhihua/">诱饵之花</a></li>
+<li data-key="362"><a href="https://m.ykmh.net/manhua/zhongmodenvwushen/">终末的女武神</a></li>
+<li data-key="284"><a href="https://m.ykmh.net/manhua/zaiyishijiemigongkaihougong/">在异世界迷宫开后宫</a></li>
+<li data-key="7"><a href="https://m.ykmh.net/manhua/jinjidejuren/">进击的巨人</a></li>
+<li data-key="1731"><a href="https://m.ykmh.net/manhua/zangsongdefulilian/">葬送的芙莉莲</a></li></ul>
+            <ul class="tag" id="HotTag"></ul>
+        </div>
+    </div>
+    <!--搜索 end-->
+    <!--导航入口-->
+    <div class="menuBar" id="menuBar">
+        <ul id="w8"><li data-key="1"><a href="/" target="_blank">首页</a></li>
+<li data-key="16"><a href="https://i.ykmh.net/?device=phone" target="_blank">会员中心</a></li>
+<li data-key="17"><a href="https://i.ykmh.net/subscribe" target="_blank">我的订阅</a></li>
+<li data-key="18"><a href="https://i.ykmh.net/history" target="_blank">阅读记录</a></li>
+<li data-key="19"><a href="http://m.ykmh.net/search/" target="_blank">站内搜索</a></li></ul>        <a href="javascript:$('#menuBar').fadeOut();" class="searClose"></a>
+    </div>
+    <!--导航入口 end-->
+    <div class="logo">
+        <a href="/"><img src="/images/ykmh_m.png" width="105" height="44" alt=""></a>
+    </div>
+    <a href="#" title="" class="icon setup" onclick="$('#menuBar').fadeIn()"></a>
+    <a href="javascript:;" title="" class="icon serch" id="search-trigger"></a>
+    <a class="icon head" href="/member/" target="_blank"><img id="avatar" src="https://js.haotuyk.top/images/default/avatar.png" width="36" height="36" alt=""><span class="tip" id="update-notice" style="display: none;"></span></a></div>
+<div class="main_nav" style="display: none;">
+    <nav>
+        <p class="c gold">
+            <a href="/list/lianzai/">连载漫画</a>            <a href="/list/wanjie/">完结漫画</a>            <a href="/list/shaonian/">少年漫画</a>            <a href="/list/shaonv/">少女漫画</a>            <a href="/list/qingnian/">青年漫画</a>            <a href="/list/riben/">日本漫画</a>            <a href="/list/dalu/">大陆漫画</a>            <a href="/list/hongkong/">香港漫画</a>            <a href="/?device=desktop" rel="nofollow">电脑版</a>
+        </p>
+    </nav>
+</div>
+<ul class="nav autoHeight" style="position: absolute;">
+    <li><a class="cur " href="/">推荐</a></li>
+    <li><a class="" href="/update/">更新</a></li>
+    <li><a class="" href="/rank/">排行</a></li>
+    <li><a class="" href="/list/">分类</a></li>
+    <li><a class="" href="/list/wanjie/">完结</a></li>
+</ul>
+<div class="page-main">
+            
+<div class="main-index clearfix">
+    <div id="index-carousel" class="carousel slide main_visual" data-ride="carousel">
+
+        <!-- Wrapper for slides -->
+        <div id="w0" class="carousel-inner" role="listbox"><div class="item active">
+    <div class="carousel-box">
+    <a href="https://m.ykmh.net/manhua/yiquanchaoren/" target="_blank"><img src="https://js.haotuyk.top/images/block/201909/1569033502FVLTqx2tflYrfBNI.jpg" alt=""></a>    <div class="carousel-caption">
+        一拳超人    </div>
+    </div>
+</div>
+
+<div class="item ">
+    <div class="carousel-box">
+    <a href="https://m.ykmh.net/manhua/haizeiwang/" target="_blank"><img src="https://js.haotuyk.top/images/block/201909/1569033682W2MQ6ycS9YSHLk1i.jpg" alt=""></a>    <div class="carousel-caption">
+        海贼王    </div>
+    </div>
+</div>
+
+<div class="item ">
+    <div class="carousel-box">
+    <a href="https://m.ykmh.net/manhua/jinjidejuren/" target="_blank"><img src="https://js.haotuyk.top/images/block/201909/1569033744vU8dDCTxgBeaDQwV.jpg" alt=""></a>    <div class="carousel-caption">
+        进击的巨人    </div>
+    </div>
+</div>
+</div>        <!-- Indicators -->
+        <ol id="w1" class="carousel-indicators"><li data-target="#index-carousel" data-slide-to="0" class="active"></li>
+<li data-target="#index-carousel" data-slide-to="1" 1></li>
+<li data-target="#index-carousel" data-slide-to="2" 1></li></ol>        <!-- Controls -->
+
+    </div>
+    <div class="imgBox">
+
+        <div class="Sub_H2">
+            <span class="icon icon_h2_1"></span>
+            <span class="Title">近期必看</span>
+            <a class="icon_More" href="/comic/rank/" target="_blank"></a>            <span></span>
+        </div>
+        <ul id="w2" class="col_3_1"><li class="list-comic" data-key="7482"><a class="ImgA" href="https://m.ykmh.net/manhua/shashoudeyingyeshu/"><img src="https://js.haotuyk.top/images/cover/202607/1784723114Qe_hF8ry3QljnoRM.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/shashoudeyingyeshu/">杀手的营业术</a><span class="info">作者:<a href="/author/yegongyouteng/">野宫有 藤</a></span>
+</li>
+<li class="list-comic" data-key="7477"><a class="ImgA" href="https://m.ykmh.net/manhua/qiqifuqiqi/"><img src="https://js.haotuyk.top/images/cover/202607/17843037875byvfxl5yg13Rtkj.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/qiqifuqiqi/">欺妻复妻欺</a><span class="info">作者:<a href="/author/qiantiandafu/">千田大辅</a></span>
+</li>
+<li class="list-comic" data-key="7255"><a class="ImgA" href="https://m.ykmh.net/manhua/kuaizhushouburanwojiuyaoxihuanshangnilea/"><img src="https://js.haotuyk.top/images/cover/202604/17769595269R0rMMeAeFRcfCzd.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/kuaizhushouburanwojiuyaoxihuanshangnilea/">快住手！不然我就要喜欢上你了啊</a><span class="info">作者:<a href="/author/unknown1068/">もりぐちあきら</a></span>
+</li></ul>    </div>
+    <div class="imgBox">
+
+        <div class="Sub_H2">
+            <span class="icon icon_h2_3"></span>
+            <span class="Title">猜你喜欢</span>
+            <span></span>
+        </div>
+        <ul id="w3" class="col_3_1"><li class="list-comic" data-key="1477"><a class="ImgA" href="https://m.ykmh.net/manhua/Fatexyuejibenziheji/"><img src="https://js.haotuyk.top/images/cover/202104/1619670114x2trRb2wECBlMGJ0.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/Fatexyuejibenziheji/">Fate x 月姬本子合集</a><span class="info">作者:<a href="/author/duoren/">多人</a></span>
+</li>
+<li class="list-comic" data-key="4933"><a class="ImgA" href="https://m.ykmh.net/manhua/kuweizhihuashangdeyanlei/"><img src="https://js.haotuyk.top/images/cover/202411/17308549977AIFstSzCxOWgRCX.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/kuweizhihuashangdeyanlei/">枯萎之花上的眼泪</a><span class="info">作者:<a href="/author/GAE/">GAE</a></span>
+</li>
+<li class="list-comic" data-key="6"><a class="ImgA" href="https://m.ykmh.net/manhua/yiquanchaoren/"><img src="https://js.haotuyk.top/images/cover/201707/1501513547pEzxhp6zSiNpqQMs.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/yiquanchaoren/">一拳超人</a><span class="info">作者:<a href="/author/cuntianxiongjieONE/">村田雄介 ONE</a></span>
+</li></ul>    </div>
+    <div class="imgBox">
+
+        <div class="Sub_H2">
+            <span class="icon icon_h2_5"></span>
+            <span class="Title">国漫也精彩</span>
+            <a class="icon_More" href="/list/dalu/" target="_blank"></a>            <span></span>
+        </div>
+        <ul id="w4" class="col_3_1"><li class="list-comic" data-key="2622"><a class="ImgA" href="https://m.ykmh.net/manhua/xilihutuyishizhongsheng/"><img src="https://js.haotuyk.top/images/cover/202201/1642483407wXYiUmPxwenMs1l-.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/xilihutuyishizhongsheng/">稀里糊涂异世重生</a><span class="info">作者:<a href="/author/nei/">内々けやき あし</a></span>
+</li>
+<li class="list-comic" data-key="228"><a class="ImgA" href="https://m.ykmh.net/manhua/kewangfuchoudezuiqiangyongzheyiheianzhilisuoxiangpimi/"><img src="https://js.haotuyk.top/images/cover/201912/1577505649fkXYKpyRN76RVVFL.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/kewangfuchoudezuiqiangyongzheyiheianzhilisuoxiangpimi/">渴望复仇的最强勇者、以黑暗之力所向披靡</a><span class="info">作者:<a href="/author/banben/">坂本あきら</a></span>
+</li>
+<li class="list-comic" data-key="1379"><a class="ImgA" href="https://m.ykmh.net/manhua/dongjingwuya/"><img src="https://js.haotuyk.top/images/cover/202104/1619423853CLjUff7_X8KC6OOw.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/dongjingwuya/">东京乌鸦</a><span class="info">作者:<a href="/author/gengpinglingjiandun/">あざの耕平 铃见敦</a></span>
+</li>
+<li class="list-comic" data-key="118"><a class="ImgA" href="https://m.ykmh.net/manhua/monujia/"><img src="https://js.haotuyk.top/images/cover/201901/1548754890k_ytv4CCQUyKxtFx.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/monujia/">魔奴嫁</a><span class="info">作者:<a href="/author/shoudaoshici/">手岛史词</a></span>
+</li>
+<li class="list-comic" data-key="2010"><a class="ImgA" href="https://m.ykmh.net/manhua/shasienv/"><img src="https://js.haotuyk.top/images/cover/202108/1628860538LoitDXnWQZE6QOzq.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/shasienv/">杀死恶女</a><span class="info">作者:<a href="/author/yiming/">佚名</a></span>
+</li>
+<li class="list-comic" data-key="2513"><a class="ImgA" href="https://m.ykmh.net/manhua/daxiaojiecaibuhuiwangedouyouxi/"><img src="https://js.haotuyk.top/images/cover/202112/1640566542B0g0rQWyUJgaeZKY.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/daxiaojiecaibuhuiwangedouyouxi/">大小姐才不会玩格斗游戏</a><span class="info">作者:<a href="/author/jiangdaohuili/">江岛绘理</a></span>
+</li></ul>    </div>
+    <div class="imgBox">
+
+        <div class="Sub_H2">
+            <span class="icon icon_h2_7"></span>
+            <span class="Title">热门连载</span>
+            <a class="icon_More" href="/list/lianzai/" target="_blank"></a>            <span></span>
+        </div>
+        <ul id="w5" class="col_3_1"><li class="list-comic" data-key="1477"><a class="ImgA" href="https://m.ykmh.net/manhua/Fatexyuejibenziheji/"><img src="https://js.haotuyk.top/images/cover/202104/1619670114x2trRb2wECBlMGJ0.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/Fatexyuejibenziheji/">Fate x 月姬本子合集</a><span class="info">作者:<a href="/author/duoren/">多人</a></span>
+</li>
+<li class="list-comic" data-key="4933"><a class="ImgA" href="https://m.ykmh.net/manhua/kuweizhihuashangdeyanlei/"><img src="https://js.haotuyk.top/images/cover/202411/17308549977AIFstSzCxOWgRCX.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/kuweizhihuashangdeyanlei/">枯萎之花上的眼泪</a><span class="info">作者:<a href="/author/GAE/">GAE</a></span>
+</li>
+<li class="list-comic" data-key="6"><a class="ImgA" href="https://m.ykmh.net/manhua/yiquanchaoren/"><img src="https://js.haotuyk.top/images/cover/201707/1501513547pEzxhp6zSiNpqQMs.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/yiquanchaoren/">一拳超人</a><span class="info">作者:<a href="/author/cuntianxiongjieONE/">村田雄介 ONE</a></span>
+</li>
+<li class="list-comic" data-key="465"><a class="ImgA" href="https://m.ykmh.net/manhua/huifushushidechonglairensheng/"><img src="https://js.haotuyk.top/images/cover/201901/15487352897b-nTL_UXxPUt-Cp.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/huifushushidechonglairensheng/">回复术士的重来人生</a><span class="info">作者:<a href="/author/yuhe/">羽贺ソウケソ</a></span>
+</li>
+<li class="list-comic" data-key="3787"><a class="ImgA" href="https://m.ykmh.net/manhua/bushanchangyurenjiaowangdeguafuxuenvhezuzhoujiezhi/"><img src="https://js.haotuyk.top/images/cover/202308/1691867598bxm8KBesXtqCdVg2.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/bushanchangyurenjiaowangdeguafuxuenvhezuzhoujiezhi/">不擅长与人交往的寡妇雪女和诅咒戒指</a><span class="info">作者:<a href="/author/zeroshikikouichiqinai/">zeroshiki kouichi ぷぅ崎ぷぅ奈</a></span>
+</li>
+<li class="list-comic" data-key="8"><a class="ImgA" href="https://m.ykmh.net/manhua/haizeiwang/"><img src="https://js.haotuyk.top/images/cover/201807/15313921858fNDMzolygGSstpT.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/haizeiwang/">海贼王</a><span class="info">作者:<a href="/author/weitianrongyilang/">尾田荣一郎</a></span>
+</li></ul>    </div>
+    <div class="imgBox">
+
+        <div class="Sub_H2">
+            <span class="icon icon_h2_9"></span>
+            <span class="Title">最新上架</span>
+            <a class="icon_More" href="/update/" target="_blank"></a>            <span></span>
+        </div>
+        <ul id="w6" class="col_3_1"><li class="list-comic" data-key="7630"><a class="ImgA" href="https://m.ykmh.net/manhua/ranshangqiansedeshunjian/"><img src="https://js.haotuyk.top/images/cover/202601/1768292174-hhUiI46SXyN8Pqd.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/ranshangqiansedeshunjian/">染上茜色的瞬间</a><span class="info">作者:<a href="/author/unknown1025/">なつきゆか</a></span>
+</li>
+<li class="list-comic" data-key="7629"><a class="ImgA" href="https://m.ykmh.net/manhua/zhangguchuanqianbeiyujutongxue/"><img src="https://js.haotuyk.top/images/cover/202512/1766970332BOinmFkQ88C691AY.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/zhangguchuanqianbeiyujutongxue/">长谷川前辈与橘同学</a><span class="info">作者:<a href="/author/hui3/">灰</a></span>
+</li>
+<li class="list-comic" data-key="7628"><a class="ImgA" href="https://m.ykmh.net/manhua/hewotuijiaochannibifengkuang/"><img src="https://js.haotuyk.top/images/cover/202610/1793238683MUOxDe4Z9DwY1Hfq.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/hewotuijiaochannibifengkuang/">和我推交缠、溺毙疯狂</a><span class="info">作者:<a href="/author/poco/">poco.</a></span>
+</li>
+<li class="list-comic" data-key="7627"><a class="ImgA" href="https://m.ykmh.net/manhua/niuqudefulu/"><img src="https://js.haotuyk.top/images/cover/202601/1767751241cYjsgJz6OBbx0tO3.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/niuqudefulu/">扭曲的俘虏</a><span class="info">作者:<a href="/author/unknown1147/">おーにじょうろく</a></span>
+</li>
+<li class="list-comic" data-key="7626"><a class="ImgA" href="https://m.ykmh.net/manhua/cengshiyinjiaodeqingmeibianshenyangjiaoJKhouxiangwobububijin/"><img src="https://js.haotuyk.top/images/cover/202601/17673678253J7rfYz-h2hEgGcW.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/cengshiyinjiaodeqingmeibianshenyangjiaoJKhouxiangwobububijin/">曾是阴角的青梅变身阳角JK后向我步步逼近</a><span class="info">作者:<a href="/author/unknown1146/">てるてる</a></span>
+</li>
+<li class="list-comic" data-key="7625"><a class="ImgA" href="https://m.ykmh.net/manhua/zhuanshengchengweikaijujiuhuisidezuiqiangpeijuekaoyouxizhishiyiluwushuang/"><img src="https://js.haotuyk.top/images/cover/202611/17941845201Mszi3_k7Aw-6hcJ.jpg" width="100%" alt="" default="images/default/cover.png"></a><a class="txtA" href="https://m.ykmh.net/manhua/zhuanshengchengweikaijujiuhuisidezuiqiangpeijuekaoyouxizhishiyiluwushuang/">转生成为开局就会死的最强配角，靠游戏知识一路无双</a><span class="info">作者:<a href="/author/xinren/">新人 マエＤ</a></span>
+</li></ul>    </div>
+
+</div>
+
+</div>
+<div class="bottom">
+    <ul class="subNav">
+        <li><a href="/?device=desktop"><span class="a4">返回pc版</span></a></li>
+                <li class="last"><a href="javascript:SinMH.scrollTo(0);"><span class="a6">返回顶部</span></a></li>
+        <script type="text/javascript" src="/js/tjm.js"></script>
+    </ul>
+
+    <p class="record">
+        <br />
+                    </p>
+
+</div>
+<div style="display:none;"></div>
+
+
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="alert-modal" id="alert-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容</div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" aria-label="Close">确定</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="confirm-modal" id="confirm-modal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title">提示信息</h4>
+            </div>
+            <div class="modal-body text-center"> 弹窗内容 </div>
+            <div class="modal-footer text-center" style="text-align: center;">
+                <button type="button" class="btn btn-primary btn-confirm" data-dismiss="modal" aria-label="Confirm">确定</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" aria-label="Close">取消</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mask" id="mask" style="top: 92px;"></div>
+<script id="search-template" type="text/html">
+    <%if(items&&items.length>0){%>
+    <%for(var i = 0; i
+    <items.length;i++){
+    var item = items[i];
+    %>
+    <li title="<%=item.title%>" data-url="<%= item.uri %>">
+        [<a href="/author/id-<%= item.author_id %>/"><%=item.author%></a>]
+        <a href="<%= item.uri %>"><%=item.title%></a>
+        [<span class="<%=item.serialise==1?'text-danger':'text-success'%>"><%=item.serialise==1?'连载中':'已完结'%></span>]
+    </li>
+    <%}%>
+    <%}else{%>
+    暂无搜索结果    <%}%>
+</script>
+<script id="history" type="text/html">
+    <%if(list&&list.length>0){
+    for(var i = 0; i < list.length;i++){
+    var item = list[i];
+    %>
+    <li>
+        <div>
+            <a href="<%=item.comic_url%>"><%=item.comic_name%></a>
+            <span><a href="<%=item.read_chapter_url%>"><%=item.read_chapter%></a></span>
+            <span><a href="<%=item.read_chapter_url%>#p=<%=item.read_page%>">第<%=item.read_page%>页</a></span>
+            <span class="time"><%= filter.asDuration(item.read_at)%></span>
+        </div>
+        <a class="btn-close" href="javascript:SinMH.removeHistory(<%=item.comic_id%>)"></a>
+
+    </li>
+
+    <%}
+    }else{%>
+    暂无历史纪录    <%}%>
+</script>
+
+<script src="/assets/53d58319/jquery.js"></script>
+<script src="/assets/79684eb4/yii.js"></script>
+<script src="/assets/75e698b7/js/bootstrap.js"></script>
+<script src="/plugins/toastr/toastr.min.js"></script>
+<script src="/plugins/baiduTemplate.js"></script>
+<script src="/plugins/jquery/jquery.cookie.js"></script>
+<script src="/plugins/jquery/jquery.image.js"></script>
+<script src="/plugins/jquery/jquery.lazyload.min.js"></script>
+<script src="/plugins/jquery/jquery.hotkeys.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.dropdown.js"></script>
+<script src="/plugins/bootstrap/bootstrap.hover.tab.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/assets/8c8b1322/js/theme.js"></script>
+<script>jQuery(function ($) {
+;SinMH.init();SinTheme.init();$("img").lazyload();
+;SinMH.initIndex();SinTheme.initIndex();
+});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1d2c74c0863a4bde9e6c18497f6f90a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

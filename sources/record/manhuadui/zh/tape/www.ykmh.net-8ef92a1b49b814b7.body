@@ -1,0 +1,21 @@
+var SinConf = function () {
+    return {
+        edition: 3,
+        mainHost: {"desktop":"https://www.ykmh.net","phone":"https://m.ykmh.net","mip":"https://mip.ykmh.net"},
+        apiHost: 'https://api.ykmh.net',
+        resHost: [{"name":"自动选择","domain":["https://fm.haotuyk.top"]},{"name":"电信线路","domain":["https://fm.haotuyk.top"]}],
+        scheduler: "off",
+        theme: {"basic":"ykmh","dmzj":{"background":{"mode":"rand","images":["01.png","02.png"]}}},
+        common: [],
+        desktop: {"chapter":{"mode":"pagination","reload":true,"maxPreload":10,"imageWidth":"auto"}},
+        phone: {"chapter":{"mode":"pagination","reload":true,"maxPreload":10,"imageWidth":"auto"}},
+        hotKeys: {"back":"backspace","read":"r","next":"right","prev":"left","nextChapter":"x","prevChapter":"z"},
+        comicDiscuss: {"maxContentLent":1000,"minContentLent":3,"censor":false},
+        toastPosition: 'toast-top-center',
+        toastClose: true,
+        init: function () {
+        }
+    };
+}();
+//toastr.options.positionClass = SinConf.toastPosition;
+//toastr.options.closeButton = SinConf.toastClose;

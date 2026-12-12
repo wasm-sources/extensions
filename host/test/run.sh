@@ -26,3 +26,7 @@ fi
 export DATA_ROOT
 
 python "$HERE/test_host.py"
+kotlinc -jvm-target 21 -cp "$SERVER_JAR" -d "$HERE/fixtures/build/solver-test.jar" "$HERE/SolverTest.kt"
+separator=:
+if [[ "$OSTYPE" == msys* ]]; then separator=';'; fi
+java -cp "$SERVER_JAR$separator$HOST_JAR$separator$HERE/fixtures/build/solver-test.jar" SolverTestKt

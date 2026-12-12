@@ -18,6 +18,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+import suwayomi.tachidesk.server.serverConfig
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -91,8 +92,10 @@ class HttpTape(
     }
 }
 
-fun installHttpTape() {
-    val dir = System.getenv("HOST_HTTP_TAPE") ?: return
+fun installHttpInterceptors() {
+    val dir = System.getenv("HOST_HTTP_TAPE")
+    val solver = serverConfig.flareSolverrEnabled.value
+    if (dir == null && !solver) return
     val replay = System.getenv("HOST_HTTP_TAPE_MODE") == "replay"
     val network = uy.kohesive.injekt.Injekt.getInstance<NetworkHelper>(NetworkHelper::class.java)
     val builder =
@@ -100,6 +103,8 @@ fun installHttpTape() {
             it.isAccessible = true
             it.invoke(network) as OkHttpClient.Builder
         }
-    val client = builder.addInterceptor(HttpTape(File(dir), replay)).build()
+    if (solver) builder.addInterceptor(SolverCompatibility(serverConfig.flareSolverrUrl.value))
+    if (dir != null) builder.addInterceptor(HttpTape(File(dir), replay))
+    val client = builder.build()
     NetworkHelper::class.java.getDeclaredField("client\$delegate").apply { isAccessible = true }.set(network, lazyOf(client))
 }

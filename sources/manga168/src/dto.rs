@@ -50,8 +50,29 @@ impl MangaListDto {
 
 #[derive(serde::Deserialize)]
 pub struct ImagesDto {
-    #[serde(default)]
-    pub data: Vec<String>,
+    data: Option<Vec<String>>,
+    p: Option<String>,
+}
+
+impl ImagesDto {
+    pub fn urls(self, manga_id: &str, chapter: &str) -> Result<Vec<String>, SourceError> {
+        use base64::Engine;
+        use base64::engine::general_purpose::STANDARD;
+        if let Some(data) = self.data {
+            return Ok(data);
+        }
+        let Some(payload) = self.p else {
+            return Ok(Vec::new());
+        };
+        let key = format!("mf7:{manga_id}:{chapter}");
+        let mut bytes = STANDARD
+            .decode(payload.split_whitespace().collect::<String>())
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        for (byte, key) in bytes.iter_mut().zip(key.bytes().cycle()) {
+            *byte ^= key;
+        }
+        serde_json::from_slice(&bytes).map_err(|e| SourceError::Other(e.to_string()))
+    }
 }
 
 #[derive(serde::Deserialize)]

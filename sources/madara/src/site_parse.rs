@@ -339,14 +339,19 @@ pub(crate) fn chapter_date(label: &str, site: &Site, now: i64) -> i64 {
     if parsed == 0 && site.has(Quirk::IsoDateFallback) {
         return date::parse(label, "yyyy-MM-dd", "en", now);
     }
-    if parsed != 0 || !site.has(Quirk::YearlessChapterDates) {
+    if parsed != 0 || !(site.has(Quirk::YearlessChapterDates) || site.has(Quirk::MonthDayDates)) {
         return parsed;
     }
     let Some(today) = DateTime::<Utc>::from_timestamp_millis(now) else {
         return 0;
     };
+    let format = if site.has(Quirk::MonthDayDates) {
+        "%m/%d %Y"
+    } else {
+        "%d %B %Y"
+    };
     let Ok(mut date) =
-        NaiveDate::parse_from_str(&format!("{} {}", label.trim(), today.year()), "%d %B %Y")
+        NaiveDate::parse_from_str(&format!("{} {}", label.trim(), today.year()), format)
     else {
         return 0;
     };
@@ -358,6 +363,23 @@ pub(crate) fn chapter_date(label: &str, site: &Site, now: i64) -> i64 {
     }
     date.and_hms_opt(0, 0, 0)
         .map_or(0, |t| t.and_utc().timestamp_millis())
+}
+
+pub(crate) fn place_dates_in_years(chapters: &mut [SChapter]) {
+    let mut newer = None;
+    for chapter in chapters.iter_mut().filter(|c| c.date_upload != 0) {
+        let Some(mut date) = DateTime::<Utc>::from_timestamp_millis(chapter.date_upload) else {
+            continue;
+        };
+        while newer.is_some_and(|limit| date > limit) {
+            let Some(previous) = date.checked_sub_months(Months::new(12)) else {
+                break;
+            };
+            date = previous;
+        }
+        chapter.date_upload = date.timestamp_millis();
+        newer = Some(date);
+    }
 }
 
 pub(crate) fn standalone_chapters(

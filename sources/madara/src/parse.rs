@@ -535,10 +535,16 @@ pub(crate) fn details(
         return Err(SourceError::Http { code: 404 });
     }
     let legacy = preserve_url.filter(|url| !crate::numeric(url));
-    let title = doc
+    let mut title = doc
         .first(&site.manga_details_selector_title)
         .map(own_text)
         .ok_or_else(|| error("Missing manga title"))?;
+    if site.has(Quirk::TitleHasTypeSuffix)
+        && let Some((name, kind)) = title.rsplit_once(">>")
+        && kind.split_whitespace().count() == 1
+    {
+        title = name.trim_end().to_owned();
+    }
     let alternative = doc
         .first(&site.alt_name_selector)
         .map(own_text)
@@ -680,6 +686,9 @@ pub(crate) fn chapters(
     if site.quirks.contains(&Quirk::ReverseChapters) {
         list.reverse();
     }
+    if site.has(Quirk::MonthDayDates) {
+        crate::site_parse::place_dates_in_years(&mut list);
+    }
     if site.quirks.contains(&Quirk::SpanishOneshotAndVideoNotice) && list.len() == 1 {
         "Capítulo".clone_into(&mut list[0].name);
     }
@@ -782,12 +791,69 @@ fn page(index: usize, doc: &Document, image: String) -> Page {
     }
 }
 
+fn flickr_large(mut url: url::Url) -> Result<url::Url, SourceError> {
+    url.set_host(Some("live.staticflickr.com"))
+        .map_err(|e| error(e.to_string()))?;
+    if let Some((stem, extension)) = url.path().rsplit_once("_o.")
+        && !extension.is_empty()
+        && extension.bytes().all(|b| b.is_ascii_lowercase())
+    {
+        url.set_path(&format!("{stem}_6k.{extension}"));
+    }
+    Ok(url)
+}
+
 impl crate::Madara {
+    async fn flickr_image(&self, parsed: url::Url) -> Result<ext_common::Response, SourceError> {
+        let mut large = flickr_large(parsed)?;
+        let referer = format!("{}/", self.base_url());
+        let response = self
+            .send(ext_common::Request::get(large.as_str()).header("Referer", &referer))
+            .await?;
+        if response.code == 404 && large.path().contains("_6k.") {
+            large.set_path(&large.path().replace("_6k.", "_o."));
+            return self
+                .send(ext_common::Request::get(large.as_str()).header("Referer", referer))
+                .await;
+        }
+        Ok(response)
+    }
+
+    async fn retry_html_images(
+        &self,
+        request: ext_common::Request,
+    ) -> Result<ext_common::Response, SourceError> {
+        let mut response = self.send(request.clone()).await?;
+        for seconds in [2, 5, 12, 25] {
+            if !response.header("Content-Type").is_some_and(|s| {
+                s.split(';')
+                    .next()
+                    .is_some_and(|mime| mime.trim().eq_ignore_ascii_case("text/html"))
+            }) {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_secs(seconds));
+            response = self
+                .send(request.clone().header("Cache-Control", "no-cache"))
+                .await?;
+        }
+        Ok(response)
+    }
     pub(crate) async fn fetch_reader_image(
         &self,
         request: ext_common::Request,
     ) -> Result<ext_common::Response, SourceError> {
         let parsed = crate::url(&request.url)?;
+        if self.site.has(Quirk::FlickrLargeImages)
+            && parsed
+                .host_str()
+                .is_some_and(|h| h == "staticflickr.com" || h.ends_with(".staticflickr.com"))
+        {
+            return self.flickr_image(parsed).await;
+        }
+        if self.site.has(Quirk::RetryHtmlImages) && parsed.path().contains("/WP-manga/data/") {
+            return self.retry_html_images(request).await;
+        }
         if self.site.has(Quirk::DriveReader)
             && let Some(result) = self.fetch_drive_image(request.clone(), &parsed).await
         {
@@ -875,6 +941,34 @@ impl crate::Madara {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn flickr_uses_the_large_size_without_changing_the_query() {
+        let url = crate::url("https://farm1.staticflickr.com/123_o.jpg?size=_o.jpg").unwrap();
+        assert_eq!(
+            flickr_large(url).unwrap().as_str(),
+            "https://live.staticflickr.com/123_6k.jpg?size=_o.jpg"
+        );
+    }
+
+    #[test]
+    fn month_day_chapters_cross_year_boundaries() {
+        let site = crate::sites::site("ero18x").unwrap();
+        let mut chapters = ["01/02", "", "12/31", "01/01", "12/30"].map(|label| SChapter {
+            date_upload: crate::site_parse::chapter_date(label, &site, 1_798_675_200_000),
+            ..SChapter::default()
+        });
+        crate::site_parse::place_dates_in_years(&mut chapters);
+        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(
+            chapters[0].date_upload - chapters[2].date_upload,
+            2 * 86_400_000
+        );
+        assert_eq!(
+            chapters[3].date_upload - chapters[4].date_upload,
+            2 * 86_400_000
+        );
+    }
 
     #[test]
     fn srcset_prioritizes_the_largest_explicit_descriptor() {

@@ -134,6 +134,10 @@ pub enum ChapterMode {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Quirk {
+    RetryHtmlImages,
+    FlickrLargeImages,
+    MonthDayDates,
+    TitleHasTypeSuffix,
     HtmlArchive,
     OriginalThumbnails,
     RateLimited,

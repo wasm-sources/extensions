@@ -220,6 +220,54 @@ impl Rncalation {
     }
 }
 
+fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+    let images = selector("img.page-img, .page-wrap img")?;
+    Ok(doc
+        .select(&images)
+        .enumerate()
+        .map(|(index, element)| {
+            let source = abs_url(base, element, "data-src");
+            Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: Some(if source.is_empty() {
+                    abs_url(base, element, "src")
+                } else {
+                    source
+                }),
+            }
+        })
+        .collect())
+}
+
+fn reader_request(
+    doc: &Html,
+    base: &Url,
+    chapter_url: &str,
+) -> Result<Option<Request>, SourceError> {
+    let Some(form) = doc.select(&selector("form#rk_redirect")?).next() else {
+        return Ok(None);
+    };
+    let action = base
+        .join(form.attr("action").unwrap_or_default())
+        .map_err(|e| SourceError::Other(e.to_string()))?;
+    if !matches!(action.scheme(), "http" | "https") {
+        return Err(SourceError::Other("Invalid reader URL".into()));
+    }
+    let mut body = url::form_urlencoded::Serializer::new(String::new());
+    for input in form.select(&selector("input[name]")?) {
+        body.append_pair(
+            input.attr("name").unwrap_or_default(),
+            input.attr("value").unwrap_or_default(),
+        );
+    }
+    Ok(Some(
+        Request::post(action.as_str(), body.finish().into_bytes())
+            .header("Content-Type", "application/x-www-form-urlencoded")
+            .header("Referer", chapter_url),
+    ))
+}
+
 fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let cards = selector(".lib-grid a.comic-card")?;
     let badge = selector("span.absolute.top-2.left-2")?;
@@ -521,24 +569,18 @@ impl Source for Rncalation {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, base) = self.get_doc(format!("{BASE_URL}{}", chapter.url)).await?;
-        let images = selector("img.page-img, .page-wrap img")?;
-        Ok(doc
-            .select(&images)
-            .enumerate()
-            .map(|(index, element)| {
-                let source = abs_url(&base, element, "data-src");
-                Page {
-                    index: i32::try_from(index).unwrap_or(i32::MAX),
-                    url: String::new(),
-                    image_url: Some(if source.is_empty() {
-                        abs_url(&base, element, "src")
-                    } else {
-                        source
-                    }),
-                }
-            })
-            .collect())
+        let chapter_url = format!("{BASE_URL}{}", chapter.url);
+        let request = {
+            let (doc, base) = self.get_doc(chapter_url.clone()).await?;
+            let Some(request) = reader_request(&doc, &base, &chapter_url)? else {
+                return parse_pages(&doc, &base);
+            };
+            request
+        };
+        let response = self.net.send(request).await?.success()?;
+        let doc = Html::parse_document(&response.text());
+        let base = base_url(&doc, &response.url)?;
+        parse_pages(&doc, &base)
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
@@ -631,6 +673,17 @@ impl Rncalation {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reader_form_preserves_named_inputs_and_resolves_the_action() {
+        let base = Url::parse("https://example.org/chapter/1").unwrap();
+        let doc = Html::parse_document(
+            r#"<form id="rk_redirect" action="../read"><input name="a" value="x &amp; y"><input name="a" value="2"><input></form>"#,
+        );
+        let request = reader_request(&doc, &base, base.as_str()).unwrap().unwrap();
+        assert_eq!(request.url, "https://example.org/read");
+        assert_eq!(request.body.unwrap(), b"a=x+%26+y&a=2");
+    }
 
     #[test]
     fn parses_absolute_english_dates() {

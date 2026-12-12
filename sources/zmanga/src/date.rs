@@ -151,9 +151,57 @@ fn parse_year(text: &str) -> Option<i32> {
     text.parse().ok()
 }
 
+pub fn relative(label: &str, now: i64) -> Option<i64> {
+    let text = &label[label.find(|c: char| c.is_ascii_digit())?..];
+    let split = text.find(|c: char| !c.is_ascii_digit())?;
+    let amount = text[..split].parse::<u32>().ok()?;
+    let unit = text[split..].split_whitespace().next()?;
+    if matches!(unit, "mo" | "y") {
+        let months = if unit == "y" {
+            amount.checked_mul(12)?
+        } else {
+            amount
+        };
+        return Some(
+            Local
+                .timestamp_millis_opt(now)
+                .single()?
+                .checked_sub_months(chrono::Months::new(months))?
+                .timestamp_millis(),
+        );
+    }
+    let seconds = match unit {
+        "w" => 604_800,
+        "d" => 86_400,
+        "h" => 3600,
+        "m" | "min" => 60,
+        "s" => 1,
+        _ => return None,
+    };
+    now.checked_sub(i64::from(amount) * seconds * 1000)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn relative_units_distinguish_minutes_and_months() {
+        let now = Local
+            .with_ymd_and_hms(2024, 3, 31, 13, 0, 0)
+            .single()
+            .unwrap();
+        let feb = Local
+            .with_ymd_and_hms(2024, 2, 29, 13, 0, 0)
+            .single()
+            .unwrap();
+        assert_eq!(
+            relative("1mo ago", now.timestamp_millis()),
+            Some(feb.timestamp_millis())
+        );
+        assert_eq!(relative("10 min ago", 900_000), Some(300_000));
+        assert_eq!(relative("unknown", 0), None);
+    }
 
     #[test]
     fn matches_indonesian_short_months_strictly() {

@@ -36,6 +36,7 @@ const CUSTOM_URL_TITLE: &str = "Custom Base URL";
 const CUSTOM_URL_DIALOG_MESSAGE: &str = "Leave blank to use the default URL.";
 
 pub struct ZManga {
+    now: Clock,
     config: Site,
     info: SourceInfo,
     net: Net,
@@ -45,7 +46,7 @@ pub struct ZManga {
 
 impl ZManga {
     #[must_use]
-    pub fn new(config: Site, net: Net, _now: Clock) -> Self {
+    pub fn new(config: Site, net: Net, now: Clock) -> Self {
         let info = SourceInfo {
             id: config.id,
             name: config.name.clone(),
@@ -58,6 +59,7 @@ impl ZManga {
         };
         Self {
             config,
+            now,
             info,
             net,
             genres: Mutex::new(None),
@@ -112,7 +114,7 @@ impl ZManga {
         }
         let url = format!("{}/{}/", self.current_base_url(), self.config.search_path);
         let (doc, _) = self.get_doc(url).await?;
-        let genres = parse_genres(&doc)?;
+        let genres = parse_genres(&doc, self.config.has_quirk(Quirk::ShiroDoujin))?;
         if let Ok(mut guard) = self.genres.lock() {
             *guard = Some(genres.clone());
         }
@@ -125,8 +127,12 @@ impl ZManga {
 
     async fn fetch_update(&self, manga: SManga) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(self.manga_url(&manga)).await?;
-        let details = parse_details(&doc, &base)?;
-        let chapters = parse_chapters(&doc, &base, &self.config)?;
+        let details = if self.config.has_quirk(Quirk::ShiroDoujin) {
+            parse::shiro_details(&doc, &base)?
+        } else {
+            parse_details(&doc, &base)?
+        };
+        let chapters = parse_chapters(&doc, &base, &self.config, (self.now)())?;
         Ok(MangaUpdate {
             manga: details,
             chapters,
@@ -286,7 +292,7 @@ impl Source for ZManga {
             Self::page_path_segment(page)
         );
         let (doc, base) = self.get_doc(url).await?;
-        parse_manga_list(&doc, &base)
+        parse_manga_list(&doc, &base, self.config.has_quirk(Quirk::ShiroDoujin))
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -306,7 +312,7 @@ impl Source for ZManga {
             Self::page_path_segment(page)
         );
         let (doc, base) = self.get_doc(url).await?;
-        parse_manga_list(&doc, &base)
+        parse_manga_list(&doc, &base, self.config.has_quirk(Quirk::ShiroDoujin))
     }
 
     async fn search(
@@ -379,7 +385,7 @@ impl Source for ZManga {
             parsed.to_string()
         };
         let (doc, base) = self.get_doc(url).await?;
-        parse_manga_list(&doc, &base)
+        parse_manga_list(&doc, &base, self.config.has_quirk(Quirk::ShiroDoujin))
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {

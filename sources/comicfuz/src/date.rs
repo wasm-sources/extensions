@@ -20,7 +20,7 @@ pub fn parse_date(raw: &str) -> i64 {
     else {
         return 0;
     };
-    let Some(zone) = FixedOffset::east_opt(HOST_OFFSET_SECONDS) else {
+    let Some(zone) = FixedOffset::east_opt(9 * 3600) else {
         return 0;
     };
     zone.from_local_datetime(&midnight)
@@ -52,9 +52,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn dates_are_read_as_midnight_in_the_host_zone() {
-        assert_eq!(parse_date("2019/12/15"), 1_576_342_800_000);
-        assert_eq!(parse_date("2026/11/6"), 1_793_898_000_000);
+    fn dates_are_read_as_midnight_in_tokyo() {
+        assert_eq!(parse_date("2019/12/15"), 1_576_335_600_000);
+        assert_eq!(parse_date("2026/11/6"), 1_793_890_800_000);
         assert_eq!(parse_date("bogus"), 0);
         assert_eq!(parse_date("2019/12"), 0);
         assert_eq!(parse_date("2019/13/40"), 0);

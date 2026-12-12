@@ -39,8 +39,6 @@ struct QwikState {
 
 #[derive(Deserialize)]
 struct SeriesLd {
-    #[serde(rename = "@type", default)]
-    kind: Option<String>,
     #[serde(default)]
     description: Option<String>,
 }
@@ -127,18 +125,21 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             .next()
             .ok_or_else(|| failure("missing manga link"))?;
         let url = strip_domain(&abs_url(base, link, "href"))?;
-        let title = link
+        let Some(title) = link
             .select(&names)
             .next()
             .map(jsoup_text)
-            .filter(|title| !title.is_empty());
+            .filter(|title| !title.is_empty())
+        else {
+            continue;
+        };
         let thumbnail = match card.select(&images).next() {
             Some(image) => Some(original_image(&abs_url(base, image, "src"))?),
             None => None,
         };
         mangas.push(SManga {
             url,
-            title,
+            title: Some(title),
             thumbnail_url: thumbnail,
             ..SManga::default()
         });
@@ -173,16 +174,15 @@ fn info(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
 
 fn synopsis(doc: &Html) -> Result<Option<String>, SourceError> {
     let scripts = selector("script[type=\"application/ld+json\"]")?;
-    let mut found = None;
     for script in doc.select(&scripts) {
         let data = script.text().collect::<String>();
         let dto: SeriesLd =
             serde_json::from_str(&data).map_err(|error| failure(&error.to_string()))?;
-        if found.is_none() && dto.kind.as_deref() == Some("CreativeWorkSeries") {
-            found = dto.description;
+        if dto.description.is_some() {
+            return Ok(dto.description);
         }
     }
-    Ok(found)
+    Ok(None)
 }
 
 fn genre(doc: &Html) -> Result<Option<String>, SourceError> {
@@ -550,7 +550,7 @@ mod tests {
     }
 
     #[test]
-    fn listings_skip_the_title_of_an_empty_card() {
+    fn listings_skip_empty_cards() {
         let doc = Html::parse_document(
             r#"<section id="komikbaru">
                  <div itemtype="http://schema.org/ComicSeries">
@@ -565,14 +565,13 @@ mod tests {
         );
         let base = Url::parse("https://pornhwa.me/trending/").unwrap();
         let page = parse_manga_list(&doc, &base).unwrap();
-        assert_eq!(page.mangas.len(), 2);
+        assert_eq!(page.mangas.len(), 1);
         assert_eq!(page.mangas[0].url, "/read/first/");
         assert_eq!(page.mangas[0].title.as_deref(), Some("First"));
         assert_eq!(
             page.mangas[0].thumbnail_url.as_deref(),
             Some("https://host/a.jpg")
         );
-        assert_eq!(page.mangas[1].title, None);
         assert!(page.has_next_page);
         assert!(selector("#komikbaru [itemtype$=\"ComicSeries\"]").is_ok());
     }

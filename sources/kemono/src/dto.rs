@@ -9,7 +9,7 @@ use serde_json::Value;
 use url::Url;
 
 use crate::PROMPT;
-use crate::markdown::MarkdownDescription;
+use ext_common::markdown::MarkdownDescription;
 
 pub const POST_DATE_ADDED: &str = "added";
 pub const POST_DATE_PUBLISHED: &str = "published";
@@ -313,7 +313,28 @@ impl KemonoPostDto {
 
     #[must_use]
     pub fn has_content(&self, include_zips: bool) -> bool {
-        !self.images().is_empty() || (include_zips && !self.zips().is_empty())
+        !self.images().is_empty()
+            || (include_zips && !self.zips().is_empty())
+            || if self.content.is_some() {
+                !self.content_images("").is_empty()
+            } else {
+                self.substring
+                    .as_deref()
+                    .is_some_and(|s| s.contains("<img") || s.contains("data-image-container"))
+            }
+    }
+
+    pub fn content_images(&self, base: &str) -> Vec<String> {
+        static IMAGES: LazyLock<Option<scraper::Selector>> =
+            LazyLock::new(|| scraper::Selector::parse("img[src^='/']").ok());
+        let (Some(html), Some(selector)) = (&self.content, IMAGES.as_ref()) else {
+            return Vec::new();
+        };
+        scraper::Html::parse_fragment(html)
+            .select(selector)
+            .filter_map(|el| el.attr("src"))
+            .map(|path| format!("{base}/data{path}"))
+            .collect()
     }
 
     pub fn fill_servers(&mut self, servers: &HashMap<String, String>) {
@@ -578,6 +599,22 @@ fn format_chapter_date(epoch_ms: i64) -> String {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn inline_images_count_even_without_attachments() {
+        let mut post: KemonoPostDto = serde_json::from_value(
+            json!({"id":"1","service":"patreon","user":"2","substring":"data-image-container"}),
+        )
+        .unwrap();
+        assert!(post.has_content(false));
+        post.content = Some("<img src='https://example.org/remote.jpg'>".into());
+        assert!(!post.has_content(false));
+        post.content = Some("<p><img src='/inline.jpg'></p>".into());
+        assert_eq!(
+            post.content_images("https://example.org"),
+            ["https://example.org/data/inline.jpg"]
+        );
+    }
 
     #[test]
     fn service_names_match_kotlin() {

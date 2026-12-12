@@ -10,11 +10,26 @@ use crate::html::{
 };
 use crate::sites::{Quirk, Site};
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
-    let item_sel = parse_selector("div.flexbox2-item")?;
-    let link_sel = parse_selector("div.flexbox2-content a")?;
-    let title_sel = parse_selector("div.flexbox2-title > span")?;
-    let img_sel = parse_selector("img")?;
+pub fn parse_manga_list(doc: &Html, base: &Url, shiro: bool) -> Result<MangasPage, SourceError> {
+    let (item, link, title, image) = if shiro {
+        (
+            "div.flexbox4-item",
+            ".flexbox4-side .title a",
+            ".flexbox4-side .title a",
+            ".flexbox4-thumb img",
+        )
+    } else {
+        (
+            "div.flexbox2-item",
+            "div.flexbox2-content a",
+            "div.flexbox2-title > span",
+            "img",
+        )
+    };
+    let item_sel = parse_selector(item)?;
+    let link_sel = parse_selector(link)?;
+    let title_sel = parse_selector(title)?;
+    let img_sel = parse_selector(image)?;
     let next_sel = parse_selector("div.pagination .next")?;
     let mut mangas = Vec::new();
     for item in doc.select(&item_sel) {
@@ -25,7 +40,8 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
         mangas.push(SManga {
             url: strip_domain(&elements_abs_url(base, item.select(&link_sel), "href")),
             title: Some(jsoup_text(heading)),
-            thumbnail_url: Some(elements_abs_url(base, item.select(&img_sel), "src")),
+            thumbnail_url: Some(elements_abs_url(base, item.select(&img_sel), "src"))
+                .filter(|s| !shiro || !s.is_empty()),
             ..SManga::default()
         });
     }
@@ -194,6 +210,54 @@ fn info_list_spans(doc: &Html, needle_lower: &str) -> Result<String, SourceError
     Ok(parts.join(" "))
 }
 
+pub fn shiro_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+    let first = |selector: &str| -> Result<Option<String>, SourceError> {
+        Ok(doc
+            .select(&parse_selector(selector)?)
+            .next()
+            .map(jsoup_text))
+    };
+    let meta = |label: &str| -> Result<Option<String>, SourceError> {
+        let bold = parse_selector("b")?;
+        let span = parse_selector("span")?;
+        Ok(doc
+            .select(&parse_selector(".series-meta-item")?)
+            .find(|item| item.select(&bold).any(|b| jsoup_text(b).contains(label)))
+            .and_then(|el| el.select(&span).next())
+            .map(jsoup_text))
+    };
+    let mut seen = std::collections::HashSet::new();
+    let genre = doc
+        .select(&parse_selector(".series-genres a")?)
+        .map(jsoup_text)
+        .chain(first(".series-badges .type")?)
+        .filter(|s| seen.insert(s.to_lowercase()))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let description = first(".series-synopsis p")?
+        .into_iter()
+        .chain(first(".series-native-title")?.map(|s| format!("Alternative Name: {s}")))
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    Ok(SManga {
+        title: Some(
+            first(".series-main-title")?
+                .ok_or_else(|| SourceError::Other("missing manga title".into()))?,
+        ),
+        thumbnail_url: doc
+            .select(&parse_selector(".series-cover-card img")?)
+            .next()
+            .map(|e| abs_url(base, e, "src")),
+        author: meta("Author")?,
+        artist: meta("Artist")?,
+        status: parse_status(first(".series-badges .status")?.as_deref()),
+        description: Some(description),
+        genre: Some(genre).filter(|s| !s.is_empty()),
+        initialized: true,
+        ..SManga::default()
+    })
+}
+
 fn parse_status(status: Option<&str>) -> i32 {
     let Some(lower) = status.map(str::to_lowercase) else {
         return 0;
@@ -207,10 +271,20 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, config: &Site) -> Result<Vec<SChapter>, SourceError> {
-    let chapter_sel = parse_selector("ul.series-chapterlist div.flexch-infoz a")?;
-    let span_sel = parse_selector("span")?;
-    let date_sel = parse_selector("span.date")?;
+pub fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    config: &Site,
+    now: i64,
+) -> Result<Vec<SChapter>, SourceError> {
+    let shiro = config.has_quirk(Quirk::ShiroDoujin);
+    let chapter_sel = parse_selector(if shiro {
+        "ul[data-chapter-list] li a:not(.series-download)"
+    } else {
+        "ul.series-chapterlist div.flexch-infoz a"
+    })?;
+    let span_sel = parse_selector(if shiro { "strong" } else { "span" })?;
+    let date_sel = parse_selector(if shiro { "span" } else { "span.date" })?;
     let thai = config.has_quirk(Quirk::ThaiMonths);
     let mut chapters = Vec::new();
     for el in doc.select(&chapter_sel) {
@@ -221,8 +295,16 @@ pub fn parse_chapters(doc: &Html, base: &Url, config: &Site) -> Result<Vec<SChap
         let date_text = elements_text(el.select(&date_sel));
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, el, "href")),
-            name: own_text(name_el),
-            date_upload: parse_date(&date_text, &config.date_format, &config.date_locale, thai),
+            name: if shiro {
+                jsoup_text(name_el)
+            } else {
+                own_text(name_el)
+            },
+            date_upload: if shiro {
+                crate::date::relative(&date_text, now).unwrap_or_default()
+            } else {
+                parse_date(&date_text, &config.date_format, &config.date_locale, thai)
+            },
             ..SChapter::default()
         });
     }
@@ -289,15 +371,31 @@ fn has_noscript_ancestor(el: ElementRef<'_>) -> bool {
         .any(|ancestor| ancestor.value().name() == "noscript")
 }
 
-pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
-    let sel = parse_selector("div.custom-checkbox input[name=\"genre[]\"]")?;
+pub fn parse_genres(doc: &Html, shiro: bool) -> Result<Vec<(String, String)>, SourceError> {
+    let sel = parse_selector(if shiro {
+        ".advanced-genre-options input[name='genre[]']"
+    } else {
+        "div.custom-checkbox input[name='genre[]']"
+    })?;
     let mut genres = Vec::new();
     for input in doc.select(&sel) {
         let id = input.attr("value").unwrap_or("").to_owned();
+        if shiro && id.is_empty() {
+            continue;
+        }
         let name = input
             .next_siblings()
             .find_map(ElementRef::wrap)
-            .map_or_else(|| input.attr("id").unwrap_or("").to_owned(), jsoup_text);
+            .map_or_else(
+                || {
+                    if shiro {
+                        id.clone()
+                    } else {
+                        input.attr("id").unwrap_or("").to_owned()
+                    }
+                },
+                jsoup_text,
+            );
         genres.push((id, name));
     }
     Ok(genres)

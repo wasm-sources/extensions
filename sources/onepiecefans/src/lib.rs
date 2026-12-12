@@ -275,6 +275,11 @@ fn split_chapter_url(url: &str) -> Result<(&str, &str), SourceError> {
 }
 
 fn page_image_url(lang: &str, folder: &str, number: &str, file: &str) -> String {
+    if let Ok(url) = Url::parse(file)
+        && matches!(url.scheme(), "http" | "https")
+    {
+        return url.into();
+    }
     format!("{BASE_URL}/mangafiles/{lang}/{folder}/{number}/{file}")
 }
 
@@ -296,10 +301,10 @@ mod tests {
     }
 
     #[test]
-    fn page_images_append_the_file_name_verbatim() {
+    fn page_images_resolve_local_files_and_preserve_external_urls() {
         assert_eq!(
             page_image_url("en", "all", "1201", "https://cdn.example/op_1201_00a.png"),
-            "https://one-piece-fans2.com/mangafiles/en/all/1201/https://cdn.example/op_1201_00a.png"
+            "https://cdn.example/op_1201_00a.png"
         );
         assert_eq!(
             page_image_url("es", "todos", "5", "05.png"),

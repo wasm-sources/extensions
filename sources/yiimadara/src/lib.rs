@@ -32,6 +32,7 @@ const DEFAULT_SORTS: &[(&str, &str)] = &[
 ];
 
 pub struct YiiMadara {
+    requests: ext_common::RateLimit,
     config: Site,
     info: SourceInfo,
     net: Net,
@@ -55,6 +56,7 @@ impl YiiMadara {
         };
         Self {
             config: site,
+            requests: ext_common::RateLimit::default(),
             info,
             net,
             _now: now,
@@ -107,10 +109,21 @@ impl YiiMadara {
         Ok(url)
     }
 
+    async fn send(&self, req: Request) -> Result<ext_common::Response, SourceError> {
+        if self.config.has_quirk(Quirk::RateLimitSameHost)
+            && matches!(self.net, Net::Host(_))
+            && let (Ok(target), Ok(base)) = (Url::parse(&req.url), Url::parse(self.base_url()))
+            && target.host_str() == base.host_str()
+        {
+            self.requests.wait(2, 1);
+        }
+        self.net.send(req).await?.success()
+    }
+
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
         let normalized = Url::parse(&url).map_or(url, Into::into);
         let req = Request::get(normalized).header("Referer", format!("{}/", self.base_url()));
-        let resp = self.net.send(req).await?.success()?;
+        let resp = self.send(req).await?;
         let base = Url::parse(&resp.url)
             .map_err(|e| SourceError::Other(format!("invalid url {}: {e}", resp.url)))?;
         Ok((Html::parse_document(&resp.text()), base))
@@ -579,7 +592,7 @@ impl Source for YiiMadara {
             _ => self.image_url(page).await?,
         };
         let req = Request::get(url).header("Referer", format!("{}/", self.base_url()));
-        let fetched = self.net.send(req).await?.success()?.into_fetched();
+        let fetched = self.send(req).await?.into_fetched();
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
@@ -588,7 +601,7 @@ impl Source for YiiMadara {
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         let req = Request::get(url).header("Referer", format!("{}/", self.base_url()));
-        Ok(self.net.send(req).await?.success()?.into_fetched())
+        Ok(self.send(req).await?.into_fetched())
     }
 
     async fn set_preference(

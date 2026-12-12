@@ -98,7 +98,9 @@ impl Mangafire {
     }
 
     async fn send(&self, request: Request) -> Result<Response, SourceError> {
-        if matches!(self.net, Net::Host(_)) {
+        if matches!(self.net, Net::Host(_))
+            && Url::parse(&request.url).is_ok_and(|url| url.host_str() == Some("mangafire.to"))
+        {
             while let Some(wait) = self.request_wait() {
                 #[cfg(target_arch = "wasm32")]
                 std::thread::sleep(wait);

@@ -20,7 +20,6 @@ mod wasm;
 use std::collections::VecDeque;
 use std::fmt::Write;
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
 
 use async_trait::async_trait;
 use ext_common::api::{
@@ -53,7 +52,7 @@ pub struct Madara {
     now: Clock,
     genres: Mutex<Option<Vec<GenreRoute>>>,
     settings: Mutex<Settings>,
-    dispatches: Mutex<VecDeque<Instant>>,
+    dispatches: ext_common::RateLimit,
     drive_sessions: tokio::sync::Mutex<VecDeque<(String, String)>>,
     discovered_base: tokio::sync::OnceCell<()>,
     first_search_path: Mutex<Option<FirstSearchPage>>,
@@ -86,7 +85,7 @@ impl Madara {
         };
         Self {
             settings: Mutex::new(Settings::new(&site)),
-            dispatches: Mutex::new(VecDeque::new()),
+            dispatches: ext_common::RateLimit::default(),
             drive_sessions: tokio::sync::Mutex::default(),
             discovered_base: tokio::sync::OnceCell::new(),
             first_search_path: Mutex::new(None),
@@ -273,31 +272,7 @@ impl Madara {
         if !applies {
             return;
         }
-        let period = Duration::from_secs(rate.seconds);
-        loop {
-            let wait = {
-                let Ok(mut dispatches) = self.dispatches.lock() else {
-                    return;
-                };
-                let now = Instant::now();
-                while dispatches
-                    .front()
-                    .is_some_and(|first| now.duration_since(*first) >= period)
-                {
-                    dispatches.pop_front();
-                }
-                if dispatches.len() < rate.permits {
-                    dispatches.push_back(now);
-                    return;
-                }
-                dispatches
-                    .front()
-                    .map(|first| period.saturating_sub(now.duration_since(*first)))
-            };
-            if let Some(wait) = wait {
-                std::thread::sleep(wait);
-            }
-        }
+        self.dispatches.wait(rate.permits, rate.seconds);
     }
 
     fn base(&self) -> Result<Url, SourceError> {

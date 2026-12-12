@@ -93,7 +93,7 @@ const TAG_VALUES: [&str; 38] = [
 static EXCLUDED_SEARCH_CHARS: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[!#:(),-]").ok());
 static SEASON_RE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"(?i)(Season|S)\s*\d+").ok());
+    LazyLock::new(|| Regex::new(r"(?i)\b(Season|S)\s*\d+").ok());
 static BRACKET_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\([^()]*\)|\[[^\[\]]*])\s*$").ok());
 
@@ -363,7 +363,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     let img_sel = selector("img")?;
     let total = entries.len();
     let mut chapters = Vec::with_capacity(total);
-    for (index, element) in entries.into_iter().enumerate() {
+    for element in entries {
         let name = element
             .select(&name_sel)
             .next()
@@ -376,14 +376,6 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             .and_then(|time| time.attr("datetime"))
             .and_then(parse_instant)
             .unwrap_or(0);
-        let indexed = SEASON_RE
-            .as_ref()
-            .is_some_and(|regex| regex.is_match(&name));
-        let chapter_number = if indexed {
-            chapter_number(total, index)
-        } else {
-            -1.0
-        };
         let official = element.select(&img_sel).any(|img| {
             img.attr("src")
                 .is_some_and(|src| src.to_lowercase().contains("official"))
@@ -391,11 +383,19 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         chapters.push(SChapter {
             name,
             url,
-            chapter_number,
+            chapter_number: -1.0,
             scanlator: Some(if official { "Official" } else { "Unknown" }.to_owned()),
             date_upload,
             memo: Map::new(),
         });
+    }
+    if SEASON_RE
+        .as_ref()
+        .is_some_and(|re| chapters.iter().any(|c| re.is_match(&c.name)))
+    {
+        for (index, chapter) in chapters.iter_mut().enumerate() {
+            chapter.chapter_number = chapter_number(total, index);
+        }
     }
     Ok(chapters)
 }
@@ -810,6 +810,7 @@ mod tests {
         assert!(regex.is_match("Season 2 Chapter 10"));
         assert!(regex.is_match("S1 Chapter 3"));
         assert!(!regex.is_match("Chapter 1201"));
+        assert!(!regex.is_match("Extras 3"));
         assert_eq!(chapter_number(1201, 0), 1201.0);
     }
 

@@ -852,8 +852,17 @@ pub(crate) fn parse_pages(site: &Site, doc: &Html, base: &Url) -> Result<Vec<Pag
     }
     if site.has(Quirk::ReaderEmbeddedHtml) {
         let raw = jsoup_text(required(first(root, "#zeist-raw-data")?, "zeist-raw-data")?);
+        if raw.contains("drive.google.com") {
+            return Err(SourceError::Other(
+                "Capítulo de novel no Google Drive: abra no WebView".into(),
+            ));
+        }
         let inner = Html::parse_document(&raw);
-        return parse_default_pages(site, &inner, base);
+        let pages = parse_default_pages(site, &inner, base)?;
+        if pages.is_empty() {
+            return Err(SourceError::Other("Abra o capítulo no WebView".into()));
+        }
+        return Ok(pages);
     }
     if site.has(Quirk::SkipPreviewPages) {
         return Ok(select(root, "div.reader-content img[src]")?
@@ -1066,6 +1075,16 @@ mod tests {
     #[test]
     fn parses_script_and_textarea_page_lists() {
         let base = Url::parse("https://example.org/").unwrap();
+        let galax = site("galaxscanlator").unwrap();
+        let raw = Html::parse_document(
+            r#"<textarea id="zeist-raw-data">&lt;img src="/p1.jpg"&gt;</textarea>"#,
+        );
+        assert_eq!(
+            parse_pages(&galax, &raw, &base).unwrap()[0]
+                .image_url
+                .as_deref(),
+            Some("https://example.org/p1.jpg")
+        );
         let inazumanga = site("inazumanga").unwrap();
         let ta_doc = Html::parse_document(
             r#"<textarea id="zeist-raw-data">&lt;div class="separator"&gt;&lt;img src="/p1.jpg"&gt;&lt;/div&gt;</textarea>"#,

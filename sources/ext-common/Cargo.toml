@@ -5,10 +5,16 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+regex = { version = "1.13.2", optional = true }
+scraper = { version = "0.29.0", optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 sha2 = "0.11.3"
 suwayomi-source-api = { git = "https://github.com/koma-reader/koma-server", branch = "main", version = "0.1.0" }
+url = { version = "2.5.9", optional = true }
 
 [lints]
 workspace = true
+
+[features]
+markdown = ["dep:regex", "dep:scraper", "dep:url"]

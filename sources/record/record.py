@@ -28,6 +28,42 @@ HOST_JAR = SERVER / "rust/extension-host/build/extension-host.jar"
 SEP = ";" if os.name == "nt" else ":"
 
 EXTS: dict[str, ExtConf] = {
+    "zealplane": {
+        "jar": "tachiyomi-all.zealplane-v1.6.0.jar",
+        "langs": ["all"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "thrivemoe": {
+        "jar": "tachiyomi-id.thrivemoe-v1.6.0.jar",
+        "langs": ["id"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "yuriisland": {
+        "jar": "tachiyomi-es.yuriisland-v1.6.1.jar",
+        "langs": ["es"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "webfandom": {
+        "jar": "tachiyomi-ru.webfandom-v1.6.1.jar",
+        "langs": ["ru"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "huakacomic": {
+        "jar": "tachiyomi-zh.huakacomic-v1.6.1.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "fropi": {
+        "jar": "tachiyomi-en.fropi-v1.6.0.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
     "hentaifox": {
         "jar": "tachiyomi-all.hentaifox-v1.6.22.jar",
         "langs": ["en", "all"],
@@ -473,7 +509,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangahot": {
-        "jar": "tachiyomi-en.mangahot-v1.6.63.jar",
+        "jar": "tachiyomi-en.mangahot-v1.6.65.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -587,7 +623,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "allporncomic": {
-        "jar": "tachiyomi-en.allporncomic-v1.6.66.jar",
+        "jar": "tachiyomi-en.allporncomic-v1.6.69.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -623,7 +659,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "rubycomics": {
-        "jar": "tachiyomi-en.rubycomics-v1.6.62.jar",
+        "jar": "tachiyomi-en.rubycomics-v1.6.65.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -929,7 +965,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "irovedout": {
-        "jar": "tachiyomi-en.irovedout-v1.6.1.jar",
+        "jar": "tachiyomi-en.irovedout-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1043,7 +1079,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangarw": {
-        "jar": "tachiyomi-ja.mangarw-v1.6.3.jar",
+        "jar": "tachiyomi-ja.mangarw-v1.6.4.jar",
         "langs": ["ja"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1649,7 +1685,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "pornhwame": {
-        "jar": "tachiyomi-en.pornhwame-v1.6.1.jar",
+        "jar": "tachiyomi-en.pornhwame-v1.6.2.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3443,7 +3479,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "manga168": {
-        "jar": "tachiyomi-th.manga168-v1.6.5.jar",
+        "jar": "tachiyomi-th.manga168-v1.6.6.jar",
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3767,7 +3803,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "manhuatop": {
-        "jar": "tachiyomi-en.manhuatop-v1.6.60.jar",
+        "jar": "tachiyomi-en.manhuatop-v1.6.61.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4109,7 +4145,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "comicfuz": {
-        "jar": "tachiyomi-ja.comicfuz-v1.6.3.jar",
+        "jar": "tachiyomi-ja.comicfuz-v1.6.4.jar",
         "langs": ["ja"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4169,7 +4205,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "weebcentral": {
-        "jar": "tachiyomi-en.weebcentral-v1.6.27.jar",
+        "jar": "tachiyomi-en.weebcentral-v1.6.28.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4349,7 +4385,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "onepiecefans": {
-        "jar": "tachiyomi-all.onepiecefans-v1.6.1.jar",
+        "jar": "tachiyomi-all.onepiecefans-v1.6.2.jar",
         "langs": ["en", "es"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -7879,6 +7915,24 @@ def load(host: Host, conf: ExtConf) -> list[JsonObject]:
     return [item for item in result if isinstance(item, dict)]
 
 
+def omit_response_cookies(tape: Path) -> None:
+    for path in tape.glob("*.json"):
+        meta = cast(JsonObject, json.loads(path.read_bytes()))
+        headers = meta.get("headers")
+        if not isinstance(headers, list):
+            raise ValueError(f"invalid headers in {path}")
+        keep = [
+            pair
+            for pair in headers
+            if not (
+                isinstance(pair, list) and pair and str(pair[0]).lower() == "set-cookie"
+            )
+        ]
+        if len(keep) != len(headers):
+            meta["headers"] = keep
+            path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+
+
 def main() -> None:
     mode = sys.argv[1]
     names = sys.argv[2:] or list(EXTS)
@@ -7915,6 +7969,8 @@ def main() -> None:
                     failures,
                 )
                 host.close()
+            if mode == "record":
+                omit_response_cookies(out / "tape")
             shutil.rmtree(data_root, ignore_errors=True)
     if failures:
         print(f"{len(failures)} failed")

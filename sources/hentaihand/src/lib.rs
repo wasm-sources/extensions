@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
@@ -41,7 +41,7 @@ struct AuthState {
 
 struct Caches {
     filter_ids: HashMap<String, i32>,
-    query_ids: HashMap<String, (String, i32)>,
+    query_ids: VecDeque<(String, Option<(String, i32)>)>,
 }
 
 pub struct HentaiHand {
@@ -78,7 +78,7 @@ impl HentaiHand {
             }),
             caches: Mutex::new(Caches {
                 filter_ids: HashMap::new(),
-                query_ids: HashMap::new(),
+                query_ids: VecDeque::new(),
             }),
         }
     }
@@ -202,21 +202,35 @@ impl HentaiHand {
 
     async fn resolve_query_filter(&self, trimmed: &str) -> Option<(String, i32)> {
         let cache_key = trimmed.to_lowercase();
-        if let Ok(guard) = self.caches.lock()
-            && let Some(cached) = guard.query_ids.get(&cache_key)
+        if let Ok(mut guard) = self.caches.lock()
+            && let Some(index) = guard
+                .query_ids
+                .iter()
+                .position(|(key, _)| key == &cache_key)
+            && let Some(cached) = guard.query_ids.remove(index)
         {
-            return Some(cached.clone());
+            let result = cached.1.clone();
+            guard.query_ids.push_front(cached);
+            return result;
         }
+        let mut failed = false;
+        let mut resolved = None;
         for &uri in QUERY_LOOKUP_URIS {
-            if let Ok(Some(id)) = self.lookup_filter_id(trimmed, uri, true).await {
-                let pair = (uri.to_owned(), id);
-                if let Ok(mut guard) = self.caches.lock() {
-                    guard.query_ids.insert(cache_key, pair.clone());
+            match self.lookup_filter_id(trimmed, uri, true).await {
+                Ok(Some(id)) => {
+                    resolved = Some((uri.to_owned(), id));
+                    break;
                 }
-                return Some(pair);
+                Ok(None) => {}
+                Err(_) => failed = true,
             }
         }
-        None
+        if !failed && let Ok(mut guard) = self.caches.lock() {
+            guard.query_ids.retain(|(key, _)| key != &cache_key);
+            guard.query_ids.push_front((cache_key, resolved.clone()));
+            guard.query_ids.truncate(20);
+        }
+        resolved
     }
 }
 

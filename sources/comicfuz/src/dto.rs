@@ -139,6 +139,7 @@ fn chapter_group(bytes: &[u8]) -> Result<Option<Vec<Chapter>>, SourceError> {
 }
 
 fn chapter(bytes: &[u8]) -> Result<Option<Chapter>, SourceError> {
+    let mut subtitle = String::new();
     let mut chapter = Chapter {
         id: 0,
         title: String::new(),
@@ -151,6 +152,7 @@ fn chapter(bytes: &[u8]) -> Result<Option<Chapter>, SourceError> {
         match field {
             1 => chapter.id = value.int().unwrap_or(0),
             2 => chapter.title = value.text().unwrap_or_default(),
+            3 => subtitle = value.text().unwrap_or_default(),
             5 => {
                 if let Some(message) = value.message()
                     && let Some(amount) = point_amount(message)
@@ -161,6 +163,10 @@ fn chapter(bytes: &[u8]) -> Result<Option<Chapter>, SourceError> {
             8 => chapter.date = value.text().unwrap_or_default(),
             _ => {}
         }
+    }
+    if !subtitle.is_empty() {
+        chapter.title.push(' ');
+        chapter.title.push_str(&subtitle);
     }
     Ok(seen.then_some(chapter))
 }
@@ -307,9 +313,14 @@ pub struct ViewerPage {
 }
 
 pub fn viewer_pages(bytes: &[u8]) -> Result<Vec<Image>, SourceError> {
+    let response = fields(bytes)?;
+    let data = response
+        .iter()
+        .find_map(|(field, value)| if *field == 2 { value.message() } else { None })
+        .ok_or_else(|| SourceError::Other("Missing viewer data".into()))?;
     let mut pages = Vec::new();
-    for (field, value) in fields(bytes)? {
-        if field != 3 {
+    for (field, value) in fields(data)? {
+        if field != 2 {
             continue;
         }
         let Some(message) = value.message() else {
@@ -368,9 +379,11 @@ mod viewer_tests {
         for image in [&first, &extra] {
             let mut page = Vec::new();
             write_message(&mut page, 1, image);
-            write_message(&mut body, 3, &page);
+            write_message(&mut body, 2, &page);
         }
-        let pages = viewer_pages(&body).unwrap();
+        let mut response = Vec::new();
+        write_message(&mut response, 2, &body);
+        let pages = viewer_pages(&response).unwrap();
         assert_eq!(pages.len(), 1);
         assert_eq!(pages[0].url, "/a.webp");
     }

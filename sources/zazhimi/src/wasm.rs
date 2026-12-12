@@ -6,7 +6,7 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::Zazhimi;
 
-const LANGS: &[&str] = &["zh"];
+const LANGS: &[&str] = &["all"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())

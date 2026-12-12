@@ -1,0 +1,70 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2360364354461725574
+ },
+ "result": [
+  {
+   "type": "Header",
+   "name": "Фильтры не работают при поиске по названию"
+  },
+  {
+   "type": "Sort",
+   "name": "Сортировка",
+   "values": [
+    "По популярности",
+    "По дате",
+    "По количеству глав"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Категории",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Закончен",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Продолжается",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Заморожен",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Нет переводчика",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Анонс",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Лицензировано",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Нажмите «Сбросить», чтобы загрузить фильтры"
+  }
+ ],
+ "recordedAt": 1797075762469
+}

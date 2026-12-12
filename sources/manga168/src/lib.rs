@@ -320,14 +320,14 @@ impl Source for Manga168 {
             .get("number")
             .and_then(Value::as_f64)
             .ok_or_else(|| SourceError::Other("Refresh chapter list".to_owned()))?;
+        let chapter_number = display_number(number);
         let images: ImagesDto = self
             .get_json(format!(
-                "{BASE_URL}/api/manga/mangas/{manga_id}/{}/images",
-                display_number(number)
+                "{BASE_URL}/api/manga/mangas/{manga_id}/{chapter_number}/images?v=2"
             ))
             .await?;
         Ok(images
-            .data
+            .urls(manga_id, &chapter_number)?
             .into_iter()
             .filter(|url| !url.trim().is_empty())
             .enumerate()

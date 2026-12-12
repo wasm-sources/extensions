@@ -1,6 +1,5 @@
 mod dto;
 mod filters;
-mod markdown;
 
 pub mod sites;
 #[cfg(target_arch = "wasm32")]
@@ -987,14 +986,19 @@ impl Source for Kemono {
 
         let post = self.fetch_post(&chapter.url).await?;
         let prefs = self.prefs();
-        let pages = post
+        let files = post
             .images()
             .into_iter()
+            .map(|img| img.image_url(&img_url, post.has_full, prefs.fallback_low_res_img));
+        let pages = post
+            .content_images(&self.config.base_url)
+            .into_iter()
+            .chain(files)
             .enumerate()
-            .map(|(i, img)| Page {
+            .map(|(i, image_url)| Page {
                 index: i32::try_from(i).unwrap_or(0),
                 url: String::new(),
-                image_url: Some(img.image_url(&img_url, post.has_full, prefs.fallback_low_res_img)),
+                image_url: Some(image_url),
             })
             .collect();
         Ok(pages)
@@ -1012,20 +1016,25 @@ impl Source for Kemono {
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let prefs = self.prefs();
-        let raw_url = match &page.image_url {
+        let target_url = match &page.image_url {
             Some(url) if !url.is_empty() => url.clone(),
             _ => self.image_url(page).await?,
         };
-        let target_url = if prefs.use_low_res_img {
-            self.to_thumbnail_url(&raw_url).unwrap_or(raw_url)
-        } else {
-            raw_url
-        };
-
-        let fetched = if let Some(fallback_url) = self
-            .to_thumbnail_url(&target_url)
-            .filter(|_| prefs.fallback_low_res_img)
+        let thumbnail = self.to_thumbnail_url(&target_url);
+        let fetched = if prefs.use_low_res_img
+            && let Some(url) = thumbnail.as_ref()
         {
+            let response = self.net.send(Request::get(url)).await?;
+            if response.is_success() || response.code == 429 {
+                response.success()?.into_fetched()
+            } else {
+                self.net
+                    .send(Request::get(&target_url))
+                    .await?
+                    .success()?
+                    .into_fetched()
+            }
+        } else if let Some(fallback_url) = thumbnail.filter(|_| prefs.fallback_low_res_img) {
             let is_file_server = Url::parse(&target_url)
                 .ok()
                 .and_then(|u| u.path_segments()?.next().map(str::to_owned))
@@ -1048,7 +1057,16 @@ impl Source for Kemono {
             if let Some(fetched) = primary_ok {
                 fetched
             } else {
-                let fallback = self.net.send(Request::get(fallback_url)).await?.success()?;
+                let fallback = self.net.send(Request::get(fallback_url)).await?;
+                if is_file_server
+                    && (failed_with_io || self.file_servers_unreachable.load(Ordering::Relaxed))
+                    && fallback.code == 404
+                {
+                    return Err(SourceError::Other(
+                        "Image server unreachable, try another network".into(),
+                    ));
+                }
+                let fallback = fallback.success()?;
                 if is_file_server && failed_with_io {
                     self.file_servers_unreachable.store(true, Ordering::Relaxed);
                 }

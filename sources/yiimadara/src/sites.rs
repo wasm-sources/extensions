@@ -9,6 +9,7 @@ use serde::Deserialize;
 pub enum Quirk {
     Manga18fxBrowse,
     DirectoryPageSegment,
+    RateLimitSameHost,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]

@@ -169,8 +169,8 @@ fn parse_chapter_name(name: &str) -> Option<(i32, &str)> {
 
 fn create_manga() -> SManga {
     SManga {
-        url: String::new(),
-        thumbnail_url: None,
+        url: "/".to_owned(),
+        thumbnail_url: Some("https://i.ibb.co/2g7Htwq/irovedout.png".to_owned()),
         title: Some(SERIES_TITLE.to_owned()),
         author: Some(AUTHOR.to_owned()),
         artist: Some(AUTHOR.to_owned()),
@@ -218,10 +218,19 @@ impl Source for IRovedOut {
     async fn search(
         &self,
         _page: i32,
-        _query: &str,
+        query: &str,
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        Err(SourceError::Unsupported)
+        let matches = SERIES_TITLE
+            .to_ascii_lowercase()
+            .contains(&query.to_ascii_lowercase())
+            || Url::parse(query.trim()).is_ok_and(|u| {
+                matches!(u.scheme(), "http" | "https") && u.host_str() == Some("www.irovedout.com")
+            });
+        Ok(MangasPage {
+            mangas: matches.then(create_manga).into_iter().collect(),
+            has_next_page: false,
+        })
     }
 
     async fn manga_update(

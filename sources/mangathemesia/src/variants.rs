@@ -318,6 +318,25 @@ pub(crate) fn widget_genres(doc: &Html) -> Result<Genres, SourceError> {
 static LOCKED_URLS: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"lockedUrls\s*=\s*\[([^\]]*)]").ok());
 
+fn ordered_text(span: scraper::ElementRef<'_>) -> Result<String, SourceError> {
+    static ORDER: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"order:\s*(\d+)").ok());
+    let mut fragments = select(span, "i")?;
+    fragments.sort_by_key(|el| {
+        ORDER
+            .as_ref()
+            .and_then(|re| re.captures(el.attr("style")?))
+            .and_then(|c| c.get(1)?.as_str().parse::<u32>().ok())
+            .unwrap_or_default()
+    });
+    Ok(fragments
+        .iter()
+        .flat_map(scraper::ElementRef::text)
+        .collect::<String>()
+        .replace('\u{a0}', " ")
+        .trim()
+        .to_owned())
+}
+
 fn encoded_chapters(data: &str, site: &Site) -> Result<Vec<SChapter>, SourceError> {
     let rot: String = data
         .chars()
@@ -341,17 +360,16 @@ fn encoded_chapters(data: &str, site: &Site) -> Result<Vec<SChapter>, SourceErro
         .filter(|el| el.attr(attribute).is_some())
     {
         let url = decode64(item.attr(attribute).unwrap_or_default())?;
-        if url.contains("/?protect=") {
-            continue;
-        }
-        let mut spans = select(item, "span")?.into_iter().skip(1).map(text);
+        let mut spans = select(item, "span")?.into_iter().map(ordered_text);
         let name = spans
             .next()
+            .transpose()?
             .filter(|name| !name.is_empty())
             .unwrap_or_else(|| "Chapter".to_owned());
         let date_upload = spans
             .next()
-            .map_or(0, |date| parse_date(&date, &site.date_pattern, &site.lang));
+            .transpose()?
+            .map_or(0, |date| parse_date(&date, &site.date_pattern, "en"));
         chapters.push(SChapter {
             url: strip_domain(&url),
             name,
@@ -468,6 +486,15 @@ pub(crate) fn packed_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn labels_follow_css_order() {
+        let doc = Html::parse_fragment(
+            r#"<span><i style="order: 2">7</i><i style="order:1">Chapter&nbsp;</i></span>"#,
+        );
+        let span = select(doc.root_element(), "span").unwrap()[0];
+        assert_eq!(ordered_text(span).unwrap(), "Chapter 7");
+    }
 
     #[test]
     fn unpack_keeps_words_outside_the_dictionary() {

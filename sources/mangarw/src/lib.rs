@@ -20,9 +20,41 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://mangarw.com";
 const SOURCE_ID: i64 = 7_145_934_117_309_913_101;
 const NAME: &str = "Manga Rw";
+type Choice = (
+    &'static str,
+    &'static str,
+    &'static [(&'static str, &'static str)],
+);
+const CHOICES: &[Choice] = &[
+    (
+        "並び替え",
+        "sort",
+        &[
+            ("最新更新", ""),
+            ("今日のトップ", "views_day"),
+            ("トップ週", "views_week"),
+            ("トップ月", "views_month"),
+        ],
+    ),
+    (
+        "ステータス",
+        "status",
+        &[("すべて", ""), ("進行中", "1"), ("完了", "2")],
+    ),
+    (
+        "タイプ",
+        "type",
+        &[
+            ("すべて", ""),
+            ("漫画", "manga"),
+            ("スマートーン", "smartoon"),
+        ],
+    ),
+];
 
 pub struct MangaRw {
     info: SourceInfo,
+    requests: ext_common::RateLimit,
     net: Net,
 }
 
@@ -30,6 +62,7 @@ impl MangaRw {
     #[must_use]
     pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
         Self {
+            requests: ext_common::RateLimit::default(),
             info: SourceInfo {
                 id: SOURCE_ID,
                 name: NAME.to_owned(),
@@ -45,6 +78,7 @@ impl MangaRw {
     }
 
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
+        self.requests.wait(3, 1);
         let response = self.net.send(Request::get(url)).await?.success()?;
         let doc = Html::parse_document(&response.text());
         let base = Url::parse(&response.url).map_err(|error| {
@@ -54,6 +88,7 @@ impl MangaRw {
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        self.requests.wait(3, 1);
         Ok(self
             .net
             .send(Request::get(url))
@@ -196,6 +231,7 @@ fn next_page(request_url: &str) -> i32 {
 }
 
 fn parse_manga_list(doc: &Html, request_url: &str) -> Result<MangasPage, SourceError> {
+    let base = Url::parse(request_url).map_err(|e| SourceError::Other(e.to_string()))?;
     let link_selector = selector("a[href^='/manga/']")?;
     let url_pattern = regex::Regex::new(r"^/manga/[^/]+/[0-9]+$")
         .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -204,21 +240,20 @@ fn parse_manga_list(doc: &Html, request_url: &str) -> Result<MangasPage, SourceE
     let mut mangas = Vec::new();
     for element in doc.select(&link_selector) {
         let href = element.attr("href").unwrap_or_default();
-        if !url_pattern.is_match(href) || !seen.insert(href.to_owned()) {
+        if !url_pattern.is_match(href) {
             continue;
         }
         let title = element
             .attr("title")
             .filter(|title| !title.is_empty())
             .map_or_else(|| jsoup_text(element), str::to_owned);
-        let thumbnail_url = element.select(&image_selector).next().map(|image| {
-            image
-                .attr("data-src")
-                .filter(|value| !value.is_empty())
-                .or_else(|| image.attr("src"))
-                .unwrap_or_default()
-                .to_owned()
-        });
+        if title.is_empty() || !seen.insert(href.to_owned()) {
+            continue;
+        }
+        let thumbnail_url = element
+            .select(&image_selector)
+            .next()
+            .and_then(|image| image_src(&base, image));
         mangas.push(SManga {
             url: href.to_owned(),
             title: Some(title),
@@ -238,6 +273,13 @@ fn parse_manga_list(doc: &Html, request_url: &str) -> Result<MangasPage, SourceE
     })
 }
 
+fn image_src(base: &Url, image: ElementRef<'_>) -> Option<String> {
+    ["data-src", "src"]
+        .into_iter()
+        .map(|key| abs_url(base, image, key))
+        .find(|s| !s.is_empty())
+}
+
 fn chapter_pattern() -> Option<&'static regex::Regex> {
     static PATTERN: std::sync::OnceLock<Option<regex::Regex>> = std::sync::OnceLock::new();
     PATTERN
@@ -254,12 +296,9 @@ fn parse_chapter_number(name: &str) -> Option<f32> {
 
 fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
-    for option in doc.select(&selector("option")?) {
+    for option in doc.select(&selector("option[value]")?) {
         let name = jsoup_text(option);
         let value = option.attr("value").unwrap_or_default();
-        if name.is_empty() || value.is_empty() {
-            continue;
-        }
         let chapter_number = parse_chapter_number(&name).unwrap_or(-1.0);
         chapters.push(SChapter {
             url: format!("/read?id={value}"),
@@ -280,7 +319,19 @@ impl Source for MangaRw {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(Vec::new())
+        let mut filters: Vec<_> = CHOICES
+            .iter()
+            .map(|(name, _, options)| Filter::Select {
+                name: (*name).into(),
+                values: options.iter().map(|v| v.0.into()).collect(),
+                default: 0,
+            })
+            .collect();
+        filters.push(Filter::CheckBox {
+            name: "18+ コンテンツ".into(),
+            default: false,
+        });
+        Ok(filters)
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -311,14 +362,35 @@ impl Source for MangaRw {
         &self,
         page: i32,
         query: &str,
-        _filters: &[FilterChange],
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         let mut url = Url::parse(&format!("{BASE_URL}/browse"))
             .map_err(|error| SourceError::Other(error.to_string()))?;
-        url.query_pairs_mut()
-            .append_pair("page", &page.to_string())
-            .append_pair("search", query);
-        let request_url = url.to_string();
+        url.query_pairs_mut().append_pair("page", &page.to_string());
+        if !query.trim().is_empty() {
+            url.query_pairs_mut().append_pair("q", query);
+        }
+        let change = |pos| {
+            filters
+                .iter()
+                .rev()
+                .find(|f| usize::try_from(f.position) == Ok(pos))
+        };
+        for (index, (_, key, options)) in CHOICES.iter().enumerate() {
+            if let Some(value) = change(index)
+                .and_then(|f| f.select_state)
+                .and_then(|i| usize::try_from(i).ok())
+                .and_then(|i| options.get(i))
+                .map(|v| v.1)
+                .filter(|s| !s.is_empty())
+            {
+                url.query_pairs_mut().append_pair(key, value);
+            }
+        }
+        if change(CHOICES.len()).and_then(|f| f.check_box_state) == Some(true) {
+            url.query_pairs_mut().append_pair("isAdult", "true");
+        }
+        let request_url = url.to_string().replace('+', "%20");
         let (doc, _) = self.get_doc(request_url.clone()).await?;
         parse_manga_list(&doc, &request_url)
     }
@@ -335,17 +407,24 @@ impl Source for MangaRw {
             let url = Url::parse(&format!("{BASE_URL}{}", manga.url))
                 .map_err(|error| SourceError::Other(error.to_string()))?;
             let (doc, base) = self.get_doc(url.to_string()).await?;
-            if let Some(heading) = doc.select(&selector("h1")?).next() {
-                updated.title = Some(jsoup_text(heading));
-            }
+            let heading = doc
+                .select(&selector("h1")?)
+                .next()
+                .ok_or_else(|| SourceError::Other("Missing manga title".into()))?;
+            updated.title = Some(jsoup_text(heading));
             updated.thumbnail_url = doc
                 .select(&selector("img[src*='covers']")?)
                 .next()
-                .map(|image| abs_url(&base, image, "src"));
+                .map(|image| abs_url(&base, image, "src"))
+                .filter(|s| !s.is_empty())
+                .or(updated.thumbnail_url);
             updated.description = doc
                 .select(&selector("div.description, p.synopsis")?)
                 .next()
-                .map(jsoup_text);
+                .map(|e| {
+                    ext_common::markdown::html_to_markdown(&e.inner_html(), base.as_str(), false)
+                })
+                .filter(|s| !s.is_empty());
             updated.genre = Some(
                 doc.select(&selector("a[href*='genre']")?)
                     .map(jsoup_text)
@@ -388,19 +467,14 @@ impl Source for MangaRw {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, _) = self.get_doc(format!("{BASE_URL}{}", chapter.url)).await?;
+        let (doc, base) = self.get_doc(format!("{BASE_URL}{}", chapter.url)).await?;
         let mut seen = HashSet::new();
         Ok(doc
             .select(&selector(
                 "img[src*='mangabuzz'], img[data-src*='mangabuzz']",
             )?)
             .filter_map(|image| {
-                let image_url = image
-                    .attr("data-src")
-                    .filter(|value| !value.is_empty())
-                    .or_else(|| image.attr("src"))
-                    .unwrap_or_default()
-                    .to_owned();
+                let image_url = image_src(&base, image)?;
                 seen.insert(image_url.clone()).then_some(image_url)
             })
             .enumerate()

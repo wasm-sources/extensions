@@ -8,6 +8,7 @@ mod markdown;
 mod proto;
 
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use async_trait::async_trait;
 use ext_common::api::{
@@ -27,12 +28,12 @@ const BASE_URL: &str = "https://comic-fuz.com";
 const SOURCE_ID: i64 = 7_341_666_123_577_520_203;
 const LOCK: &str = "\u{1F512} ";
 const DEVICE_BROWSER: i64 = 2;
-const IMAGE_HIGH: i64 = 1;
 
 pub struct ComicFuz {
     info: SourceInfo,
     net: Net,
     now: Clock,
+    hide_locked: AtomicBool,
 }
 
 impl ComicFuz {
@@ -44,13 +45,14 @@ impl ComicFuz {
                 name: "COMIC FUZ".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
-                is_configurable: false,
+                is_configurable: true,
                 display_name: format!("COMIC FUZ ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
             now,
+            hide_locked: AtomicBool::new(true),
         }
     }
 
@@ -71,17 +73,22 @@ impl ComicFuz {
             .into_fetched())
     }
 
-    async fn post(&self, url: &str, body: Vec<u8>) -> Result<Vec<u8>, SourceError> {
-        let response = self
-            .net
+    async fn post_raw(
+        &self,
+        url: &str,
+        body: Vec<u8>,
+    ) -> Result<ext_common::Response, SourceError> {
+        self.net
             .send(
                 Request::post(url, body)
                     .header("Content-Type", "application/x-protobuf")
                     .header("Accept", "application/x-protobuf"),
             )
-            .await?
-            .success()?;
-        Ok(response.body)
+            .await
+    }
+
+    async fn post(&self, url: &str, body: Vec<u8>) -> Result<Vec<u8>, SourceError> {
+        Ok(self.post_raw(url, body).await?.success()?.body)
     }
 
     async fn search_request(
@@ -132,19 +139,19 @@ impl ComicFuz {
         write_int(&mut device, 3, DEVICE_BROWSER);
         let mut body = Vec::new();
         write_message(&mut body, 1, &device);
-        write_int(&mut body, 2, chapter_id);
-        write_int(&mut body, 3, 0);
+        write_int(&mut body, 2, 0);
         let mut points = Vec::new();
         write_int(&mut points, 1, 0);
         write_int(&mut points, 2, 0);
-        write_message(&mut body, 4, &points);
-        let mut viewer_mode = Vec::new();
-        write_int(&mut viewer_mode, 1, IMAGE_HIGH);
-        write_message(&mut body, 5, &viewer_mode);
-        let data = self
-            .post(&format!("{}/manga_viewer", Self::api_url()), body)
+        write_message(&mut body, 3, &points);
+        write_int(&mut body, 4, chapter_id);
+        let response = self
+            .post_raw(&format!("{}/web_manga_viewer_2", Self::api_url()), body)
             .await?;
-        let images = dto::viewer_pages(&data)?;
+        if matches!(response.code, 401 | 402) {
+            return Ok(Vec::new());
+        }
+        let images = dto::viewer_pages(&response.success()?.body)?;
         let cdn = Self::cdn_url();
         Ok(images
             .iter()
@@ -240,15 +247,26 @@ impl Source for ComicFuz {
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        Ok(vec![Preference::SwitchPreference {
+            key: Some("hide_locked".into()),
+            title: Some("Hide Locked Chapters".into()),
+            summary: None,
+            visible: true,
+            enabled: true,
+            current_value: Some(self.hide_locked.load(Ordering::Relaxed)),
+            default: true,
+        }])
     }
 
     async fn set_preference(
         &self,
-        _position: usize,
-        _value: PrefValue,
+        position: usize,
+        value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        if let (0, PrefValue::Bool(hide)) = (position, value) {
+            self.hide_locked.store(hide, Ordering::Relaxed);
+        }
+        self.preferences().await
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -321,7 +339,13 @@ impl Source for ComicFuz {
     ) -> Result<MangaUpdate, SourceError> {
         let manga_id = parse_id(&manga.url)?;
         let details = self.details(manga_id).await?;
-        let chapters: Vec<SChapter> = details.chapters.iter().map(to_schapter).collect();
+        let hide = self.hide_locked.load(Ordering::Relaxed);
+        let chapters: Vec<SChapter> = details
+            .chapters
+            .iter()
+            .filter(|c| !hide || c.points <= 0)
+            .map(to_schapter)
+            .collect();
         Ok(MangaUpdate {
             manga: SManga {
                 initialized: true,
@@ -426,6 +450,6 @@ mod tests {
         let chapter = to_schapter(&chapter);
         assert_eq!(chapter.name, "🔒 第1話");
         assert_eq!(chapter.url, "/manga/viewer/1");
-        assert_eq!(chapter.date_upload, 1_576_342_800_000);
+        assert_eq!(chapter.date_upload, 1_576_335_600_000);
     }
 }

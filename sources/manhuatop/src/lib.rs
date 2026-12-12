@@ -31,6 +31,7 @@ static BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3
 
 pub struct ManhuaTop {
     info: SourceInfo,
+    requests: ext_common::RateLimit,
     net: Net,
     _now: Clock,
 }
@@ -39,6 +40,7 @@ impl ManhuaTop {
     #[must_use]
     pub fn new(lang: &str, net: Net, now: Clock) -> Self {
         Self {
+            requests: ext_common::RateLimit::default(),
             info: SourceInfo {
                 id: SOURCE_ID,
                 name: "ManhuaTop".to_owned(),
@@ -55,6 +57,7 @@ impl ManhuaTop {
     }
 
     async fn get_json<T: serde::de::DeserializeOwned>(&self, url: &str) -> Result<T, SourceError> {
+        self.requests.wait(4, 1);
         let response = self.net.send(Request::get(url)).await?.success()?;
         serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json {url}: {error}")))

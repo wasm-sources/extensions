@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.en.allporncomic",
     "name": "AllPornComic",
     "lang": "en",
-    "versionCode": 66,
+    "versionCode": 69,
     "contentWarning": 2
   },
   "sites": [
@@ -13,7 +13,8 @@
       "lang": "en",
       "baseUrl": "https://allporncomic.com",
       "mangaSubString": "porncomic",
-      "archiveUrlSelector": ".mdr-cg-title a, .post-title a",
+      "archiveSelector": "div.page-item-detail, .mdr-sr-card",
+      "archiveUrlSelector": ".mdr-cg-title a, .mdr-sr-title a",
       "mangaDetailsSelectorThumbnail": ".mdr-ci-cover img",
       "mangaDetailsSelectorStatus": ".mdr-ci-pill[class*=status-]",
       "mangaDetailsSelectorGenre": ".mdr-ci-details dt:contains(Genre) + dd a",

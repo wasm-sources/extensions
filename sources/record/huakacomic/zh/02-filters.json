@@ -1,0 +1,85 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 7060339542565623367
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "排序",
+   "values": [
+    "相关度",
+    "最近更新",
+    "最多阅读",
+    "最多收藏",
+    "最多点赞"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "连载状态",
+   "values": [
+    "全部",
+    "连载中",
+    "完结"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "语言",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "简体中文",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "繁体中文",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "日语",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "韩语",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "英语",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "其他",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "name": "标签（逗号分隔）",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "汉化组（逗号分隔）",
+   "default": ""
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1797075807286
+}

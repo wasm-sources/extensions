@@ -10,7 +10,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 async-trait = "0.1.92"
 chrono = "0.4.45"
-ext-common = { path = "../ext-common" }
+ext-common = { path = "../ext-common", features = ["markdown"] }
 md-5 = "0.10.6"
 regex = "1.13.2"
 scraper = "0.29.0"

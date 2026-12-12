@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.en.ero18x",
     "name": "Ero18x",
     "lang": "en",
-    "versionCode": 62,
+    "versionCode": 64,
     "contentWarning": 2
   },
   "sites": [
@@ -13,7 +13,11 @@
       "lang": "en",
       "baseUrl": "https://ero18x.com",
       "chapterMode": "mangaAjax",
+      "mangaDetailsSelectorDescription": "div.post-content_item:contains(Summary) div.summary-container",
+      "pageListParseSelector": ".reading-content img.wp-manga-chapter-img",
       "quirks": [
+        "monthDayDates",
+        "titleHasTypeSuffix",
         "htmlArchive"
       ]
     }

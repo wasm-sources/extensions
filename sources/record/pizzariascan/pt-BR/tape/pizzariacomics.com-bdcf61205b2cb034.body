@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+   <head itemscope="itemscope" itemtype="http://schema.org/WebSite">
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>Todas as obras - Pizzaria Scan</title>
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black">
+      <meta name="mobile-web-app-capable" content="yes">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://cdn.jsdelivr.net/npm/@iconscout/unicons@4.2.0/script/monochrome/bundle.min.js"></script>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@iconscout/unicons@4.2.0/css/line.min.css">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
+      <script>
+         tailwind.config = {
+          darkMode: 'class',  // Habilita o modo escuro com base na classe 'dark'
+          };
+      </script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	   <style>
+	   .vip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 215, 0, .15);
+  color: #ffbf00;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vip-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vip-badge:hover {
+  background: rgba(255, 215, 0, .25);
+}
+		   
+		   .newchlabel {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.newchlabel .label-vip {
+  color: #fff;
+}
+		   
+		   
+.vip-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.vip-wrapper::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -28px;
+  left: -120px;
+  background:#18181b;
+  color:#fff;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:11px;
+  white-space:nowrap;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition: .15s ease;
+}
+
+.vip-wrapper:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tooltip */
+.has-tooltip {
+  position: relative;
+}
+
+a:hover .has-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -28px;
+  left: 0;
+  background:#18181b;
+  color:#fff;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:11px;
+  white-space:nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: .15s ease;
+  z-index: 99;
+}
+
+/* desktop — aparece no hover */
+.has-tooltip:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* mobile — aparece quando o lock é tocado */
+.has-tooltip:active::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+	   </style>
+	   
+<script>
+document.querySelectorAll('.vip-wrapper').forEach(el => {
+  if (el.dataset.hasVip === '1') {
+
+    const label = el.querySelector('.label-main');
+    const date  = el.dataset.vipDate;
+
+    let showingDate = false;
+
+    setInterval(() => {
+      if (window.innerWidth <= 768) {
+        label.textContent = showingDate ? 'NOVO' : date;
+        showingDate = !showingDate;
+      } else {
+        label.textContent = 'NOVO';
+      }
+    }, 2000);
+  }
+});
+</script>
+
+
+
+
+
+
+      <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+      <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+      <link rel="pingback" href="https://pizzariacomics.com/xmlrpc.php" />
+      <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Todas as obras - Pizzaria Scan</title>
+	<link rel="canonical" href="https://pizzariacomics.com/todas-as-obras/" />
+	<meta property="og:locale" content="pt_BR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Todas as obras - Pizzaria Scan" />
+	<meta property="og:url" content="https://pizzariacomics.com/todas-as-obras/" />
+	<meta property="og:site_name" content="Pizzaria Scan" />
+	<meta property="article:modified_time" content="2026-04-01T06:42:40+00:00" />
+	<meta property="og:image" content="https://pizzariacomics.com/wp-content/uploads/2026/04/Pizzaria_Scan.png" />
+	<meta property="og:image:width" content="749" />
+	<meta property="og:image:height" content="542" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/pizzariacomics.com\/todas-as-obras\/","url":"https:\/\/pizzariacomics.com\/todas-as-obras\/","name":"Todas as obras - Pizzaria Scan","isPartOf":{"@id":"https:\/\/pizzariacomics.com\/#website"},"datePublished":"2026-02-11T21:44:12+00:00","dateModified":"2026-04-01T06:42:40+00:00","breadcrumb":{"@id":"https:\/\/pizzariacomics.com\/todas-as-obras\/#breadcrumb"},"inLanguage":"pt-BR","potentialAction":[{"@type":"ReadAction","target":["https:\/\/pizzariacomics.com\/todas-as-obras\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/pizzariacomics.com\/todas-as-obras\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https:\/\/pizzariacomics.com\/"},{"@type":"ListItem","position":2,"name":"Todas as obras"}]},{"@type":"WebSite","@id":"https:\/\/pizzariacomics.com\/#website","url":"https:\/\/pizzariacomics.com\/","name":"Pizzaria Scan","description":"Mangas e manhwas para todos","publisher":{"@id":"https:\/\/pizzariacomics.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/pizzariacomics.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"pt-BR"},{"@type":"Organization","@id":"https:\/\/pizzariacomics.com\/#organization","name":"Pizzaria Scan","url":"https:\/\/pizzariacomics.com\/","logo":{"@type":"ImageObject","inLanguage":"pt-BR","@id":"https:\/\/pizzariacomics.com\/#\/schema\/logo\/image\/","url":"https:\/\/pizzariacomics.com\/wp-content\/uploads\/2026\/04\/Pizzaria_Scan.png","contentUrl":"https:\/\/pizzariacomics.com\/wp-content\/uploads\/2026\/04\/Pizzaria_Scan.png","width":749,"height":542,"caption":"Pizzaria Scan"},"image":{"@id":"https:\/\/pizzariacomics.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/discord.gg\/7XYa5p7R73"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//cdn.tailwindcss.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//use.fontawesome.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="Feed para Pizzaria Scan &raquo;" href="https://pizzariacomics.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para Pizzaria Scan &raquo;" href="https://pizzariacomics.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://pizzariacomics.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpizzariacomics.com%2Ftodas-as-obras%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://pizzariacomics.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpizzariacomics.com%2Ftodas-as-obras%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="manga-modal-css-inline-css">
+/* Botão do Header */
+.manga-btn-login {
+    background-color: #5865F2;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    
+    
+    float: right;
+    position: relative;
+    margin-top: 5px;
+    margin-left: 10px;
+    line-height: normal;
+}
+.manga-btn-login:hover {
+    background-color: #4752c4;
+}
+
+/* Usuário Logado Header */
+.manga-user-logged {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    
+    float: right;
+    position: relative;
+    margin-top: 11px;
+    margin-left: 10px;
+    line-height: normal;
+}
+.manga-btn-profile, .manga-btn-logout {
+    font-size: 13px;
+    color: #ddd;
+    text-decoration: none;
+}
+.manga-btn-logout {
+    color: #ff6b6b;
+}
+
+/* Modal Overlay */
+.manga-modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+}
+
+.manga-modal-overlay.show {
+    display: flex;
+}
+
+/* Modal Content */
+.manga-modal-content {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+/* Close Button */
+.manga-close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+}
+.manga-close-modal:hover { color: #fff; }
+
+/* Tabs */
+.manga-modal-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.manga-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #777;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.manga-tab.active {
+    color: #fff;
+    border-bottom: 2px solid #5865F2;
+    margin-bottom: -2px;
+}
+
+/* Tab Content */
+.manga-tab-content {
+    display: none;
+}
+.manga-tab-content.active {
+    display: block;
+}
+
+/* Form Styles */
+.manga-modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.manga-modal-content input[type="text"],
+.manga-modal-content input[type="password"],
+.manga-modal-content input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    background: #2a2a2a;
+    color: #fff;
+    border-radius: 4px;
+}
+
+.manga-modal-content input[type="submit"],
+.manga-modal-content .button-primary {
+    width: 100%;
+    background: #5865F2;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.manga-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+.manga-divider:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #333;
+}
+.manga-divider span {
+    background: #1a1a1a;
+    padding: 0 10px;
+    position: relative;
+    color: #777;
+    font-size: 12px;
+}
+
+/* Discord Button */
+.manga-discord-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #5865F2;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    gap: 10px;
+    transition: background 0.2s;
+}
+.manga-discord-btn:hover {
+    background: #4752c4;
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Planos VIP Frontend */
+.manga-plans-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.manga-plan-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+    color: #fff;
+}
+
+.manga-plan-card:hover {
+    transform: translateY(-5px);
+    border-color: #eeba00;
+}
+
+.plan-header h3 {
+    color: #eeba00;
+    margin: 0;
+    font-size: 24px;
+}
+
+.plan-price {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.plan-days {
+    color: #888;
+    font-size: 14px;
+}
+
+.plan-body {
+    margin: 20px 0;
+    min-height: 60px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.manga-btn-buy {
+    background: #eeba00;
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.manga-btn-buy:hover {
+    background: #ffcc00;
+}
+
+/* Modal PIX Específico */
+.pix-content {
+    background: #fff !important;
+    color: #333 !important;
+    max-width: 350px !important;
+}
+.pix-content h3 { color: #333; }
+
+
+
+/* --- PERFIL DO USUÁRIO --- */
+.manga-profile-wrapper {
+    background: #121212;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 30px;
+   /* max-width: 600px; */
+    margin: 40px auto;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.manga-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.manga-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid #555;
+}
+
+.manga-user-info h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+}
+
+.user-email {
+    color: #888;
+    margin: 5px 0 10px;
+}
+
+.manga-badges .badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge.vip-active { background: #eeba00; color: #000; }
+.badge.vip-inactive { background: #444; color: #ccc; }
+
+.manga-profile-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    flex: 1;
+    background: #222;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-label { display: block; font-size: 12px; color: #888; margin-bottom: 5px; }
+.stat-value { font-size: 18px; font-weight: bold; display: block; }
+.stat-value.vip-active { color: #eeba00; }
+.stat-value.vip-inactive { color: #888; }
+.stat-sub { display: block; font-size: 11px; color: #666; margin-top: 5px; }
+
+.manga-profile-actions { text-align: center; }
+
+.vip-upsell p, .vip-active-msg p { margin-bottom: 15px; color: #ccc; }
+
+.button-vip-buy {
+    background: #eeba00;
+    color: #000;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.button-vip-renew {
+    background: #444;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.account-links { margin-top: 20px; border-top: 1px solid #333; padding-top: 15px; }
+.logout-link { color: #ff5555; font-size: 13px; text-decoration: none; }
+.logout-link:hover { text-decoration: underline; }
+
+
+
+
+
+/*# sourceURL=manga-modal-css-inline-css */
+</style>
+<link rel='stylesheet' id='wpo_min-header-0-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-theme-light1775253731.min.css' media='all' />
+<link rel='stylesheet' id='wpo_min-header-1-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-theme-dark1774572943.min.css' media='all' />
+<link rel='stylesheet' id='wpo_min-header-2-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-owl-carousel1774572942.min.css' media='all' />
+<link rel='stylesheet' id='wpo_min-header-3-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-fonts-roboto.min.css' media='all' />
+<link rel='stylesheet' id='wpo_min-header-4-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-fontsawesome.min.css' media='all' />
+<link rel='stylesheet' id='wpo_min-header-5-css' href='https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-tailwind1774572943.min.css' media='all' />
+<script id="wpo_min-header-1-js-extra">
+var auth = {"url":"/wp-admin/admin-ajax.php","wait":"please wait...","error":"Unknown error","loading":"Loading..."};
+//# sourceURL=wpo_min-header-1-js-extra
+</script>
+<script id="wpo_min-header-1-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-jqueryajax-auth1774572939.min.js"></script>
+<script id="tailwind-cdn-js" src="https://cdn.tailwindcss.com?ver=7.2"></script>
+<script id="wpo_min-header-3-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-jqueryscrollbar1774572940.min.js"></script>
+<script id="wpo_min-header-4-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-jqueryowl1774572939.min.js"></script>
+<script id="wpo_min-header-5-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-header-jqueryreader1774572939.min.js"></script>
+<script id="idtabs-js" src="https://pizzariacomics.com/wp-content/themes/mangawork/assets/js/jquery.idTabs.min.js?ver=1.0.5"></script>
+<script id="barrating-js" src="https://pizzariacomics.com/wp-content/themes/mangawork/assets/js/jquery.barrating.min.js?ver=1.0.5"></script>
+<link rel='shortlink' href='https://pizzariacomics.com/?p=29' />
+<meta name="generator" content="Site Kit by Google 1.193.0" />		<script type='text/javascript'>
+		   var userTheme = '';
+		   var defaultTheme = 'lightmode';
+		</script>
+			<style type="text/css">
+	.filtersearch button.filterbtn,.mode_post a,.hpage a,#footer .footermenu,.letter_az .active,.boxurl strong,.letterlist a:hover,.alert-warning,.pagination span.page-numbers.current,#footer-menu,.boxdl .boxtitle,#footer-widget .boxbar .genre li a:hover,#slider .slide-caption .btn,.seriestitle,.owl-dot.active span,.post_taxs a, .owl-dot.active:hover span,.widgetfilter .filters .filter.submit button,.bookmark,#sidebar .widgets h3 .linkwidget,.switchmode .slider.round:before,.scrollToTop,.ctss,.post-body p.index,.ajax-auth input.submit_button
+	,.favbut,.widgetseries.poplr ul li.topanm .ctr,.page_inf .infs .inf_gen a:hover,.naveps .nvsc a,.profile_control a,.widget.schedule .widget-body .slider .items .item:hover,#epl::-webkit-scrollbar,span.e,.epl .mirrorifram.active,.epl ul li a.active,.epl ul li:hover a,.autocomplete-suggestion:nth-child(odd):hover, .autocomplete-suggestion:hover,.taxlist li a:hover,.tooltip-loading div,#sidebar .widgets .ongoingwgt li .r, .footerwgt .widfoot .sct .ongoingwgt li .r,#sidebar .widgets ul.season li:before,.login,.recommended h2,.widget-title .reset,.mCSB_scrollTools .mCSB_dragger:hover .mCSB_dragger_bar,.live-search ul li a.more,#respond #submit,.glimit a:hover,#server .east_player_option.on,.commentlist li .reply a,a.linkwidget,.icon.in-views,#primary-menu ul li ul li a:hover,.letter_az a:hover,#primary-menu,.filter-sort li input:checked+label,.lgsg_form fieldset input[type="submit"],form.update_profile fieldset input[type="submit"],.mobileswl .accont,.Manga,.ctra,ul.taxlists li .taxtil,ul.amenu li a.selected,.letter_home ul.lttr_azhome li a:hover,.color-hover-cor-do-site:hover,.widgetfilter .filters .filter ul li input:checked+label.checkradiox:before{background: #c4004e}
+	.radiox input:checked ~ .checkfilx,.mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar,.mCSB_scrollTools .mCSB_dragger:active .mCSB_dragger_bar,.mCSB_scrollTools .mCSB_dragger.mCSB_dragger_onDrag .mCSB_dragger_bar,.tooltip .towatch a,.listeps span.eps,.filtersearch .radio input:checked~.checkfilx,.bg-cor-do-site,.widgetseries ul li .ctr{background-color:#c4004e }
+	.widget-title span,.listttl ul li,.post-body .dev ul li .dtl h2 a:hover, .post-body .boxed .right .lts ul li .dtl span a:hover,.letter-cell a,.white .bottom a:hover,a,.search_desktop #form #s:focus+button,.search_desktop2 #form2 #s2:focus+button,a#pop_signup, a#pop_login,.headpost h1,#sidebar .side a:hover,.filters .filter li label:hover, .filters .filter li:hover,.filters .filter li input:checked+label:before,.widget.az-list .items .item .info .name:hover, .page_inf .infs .inf_gen a,
+	ul.smenu li a.selected,h1.titless,a:hover,.widget.info .info .head .title a,.widget.info .info dl.info_episode dd a
+	,.widget.schedule .widget-body .timeline .item .info .name:hover,.widget.schedule .widget-body .timeline .item .watch:hover,.listabj a,.listttl a:hover,.tooltip .totitle h4,.bs .bsx .content-thumb .ply .dashicons,.itemleft .icon .fa,.slide-content .title a:hover,#respond #submit:hover,.lstepsiode ul li span.dt a,.listeps a:visited,.widget_senction .widget-title h3,.widget-title h3,.widget-title h1,#sidebar .widgets h3,a.btn.nextf:hover,a.btn.prevf:hover,.animetitle-episode,.type-Manga,.animepost .animposx:hover .data .title,.color-cor-do-site:hover,.blog-post .box-blog:hover .data h2 a{color: #c4004e}
+	.epl ul li:hover a, .page_inf .infs .inf_gen a,.letter_az a.active,.letter_az a:hover,.filter:hover,.widgetseries ul li .ctr,.filter.submit .btn,.search_desktop2 #form2 #s2:focus,.pagination span.page-numbers.current,.ajax-auth input.submit_button,a#pop_signup, a#pop_login,.epl .mirrorifram.active,.taxlist li a:hover,.filtersearch button.filterbtn,.widget.schedule .widget-body .timeline .item .watch:hover,.tooltip .towatch a,.form-control:focus,blockquote, q,#respond #submit,.letterlist a:hover,.lgsg_form fieldset input[type="text"]:focus, .lgsg_form fieldset input[type="password"]:focus{border-color: #c4004e}
+	.tax_fil .checkfil:after{border: solid #c4004e;border-width: 0 3px 4px 0;-webkit-transform: rotate(45deg);-ms-transform: rotate(45deg);}
+  a.more.live_search_click:hover{background: #c4004e!important}
+.widgetfilter .filters .filter ul li input:checked+label.checkboxx:before{border: solid #c4004e;border-width: 0 3px 4px 0;}
+
+	@media only screen and (max-width: 769px){
+	.header-area,	a#east_logout{
+	background: #c4004e	} }
+	@media only screen and (max-width: 769px){
+	.darkmode .header-area{
+	background: #c4004e	}
+	.darkmode .search_desktop #form #s{background:transparent}
+	.darkmode .search_desktop #form #s{border: 1px solid #fff;}
+	.darkmode .search_desktop #form #s::placeholder{color:#fff}
+	.darkmode .search_desktop #form #s:focus {
+	    border-color: #fff;
+	}
+	.darkmode .search_desktop #form #s:focus+button{color: #fff;}
+	.darkmode .search_desktop #form #submit{color:#fff}
+	}
+	</style>	<style type="text/css">
+	.widgetfilter .filters .filter.submit button:hover,.filtersearch button.filterbtn:hover,.favbut:hover,.live-search ul li a.more:hover,a.linkwidget:hover,.lgsg_form fieldset input[type="submit"]:hover,.profile_control a:hover,form.update_profile fieldset input[type="submit"]:hover,ul.taxlists li .count{background: #50ff47!important}
+	.widgetfilter .filters .filter.submit button:hover,.filtersearch button.filterbtn:hover{border-color: #50ff47}
+	</style><link rel="icon" href="https://pizzariacomics.com/wp-content/uploads/2026/12/cropped-pizzaria-scan-icon-3-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://pizzariacomics.com/wp-content/uploads/2026/12/cropped-pizzaria-scan-icon-3-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://pizzariacomics.com/wp-content/uploads/2026/12/cropped-pizzaria-scan-icon-3-180x180.png" />
+<meta name="msapplication-TileImage" content="https://pizzariacomics.com/wp-content/uploads/2026/12/cropped-pizzaria-scan-icon-3-270x270.png" />
+   </head>
+   <script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var f=window,t="b604d4aa01fbdfcde6e86377d5bbd7e5",v=[["siteId",961+754+920+1000+161+5259178],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],b=["d3d3LmJsb2NrYWRzbm90LmNvbS9rL3Jib290c3RyYXAtbWFya2Rvd24tZWRpdG9yLmpz","ZG5oZmk1bm4yZHQ2Ny5jbG91ZGZyb250Lm5ldC9UTnZmL0hzRC9iYm9vdHN0cmFwLXllYXItY2FsZW5kYXIubWluLmNzcw=="],m=-1,z,a,w=function(){clearTimeout(a);m++;if(b[m]&&!(1820892472000<(new Date).getTime()&&1<m)){z=f.document.createElement("script");z.type="text/javascript";z.async=!0;var l=f.document.getElementsByTagName("script")[0];z.src="https://"+atob(b[m]);z.crossOrigin="anonymous";z.onerror=w;z.onload=function(){clearTimeout(a);f[t.slice(0,16)+t.slice(0,16)]||w()};a=setTimeout(w,5E3);l.parentNode.insertBefore(z,l)}};if(!f[t]){try{Object.freeze(f[t]=v)}catch(e){}w()}})();
+/*]]>/* */
+</script>	 <form id="east_login_user" class="ajax-auth lgsg_form" action="login" method="post">
+	      <h1>Entrar na Conta</h1>
+					        <div id="lgsgrespon"></div>
+	      <fieldset>
+	    		<input type="text" name="username" placeholder="Nome de Usuario" id="user_login" value="" required>
+	    	</fieldset>
+	    	<fieldset>
+	    		<input type="password" name="password" placeholder="Senha" id="user_pass" value="" required>
+	    	</fieldset>
+	    	<fieldset class="remembr">
+	    		<label for="rememberme"><input name="rmb" type="checkbox" id="rememberme" value="forever" checked="checked" /> Lembre de mim</label>
+	    	</fieldset>
+	    	<fieldset class="last">
+	    		<input type="submit" id="east_login_btn" data-btntext="Log in" class="submit button" value="Entrar" />
+				  <div class="social-login-separator" style="text-align:center; margin: 20px 0; opacity: 0.7;">
+      <span>ou</span>
+  </div>
+  <div class="social-login-buttons" style="display: flex; flex-direction: column; gap: 10px; border: 0; color: #fff; padding: 10px 31px; width: 100%; font-size: 15px; border-radius: 3px; float: left; cursor: pointer;">
+            <a href="https://pizzariacomics.com/?east_auth=google_login" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: #fff; color: #757575; border: 1px solid #ddd; border-radius: 4px; text-decoration: none; font-weight: 500; font-family: Roboto, sans-serif;">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" style="width: 18px; height: 18px;" alt="Google">
+          Entrar com Google
+      </a>
+            
+            <a href="https://pizzariacomics.com/?east_auth=discord_login" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: #5865F2; color: #fff; border-radius: 4px; text-decoration: none; font-weight: 500; font-family: Roboto, sans-serif;">
+          <img src="https://www.svgrepo.com/show/353655/discord-icon.svg" style="width: 18px; height: 18px; filter: brightness(0) invert(1);" alt="Discord">
+          Entrar com Discord
+      </a>
+        </div
+	    		<span>Você ainda não tem uma conta? <a href="https://pizzariacomics.com//perfil/?action=sign-up">Cadastre-se aqui </a></span>
+	    		<span><a href="https://pizzariacomics.com//perfil/?action=lostpassword" target="_blank">Esqueci minha senha</a></span>
+	    	</fieldset>
+		 
+	      <input type="hidden" name="action" value="east_login">
+	      <a class="close" href=""><i class="fa fa-times" aria-hidden="true"></i></a>
+	    </form>
+	   <body class="wp-singular page-template page-template-pages page-template-page-list page-template-pagespage-list-php page page-id-29 wp-theme-mangawork bodyclass" itemscope="itemscope" itemtype="http://schema.org/WebPage">
+	       <script>
+         if (localStorage.getItem("theme-mode") == null){
+            if(userTheme != null) {
+           if(userTheme == "dark"){
+             jQuery("body").addClass("darkmode");
+           }else{
+             jQuery("body").removeClass("darkmode");
+           }
+           } else if (defaultTheme == "darkmode") {
+              jQuery("body").addClass("darkmode");
+            }else{
+              jQuery("body").removeClass("darkmode");
+            }
+          }else if (localStorage.getItem("theme-mode") == "darkmode"){
+            jQuery("body").addClass("darkmode");
+          }else{
+            jQuery("body").removeClass("darkmode");
+          }
+      </script>
+
+
+
+      <header class="sticky top-0 z-[9999] bg-background border-b border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] lg:hidden" role="banner" itemscope="itemscope" itemtype="http://schema.org/WPHeader">
+
+
+  <div class="flex items-center justify-between h-16 px-4">
+
+    <button id="hamburger-btn" class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-background shadow">
+      <i class="fa fa-bars text-xl text-white color-cor-do-site"></i>
+    </button>
+
+    <!--<div class="logo-area">
+   <div itemscope="itemscope" itemtype="http://schema.org/Brand" class="site-branding logox">
+            <span class="logo">
+      <a title="Pizzaria Scan - Mangas e manhwas para todos" itemprop="url" href="https://pizzariacomics.com/"><img src='https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png' alt='Pizzaria Scan'/><span class="hdl">Pizzaria Scan - Mangas e manhwas para todos</span></a>
+      </span>
+            <meta itemprop="name" content="Pizzaria Scan - Mangas e manhwas para todos" />
+   </div>
+</div>-->
+
+      <a class="text-lg font-bold logo" href="https://pizzariacomics.com" title="Pizzaria Scan - Mangas e manhwas para todos" itemprop="url" rel="ugc" itemscope="itemscope" itemtype="http://schema.org/Brand">
+      <img src='https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png' alt='Pizzaria Scan'/><span class="hdl">Pizzaria Scan - Mangas e manhwas para todos</span>
+   </a>
+      
+
+
+    <div class="flex items-center gap-3">
+
+      <button type="submit"  id="btn-search" class="btnsearch inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md pr-0 text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10">
+        <svg data-id="47" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      </button>
+
+         <div class="relative">
+      <button id="east_logout" class="showlogin inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10" data-id="49">
+         <svg data-id="50" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+         </svg>
+         <span class="sr-only" data-id="51">Sign In</span>
+      </button>
+
+
+</div>
+    </div>
+
+  </div>
+
+  <div id="search-dropdown" class="hidden search_responsive border-t border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] bg-background">
+
+    <form class="flex items-center gap-2 px-4 py-3" method="get" action="https://pizzariacomics.com/">
+
+      <input
+        type="text"
+        name="s"
+        placeholder="Pesquisar Manga..."
+        autocomplete="off"
+        class="flex-1 h-[38px] rounded-md border border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] bg-background text-sm px-3 focus:outline-none"
+      >
+
+      <button class="h-[38px] px-4 rounded-md bg-cor-do-site text-white">
+        <i class="fa fa-search"></i>
+      </button>
+
+      
+
+    </form>
+
+ 
+
+  </div>
+<div class="live-search ltr"></div>
+</header>
+
+
+<script>
+document.getElementById("btn-search").addEventListener("click", function () {
+  const box = document.getElementById("search-dropdown");
+  box.classList.toggle("hidden");
+});
+</script>
+
+
+
+<script>
+document.getElementById("hamburger-btn").addEventListener("click", function () {
+  const menu = document.getElementById("mobile-menu");
+  menu.classList.toggle("hidden");
+});
+</script>
+<div id="mobile-menu"
+     class="hidden flex-col gap-1 p-4 border-b border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] bg-[#151515]">
+
+  <ul id="menu-inicio" class="menu"><li id="menu-item-157" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-157"><a href="https://pizzariacomics.com/"><span itemprop="name">Início</span></a></li>
+<li id="menu-item-671" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-671"><a href="https://pizzariacomics.com/loja-vip/"><span itemprop="name">Loja Vip</span></a></li>
+<li id="menu-item-6337" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-29 current_page_item menu-item-6337"><a href="https://pizzariacomics.com/todas-as-obras/" aria-current="page"><span itemprop="name">Todas as obras</span></a></li>
+</ul></div>
+
+
+
+<style>
+#mobile-menu ul li a {
+      display: block;
+    line-height: 30px;
+
+    border-left: 0;
+    transition: color .5s;
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+}
+</style>
+
+<style>
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0.5rem;
+  font-size: 14px;
+ /* border: 1px solid #ccc; */
+  border-radius: 6px;
+  margin-right: 10px;
+ /* background: white; */
+  transition: width 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.search-wrapper.active .search-input {
+  width: 200px;
+  opacity: 1;
+  pointer-events: auto;
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.querySelector('.search-toggle');
+    const wrapper = document.querySelector('.search-wrapper');
+    const input = document.querySelector('.search-input');
+    const form = wrapper; 
+
+    toggle.addEventListener('click', () => {
+      const inputHasValue = input.value.trim() !== '';
+		
+      if (wrapper.classList.contains('active') && inputHasValue) {
+        form.submit();
+      } else {
+        wrapper.classList.add('active');
+        input.focus();
+      }
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+      <header id="primary-menu" class="flex items-center justify-between h-16 px-6 border-b border-muted shadow border border-solid  border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)]" role="banner" itemscope="itemscope" itemtype="http://schema.org/WPHeader">
+        <!--<div class="logo-area">
+   <div itemscope="itemscope" itemtype="http://schema.org/Brand" class="site-branding logox">
+            <span class="logo">
+      <a title="Pizzaria Scan - Mangas e manhwas para todos" itemprop="url" href="https://pizzariacomics.com/"><img src='https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png' alt='Pizzaria Scan'/><span class="hdl">Pizzaria Scan - Mangas e manhwas para todos</span></a>
+      </span>
+            <meta itemprop="name" content="Pizzaria Scan - Mangas e manhwas para todos" />
+   </div>
+</div>-->
+
+      <a class="text-lg font-bold logo" href="https://pizzariacomics.com" title="Pizzaria Scan - Mangas e manhwas para todos" itemprop="url" rel="ugc" itemscope="itemscope" itemtype="http://schema.org/Brand">
+      <img src='https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png' alt='Pizzaria Scan'/><span class="hdl">Pizzaria Scan - Mangas e manhwas para todos</span>
+   </a>
+      
+
+
+        <nav id="site-navigation" role="navigation" itemscope="itemscope" itemtype="http://schema.org/SiteNavigationElement">
+                  <ul id="menu-inicio-1" class="menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-157"><a href="https://pizzariacomics.com/"><span itemprop="name">Início</span></a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-671"><a href="https://pizzariacomics.com/loja-vip/"><span itemprop="name">Loja Vip</span></a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-29 current_page_item menu-item-6337"><a href="https://pizzariacomics.com/todas-as-obras/" aria-current="page"><span itemprop="name">Todas as obras</span></a></li>
+</ul>               </nav>
+
+   <div class="flex items-center gap-4" data-id="45">
+   <form action="https://pizzariacomics.com/" method="get" class="search-wrapper">
+   <input type="text" id="s" name="s" class="search-input bg-background w-full text-xxs flex flex-row items-center text-muted-foreground placeholder:text-muted-foreground placeholder:text-xxs h-[30px] py-[4px] px-[6px] min-w-[30px] flex-grow grow-1 border-1  focus:outline-none focus:ring-0 shadow border border-solid border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] " placeholder="Pesquisar Manga..." autocomplete="off" />
+  <button type="button" class="search-toggle inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10" aria-label="Abrir busca">
+  <svg data-id="47" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+  
+  </button>
+
+</form>
+<div class="live-search ltr"></div>
+
+<div class="relative">
+      <button id="east_logout" class="showlogin inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10" data-id="49">
+         <svg data-id="50" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+         </svg>
+         <span class="sr-only" data-id="51">Sign In</span>
+      </button>
+
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const buttons = document.querySelectorAll('[id="east_logout"]');
+
+  buttons.forEach((btn) => {
+
+    let dropdown = btn.nextElementSibling;
+
+    if (!dropdown || dropdown.id !== "user-dropdown") {
+      dropdown = btn.parentElement.querySelector('#user-dropdown');
+    }
+
+    if (!dropdown) return;
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      document.querySelectorAll('#user-dropdown').forEach(d => d.classList.add('hidden'));
+
+      dropdown.classList.toggle("hidden");
+    });
+  });
+
+  // fecha ao clicar fora
+  document.addEventListener("click", () => {
+    document.querySelectorAll('#user-dropdown').forEach(d => d.classList.add('hidden'));
+  });
+});
+</script>
+
+      <button id="radix-«ro»" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 w-10" data-id="54" type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed">
+         <svg data-id="55" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+         </svg>
+         <span class="sr-only" data-id="56">Toggle Theme</span>
+      </button>
+   </div>
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const themeButton = document.getElementById("radix-«ro»");
+  const themeIcon = themeButton.querySelector("svg");
+  const logoImg = document.querySelector(".logo img");
+  const htmlEl = document.documentElement;
+  const bodyEl = document.body;
+
+  const svgLight = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>`;
+
+  const svgDark = `
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.89998 0.499976C2.89998 0.279062 2.72089 0.0999756 2.49998 0.0999756C2.27906 0.0999756 2.09998 0.279062 2.09998 0.499976V1.09998H1.49998C1.27906 1.09998 1.09998 1.27906 1.09998 1.49998C1.09998 1.72089 1.27906 1.89998 1.49998 1.89998H2.09998V2.49998C2.09998 2.72089 2.27906 2.89998 2.49998 2.89998C2.72089 2.89998 2.89998 2.72089 2.89998 2.49998V1.89998H3.49998C3.72089 1.89998 3.89998 1.72089 3.89998 1.49998C3.89998 1.27906 3.72089 1.09998 3.49998 1.09998H2.89998V0.499976ZM5.89998 3.49998C5.89998 3.27906 5.72089 3.09998 5.49998 3.09998C5.27906 3.09998 5.09998 3.27906 5.09998 3.49998V4.09998H4.49998C4.27906 4.09998 4.09998 4.27906 4.09998 4.49998C4.09998 4.72089 4.27906 4.89998 4.49998 4.89998H5.09998V5.49998C5.09998 5.72089 5.27906 5.89998 5.49998 5.89998C5.72089 5.89998 5.89998 5.72089 5.89998 5.49998V4.89998H6.49998C6.72089 4.89998 6.89998 4.72089 6.89998 4.49998C6.89998 4.27906 6.72089 4.09998 6.49998 4.09998H5.89998V3.49998ZM1.89998 6.49998C1.89998 6.27906 1.72089 6.09998 1.49998 6.09998C1.27906 6.09998 1.09998 6.27906 1.09998 6.49998V7.09998H0.499976C0.279062 7.09998 0.0999756 7.27906 0.0999756 7.49998C0.0999756 7.72089 0.279062 7.89998 0.499976 7.89998H1.09998V8.49998C1.09998 8.72089 1.27906 8.89997 1.49998 8.89997C1.72089 8.89997 1.89998 8.72089 1.89998 8.49998V7.89998H2.49998C2.72089 7.89998 2.89998 7.72089 2.89998 7.49998C2.89998 7.27906 2.72089 7.09998 2.49998 7.09998H1.89998V6.49998ZM8.54406 0.98184L8.24618 0.941586C8.03275 0.917676 7.90692 1.1655 8.02936 1.34194C8.17013 1.54479 8.29981 1.75592 8.41754 1.97445C8.91878 2.90485 9.20322 3.96932 9.20322 5.10022C9.20322 8.37201 6.82247 11.0878 3.69887 11.6097C3.45736 11.65 3.20988 11.6772 2.96008 11.6906C2.74563 11.702 2.62729 11.9535 2.77721 12.1072C2.84551 12.1773 2.91535 12.2458 2.98667 12.3128L3.05883 12.3795L3.31883 12.6045L3.50684 12.7532L3.62796 12.8433L3.81491 12.9742L3.99079 13.089C4.11175 13.1651 4.23536 13.2375 4.36157 13.3059L4.62496 13.4412L4.88553 13.5607L5.18837 13.6828L5.43169 13.7686C5.56564 13.8128 5.70149 13.8529 5.83857 13.8885C5.94262 13.9155 6.04767 13.9401 6.15405 13.9622C6.27993 13.9883 6.40713 14.0109 6.53544 14.0298L6.85241 14.0685L7.11934 14.0892C7.24637 14.0965 7.37436 14.1002 7.50322 14.1002C11.1483 14.1002 14.1032 11.1453 14.1032 7.50023C14.1032 7.25044 14.0893 7.00389 14.0623 6.76131L14.0255 6.48407C13.991 6.26083 13.9453 6.04129 13.8891 5.82642C13.8213 5.56709 13.7382 5.31398 13.6409 5.06881L13.5279 4.80132L13.4507 4.63542L13.3766 4.48666C13.2178 4.17773 13.0353 3.88295 12.8312 3.60423L12.6782 3.40352L12.4793 3.16432L12.3157 2.98361L12.1961 2.85951L12.0355 2.70246L11.8134 2.50184L11.4925 2.24191L11.2483 2.06498L10.9562 1.87446L10.6346 1.68894L10.3073 1.52378L10.1938 1.47176L9.95488 1.3706L9.67791 1.2669L9.42566 1.1846L9.10075 1.09489L8.83599 1.03486L8.54406 0.98184ZM10.4032 5.30023C10.4032 4.27588 10.2002 3.29829 9.83244 2.40604C11.7623 3.28995 13.1032 5.23862 13.1032 7.50023C13.1032 10.593 10.596 13.1002 7.50322 13.1002C6.63646 13.1002 5.81597 12.9036 5.08355 12.5522C6.5419 12.0941 7.81081 11.2082 8.74322 10.0416C8.87963 10.2284 9.10028 10.3497 9.34928 10.3497C9.76349 10.3497 10.0993 10.0139 10.0993 9.59971C10.0993 9.24256 9.84965 8.94373 9.51535 8.86816C9.57741 8.75165 9.63653 8.63334 9.6926 8.51332C9.88358 8.63163 10.1088 8.69993 10.35 8.69993C11.0403 8.69993 11.6 8.14028 11.6 7.44993C11.6 6.75976 11.0406 6.20024 10.3505 6.19993C10.3853 5.90487 10.4032 5.60464 10.4032 5.30023Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>`;
+
+  const logodark = "https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png";
+  const logolight = "https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png";
+
+  function applyTheme(theme) {
+  
+document.documentElement.className = theme === "darkmode" ? "dark" : "light";
+
+
+  if (theme === "darkmode") {
+    localStorage.setItem("theme-mode", "darkmode");
+    themeButton.innerHTML = svgDark + '<span class="sr-only">Toggle Theme</span>';
+    if (logoImg) logoImg.setAttribute("src", logodark);
+  } else {
+    localStorage.setItem("theme-mode", "");
+    themeButton.innerHTML = svgLight + '<span class="sr-only">Toggle Theme</span>';
+    if (logoImg) logoImg.setAttribute("src", logolight);
+  }
+}
+
+
+      function syncDarkModeClass() {
+        if (htmlEl.classList.contains("dark")) {
+            bodyEl.classList.add("darkmode");
+        } else {
+            bodyEl.classList.remove("darkmode");
+        }
+    }
+
+    syncDarkModeClass();
+
+
+    const observer = new MutationObserver(function (mutations) {
+        for (const mutation of mutations) {
+            if (mutation.attributeName === "class") {
+                syncDarkModeClass();
+            }
+        }
+    });
+
+    observer.observe(htmlEl, { attributes: true });
+
+  const savedTheme = localStorage.getItem("theme-mode");
+  const defaultTheme = "darkmode"; 
+  const userTheme = null; 
+
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (userTheme === "dark") {
+    applyTheme("darkmode");
+  } else if (defaultTheme === "darkmode") {
+    applyTheme("darkmode");
+  } else {
+    applyTheme("");
+  }
+
+  themeButton.addEventListener("click", function () {
+    const currentTheme = localStorage.getItem("theme-mode");
+    const newTheme = currentTheme === "darkmode" ? "" : "darkmode";
+    applyTheme(newTheme);
+  });
+});
+
+</script>
+
+      <script>
+         if (localStorage.getItem("theme-mode") == null){
+           if(userTheme != null) {
+             if(userTheme == "dark"){
+               jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png');
+               jQuery('.switch input').prop('checked', true);
+               jQuery( ".inner-switch" ).html( '<i class="fas fa-sun" aria-hidden="true"></i>' );
+             }else{
+               jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png');
+               jQuery( ".inner-switch" ).html( '<i class="fas fa-moon" aria-hidden="true"></i>' );
+             }
+          } else if (defaultTheme == "darkmode"){
+              jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png');
+              jQuery('.switch input').prop('checked', true);
+              jQuery( ".inner-switch" ).html( '<i class="fas fa-sun" aria-hidden="true"></i>' );
+            }else{
+              jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png');
+              jQuery( ".inner-switch" ).html( '<i class="fas fa-moon" aria-hidden="true"></i>' );
+            }
+          }else if (localStorage.getItem("theme-mode") == "darkmode"){
+            jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png');
+            jQuery('.switch input').prop('checked', true);
+            jQuery( ".inner-switch" ).html( '<i class="fas fa-sun" aria-hidden="true"></i>' );
+          }else{
+            jQuery(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png');
+            jQuery( ".inner-switch" ).html( '<i class="fas fa-moon" aria-hidden="true"></i>' );
+          }
+      </script>
+
+      <div class="site-content">
+      <div id="container">
+<div id="content" class="content-separate">
+   <div id="primary" class="content-area">
+      <main id="main" class="site-main post-body bg-background container mx-auto px-4 max-w-full gap-4" role="main">
+         <div class="widget-title">
+            <h1 class="page-title" itemprop="headline">Todas as obras</h1>
+            <span class="filterss"><i class="fa fa-sort mr5"></i> Filtro</span>
+            <div class="mode_post">
+                              <a href="https://pizzariacomics.com/todas-as-obras/?list" class="enable"><i class="fas fa-list"></i></a>
+               <a href="https://pizzariacomics.com/todas-as-obras/"><i class="fas fa-th"></i></a>
+                           </div>
+         </div>
+         <div class="filtersearch">
+   <form action="https://pizzariacomics.com/todas-as-obras/" method="GET">
+      <table width="100%">
+         <tbody>
+           <tr>
+              <td class="filter_title">Search</td>
+              <td class="filter_act">
+              <input type='text' class='inputx' name='title' value='' placeholder='Search...' autocomplete='off'>              </td>
+           </tr>
+            <tr>
+               <td class="filter_title">Sort by</td>
+               <td class="filter_act">
+                  <ul class="filter-sort">
+                     	<li>
+		 <input type="radio" value="title" name="order"  id="sort_title"/>
+		 <label for="sort_title">A-Z </label>
+	</li>
+	<li>
+		 <input type="radio" value="titlereverse" name="order"  id="sort_titlereverse"/>
+		 <label for="sort_titlereverse">Z-A </label>
+	</li>
+	<li>
+		 <input type="radio" value="update" name="order"  id="sort_update"/>
+		 <label for="sort_update">Latest Update </label>
+	</li>
+	<li>
+		 <input type="radio" value="latest" name="order"  id="sort_latest"/>
+		 <label for="sort_latest">Latest Added </label>
+	</li>
+	<li>
+		 <input type="radio" value="popular" name="order" checked="" id="sort_popular"/>
+		 <label for="sort_popular">Popular </label>
+	</li>
+	                  </ul>
+               </td>
+            </tr>
+            <tr>
+               <td class="filter_title">Status</td>
+               <td class="filter_act">
+                  	<label class="radio">All  <input type="radio" value="" name="status" checked="">  <span class="checkfilx"></span></label>
+	 	<label class="radio">Publishing  <input type="radio" value="Publishing" name="status"  />  <span class="checkfilx"></span></label>
+			<label class="radio">Finished  <input type="radio" value="Finished" name="status"  />  <span class="checkfilx"></span></label>
+		               </td>
+            </tr>
+            <tr>
+               <td class="filter_title">Type</td>
+               <td class="filter_act">
+                  	<label class="radio">All  <input type="radio" value="" name="type" checked="">  <span class="checkfilx"></span></label>
+	 	<label class="radio">Manga  <input type="radio" value="Manga" name="type"  />  <span class="checkfilx"></span></label>
+			<label class="radio">Manhwa  <input type="radio" value="Manhwa" name="type"  />  <span class="checkfilx"></span></label>
+			<label class="radio">Manhua  <input type="radio" value="Manhua" name="type"  />  <span class="checkfilx"></span></label>
+		               </td>
+            </tr>
+            <tr class="filter_tax">
+               <td class="filter_title">Genre</td>
+               <td class="filter_act">
+                  <label class="tax_fil">+18  <input type="checkbox" name="genre[]" value="18"  />  <span class="checkfil"></span></label><label class="tax_fil">101  <input type="checkbox" name="genre[]" value="101"  />  <span class="checkfil"></span></label><label class="tax_fil">104  <input type="checkbox" name="genre[]" value="104"  />  <span class="checkfil"></span></label><label class="tax_fil">2  <input type="checkbox" name="genre[]" value="2"  />  <span class="checkfil"></span></label><label class="tax_fil">3285  <input type="checkbox" name="genre[]" value="3285"  />  <span class="checkfil"></span></label><label class="tax_fil">33676  <input type="checkbox" name="genre[]" value="33676"  />  <span class="checkfil"></span></label><label class="tax_fil">39466  <input type="checkbox" name="genre[]" value="39466"  />  <span class="checkfil"></span></label><label class="tax_fil">45265  <input type="checkbox" name="genre[]" value="45265"  />  <span class="checkfil"></span></label><label class="tax_fil">46026  <input type="checkbox" name="genre[]" value="46026"  />  <span class="checkfil"></span></label><label class="tax_fil">66269  <input type="checkbox" name="genre[]" value="66269"  />  <span class="checkfil"></span></label><label class="tax_fil">68957  <input type="checkbox" name="genre[]" value="68957"  />  <span class="checkfil"></span></label><label class="tax_fil">7  <input type="checkbox" name="genre[]" value="7"  />  <span class="checkfil"></span></label><label class="tax_fil">70069  <input type="checkbox" name="genre[]" value="70069"  />  <span class="checkfil"></span></label><label class="tax_fil">75824  <input type="checkbox" name="genre[]" value="75824"  />  <span class="checkfil"></span></label><label class="tax_fil">79400  <input type="checkbox" name="genre[]" value="79400"  />  <span class="checkfil"></span></label><label class="tax_fil">79709  <input type="checkbox" name="genre[]" value="79709"  />  <span class="checkfil"></span></label><label class="tax_fil">8  <input type="checkbox" name="genre[]" value="8"  />  <span class="checkfil"></span></label><label class="tax_fil">84940  <input type="checkbox" name="genre[]" value="84940"  />  <span class="checkfil"></span></label><label class="tax_fil">Academia  <input type="checkbox" name="genre[]" value="academia"  />  <span class="checkfil"></span></label><label class="tax_fil">Ação  <input type="checkbox" name="genre[]" value="acao"  />  <span class="checkfil"></span></label><label class="tax_fil">Action  <input type="checkbox" name="genre[]" value="action"  />  <span class="checkfil"></span></label><label class="tax_fil">Adaptação  <input type="checkbox" name="genre[]" value="adaptacao"  />  <span class="checkfil"></span></label><label class="tax_fil">Adaptation  <input type="checkbox" name="genre[]" value="adaptation"  />  <span class="checkfil"></span></label><label class="tax_fil">Adult  <input type="checkbox" name="genre[]" value="adult"  />  <span class="checkfil"></span></label><label class="tax_fil">Adultério  <input type="checkbox" name="genre[]" value="adulterio"  />  <span class="checkfil"></span></label><label class="tax_fil">Adulto  <input type="checkbox" name="genre[]" value="adulto"  />  <span class="checkfil"></span></label><label class="tax_fil">Adventure  <input type="checkbox" name="genre[]" value="adventure"  />  <span class="checkfil"></span></label><label class="tax_fil">Ahegao  <input type="checkbox" name="genre[]" value="ahegao"  />  <span class="checkfil"></span></label><label class="tax_fil">Aliens  <input type="checkbox" name="genre[]" value="aliens"  />  <span class="checkfil"></span></label><label class="tax_fil">Anal  <input type="checkbox" name="genre[]" value="anal"  />  <span class="checkfil"></span></label><label class="tax_fil">Animais  <input type="checkbox" name="genre[]" value="animais"  />  <span class="checkfil"></span></label><label class="tax_fil">Animals  <input type="checkbox" name="genre[]" value="animals"  />  <span class="checkfil"></span></label><label class="tax_fil">apocalipse  <input type="checkbox" name="genre[]" value="apocalipse"  />  <span class="checkfil"></span></label><label class="tax_fil">App  <input type="checkbox" name="genre[]" value="app"  />  <span class="checkfil"></span></label><label class="tax_fil">Artes marciais  <input type="checkbox" name="genre[]" value="artes-marciais"  />  <span class="checkfil"></span></label><label class="tax_fil">ave  <input type="checkbox" name="genre[]" value="ave"  />  <span class="checkfil"></span></label><label class="tax_fil">Aventura  <input type="checkbox" name="genre[]" value="aventura"  />  <span class="checkfil"></span></label><label class="tax_fil">Aventura Magia Fantasia Adaptação  <input type="checkbox" name="genre[]" value="aventura-magia-fantasia-adaptacao"  />  <span class="checkfil"></span></label><label class="tax_fil">Award Winning  <input type="checkbox" name="genre[]" value="award-winning"  />  <span class="checkfil"></span></label><label class="tax_fil">Azur Lane  <input type="checkbox" name="genre[]" value="azur-lane"  />  <span class="checkfil"></span></label><label class="tax_fil">BDSM  <input type="checkbox" name="genre[]" value="bdsm"  />  <span class="checkfil"></span></label><label class="tax_fil">Beijo grego  <input type="checkbox" name="genre[]" value="beijo-grego"  />  <span class="checkfil"></span></label><label class="tax_fil">Biquíni  <input type="checkbox" name="genre[]" value="biquini"  />  <span class="checkfil"></span></label><label class="tax_fil">Black Lagoon  <input type="checkbox" name="genre[]" value="black-lagoon"  />  <span class="checkfil"></span></label><label class="tax_fil">Bloomers  <input type="checkbox" name="genre[]" value="bloomers"  />  <span class="checkfil"></span></label><label class="tax_fil">Blue Archive  <input type="checkbox" name="genre[]" value="blue-archive"  />  <span class="checkfil"></span></label><label class="tax_fil">Bondage  <input type="checkbox" name="genre[]" value="bondage"  />  <span class="checkfil"></span></label><label class="tax_fil">Boquete  <input type="checkbox" name="genre[]" value="boquete"  />  <span class="checkfil"></span></label><label class="tax_fil">Brinquedos  <input type="checkbox" name="genre[]" value="brinquedos"  />  <span class="checkfil"></span></label><label class="tax_fil">Brinquedos Sexuais  <input type="checkbox" name="genre[]" value="brinquedos-sexuais"  />  <span class="checkfil"></span></label><label class="tax_fil">Bunda Grande  <input type="checkbox" name="genre[]" value="bunda-grande"  />  <span class="checkfil"></span></label><label class="tax_fil">Bundão  <input type="checkbox" name="genre[]" value="bundao"  />  <span class="checkfil"></span></label><label class="tax_fil">Camisinha  <input type="checkbox" name="genre[]" value="camisinha"  />  <span class="checkfil"></span></label><label class="tax_fil">Campus  <input type="checkbox" name="genre[]" value="campus"  />  <span class="checkfil"></span></label><label class="tax_fil">Cartoon  <input type="checkbox" name="genre[]" value="cartoon"  />  <span class="checkfil"></span></label><label class="tax_fil">Casada  <input type="checkbox" name="genre[]" value="casada"  />  <span class="checkfil"></span></label><label class="tax_fil">Chantagem  <input type="checkbox" name="genre[]" value="chantagem"  />  <span class="checkfil"></span></label><label class="tax_fil">Club  <input type="checkbox" name="genre[]" value="club"  />  <span class="checkfil"></span></label><label class="tax_fil">Coelhinha  <input type="checkbox" name="genre[]" value="coelhinha"  />  <span class="checkfil"></span></label><label class="tax_fil">Colegial  <input type="checkbox" name="genre[]" value="colegial"  />  <span class="checkfil"></span></label><label class="tax_fil">Colorido  <input type="checkbox" name="genre[]" value="colorido"  />  <span class="checkfil"></span></label><label class="tax_fil">Comédia  <input type="checkbox" name="genre[]" value="comedia"  />  <span class="checkfil"></span></label><label class="tax_fil">Comedy  <input type="checkbox" name="genre[]" value="comedy"  />  <span class="checkfil"></span></label><label class="tax_fil">Comic  <input type="checkbox" name="genre[]" value="comic"  />  <span class="checkfil"></span></label><label class="tax_fil">Consolo  <input type="checkbox" name="genre[]" value="consolo"  />  <span class="checkfil"></span></label><label class="tax_fil">Controle Mental  <input type="checkbox" name="genre[]" value="controle-mental"  />  <span class="checkfil"></span></label><label class="tax_fil">Cooking  <input type="checkbox" name="genre[]" value="cooking"  />  <span class="checkfil"></span></label><label class="tax_fil">Corrupção  <input type="checkbox" name="genre[]" value="corrupcao"  />  <span class="checkfil"></span></label><label class="tax_fil">Cosplay  <input type="checkbox" name="genre[]" value="cosplay"  />  <span class="checkfil"></span></label><label class="tax_fil">Cozinhar  <input type="checkbox" name="genre[]" value="cozinhar"  />  <span class="checkfil"></span></label><label class="tax_fil">Creampie  <input type="checkbox" name="genre[]" value="creampie"  />  <span class="checkfil"></span></label><label class="tax_fil">Crime  <input type="checkbox" name="genre[]" value="crime"  />  <span class="checkfil"></span></label><label class="tax_fil">Crossdressing  <input type="checkbox" name="genre[]" value="crossdressing"  />  <span class="checkfil"></span></label><label class="tax_fil">Culinária  <input type="checkbox" name="genre[]" value="culinaria"  />  <span class="checkfil"></span></label><label class="tax_fil">Cultivo  <input type="checkbox" name="genre[]" value="cultivo"  />  <span class="checkfil"></span></label><label class="tax_fil">Cunhada  <input type="checkbox" name="genre[]" value="cunhada"  />  <span class="checkfil"></span></label><label class="tax_fil">Dança  <input type="checkbox" name="genre[]" value="danca"  />  <span class="checkfil"></span></label><label class="tax_fil">Dark Skin  <input type="checkbox" name="genre[]" value="dark-skin"  />  <span class="checkfil"></span></label><label class="tax_fil">Date A Live  <input type="checkbox" name="genre[]" value="date-a-live"  />  <span class="checkfil"></span></label><label class="tax_fil">Defloração  <input type="checkbox" name="genre[]" value="defloracao"  />  <span class="checkfil"></span></label><label class="tax_fil">Delinquentes  <input type="checkbox" name="genre[]" value="delinquentes"  />  <span class="checkfil"></span></label><label class="tax_fil">Delinquents  <input type="checkbox" name="genre[]" value="delinquents"  />  <span class="checkfil"></span></label><label class="tax_fil">Demônios  <input type="checkbox" name="genre[]" value="demonios"  />  <span class="checkfil"></span></label><label class="tax_fil">Demons  <input type="checkbox" name="genre[]" value="demons"  />  <span class="checkfil"></span></label><label class="tax_fil">DILF  <input type="checkbox" name="genre[]" value="dilf"  />  <span class="checkfil"></span></label><label class="tax_fil">Dormindo  <input type="checkbox" name="genre[]" value="dormindo"  />  <span class="checkfil"></span></label><label class="tax_fil">Doujinshi  <input type="checkbox" name="genre[]" value="doujinshi"  />  <span class="checkfil"></span></label><label class="tax_fil">Dragon lan scan  <input type="checkbox" name="genre[]" value="dragon-lan-scan"  />  <span class="checkfil"></span></label><label class="tax_fil">Drama  <input type="checkbox" name="genre[]" value="drama"  />  <span class="checkfil"></span></label><label class="tax_fil">Drogas  <input type="checkbox" name="genre[]" value="drogas"  />  <span class="checkfil"></span></label><label class="tax_fil">Dungeons  <input type="checkbox" name="genre[]" value="dungeons"  />  <span class="checkfil"></span></label><label class="tax_fil">Dupla Penetração  <input type="checkbox" name="genre[]" value="dupla-penetracao"  />  <span class="checkfil"></span></label><label class="tax_fil">Ecchi  <input type="checkbox" name="genre[]" value="ecchi"  />  <span class="checkfil"></span></label><label class="tax_fil">Elfa  <input type="checkbox" name="genre[]" value="elfa"  />  <span class="checkfil"></span></label><label class="tax_fil">Elfas  <input type="checkbox" name="genre[]" value="elfas"  />  <span class="checkfil"></span></label><label class="tax_fil">Elfos  <input type="checkbox" name="genre[]" value="elfos"  />  <span class="checkfil"></span></label><label class="tax_fil">Embriaguez  <input type="checkbox" name="genre[]" value="embriaguez"  />  <span class="checkfil"></span></label><label class="tax_fil">Empregada  <input type="checkbox" name="genre[]" value="empregada"  />  <span class="checkfil"></span></label><label class="tax_fil">Engravidando  <input type="checkbox" name="genre[]" value="engravidando"  />  <span class="checkfil"></span></label><label class="tax_fil">Erótica  <input type="checkbox" name="genre[]" value="erotica"  />  <span class="checkfil"></span></label></td></tr>            </tr>
+            <tr class="filter_tax">
+               <td class="filter_title">Years</td>
+               <td class="filter_act">
+                  <label class="tax_fil">1969  <input type="checkbox" name="years[]" value="1969"  />  <span class="checkfil"></span></label><label class="tax_fil">1972  <input type="checkbox" name="years[]" value="1972"  />  <span class="checkfil"></span></label><label class="tax_fil">1977  <input type="checkbox" name="years[]" value="1977"  />  <span class="checkfil"></span></label><label class="tax_fil">1991  <input type="checkbox" name="years[]" value="1991"  />  <span class="checkfil"></span></label><label class="tax_fil">1992  <input type="checkbox" name="years[]" value="1992"  />  <span class="checkfil"></span></label><label class="tax_fil">1995  <input type="checkbox" name="years[]" value="1995"  />  <span class="checkfil"></span></label><label class="tax_fil">1999  <input type="checkbox" name="years[]" value="1999"  />  <span class="checkfil"></span></label><label class="tax_fil">2002  <input type="checkbox" name="years[]" value="2002"  />  <span class="checkfil"></span></label><label class="tax_fil">2003  <input type="checkbox" name="years[]" value="2003"  />  <span class="checkfil"></span></label><label class="tax_fil">2004  <input type="checkbox" name="years[]" value="2004"  />  <span class="checkfil"></span></label><label class="tax_fil">2007  <input type="checkbox" name="years[]" value="2007"  />  <span class="checkfil"></span></label><label class="tax_fil">2008  <input type="checkbox" name="years[]" value="2008"  />  <span class="checkfil"></span></label><label class="tax_fil">2009  <input type="checkbox" name="years[]" value="2009"  />  <span class="checkfil"></span></label><label class="tax_fil">2010  <input type="checkbox" name="years[]" value="2010"  />  <span class="checkfil"></span></label><label class="tax_fil">2011  <input type="checkbox" name="years[]" value="2011"  />  <span class="checkfil"></span></label><label class="tax_fil">2012  <input type="checkbox" name="years[]" value="2012"  />  <span class="checkfil"></span></label><label class="tax_fil">2013  <input type="checkbox" name="years[]" value="2013"  />  <span class="checkfil"></span></label><label class="tax_fil">2014  <input type="checkbox" name="years[]" value="2014"  />  <span class="checkfil"></span></label><label class="tax_fil">2015  <input type="checkbox" name="years[]" value="2015"  />  <span class="checkfil"></span></label><label class="tax_fil">2016  <input type="checkbox" name="years[]" value="2016"  />  <span class="checkfil"></span></label><label class="tax_fil">2017  <input type="checkbox" name="years[]" value="2017"  />  <span class="checkfil"></span></label><label class="tax_fil">2018  <input type="checkbox" name="years[]" value="2018"  />  <span class="checkfil"></span></label><label class="tax_fil">2019  <input type="checkbox" name="years[]" value="2019"  />  <span class="checkfil"></span></label><label class="tax_fil">2020  <input type="checkbox" name="years[]" value="2020"  />  <span class="checkfil"></span></label><label class="tax_fil">2021  <input type="checkbox" name="years[]" value="2021"  />  <span class="checkfil"></span></label><label class="tax_fil">2022  <input type="checkbox" name="years[]" value="2022"  />  <span class="checkfil"></span></label><label class="tax_fil">2023  <input type="checkbox" name="years[]" value="2023"  />  <span class="checkfil"></span></label><label class="tax_fil">2024  <input type="checkbox" name="years[]" value="2024"  />  <span class="checkfil"></span></label><label class="tax_fil">2025  <input type="checkbox" name="years[]" value="2025"  />  <span class="checkfil"></span></label><label class="tax_fil">2026  <input type="checkbox" name="years[]" value="2026"  />  <span class="checkfil"></span></label></td></tr>               </td>
+            </tr>
+         </tbody>
+      </table>
+      <div class="btnfilter"><button type="submit" class="filterbtn">Search</button></div>
+   </form>
+</div>
+
+    <div class='grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-8 gap-x-4 gap-y-3'> 	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="684" href="https://pizzariacomics.com/manga/isekai-meikyuu-de-harem-o/" title="Isekai Meikyuu de Harem o" alt="Isekai Meikyuu de Harem o">
+		<img alt="Isekai Meikyuu de Harem o" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://images-ext-1.discordapp.net/external/bhvqclt_Ov0FsxDT6vYXZJvcEQCkywHCjCK44x8hncE/https/pizzariacomics.com/wp-content/uploads/2026/03/950599ce-fe8c-4e60-b982-d7d2b864e50d.jpg?format=webp&width=549&height=780" src="https://images-ext-1.discordapp.net/external/bhvqclt_Ov0FsxDT6vYXZJvcEQCkywHCjCK44x8hncE/https/pizzariacomics.com/wp-content/uploads/2026/03/950599ce-fe8c-4e60-b982-d7d2b864e50d.jpg?format=webp&width=549&height=780" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Isekai Meikyuu de Harem o</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="1004" href="https://pizzariacomics.com/manga/isekai-saikou-no-kizoku-harem-wo-fuyasu-hodo-tsuyoku-naru/" title="Isekai Saikou no Kizoku, Harem wo Fuyasu Hodo Tsuyoku Naru" alt="Isekai Saikou no Kizoku, Harem wo Fuyasu Hodo Tsuyoku Naru">
+		<img alt="Isekai Saikou no Kizoku, Harem wo Fuyasu Hodo Tsuyoku Naru" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/0ce086f2-15b7-4989-87e6-47b196b47e49.jpg" src="https://pizzariacomics.com/wp-content/uploads/2026/03/0ce086f2-15b7-4989-87e6-47b196b47e49.jpg" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1  rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra "></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Isekai Saikou no Kizoku, Harem wo Fuyasu Hodo Tsuyoku Naru</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="8507" href="https://pizzariacomics.com/manga/reencarnei-como-o-canalha-de-um-manga-de-netorare-mas-a-heroina-esta-vindo-atras-de-mim/" title="Reencarnei como o Canalha de um Mangá de Netorare, mas a Heroína Está Vindo Atrás de Mim" alt="Reencarnei como o Canalha de um Mangá de Netorare, mas a Heroína Está Vindo Atrás de Mim">
+		<img alt="Reencarnei como o Canalha de um Mangá de Netorare, mas a Heroína Está Vindo Atrás de Mim" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/04/capa-2.jpg" src="https://pizzariacomics.com/wp-content/uploads/2026/04/capa-2.jpg" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Reencarnei como o Canalha de um Mangá de Netorare, mas a Heroína Está Vindo Atrás de Mim</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="789" href="https://pizzariacomics.com/manga/jitsu-wa-ore-saikyou-deshita/" title="Jitsu wa Ore, Saikyou deshita?" alt="Jitsu wa Ore, Saikyou deshita?">
+		<img alt="Jitsu wa Ore, Saikyou deshita?" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/5790b5a9-a8ba-4253-9c87-6638466a2305.jpg.512.jpg.webp" src="https://pizzariacomics.com/wp-content/uploads/2026/03/5790b5a9-a8ba-4253-9c87-6638466a2305.jpg.512.jpg.webp" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Jitsu wa Ore, Saikyou deshita?</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="8307" href="https://pizzariacomics.com/manga/hazure-waku-no-joutai-ijou-skill-de-saikyou-ni-natta-ore-ga-subete-o-juurin-suru-made/" title="Hazure Waku no [Joutai Ijou Skill] de Saikyou ni Natta Ore ga Subete o Juurin Suru made" alt="Hazure Waku no [Joutai Ijou Skill] de Saikyou ni Natta Ore ga Subete o Juurin Suru made">
+		<img alt="Hazure Waku no [Joutai Ijou Skill] de Saikyou ni Natta Ore ga Subete o Juurin Suru made" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/04/7b3c6531-8a30-4db7-a9f7-dca0ef7c2544.jpg.512.jpg.webp" src="https://pizzariacomics.com/wp-content/uploads/2026/04/7b3c6531-8a30-4db7-a9f7-dca0ef7c2544.jpg.512.jpg.webp" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Hazure Waku no [Joutai Ijou Skill] de Saikyou ni Natta Ore ga Subete o Juurin Suru made</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="4407" href="https://pizzariacomics.com/manga/ano-toki-tasukete-itadaita-monster-musume-desu-isekai-ossan-kyoushi-totsuzen-no-moteki-ni-konwaku-suru/" title="&#8220;Ano Toki Tasukete Itadaita Monster Musume desu.&#8221; Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru" alt="&#8220;Ano Toki Tasukete Itadaita Monster Musume desu.&#8221; Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru">
+		<img alt="&#8220;Ano Toki Tasukete Itadaita Monster Musume desu.&#8221; Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/c85c2156-5a0d-4cce-83a7-65ccd5cc3b09.jpg.512.jpg.webp" src="https://pizzariacomics.com/wp-content/uploads/2026/03/c85c2156-5a0d-4cce-83a7-65ccd5cc3b09.jpg.512.jpg.webp" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">&#8220;Ano Toki Tasukete Itadaita Monster Musume desu.&#8221; Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="2139" href="https://pizzariacomics.com/manga/ataerareta-skill-wo-tsukatte-kasei-de-isekai-bijotachi-to-ichaicha-shitai/" title="Ataerareta Skill wo Tsukatte Kasei de Isekai Bijotachi to Ichaicha shitai" alt="Ataerareta Skill wo Tsukatte Kasei de Isekai Bijotachi to Ichaicha shitai">
+		<img alt="Ataerareta Skill wo Tsukatte Kasei de Isekai Bijotachi to Ichaicha shitai" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/3c15f6f2-8d89-4361-af86-dd6b7be540fb.jpg.512.jpg.webp" src="https://pizzariacomics.com/wp-content/uploads/2026/03/3c15f6f2-8d89-4361-af86-dd6b7be540fb.jpg.512.jpg.webp" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Ataerareta Skill wo Tsukatte Kasei de Isekai Bijotachi to Ichaicha shitai</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="17723" href="https://pizzariacomics.com/manga/death-march-kara-hajimaru-isekai-kyousoukyoku/" title="Death March kara Hajimaru Isekai Kyousoukyoku" alt="Death March kara Hajimaru Isekai Kyousoukyoku">
+		<img alt="Death March kara Hajimaru Isekai Kyousoukyoku" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/04/ed975dbc-0f0d-4cfe-8287-199074e85a56.jpg" src="https://pizzariacomics.com/wp-content/uploads/2026/04/ed975dbc-0f0d-4cfe-8287-199074e85a56.jpg" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Death March kara Hajimaru Isekai Kyousoukyoku</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="359" href="https://pizzariacomics.com/manga/maou-to-ryuuou-ni-sodaterareta-shounen-wa-gakuen-seikatsu-wo-musou-suru-you-desu/" title="Maou to Ryuuou ni Sodaterareta Shounen wa Gakuen Seikatsu wo Musou suru You desu" alt="Maou to Ryuuou ni Sodaterareta Shounen wa Gakuen Seikatsu wo Musou suru You desu">
+		<img alt="Maou to Ryuuou ni Sodaterareta Shounen wa Gakuen Seikatsu wo Musou suru You desu" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/8c8d9d19-da4e-4945-b2d1-d5b1273b498e.jpg" src="https://pizzariacomics.com/wp-content/uploads/2026/03/8c8d9d19-da4e-4945-b2d1-d5b1273b498e.jpg" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1  rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra "></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Maou to Ryuuou ni Sodaterareta Shounen wa Gakuen Seikatsu wo Musou suru You desu</h1>
+</div>
+  	
+
+
+
+<div class="w-full h-full">
+   <div class="relative w-full aspect-[1/1.5] overflow-hidden rounded-md cursor-pointer">
+      <a rel="1507" href="https://pizzariacomics.com/manga/sono-akuyaku-kizoku-mama-heroine-ga-suki-sugiru-shinshi-na-doryoku-de-saikyou-to-nari-fuguu-na-oshi-chara-tasukemakuru-3/" title="Sono Akuyaku Kizoku, Mama Heroine ga Suki Sugiru ~Shinshi na Doryoku de Saikyou to Nari Fuguu na Oshi Chara Tasukemakuru~" alt="Sono Akuyaku Kizoku, Mama Heroine ga Suki Sugiru ~Shinshi na Doryoku de Saikyou to Nari Fuguu na Oshi Chara Tasukemakuru~">
+		<img alt="Sono Akuyaku Kizoku, Mama Heroine ga Suki Sugiru ~Shinshi na Doryoku de Saikyou to Nari Fuguu na Oshi Chara Tasukemakuru~" fetchpriority="high" width="500" height="500" decoding="async" data-nimg="1" class="object-cover w-full h-full hover:scale-105 transition-all duration-400" srcset="https://pizzariacomics.com/wp-content/uploads/2026/03/ef5099a0-82ce-4490-9452-1d5d3e10660d.jpg.512.jpg.webp" src="https://pizzariacomics.com/wp-content/uploads/2026/03/ef5099a0-82ce-4490-9452-1d5d3e10660d.jpg.512.jpg.webp" style="color: transparent;">
+	  </a>
+      <div class="w-full h-10 overflow-hidden absolute top-0">
+	  <div class="flex w-10 items-center text-xs px-2 py-1 flex-col gap-1 Manga rounded-br-lg text-foreground font-bold" style=" box-shadow: 1px 1px 2px rgba(0, 0, 0, .5); ">
+		<i class="fa fa-star" style="color: gold;"></i> </div>
+	  <span class="bandeira-da-origem-da-obra Manga"></span>
+      </div>
+      <p class="absolute bottom-1 left-2 text-white text-xs px-2 py-1 rounded-sm status-do-manga-na-home Em Andamento">Em Andamento</p>
+   </div>
+   <h1 class="line-clamp-2 text-sm text-foreground mt-1 font-bold">Sono Akuyaku Kizoku, Mama Heroine ga Suki Sugiru ~Shinshi na Doryoku de Saikyou to Nari Fuguu na Oshi Chara Tasukemakuru~</h1>
+</div>
+  </div><div class="pagination"><span>Página 1 de 150</span><span class="page-numbers current">1</span><a href='https://pizzariacomics.com/todas-as-obras/page/2/?title&#038;order=popular&#038;status&#038;type' class="inactive">2</a><a href='https://pizzariacomics.com/todas-as-obras/page/3/?title&#038;order=popular&#038;status&#038;type' class="inactive">3</a><a href='https://pizzariacomics.com/todas-as-obras/page/4/?title&#038;order=popular&#038;status&#038;type' class="inactive">4</a><a href='https://pizzariacomics.com/todas-as-obras/page/5/?title&#038;order=popular&#038;status&#038;type' class="inactive">5</a><a href='https://pizzariacomics.com/todas-as-obras/page/6/?title&#038;order=popular&#038;status&#038;type' class="inactive">6</a><a href='https://pizzariacomics.com/todas-as-obras/page/7/?title&#038;order=popular&#038;status&#038;type' class="inactive">7</a><a href='https://pizzariacomics.com/todas-as-obras/page/8/?title&#038;order=popular&#038;status&#038;type' class="inactive">8</a><a class='arrow_pag' href="https://pizzariacomics.com/todas-as-obras/page/2/?title&#038;order=popular&#038;status&#038;type"><i id='nextpagination' class='fa fa-caret-right'></i></a></div>
+
+<script type="text/javascript">
+$(document).ready(function () {
+	$(".letr").click(function () {
+		var href = $(this).attr('href');
+		var res = href.replace("#", "");
+		$(".listbar[name='" + res + "']").addClass('flashit');
+
+		setTimeout(function () {
+			$(".listbar[name='" + res + "']").removeClass("flashit");
+		}, 1000);
+
+		$('html, body').animate({
+			scrollTop: $(".listbar[name='" + res + "']").offset().top - 70
+		}, 100);
+	});
+});
+</script>
+<style>
+.widget_senction .widget-title{margin-bottom: 0px}.relat {margin-top: 10px;}
+</style>
+      </main>
+   </div>
+
+</div>
+</div>
+</div>
+<div id="footer">
+	<div id="foot_nav">
+		 <div class="footer-widget">
+						 </div>
+	</div>
+<div class="container footer">
+<div class="footer-top">
+   <div class="footer-one">
+      <div class="letter_home"><span class="ftaz">LISTA A-Z</span><span class="size-s">Pesquisar manhwa em ordem alfabética de A a Z.</span><ul class="lttr_azhome"><li><a href="https://pizzariacomics.com/az/?letter=0-9">0-9</a></li><li><a href="https://pizzariacomics.com/az/?letter=A">A</a></li><li><a href="https://pizzariacomics.com/az/?letter=B">B</a></li><li><a href="https://pizzariacomics.com/az/?letter=C">C</a></li><li><a href="https://pizzariacomics.com/az/?letter=D">D</a></li><li><a href="https://pizzariacomics.com/az/?letter=E">E</a></li><li><a href="https://pizzariacomics.com/az/?letter=F">F</a></li><li><a href="https://pizzariacomics.com/az/?letter=G">G</a></li><li><a href="https://pizzariacomics.com/az/?letter=H">H</a></li><li><a href="https://pizzariacomics.com/az/?letter=I">I</a></li><li><a href="https://pizzariacomics.com/az/?letter=J">J</a></li><li><a href="https://pizzariacomics.com/az/?letter=K">K</a></li><li><a href="https://pizzariacomics.com/az/?letter=L">L</a></li><li><a href="https://pizzariacomics.com/az/?letter=M">M</a></li><li><a href="https://pizzariacomics.com/az/?letter=N">N</a></li><li><a href="https://pizzariacomics.com/az/?letter=O">O</a></li><li><a href="https://pizzariacomics.com/az/?letter=P">P</a></li><li><a href="https://pizzariacomics.com/az/?letter=Q">Q</a></li><li><a href="https://pizzariacomics.com/az/?letter=R">R</a></li><li><a href="https://pizzariacomics.com/az/?letter=S">S</a></li><li><a href="https://pizzariacomics.com/az/?letter=T">T</a></li><li><a href="https://pizzariacomics.com/az/?letter=U">U</a></li><li><a href="https://pizzariacomics.com/az/?letter=V">V</a></li><li><a href="https://pizzariacomics.com/az/?letter=W">W</a></li><li><a href="https://pizzariacomics.com/az/?letter=X">X</a></li><li><a href="https://pizzariacomics.com/az/?letter=Y">Y</a></li><li><a href="https://pizzariacomics.com/az/?letter=Z">Z</a></li></ul></div>      <div class="footer-last">
+				         <div class="footer-desc">
+            <p></p>
+         </div>
+      </div>
+      <div class='footer-social'></div>   </div>
+</div>
+<a href="#" class="scrollToTop"><span class="fa fa-caret-up"></span></a>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/mangawork/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const bannerHtml = '    <div id=\"vip-access-banner\" class=\"col-span-12 w-full my-4 font-sans px-2\">        <div class=\"bg-transparent border border-solid  border-[rgb(228,228,231)] dark:border-[rgb(39,39,42)] rounded-lg p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4\">            <div class=\"flex flex-col gap-3 flex-grow\">                <div class=\"flex items-center gap-2\">                    <span class=\"text-yellow-400 text-2xl\"><i class=\"fas fa-crown crown-icon\"></i></span>                    <h2 class=\"text-white text-xl font-black uppercase tracking-wider\">AJUDE A SCAN COMPRANDO  VIP</h2>                    <span class=\"bg-yellow-500 text-black text-[10px] font-bold px-2 py-0.5 rounded\">PREMIUM</span>                </div>                <div class=\"flex flex-wrap items-center gap-x-6 gap-y-2 text-gray-300 text-sm\">                    <div class=\"flex items-center gap-1 text-white text-base font-bold\"><span class=\"text-yellow-500\"><i class=\"fas fa-dollar-sign\"></i></span> R$5,99/Mês</div>                    <div class=\"flex items-center gap-1 text-white text-base font-bold\"><span class=\"text-yellow-500\"><i class=\"fas fa-dollar-sign\"></i></span> R$17,99/Trimestral</div>                    <div class=\"flex items-center gap-1 text-white text-base font-bold\"><span class=\"text-yellow-500\"><i class=\"fas fa-dollar-sign\"></i></span> R$100/Anual</div>                    <div class=\"flex items-center gap-1 text-white text-base font-bold\">                        <svg class=\"w-4 h-4 text-yellow-500\" fill=\"currentColor\" viewBox=\"0 0 20 20\"><path fill-rule=\"evenodd\" d=\"M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z\" clip-rule=\"evenodd\"></path></svg>                        Zero Anúncios                    </div>                </div>            </div>            <div class=\"flex flex-col sm:flex-row gap-3 w-full md:w-auto\">                <a href=\"https://pizzariacomics.com/loja-vip/\" class=\"bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 hover:text-white text-black font-bold py-3 px-8 rounded-md flex items-center justify-center gap-2 transition-all transform hover:scale-105 whitespace-nowrap\">                    ATIVAR VIP <span class=\"text-lg\">➜</span>                </a>                <a href=\"https://pizzariacomics.com/tutorial-vip/\" class=\"bg-gradient-to-r from-purple-500 to-indigo-700 hover:from-purple-600 hover:to-indigo-800 hover:text-black text-white font-bold py-3 px-8 rounded-md flex items-center justify-center gap-2 transition-all transform hover:scale-105 whitespace-nowrap\">                    COMO SE TORNAR VIP <span class=\"text-lg\">➜</span>                </a>            </div>        </div>    </div>';
+
+    function insertBanner(selector, position = 'beforebegin') {
+        const el = document.querySelector(selector);
+        if (el && !document.querySelector('#vip-access-banner')) {
+            el.insertAdjacentHTML(position, bannerHtml);
+        }
+    }
+
+    if (document.body.classList.contains('home') || document.body.classList.contains('front-page')) {
+        insertBanner('main#main');
+    }
+
+    insertBanner('.comments');
+
+    document.querySelectorAll('.naveps').forEach(el => {
+        el.insertAdjacentHTML('beforebegin', bannerHtml);
+        el.insertAdjacentHTML('afterend', bannerHtml);
+    });
+});
+    </script>
+     <div id="manga-auth-modal" class="manga-modal-overlay"><div class="manga-modal-content"><span class="manga-close-modal">&times;</span><div class="manga-modal-tabs"><button class="manga-tab active" data-target="tab-login">Login</button><button class="manga-tab" data-target="tab-register">Criar Conta</button></div><div id="tab-login" class="manga-tab-content active"><form name="loginform" id="loginform" action="https://pizzariacomics.com/wp-login.php" method="post"><p class="login-username">
+				<label for="user_login">Nome de usuário ou endereço de e-mail</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" />
+			</p><p class="login-password">
+				<label for="user_pass">Senha</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" />
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> Lembrar-me</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Acessar" />
+				<input type="hidden" name="redirect_to" value="https://pizzariacomics.com/todas-as-obras/?title=&#038;order=popular&#038;status=&#038;type=" />
+			</p></form><div class="manga-divider"><span>ou</span></div><p style="color:red; font-size:12px;">Configure o Discord ID</p></div><div id="tab-register" class="manga-tab-content"><form method="post"><p><input type="text" name="manga_new_user" placeholder="Usuário" required style="width:100%"></p><p><input type="email" name="manga_new_email" placeholder="Email" required style="width:100%"></p><p><input type="password" name="manga_new_pass" placeholder="Senha" required style="width:100%"></p><input type="hidden" id="manga_register_nonce" name="manga_register_nonce" value="8f14038095" /><input type="hidden" name="_wp_http_referer" value="/todas-as-obras/?title&#038;order=popular&#038;status&#038;type" /><p><input type="submit" name="manga_register_submit" class="button button-primary" value="Criar Conta" style="width:100%"></p></form><div class="manga-divider"><span>ou</span></div><p style="color:red; font-size:12px;">Configure o Discord ID</p></div></div></div> <div class='copyright_eastheme'></div>	<script type="text/javascript">
+				!function(a){a(window).load(function(){a(".scrolling").mCustomScrollbar({theme:"minimal-dark",scrollButtons:{enable:!0},callbacks:{onTotalScroll:function(){addContent(this)},onTotalScrollOffset:100,alwaysTriggerOffsets:!1}})})}(jQuery);
+			$(function(){for(var b=0,a=$(".relat .animpost"),c=0;c<=a.length;c++){b>3?($(".relat .animpost:nth-child("+c+") .stooltip").addClass("right"),5>b?b++:(b--,b--,b--,b--)):($(".relat .animpost:nth-child("+c+") .stooltip").addClass("left"),b++)}});$(".animpost").on({mouseover:function(){$(this).addClass("active")},mouseleave:function(){$(this).removeClass("active")}});
+$(document).ready(function() { jQuery(function($) { if (localStorage.getItem('theme-mode') === 'darkmode') { $('html').removeClass('light').addClass('dark'); $('body').addClass('darkmode'); $(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png'); $('.switch input').prop('checked', true); } else { $('html').removeClass('dark').addClass('light'); $('body').removeClass('darkmode'); $(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png'); $('.switch input').prop('checked', false); } $('.switch input').on('click', function(e) { if ($(this).is(':checked')) { $('html').removeClass('light').addClass('dark'); $('body').addClass('darkmode'); $(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/12/pizzaria-scan-icon-3-32.png'); $('.switch input').prop('checked', true); localStorage.setItem('theme-mode', 'darkmode'); } else { $('html').removeClass('dark').addClass('light'); $('body').removeClass('darkmode'); $(".logo img").attr('src', 'https://pizzariacomics.com/wp-content/uploads/2026/04/1f355.png'); $('.switch input').prop('checked', false); localStorage.setItem('theme-mode', 'lightmode'); } }); });
+});
+</script>
+
+<script id="wpo_min-footer-0-js-extra">
+var manga_vars = {"ajax_url":"https://pizzariacomics.com/wp-admin/admin-ajax.php"};
+//# sourceURL=wpo_min-footer-0-js-extra
+</script>
+<script id="wpo_min-footer-0-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-footer-manga-modal-js1774999456.min.js"></script>
+<script id="wpo_min-footer-1-js-extra">
+var ajaxSearch = {"api":"https://pizzariacomics.com/wp-json/eastheme/search/","url":"https://pizzariacomics.com","nonce":"545e5f63bc","area":".live-search","button":".search-button","more":"Ver todos os resultados","livesearchactive":"1"};
+//# sourceURL=wpo_min-footer-1-js-extra
+</script>
+<script id="wpo_min-footer-1-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-footer-live_search1774572940.min.js"></script>
+<script id="wpo_min-footer-2-js-extra">
+var easthemeajax = {"url":"/wp-admin/admin-ajax.php"};
+//# sourceURL=wpo_min-footer-2-js-extra
+</script>
+<script id="wpo_min-footer-2-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-footer-theme_main_ajax1774572939.min.js"></script>
+<script id="wpo_min-footer-3-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-footer-front-script1794407085.min.js"></script>
+<script id="wpo_min-footer-4-js-extra">
+var my_ajax_object = {"ajax_url":"https://pizzariacomics.com/wp-admin/admin-ajax.php"};
+//# sourceURL=wpo_min-footer-4-js-extra
+</script>
+<script id="wpo_min-footer-4-js" src="https://pizzariacomics.com/wp-content/cache/wpo-minify/1796771307/assets/wpo-minify-footer-load-chapters1774572939.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5964789c718544deb8bc015cd5f21c1c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+<!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+Recuperados 2026 objetos (228 KB) do Redis usando Predis (v2.4.1).
+-->

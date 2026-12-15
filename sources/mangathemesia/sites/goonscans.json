@@ -1,0 +1,39 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.ar.goonscans",
+    "name": "Goon Scans",
+    "lang": "ar",
+    "versionCode": 106004,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 2899371341317171497,
+      "name": "Goon Scans",
+      "lang": "ar",
+      "baseUrl": "https://goonscans.org",
+      "datePattern": "yyyy.dd.MM",
+      "supportsFilterFetching": false,
+      "searchMangaSelector": ".cover-wrapper",
+      "searchMangaNextPageSelector": ".next-btn",
+      "seriesDetailsSelector": ".webtoon-container",
+      "seriesTitleSelector": ".webtoon-title",
+      "seriesArtistSelector": ".creators-list a[href*=\"/artist/\"]",
+      "seriesAuthorSelector": ".creators-list a[href*=\"/writer/\"]",
+      "seriesTypeSelector": ".webtoon-type a",
+      "seriesThumbnailSelector": ".webtoon-cover",
+      "seriesDescriptionSelector": ".description-content",
+      "seriesGenreSelector": ".genre-tags a",
+      "seriesStatusSelector": ".cover-status-badge",
+      "chapterListSelector": "ul.chapter-list li",
+      "quirks": [
+        "titleOrderBrowse",
+        "liveSearchNonce",
+        "emptyFilterList",
+        "dataFullTextAltNames",
+        "coverImageTitle",
+        "chapterNumberFields"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1105 @@
+<!DOCTYPE html><html lang="es"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Lee manga y novelas ligeras de Comedia carcelaria en español gratis en AchyManga. 1 series disponibles con capítulos actualizados."><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="preconnect" href="https://cdn.achymanga.online" crossorigin><link rel="dns-prefetch" href="https://cdn.achymanga.online"><!-- Google exige el icono a 48px o más, y múltiplos de 48 --><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="144x144" href="/favicon.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ff637e"><meta name="e6b437016eebc756c5e47f428326fabe24f0f3df" content="e6b437016eebc756c5e47f428326fabe24f0f3df"><link rel="canonical" href="https://achymanga.online/catalogo?genero=comedia-carcelaria"><link rel="alternate" hreflang="es" href="https://achymanga.online/catalogo"><link rel="alternate" hreflang="en" href="https://achymanga.online/en/catalogo"><link rel="alternate" hreflang="x-default" href="https://achymanga.online/catalogo"><link rel="alternate" type="application/rss+xml" title="AchyManga — Últimos capítulos (ES)" href="https://achymanga.online/rss.xml"><link rel="alternate" type="application/rss+xml" title="AchyManga — Latest chapters (EN)" href="https://achymanga.online/en/rss.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="AchyManga"><meta property="og:title" content="Manga de Comedia carcelaria en Español — AchyManga"><meta property="og:description" content="Lee manga y novelas ligeras de Comedia carcelaria en español gratis en AchyManga. 1 series disponibles con capítulos actualizados."><meta property="og:url" content="https://achymanga.online/catalogo?genero=comedia-carcelaria"><meta property="og:image" content="https://achymanga.online/logo-negro.png"><meta property="og:image:alt" content="Manga de Comedia carcelaria en Español — AchyManga"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Manga de Comedia carcelaria en Español — AchyManga"><meta name="twitter:description" content="Lee manga y novelas ligeras de Comedia carcelaria en español gratis en AchyManga. 1 series disponibles con capítulos actualizados."><meta name="twitter:image" content="https://achymanga.online/logo-negro.png"><meta name="twitter:image:alt" content="Manga de Comedia carcelaria en Español — AchyManga"><title>Manga de Comedia carcelaria en Español — AchyManga</title><script>
+      // Antes de pintar, para que no parpadee: claro (crema) por defecto, como el diseño
+      if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+    </script><script>
+    (function () {
+      if (window.__achymangaShieldInstalled) return;
+      window.__achymangaShieldInstalled = true;
+
+      var STORAGE_KEY = 'achymanga_adfree_until';
+      var PASS_SELECTOR = '[data-no-popunder="1"], #achymanga-gate, #banner-hero-adfree, #btn-hero-abrir-pase, #btn-abrir-pase-adfree, #btn-abrir-pase-adfree-movil, #achymanga-pass-badge';
+      var PASS_TRIGGER_SELECTOR = '#btn-hero-abrir-pase, #btn-abrir-pase-adfree, #btn-abrir-pase-adfree-movil, #achymanga-pass-badge';
+      var INTERACTION_EVENTS = {
+        click: 1,
+        auxclick: 1,
+        dblclick: 1,
+        contextmenu: 1,
+        mousedown: 1,
+        mouseup: 1,
+        pointerdown: 1,
+        pointerup: 1,
+        touchstart: 1,
+        touchend: 1,
+      };
+
+      var origWindowOpen = window.open.bind(window);
+      var origAddEventListener = EventTarget.prototype.addEventListener;
+      var origRemoveEventListener = EventTarget.prototype.removeEventListener;
+      var origAnchorClick = HTMLAnchorElement.prototype.click;
+      var origDispatchEvent = EventTarget.prototype.dispatchEvent;
+      var origFormSubmit = HTMLFormElement.prototype.submit;
+
+      var bloqueoHasta = 0;
+      var lastSyntheticTap = 0;
+
+      function paseActivo() {
+        try {
+          var s = localStorage.getItem(STORAGE_KEY);
+          if (s && Number(s) > Date.now()) {
+            var cm = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+            if (!cm || Number(cm[1]) !== Number(s)) {
+              var segs = Math.max(1, Math.floor((Number(s) - Date.now()) / 1000));
+              var sec = location.protocol === 'https:' ? '; Secure' : '';
+              document.cookie = STORAGE_KEY + '=' + Number(s) + '; path=/; max-age=' + segs + '; SameSite=Lax' + sec;
+            }
+            return true;
+          }
+          var cm2 = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+          if (cm2 && Number(cm2[1]) > Date.now()) {
+            localStorage.setItem(STORAGE_KEY, cm2[1]);
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function estaModalPaseAbierto() {
+        var gate = document.getElementById('achymanga-gate');
+        return Boolean(gate && !gate.classList.contains('hidden'));
+      }
+
+      function esElementoPase(el) {
+        if (!el || el.nodeType !== 1 || typeof el.closest !== 'function') return false;
+        return Boolean(el.closest(PASS_SELECTOR));
+      }
+
+      function getEventPoint(e) {
+        if (!e) return null;
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+          return { x: e.clientX, y: e.clientY };
+        }
+        var t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+        if (t && typeof t.clientX === 'number' && typeof t.clientY === 'number') {
+          return { x: t.clientX, y: t.clientY };
+        }
+        return null;
+      }
+
+      function obtenerHitPase(e) {
+        var target = e && e.target;
+        if (esElementoPase(target)) {
+          return {
+            passEl: target.closest(PASS_SELECTOR),
+            realEl: target,
+            blockedByOverlay: false,
+            overlays: [],
+          };
+        }
+        var pt = getEventPoint(e);
+        if (pt && typeof document.elementsFromPoint === 'function') {
+          var stack = document.elementsFromPoint(pt.x, pt.y) || [];
+          var overlays = [];
+          for (var i = 0; i < stack.length; i++) {
+            var el = stack[i];
+            if (esElementoPase(el)) {
+              return {
+                passEl: el.closest(PASS_SELECTOR),
+                realEl: el,
+                blockedByOverlay: true,
+                overlays: overlays,
+              };
+            }
+            overlays.push(el);
+          }
+        }
+        return null;
+      }
+
+      function bloqueadoParaPopups() {
+        return paseActivo() || Date.now() < bloqueoHasta || estaModalPaseAbierto();
+      }
+
+      function neutralizarOverlays(overlays) {
+        for (var i = 0; i < overlays.length; i++) {
+          var ov = overlays[i];
+          if (
+            ov &&
+            ov.nodeType === 1 &&
+            ov !== document.documentElement &&
+            ov !== document.body &&
+            !esElementoPase(ov)
+          ) {
+            try {
+              ov.style.setProperty('pointer-events', 'none', 'important');
+              // Si es un overlay invisible/transparente inyectado por red publicitaria, ocultarlo
+              var cs = window.getComputedStyle(ov);
+              if (
+                cs &&
+                (cs.position === 'fixed' || cs.position === 'absolute') &&
+                (parseFloat(cs.opacity) <= 0.05 || cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent')
+              ) {
+                ov.style.setProperty('display', 'none', 'important');
+              }
+            } catch (err) {}
+          }
+        }
+      }
+
+      window.__achymangaPaseActivo = paseActivo;
+      window.__achymangaOpenSponsor = function (url) {
+        return origWindowOpen(url, '_blank', 'noopener');
+      };
+      window.__achymangaBloquearPopunderBreve = function (ms) {
+        bloqueoHasta = Math.max(bloqueoHasta, Date.now() + (ms || 3000));
+      };
+
+      // 1. Bloquear window.open durante clic en zona de Pase 12h, modal abierto o pase activo
+      window.open = function () {
+        if (bloqueadoParaPopups()) return null;
+        return origWindowOpen.apply(window, arguments);
+      };
+
+      // 2. Bloquear a.click() programático usado por popunders anti-adblock (HilltopAds / Adsterra)
+      HTMLAnchorElement.prototype.click = function () {
+        if (bloqueadoParaPopups() && !esElementoPase(this)) {
+          var esInterno = false;
+          try {
+            esInterno = Boolean(this.href && this.origin === location.origin);
+          } catch (e) {}
+          if (!esInterno) return;
+        }
+        return origAnchorClick.apply(this, arguments);
+      };
+
+      // 3. Bloquear dispatchEvent(new MouseEvent('click')) sintético sobre <a>
+      EventTarget.prototype.dispatchEvent = function (ev) {
+        if (
+          this instanceof HTMLAnchorElement &&
+          ev &&
+          ev.type === 'click' &&
+          bloqueadoParaPopups() &&
+          !esElementoPase(this)
+        ) {
+          var esInterno = false;
+          try {
+            esInterno = Boolean(this.href && this.origin === location.origin);
+          } catch (e) {}
+          if (!esInterno) return false;
+        }
+        return origDispatchEvent.apply(this, arguments);
+      };
+
+      // 4. Bloquear form.submit() usado por algunos popunders
+      HTMLFormElement.prototype.submit = function () {
+        if (bloqueadoParaPopups() && !esElementoPase(this)) {
+          return;
+        }
+        return origFormSubmit.apply(this, arguments);
+      };
+
+      // 5. Envolver addEventListener DESDE <head> (antes que cualquier script publicitario)
+      //    Solo bloquea listeners externos cuando el evento cae sobre la zona del Pase 12h o el modal está abierto.
+      var wrappedListeners = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+      EventTarget.prototype.addEventListener = function (type, listener, opts) {
+        if (
+          INTERACTION_EVENTS[type] &&
+          listener &&
+          (typeof listener === 'function' || typeof listener.handleEvent === 'function') &&
+          !esElementoPase(this)
+        ) {
+          var wrapped = null;
+          if (wrappedListeners) wrapped = wrappedListeners.get(listener);
+          if (!wrapped) {
+            wrapped = function (e) {
+              if (estaModalPaseAbierto() || obtenerHitPase(e)) {
+                return;
+              }
+              if (typeof listener === 'function') {
+                return listener.apply(this, arguments);
+              }
+              return listener.handleEvent.call(listener, e);
+            };
+            if (wrappedListeners) wrappedListeners.set(listener, wrapped);
+          }
+          return origAddEventListener.call(this, type, wrapped, opts);
+        }
+        return origAddEventListener.call(this, type, listener, opts);
+      };
+
+      EventTarget.prototype.removeEventListener = function (type, listener, opts) {
+        var actual = listener;
+        if (wrappedListeners && listener && wrappedListeners.has(listener)) {
+          actual = wrappedListeners.get(listener);
+        }
+        return origRemoveEventListener.call(this, type, actual, opts);
+      };
+
+      // 6. Captura en fase más temprana sobre window: atraviesa overlays invisibles sobre los botones del Pase 12h
+      ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'mouseup', 'touchend', 'click', 'auxclick', 'contextmenu'].forEach(function (evName) {
+        origAddEventListener.call(
+          window,
+          evName,
+          function (e) {
+            var hit = obtenerHitPase(e);
+            var modalAbierto = estaModalPaseAbierto();
+
+            if (!hit && !modalAbierto) return;
+
+            bloqueoHasta = Math.max(bloqueoHasta, Date.now() + 3000);
+
+            // Caso A: Un overlay invisible de publicidad interceptó un clic dirigido a un botón/modal del Pase 12h
+            if (hit && hit.blockedByOverlay) {
+              neutralizarOverlays(hit.overlays);
+              e.stopImmediatePropagation();
+
+              if (
+                evName === 'click' ||
+                evName === 'touchend' ||
+                evName === 'auxclick' ||
+                evName === 'contextmenu'
+              ) {
+                e.preventDefault();
+                var now = Date.now();
+                if (now - lastSyntheticTap > 400) {
+                  lastSyntheticTap = now;
+                  var btn =
+                    hit.realEl && typeof hit.realEl.closest === 'function'
+                      ? hit.realEl.closest('button, a, [role="button"], #achymanga-pass-badge')
+                      : null;
+                  if (btn && typeof btn.matches === 'function' && btn.matches(PASS_TRIGGER_SELECTOR)) {
+                    if (typeof window.__achymangaAbrirPase === 'function') {
+                      window.__achymangaAbrirPase();
+                    }
+                    if (btn.id === 'btn-abrir-pase-adfree') {
+                      try {
+                        btn.click();
+                      } catch (err) {}
+                    }
+                  } else if (btn) {
+                    try {
+                      btn.click();
+                    } catch (err) {}
+                  } else if (
+                    hit.passEl &&
+                    hit.passEl.id === 'banner-hero-adfree' &&
+                    typeof window.__achymangaAbrirPase === 'function'
+                  ) {
+                    window.__achymangaAbrirPase();
+                  }
+                }
+              } else if (e.target && typeof e.target.closest === 'function' && e.target.closest('a[href]')) {
+                e.preventDefault();
+              }
+              return;
+            }
+
+            // Caso B: El modal del Pase 12h está abierto pero un overlay de anuncio recibió el clic
+            if (!hit && modalAbierto) {
+              if (e.target && !esElementoPase(e.target)) {
+                neutralizarOverlays([e.target]);
+                e.preventDefault();
+                e.stopImmediatePropagation();
+              }
+            }
+          },
+          true
+        );
+      });
+    })();
+  </script><link rel="stylesheet" href="/_astro/admin.E8oR4Vgr.css"></head> <body class="min-h-screen bg-crema text-tinta dark:bg-noche dark:text-crema"> <script>
+  (function () {
+    if (location.pathname.startsWith('/admin')) return;
+    if (
+      navigator.webdriver ||
+      /Googlebot|Mediapartners-Google|AdsBot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Discordbot|WhatsApp|LinkedInBot|Pinterest|Applebot/i.test(
+        navigator.userAgent,
+      )
+    ) {
+      return;
+    }
+
+    // 1. Trampa de depuración ligera: espaciada y solo cuando la pestaña está visible para no degradar INP.
+    const trampa = function () {
+      // eslint-disable-next-line no-debugger
+      debugger;
+    };
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        trampa();
+      } catch (e) {}
+    }, 2500);
+
+    // 2. Clic derecho fuera (salvo en campos de texto, para no estorbar al comentar)
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
+      e.preventDefault();
+    });
+
+    // 3. Atajos habituales: F12, Ctrl+Shift+I/J/C, Ctrl+U (ver código)
+    document.addEventListener('keydown', function (e) {
+      const k = (e.key || '').toUpperCase();
+      const esDevTools =
+        k === 'F12' ||
+        (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) ||
+        (e.ctrlKey && k === 'U');
+      if (esDevTools) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    });
+
+    // 4. Las páginas no se arrastran ni se seleccionan (el clic para pasar página sigue vivo)
+    const estilo = document.createElement('style');
+    estilo.textContent =
+      '#paginas img{-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-touch-callout:none}';
+    document.head.appendChild(estilo);
+  })();
+</script> <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-xs focus:bg-tinta focus:px-3 focus:py-2 focus:text-sm focus:text-crema">
+Saltar al contenido
+</a> <header id="sitio-header" class="sticky top-0 z-40 bg-white/95 text-black dark:bg-black/95 dark:text-white backdrop-blur-md border-b border-black/5 dark:border-white/5 transition-colors duration-200"> <nav class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4"> <a href="/" class="shrink-0 flex items-center gap-2"> <div class="relative"> <img src="/logo-negro.png" alt="AchyManga" class="h-11 w-auto dark:hidden" id="logo-header-negro"> <img src="/logo-blanco.png" alt="AchyManga" class="h-11 w-auto hidden dark:block" id="logo-header-blanco"> </div>  </a> <div data-buscador data-adulto="0" data-idioma="es" class="relative mx-auto hidden w-full max-w-lg md:block"> <form action="/catalogo" method="get" autocomplete="off" class="relative flex items-center">   <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-black/40 dark:text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <input type="search" name="q" aria-label="Buscar manga" placeholder="Busca un manga o autor…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" data-entrada class="input w-full pl-10 pr-4 py-2 text-sm"> </form> <div data-resultados role="listbox" class="absolute inset-x-0 top-full z-50 mt-2 hidden max-h-96 overflow-y-auto rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl shadow-2xl dark:border-white/10 dark:bg-[#07090e]/95"></div> </div> <script type="module">function c(a){return a.replace(/[&<>"']/g,o=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[o])}function k(a,o,i){const r=a.toLowerCase().indexOf(o.toLowerCase());if(r===-1)return c(a);const s=i?"text-red-500":"text-rosa";return c(a.slice(0,r))+`<mark class="bg-transparent font-bold ${s}">`+c(a.slice(r,r+o.length))+"</mark>"+c(a.slice(r+o.length))}document.querySelectorAll("[data-buscador]").forEach(a=>{const o=a.getAttribute("data-adulto")==="1",i=a.getAttribute("data-idioma")==="en",r=a.querySelector("[data-entrada]"),s=a.querySelector("[data-resultados]");let p,u=null,n=-1;const b={ongoing:i?"Ongoing":"En curso",completed:i?"Completed":"Finalizada",hiatus:i?"Hiatus":"En pausa"};function g(){s.classList.add("hidden"),r.setAttribute("aria-expanded","false"),n=-1}function m(){s.classList.remove("hidden"),r.setAttribute("aria-expanded","true")}function h(){const t=[...s.querySelectorAll("[data-item]")];t.forEach((e,d)=>e.classList.toggle("bg-tinta/10",d===n)),t.forEach((e,d)=>e.classList.toggle("dark:bg-white/10",d===n)),n>=0&&t[n]?.scrollIntoView({block:"nearest"})}function x(t,e){if(t.length===0){s.innerHTML=`<p class="px-4 py-6 text-center text-sm text-tinta/50 dark:text-crema/50">${i?`No results for “${c(e)}”`:`Sin resultados para «${c(e)}»`}</p>`,m();return}const d=`/catalogo?q=${encodeURIComponent(e)}${o?"&adulto=1":""}${i?"&idioma=en":""}`,f=o?"text-red-500":"text-rosa";s.innerHTML=t.map(l=>`
+        <a data-item href="/manga/${l.hash}/${l.slug}" class="flex items-center gap-3 px-3 py-2.5 hover:bg-tinta/10 dark:hover:bg-white/10">
+          <div class="aspect-[2/3] w-9 shrink-0 overflow-hidden rounded-xs bg-tinta/10 dark:bg-white/10">
+            ${l.cover_url?`<img src="${c(l.cover_url)}" alt="" loading="lazy" class="h-full w-full object-cover">`:""}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="line-clamp-1 text-sm font-medium">${k(l.title,e,o)}</p>
+            <p class="text-xs text-tinta/50 dark:text-crema/50">${l.author?c(l.author)+" · ":""}${b[l.status]??""}</p>
+          </div>
+        </a>`).join("")+`<a data-item href="${d}" class="block border-t border-tinta/10 px-4 py-2.5 text-center text-sm font-semibold ${f} hover:bg-tinta/10 dark:border-white/10 dark:hover:bg-white/10">
+          ${i?"View all results":"Ver todos los resultados"}
+        </a>`,m()}async function v(t){u?.abort(),u=new AbortController;try{const e=`/api/buscar?q=${encodeURIComponent(t)}${o?"&adulto=1":""}${i?"&idioma=en":""}`,f=await(await fetch(e,{signal:u.signal})).json();x(f.resultados??[],t)}catch{}}r.addEventListener("input",()=>{const t=r.value.trim();if(clearTimeout(p),n=-1,t.length<2){g();return}p=setTimeout(()=>v(t),220)}),r.addEventListener("keydown",t=>{const e=[...s.querySelectorAll("[data-item]")];if(t.key==="Escape"){g();return}s.classList.contains("hidden")||e.length===0||(t.key==="ArrowDown"?(t.preventDefault(),n=(n+1)%e.length,h()):t.key==="ArrowUp"?(t.preventDefault(),n=(n-1+e.length)%e.length,h()):t.key==="Enter"&&n>=0&&(t.preventDefault(),e[n].click()))}),r.addEventListener("focus",()=>{r.value.trim().length>=2&&s.innerHTML!==""&&m()}),document.addEventListener("click",t=>{a.contains(t.target)||g()})});</script> <a href="/catalogo" class="hidden shrink-0 text-sm md:block transition-colors font-bold text-rosa"> Lista de series </a><a href="/novelas" class="hidden shrink-0 text-sm md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white font-medium"> Novelas </a><a href="/populares" class="hidden shrink-0 text-sm md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white font-medium"> Populares </a><a href="/solicitudes" class="hidden shrink-0 text-sm md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white font-medium"> Solicitar </a> <a href="https://www.facebook.com/achymanga.online" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook" class="hidden shrink-0 md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"></path></svg> </a><a href="https://www.instagram.com/achymanga.online" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" class="hidden shrink-0 md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zm0 10.16a4 4 0 110-8 4 4 0 010 8zm7.85-10.4a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"></path></svg> </a><a href="https://t.me/AchyManga" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram" class="hidden shrink-0 md:block transition-colors text-black/85 hover:text-black dark:text-white/85 dark:hover:text-white"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg> </a> <div class="ml-auto flex items-center gap-2 md:ml-0"> <!-- Selector de idioma ES / EN B&W High Contrast --> <div id="selector-idioma-desktop" class="hidden sm:flex items-center rounded-full bg-black/5 dark:bg-white/10 p-0.5 text-xs font-black"> <button id="btn-lang-es" type="button" class="rounded-full px-3 py-1.5 text-xs font-black transition-all cursor-pointer min-h-[32px] inline-flex items-center justify-center bg-black text-white dark:bg-white dark:text-black shadow-xs" title="Español">
+ES
+</button> <button id="btn-lang-en" type="button" class="rounded-full px-3 py-1.5 text-xs font-black transition-all cursor-pointer min-h-[32px] inline-flex items-center justify-center text-black dark:text-white hover:text-rosa dark:hover:text-rosa" title="English">
+EN
+</button> </div> <a href="/adulto" id="btn-modo-adulto" class="rounded-full bg-red-600 hover:bg-red-700 px-3.5 py-1.5 text-xs font-black text-white transition-transform active:scale-95 shadow-sm min-h-[36px] inline-flex items-center justify-center" title="AchyManga +18">
++18
+</a> <!-- Botón Pase 12h Sin Anuncios B&W High Contrast --> <button id="btn-abrir-pase-adfree" data-no-popunder="1" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 px-3.5 h-9 text-xs font-black transition-all active:scale-95 shadow-sm shrink-0 whitespace-nowrap cursor-pointer select-none" title="Obtener Pase 12h Sin Anuncios"> <span id="btn-pase-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> <svg id="btn-pase-icon" viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path> </svg> <span id="btn-pase-label" class="whitespace-nowrap">Pase 12h</span> </button> <button id="cambiar-tema" class="quiet p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-black dark:text-white cursor-pointer" aria-label="Cambiar tema" title="Cambiar tema"> <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"> <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path> </svg> <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </button> <button id="abrir-menu" class="quiet p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full md:hidden text-black dark:text-white cursor-pointer" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"> <svg id="icono-menu" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"> <path d="M4 6h16M4 12h16M4 18h16"></path> </svg> <svg id="icono-cerrar" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> </button> </div> </nav> <!-- Menú móvil desplegable sólido y de alto contraste (Blanco en claro, AMOLED en oscuro) --> <div id="menu-movil" class="hidden bg-white text-black dark:bg-black dark:text-white border-t border-black/10 dark:border-white/10 px-4 pb-6 pt-4 md:hidden shadow-2xl"> <div data-buscador data-adulto="0" data-idioma="es" class="relative mb-4"> <form action="/catalogo" method="get" autocomplete="off" class="relative flex items-center">   <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-black/40 dark:text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <input type="search" name="q" aria-label="Buscar manga" placeholder="Busca un manga o autor…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" data-entrada class="input w-full pl-10 pr-4 py-2 text-sm"> </form> <div data-resultados role="listbox" class="absolute inset-x-0 top-full z-50 mt-2 hidden max-h-96 overflow-y-auto rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl shadow-2xl dark:border-white/10 dark:bg-[#07090e]/95"></div> </div>  <nav class="flex flex-col"> <a href="/adulto" id="btn-modo-adulto-movil" class="flex items-center justify-between border-b border-black/5 dark:border-white/5 py-3 text-sm font-bold text-black dark:text-white"> <span>AchyManga +18</span> <span class="rounded-xs bg-red-600 text-white px-1.5 py-0.5 text-[10px] font-black">
++18
+</span> </a> <!-- Selector de idioma móvil B&W --> <div class="flex items-center justify-between border-b border-black/5 dark:border-white/5 py-3 text-sm font-bold"> <span class="text-xs uppercase tracking-wider text-black/75 dark:text-white/75">Idioma</span> <div id="selector-idioma-movil" class="flex items-center rounded-full bg-black/5 dark:bg-white/10 p-0.5 text-xs font-black"> <button id="btn-lang-es-movil" type="button" class="rounded-full px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer min-h-[32px] inline-flex items-center justify-center bg-black text-white dark:bg-white dark:text-black shadow-xs">
+ES
+</button> <button id="btn-lang-en-movil" type="button" class="rounded-full px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer min-h-[32px] inline-flex items-center justify-center text-black dark:text-white hover:text-rosa dark:hover:text-rosa">
+EN
+</button> </div> </div> <!-- Botón Pase 12h Móvil --> <button id="btn-abrir-pase-adfree-movil" data-no-popunder="1" type="button" class="w-full flex items-center justify-center gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black py-3 px-4 text-xs font-black shadow-sm my-2 active:scale-95 transition-all cursor-pointer whitespace-nowrap"> <span id="btn-pase-dot-movil" class="hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span> <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path> </svg> <span id="btn-pase-label-movil" class="whitespace-nowrap">Pase 12 Horas Sin Anuncios</span> </button> <a href="/" class="border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold transition-colors text-black dark:text-white hover:text-rosa dark:hover:text-rosa"> Inicio </a><a href="/catalogo" class="border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold transition-colors font-bold text-rosa"> Lista de series </a><a href="/novelas" class="border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold transition-colors text-black dark:text-white hover:text-rosa dark:hover:text-rosa"> Novelas </a><a href="/populares" class="border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold transition-colors text-black dark:text-white hover:text-rosa dark:hover:text-rosa"> Populares </a><a href="/solicitudes" class="border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold transition-colors text-black dark:text-white hover:text-rosa dark:hover:text-rosa"> Solicitar </a> <a href="https://www.facebook.com/achymanga.online" target="_blank" rel="noopener" class="flex items-center gap-2 border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold text-black dark:text-white"> <span style="color:#1877F2"><svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"></path></svg></span> Facebook </a><a href="https://www.instagram.com/achymanga.online" target="_blank" rel="noopener" class="flex items-center gap-2 border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold text-black dark:text-white"> <span style="color:#E4405F"><svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zm0 10.16a4 4 0 110-8 4 4 0 010 8zm7.85-10.4a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"></path></svg></span> Instagram </a><a href="https://t.me/AchyManga" target="_blank" rel="noopener" class="flex items-center gap-2 border-b border-black/5 dark:border-white/5 py-3 text-sm font-semibold text-black dark:text-white"> <span style="color:#2AABEE"><svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg></span> Telegram </a> </nav> </div> </header> <script type="module">const i=e=>{if(e){document.cookie="modo_adulto=1; path=/; max-age=2592000; SameSite=Lax";try{localStorage.setItem("modo_adulto","1")}catch{}}else{document.cookie="modo_adulto=; path=/; max-age=0; SameSite=Lax";try{localStorage.removeItem("modo_adulto")}catch{}}};document.getElementById("btn-modo-adulto")?.addEventListener("click",()=>i(!0));document.getElementById("btn-modo-adulto-movil")?.addEventListener("click",()=>i(!0));document.getElementById("btn-modo-clasico")?.addEventListener("click",()=>i(!1));document.getElementById("btn-modo-clasico-movil")?.addEventListener("click",()=>i(!1));function m(){if(window.location.pathname.startsWith("/en"))return"en";const e=window.location.search.match(/[?&]idioma=([a-z]+)/);if(e)return e[1];const t=document.cookie.match(/idioma_sitio=([a-z]+)/);return t?t[1]:localStorage.getItem("idioma_sitio")||"es"}function c(e){document.cookie=`idioma_sitio=${e}; path=/; max-age=31536000; SameSite=Lax`;try{localStorage.setItem("idioma_sitio",e)}catch{}s(e);const t=window.location.pathname,a=new URLSearchParams(window.location.search);a.delete("idioma");const o=a.toString()?`?${a.toString()}`:"";e==="en"?t==="/"||t===""?window.location.href=`/en${o}`:t==="/catalogo"?window.location.href=`/en/catalogo${o}`:t==="/adulto"?window.location.href=`/en/adulto${o}`:t==="/novelas"?window.location.href=`/en/novelas${o}`:(a.set("idioma","en"),window.location.search=a.toString()):t==="/en"||t==="/en/"?window.location.href=`/${o}`:t==="/en/catalogo"?window.location.href=`/catalogo${o}`:t==="/en/adulto"?window.location.href=`/adulto${o}`:t==="/en/novelas"?window.location.href=`/novelas${o}`:window.location.search=o}function s(e){const t=[document.getElementById("btn-lang-es"),document.getElementById("btn-lang-es-movil")],a=[document.getElementById("btn-lang-en"),document.getElementById("btn-lang-en-movil")],o="rounded-full px-3 py-1.5 text-xs font-black transition-all bg-black text-white dark:bg-white dark:text-black shadow-xs cursor-pointer min-h-[32px] inline-flex items-center justify-center",l="rounded-full px-3 py-1.5 text-xs font-black transition-all text-black dark:text-white hover:text-rosa dark:hover:text-rosa cursor-pointer min-h-[32px] inline-flex items-center justify-center";e==="en"?(a.forEach(n=>{n&&(n.className=o)}),t.forEach(n=>{n&&(n.className=l)})):(t.forEach(n=>{n&&(n.className=o)}),a.forEach(n=>{n&&(n.className=l)}))}document.getElementById("btn-lang-es")?.addEventListener("click",()=>c("es"));document.getElementById("btn-lang-es-movil")?.addEventListener("click",()=>c("es"));document.getElementById("btn-lang-en")?.addEventListener("click",()=>c("en"));document.getElementById("btn-lang-en-movil")?.addEventListener("click",()=>c("en"));s(m());document.getElementById("cambiar-tema")?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.theme=e?"dark":"light"});const d=document.getElementById("abrir-menu"),r=document.getElementById("menu-movil");d?.addEventListener("click",()=>{const e=r?.classList.toggle("hidden")===!1;d.setAttribute("aria-expanded",String(e)),document.getElementById("icono-menu")?.classList.toggle("hidden",e),document.getElementById("icono-cerrar")?.classList.toggle("hidden",!e)});</script> <!-- Candado AMOLED de Lectura Limpia (Pase 12 Horas) --><div id="achymanga-gate" data-no-popunder="1" class="fixed inset-0 z-[2147483647] flex items-center justify-center bg-black/95 px-4 backdrop-blur-md transition-opacity duration-300 select-none hidden" data-url="https://idolizedoffice.com/b/3XVP0wP.3/p/vCb-mlVyJ/ZiDp0Q3tNuTTEd5ANOzyAK5aLNT/c/1/MQT-kK3/MITeMw" data-auto-open="false"> <div class="relative w-full max-w-md rounded-3xl bg-[#0A0A0C] p-6 sm:p-8 text-center text-white shadow-2xl border-0"> <!-- Botón discreto de cerrar en la esquina superior --> <button id="gate-close-btn" type="button" class="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/10 text-white/70 hover:bg-white/20 hover:text-white transition-all inline-flex items-center justify-center text-lg font-bold" aria-label="Cerrar">
+✕
+</button> <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white"> <span id="gate-modal-dot" class="hidden h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span> <span id="gate-modal-badge">Pase 12 Horas Sin Anuncios</span> </div> <h2 id="gate-modal-title" class="text-xl sm:text-2xl font-black text-white mb-2 leading-tight"> Desbloquea Lectura Limpia </h2> <p id="gate-modal-desc" class="text-xs sm:text-sm text-white/70 mb-6 leading-relaxed"> Apoya a AchyManga visitando a nuestro patrocinador por 6 segundos para leer todo el catálogo sin popups ni anuncios por 12 horas. </p> <!-- Estado del temporizador y aviso anti-trampas --> <div id="gate-status-box" class="mb-5 hidden rounded-2xl bg-white/5 p-3 text-xs font-semibold text-white/80"> <p id="gate-status-text"> Permanece en la pestaña del anuncio para validar... </p> </div> <!-- Botón Principal Interactivo B&W --> <button id="gate-action-btn" type="button" class="w-full rounded-2xl bg-white py-4 px-6 text-sm font-black text-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl"> Abrir Patrocinador y Desbloquear (6s) </button> <p class="mt-4 text-[10px] text-white/40 uppercase tracking-widest"> El contador se pausa si vuelves antes de los 6s </p> </div> </div> <!-- Badge flotante discreto cuando el pase está activo --> <div id="achymanga-pass-badge" data-no-popunder="1" class="fixed bottom-16 sm:bottom-20 right-4 z-40 hidden items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-black text-black shadow-2xl transition-all cursor-pointer hover:scale-105 active:scale-95" title="Clic para ver detalles del pase"> <span class="h-1.5 w-1.5 rounded-full bg-black"></span> <span id="pass-badge-text">Pase 12h Activo</span> </div> <script>(function(){const esIngles = false;
+
+  (function () {
+    const STORAGE_KEY = 'achymanga_adfree_until';
+    const TIEMPO_REQUERIDO_SEG = 6;
+    const DURACION_PASE_MS = 12 * 60 * 60 * 1000;
+
+    const gateEl = document.getElementById('achymanga-gate');
+    const badgeEl = document.getElementById('achymanga-pass-badge');
+    const badgeTextEl = document.getElementById('pass-badge-text');
+    const actionBtn = document.getElementById('gate-action-btn');
+    const statusBox = document.getElementById('gate-status-box');
+    const statusText = document.getElementById('gate-status-text');
+    const closeBtn = document.getElementById('gate-close-btn');
+
+    if (!gateEl || !actionBtn) return;
+
+    const directLinkUrl = gateEl.getAttribute('data-url');
+    const autoOpen = gateEl.getAttribute('data-auto-open') === 'true';
+
+    function leerCookiePase() {
+      const m = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function guardarCookiePase(expiraMs) {
+      const segs = Math.max(0, Math.floor((expiraMs - Date.now()) / 1000));
+      const sec = location.protocol === 'https:' ? '; Secure' : '';
+      if (segs > 0) {
+        document.cookie = `${STORAGE_KEY}=${expiraMs}; path=/; max-age=${segs}; SameSite=Lax${sec}`;
+      } else {
+        document.cookie = `${STORAGE_KEY}=; path=/; max-age=0; SameSite=Lax${sec}`;
+      }
+    }
+
+    function obtenerTiempoRestantePase() {
+      const storedRaw = localStorage.getItem(STORAGE_KEY);
+      const stored = storedRaw ? Number(storedRaw) : 0;
+      const fromCookie = leerCookiePase();
+      const expira = Math.max(isNaN(stored) ? 0 : stored, isNaN(fromCookie) ? 0 : fromCookie);
+      if (!expira || expira <= Date.now()) {
+        if (storedRaw) localStorage.removeItem(STORAGE_KEY);
+        if (fromCookie) guardarCookiePase(0);
+        return 0;
+      }
+      if (stored !== expira) localStorage.setItem(STORAGE_KEY, String(expira));
+      if (fromCookie !== expira) guardarCookiePase(expira);
+      return expira - Date.now();
+    }
+
+    function aplicarSupresionAnuncios() {
+      const adSlots = document.querySelectorAll('.ad-slot');
+      adSlots.forEach((slot) => {
+        slot.remove();
+      });
+    }
+
+    let estado = 'inicial'; // 'inicial' | 'contando' | 'pausado' | 'listo'
+    let tiempoFueraMs = 0;
+    let ultimaSalidaTimestamp = null;
+    let relojInterno = null;
+
+    function sincronizarElementosPase(msRestantes) {
+      const btnHeader = document.getElementById('btn-abrir-pase-adfree');
+      const btnHeaderMovil = document.getElementById('btn-abrir-pase-adfree-movil');
+      const labelHeader = document.getElementById('btn-pase-label');
+      const labelHeaderMovil = document.getElementById('btn-pase-label-movil');
+      const dotHeader = document.getElementById('btn-pase-dot');
+      const dotHeaderMovil = document.getElementById('btn-pase-dot-movil');
+
+      const bannerHeroBadge = document.getElementById('banner-hero-badge');
+      const bannerHeroDot = document.getElementById('banner-hero-dot');
+      const bannerHeroTitle = document.getElementById('banner-hero-title');
+      const bannerHeroDesc = document.getElementById('banner-hero-desc');
+      const btnHeroPaseLabel = document.getElementById('btn-hero-pase-label');
+      const btnHeroDot = document.getElementById('btn-hero-dot');
+      const btnHeroAbrir = document.getElementById('btn-hero-abrir-pase');
+
+      const gateModalBadge = document.getElementById('gate-modal-badge');
+      const gateModalDot = document.getElementById('gate-modal-dot');
+      const gateModalTitle = document.getElementById('gate-modal-title');
+      const gateModalDesc = document.getElementById('gate-modal-desc');
+
+      if (msRestantes > 0) {
+        const horas = Math.ceil(msRestantes / (1000 * 60 * 60));
+        const textoHeader = esIngles ? `Pass: ${horas}h` : `Pase: ${horas}h`;
+        const textoMovil = esIngles ? `Pass Active (${horas}h)` : `Pase Activo (${horas}h)`;
+
+        if (labelHeader) labelHeader.textContent = textoHeader;
+        if (labelHeaderMovil) labelHeaderMovil.textContent = textoMovil;
+        if (dotHeader) dotHeader.classList.remove('hidden');
+        if (dotHeaderMovil) dotHeaderMovil.classList.remove('hidden');
+
+        if (btnHeader) {
+          btnHeader.classList.remove('dark:bg-white', 'dark:text-black', 'dark:hover:bg-white/90', 'bg-white/10', '!text-white');
+          btnHeader.classList.add('dark:bg-[#111113]', 'dark:text-white', 'dark:hover:bg-[#18181b]');
+          btnHeader.title = esIngles ? `12h Ad-Free Pass Active: ${horas}h remaining` : `Pase 12h Activo: quedan ${horas}h de lectura sin anuncios`;
+        }
+        if (btnHeaderMovil) {
+          btnHeaderMovil.classList.remove('dark:bg-white', 'dark:text-black');
+          btnHeaderMovil.classList.add('dark:bg-[#111113]', 'dark:text-white');
+        }
+
+        if (bannerHeroDot) bannerHeroDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0';
+        if (bannerHeroBadge) {
+          bannerHeroBadge.textContent = esIngles ? `Pass Active (${horas}h left)` : `Pase Activo (${horas}h restantes)`;
+        }
+        if (bannerHeroTitle) {
+          bannerHeroTitle.textContent = esIngles
+            ? 'Your 12-Hour Ad-Free Pass is Active'
+            : 'Tu pase de 12 horas sin anuncios está activo';
+        }
+        if (bannerHeroDesc) {
+          bannerHeroDesc.textContent = esIngles
+            ? `You are browsing ad-free and popunder-free across the entire catalog. You have ${horas} hours of uninterrupted reading left (each activation resets the pass to 12 full hours, it does not stack).`
+            : `Estás navegando sin anuncios ni popunders en todo el catálogo. Te restan ${horas} horas de lectura continua sin interrupciones. Cada activación renueva el contador a 12 horas completas (no se acumula).`;
+        }
+        if (btnHeroDot) btnHeroDot.classList.remove('hidden');
+        if (btnHeroPaseLabel) {
+          btnHeroPaseLabel.textContent = esIngles ? `Pass Active (${horas}h left)` : `Pase Activo (${horas}h restantes)`;
+        }
+        if (btnHeroAbrir) {
+          btnHeroAbrir.classList.add('opacity-90');
+        }
+
+        if (gateModalDot) gateModalDot.classList.remove('hidden');
+        if (gateModalBadge) {
+          gateModalBadge.textContent = esIngles ? `Pass Active (${horas}h left)` : `Pase Activo (${horas}h restantes)`;
+        }
+        if (gateModalTitle) {
+          gateModalTitle.textContent = esIngles
+            ? '12-Hour Pass is Currently Active'
+            : 'Tu Pase de 12 Horas Está Activo';
+        }
+        if (gateModalDesc) {
+          gateModalDesc.textContent = esIngles
+            ? `You currently have ${horas} hours of clean ad-free reading left. If you wish to renew it now, you can visit the sponsor to reset your pass back to 12 full hours (it does not stack).`
+            : `Tienes ${horas} horas restantes de lectura limpia sin anuncios. Si deseas renovarlo ahora mismo, puedes visitar al patrocinador para reiniciar tu pase a 12 horas completas (no es acumulativo).`;
+        }
+        if (actionBtn && estado === 'inicial') {
+          actionBtn.textContent = esIngles ? 'Renew 12h Pass (6s)' : 'Renovar Pase a 12 Horas (6s)';
+        }
+      } else {
+        const textoHeader = esIngles ? '12h Pass' : 'Pase 12h';
+        const textoMovil = esIngles ? '12-Hour Ad-Free Pass' : 'Pase 12 Horas Sin Anuncios';
+
+        if (labelHeader) labelHeader.textContent = textoHeader;
+        if (labelHeaderMovil) labelHeaderMovil.textContent = textoMovil;
+        if (dotHeader) dotHeader.classList.add('hidden');
+        if (dotHeaderMovil) dotHeaderMovil.classList.add('hidden');
+
+        if (btnHeader) {
+          btnHeader.classList.remove('dark:bg-[#111113]', 'dark:text-white', 'dark:hover:bg-[#18181b]', 'bg-white/10', '!text-white');
+          btnHeader.classList.add('dark:bg-white', 'dark:text-black', 'dark:hover:bg-white/90');
+          btnHeader.title = esIngles ? 'Get 12h Ad-Free Pass' : 'Obtener Pase 12h Sin Anuncios';
+        }
+        if (btnHeaderMovil) {
+          btnHeaderMovil.classList.remove('dark:bg-[#111113]', 'dark:text-white');
+          btnHeaderMovil.classList.add('dark:bg-white', 'dark:text-black');
+        }
+
+        if (bannerHeroDot) bannerHeroDot.className = 'h-1.5 w-1.5 rounded-full bg-white shrink-0';
+        if (bannerHeroBadge) {
+          bannerHeroBadge.textContent = esIngles ? 'Platform Support' : 'Apoyo a la Plataforma';
+        }
+        if (bannerHeroTitle) {
+          bannerHeroTitle.textContent = esIngles
+            ? 'Read Manga 100% Ad-Free for 12 Hours'
+            : 'Lee manga 100% libre de anuncios por 12 horas';
+        }
+        if (bannerHeroDesc) {
+          bannerHeroDesc.textContent = esIngles
+            ? 'Support AchyManga by visiting our sponsor for just 6 seconds. Once verified, all popunders and ads are suppressed across the entire catalog for 12 full hours.'
+            : 'Apoya a AchyManga dando un clic: visita a nuestro patrocinador durante solo 6 segundos. Al completarse, se desactivarán todos los popunders y banners de todo el sitio durante 12 horas completas.';
+        }
+        if (btnHeroDot) btnHeroDot.classList.add('hidden');
+        if (btnHeroPaseLabel) {
+          btnHeroPaseLabel.textContent = esIngles ? 'Unlock 12h Ad-Free' : 'Desbloquear 12 Horas Sin Anuncios';
+        }
+        if (btnHeroAbrir) {
+          btnHeroAbrir.classList.remove('opacity-90');
+        }
+
+        if (gateModalDot) gateModalDot.classList.add('hidden');
+        if (gateModalBadge) {
+          gateModalBadge.textContent = esIngles ? '12-Hour Ad-Free Pass' : 'Pase 12 Horas Sin Anuncios';
+        }
+        if (gateModalTitle) {
+          gateModalTitle.textContent = esIngles ? 'Unlock Clean Reading' : 'Desbloquea Lectura Limpia';
+        }
+        if (gateModalDesc) {
+          gateModalDesc.textContent = esIngles
+            ? 'Support AchyManga with a 6-second sponsor visit to read all chapters with zero popups or ads for the next 12 hours.'
+            : 'Apoya a AchyManga visitando a nuestro patrocinador por 6 segundos para leer todo el catálogo sin popups ni anuncios por 12 horas.';
+        }
+        if (actionBtn && estado === 'inicial') {
+          actionBtn.textContent = esIngles ? 'Open Sponsor & Unlock (6s)' : 'Abrir Patrocinador y Desbloquear (6s)';
+        }
+      }
+    }
+
+    const tituloOriginal = document.title;
+
+    function abrirModalGate() {
+      if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(3000);
+      const ms = obtenerTiempoRestantePase();
+      sincronizarElementosPase(ms);
+      gateEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.__achymangaAbrirPase = abrirModalGate;
+
+    function cerrarModalGate() {
+      gateEl.classList.add('hidden');
+      document.body.style.overflow = '';
+      document.title = tituloOriginal;
+    }
+
+    ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'touchstart', 'touchend', 'auxclick'].forEach(function (ev) {
+      gateEl.addEventListener(ev, function (e) {
+        if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(3000);
+        e.stopPropagation();
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        cerrarModalGate();
+      });
+    }
+
+    gateEl.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target === gateEl) {
+        cerrarModalGate();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !gateEl.classList.contains('hidden')) {
+        cerrarModalGate();
+      }
+    });
+
+    function conectarTriggers() {
+      const ids = [
+        'btn-abrir-pase-adfree',
+        'btn-abrir-pase-adfree-movil',
+        'btn-hero-abrir-pase',
+        'achymanga-pass-badge'
+      ];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.gateBound) {
+          el.dataset.gateBound = 'true';
+          el.setAttribute('data-no-popunder', '1');
+          ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'touchstart', 'touchend', 'auxclick'].forEach(function (ev) {
+            el.addEventListener(ev, function (e) {
+              if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(3000);
+              e.stopPropagation();
+            });
+          });
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(3000);
+            abrirModalGate();
+          });
+        }
+      });
+    }
+
+    function refrescarTodo() {
+      conectarTriggers();
+      const ms = obtenerTiempoRestantePase();
+      sincronizarElementosPase(ms);
+      if (ms > 0) {
+        gateEl.classList.add('hidden');
+        aplicarSupresionAnuncios();
+        if (badgeEl && badgeTextEl) {
+          const horas = Math.ceil(ms / (1000 * 60 * 60));
+          badgeTextEl.textContent = esIngles ? `12h Pass Active (${horas}h left)` : `Pase 12h Activo (${horas}h restantes)`;
+          badgeEl.classList.remove('hidden');
+          badgeEl.classList.add('flex');
+        }
+      }
+    }
+
+    refrescarTodo();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', refrescarTodo);
+    }
+    window.addEventListener('load', refrescarTodo);
+
+    // Los capítulos y páginas se leen sin bloqueo forzado.
+    // El modal de pase solo se abre voluntariamente desde los triggers o badge.
+
+    function activarPaseAhora() {
+      const nuevoVencimiento = Date.now() + DURACION_PASE_MS;
+      const habiaAnunciosCargados = Boolean(
+        window.__achymangaAdsLoaded ||
+        document.querySelector('.ad-slot, script[data-achy-ad-script="1"]')
+      );
+      localStorage.setItem(STORAGE_KEY, String(nuevoVencimiento));
+      guardarCookiePase(nuevoVencimiento);
+      if (relojInterno) clearInterval(relojInterno);
+      aplicarSupresionAnuncios();
+      document.querySelectorAll('script[data-achy-ad-script="1"]').forEach(function (s) {
+        s.remove();
+      });
+
+      gateEl.classList.add('opacity-0');
+      setTimeout(function () {
+        gateEl.classList.add('hidden');
+        gateEl.classList.remove('opacity-0');
+        document.body.style.overflow = '';
+        document.title = tituloOriginal;
+        estado = 'inicial';
+        tiempoFueraMs = 0;
+        ultimaSalidaTimestamp = null;
+        if (statusBox) statusBox.classList.add('hidden');
+        refrescarTodo();
+        // Si ya habían cargado scripts flotantes/social-bar antes de desbloquear, recargar limpio con la cookie activa
+        if (habiaAnunciosCargados) {
+          window.location.reload();
+        }
+      }, 200);
+    }
+
+    function actualizarBoton() {
+      const segundosCumplidos = Math.floor(tiempoFueraMs / 1000);
+      const restantes = Math.max(0, TIEMPO_REQUERIDO_SEG - segundosCumplidos);
+
+      if (restantes === 0) {
+        estado = 'listo';
+        clearInterval(relojInterno);
+        actionBtn.disabled = false;
+        actionBtn.className = 'w-full rounded-2xl bg-emerald-400 py-4 px-6 text-sm font-black text-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl cursor-pointer';
+        actionBtn.textContent = esIngles ? 'Pass Confirmed! Activating...' : '¡Pase Confirmado! Activando 12h...';
+        if (statusBox) statusBox.classList.add('hidden');
+        document.title = esIngles ? '[READY] Pass Active - AchyManga' : '[LISTO] Pase Activo - AchyManga';
+        // Si ya volvió a la pestaña, activar automáticamente sin exigir otro clic extra
+        if (!document.hidden) {
+          activarPaseAhora();
+        }
+        return;
+      }
+
+      if (estado === 'pausado') {
+        // Nunca bloquear el botón en pausa: permitir reabrir al patrocinador en 1 clic
+        actionBtn.disabled = false;
+        actionBtn.className = 'w-full rounded-2xl bg-white py-4 px-6 text-sm font-black text-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl cursor-pointer';
+        actionBtn.textContent = esIngles ? `Reopen Sponsor (${restantes}s left)` : `Reabrir Patrocinador (faltan ${restantes}s)`;
+        if (statusBox && statusText) {
+          statusBox.classList.remove('hidden');
+          statusText.textContent = esIngles
+            ? `You returned early — click to reopen the sponsor tab for ${restantes} more seconds.`
+            : `Volviste antes de tiempo — haz clic para volver al patrocinador por ${restantes}s más.`;
+        }
+        document.title = esIngles ? `[PAUSED ${restantes}s] Return to ad - AchyManga` : `[PAUSADO ${restantes}s] Vuelve al anuncio - AchyManga`;
+      } else if (estado === 'contando') {
+        actionBtn.disabled = true;
+        actionBtn.className = 'w-full rounded-2xl bg-white/20 py-4 px-6 text-sm font-black text-white/50 cursor-not-allowed transition-all';
+        actionBtn.textContent = esIngles ? `Verifying... (${restantes}s)` : `Verificando... (${restantes}s)`;
+        if (statusBox && statusText) {
+          statusBox.classList.remove('hidden');
+          statusText.textContent = esIngles ? 'Verifying sponsor visit...' : 'Verificando visita al patrocinador...';
+        }
+        document.title = esIngles ? `(${restantes}s) Unlocking... - AchyManga` : `(${restantes}s) Desbloqueando... - AchyManga`;
+      }
+    }
+
+    function alSalirDePestana() {
+      if (estado === 'contando' || estado === 'pausado') {
+        estado = 'contando';
+        ultimaSalidaTimestamp = Date.now();
+      }
+    }
+
+    function alVolverAPestana() {
+      if (estado === 'listo') {
+        activarPaseAhora();
+        return;
+      }
+      if (estado === 'contando' && ultimaSalidaTimestamp) {
+        const lapso = Date.now() - ultimaSalidaTimestamp;
+        tiempoFueraMs += lapso;
+        ultimaSalidaTimestamp = null;
+
+        if (tiempoFueraMs < TIEMPO_REQUERIDO_SEG * 1000) {
+          estado = 'pausado';
+        }
+        actualizarBoton();
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        alSalirDePestana();
+      } else {
+        alVolverAPestana();
+        refrescarTodo();
+      }
+    });
+
+    window.addEventListener('blur', alSalirDePestana);
+    window.addEventListener('focus', function () {
+      alVolverAPestana();
+      refrescarTodo();
+    });
+
+    ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'touchstart', 'touchend', 'auxclick'].forEach(function (ev) {
+      actionBtn.addEventListener(ev, function (e) {
+        if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(3000);
+        e.stopPropagation();
+      });
+    });
+
+    actionBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.__achymangaBloquearPopunderBreve) window.__achymangaBloquearPopunderBreve(2500);
+
+      if (estado === 'inicial' || estado === 'pausado') {
+        if (estado === 'inicial') tiempoFueraMs = 0;
+        estado = 'contando';
+        ultimaSalidaTimestamp = Date.now();
+
+        if (typeof window.__achymangaOpenSponsor === 'function') {
+          window.__achymangaOpenSponsor(directLinkUrl);
+        } else {
+          window.open(directLinkUrl, '_blank', 'noopener');
+        }
+
+        if (relojInterno) clearInterval(relojInterno);
+        relojInterno = setInterval(function () {
+          if (estado === 'contando' && document.hidden && ultimaSalidaTimestamp) {
+            const ahora = Date.now();
+            const incremento = ahora - ultimaSalidaTimestamp;
+            ultimaSalidaTimestamp = ahora;
+            tiempoFueraMs += incremento;
+          }
+          actualizarBoton();
+        }, 300);
+
+        actualizarBoton();
+      } else if (estado === 'listo') {
+        activarPaseAhora();
+      }
+    });
+  })();
+})();</script> <main id="contenido" class="mx-auto max-w-6xl px-4 py-6">  <h1 class="mb-4 text-xl font-bold"> Manga de Comedia carcelaria </h1> <search aria-label="Filtrar catálogo"> <form id="filtros" method="get" action="/catalogo" class="panel-navy mb-6 flex flex-wrap items-center gap-2 p-3">   <select name="genero" aria-label="Género" class="input w-auto px-2 py-1.5 text-sm"> <option value="">Género: todos</option> <option value="accion">Acción</option><option value="adulto">Adulto</option><option value="animales">Animales</option><option value="armaduras">Armaduras</option><option value="artes-marciales-y-tactica-militar">Artes marciales y táctica militar</option><option value="aventura">Aventura</option><option value="aventura-de-fantasia">Aventura de fantasía</option><option value="bucles-temporales">Bucles temporales</option><option value="chicas-monstruo">Chicas monstruo</option><option value="ciencia-ficcion">Ciencia ficción</option><option value="comedia">Comedia</option><option value="comedia-absurda">Comedia absurda</option><option value="comedia-carcelaria" selected>Comedia carcelaria</option><option value="comedia-de-accion-absurda">Comedia de acción absurda</option><option value="comedia-negra">Comedia negra</option><option value="comedia-oscura">Comedia oscura</option><option value="comedia-romantica">Comedia romántica</option><option value="comedy">Comedy</option><option value="crimen">Crimen</option><option value="dark-fantasy">Dark Fantasy</option><option value="delincuentes">Delincuentes</option><option value="deportes">Deportes</option><option value="dinamicas-de-gremios">Dinámicas de gremios</option><option value="doujinshi">Doujinshi</option><option value="drama">Drama</option><option value="drama-historico">Drama histórico</option><option value="drama-psicologico">Drama psicológico</option><option value="ecchi">Ecchi</option><option value="escolar">Escolar</option><option value="espada-y-brujeria">Espada y brujería</option><option value="espadas">Espadas</option><option value="espionaje">Espionaje</option><option value="exorcismo">Exorcismo</option><option value="fantasia">Fantasía</option><option value="fantasia-ciencia-ficcion">Fantasía / Ciencia ficción</option><option value="fantasia-dramatica">Fantasía dramática</option><option value="fantasia-oscura">Fantasía oscura</option><option value="fantasy">Fantasy</option><option value="folklore-japones">Folklore japonés</option><option value="gyaru">Gyaru</option><option value="harem">Harem</option><option value="haren">Harén</option><option value="hentai">Hentai</option><option value="historia-corta">Historia corta</option><option value="historico">Histórico</option><option value="hockey-sobre-hielo">Hockey sobre hielo</option><option value="horror">Horror</option><option value="horror-cosmico">Horror cósmico</option><option value="horror-gotico">Horror gótico</option><option value="horror-submarino">Horror submarino</option><option value="isekai">Isekai</option><option value="josei">Josei</option><option value="linguistica">Lingüística</option><option value="m">M</option><option value="magia">Magia</option><option value="masculino">Masculino</option><option value="misterio">Misterio</option><option value="monstruos">Monstruos</option><option value="musica">Música</option><option value="negocios">Negocios</option><option value="oficinistas">Oficinistas</option><option value="one-shot">One shot</option><option value="oscuro">Oscuro</option><option value="otaku">Otaku</option><option value="parodia">Parodia</option><option value="protagonista-absurdamente-roto-y-despreocupado">Protagonista absurdamente roto y despreocupado</option><option value="psicologico">Psicológico</option><option value="realeza">Realeza</option><option value="recuentos-de-la-vida">Recuentos de la vida</option><option value="reencarnacion">Reencarnación</option><option value="romance">Romance</option><option value="romance-disfuncional">Romance disfuncional</option><option value="school">School</option><option value="school-life">School Life</option><option value="seinen">Seinen</option><option value="shojo">Shōjo</option><option value="shonen">Shōnen</option><option value="shonen-seinen">Shonen / Seinen</option><option value="showbiz-entretenimiento">Showbiz / Entretenimiento</option><option value="sobrenatural">Sobrenatural</option><option value="spokon">Spokon</option><option value="sugestivo">Sugestivo</option><option value="superheroes">Superhéroes</option><option value="supervivencia">Supervivencia</option><option value="suspenso">Suspenso</option><option value="suspenso-psicologico">Suspenso psicológico</option><option value="tragedia">Tragedia</option><option value="venganza">Venganza</option><option value="vida-cotidiana">Vida cotidiana</option><option value="vida-escolar">Vida escolar</option><option value="videojuegos">Videojuegos</option><option value="yandere">Yandere</option><option value="yokai">Yokai</option><option value="yuri">Yuri</option> </select> <select name="demografia" aria-label="Demografía" class="input w-auto px-2 py-1.5 text-sm"> <option value="">Demografía: todas</option> <option value="shonen">Shonen</option><option value="shojo">Shojo</option><option value="seinen">Seinen</option><option value="josei">Josei</option><option value="kodomo">Kodomo</option> </select> <select name="estado" aria-label="Estado" class="input w-auto px-2 py-1.5 text-sm"> <option value="">Estado: todos</option> <option value="ongoing">En emisión</option><option value="completed">Finalizado</option><option value="hiatus">Pausado</option><option value="cancelled">Cancelado</option> </select> <select name="tipo" aria-label="Tipo" class="input w-auto px-2 py-1.5 text-sm"> <option value="">Tipo: todos</option> <option value="manga">Manga</option><option value="manhwa">Manhwa</option><option value="manhua">Manhua</option><option value="webtoon">Webtoon</option><option value="novela">Novela</option><option value="comic">Cómic</option><option value="one_shot">One shot</option><option value="doujinshi">Doujinshi</option><option value="oel">OEL</option> </select> <select name="idioma" aria-label="Idioma" class="input w-auto px-2 py-1.5 text-sm"> <option value="">Idioma: todos</option> <option value="es" selected>Español (ES)</option> <option value="en">English (EN)</option> </select> <select name="orden" aria-label="Orden" class="input w-auto px-2 py-1.5 text-sm"> <option value="titulo" selected>Título (A-Z)</option><option value="recientes">Más recientes</option><option value="actualizadas">Actualizadas</option> </select> <input type="search" name="q" value placeholder="Buscar título…" class="input w-auto min-w-40 grow px-3 py-1.5 text-sm"> <button type="submit" class="btn-primary px-4 py-1.5 text-sm">Buscar</button> <a href="/catalogo" class="btn-outline px-3 py-1.5 text-sm">Limpiar</a> </form> </search> <p class="muted mb-4 text-sm"> Resultados — 1 </p><div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"> <a href="/manga/1e65b32531/poppin" class="group block relative" data-series-card="true" data-title="Poppin' Poppin' Penalty" data-cover="https://cdn.achymanga.online/poppin/cover.webp" data-author="Aromemi" data-tipo="manga" data-status="ongoing" data-adulto="0" data-idioma="es" data-caps="12" data-ultimo="cap. 12.5" data-vistas data-description="Condenada a muerte por un crimen peculiar, la enérgica Shinonome Oden recibe una alternativa inesperada: postergar su ejecución a cambio de someterse a la «pena de excavación». Junto a su apática compañera de celda, Slumber, es enviada a Gray Mole, una colosal y caótica mega-ruina infestada de monstruos, forajidos y el valioso mineral Bogosote. Así arranca una disparatada comedia carcelaria donde cavar para salvar el pellejo nunca fue tan peligroso ni tan absurdo" data-url="/manga/1e65b32531/poppin"> <div class="relative aspect-[2/3] rounded-2xl overflow-hidden bg-black/10 dark:bg-white/10 shadow-md transition-all duration-300 group-hover:scale-105"> <img src="https://cdn.achymanga.online/poppin/cover.webp" alt="Poppin' Poppin' Penalty" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">  <div class="absolute right-2 top-2 flex flex-col items-end gap-1">   </div>  <div class="absolute left-2 top-2 flex flex-col items-start gap-1">  </div> <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3"> <span class="text-xs font-bold text-white truncate"> Leer manga → </span> </div> </div> <p class="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-black dark:text-white transition-colors group-hover:text-rosa"> Poppin&#39; Poppin&#39; Penalty </p> </a> </div> <div id="ad-catalogo-bottom" class="ad-slot my-10 w-full overflow-hidden text-center transition-opacity my-10"><script>
+    (function () {
+      try {
+        var u = localStorage.getItem('achymanga_adfree_until');
+        var cm = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+        var exp = Math.max(u ? Number(u) : 0, cm ? Number(cm[1]) : 0);
+        if (exp > Date.now()) {
+          var s = document.currentScript ? document.currentScript.closest('.ad-slot') : null;
+          if (s) s.style.display = 'none';
+        }
+      } catch (e) {}
+    })();
+  </script><div class="adsterra-native-wrapper mx-auto flex max-w-full justify-center overflow-hidden"><div id="container-73c0386d9158dcbfee21b7bb1a16996d"></div><script>(function(){const nativeScript = "https://carwheelcn.com/21/73c0386d9158dcbfee21b7bb1a16996d";
+
+        (function () {
+          try {
+            var u = localStorage.getItem('achymanga_adfree_until');
+            if (u && Number(u) > Date.now()) return;
+            var cm = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+            if (cm && Number(cm[1]) > Date.now()) return;
+          } catch (e) {}
+          window.__achymangaAdsLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.setAttribute('fetchpriority', 'high');
+          s.setAttribute('data-cfasync', 'false');
+          s.dataset.achyAdScript = '1';
+          s.src = nativeScript;
+          var cur = document.currentScript;
+          if (cur && cur.parentNode) cur.parentNode.insertBefore(s, cur);
+          else document.body.appendChild(s);
+        })();
+      })();</script></div></div>  </main> <footer class="mt-20 border-t border-black/5 bg-black/5 text-black dark:border-white/5 dark:bg-[#07090e] dark:text-white"> <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-[1fr_auto]"> <div class="flex flex-wrap gap-14 text-sm"> <div> <p class="mb-3 font-bold uppercase tracking-widest text-black/50 dark:text-white/50">Explorar</p> <ul class="space-y-2"> <li><a href="/" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Inicio</a></li> <li><a href="/catalogo" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Lista de series</a></li> <li><a href="/novelas" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Novelas</a></li> <li><a href="/populares" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Populares</a></li> </ul> </div> <div> <p class="mb-3 font-bold uppercase tracking-widest text-black/50 dark:text-white/50">Comunidad</p> <ul class="space-y-2"> <li> <a href="https://www.facebook.com/achymanga.online" target="_blank" rel="noopener" class="flex items-center gap-2 text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa"> <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"></path></svg> Facebook </a> </li><li> <a href="https://www.instagram.com/achymanga.online" target="_blank" rel="noopener" class="flex items-center gap-2 text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa"> <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zm0 10.16a4 4 0 110-8 4 4 0 010 8zm7.85-10.4a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"></path></svg> Instagram </a> </li><li> <a href="https://t.me/AchyManga" target="_blank" rel="noopener" class="flex items-center gap-2 text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa"> <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg> Telegram </a> </li> </ul> </div> <div> <p class="mb-3 font-bold uppercase tracking-widest text-black/50 dark:text-white/50">Legal</p> <ul class="space-y-2"> <li><a href="/terminos" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Términos de uso</a></li> <li><a href="/privacidad" class="text-black/80 dark:text-white/80 transition-colors hover:text-rosa dark:hover:text-rosa">Privacidad</a></li> </ul> </div> </div> <div class="sm:text-right"> <img src="/logo-blanco.png" alt="AchyManga" class="hidden h-12 w-auto sm:ml-auto dark:block"> <img src="/logo-negro.png" alt="AchyManga" class="h-12 w-auto sm:ml-auto dark:hidden"> <p class="mt-3 max-w-56 text-sm text-black/60 dark:text-white/60 sm:ml-auto"> Trayendo el mejor manga a lectores en español. </p> </div> </div> <div class="border-t border-black/5 dark:border-white/5 py-4 text-center text-xs text-black/40 dark:text-white/40"> © 2026 AchyManga · hecho con ganas · Las obras pertenecen a sus respectivos autores. </div> </footer> <div id="aviso-legal" class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-black/10 bg-white/95 backdrop-blur-md px-4 py-3 text-black dark:border-white/10 dark:bg-black/95 dark:text-white"> <div class="mx-auto flex max-w-6xl flex-col items-center gap-3 sm:flex-row"> <p class="text-center text-xs leading-relaxed text-black/80 dark:text-white/80 sm:text-left">
+Al usar este sitio aceptas los
+<a href="/terminos" class="font-semibold text-rosa hover:underline">Términos de uso</a> y la
+<a href="/privacidad" class="font-semibold text-rosa hover:underline">Política de privacidad</a>.
+          Solo guardamos preferencias en tu navegador; la publicidad de terceros puede usar sus propias cookies.
+</p> <button id="aceptar-legal" class="shrink-0 rounded-full bg-black px-4 py-1.5 text-xs font-bold text-white hover:opacity-90 dark:bg-white dark:text-black sm:ml-auto cursor-pointer border-0">
+Entendido
+</button> </div> </div> <script type="module">const e=document.getElementById("aviso-legal");e&&!localStorage.getItem("aviso-legal-aceptado")&&e.classList.remove("hidden");document.getElementById("aceptar-legal")?.addEventListener("click",()=>{localStorage.setItem("aviso-legal-aceptado","1"),e?.classList.add("hidden")});</script> <div id="series-hover-popover" class="pointer-events-none fixed z-50 hidden opacity-0 scale-95 transition-all duration-150 ease-out select-none" style="max-width: 380px; width: calc(100vw - 32px); pointer-events: none !important;" aria-hidden="true"> <div id="popover-card" class="pointer-events-none rounded-3xl bg-white dark:bg-black p-4 sm:p-5 shadow-2xl shadow-black/80 dark:shadow-black/90 border-0"> <div class="flex gap-4"> <!-- Portada --> <div class="w-24 sm:w-28 aspect-[2/3] shrink-0 rounded-2xl overflow-hidden shadow-lg bg-black/10 dark:bg-white/10"> <img id="popover-cover" src="" alt="" class="h-full w-full object-cover" loading="lazy"> <div id="popover-no-cover" class="hidden h-full w-full grid place-items-center text-[10px] font-bold uppercase text-black/40 dark:text-white/40">
+Sin portada
+</div> </div> <!-- Detalles --> <div class="flex min-w-0 flex-1 flex-col justify-between py-0.5"> <div> <!-- Título --> <h4 id="popover-title" class="font-black text-sm sm:text-base leading-snug text-black dark:text-white line-clamp-2"></h4> <!-- Autor / Scan --> <p id="popover-author" class="mt-1 text-xs font-bold text-sky-400 uppercase tracking-wider truncate"></p> <!-- Badges --> <div class="mt-2 flex flex-wrap items-center gap-1.5"> <span id="popover-tipo" class="rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-wider"></span> <span id="popover-status" class="rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-wider"></span> <span id="popover-adulto" class="hidden rounded-md bg-red-600 px-2 py-0.5 text-[10px] font-black text-white uppercase tracking-wider">+18</span> <span id="popover-idioma" class="hidden rounded-md bg-blue-600 px-2 py-0.5 text-[10px] font-black text-white uppercase tracking-wider">EN</span> </div> <!-- Stats --> <div class="mt-2.5 space-y-1 text-xs text-black/70 dark:text-white/70"> <div id="popover-caps-row" class="flex items-center gap-1.5"> <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path> </svg> <span id="popover-caps"></span> </div> <div id="popover-ultimo-row" class="flex items-center gap-1.5"> <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"> <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path> <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path> </svg> <span id="popover-ultimo" class="truncate"></span> </div> <div id="popover-vistas-row" class="flex items-center gap-1.5"> <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"> <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path> <circle cx="12" cy="12" r="3"></circle> </svg> <span id="popover-vistas"></span> </div> </div> </div> <!-- Sinopsis --> <p id="popover-desc" class="mt-2 text-xs text-black/60 dark:text-white/60 line-clamp-3 leading-relaxed"></p> </div> </div> </div> </div> <script type="module" src="/_astro/SeriesHoverPopover.astro_astro_type_script_index_0_lang.9cKg5-N1.js"></script> <div id="achy-soporte-gate" data-no-popunder="1" role="dialog" aria-modal="true" aria-labelledby="achy-soporte-titulo" class="fixed inset-0 z-[2147483646] hidden items-center justify-center bg-black/95 px-4 py-6 backdrop-blur-md select-none"> <div class="relative w-full max-w-md rounded-3xl bg-[#0A0A0C] p-6 sm:p-8 text-center text-white shadow-2xl border border-white/10"> <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white"> <span class="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0"></span> <span>Apoyo a AchyManga</span> </div> <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white"> <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path> <line x1="12" y1="8" x2="12" y2="12"></line> <line x1="12" y1="16" x2="12.01" y2="16"></line> </svg> </div> <h2 id="achy-soporte-titulo" class="text-xl sm:text-2xl font-black text-white mb-2 leading-tight"> Se ha detectado un bloqueador de anuncios </h2> <p class="text-xs sm:text-sm text-white/75 mb-4 leading-relaxed"> Traducimos y mantenemos AchyManga 100% gratis gracias a la publicidad. Por favor desactiva tu bloqueador de anuncios (o DNS privado como AdGuard) para ver la página. </p> <div class="mb-5 rounded-2xl bg-white/5 border border-white/10 p-4 text-left"> <div class="flex items-center gap-2 text-xs font-black text-emerald-400 mb-1.5"> <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span> <span>¡Te damos 12 horas sin anuncios gratis!</span> </div> <p class="text-xs text-white/75 leading-relaxed"> No necesitas estas cosas aquí: desactívalo y activa nuestro Pase de 12 Horas Sin Anuncios totalmente gratis (solo 6 segundos de apoyo) para leer todo el catálogo limpio y sin interrupciones. </p> </div> <button id="achy-soporte-recargar" type="button" class="w-full rounded-2xl bg-white py-3.5 px-6 text-sm font-black text-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl cursor-pointer"> Ya lo desactivé · Recargar página </button> <p class="mt-4 text-[11px] text-white/45 leading-relaxed"> Pausa uBlock, AdBlock, Brave Shields o tu DNS privado en achymanga.online y pulsa recargar. </p> </div> </div> <script>(function(){const adsterraHeadScript = "https://carwheelcn.com/14/a4c21b90af019e637225e36825c935bb";
+const adsterraPopunderScript = "https://benchform.org/1/485b53b10899ce0e9baf2eac9a6a0acf";
+
+  (function () {
+    if (window.__achymangaAntiAdblockInit) return;
+    window.__achymangaAntiAdblockInit = true;
+
+    // Nunca molestar a bots/crawlers SEO ni cuando no hay internet
+    var ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduck|facebookexternalhit|twitterbot|telegrambot|whatsapp|discordbot|lighthouse|pagespeed|headless/i.test(ua)) {
+      return;
+    }
+
+    function tienePaseActivo() {
+      try {
+        if (typeof window.__achymangaPaseActivo === 'function' && window.__achymangaPaseActivo()) return true;
+        var s = localStorage.getItem('achymanga_adfree_until');
+        if (s && Number(s) > Date.now()) return true;
+        var cm = document.cookie.match(/(?:^|;\s*)achymanga_adfree_until=(\d+)/);
+        if (cm && Number(cm[1]) > Date.now()) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    if (tienePaseActivo()) return;
+
+    var gate = document.getElementById('achy-soporte-gate');
+    var btnRecargar = document.getElementById('achy-soporte-recargar');
+    if (!gate) return;
+
+    if (btnRecargar) {
+      btnRecargar.addEventListener('click', function () {
+        window.location.reload();
+      });
+    }
+
+    var muroMostrado = false;
+    var htmlOriginalMuro = gate.outerHTML;
+
+    function mostrarMuro() {
+      if (muroMostrado || tienePaseActivo()) return;
+      muroMostrado = true;
+
+      if (!document.body.contains(gate)) {
+        var wrap = document.createElement('div');
+        wrap.innerHTML = htmlOriginalMuro;
+        gate = wrap.firstElementChild;
+        document.body.appendChild(gate);
+        var b = document.getElementById('achy-soporte-recargar');
+        if (b) b.addEventListener('click', function () { window.location.reload(); });
+      }
+
+      gate.classList.remove('hidden');
+      gate.classList.add('flex');
+      document.documentElement.style.setProperty('overflow', 'hidden', 'important');
+      document.body.style.setProperty('overflow', 'hidden', 'important');
+
+      // Protección ligera por si eliminan o esconden el modal manualmente en DevTools
+      try {
+        var obs = new MutationObserver(function () {
+          if (tienePaseActivo()) {
+            obs.disconnect();
+            return;
+          }
+          var actual = document.getElementById('achy-soporte-gate');
+          if (!actual || actual.classList.contains('hidden') || window.getComputedStyle(actual).display === 'none') {
+            if (actual) actual.remove();
+            var w = document.createElement('div');
+            w.innerHTML = htmlOriginalMuro;
+            gate = w.firstElementChild;
+            gate.classList.remove('hidden');
+            gate.classList.add('flex');
+            document.body.appendChild(gate);
+            var rb = document.getElementById('achy-soporte-recargar');
+            if (rb) rb.addEventListener('click', function () { window.location.reload(); });
+          }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+      } catch (e) {}
+    }
+
+    function probarUrl(url, mode, timeoutMs) {
+      return new Promise(function (resolve) {
+        if (!url) return resolve(true);
+        var terminado = false;
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (terminado) return;
+          terminado = true;
+          if (ctrl) {
+            try { ctrl.abort(); } catch (e) {}
+          }
+          // Timeout de red lenta NO se cuenta como adblock para evitar falsos positivos
+          resolve(true);
+        }, timeoutMs || 3500);
+
+        fetch(url, {
+          method: 'GET',
+          mode: mode || 'no-cors',
+          cache: 'no-store',
+          credentials: 'omit',
+          signal: ctrl ? ctrl.signal : undefined,
+        })
+          .then(function () {
+            if (terminado) return;
+            terminado = true;
+            clearTimeout(timer);
+            resolve(true);
+          })
+          .catch(function () {
+            if (terminado) return;
+            terminado = true;
+            clearTimeout(timer);
+            resolve(false);
+          });
+      });
+    }
+
+    function probarCeboDom() {
+      return new Promise(function (resolve) {
+        try {
+          var bait = document.createElement('div');
+          bait.className = 'pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad text_ads adsbox ad-banner';
+          bait.setAttribute('aria-hidden', 'true');
+          bait.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:300px;height:250px;pointer-events:none;z-index:-1;';
+          bait.innerHTML = '&nbsp;';
+          document.body.appendChild(bait);
+
+          setTimeout(function () {
+            var bloqueado = false;
+            try {
+              var cs = window.getComputedStyle(bait);
+              bloqueado =
+                !document.body.contains(bait) ||
+                bait.offsetHeight === 0 ||
+                bait.offsetWidth === 0 ||
+                bait.clientHeight === 0 ||
+                (cs && (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0));
+            } catch (e) {
+              bloqueado = false;
+            }
+            try { bait.remove(); } catch (e) {}
+            resolve(bloqueado);
+          }, 260);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    function ejecutarDeteccion() {
+      if (tienePaseActivo() || !navigator.onLine) return;
+
+      Promise.all([
+        probarCeboDom(),
+        probarUrl('/favicon-48.png?chk=' + Date.now(), 'same-origin', 3000),
+        probarUrl('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', 'no-cors', 3500),
+        probarUrl(adsterraHeadScript, 'no-cors', 3500),
+        probarUrl(adsterraPopunderScript, 'no-cors', 3500),
+      ]).then(function (res) {
+        if (tienePaseActivo()) return;
+        var ceboBloqueado = res[0];
+        var sitioOnline = res[1];
+        var googleAdsOk = res[2];
+        var adsterraHeadOk = res[3];
+        var adsterraPopOk = res[4];
+
+        // Si el usuario perdió conexión, nunca bloquear
+        if (!sitioOnline || !navigator.onLine) return;
+
+        var adsterraBloqueado = !adsterraHeadOk || !adsterraPopOk;
+        var dobleRedBloqueada = (!googleAdsOk && adsterraBloqueado) || (!adsterraHeadOk && !adsterraPopOk);
+        var extensionDetectada = ceboBloqueado && (!googleAdsOk || adsterraBloqueado);
+
+        if (dobleRedBloqueada || extensionDetectada) {
+          mostrarMuro();
+        }
+      });
+    }
+
+    var iniciar = function () {
+      setTimeout(ejecutarDeteccion, 900);
+    };
+
+    if (document.readyState === 'complete') iniciar();
+    else window.addEventListener('load', iniciar, { once: true });
+  })();
+})();</script>  <script>(function(){const adsterraHeadScript = "https://carwheelcn.com/14/a4c21b90af019e637225e36825c935bb";
+const adsterraPopunderScript = "https://benchform.org/1/485b53b10899ce0e9baf2eac9a6a0acf";
+
+        (function () {
+          function paseActivo() {
+            return typeof window.__achymangaPaseActivo === 'function' ? window.__achymangaPaseActivo() : false;
+          }
+          if (paseActivo()) return;
+          function cargarAnuncios() {
+            if (paseActivo()) return;
+            window.__achymangaAdsLoaded = true;
+            if (adsterraHeadScript) {
+              var s1 = document.createElement('script');
+              s1.src = adsterraHeadScript;
+              s1.async = true;
+              s1.setAttribute('fetchpriority', 'low');
+              s1.setAttribute('data-cfasync', 'false');
+              s1.dataset.achyAdScript = '1';
+              document.body.appendChild(s1);
+            }
+            if (adsterraPopunderScript) {
+              var s2 = document.createElement('script');
+              s2.src = adsterraPopunderScript;
+              s2.async = true;
+              s2.setAttribute('fetchpriority', 'low');
+              s2.setAttribute('data-cfasync', 'false');
+              s2.dataset.achyAdScript = '1';
+              document.body.appendChild(s2);
+            }
+            var s3 = document.createElement('script');
+            s3.src = '/scripts/hilltop-popunder.js';
+            s3.async = true;
+            s3.setAttribute('fetchpriority', 'low');
+            s3.dataset.achyAdScript = '1';
+            document.body.appendChild(s3);
+          }
+          var programar = function () {
+            if ('requestIdleCallback' in window) {
+              requestIdleCallback(cargarAnuncios, { timeout: 2500 });
+            } else {
+              setTimeout(cargarAnuncios, 1200);
+            }
+          };
+          if (document.readyState === 'complete') programar();
+          else window.addEventListener('load', programar, { once: true });
+        })();
+      })();</script> <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c78b595aa1134299afc5d7bd54a5d708","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a28372199a9d38',t:'MTc5NzMwNjkzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a28372199a9d38',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body> </html> <script type="module">const n=document.getElementById("filtros");function a(t){const o=t.getAttribute("action")||"/catalogo",e=new URLSearchParams;for(const[c,s]of new FormData(t)){const r=String(s).trim();r&&e.set(c,r)}e.get("orden")==="titulo"&&e.delete("orden"),o.startsWith("/en/")&&e.get("idioma")==="en"&&e.delete("idioma");const i=e.toString();return i?`${o}?${i}`:o}n?.querySelectorAll("select").forEach(t=>t.addEventListener("change",()=>{location.href=a(n)}));n?.addEventListener("submit",t=>{t.preventDefault(),location.href=a(n)});</script>

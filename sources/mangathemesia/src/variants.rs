@@ -12,6 +12,7 @@ use url::Url;
 
 use crate::date::parse_date;
 use crate::filters::{self, Genres};
+use crate::goonscans;
 use crate::html::{abs, error, first, select, strip_domain, text};
 use crate::lector;
 use crate::parse::{
@@ -66,6 +67,9 @@ impl MangaThemesia {
         if site.has(Quirk::LectorHentaiListing) {
             let base = self.base_url();
             return lector::list_url(site, &base, page, query, order, changes).map(Some);
+        }
+        if site.has(Quirk::TitleOrderBrowse) && query.trim().is_empty() {
+            return goonscans::title_list_url(&self.base_url(), page, order).map(Some);
         }
         let project =
             site.has(Quirk::ProjectPathPagination) && filters::project(site, changes, genres);

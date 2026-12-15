@@ -20,8 +20,10 @@ use url::Url;
 
 use crate::filters::{filters as filter_list, multipart, query as query_params};
 use crate::html::doc_base_url;
-use crate::parse::{Button, Container, Listing, pages, read_details, read_listing, search_page};
-use crate::sites::Site;
+use crate::parse::{
+    Button, Container, DateFormat, Listing, pages, read_details, read_listing, search_page,
+};
+use crate::sites::{Quirk, Site};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -55,6 +57,14 @@ impl MangaWork {
         self.config.base_url.trim_end_matches('/')
     }
 
+    fn date_format(&self) -> DateFormat {
+        if self.config.quirks.contains(&Quirk::PortugueseChapterDates) {
+            DateFormat::PortugueseMonths
+        } else {
+            DateFormat::Numeric
+        }
+    }
+
     fn manga_url(&self, manga: &SManga) -> String {
         format!("{}{}", self.config.base_url, manga.url)
     }
@@ -71,10 +81,11 @@ impl MangaWork {
         default_order: &str,
     ) -> Result<Url, SourceError> {
         let root = self.root();
+        let series = self.config.series_path.trim_matches('/');
         let path = if page > 1 {
-            format!("{root}/series/page/{page}/")
+            format!("{root}/{series}/page/{page}/")
         } else {
-            format!("{root}/series/")
+            format!("{root}/{series}/")
         };
         let mut url = Url::parse(&path).map_err(|error| SourceError::Other(error.to_string()))?;
         let params = query_params(&self.config, changes, default_order);
@@ -138,7 +149,7 @@ impl MangaWork {
             .success()?;
         let doc = Html::parse_document(&response.text());
         let base = doc_base_url(&doc, &response.url)?;
-        read_listing(&doc, &base, page)
+        read_listing(&doc, &base, page, self.date_format())
     }
 
     async fn all_chapters(
@@ -224,17 +235,16 @@ impl Source for MangaWork {
         let referer = self.manga_url(&manga);
         let details = {
             let (doc, base) = self.get_doc(referer.clone()).await?;
-            read_details(&doc, &base, 1)?
+            read_details(&doc, &base, 1, self.date_format())?
         };
         let chapters = if fetch_chapters {
             self.all_chapters(&referer, details.listing).await?
         } else {
             chapters
         };
-        Ok(MangaUpdate {
-            manga: details.manga,
-            chapters,
-        })
+        let mut manga = details.manga;
+        manga.initialized = true;
+        Ok(MangaUpdate { manga, chapters })
     }
 
     async fn urls(

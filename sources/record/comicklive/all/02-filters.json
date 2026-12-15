@@ -1,0 +1,244 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 4972933717624256217
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Sort",
+   "values": [
+    "Latest",
+    "Popular",
+    "Highest Rating",
+    "Last Uploaded"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Demographic",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "None",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Type",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Others",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Separate tags with commas (,)"
+  },
+  {
+   "type": "Header",
+   "name": "Prepend with dash (-) to exclude"
+  },
+  {
+   "type": "Text",
+   "name": "Tags",
+   "default": ""
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Select",
+   "name": "Created At",
+   "values": [
+    "",
+    "3 days ago",
+    "7 days ago",
+    "30 days ago",
+    "3 months ago",
+    "6 months ago",
+    "1 year ago",
+    "2 years ago"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Text",
+   "name": "Minimum Chapters",
+   "default": ""
+  },
+  {
+   "type": "Select",
+   "name": "Status",
+   "values": [
+    "",
+    "Ongoing",
+    "Completed",
+    "Cancelled",
+    "Hiatus"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Content Rating",
+   "values": [
+    "",
+    "Safe",
+    "Suggestive",
+    "Erotica"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Release From",
+   "values": [
+    "",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017",
+    "2016",
+    "2015",
+    "2014",
+    "2013",
+    "2012",
+    "2011",
+    "2010",
+    "2009",
+    "2008",
+    "2007",
+    "2006",
+    "2005",
+    "2004",
+    "2003",
+    "2002",
+    "2001",
+    "2000",
+    "1999",
+    "1998",
+    "1997",
+    "1996",
+    "1995",
+    "1994",
+    "1993",
+    "1992",
+    "1991",
+    "1990",
+    "Before 1990"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Release To",
+   "values": [
+    "",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017",
+    "2016",
+    "2015",
+    "2014",
+    "2013",
+    "2012",
+    "2011",
+    "2010",
+    "2009",
+    "2008",
+    "2007",
+    "2006",
+    "2005",
+    "2004",
+    "2003",
+    "2002",
+    "2001",
+    "2000",
+    "1999",
+    "1998",
+    "1997",
+    "1996",
+    "1995",
+    "1994",
+    "1993",
+    "1992",
+    "1991",
+    "1990",
+    "Before 1990"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1797258689334
+}

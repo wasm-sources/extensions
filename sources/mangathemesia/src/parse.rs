@@ -6,6 +6,8 @@ use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
 
+use ext_common::markdown::escape_markdown;
+
 use crate::date::parse_date;
 use crate::html::{abs, attr, error, first, own_text, select, strip_domain, text};
 use crate::lector;
@@ -100,6 +102,11 @@ pub fn list_entry(el: ElementRef<'_>, base: &Url, site: &Site) -> Result<SManga,
     let mut title = attr(&links, "title").to_owned();
     let mut url = strip_domain(attr(&links, "href"));
     let mut thumbnail = img_first(el, "img", base, site)?;
+    if site.has(Quirk::CoverImageTitle)
+        && let Some(alt) = first(el, "img")?.and_then(|img| img.value().attr("alt"))
+    {
+        alt.clone_into(&mut title);
+    }
     if site.has(Quirk::TitleFromCard)
         && let Some(value) = first(el, ".bigor .tt, h3 a")?
             .map(text)
@@ -385,6 +392,15 @@ fn description(root: ElementRef<'_>, site: &Site) -> Result<Option<String>, Sour
             desc.map_or_else(String::new, |value| format!("{value}\n\n")) + alt_section.trim(),
         );
     }
+    if site.has(Quirk::DataFullTextAltNames)
+        && let Some(full) = first(root, ".webtoon-alternate-names")?
+            .and_then(|el| el.value().attr("data-full-text"))
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+    {
+        let section = format!("**Alternative Names:**\n- {}", escape_markdown(full));
+        desc = Some(desc.map_or_else(String::new, |value| format!("{value}\n\n")) + &section);
+    }
     Ok(desc)
 }
 
@@ -588,6 +604,11 @@ pub(crate) fn chapter(
     for (quirk, name_css, date_css) in [
         (Quirk::AreaChapterFields, ".chap-num", ".chap-date"),
         (Quirk::LavaChapterFields, ".ch-num", ".ch-date"),
+        (
+            Quirk::ChapterNumberFields,
+            ".chapter-number",
+            ".chapter-date",
+        ),
     ] {
         if site.has(quirk) {
             if let Some(label) = first(el, name_css)?.map(text).filter(|s| !s.is_empty()) {

@@ -43,7 +43,10 @@ pub fn tape_name(request: &Request) -> String {
     let mut digest = Sha256::new();
     digest.update(format!("{} {}\n", request.method, request.url).as_bytes());
     if let Some(body) = &request.body {
-        digest.update(body);
+        match recorded_form(request, body) {
+            Some(form) => digest.update(&form),
+            None => digest.update(body),
+        }
     }
     let hex = digest
         .finalize()
@@ -62,8 +65,167 @@ pub fn tape_name(request: &Request) -> String {
     format!("{host}-{hex}")
 }
 
+const RECORDED_BOUNDARY: &str = "recorded-form-boundary";
+
+fn form_boundary(request: &Request) -> Option<String> {
+    let (_, value) = request
+        .headers
+        .iter()
+        .find(|(name, _)| name.eq_ignore_ascii_case("content-type"))?;
+    if !value
+        .to_ascii_lowercase()
+        .starts_with("multipart/form-data")
+    {
+        return None;
+    }
+    let boundary = value
+        .split(';')
+        .find_map(|part| part.trim().strip_prefix("boundary="))?;
+    Some(boundary.trim_matches('"').to_owned())
+}
+
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack
+        .windows(needle.len())
+        .position(|window| window == needle)
+}
+
+fn recorded_part(part: &[u8], form: &mut Vec<u8>) -> Option<()> {
+    let part = part.strip_prefix(b"\r\n")?;
+    let split = find(part, b"\r\n\r\n")?;
+    let headers = std::str::from_utf8(&part[..split]).ok()?;
+    let content = part[split + 4..].strip_suffix(b"\r\n")?;
+    form.extend_from_slice(format!("--{RECORDED_BOUNDARY}\r\n").as_bytes());
+    for line in headers.split("\r\n") {
+        let (name, _) = line.split_once(':')?;
+        if !name.trim().eq_ignore_ascii_case("content-length") {
+            form.extend_from_slice(line.as_bytes());
+            form.extend_from_slice(b"\r\n");
+        }
+    }
+    form.extend_from_slice(b"\r\n");
+    form.extend_from_slice(content);
+    form.extend_from_slice(b"\r\n");
+    Some(())
+}
+
+fn recorded_form(request: &Request, body: &[u8]) -> Option<Vec<u8>> {
+    let delimiter = format!("--{}", form_boundary(request)?).into_bytes();
+    let mut rest = body.strip_prefix(delimiter.as_slice())?;
+    let mut form = Vec::new();
+    loop {
+        if rest.starts_with(b"--") {
+            form.extend_from_slice(format!("--{RECORDED_BOUNDARY}--\r\n").as_bytes());
+            return Some(form);
+        }
+        let end = find(rest, &delimiter)?;
+        recorded_part(&rest[..end], &mut form)?;
+        rest = &rest[end + delimiter.len()..];
+    }
+}
+
+fn split_url(url: &str) -> Option<(&str, &str, &str)> {
+    let rest = url.split_once("://")?.1;
+    let rest = rest.split('#').next().unwrap_or_default();
+    let (host_path, query) = rest.split_once('?').unwrap_or((rest, ""));
+    let (host, path) = host_path
+        .find('/')
+        .map_or((host_path, "/"), |at| host_path.split_at(at));
+    Some((host, path, query))
+}
+
+fn cache_parameter(host: &str, path: &str) -> Option<&'static str> {
+    let first = path
+        .trim_start_matches('/')
+        .split('/')
+        .next()
+        .unwrap_or_default();
+    match host {
+        "api.mangak.io" | "api.comizy.io" | "api.toontop.io" => {
+            let segments: Vec<&str> = path.trim_start_matches('/').split('/').collect();
+            let chapters = segments.len() == 3
+                && segments[0] == "titles"
+                && !segments[1].is_empty()
+                && segments[2] == "chapters";
+            chapters.then_some("cv")
+        }
+        "astral-manga.fr" => (first == "manga").then_some("_"),
+        "www.xasiat.com" => (path == "/search/search" || first == "albums").then_some("_"),
+        _ => None,
+    }
+}
+
+fn cache_key(url: &str) -> Option<String> {
+    let (host, path, query) = split_url(url)?;
+    let parameter = cache_parameter(host, path)?;
+    let pairs: Vec<&str> = query.split('&').filter(|pair| !pair.is_empty()).collect();
+    let mut values = pairs
+        .iter()
+        .filter_map(|pair| pair.strip_prefix(parameter)?.strip_prefix('='));
+    let value = values.next()?;
+    if values.next().is_some()
+        || value.len() != 13
+        || !value.bytes().all(|byte| byte.is_ascii_digit())
+    {
+        return None;
+    }
+    let kept: Vec<&str> = pairs
+        .into_iter()
+        .filter(|pair| pair.split('=').next() != Some(parameter))
+        .collect();
+    Some(format!("{host}{path}?{}", kept.join("&")))
+}
+
+#[derive(Deserialize)]
+struct TapeRequest {
+    method: String,
+    request: String,
+    code: u16,
+}
+
+fn cached_recording(dir: &std::path::Path, request: &Request) -> Option<String> {
+    if request.method != "GET" {
+        return None;
+    }
+    let key = cache_key(&request.url)?;
+    let (host, _, _) = split_url(&request.url)?;
+    let prefix = format!("{host}-");
+    let mut matches: Vec<(String, u16)> = std::fs::read_dir(dir)
+        .ok()?
+        .filter_map(Result::ok)
+        .filter_map(|entry| {
+            let path = entry.path();
+            let stem = path.file_stem()?.to_str()?.to_owned();
+            if path.extension()? != "json" || !stem.starts_with(&prefix) {
+                return None;
+            }
+            let meta: TapeRequest =
+                serde_json::from_str(&std::fs::read_to_string(&path).ok()?).ok()?;
+            (meta.method == "GET" && cache_key(&meta.request).as_deref() == Some(key.as_str()))
+                .then_some((stem, meta.code))
+        })
+        .collect();
+    matches.sort();
+    let (first, status) = matches.first()?.clone();
+    if status != 200 && status != 404 {
+        return None;
+    }
+    let body = std::fs::read(dir.join(format!("{first}.body"))).ok()?;
+    for (name, code) in matches.iter().skip(1) {
+        if *code != status || std::fs::read(dir.join(format!("{name}.body"))).ok()? != body {
+            return None;
+        }
+    }
+    Some(first)
+}
+
 fn tape(dir: &std::path::Path, request: &Request) -> Result<Response, SourceError> {
-    let name = tape_name(request);
+    let exact = tape_name(request);
+    let name = if dir.join(format!("{exact}.json")).exists() {
+        exact
+    } else {
+        cached_recording(dir, request).unwrap_or(exact)
+    };
     let missing = || SourceError::Io {
         host_unreachable: false,
     };
@@ -91,6 +253,49 @@ mod tests {
     struct Recorded {
         method: String,
         request: String,
+    }
+
+    #[test]
+    fn multipart_forms_are_rewritten_like_okhttp() {
+        let request = Request {
+            method: "POST".to_owned(),
+            url: "https://example.com/a".to_owned(),
+            headers: vec![(
+                "Content-Type".to_owned(),
+                "multipart/form-data; boundary=xyz".to_owned(),
+            )],
+            body: None,
+        };
+        let body =
+            b"--xyz\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nhello\r\n--xyz--\r\n";
+        let expected = "--recorded-form-boundary\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\nhello\r\n--recorded-form-boundary--\r\n";
+        assert_eq!(
+            recorded_form(&request, body).as_deref(),
+            Some(expected.as_bytes())
+        );
+    }
+
+    #[test]
+    fn cache_keys_drop_only_the_cache_buster() {
+        assert_eq!(
+            cache_key("https://www.xasiat.com/albums/tags/teen?mode=async&from=1&_=1797306643912")
+                .as_deref(),
+            Some("www.xasiat.com/albums/tags/teen?mode=async&from=1")
+        );
+        assert_eq!(
+            cache_key("https://api.mangak.io/titles/abc/chapters?cv=1797306643912&page=2")
+                .as_deref(),
+            Some("api.mangak.io/titles/abc/chapters?page=2")
+        );
+        assert_eq!(cache_key("https://www.xasiat.com/albums/x?_=123"), None);
+        assert_eq!(
+            cache_key("https://example.com/albums/x?_=1797306643912"),
+            None
+        );
+        assert_eq!(
+            cache_key("https://api.mangak.io/titles/abc?cv=1797306643912"),
+            None
+        );
     }
 
     #[test]

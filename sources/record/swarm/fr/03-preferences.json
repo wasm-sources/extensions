@@ -1,0 +1,65 @@
+{
+ "method": "source.preferences",
+ "params": {
+  "sourceId": 6651925182941355310
+ },
+ "result": [
+  {
+   "type": "SwitchPreference",
+   "key": "pref_show_adult",
+   "title": "Show 18+ content",
+   "summary": "In Popular and Latest, and as the default of the Content filter, like the site's content rating setting",
+   "visible": true,
+   "enabled": true,
+   "currentValue": false,
+   "default": false
+  },
+  {
+   "type": "ListPreference",
+   "key": "pref_chapter_list",
+   "title": "Chapter list",
+   "summary": "%s",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "group",
+   "default": "group",
+   "entries": [
+    "All uploads, like the site's list",
+    "One per uploader",
+    "One per chapter"
+   ],
+   "entryValues": [
+    "all",
+    "group",
+    "chapter"
+   ]
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_preferred_groups",
+   "title": "Preferred uploaders",
+   "summary": "Uploader names, comma-separated. One per chapter shows the first listed one that has the chapter. Default: official, the site's official releases",
+   "visible": true,
+   "enabled": false,
+   "currentValue": "official",
+   "default": "official",
+   "dialogTitle": "Preferred uploaders",
+   "dialogMessage": null,
+   "text": null
+  },
+  {
+   "type": "EditTextPreference",
+   "key": "pref_blocked_groups",
+   "title": "Blocked uploaders",
+   "summary": "Uploader names, comma-separated. Their uploads are left out of the chapter list",
+   "visible": true,
+   "enabled": true,
+   "currentValue": "",
+   "default": "",
+   "dialogTitle": "Blocked uploaders",
+   "dialogMessage": null,
+   "text": null
+  }
+ ],
+ "recordedAt": 1797254105440
+}

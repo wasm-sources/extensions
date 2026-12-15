@@ -1,5 +1,6 @@
 mod date;
 mod filters;
+mod goonscans;
 mod hijala;
 mod html;
 mod lector;
@@ -646,6 +647,9 @@ impl Source for MangaThemesia {
             && matches!(url.scheme(), "http" | "https")
         {
             return self.by_url(url).await;
+        }
+        if self.site.has(Quirk::LiveSearchNonce) && !query.trim().is_empty() {
+            return goonscans::live_search(self, query).await;
         }
         let genres = self
             .genres

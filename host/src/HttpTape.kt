@@ -10,8 +10,10 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import okhttp3.Headers
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
@@ -30,7 +32,11 @@ class HttpTape(
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
-        val name = tapeName(request)
+        val exact = tapeName(request)
+        val name = when {
+            !replay || File(dir, "$exact.json").exists() -> exact
+            else -> cachedRecording(request) ?: exact
+        }
         val meta = File(dir, "$name.json")
         val body = File(dir, "$name.body")
         if (replay || meta.exists()) return play(request, meta, body)
@@ -80,9 +86,56 @@ class HttpTape(
             .build()
     }
 
+    private fun cacheKey(url: okhttp3.HttpUrl): String? {
+        val parameter = when (url.host) {
+            "api.mangak.io", "api.comizy.io", "api.toontop.io" -> {
+                if (!url.encodedPath.matches(Regex("/titles/[^/]+/chapters"))) return null
+                "cv"
+            }
+            "astral-manga.fr" -> {
+                if (url.pathSegments.first() != "manga") return null
+                "_"
+            }
+            "www.xasiat.com" -> {
+                if (url.encodedPath != "/search/search" && url.pathSegments.first() != "albums") return null
+                "_"
+            }
+            else -> return null
+        }
+        val value = url.queryParameterValues(parameter).singleOrNull() ?: return null
+        if (!value.matches(Regex("[0-9]{13}"))) return null
+        return url.newBuilder().removeAllQueryParameters(parameter).build().toString()
+    }
+
+    private fun cachedRecording(request: Request): String? {
+        if (request.method != "GET") return null
+        val key = cacheKey(request.url) ?: return null
+        val matches = dir.listFiles().orEmpty().mapNotNull { file ->
+            if (file.extension != "json" || !file.name.startsWith("${request.url.host}-")) return@mapNotNull null
+            val meta = json.parseToJsonElement(file.readText()).jsonObject
+            val url = meta.getValue("request").jsonPrimitive.content.toHttpUrlOrNull() ?: return@mapNotNull null
+            if (meta.getValue("method").jsonPrimitive.content != "GET" || cacheKey(url) != key) return@mapNotNull null
+            file.nameWithoutExtension to meta.getValue("code").jsonPrimitive.int
+        }.sortedBy { it.first }
+        val (first, status) = matches.firstOrNull() ?: return null
+        if (status != 200 && status != 404) return null
+        val body = File(dir, "$first.body").toPath()
+        for ((name, code) in matches.drop(1)) {
+            if (code != status || java.nio.file.Files.mismatch(body, File(dir, "$name.body").toPath()) != -1L) return null
+        }
+        return first
+    }
+
     private fun tapeName(request: Request): String {
         val buffer = Buffer()
-        request.body?.writeTo(buffer)
+        val body = request.body
+        if (body is MultipartBody && body.type == MultipartBody.FORM) {
+            val form = MultipartBody.Builder("recorded-form-boundary").setType(body.type)
+            body.parts.forEach { form.addPart(it) }
+            form.build().writeTo(buffer)
+        } else {
+            body?.writeTo(buffer)
+        }
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update("${request.method} ${request.url}\n".toByteArray())
         digest.update(buffer.readByteArray())

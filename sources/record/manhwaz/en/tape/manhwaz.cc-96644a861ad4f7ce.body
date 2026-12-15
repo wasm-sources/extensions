@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en" data-theme="night"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f172a"><title>Search results for “love” - ManhwaZ</title><meta name="description" content="Read manhwa, manga and manhua online at ManhwaZ. Discover popular webtoons, newly added series and the latest chapter updates."><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://manhwaz.cc/search?s=love"><link rel="alternate" hreflang="en" href="https://manhwaz.cc/search?s=love"><link rel="alternate" hreflang="es" href="https://manhwaz.cc/es/search?s=love"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><meta property="og:type" content="website"><meta property="og:site_name" content="ManhwaZ"><meta property="og:title" content="Search results for “love” - ManhwaZ"><meta property="og:description" content="Read manhwa, manga and manhua online at ManhwaZ. Discover popular webtoons, newly added series and the latest chapter updates."><meta property="og:url" content="https://manhwaz.cc/search?s=love"><meta property="og:image" content="https://manhwaz.cc/assets/logo.png"><meta name="twitter:card" content="summary_large_image"><script>
+      try {
+        const saved = localStorage.getItem("manhwaz-theme");
+        const theme = saved === "light" || saved === "winter" ? "winter" : "night";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch {}
+    </script><script>
+      window.__MANHWAZ_AUTH__ = { enabled: false, localFirst: true, clerkPublishableKey: "" };
+    </script><script>(function(){const site = "manhwaz.cc";
+const page = "search";
+
+  (() => {
+    if (window.__mzWebAdDecision) return;
+
+    const closed = {
+      allowed: false,
+      site,
+      pageKind: page,
+      market: "default",
+      placements: {},
+    };
+
+    const ua = String(navigator.userAgent || "");
+    const isNativeApp =
+      Boolean(window.ReactNativeWebView) ||
+      /(?:;\s*wv\)|\bwebview\b|\bmanhwaz|\bhitvapp\/|\bexpo\/)/i.test(ua) ||
+      (ua.toLowerCase().includes("android") && ua.toLowerCase().includes("version/4.0") && ua.toLowerCase().includes("; wv"));
+
+    let webglRenderer = "";
+    try {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl");
+      const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      if (dbg) webglRenderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "").slice(0, 120);
+    } catch {}
+
+    const screenW = Number(window.screen?.width) || 0;
+    const screenH = Number(window.screen?.height) || 0;
+    const innerW = Number(window.innerWidth) || 0;
+    const innerH = Number(window.innerHeight) || 0;
+
+    const signals = {
+      webdriver: Boolean(navigator.webdriver),
+      headless: /headless/i.test(ua),
+      automationGlobals: Boolean(
+        window.__nightmare ||
+          window.Cypress ||
+          window._phantom ||
+          window.callPhantom ||
+          window.domAutomation ||
+          window.domAutomationController ||
+          document.__webdriver_evaluate ||
+          document.__selenium_evaluate ||
+          document.__fxdriver_evaluate,
+      ),
+      zeroScreen:
+        Boolean(window.screen && (screenW === 0 || screenH === 0)) ||
+        (window.outerWidth === 0 && window.outerHeight === 0),
+      noLanguages: Array.isArray(navigator.languages) && navigator.languages.length === 0,
+      touchPoints: Number(navigator.maxTouchPoints) || 0,
+      pluginsCount: Number(navigator.plugins?.length) || 0,
+      screenWidth: screenW,
+      screenHeight: screenH,
+      innerWidth: innerW,
+      innerHeight: innerH,
+      devicePixelRatio: Number(window.devicePixelRatio) || 1,
+      hardwareConcurrency: Number(navigator.hardwareConcurrency) || 0,
+      webglRenderer,
+    };
+
+    const headlessViewport =
+      (screenW === 1366 && screenH === 1366) ||
+      (screenW === 1280 && screenH === 1200) ||
+      (innerW === 1366 && innerH === 1366) ||
+      (innerW === 1280 && innerH === 1200) ||
+      (screenW >= 800 && screenW === screenH);
+
+    const softwareGpu = !/android|iphone|ipad/i.test(ua) && /swiftshader|llvmpipe|mesa offscreen/i.test(webglRenderer) && (signals.pluginsCount === 0 || /linux/i.test(ua));
+
+    if (
+      isNativeApp ||
+      signals.webdriver ||
+      signals.headless ||
+      signals.automationGlobals ||
+      signals.zeroScreen ||
+      signals.noLanguages ||
+      headlessViewport ||
+      softwareGpu
+    ) {
+      window.__mzBotClient = true;
+      window.__mzWebAdDecision = Promise.resolve({ ...closed, botBlocked: true });
+      return;
+    }
+
+    const decisionPromise = fetch("/api/ads/decision", {
+      method: "POST",
+      cache: "no-store",
+      credentials: "omit",
+      signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        site,
+        pageKind: page,
+        pathname: location.pathname,
+        signals,
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : closed))
+      .then((data) => (data && typeof data.allowed === "boolean" ? data : closed))
+      .catch(() => closed);
+
+    window.__mzWebAdDecision = decisionPromise;
+
+    let ippArmed = false;
+    let vignetteArmed = false;
+    const injectZone = (zoneId, scriptUrl) => {
+      if (!scriptUrl) return false;
+      if (
+        (zoneId && document.querySelector(`script[data-zone="${zoneId}"]`)) ||
+        document.querySelector(`script[src="${scriptUrl}"]`)
+      ) {
+        return false;
+      }
+      const script = document.createElement("script");
+      if (zoneId) script.dataset.zone = String(zoneId);
+      script.src = scriptUrl;
+      script.async = true;
+      script.dataset.cfasync = "false";
+      (document.body || document.documentElement).appendChild(script);
+      return true;
+    };
+
+    window.__mzMonetagFallback = {
+      armInPagePush(zoneId, scriptUrl) {
+        if (ippArmed || document.visibilityState !== "visible") return false;
+        ippArmed = true;
+        return injectZone(zoneId, scriptUrl);
+      },
+      armVignette(zoneId, scriptUrl) {
+        if (vignetteArmed || document.visibilityState !== "visible") return false;
+        vignetteArmed = true;
+        return injectZone(zoneId, scriptUrl);
+      },
+      renderDirectLink(container, fallback) {
+        if (!fallback || !fallback.linkUrl || !(container instanceof HTMLElement)) return null;
+        const existing = container.querySelector("[data-monetag-fallback]");
+        if (existing) return existing;
+        const link = document.createElement("a");
+        link.dataset.monetagFallback = fallback.zoneId || "monetag";
+        link.href = fallback.linkUrl;
+        link.target = "_blank";
+        link.rel = "sponsored noopener noreferrer";
+        link.className = "mz-monetag-fallback";
+        link.textContent = fallback.label || "Sponsored Offer";
+        container.replaceChildren(link);
+        return link;
+      },
+    };
+
+    decisionPromise.then((decision) => {
+      if (!decision || !decision.allowed) return;
+      const p = decision.placements || {};
+      if (p.onclick?.enabled && p.onclick.scriptUrl) {
+        injectZone(p.onclick.zoneId, p.onclick.scriptUrl);
+      }
+      if (p.social_bar?.enabled && p.social_bar.scriptUrl) {
+        window.setTimeout(() => injectZone("", p.social_bar.scriptUrl), Number(p.social_bar.delayMs) || 3000);
+      }
+      if (p.vignette?.enabled && p.vignette.scriptUrl) {
+        window.setTimeout(() => {
+          window.__mzMonetagFallback?.armVignette?.(p.vignette.zoneId, p.vignette.scriptUrl);
+        }, Number(p.vignette.delayMs) || 8000);
+      }
+    });
+  })();
+})();</script> <style>@font-face{font-family:Quicksand Variable;font-style:normal;font-display:swap;font-weight:300 700;src:url(/_astro/quicksand-vietnamese-wght-normal.ei70gACF.woff2) format("woff2-variations");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Quicksand Variable;font-style:normal;font-display:swap;font-weight:300 700;src:url(/_astro/quicksand-latin-ext-wght-normal.uYkVrN1x.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Quicksand Variable;font-style:normal;font-display:swap;font-weight:300 700;src:url(/_astro/quicksand-latin-wght-normal.BONBXOUv.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<link rel="stylesheet" href="/_astro/BaseLayout.DSew3Uew.css"></head> <body class="bg-base-100 text-base-content antialiased selection:bg-primary selection:text-primary-content"> <header class="sticky top-0 z-50 border-b border-base-300/60 bg-base-200/90 backdrop-blur-md"> <div class="mz-container flex h-14 items-center justify-between gap-3"> <div class="flex items-center gap-2 lg:gap-4"> <a class="flex items-center gap-1.5 shrink-0 select-none" href="/" aria-label="ManhwaZ home"> <span class="text-lg font-black tracking-tight text-base-content">Manhwa</span> <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary text-sm font-black text-primary-content shadow-xs">Z</span> </a> <nav class="hidden md:flex items-center gap-0.5" aria-label="Primary navigation"> <div class="dropdown dropdown-hover"> <div tabindex="0" role="button" class="btn btn-ghost btn-sm font-semibold"> Browse <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg> </div> <ul tabindex="0" class="dropdown-content menu bg-base-200 rounded-box z-50 w-44 p-1.5 shadow-lg border border-base-300"> <li><a href="/genre">All genres</a></li> <li><a href="/genre/manhwa">Manhwa</a></li> <li><a href="/genre/manga">Manga</a></li> <li><a href="/genre/manhua">Manhua</a></li> </ul> </div> <a class="btn btn-ghost btn-sm font-semibold" href="/completed"> Completed </a> <a class="btn btn-ghost btn-sm font-semibold" href="/history"> History </a> <a class="btn btn-ghost btn-sm font-semibold" href="/bookmarked"> Bookmarked </a> </nav> </div> <div class="flex items-center gap-1.5"> <form action="/search" method="get" class="hidden sm:flex items-center"> <label class="input input-sm input-bordered flex items-center gap-2 bg-base-100 w-44 lg:w-60 focus-within:border-primary"> <svg class="h-4 w-4 opacity-60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path> </svg> <input type="search" name="s" placeholder="Search series..." class="grow text-sm" aria-label="Search"> </label> </form> <a href="/search" class="btn btn-ghost btn-sm btn-square sm:hidden" aria-label="Open search"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path> </svg> </a> <div class="dropdown dropdown-end"> <div tabindex="0" role="button" class="btn btn-ghost btn-sm px-2 font-semibold"> EN <svg class="h-3 w-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg> </div> <ul tabindex="0" class="dropdown-content menu bg-base-200 rounded-box z-50 w-32 p-1.5 shadow-lg border border-base-300"> <li><a href="/search" data-language-switch class="active">English</a></li> <li><a href="/es/search" data-language-switch class>Español</a></li> </ul> </div> <button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Toggle color theme" data-theme-toggle> <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button> <button type="button" class="btn btn-ghost btn-sm btn-square md:hidden" aria-label="Open menu" data-mobile-menu-btn> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> </div> </div> <div id="mobile-nav-panel" class="hidden border-t border-base-300 bg-base-200 px-4 py-3 md:hidden"> <form action="/search" method="get" class="mb-2.5"> <label class="input input-sm input-bordered flex items-center gap-2 bg-base-100 w-full"> <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path> </svg> <input type="search" name="s" placeholder="Search series..." class="grow"> </label> </form> <div class="grid grid-cols-2 gap-1.5"> <a class="btn btn-sm btn-soft justify-start" href="/genre">GENRES</a> <a class="btn btn-sm btn-soft justify-start" href="/completed">COMPLETED</a> <a class="btn btn-sm btn-soft justify-start" href="/history">History</a> <a class="btn btn-sm btn-soft justify-start" href="/bookmarked">Bookmarked</a> <a class="btn btn-sm btn-neutral" href="https://apps.apple.com/us/app/qtoon-ai/id6805065495" target="_blank" rel="noopener noreferrer">iOS App Store</a> <a class="btn btn-sm btn-primary" href="https://play.google.com/store/apps/details?id=com.qtoon.reader" target="_blank" rel="noopener noreferrer">Android Play</a> </div> </div> </header> <script>
+  (() => {
+    const themeBtn = document.querySelector("[data-theme-toggle]");
+    themeBtn?.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "night";
+      const next = current === "night" ? "winter" : "night";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("manhwaz-theme", next); } catch {}
+    });
+
+    const menuBtn = document.querySelector("[data-mobile-menu-btn]");
+    const panel = document.getElementById("mobile-nav-panel");
+    menuBtn?.addEventListener("click", () => {
+      panel?.classList.toggle("hidden");
+    });
+  })();
+</script> <main class="min-w-0">  <section class="mz-container py-8"> <div class="mb-3 flex items-center justify-between"> <h2 class="text-base font-extrabold tracking-tight text-base-content sm:text-lg">RESULTS FOR “LOVE”</h2> </div> <form class="mb-6 flex max-w-xl gap-2" action="/search" method="get"> <input type="search" name="s" value="love" placeholder="Search manga, manhwa or manhua..." class="input input-bordered w-full bg-base-200" required> <button type="submit" class="btn btn-primary font-bold">Search</button> </form>  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6"> <a href="/webtoon/how-to-make-love-in-a-fantasy-world" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/how-to-make-love-in-a-fantasy-world-hd.webp" alt="How to Make Love in a Fantasy World" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.77</span> <span class="truncate hidden sm:inline">1d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> How to Make Love in a Fantasy World </h3> </a><a href="/webtoon/seasons-of-lovesome" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/seasons-of-lovesome-hd.webp" alt="Seasons of Lovesome" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.88</span> <span class="truncate hidden sm:inline">2d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Seasons of Lovesome </h3> </a><a href="/webtoon/lovely-allergen" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/lovely-allergen-hd.webp" alt="Lovely allergen" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.171</span> <span class="truncate hidden sm:inline">2d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Lovely allergen </h3> </a><a href="/webtoon/i-offer-you-my-last-love-the-young-heir-with-one-year-to-live" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/i-offer-you-my-last-love-the-young-heir-with-one-year-to-live-hd.webp" alt="I Offer You My Last Love ~The Young Heir with One Year to Live~" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.43</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> I Offer You My Last Love ~The Young Heir with One Year to Live~ </h3> </a><a href="/webtoon/a-farewell-revenge-for-my-beloved" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/a-farewell-revenge-for-my-beloved-hd.webp" alt="A Farewell Revenge for My Beloved" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.36</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> A Farewell Revenge for My Beloved </h3> </a><a href="/webtoon/tangled-romance" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/tangled-romance-hd.webp" alt="Tangled Romance" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.112</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Tangled Romance </h3> </a><a href="/webtoon/after-a-meal" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/after-a-meal-hd.webp" alt="After a Meal" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.35</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> After a Meal </h3> </a><a href="/webtoon/the-counts-beloved-contract-young-lady" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/the-counts-beloved-contract-young-lady-hd.webp" alt="The Count's Beloved Contract Young Lady" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.57</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> The Count&#39;s Beloved Contract Young Lady </h3> </a><a href="/webtoon/i-drank-the-love-potion-instead-of-my-husband" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/i-drank-the-love-potion-instead-of-my-husband-hd.webp" alt="I Drank the Love Potion Instead of My Husband" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.38</span> <span class="truncate hidden sm:inline">3d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> I Drank the Love Potion Instead of My Husband </h3> </a><a href="/webtoon/koisuru-psycho-no-shirayuki-kun" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/koisuru-psycho-no-shirayuki-kun-hd.webp" alt="Koisuru Psycho no Shirayuki-kun" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.45.100</span> <span class="truncate hidden sm:inline">4d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Koisuru Psycho no Shirayuki-kun </h3> </a><a href="/webtoon/wake-up-call" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/wake-up-call-hd.webp" alt="Wake-up Call" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.41</span> <span class="truncate hidden sm:inline">4d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Wake-up Call </h3> </a><a href="/webtoon/the-100-girlfriends-who-really-really-really-really-really-love-you" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/the-100-girlfriends-who-really-really-really-really-really-love-you-hd.webp" alt="The 100 Girlfriends Who Really, Really, Really, Really, Really Love You" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.262</span> <span class="truncate hidden sm:inline">4d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> The 100 Girlfriends Who Really, Really, Really, Really, Really Love You </h3> </a><a href="/webtoon/temporary-love-alert" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/temporary-love-alert-hd.webp" alt="Temporary Love Alert" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.41</span> <span class="truncate hidden sm:inline">4d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Temporary Love Alert </h3> </a><a href="/webtoon/purely-delinquent" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/purely-delinquent-hd.webp" alt="Purely Delinquent" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.39</span> <span class="truncate hidden sm:inline">5d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Purely Delinquent </h3> </a><a href="/webtoon/sweet-romance-spicy-roommates" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/sweet-romance-spicy-roommates-hd.webp" alt="Sweet Romance, Spicy Roommates" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.43</span> <span class="truncate hidden sm:inline">5d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Sweet Romance, Spicy Roommates </h3> </a><a href="/webtoon/love-is-sweet-living-together-is-spicy" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/love-is-sweet-living-together-is-spicy-hd.webp" alt="Love Is Sweet, Living Together Is Spicy" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.43</span> <span class="truncate hidden sm:inline">5d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Love Is Sweet, Living Together Is Spicy </h3> </a><a href="/webtoon/love-recycling" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/love-recycling-hd.webp" alt="Love Recycling" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.24</span> <span class="truncate hidden sm:inline">5d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Love Recycling </h3> </a><a href="/webtoon/pit-a-pat-s-matching" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/pit-a-pat-s-matching-hd.webp" alt="Pit-a-Pat S-Matching" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.29</span> <span class="truncate hidden sm:inline">5d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Pit-a-Pat S-Matching </h3> </a><a href="/webtoon/my-meddler-in-love" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/my-meddler-in-love-hd.webp" alt="My Meddler in Love" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.58</span> <span class="truncate hidden sm:inline">14h ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> My Meddler in Love </h3> </a><a href="/webtoon/a-love-thats-not-me" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/a-love-thats-not-me-hd.webp" alt="A Love That's Not Me" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.28</span> <span class="truncate hidden sm:inline">6d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> A Love That&#39;s Not Me </h3> </a><a href="/webtoon/the-beloved-bashful-villainess" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/the-beloved-bashful-villainess-hd.webp" alt="The Beloved Bashful Villainess" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.132</span> <span class="truncate hidden sm:inline">6d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> The Beloved Bashful Villainess </h3> </a><a href="/webtoon/dangerous-love-between-brothers" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/dangerous-love-between-brothers-hd.webp" alt="Dangerous Love Between Brothers" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.116</span> <span class="truncate hidden sm:inline">6d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Dangerous Love Between Brothers </h3> </a><a href="/webtoon/if-you-dont-love-you-die" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/if-you-dont-love-you-die-hd.webp" alt="If You Don’t Love, You Die" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.79</span> <span class="truncate hidden sm:inline">7d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> If You Don’t Love, You Die </h3> </a><a href="/webtoon/you-are-so-lovely" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/you-are-so-lovely-hd.webp" alt="You Are So Lovely" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.66</span> <span class="truncate hidden sm:inline">7d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> You Are So Lovely </h3> </a><a href="/webtoon/love-me-revive-me" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/love-me-revive-me-hd.webp" alt="Love Me, Revive Me" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.38</span> <span class="truncate hidden sm:inline">7d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Love Me, Revive Me </h3> </a><a href="/webtoon/the-beloved-fake-saint" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/the-beloved-fake-saint-hd.webp" alt="The Beloved Fake Saint" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.137</span> <span class="truncate hidden sm:inline">7d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> The Beloved Fake Saint </h3> </a><a href="/webtoon/the-beloved-gardener-of-the-world-tree" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/the-beloved-gardener-of-the-world-tree-hd.webp" alt="The Beloved Gardener of the World Tree" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.67</span> <span class="truncate hidden sm:inline">7d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> The Beloved Gardener of the World Tree </h3> </a><a href="/webtoon/instant-x-love" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/instant-x-love-hd.webp" alt="Instant X Love" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.31</span> <span class="truncate hidden sm:inline">8d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> Instant X Love </h3> </a><a href="/webtoon/how-to-love-her" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/how-to-love-her-hd.webp" alt="How To Love Her" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.37</span> <span class="truncate hidden sm:inline">8d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> How To Love Her </h3> </a><a href="/webtoon/my-sexy-snail-bride" class="group flex flex-col gap-1.5"> <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-base-300"> <img src="https://img.qtoon.ai/qtoon/covers/my-sexy-snail-bride-hd.webp" alt="My Sexy Snail Bride" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/assets/covers/archive-murim.webp';" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">  </div> <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-base-content/55"> <span class="font-semibold text-base-content/80 truncate">Ch.38</span> <span class="truncate hidden sm:inline">8d ago</span> </div> <h3 class="line-clamp-2 text-[11px] sm:text-xs font-bold leading-snug text-base-content group-hover:text-primary transition-colors"> My Sexy Snail Bride </h3> </a> </div> <nav class="mt-8 flex justify-center" aria-label="Pagination"><div class="join shadow-sm"><button type="button" class="join-item btn btn-sm btn-disabled" disabled>« Prev</button><a class="join-item btn btn-sm btn-primary" href="/search?s=love" aria-current="page">1</a><a class="join-item btn btn-sm btn-soft" href="/search?s=love&amp;page=2">2</a><a class="join-item btn btn-sm btn-soft" href="/search?s=love&amp;page=3">3</a><a class="join-item btn btn-sm btn-soft" href="/search?s=love&amp;page=2">Next »</a></div></nav>   </section>  </main> <div data-nosnippet> <footer class="mt-10 border-t border-base-300/60 bg-base-200/70 py-6 text-sm text-base-content/75"> <div class="mz-container flex flex-col gap-4 md:flex-row md:items-center md:justify-between"> <div class="flex flex-col gap-1"> <a href="/" class="inline-flex items-center gap-1.5 select-none"> <span class="text-base font-black tracking-tight text-base-content">Manhwa</span> <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-primary text-xs font-black text-primary-content">Z</span> </a> </div> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium"> <a class="link link-hover" href="/about">About</a> <a class="link link-hover" href="/android-beta">Android App</a> <a class="link link-hover" href="/dmca">DMCA</a> <a class="link link-hover" href="/privacy">Privacy</a> <a class="link link-hover" href="/terms">Terms</a> <a class="link link-hover" href="/contact">Contact</a> </nav> </div> </footer> <div class="analytics-consent" data-analytics-consent hidden role="dialog" aria-label="Optional site analytics" data-astro-cid-jamsh6mc><p data-astro-cid-jamsh6mc>Help improve ManhwaZ with optional, privacy-conscious site analytics. No account details are sent. <a href="/privacy" data-astro-cid-jamsh6mc>Learn more</a></p><div data-astro-cid-jamsh6mc><button type="button" data-analytics-reject data-astro-cid-jamsh6mc>Decline</button><button type="button" data-analytics-accept data-astro-cid-jamsh6mc>Allow analytics</button></div></div><script>(function(){const measurementId = "G-9NNH0JTLM7";
+
+  (() => {
+    if (!measurementId || !/^(?:www\.)?manhwaz\.cc$/.test(location.hostname)) return;
+    if (window.__mzBotClient || navigator.webdriver || /headless/i.test(navigator.userAgent || "")) return;
+    if (/^\/(?:es\/)?(?:webtoon|manga|read)\/[^/]+/.test(location.pathname)) return;
+    if (window.innerWidth <= 768) return;
+    const key = "manhwaz-analytics-consent-v1";
+    const banner = document.querySelector("[data-analytics-consent]");
+    let loaded = false;
+    let choice = null;
+    try { choice = localStorage.getItem(key); } catch {}
+
+    function track(name, params) {
+      if (!loaded || typeof window.gtag !== "function") return;
+      window.gtag("event", name, params || {});
+    }
+
+    function start() {
+      if (loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, {
+        send_page_view: true,
+        page_location: location.origin + location.pathname,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+
+      const path = location.pathname;
+      if (/^\/(?:webtoon|manga)\/[^/]+\/[^/]+\/?$/.test(path) || /^\/read\/[^/]+\/[^/]+\/?$/.test(path)) {
+        track("read_chapter");
+      } else if (/^\/(?:webtoon|manga)\/[^/]+\/?$/.test(path)) {
+        track("view_series");
+      }
+    }
+
+    function choose(allow) {
+      choice = allow ? "granted" : "denied";
+      try { localStorage.setItem(key, choice); } catch {}
+      if (banner) banner.hidden = true;
+      if (allow) start();
+      else if (loaded) location.reload();
+    }
+
+    if (choice === "granted") start();
+    else if (choice !== "denied" && banner) banner.hidden = false;
+    document.querySelector("[data-analytics-accept]")?.addEventListener("click", () => choose(true));
+    document.querySelector("[data-analytics-reject]")?.addEventListener("click", () => choose(false));
+    document.querySelector("[data-analytics-settings]")?.addEventListener("click", () => { if (banner) banner.hidden = false; });
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (target.closest("[data-share-button]")) track("share", { method: "site_share" });
+      if (target.closest('a[href="/android-beta"]')) track("select_promotion", { promotion_name: "qtoon_android_download" });
+    });
+    window.manhwazAnalyticsTrack = track;
+  })();
+})();</script> </div> <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7323a3c1acf8435fb557a486444aa372","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

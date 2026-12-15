@@ -39,18 +39,42 @@ pub fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
-            let mut out = parsed.path().to_owned();
+            let mut out = percent_decode(parsed.path());
             if let Some(query) = parsed.query() {
                 out.push('?');
-                out.push_str(query);
+                out.push_str(&percent_decode(query));
             }
             if let Some(fragment) = parsed.fragment() {
                 out.push('#');
-                out.push_str(fragment);
+                out.push_str(&percent_decode(fragment));
             }
             out
         },
     )
+}
+
+pub fn percent_decode(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        let hex = bytes.get(index + 1..index + 3).and_then(|pair| {
+            std::str::from_utf8(pair)
+                .ok()
+                .and_then(|pair| u8::from_str_radix(pair, 16).ok())
+        });
+        match (bytes[index], hex) {
+            (b'%', Some(value)) => {
+                out.push(value);
+                index += 3;
+            }
+            (byte, _) => {
+                out.push(byte);
+                index += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 pub fn own_text(el: ElementRef<'_>) -> String {

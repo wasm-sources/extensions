@@ -145,6 +145,12 @@ pub enum Quirk {
     LectorHentaiChapter,
     RizzComicApi,
     HijalaPairedPages,
+    TitleOrderBrowse,
+    LiveSearchNonce,
+    EmptyFilterList,
+    DataFullTextAltNames,
+    CoverImageTitle,
+    ChapterNumberFields,
 }
 
 const fn first_version() -> i32 {
@@ -273,8 +279,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 108);
-        assert_eq!(sites, 109);
+        assert_eq!(files, 109);
+        assert_eq!(sites, 110);
     }
 
     #[test]

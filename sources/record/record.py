@@ -7,6 +7,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import NotRequired, TextIO, TypedDict, cast
+from urllib.parse import urlsplit
 
 type JsonValue = (
     bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
@@ -20,12 +21,20 @@ class ExtConf(TypedDict):
     query: str
     missing: dict[str, str]
     refresh_filters: NotRequired[bool]
+    wait_for_filters: NotRequired[bool]
 
 
 HERE = Path(__file__).resolve().parent
-SERVER = Path(os.environ.get("SUWAYOMI_SERVER", "D:/Documents/Github/Suwayomi-Server"))
-SERVER_JAR = SERVER / "server/build/Suwayomi-Server-v2.4.2512.jar"
-HOST_JAR = SERVER / "rust/extension-host/build/extension-host.jar"
+BUILD = HERE.parents[1] / "host/build"
+if "SUWAYOMI_SERVER" in os.environ:
+    server = Path(os.environ["SUWAYOMI_SERVER"])
+    SERVER_JAR = server / "server/build/Suwayomi-Server-v2.4.2512.jar"
+    HOST_JAR = server / "rust/extension-host/build/extension-host.jar"
+else:
+    SERVER_JAR = Path(
+        os.environ.get("SERVER_JAR", BUILD / "Suwayomi-Server-v2.4.2373.jar")
+    )
+    HOST_JAR = BUILD / "extension-host.jar"
 SEP = ";" if os.name == "nt" else ":"
 
 EXTS: dict[str, ExtConf] = {
@@ -3931,6 +3940,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "komikucom": {
+        "wait_for_filters": True,
         "jar": "tachiyomi-id.komikucom-v1.6.38.jar",
         "langs": ["id"],
         "query": "love",
@@ -4288,7 +4298,7 @@ EXTS: dict[str, ExtConf] = {
         "jar": "tachiyomi-en.hiveworks-v1.6.4.jar",
         "langs": ["en"],
         "query": "love",
-        "missing": {"url": "AUTO", "title": "missing"},
+        "missing": {"url": "AUTO_PATH", "title": "missing"},
     },
     "comicfuz": {
         "jar": "tachiyomi-ja.comicfuz-v1.6.4.jar",
@@ -4447,6 +4457,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "atsumaru": {
+        "wait_for_filters": True,
         "jar": "tachiyomi-en.atsumaru-v1.6.30.jar",
         "langs": ["en"],
         "query": "love",
@@ -4783,6 +4794,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "achymanga": {
+        "wait_for_filters": True,
         "jar": "tachiyomi-all.achymanga-v1.6.1.jar",
         "langs": ["en", "es"],
         "query": "love",
@@ -7172,7 +7184,7 @@ EXTS: dict[str, ExtConf] = {
         "jar": "tachiyomi-es.ichijou-v1.6.1.jar",
         "langs": ["es"],
         "query": "love",
-        "missing": {"url": "AUTO", "title": "missing"},
+        "missing": {"url": "0", "title": "missing"},
     },
     "scanmanga": {
         "jar": "tachiyomi-fr.scanmanga-v1.6.4.jar",
@@ -7982,6 +7994,15 @@ def loaded_filters(host: Host, sid: JsonValue) -> list[JsonValue]:
     raise RuntimeError("filter data did not load")
 
 
+def missing_url(url: str) -> str:
+    parts = urlsplit(url)
+    head = parts.path.rstrip("/").rpartition("/")[0]
+    suffix = "/" if parts.path.endswith("/") else ""
+    return parts._replace(
+        path=f"{head}/zzzz-missing{suffix}", query="", fragment=""
+    ).geturl()
+
+
 def scenario(
     host: Host,
     out: Path,
@@ -8003,6 +8024,8 @@ def scenario(
     case("05-popular-2", "source.popular", page=2)
     if supports_latest:
         case("06-latest-1", "source.latest", page=1)
+    if conf.get("wait_for_filters", False):
+        filters = loaded_filters(host, sid)
     case("07-search-query", "source.search", page=1, query=conf["query"], filters=[])
     case("08-search-query-2", "source.search", page=2, query=conf["query"], filters=[])
     if conf.get("refresh_filters", False):
@@ -8075,7 +8098,9 @@ def scenario(
             case("13-image-url", "source.imageUrl", page=pages[0])
     missing: JsonObject = {**manga, **conf["missing"]}
     url = manga.get("url")
-    if missing.get("url") == "AUTO" and isinstance(url, str):
+    if missing.get("url") == "AUTO_PATH" and isinstance(url, str):
+        missing["url"] = missing_url(url)
+    elif missing.get("url") == "AUTO" and isinstance(url, str):
         head = url.rstrip("/").rpartition("/")[0]
         missing["url"] = head + "/zzzz-missing" + ("/" if url.endswith("/") else "")
     case(
@@ -8131,7 +8156,14 @@ def omit_response_cookies(tape: Path) -> None:
 
 
 def main() -> None:
+    if len(sys.argv) < 2:
+        raise SystemExit("Usage: record.py {record,replay,langs} [extension ...]")
     mode = sys.argv[1]
+    if mode not in {"record", "replay", "langs"}:
+        raise ValueError(f"unknown mode: {mode}")
+    for jar in (SERVER_JAR, HOST_JAR):
+        if not jar.is_file():
+            raise FileNotFoundError(f"Missing {jar}; build the extension host first")
     names = sys.argv[2:] or list(EXTS)
     failures: list[str] = []
     if mode == "langs":
@@ -8147,6 +8179,8 @@ def main() -> None:
     for name in names:
         conf = EXTS[name]
         base = HERE / name
+        if not (HERE / "ext" / conf["jar"]).is_file():
+            raise FileNotFoundError(conf["jar"])
         if mode == "record" and base.exists():
             shutil.rmtree(base)
         for lang in conf["langs"]:

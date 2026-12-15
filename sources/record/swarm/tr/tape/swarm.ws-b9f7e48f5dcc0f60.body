@@ -1,0 +1,117 @@
+1:"/_next/static/chunks/25irnpbh2u__k.js"
+2:"/_next/static/chunks/0q8urasgfkzxq.js"
+3:"/_next/static/chunks/3d0zbzfwi15m6.js"
+4:"/_next/static/chunks/1wfphi8lmltj8.js"
+5:"/_next/static/chunks/3icqm0jvi3vep.js"
+6:"/_next/static/chunks/0m2bblnp-br9i.js"
+7:"/_next/static/chunks/408fp_vz4ljrh.js"
+8:"/_next/static/chunks/3a10zxa5p70c2.js"
+9:"/_next/static/chunks/2bmr9zllss_26.js"
+a:"/_next/static/chunks/1sdxxvsuzfmom.js"
+b:"/_next/static/chunks/2ne6pqkx7uih2.js"
+c:"LoadingBoundaryProvider"
+d:I[339756,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$c"]
+e:"$Sreact.fragment"
+:HL["/_next/static/chunks/19ymqbodm0yj3.css","style"]
+f:T772,
+              (function () {
+                try {
+                  var storageKey = 'swarm-theme';
+                  var resolved = "dark";
+                  var base = null;
+
+                  try {
+                    var match = document.cookie.match(/(?:^|; )swarm-theme=([^;]*)/);
+                    var cookieVal = match ? match[1] : null;
+                    if (cookieVal) {
+                      var decoded = decodeURIComponent(cookieVal);
+                      if (decoded === 'light' || decoded === 'dark') {
+                        base = decoded;
+                      } else if (decoded && decoded.indexOf('custom_') === 0) {
+                        base = (resolved === 'light' || resolved === 'dark') ? resolved : 'dark';
+                      } else {
+                        try {
+                          var obj = JSON.parse(decoded);
+                          if (obj && (obj.baseTheme === 'light' || obj.baseTheme === 'dark')) base = obj.baseTheme;
+                        } catch (e) {}
+                      }
+                    }
+                  } catch (e) {}
+
+                  if (!base) {
+                    try {
+                      var ls = localStorage.getItem(storageKey);
+                      if (ls === 'light' || ls === 'dark') base = ls;
+                    } catch (e) {}
+                  }
+
+                  if (!base) {
+                    base = (resolved === 'light' || resolved === 'dark') ? resolved : 'dark';
+                  }
+
+                  try {
+                    var cl = document.documentElement.classList;
+                    cl.remove('light');
+                    cl.remove('dark');
+                    cl.add(base);
+                  } catch (e) {}
+
+                  try {
+                    localStorage.setItem(storageKey, base);
+                  } catch (e) {}
+                } catch (e) {}
+              })();
+            1e:X
+21:[["children",{"s":"__PAGE__","d":{"r":"$L22","p":false,"v":null}}]]
+1f:[["children",{"s":{"n":"slug","t":"d","k":"zzzz-missing","s":[]},"d":{"r":"$L20","p":false,"v":"$1e"},"c":"$Q21"}]]
+1c:[["children",{"s":"comic","d":{"r":"$L1d","p":false,"v":"$1e"},"c":"$Q1f"}]]
+0:{"q":"","i":false,"S":false,"r":"$undefined","b":"1ZEbs2d_m47MT_f6EE6L5","t":{"t":{"s":"","h":20,"d":{"r":["$","$Ld",null,{"loading":[null,[],null],"children":["$","$e","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/19ymqbodm0yj3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/25irnpbh2u__k.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0q8urasgfkzxq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3d0zbzfwi15m6.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/1wfphi8lmltj8.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/3icqm0jvi3vep.js","async":true,"nonce":"$undefined"}],["$","script","script-5",{"src":"/_next/static/chunks/0m2bblnp-br9i.js","async":true,"nonce":"$undefined"}],["$","script","script-6",{"src":"/_next/static/chunks/408fp_vz4ljrh.js","async":true,"nonce":"$undefined"}],["$","script","script-7",{"src":"/_next/static/chunks/3a10zxa5p70c2.js","async":true,"nonce":"$undefined"}],["$","script","script-8",{"src":"/_next/static/chunks/2bmr9zllss_26.js","async":true,"nonce":"$undefined"}],["$","script","script-9",{"src":"/_next/static/chunks/1sdxxvsuzfmom.js","async":true,"nonce":"$undefined"}],["$","script","script-10",{"src":"/_next/static/chunks/2ne6pqkx7uih2.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"dark","children":[["$","head",null,{"children":[["$","script",null,{"nonce":"","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$f"}}],["$","script",null,{"nonce":"","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"\n              if (typeof window !== 'undefined' && window.trustedTypes && window.trustedTypes.createPolicy) {\n                window.trustedTypes.createPolicy('default', {\n                  createHTML: (string) => string,\n                  createScript: (string) => string,\n                  createScriptURL: (string) => string,\n                });\n              }\n            "}}],"$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$undefined"]}],"$L1b"]}]]}]}],"p":false,"v":null},"c":"$Q1c"},"h":{"r":"$L23","p":false,"v":null}}}
+24:"PreventBodyOverflowHiddenEffect"
+25:I[362059,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$24"]
+26:"$Sreact.suspense"
+28:I[339756,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"default"]
+29:I[331233,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"default"]
+2b:I[897367,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"OutletBoundary"]
+2d:"ViewportBoundary"
+2e:I[897367,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$2d"]
+30:"MetadataBoundary"
+31:I[897367,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$30"]
+10:["$","link",null,{"rel":"apple-touch-icon","href":"/logo.png"}]
+11:["$","link",null,{"rel":"apple-touch-icon","sizes":"152x152","href":"/logo.png"}]
+12:["$","link",null,{"rel":"apple-touch-icon","sizes":"180x180","href":"/logo.png"}]
+13:["$","link",null,{"rel":"apple-touch-icon","sizes":"167x167","href":"/logo.png"}]
+14:["$","link",null,{"rel":"icon","type":"image/png","sizes":"32x32","href":"/logo.png"}]
+15:["$","link",null,{"rel":"icon","type":"image/png","sizes":"16x16","href":"/logo.png"}]
+16:["$","link",null,{"rel":"shortcut icon","href":"/favicon.ico"}]
+17:["$","link",null,{"rel":"preconnect","href":"https://wsrv.nl"}]
+18:["$","link",null,{"rel":"preconnect","href":"https://meo.comick.pictures"}]
+19:["$","link",null,{"rel":"dns-prefetch","href":"https://wsrv.nl"}]
+1a:["$","link",null,{"rel":"dns-prefetch","href":"https://meo.comick.pictures"}]
+1b:["$","body",null,{"className":"antialiased","children":[["$","$L25",null,{}],["$","$26",null,{"fallback":["$","div",null,{"className":"min-h-screen bg-background","aria-hidden":true}],"children":"$L27"}]]}]
+1d:["$","$e","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L29",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+20:["$","$e","c",{"children":[null,["$","$L28",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L29",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+22:["$","$e","c",{"children":["$L2a",[["$","script","script-0",{"src":"/_next/static/chunks/0mpd645vdyqv7.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/06fp8boc-toig.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3pv02bwj5j3sm.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/1u1ntbwj0opsg.js","async":true,"nonce":"$undefined"}]],["$","$L2b",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]]}]
+23:["$","$e","h",{"children":[null,["$","$L2e","jUoaXW70oOzvmUhtjl7ZMv",{"children":"$L2f"}],["$","$L31","jUoaXW70oOzvmUhtjl7ZMm",{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":"$L32"}]}],null]}]]}]
+33:I[350673,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"ThemeUpdater"]
+34:I[128739,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"Providers"]
+35:I[818421,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"default"]
+36:"NavbarVisibility"
+37:I[426756,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$36"]
+38:I[881482,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"ReaderLayout"]
+39:"/_next/static/chunks/3xzrqldc9tt9q.js"
+3a:I[636768,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b","$39"],"default"]
+3b:I[334863,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"Toaster"]
+3c:"ClientOnlyComponents"
+3d:I[417253,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"$3c"]
+1e:C
+27:[["$","$L33",null,{"themeClass":"dark"}],null,["$","$L34",null,{"children":[["$","$L35",null,{"color":"#fbbf24","initialPosition":0.08,"crawlSpeed":200,"height":3,"crawl":true,"showSpinner":false,"easing":"ease","speed":200,"shadow":"0 0 10px #fbbf24,0 0 5px #fbbf24","zIndex":1600,"showAtBottom":false}],["$","$L37",null,{}],["$","$L38",null,{"children":["$","$L28",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L29",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L3a",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L3b",null,{}],["$","$L3d",null,{}]]}]]
+2f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"}]]
+3e:"/_next/static/chunks/0mpd645vdyqv7.js"
+3f:"/_next/static/chunks/06fp8boc-toig.js"
+40:"/_next/static/chunks/3pv02bwj5j3sm.js"
+41:"/_next/static/chunks/1u1ntbwj0opsg.js"
+42:I[358109,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b","$3e","$3f","$40","$41"],"default"]
+43:I[27201,["$1","$2","$3","$4","$5","$6","$7","$8","$9","$a","$b"],"IconMark"]
+2a:[null,["$","$L42",null,{"initialData":null}]]
+2c:null
+32:[["$","title","0",{"children":"Manga Not Found | Swarm Manga Reader"}],["$","meta","1",{"name":"description","content":"The requested manga could not be found. Browse our extensive collection of manga titles at Swarm Manga Reader."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"Manga Not Found | Swarm Manga Reader"}],["$","meta","4",{"property":"og:description","content":"The requested manga could not be found. Browse our extensive collection of manga titles."}],["$","meta","5",{"property":"og:site_name","content":"Swarm Manga Reader"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Swarm"}],["$","meta","9",{"name":"twitter:description","content":"Swarm"}],["$","meta","10",{"name":"twitter:image","content":"https://swarm.ws/logo.png"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.3cq--swculjjy.ico","sizes":"1024x1024","type":"image/x-icon"}],["$","$L43","12",{}]]

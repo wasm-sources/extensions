@@ -15,6 +15,10 @@ pub struct Site {
     pub version_id: i32,
     #[serde(default)]
     pub explicit_id: bool,
+    #[serde(default = "series_path")]
+    pub series_path: String,
+    #[serde(default)]
+    pub quirks: Vec<Quirk>,
     #[serde(default)]
     pub order_options: Vec<Choice>,
     #[serde(default)]
@@ -32,6 +36,16 @@ pub struct Site {
 pub struct Choice {
     pub label: String,
     pub value: String,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Quirk {
+    PortugueseChapterDates,
+}
+
+fn series_path() -> String {
+    "series".to_owned()
 }
 
 const fn first_version() -> i32 {
@@ -85,7 +99,8 @@ mod tests {
             let descriptor = descriptor(&entry.unwrap().path()).unwrap();
             for site in descriptor.sites {
                 if site.explicit_id {
-                    assert_eq!(site.id, 4_475_020_039_832_513_819, "{}", site.name);
+                    let known = [4_475_020_039_832_513_819_i64, 3_359_822_911_747_375_789];
+                    assert!(known.contains(&site.id), "{}", site.name);
                 } else {
                     assert_eq!(
                         site.id,
@@ -97,7 +112,7 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 1);
+        assert_eq!(count, 2);
     }
 
     #[test]

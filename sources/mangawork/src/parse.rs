@@ -66,20 +66,36 @@ pub fn search_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn read_details(doc: &Html, base: &Url, current_page: i32) -> Result<Details, SourceError> {
+#[derive(Clone, Copy)]
+pub enum DateFormat {
+    Numeric,
+    PortugueseMonths,
+}
+
+pub fn read_details(
+    doc: &Html,
+    base: &Url,
+    current_page: i32,
+    dates: DateFormat,
+) -> Result<Details, SourceError> {
     let manga = parse_manga(doc, base)?;
-    let listing = read_listing(doc, base, current_page)?;
+    let listing = read_listing(doc, base, current_page, dates)?;
     Ok(Details { manga, listing })
 }
 
-pub fn read_listing(doc: &Html, base: &Url, current_page: i32) -> Result<Listing, SourceError> {
+pub fn read_listing(
+    doc: &Html,
+    base: &Url,
+    current_page: i32,
+    dates: DateFormat,
+) -> Result<Listing, SourceError> {
     let container_sel = parse_selector("#chapter_list.chapter_list_container")?;
     let entry_sel = parse_selector("li")?;
     let element = doc.select(&container_sel).next();
     let chapters = match element {
         Some(element) => element
             .select(&entry_sel)
-            .map(|item| chapter_from(item, base))
+            .map(|item| chapter_from(item, base, dates))
             .collect::<Result<Vec<_>, _>>()?,
         None => Vec::new(),
     };
@@ -196,7 +212,11 @@ pub fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-fn chapter_from(item: ElementRef<'_>, base: &Url) -> Result<SChapter, SourceError> {
+fn chapter_from(
+    item: ElementRef<'_>,
+    base: &Url,
+    dates: DateFormat,
+) -> Result<SChapter, SourceError> {
     let anchor_sel = parse_selector("a[href]")?;
     let anchor = item
         .select(&anchor_sel)
@@ -206,7 +226,7 @@ fn chapter_from(item: ElementRef<'_>, base: &Url) -> Result<SChapter, SourceErro
     Ok(SChapter {
         url: strip_domain(&abs_url(base, anchor, "href")),
         chapter_number: chapter_number(&name),
-        date_upload: chapter_date(item)?,
+        date_upload: chapter_date(item, dates)?,
         name,
         ..SChapter::default()
     })
@@ -244,14 +264,61 @@ fn chapter_number(name: &str) -> f32 {
         .unwrap_or(-1.0)
 }
 
-fn chapter_date(item: ElementRef<'_>) -> Result<i64, SourceError> {
+fn chapter_date(item: ElementRef<'_>, dates: DateFormat) -> Result<i64, SourceError> {
     let span_sel = parse_selector("span")?;
     let text = item
         .select(&span_sel)
         .last()
         .map(jsoup_text)
         .filter(|text| !text.is_empty());
-    Ok(text.map_or(0, |text| parse_day_month_year(&text)))
+    let numeric = match dates {
+        DateFormat::Numeric => text,
+        DateFormat::PortugueseMonths => text.and_then(|text| portuguese_numeric_date(&text)),
+    };
+    Ok(numeric.map_or(0, |text| parse_day_month_year(&text)))
+}
+
+const PORTUGUESE_MONTHS: [(&str, &str); 12] = [
+    ("janeiro", "01"),
+    ("fevereiro", "02"),
+    ("marco", "03"),
+    ("abril", "04"),
+    ("maio", "05"),
+    ("junho", "06"),
+    ("julho", "07"),
+    ("agosto", "08"),
+    ("setembro", "09"),
+    ("outubro", "10"),
+    ("novembro", "11"),
+    ("dezembro", "12"),
+];
+
+fn portuguese_numeric_date(text: &str) -> Option<String> {
+    let folded = fold_diacritics(&text.to_lowercase());
+    let parts: Vec<&str> = folded.split(" de ").collect();
+    let [day, month, year] = parts.as_slice() else {
+        return None;
+    };
+    let day = day.parse::<i32>().ok()?;
+    let year = year.parse::<i32>().ok()?;
+    let (_, month) = PORTUGUESE_MONTHS.iter().find(|(name, _)| name == month)?;
+    Some(format!("{day:02}/{month}/{year}"))
+}
+
+fn fold_diacritics(text: &str) -> String {
+    text.chars()
+        .filter(|c| !('\u{300}'..='\u{36f}').contains(c))
+        .map(|c| match c {
+            'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            'ñ' => 'n',
+            other => other,
+        })
+        .collect()
 }
 
 fn parse_day_month_year(text: &str) -> i64 {

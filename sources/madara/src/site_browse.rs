@@ -403,7 +403,7 @@ impl Madara {
         } else if site.has(Quirk::FilterFromSearch) {
             format!("{}/?s=&post_type=wp-manga", self.base_url())
         } else {
-            self.archive_root()
+            self.archive_root().await?
         };
         let response = self.send(ext_common::Request::get(url)).await?.success()?;
         let mut genres = self.parse_site_genres(&self.document(&response)?);
@@ -650,7 +650,9 @@ impl Madara {
             return Ok(MangasPage::default());
         }
         let routes = self.cached_genres().unwrap_or_default();
-        let url = self.site_archive_url(page, mode, query, changes, &routes)?;
+        let url = self
+            .site_archive_url(page, mode, query, changes, &routes)
+            .await?;
         let use_cards = self.site.has(Quirk::SearchQueryPage) && !query.trim().is_empty();
         let (mangas, has_next_page) = {
             let doc = self.get_doc(url.into()).await?;
@@ -726,7 +728,7 @@ impl Madara {
         })
     }
 
-    fn site_archive_url(
+    async fn site_archive_url(
         &self,
         page: i32,
         mode: &Browse,
@@ -763,7 +765,7 @@ impl Madara {
                 site.archive_page_parameter.as_deref().unwrap_or("page"),
                 page,
             );
-            crate::url(&self.archive_root())?
+            crate::url(&self.archive_root().await?)?
         } else if search && site.has(Quirk::MatureCookie) {
             self.slug_search_url(page, query, changes, routes, &mut form)?
         } else if site.has(Quirk::QueryPageArchive) {
@@ -774,7 +776,7 @@ impl Madara {
                 self.resolve("/")?
             } else {
                 add(&mut form, &site.order_query_parameter, order);
-                crate::url(self.archive_root().trim_end_matches('/'))?
+                crate::url(self.archive_root().await?.trim_end_matches('/'))?
             };
             append_page(
                 &mut form,
@@ -792,9 +794,10 @@ impl Madara {
                 add(&mut form, "genre", &route.slug);
             }
             add(&mut form, &site.search_query_parameter, query);
-            html_page_url(crate::url(&self.archive_root())?, page)
+            html_page_url(crate::url(&self.archive_root().await?)?, page)
         } else {
-            self.other_archive_url(page, mode, query, changes, routes, &mut form)?
+            self.other_archive_url(page, mode, query, changes, routes, &mut form)
+                .await?
         };
         if !form.is_empty() {
             url.set_query(Some(form.as_str()));
@@ -836,7 +839,7 @@ impl Madara {
         Ok(html_page_url(self.resolve(&path)?, page))
     }
 
-    fn other_archive_url(
+    async fn other_archive_url(
         &self,
         page: i32,
         mode: &Browse,
@@ -849,12 +852,16 @@ impl Madara {
         let search = matches!(mode, Browse::Search);
         let order = listing_order(site, mode, changes);
         let direct = !query.trim().is_empty();
-        let archive = crate::url(&self.archive_root())?;
+        let archive = crate::url(&self.archive_root().await?)?;
         if search && site.has(Quirk::TagPageFilters) {
-            return self.tag_search_url(page, query, changes, routes, form);
+            return self
+                .tag_search_url(page, query, changes, routes, form)
+                .await;
         }
         if search && site.has(Quirk::LanguageArchiveFilters) {
-            return self.language_search_url(page, query, changes, routes, form);
+            return self
+                .language_search_url(page, query, changes, routes, form)
+                .await;
         }
         let mut url = if site.has(Quirk::AdvancedSearchOnly) && search {
             form.add(&site.search_query_parameter, query);
@@ -902,7 +909,7 @@ impl Madara {
         Ok(url)
     }
 
-    fn tag_search_url(
+    async fn tag_search_url(
         &self,
         page: i32,
         query: &str,
@@ -935,7 +942,10 @@ impl Madara {
                 "m_orderby",
                 if order.is_empty() { "latest" } else { order },
             );
-            return Ok(html_page_url(crate::url(&self.archive_root())?, page));
+            return Ok(html_page_url(
+                crate::url(&self.archive_root().await?)?,
+                page,
+            ));
         }
         form.add("s", query);
         form.add("post_type", "wp-manga");
@@ -952,7 +962,7 @@ impl Madara {
         Ok(html_page_url(self.base()?, page))
     }
 
-    fn language_search_url(
+    async fn language_search_url(
         &self,
         page: i32,
         query: &str,
@@ -976,7 +986,7 @@ impl Madara {
             }
             match genre {
                 Some(genre) => self.resolve(&genre.path)?,
-                None => crate::url(&self.archive_root())?,
+                None => crate::url(&self.archive_root().await?)?,
             }
         } else {
             form.add("s", query);

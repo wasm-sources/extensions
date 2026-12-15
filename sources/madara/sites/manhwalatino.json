@@ -1,0 +1,34 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.es.manhwalatino",
+    "name": "Manhwa-Latino",
+    "lang": "es",
+    "versionCode": 106076,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 3548601371328353875,
+      "name": "Manhwa-Latino",
+      "lang": "es",
+      "baseUrl": "https://manhwa-latino.com",
+      "mirrors": [
+        "https://manhwa-latino.com",
+        "https://manhwa-es.com"
+      ],
+      "chapterUrlSelector": "div.mini-letters > a",
+      "mangaDetailsSelectorStatus": "div.post-content_item:contains(Estado del comic) > div.summary-content",
+      "mangaDetailsSelectorDescription": "div.post-content_item:contains(Resumen) div.summary-container",
+      "pageListParseSelector": "div.page-break img.wp-manga-chapter-img",
+      "rateLimit": {
+        "permits": 1,
+        "seconds": 2,
+        "scope": "all"
+      },
+      "quirks": [
+        "htmlArchive",
+        "rateLimited"
+      ]
+    }
+  ]
+}

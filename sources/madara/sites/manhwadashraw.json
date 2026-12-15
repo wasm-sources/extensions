@@ -1,0 +1,28 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.all.manhwadashraw",
+    "name": "Manhwa-raw",
+    "lang": "all",
+    "versionCode": 106069,
+    "contentWarning": 2
+  },
+  "sites": [
+    {
+      "id": 5617855959190673282,
+      "name": "Manhwa-raw",
+      "lang": "all",
+      "baseUrl": "https://manhwa-raw.com",
+      "mangaDetailsSelectorStatus": "div.post-content_item:contains(Status) > div.summary-content",
+      "mangaDetailsSelectorDescription": "div.post-content_item:contains(Summary) div.summary-container",
+      "pageListParseSelector": ".reading-content img.wp-manga-chapter-img",
+      "archivePathFromHome": true,
+      "quirks": [
+        "htmlArchive",
+        "titleHasTypeSuffix",
+        "monthDayDates",
+        "answerReaderChecks",
+        "tokenSearch"
+      ]
+    }
+  ]
+}

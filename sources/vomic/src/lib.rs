@@ -15,12 +15,14 @@ use ext_common::api::{
 };
 use ext_common::{Net, Request};
 use tokio::sync::mpsc::Sender;
+use url::{Url, form_urlencoded};
 
-use crate::dto::{Envelope, LoginPayload, Manga, Pages, Token};
+use crate::dto::{Envelope, LoginPayload, LoginResult, Manga, Pages};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://vomicmh.com";
+const BASE_HOST: &str = "vomicmh.com";
 const API_URL: &str = "https://api.vomicmh.com/pics_new/pics";
 const SOURCE_ID: i64 = 5_428_862_423_208_834_108;
 const MANGA_LIMIT: i32 = 20;
@@ -65,6 +67,7 @@ pub struct Vomic {
     net: Net,
     now: Clock,
     settings: Mutex<Settings>,
+    login_lock: tokio::sync::Mutex<()>,
 }
 
 impl Vomic {
@@ -84,7 +87,33 @@ impl Vomic {
             net,
             now,
             settings: Mutex::new(Settings::default()),
+            login_lock: tokio::sync::Mutex::new(()),
         }
+    }
+
+    async fn manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
+        let host = url.host_str().unwrap_or_default();
+        if host.strip_prefix("www.").unwrap_or(host) != BASE_HOST {
+            return Ok(None);
+        }
+        let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
+        let (kind, id) = match segments.as_slice() {
+            [kind, id, ..] => (*kind, *id),
+            _ => return Ok(None),
+        };
+        if !matches!(kind, "detail" | "chapter") {
+            return Ok(None);
+        }
+        let Ok(id) = id.parse::<i32>() else {
+            return Ok(None);
+        };
+        let details: Manga = self
+            .fetch(format!(
+                "{API_URL}/c/getCartoonInfoV1?car_id={}",
+                encode(&id.to_string())
+            ))
+            .await?;
+        Ok(Some(details.to_smanga()))
     }
 
     fn token(&self) -> String {
@@ -93,11 +122,24 @@ impl Vomic {
             .map_or_else(|_| String::new(), |settings| settings.token.clone())
     }
 
+    fn credentials(&self) -> (String, String) {
+        self.settings.lock().map_or_else(
+            |_| (String::new(), String::new()),
+            |settings| (settings.email.clone(), settings.password.clone()),
+        )
+    }
+
     fn api_request(&self, url: String) -> Request {
+        let query = url
+            .split_once('?')
+            .map_or_else(String::new, |(_, query)| query.to_owned());
+        self.signed(Request::get(url), &query)
+    }
+
+    fn signed(&self, request: Request, query: &str) -> Request {
         let timestamp = ((self.now)() / 1000).to_string();
-        let query = url.split_once('?').map_or("", |(_, query)| query);
         let signature = sign::sign(query, &timestamp).unwrap_or_default();
-        Request::get(url)
+        request
             .header("user-agent", "Dart/3.13 (dart:io)")
             .header("platform", "android")
             .header("hide-content", "0")
@@ -105,6 +147,15 @@ impl Vomic {
             .header("version", "1.2.1")
             .header("t", timestamp)
             .header("s", signature)
+    }
+
+    fn chapter_info_request(&self, chapter_id: &str) -> Request {
+        let token = self.token();
+        self.api_request(format!(
+            "{API_URL}/c/getChapterInfo?c_id={}",
+            encode(chapter_id)
+        ))
+        .header("Authorization", format!("Bearer {token}"))
     }
 
     async fn fetch<T: serde::de::DeserializeOwned>(&self, url: String) -> Result<T, SourceError> {
@@ -115,43 +166,43 @@ impl Vomic {
         envelope.result()
     }
 
-    async fn login(&self) -> Result<(), SourceError> {
-        let (email, password) = self.settings.lock().map_or_else(
-            |_| (String::new(), String::new()),
-            |settings| (settings.email.clone(), settings.password.clone()),
-        );
+    async fn login(&self, stale_token: &str) -> Result<(), SourceError> {
+        let _guard = self.login_lock.lock().await;
+        if self.token() != stale_token {
+            return Ok(());
+        }
+        let (email, password) = self.credentials();
         if email.is_empty() || password.is_empty() {
-            return Err(SourceError::Io {
-                host_unreachable: false,
-            });
+            return Err(SourceError::Other(
+                "java.lang.Exception: 请在设置中填写邮箱和密码以访问内容".to_owned(),
+            ));
         }
         let body = serde_json::to_vec(&LoginPayload {
             identity: &email,
             password: &password,
         })
         .map_err(|error| SourceError::Other(error.to_string()))?;
-        let request = Request::post(format!("{API_URL}/login"), body)
-            .header("Content-Type", "application/json")
-            .header("user-agent", "Dart/3.13 (dart:io)")
-            .header("platform", "android")
-            .header("hide-content", "0")
-            .header("name", "pics")
-            .header("version", "1.2.1");
+        let signed_query = form_urlencoded::Serializer::new(String::new())
+            .append_pair("identity", &email)
+            .append_pair("password", &password)
+            .finish();
+        let request = self.signed(
+            Request::post(format!("{API_URL}/login"), body)
+                .header("Content-Type", "application/json"),
+            &signed_query,
+        );
         let response = self.net.send(request).await?.success()?;
-        let envelope: Envelope<Token> = serde_json::from_slice(&response.body)
-            .map_err(|error| SourceError::Other(format!("login: {error}")))?;
-        let token = envelope.result()?;
+        let token = serde_json::from_slice::<LoginResult>(&response.body)
+            .map_err(|error| SourceError::Other(format!("login: {error}")))?
+            .result()?;
         if let Ok(mut settings) = self.settings.lock() {
-            settings.token = token.token;
+            settings.token = token;
         }
         Ok(())
     }
 
     fn build_preferences(&self) -> Vec<Preference> {
-        let (email, password) = self.settings.lock().map_or_else(
-            |_| (String::new(), String::new()),
-            |settings| (settings.email.clone(), settings.password.clone()),
-        );
+        let (email, password) = self.credentials();
         vec![
             Preference::EditTextPreference {
                 key: Some(PREF_EMAIL.to_owned()),
@@ -244,6 +295,7 @@ impl Source for Vomic {
         if let (0 | 1, PrefValue::Text(text)) = (position, value)
             && let Ok(mut settings) = self.settings.lock()
         {
+            settings.token.clear();
             if position == 0 {
                 settings.email = text;
             } else {
@@ -280,6 +332,13 @@ impl Source for Vomic {
         query: &str,
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Some(url) = query_is_url(query) {
+            let mangas = self.manga_by_url(&url).await?.into_iter().collect();
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
         let url = if query.is_empty() {
             format!(
                 "{API_URL}/c/getCartoonList?page={page}&limit={MANGA_LIMIT}&sort={}&process={}&creativity={}&region={}&dis_type={}&cat_id=0",
@@ -317,7 +376,10 @@ impl Source for Vomic {
     ) -> Result<MangaUpdate, SourceError> {
         let id = manga.url;
         let details: Manga = self
-            .fetch(format!("{API_URL}/c/getCartoonInfoV1?car_id={id}"))
+            .fetch(format!(
+                "{API_URL}/c/getCartoonInfoV1?car_id={}",
+                encode(&id)
+            ))
             .await?;
         Ok(MangaUpdate {
             manga: details.to_smanga(),
@@ -348,22 +410,13 @@ impl Source for Vomic {
             .url
             .split_once('/')
             .map_or(chapter.url.as_str(), |(_, id)| id);
-        let url = format!("{API_URL}/c/getChapterInfo?c_id={chapter_id}");
-        let token = self.token();
-        let request = self
-            .api_request(url.clone())
-            .header("Authorization", format!("Bearer {token}"));
-        let response = self.net.send(request).await?;
-        let response = if (200..300).contains(&response.code) {
-            response
-        } else {
-            self.login().await?;
-            let token = self.token();
-            let retry = self
-                .api_request(url)
-                .header("Authorization", format!("Bearer {token}"));
-            self.net.send(retry).await?.success()?
-        };
+        let used_token = self.token();
+        let mut response = self.net.send(self.chapter_info_request(chapter_id)).await?;
+        if response.code == 401 {
+            self.login(&used_token).await?;
+            response = self.net.send(self.chapter_info_request(chapter_id)).await?;
+        }
+        let response = response.success()?;
         let envelope: Envelope<Pages> = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("pages: {error}")))?;
         let pages = envelope.result()?;
@@ -417,6 +470,12 @@ impl Source for Vomic {
             .success()?
             .into_fetched())
     }
+}
+
+fn query_is_url(query: &str) -> Option<Url> {
+    Url::parse(query)
+        .ok()
+        .filter(|url| matches!(url.scheme(), "http" | "https"))
 }
 
 fn encode(value: &str) -> String {

@@ -19,13 +19,19 @@ const STATUS: Options<'static> = &[
     ("Hiatus", "hiatus"),
     ("Dropped", "dropped"),
 ];
-const ORDER: Options<'static> = &[
+pub const ORDER: Options<'static> = &[
     ("Default", ""),
     ("A-Z", "title"),
     ("Z-A", "titlereverse"),
     ("Latest Update", "update"),
     ("Latest Added", "latest"),
     ("Popular", "popular"),
+];
+pub const LECTOR_TYPES: Options<'static> = &[
+    ("All", "all"),
+    ("Hentai", "hentai"),
+    ("Yaoi", "yaoi"),
+    ("Yuri", "yuri"),
 ];
 
 fn statuses(site: &Site) -> Options<'static> {
@@ -165,6 +171,9 @@ fn genre_group(site: &Site, genres: &Genres) -> Filter {
 }
 
 pub fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
+    if site.has(Quirk::RizzComicApi) {
+        return crate::rizz::filters();
+    }
     if site.has(Quirk::SearchPathAndGenreLinks) {
         return match genres.filter(|genres| !genres.is_empty()) {
             Some(genres) => vec![
@@ -182,7 +191,13 @@ pub fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
             None => Vec::new(),
         };
     }
-    let mut filters = if site.has(Quirk::MihentaiFilters) {
+    let mut filters = if site.has(Quirk::LectorHentaiListing) {
+        vec![
+            separator(),
+            select(site, "Type", LECTOR_TYPES),
+            select(site, "Sort By", orders(site)),
+        ]
+    } else if site.has(Quirk::MihentaiFilters) {
         vec![
             select(site, "Status", statuses(site)),
             select(site, "Type", types(site)),
@@ -242,7 +257,7 @@ fn change(changes: &[FilterChange], position: i32) -> Option<&FilterChange> {
         .find(|change| change.position == position)
 }
 
-fn selected<'a>(changes: &[FilterChange], position: i32, options: Options<'a>) -> &'a str {
+pub fn selected<'a>(changes: &[FilterChange], position: i32, options: Options<'a>) -> &'a str {
     change(changes, position)
         .and_then(|c| c.select_state)
         .and_then(|state| usize::try_from(state).ok())

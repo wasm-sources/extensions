@@ -8,6 +8,7 @@ use url::Url;
 
 use crate::date::parse_date;
 use crate::html::{abs, attr, error, first, own_text, select, strip_domain, text};
+use crate::lector;
 use crate::sites::{Quirk, Site};
 
 static POST_ID: LazyLock<Option<Regex>> = LazyLock::new(|| {
@@ -105,6 +106,11 @@ pub fn list_entry(el: ElementRef<'_>, base: &Url, site: &Site) -> Result<SManga,
             .filter(|s| !s.is_empty())
     {
         title = value;
+    }
+    if site.has(Quirk::LectorHentaiListing) {
+        title = first(el, ".tt")?
+            .map(text)
+            .ok_or_else(|| error("missing title"))?;
     }
     if site.has(Quirk::PreferPostImage)
         && let Some(post) = first(el, "img.ts-post-image")?
@@ -253,16 +259,21 @@ pub fn parse_details(
         site,
     )?;
     manga.description = description(root, site)?;
-    let mut genres = select(
-        root,
-        site.series_genre_selector
-            .as_deref()
-            .unwrap_or(GENRE_SELECTOR),
-    )?
-    .into_iter()
-    .map(text)
-    .filter(|genre| !site.has(Quirk::MiauScan) || !genre.to_lowercase().contains("português"))
-    .collect::<Vec<_>>();
+    let mut genres = if site.has(Quirk::LectorHentaiDetails) {
+        lector::genre_names(doc)?
+    } else {
+        select(
+            root,
+            site.series_genre_selector
+                .as_deref()
+                .unwrap_or(GENRE_SELECTOR),
+        )?
+        .into_iter()
+        .map(text)
+        .collect()
+    };
+    genres
+        .retain(|genre| !site.has(Quirk::MiauScan) || !genre.to_lowercase().contains("português"));
     if let Some(kind) = first_metadata(
         root,
         site.series_type_selector.as_deref(),
@@ -312,6 +323,9 @@ pub fn parse_details(
     )?);
     if site.has(Quirk::KomikindoThumbnail) {
         manga.thumbnail_url = manga.thumbnail_url.as_deref().and_then(resize_cover);
+    }
+    if site.has(Quirk::LectorHentaiDetails) {
+        lector::apply_details(&mut manga, doc)?;
     }
     Ok(manga)
 }
@@ -392,7 +406,7 @@ fn title_genre(genre: &str, lang: &str) -> String {
     (first + chars.as_str()).trim().to_owned()
 }
 
-fn parse_status(value: Option<&str>, site: &Site) -> i32 {
+pub fn parse_status(value: Option<&str>, site: &Site) -> i32 {
     let lower = value.unwrap_or_default().to_lowercase();
     if site.has(Quirk::SummerToon) {
         return match lower.as_str() {

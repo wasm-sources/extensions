@@ -83,7 +83,7 @@ mod tests {
         assert_eq!(hwago.lang, "id");
         let lumos = site("lumoskomik").unwrap();
         assert_eq!(lumos.id, 2_530_259_860_313_477_889);
-        assert_eq!(lumos.base_url, "https://03.lumosgg.com");
+        assert_eq!(lumos.base_url, "https://01.lumosgg.top");
         assert_eq!(lumos.lang, "id");
     }
 }

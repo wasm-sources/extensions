@@ -2,6 +2,7 @@
 mod wasm;
 
 use std::sync::{Arc, LazyLock, Mutex};
+use std::time::Duration;
 
 use async_trait::async_trait;
 use chrono::{FixedOffset, NaiveDate, TimeZone};
@@ -10,6 +11,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo, TriState,
 };
+use ext_common::markdown::MarkdownDescription;
 use ext_common::{Net, Request};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
@@ -22,6 +24,8 @@ const BASE_URL: &str = "https://mangakatana.com";
 const SOURCE_ID: i64 = 3_170_561_626_848_540_385;
 const SERVER_PREF: &str = "server_preference";
 const HOST_OFFSET_SECS: i32 = 7 * 3600;
+const EMPTY_PAGE_RETRIES: u32 = 3;
+const EMPTY_PAGE_DELAY_SECS: u64 = 3;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_UNKNOWN: i32 = 0;
@@ -157,13 +161,41 @@ impl Mangakatana {
         }
     }
 
-    async fn get_doc(&self, url: &str) -> Result<(Html, Url), SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
+    async fn get_doc(&self, url: &str, accept_not_found: bool) -> Result<(Html, Url), SourceError> {
+        let mut retries: u32 = 0;
+        loop {
+            if let Some(page) = self.fetch_page(url, accept_not_found).await? {
+                return Ok(page);
+            }
+            if retries == EMPTY_PAGE_RETRIES {
+                return Err(SourceError::Other(
+                    "The site sent an empty page, try again later".to_owned(),
+                ));
+            }
+            retries += 1;
+            sleep_secs(EMPTY_PAGE_DELAY_SECS).await;
+        }
+    }
+
+    async fn fetch_page(
+        &self,
+        url: &str,
+        accept_not_found: bool,
+    ) -> Result<Option<(Html, Url)>, SourceError> {
+        let response = self.net.send(Request::get(url)).await?;
+        let response = if accept_not_found && response.code == 404 {
+            response
+        } else {
+            response.success()?
+        };
         let doc = Html::parse_document(&response.text());
+        if !has_body_children(&doc)? {
+            return Ok(None);
+        }
         let base = Url::parse(&response.url).map_err(|error| {
             SourceError::Other(format!("invalid url {}: {error}", response.url))
         })?;
-        Ok((doc, base))
+        Ok(Some((doc, base)))
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
@@ -417,10 +449,6 @@ fn normalize_ws(raw: &str) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
-    elements.map(jsoup_text).collect::<Vec<_>>().join(" ")
-}
-
 fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
@@ -503,7 +531,7 @@ fn parse_status(raw: Option<&str>) -> i32 {
     }
 }
 
-fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
     let title_sel = selector("h1.heading")?;
     let author_sel = selector(".author")?;
     let summary_sel = selector(".summary > p")?;
@@ -521,12 +549,18 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .map(jsoup_text)
         .collect::<Vec<_>>()
         .join(", ");
-    let mut description = elements_text(doc.select(&summary_sel));
-    let alt_names = elements_text(doc.select(&alt_sel));
-    if !alt_names.is_empty() {
-        description.push_str("\n\nAlt name(s): ");
-        description.push_str(&alt_names);
+    let mut md = MarkdownDescription::default();
+    if let Some(summary) = doc.select(&summary_sel).next() {
+        md.description_html(&summary.inner_html(), base.as_str(), false);
     }
+    let alt_names: Vec<String> = doc
+        .select(&alt_sel)
+        .next()
+        .map_or_else(String::new, jsoup_text)
+        .split(" ; ")
+        .map(str::to_owned)
+        .collect();
+    md.alt_titles(&alt_names, "Alternative Names");
     let status = parse_status(doc.select(&status_sel).next().map(jsoup_text).as_deref());
     let genre = doc
         .select(&genre_sel)
@@ -534,9 +568,10 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .collect::<Vec<_>>()
         .join(", ");
     Ok(SManga {
+        url: url.to_owned(),
         title: Some(title),
-        author: Some(author),
-        description: Some(description),
+        author: (!author.is_empty()).then_some(author),
+        description: md.build(),
         genre: Some(genre),
         status,
         thumbnail_url: parse_thumbnail(doc, base)?,
@@ -694,13 +729,15 @@ impl Source for Mangakatana {
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
         let (doc, base) = self
-            .get_doc(&format!("{BASE_URL}/manga/page/{page}"))
+            .get_doc(&format!("{BASE_URL}/manga/page/{page}"), false)
             .await?;
         parse_manga_list(&doc, &base)
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.get_doc(&format!("{BASE_URL}/page/{page}")).await?;
+        let (doc, base) = self
+            .get_doc(&format!("{BASE_URL}/page/{page}"), false)
+            .await?;
         parse_manga_list(&doc, &base)
     }
 
@@ -711,19 +748,10 @@ impl Source for Mangakatana {
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         let url = Self::search_url(page, query, filters)?;
-        let (doc, base) = self.get_doc(&url).await?;
-        if is_manga_path(&url) {
-            let title = doc
-                .select(&selector("h1.heading")?)
-                .next()
-                .map(jsoup_text)
-                .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
-            let manga = SManga {
-                url: strip_origin(&url),
-                title: Some(title),
-                thumbnail_url: parse_thumbnail(&doc, &base)?,
-                ..SManga::default()
-            };
+        let (doc, base) = self.get_doc(&url, true).await?;
+        if is_manga_path(&base) {
+            let mut manga = parse_details(&doc, &base, base.path())?;
+            manga.initialized = true;
             return Ok(MangasPage {
                 mangas: vec![manga],
                 has_next_page: false,
@@ -739,8 +767,10 @@ impl Source for Mangakatana {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let (doc, base) = self.get_doc(&format!("{BASE_URL}{}", manga.url)).await?;
-        let mut details = parse_details(&doc, &base)?;
+        let (doc, base) = self
+            .get_doc(&format!("{BASE_URL}{}", manga.url), false)
+            .await?;
+        let mut details = parse_details(&doc, &base, &manga.url)?;
         details.initialized = true;
         let chapters = parse_chapters(&doc, &base)?;
         Ok(MangaUpdate {
@@ -764,7 +794,7 @@ impl Source for Mangakatana {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let url = format!("{BASE_URL}{}{}", chapter.url, self.server_suffix());
-        let (doc, _base) = self.get_doc(&url).await?;
+        let (doc, _base) = self.get_doc(&url, false).await?;
         parse_pages(&doc)
     }
 
@@ -793,14 +823,26 @@ impl Source for Mangakatana {
     }
 }
 
-fn is_manga_path(url: &str) -> bool {
-    let Ok(parsed) = Url::parse(url) else {
-        return false;
-    };
-    let segments: Vec<&str> = parsed
-        .path_segments()
-        .map_or_else(Vec::new, Iterator::collect);
-    segments.first() == Some(&"manga") && segments.get(1) != Some(&"page")
+fn is_manga_path(url: &Url) -> bool {
+    let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
+    segments.first() == Some(&"manga") && segments.get(1).is_some_and(|segment| *segment != "page")
+}
+
+fn has_body_children(doc: &Html) -> Result<bool, SourceError> {
+    Ok(doc
+        .select(&selector("body")?)
+        .next()
+        .is_some_and(|body| body.children().any(|node| node.value().is_element())))
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+async fn sleep_secs(secs: u64) {
+    tokio::time::sleep(Duration::from_secs(secs)).await;
+}
+
+#[cfg(target_arch = "wasm32")]
+async fn sleep_secs(secs: u64) {
+    std::thread::sleep(Duration::from_secs(secs));
 }
 
 #[cfg(test)]
@@ -882,5 +924,14 @@ mod tests {
             url,
             "https://mangakatana.com/manga/page/1?filter=1&include=action&include_mode=and&order=latest&status=1&chapters=e1"
         );
+    }
+
+    #[test]
+    fn only_manga_pages_count_as_search_redirects() {
+        let page = |path: &str| Url::parse(&format!("{BASE_URL}{path}")).expect("test url");
+        assert!(is_manga_path(&page("/manga/aishiteru-uso-dakedo.10797")));
+        assert!(!is_manga_path(&page("/manga/page/2")));
+        assert!(!is_manga_path(&page("/manga")));
+        assert!(!is_manga_path(&page("/page/2?search=love")));
     }
 }

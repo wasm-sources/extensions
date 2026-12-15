@@ -70,6 +70,10 @@ pub struct Site {
     #[serde(default = "page_selector")]
     pub page_selector: String,
     #[serde(default)]
+    pub list_url: Option<String>,
+    #[serde(default = "alt_list_selector")]
+    pub list_selector: String,
+    #[serde(default)]
     pub quirks: Vec<Quirk>,
 }
 
@@ -136,6 +140,11 @@ pub enum Quirk {
     KoreliPaidChapters,
     TitleFromCard,
     VariableSlug,
+    LectorHentaiListing,
+    LectorHentaiDetails,
+    LectorHentaiChapter,
+    RizzComicApi,
+    HijalaPairedPages,
 }
 
 const fn first_version() -> i32 {
@@ -178,6 +187,9 @@ fn chapter_selector() -> String {
 }
 fn page_selector() -> String {
     "div#readerarea img".to_owned()
+}
+fn alt_list_selector() -> String {
+    "div#content div.soralist ul li a.series".to_owned()
 }
 
 pub fn descriptor(path: &Path) -> Result<Descriptor<Site>, String> {
@@ -261,8 +273,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 104);
-        assert_eq!(sites, 105);
+        assert_eq!(files, 108);
+        assert_eq!(sites, 109);
     }
 
     #[test]

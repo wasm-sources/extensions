@@ -1,4 +1,5 @@
 use ext_common::api::{SChapter, SManga};
+use ext_common::markdown::MarkdownDescription;
 use serde::Deserialize;
 use url::Url;
 
@@ -90,12 +91,16 @@ impl Product {
                 serde_json::Value::String("1".to_owned()),
             );
         }
+        let mut description = MarkdownDescription::default();
+        if let Some(explanation) = &self.explanation {
+            description.description_html(explanation, "", false);
+        }
         SManga {
             url: self
                 .official_work_id
                 .map_or_else(|| self.key.clone(), |id| id.to_string()),
             title: Some(self.title.clone()),
-            description: self.explanation.as_deref().map(html_text),
+            description: description.build(),
             author: self.author_name.clone(),
             thumbnail_url: self.image_url.as_deref().map(strip_two_segments),
             memo,
@@ -127,38 +132,22 @@ pub struct OfficialWork {
 impl OfficialWork {
     #[must_use]
     pub fn to_smanga(&self) -> SManga {
-        let mut description = String::new();
+        let mut description = MarkdownDescription::default();
         if let Some(raw) = &self.description {
-            description.push_str(&html_text(raw));
+            description.description_html(raw, "", false);
         }
-        if let Some(name) = self
-            .magazine
-            .as_ref()
-            .map(|magazine| magazine.name.as_str())
-            && !name.is_empty()
-        {
-            description.push_str("\n\nMagazine: ");
-            description.push_str(name);
-        }
-        let categories = self.categories.as_ref().map(|categories| {
-            categories
-                .iter()
-                .map(|category| category.name.clone())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
-        let tags = self.tags.as_ref().map(|tags| {
-            tags.iter()
-                .map(|tag| tag.name.clone())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        description.field(
+            "掲載誌",
+            self.magazine
+                .as_ref()
+                .map(|magazine| magazine.name.as_str()),
+        );
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
-            description: Some(description),
+            description: description.build(),
             author: self.author.clone(),
-            genre: Some(combine_genres(categories, tags)),
+            genre: genre_names(self.categories.as_ref(), self.tags.as_ref()),
             thumbnail_url: self.image.as_ref().and_then(|image| image.main_big.clone()),
             ..SManga::default()
         }
@@ -298,6 +287,14 @@ pub struct ReadingEpisode {
 #[derive(Deserialize)]
 pub struct Page {
     pub url: String,
+    #[serde(default)]
+    pub key: Option<String>,
+    #[serde(default = "default_grid_size", rename = "gridsize")]
+    pub grid_size: u32,
+}
+
+const fn default_grid_size() -> u32 {
+    32
 }
 
 #[derive(Deserialize)]
@@ -311,90 +308,14 @@ pub struct Category {
     pub name: String,
 }
 
-fn html_text(raw: &str) -> String {
-    let fragment = scraper::Html::parse_fragment(raw);
-    let mut out = String::new();
-    append_element(fragment.root_element(), &mut out);
-    normalize(&out)
-}
-
-fn append_element(element: scraper::ElementRef<'_>, out: &mut String) {
-    for node in element.children() {
-        match node.value() {
-            scraper::Node::Text(text) => out.push_str(&text.text),
-            scraper::Node::Element(inner) if inner.name() == "br" => out.push(' '),
-            _ => {
-                if let Some(child) = scraper::ElementRef::wrap(node) {
-                    let block = is_block(child.value().name());
-                    append_element(child, out);
-                    if block {
-                        out.push(' ');
-                    }
-                }
-            }
-        }
-    }
-}
-
-fn is_block(name: &str) -> bool {
-    matches!(
-        name,
-        "address"
-            | "article"
-            | "aside"
-            | "blockquote"
-            | "div"
-            | "dl"
-            | "fieldset"
-            | "figcaption"
-            | "figure"
-            | "footer"
-            | "form"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "h5"
-            | "h6"
-            | "header"
-            | "hr"
-            | "li"
-            | "main"
-            | "nav"
-            | "ol"
-            | "p"
-            | "pre"
-            | "section"
-            | "table"
-            | "ul"
-    )
-}
-
-fn normalize(raw: &str) -> String {
-    let mut out = String::with_capacity(raw.len());
-    let mut pending_space = false;
-    for character in raw.chars() {
-        if matches!(
-            character,
-            ' ' | '\t' | '\n' | '\r' | '\u{000C}' | '\u{00A0}'
-        ) {
-            pending_space = !out.is_empty();
-        } else {
-            if pending_space {
-                out.push(' ');
-                pending_space = false;
-            }
-            out.push(character);
-        }
-    }
-    out
-}
-
-fn combine_genres(categories: Option<String>, tags: Option<String>) -> String {
-    match categories {
-        Some(categories) => format!("{categories}{}", tags.unwrap_or_else(|| "null".to_owned())),
-        None => tags.unwrap_or_else(|| "null".to_owned()),
-    }
+fn genre_names(categories: Option<&Vec<Genres>>, tags: Option<&Vec<Genres>>) -> Option<String> {
+    let names: Vec<&str> = categories
+        .into_iter()
+        .flatten()
+        .chain(tags.into_iter().flatten())
+        .map(|genre| genre.name.as_str())
+        .collect();
+    (!names.is_empty()).then(|| names.join(", "))
 }
 
 #[must_use]
@@ -435,16 +356,23 @@ mod tests {
     }
 
     #[test]
-    fn genre_concatenation_keeps_the_original_bug() {
+    fn genres_join_categories_then_tags() {
+        let categories = vec![Genres {
+            name: "ファンタジー".to_owned(),
+        }];
+        let tags = vec![
+            Genres {
+                name: "アクション".to_owned(),
+            },
+            Genres {
+                name: "聖女".to_owned(),
+            },
+        ];
         assert_eq!(
-            combine_genres(
-                Some("ファンタジー, アクション".to_owned()),
-                Some("聖女".to_owned())
-            ),
-            "ファンタジー, アクション聖女"
+            genre_names(Some(&categories), Some(&tags)).as_deref(),
+            Some("ファンタジー, アクション, 聖女")
         );
-        assert_eq!(combine_genres(None, Some("聖女".to_owned())), "聖女");
-        assert_eq!(combine_genres(None, None), "null");
+        assert_eq!(genre_names(None, None), None);
     }
 
     #[test]
@@ -466,7 +394,13 @@ mod tests {
     }
 
     #[test]
-    fn description_html_is_flattened() {
-        assert_eq!(html_text("a<br>b <b>c</b>"), "a b c");
+    fn descriptions_keep_paragraph_breaks() {
+        let mut description = MarkdownDescription::default();
+        description.description_html("<p>a</p><p>b</p>", "", false);
+        description.field("掲載誌", Some("誌"));
+        assert_eq!(
+            description.build().as_deref(),
+            Some("a\n\nb\n\n**掲載誌:** 誌")
+        );
     }
 }

@@ -38,7 +38,7 @@ async fn recorded_cases() {
             }
         }
     }
-    assert_eq!(replayed, 47);
+    assert_eq!(replayed, 55);
     assert!(
         all_failures.is_empty(),
         "failed cases: {}",

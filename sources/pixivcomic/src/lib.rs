@@ -2,23 +2,29 @@
 mod wasm;
 
 mod dto;
+mod grid;
 
-use std::collections::HashSet;
 use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use dto::{
-    ApiResponse, CategoryResponse, ChapterResponse, DetailsResponse, PopularResponse,
-    ProductResponse, SeriesResponse, StoreSearchResponse, Variant, ViewerResponse,
+    ApiResponse, CategoryResponse, ChapterResponse, DetailsResponse, OfficialWork, PopularResponse,
+    Product, ProductResponse, Ranking, SeriesResponse, StoreSearchResponse, Variant,
+    ViewerResponse,
 };
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page as SPage, PrefValue, Preference,
     SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
+use image::DynamicImage;
+use image::codecs::jpeg::JpegEncoder;
+use regex::Regex;
+use scraper::{Html, Selector};
 use serde::de::DeserializeOwned;
 use sha2::{Digest, Sha256};
 use tokio::sync::mpsc::Sender;
+use url::Url;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -27,11 +33,15 @@ const API_URL: &str = "https://comic.pixiv.net/api/app";
 const SOURCE_ID: i64 = 2_937_751_339_618_832_603;
 const HIDE_LOCKED_PREF: &str = "hide_locked";
 const FILTER_HINT: &str = "「リセット」をタップしてフィルターを読み込む";
-const HEADER_SEARCH: &str = "Search query replaces the filters below!";
-const HEADER_ONE: &str = "Only one filter can be used at a time!";
+const HEADER_SEARCH: &str = "キーワード検索時はフィルターが無視されます";
+const HEADER_ONE: &str = "フィルターは一度に1つのみ使用できます";
 const PAGE_SIZE: i32 = 30;
-
-static LOADED_POPULAR: LazyLock<Mutex<HashSet<i32>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
+const GRID_KEY_HEADER: &str = "X-Cobalt-Thumber-Parameter-GridShuffle-Key";
+const JPEG_QUALITY: u8 = 95;
+const SCRIPT_ERROR: &str = "ビューアーの仕様が変更されました。拡張機能を更新してください。";
+const READER_LOCKED: &str = "WebViewでログインし、この話を購入してください。";
+static SHUFFLE_SALT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r#"gridsize,"([^"]+)",[\w$]+\.key"#).ok());
 
 pub struct Pixivcomic {
     info: SourceInfo,
@@ -39,8 +49,6 @@ pub struct Pixivcomic {
     now: Clock,
     hide_locked: Mutex<bool>,
     categories: Mutex<Option<Vec<String>>>,
-    serial_has_more: Mutex<bool>,
-    store_has_more: Mutex<bool>,
 }
 
 impl Pixivcomic {
@@ -61,23 +69,11 @@ impl Pixivcomic {
             now,
             hide_locked: Mutex::new(false),
             categories: Mutex::new(None),
-            serial_has_more: Mutex::new(true),
-            store_has_more: Mutex::new(true),
         }
     }
 
     fn hides_locked(&self) -> bool {
         self.hide_locked.lock().is_ok_and(|guard| *guard)
-    }
-
-    fn flag(flag: &Mutex<bool>) -> bool {
-        flag.lock().is_ok_and(|guard| *guard)
-    }
-
-    fn set_flag(flag: &Mutex<bool>, value: bool) {
-        if let Ok(mut guard) = flag.lock() {
-            *guard = value;
-        }
     }
 
     fn cached_categories(&self) -> Option<Vec<String>> {
@@ -174,7 +170,7 @@ impl Pixivcomic {
         let current = self.hides_locked();
         vec![Preference::SwitchPreference {
             key: Some(HIDE_LOCKED_PREF.to_owned()),
-            title: Some("Hide Locked Chapters".to_owned()),
+            title: Some("ロックされた話を非表示".to_owned()),
             summary: None,
             visible: true,
             enabled: true,
@@ -183,10 +179,60 @@ impl Pixivcomic {
         }]
     }
 
+    async fn fetch_shuffle_salt(
+        &self,
+        scripts: &[String],
+        referer: &str,
+    ) -> Result<String, SourceError> {
+        for script in scripts.iter().rev() {
+            let response = self
+                .net
+                .send(Request::get(script.clone()).header("Referer", referer))
+                .await?
+                .success()?;
+            let code = response.text();
+            if let Some(salt) = SHUFFLE_SALT_RE
+                .as_ref()
+                .and_then(|regex| regex.captures(&code))
+                .and_then(|captures| captures.get(1))
+            {
+                return Ok(salt.as_str().to_owned());
+            }
+        }
+        Err(SourceError::Other(SCRIPT_ERROR.to_owned()))
+    }
+
+    async fn fetch_shuffled(
+        &self,
+        url: &str,
+        shuffle: &grid::GridShuffle,
+    ) -> Result<Fetched, SourceError> {
+        let mut bare = Url::parse(url).map_err(|error| SourceError::Other(error.to_string()))?;
+        bare.set_fragment(None);
+        let request =
+            Self::api_request(bare.to_string()).header(GRID_KEY_HEADER, shuffle.key.clone());
+        let response = self.net.send(request).await?.success()?;
+        let image = image::load_from_memory(&response.body).map_err(|_| {
+            SourceError::Other("画像を読み込めませんでした。再試行してください。".to_owned())
+        })?;
+        let unshuffled = grid::unshuffle(&image.to_rgba8(), shuffle);
+        let mut body = Vec::new();
+        let mut encoder = JpegEncoder::new_with_quality(&mut body, JPEG_QUALITY);
+        encoder
+            .encode_image(&DynamicImage::ImageRgba8(unshuffled).to_rgb8())
+            .map_err(|error| {
+                SourceError::Other(format!("Could not encode unshuffled image: {error}"))
+            })?;
+        Ok(Fetched {
+            content_type: "image/jpeg".to_owned(),
+            body,
+        })
+    }
+
     async fn fetch_file(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self
             .net
-            .send(Request::get(url))
+            .send(Self::api_request(url.to_owned()))
             .await?
             .success()?
             .into_fetched())
@@ -202,7 +248,7 @@ fn base_filters() -> Vec<Filter> {
             name: HEADER_ONE.to_owned(),
         },
         Filter::Text {
-            name: "Tag Search".to_owned(),
+            name: "タグ検索".to_owned(),
             default: String::new(),
         },
     ]
@@ -212,7 +258,7 @@ fn filter_list(categories: &[String]) -> Vec<Filter> {
     let mut filters = base_filters();
     if !categories.is_empty() {
         filters.push(Filter::Select {
-            name: "Category".to_owned(),
+            name: "カテゴリー".to_owned(),
             values: categories.to_vec(),
             default: 0,
         });
@@ -265,6 +311,19 @@ fn find_key(value: &serde_json::Value, key: &str) -> Option<String> {
     }
 }
 
+fn chunk_script_urls(html: &str, document_url: &str) -> Result<Vec<String>, SourceError> {
+    let base = Url::parse(document_url).map_err(|error| SourceError::Other(error.to_string()))?;
+    let scripts = Selector::parse("script[src*='/_next/static/chunks/']")
+        .map_err(|error| SourceError::Other(format!("invalid selector: {error:?}")))?;
+    let doc = Html::parse_document(html);
+    Ok(doc
+        .select(&scripts)
+        .filter_map(|script| script.attr("src"))
+        .filter_map(|src| base.join(src).ok())
+        .map(String::from)
+        .collect())
+}
+
 fn has_letters(value: &str) -> bool {
     value.chars().any(char::is_alphabetic)
 }
@@ -309,11 +368,6 @@ impl Source for Pixivcomic {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        if page == 1
-            && let Ok(mut guard) = LOADED_POPULAR.lock()
-        {
-            guard.clear();
-        }
         let count = PAGE_SIZE * page;
         let result: ApiResponse<PopularResponse> = self
             .get_json(format!(
@@ -322,19 +376,9 @@ impl Source for Pixivcomic {
             ))
             .await?;
         let ranking = result.data.ranking;
-        let mut mangas = Vec::new();
-        for item in &ranking {
-            let is_new = LOADED_POPULAR
-                .lock()
-                .is_ok_and(|mut seen| seen.insert(item.id));
-            if is_new {
-                mangas.push(item.to_smanga());
-            }
-        }
-        let has_next_page =
-            !mangas.is_empty() && ranking.len() >= usize::try_from(count).unwrap_or(usize::MAX);
+        let has_next_page = usize::try_from(count).is_ok_and(|count| ranking.len() >= count);
         Ok(MangasPage {
-            mangas,
+            mangas: ranking.iter().map(Ranking::to_smanga).collect(),
             has_next_page,
         })
     }
@@ -382,52 +426,30 @@ impl Source for Pixivcomic {
                 .await;
         }
 
-        if page == 1 {
-            Self::set_flag(&self.serial_has_more, true);
-            Self::set_flag(&self.store_has_more, true);
-        }
-        let serial = if Self::flag(&self.serial_has_more) {
-            let result: ApiResponse<SeriesResponse> = self
-                .get_json(format!(
-                    "{API_URL}/works/search/v2/{}?page={page}",
-                    query_encode(query)
-                ))
-                .await?;
-            Some(result.data)
-        } else {
-            None
-        };
-        let store = if Self::flag(&self.store_has_more) {
-            let result: ApiResponse<StoreSearchResponse> = self
-                .get_json(format!(
-                    "{API_URL}/store/search/v2/{}?page={page}",
-                    query_encode(query)
-                ))
-                .await?;
-            Some(result.data)
-        } else {
-            None
-        };
-        let serial_has_more = serial.as_ref().is_some_and(SeriesResponse::has_next_page);
-        let store_has_more = store
-            .as_ref()
-            .is_some_and(StoreSearchResponse::has_next_page);
-        Self::set_flag(&self.serial_has_more, serial_has_more);
-        Self::set_flag(&self.store_has_more, store_has_more);
-
-        let mut mangas = serial.map_or_else(Vec::new, |serial| {
-            serial
-                .official_works
-                .iter()
-                .map(dto::OfficialWork::to_smanga)
-                .collect::<Vec<_>>()
-        });
-        if let Some(store) = store {
-            mangas.extend(store.products.iter().map(dto::Product::to_smanga));
-        }
+        let serial: ApiResponse<SeriesResponse> = self
+            .get_json(format!(
+                "{API_URL}/works/search/v2/{}?page={page}",
+                query_encode(query)
+            ))
+            .await?;
+        let store: ApiResponse<StoreSearchResponse> = self
+            .get_json(format!(
+                "{API_URL}/store/search/v2/{}?page={page}",
+                query_encode(query)
+            ))
+            .await?;
+        let serial = serial.data;
+        let store = store.data;
+        let has_next_page = serial.has_next_page() || store.has_next_page();
+        let mut mangas: Vec<SManga> = serial
+            .official_works
+            .iter()
+            .map(OfficialWork::to_smanga)
+            .collect();
+        mangas.extend(store.products.iter().map(Product::to_smanga));
         Ok(MangasPage {
             mangas,
-            has_next_page: serial_has_more || store_has_more,
+            has_next_page,
         })
     }
 
@@ -521,7 +543,7 @@ impl Source for Pixivcomic {
         if has_letters(&chapter.url) {
             return Err(SourceError::Unsupported);
         }
-        let response = self
+        let viewer = self
             .net
             .send(Self::api_request(format!(
                 "{BASE_URL}/viewer/stories/{}",
@@ -529,7 +551,9 @@ impl Source for Pixivcomic {
             )))
             .await?
             .success()?;
-        let salt = extract_salt(&response.text()).unwrap_or_default();
+        let html = viewer.text();
+        let document_url = viewer.url.clone();
+        let salt = extract_salt(&html).unwrap_or_default();
         let (time, hash) = time_and_hash(&salt, (self.now)());
         let request = Self::api_request(format!("{API_URL}/episodes/{}/read_v4", chapter.url))
             .header("X-Client-Time", time)
@@ -537,23 +561,32 @@ impl Source for Pixivcomic {
         let response = self.net.send(request).await?.success()?;
         let result: ApiResponse<ViewerResponse> = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("parse response: {error}")))?;
-        let Some(pages) = result.data.reading_episode.pages else {
-            return Err(SourceError::Other(
-                "Log in via WebView and purchase this chapter to read.".to_owned(),
-            ));
+        let Some(pages) = result
+            .data
+            .reading_episode
+            .pages
+            .filter(|pages| !pages.is_empty())
+        else {
+            return Err(SourceError::Other(READER_LOCKED.to_owned()));
         };
-        if pages.is_empty() {
-            return Err(SourceError::Other(
-                "Log in via WebView and purchase this chapter to read.".to_owned(),
-            ));
-        }
+        let shuffle_salt = if pages.iter().any(|page| page.key.is_some()) {
+            let scripts = chunk_script_urls(&html, &document_url)?;
+            Some(self.fetch_shuffle_salt(&scripts, &document_url).await?)
+        } else {
+            None
+        };
         Ok(pages
             .into_iter()
             .enumerate()
             .map(|(index, page)| SPage {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(dto::strip_two_segments(&page.url)),
+                image_url: Some(match (&page.key, &shuffle_salt) {
+                    (Some(key), Some(salt)) => {
+                        format!("{}#{}:{key}:{salt}", page.url, page.grid_size)
+                    }
+                    _ => page.url.clone(),
+                }),
             })
             .collect())
     }
@@ -570,7 +603,11 @@ impl Source for Pixivcomic {
         page: &SPage,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let fetched = self.fetch_file(&self.image_url(page).await?).await?;
+        let url = self.image_url(page).await?;
+        let fetched = match grid::parse_fragment(&url) {
+            Some(shuffle) => self.fetch_shuffled(&url, &shuffle).await?,
+            None => self.fetch_file(&url).await?,
+        };
         if let Some(sender) = progress {
             let _ = sender.send(100).await;
         }

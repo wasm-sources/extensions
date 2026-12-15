@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="luminare-guard-css">html.lp-dt .r-text,html.lp-dt #r-content,html.lp-dt .r-pages{visibility:hidden!important}.lp-dt-note{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2147483647;max-width:calc(100vw - 32px);padding:18px 22px;border-radius:10px;background:#14161A;color:#EEF2F8;border:1px solid #2F3947;font:600 15px/1.5 system-ui,sans-serif;text-align:center}</style>
+<script id="luminare-guard">
+(function () {
+	var w = window, d = document;
+	function field(t) { return t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+	function stop(e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); return false; }
+	// Keys by their place on the keyboard (e.code), so ⌥ on a Mac (which changes the letter) can't slip past.
+	var DEV = { KeyI: 1, KeyJ: 1, KeyC: 1, KeyK: 1, KeyE: 1, KeyM: 1, KeyU: 1 };
+	function devKey(e) {
+		var c = e.code || '', k = String(e.key || ''), mod = e.ctrlKey || e.metaKey;
+		if (k === 'F12' || c === 'F12') return true;                                        // developer tools
+		if (e.shiftKey && !mod && (c === 'F7' || c === 'F9')) return true;                   // Firefox style editor / storage
+		if (mod && (e.shiftKey || e.altKey) && DEV[c]) return true;                          // Chrome, Edge, Firefox, Safari panels
+		if (mod && !e.shiftKey && !e.altKey && (c === 'KeyU' || c === 'KeyS')) return true;  // view source, save page
+		return false;
+	}
+	function onKey(e) { if (devKey(e)) return stop(e); }
+	function onMenu(e) { if (!field(e.target)) return stop(e); }
+	function onDrag(e) { if (e.target && /^(IMG|PICTURE|VIDEO|A)$/.test(e.target.tagName)) return stop(e); }
+	function arm() {
+		// Window, capture phase: runs before anything else on the page can swallow the event.
+		w.addEventListener('keydown', onKey, true);
+		w.addEventListener('contextmenu', onMenu, true);
+		w.addEventListener('dragstart', onDrag, true);
+	}
+	arm();
+	setInterval(arm, 2000); // put them back if a script or extension removes them (adding twice is a no-op)
+	// Developer tools: the debugger statement only stops the page while they're open. When it does, the
+	// chapter is hidden until the page is reloaded with them closed.
+	function caught() {
+		var h = d.documentElement;
+		if (h.classList.contains('lp-dt')) return;
+		h.classList.add('lp-dt');
+		if (d.querySelector('.r-text, #r-content, .r-pages')) {
+			var n = d.createElement('div');
+			n.className = 'lp-dt-note';
+			n.setAttribute('role', 'alert');
+			n.textContent = 'Close developer tools and reload the page to keep reading.';
+			(d.body || h).appendChild(n);
+		}
+	}
+	var hits = 0;
+	setInterval(function () {
+		var t = Date.now();
+		debugger; // eslint-disable-line no-debugger
+		// Two stops in a row, so a one-off hiccup (a slow phone, the app being paused) never counts.
+		hits = Date.now() - t > 120 ? hits + 1 : 0;
+		if (hits >= 2) caught();
+	}, 250);
+})();
+</script>
+		<link rel="preload" href="https://luminaretranslations.com/wp-content/themes/luminare/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101216">
+<script>(function(){var me={l:1,i:3},d=document.documentElement,K="lumi:vt",cur=location.href.split("#")[0],lastA=null,rec=null;try{rec=JSON.parse(sessionStorage.getItem(K)||"null")}catch(x){}if(rec&&(rec.to!==cur||Date.now()-rec.t>15000))rec=null;if(rec&&rec.cover)d.setAttribute("data-vt-cover","");addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)lastA=a},true);function clear(){var n=document.querySelectorAll("[data-vt-name]");for(var j=0;j<n.length;j++){n[j].style.viewTransitionName="";n[j].removeAttribute("data-vt-name")}}addEventListener("pageshow",clear);addEventListener("pageswap",function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;clear();var to=e.activation.entry.url.split("#")[0],r={l:me.l,i:me.i,to:to,t:Date.now(),cover:0},a=lastA;lastA=null;if(a&&a.href.split("#")[0]===to){var act=a.getAttribute("data-act");if(act==="next")r.dir="right";else if(act==="prev")r.dir="left";var root=a.closest(".s-card,.bm,.hb-slide,.sh-card,.lu-row,article,li"),img=root&&root.querySelector("img"),ca=img&&img.closest("a");if(ca&&ca.href.split("#")[0]===to){var box=img.closest(".hb-cover,.lu-cv,.sh-cv,.cover,.c")||img,b=box.getBoundingClientRect();if(b.width>0&&b.bottom>0&&b.top<innerHeight){box.style.viewTransitionName="cover";box.setAttribute("data-vt-name","");r.cover=1}}}try{sessionStorage.setItem(K,JSON.stringify(r))}catch(x){}});addEventListener("pagereveal",function(e){try{sessionStorage.removeItem(K)}catch(x){}var vt=e.viewTransition;function done(){d.removeAttribute("data-vt");d.removeAttribute("data-vt-cover")}if(!vt||!rec){done();return}var t=rec.l<me.l?"deeper":rec.l>me.l?"back":rec.dir?rec.dir:rec.i<me.i?"right":rec.i>me.i?"left":"";if(t)d.setAttribute("data-vt",t);vt.finished.then(done,done)});})();</script>
+
+<!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ -->
+<title>Read Haimiya-senpai is scary but cute in English Translation</title>
+<meta name="description" content="Read Haimiya-senpai is scary but cute English chapters online. Enjoy the latest translation updates for free on Luminare Translations today!"/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Read Haimiya-senpai is scary but cute in English Translation" />
+<meta property="og:description" content="Read Haimiya-senpai is scary but cute English chapters online. Enjoy the latest translation updates for free on Luminare Translations today!" />
+<meta property="og:url" content="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/" />
+<meta property="og:site_name" content="Luminare Translations" />
+<meta property="og:updated_time" content="2026-11-21T06:43:34+00:00" />
+<meta property="og:image" content="https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp" />
+<meta property="og:image:secure_url" content="https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="341" />
+<meta property="og:image:alt" content="Haimiya-senpai" />
+<meta property="og:image:type" content="image/webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Read Haimiya-senpai is scary but cute in English Translation" />
+<meta name="twitter:description" content="Read Haimiya-senpai is scary but cute English chapters online. Enjoy the latest translation updates for free on Luminare Translations today!" />
+<meta name="twitter:image" content="https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp" />
+<script type="application/ld+json" class="rank-math-schema-pro">{"@context":"https://schema.org","@graph":[{"@type":"ComicSeries","@id":"https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/#work","name":"Haimiya-Senpai is Scary But Cute","url":"https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/","inLanguage":"en-US","translator":{"@type":"Organization","name":"Luminare Translations","url":"https://luminaretranslations.com/"},"description":"At my high school, Haimiya-senpai is feared by all and considered too scary. This is apparently due to her intimidating appearance and blunt way of speaking... and those sparkling piercings! The long, gray wolf-cut hair! Even her Kansai accent is intimidating!!!But for some reason, this scary senpai treats me kindly...?As \"scary\" turns into \"cute,\" this scary (heart-pounding) senpai rom-com begins!","image":"https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp","genre":["Comedy","Drama","Romance","School Life","Slice of Life"],"author":[{"@type":"Person","name":"Kamiyama Sumu"}],"datePublished":"2026-04-03T08:04:41+00:00","dateModified":"2026-11-21T06:43:34+00:00"},{"@type":"BreadcrumbList","@id":"https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/#breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","name":"Home","item":"https://luminaretranslations.com/"},{"@type":"ListItem","position":"2","name":"Series","item":"https://luminaretranslations.com/series/"},{"@type":"ListItem","position":"3","name":"Haimiya-Senpai is Scary But Cute","item":"https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/"}]}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<link rel="alternate" type="application/rss+xml" title="Luminare Translations &raquo; Haimiya-Senpai is Scary But Cute Comments Feed" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://luminaretranslations.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://luminaretranslations.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F&#038;format=xml" />
+<link rel="alternate" type="application/rss+xml" title="Luminare Translations – New chapters" href="https://luminaretranslations.com/feed/chapters/">
+<link rel="alternate" type="application/rss+xml" title="Luminare Translations – Haimiya-Senpai is Scary But Cute" href="https://luminaretranslations.com/feed/chapters/?series=haimiya-senpai-is-scary-but-cute">
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v11.3.1 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+		<!-- Note: MonsterInsights is not currently configured on this site. The site owner needs to authenticate with Google Analytics in the MonsterInsights settings panel. -->
+					<!-- No tracking code set -->
+				<!-- / Google Analytics by MonsterInsights -->
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://luminaretranslations.com/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='luminare-css' href='https://luminaretranslations.com/wp-content/themes/luminare/assets/css/luminare.min.css?ver=2.27.1.1797247436' media='all' />
+<link rel="https://api.w.org/" href="https://luminaretranslations.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://luminaretranslations.com/wp-json/wp/v2/series/6131" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://luminaretranslations.com/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://luminaretranslations.com/?p=6131' />
+<link href="/wp-content/uploads/fbrfg/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png">
+<link href="/wp-content/uploads/fbrfg/favicon.svg" rel="icon" type="image/svg+xml">
+<link href="/wp-content/uploads/fbrfg/favicon.ico" rel="shortcut icon">
+<link href="/wp-content/uploads/fbrfg/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+<link href="/wp-content/uploads/fbrfg/site.webmanifest" rel="manifest"><!-- Analytics by WP Statistics - https://wp-statistics.com -->
+<link rel="icon" href="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-192x192.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-180x180.webp" />
+<meta name="msapplication-TileImage" content="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-270x270.webp" />
+</head>
+<body class="wp-singular series-template-default single single-series postid-6131 wp-embed-responsive wp-theme-luminare luminare page-series">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="container">
+		<a class="brand" href="https://luminaretranslations.com/" rel="home"><img class="brand-icon" src="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-150x150.webp" alt="" width="32" height="32"><span class="brand-name">Luminare Translations</span></a>		<nav class="nav" aria-label="Main">
+			<a href="https://luminaretranslations.com/">Home</a>
+			<a href="https://luminaretranslations.com/series/" aria-current="page">Explore<span class="nav-pill" aria-hidden="true"></span></a>
+			<a href="https://luminaretranslations.com/library/">Library</a>
+		</nav>
+		<div class="header-search" role="search">
+			<label>
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>				<span class="sr-only">Search series</span>
+				<input id="site-search" type="search" placeholder="Search series or authors" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
+				<kbd>Ctrl K</kbd>
+			</label>
+			<ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+		</div>
+					<div class="header-actions">
+									<a class="btn btn-quiet header-signup" data-auth="signup" href="https://luminaretranslations.com/wp-login.php?action=register&#038;redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F">Sign up</a>
+								<a class="btn btn-primary" data-auth="login" href="https://luminaretranslations.com/wp-login.php?redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F">Log in</a>
+			</div>
+			</div>
+</header>
+<main id="main" data-series="6131">
+	<section class="series-hero" aria-label="Series overview">
+		<div class="bg-clip" aria-hidden="true">
+			<div class="bg" style="background-image:url('https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp');background-position:50% 15%"></div>
+			<div class="shade"></div>
+		</div>
+		<div class="container">
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<a href="https://luminaretranslations.com/">Home</a><span aria-hidden="true">/</span>
+				<a href="https://luminaretranslations.com/series/?format=manga">Manga</a><span aria-hidden="true">/</span>
+				<span aria-current="page" class="ellipsis crumb-current">Haimiya-Senpai is Scary But Cute</span>
+			</nav>
+			<div class="series-top">
+								<div class="series-cover"><img src="https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1-300x200.webp" srcset="https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1-300x200.webp 300w, https://luminaretranslations.com/wp-content/uploads/2026/03/95c680cddc15-1.webp 512w" sizes="(max-width: 720px) 170px, 248px" alt="Cover of Haimiya-Senpai is Scary But Cute" fetchpriority="high" decoding="async"></div>
+				<div class="series-info">
+					<div class="meta">
+						<span class="badge badge-manga">MANGA</span>													<span class="badge badge-status">ongoing</span>
+																			<span class="muted small">Updated 4mo ago</span>
+											</div>
+					<h1>Haimiya-Senpai is Scary But Cute</h1>
+																<p class="byline">
+							By <a href="https://luminaretranslations.com/series/?author=kamiyama-sumu">Kamiyama Sumu</a>							 · Art by <a href="https://luminaretranslations.com/series/?artist=kamiyama-sumu">Kamiyama Sumu</a>						</p>
+										<div class="stats">
+						<span class="pop-wrap rate-wrap">
+							<button type="button" class="rate-btn" id="rate-btn" aria-expanded="false" aria-haspopup="true" data-series="6131" data-mine="0">
+								<span class="stars" style="--pct:0%" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span></span>								<b id="rate-avg">–</b>
+								<span class="muted" id="rate-count">(0)</span>
+								<span class="rate-cta" id="rate-cta">Rate</span>
+							</button>
+							<div id="rate-pop" class="popover rate-pop" hidden>
+								<b>Your rating</b>
+								<div class="rate-stars" role="radiogroup" aria-label="Rate this series">
+																			<button type="button" role="radio" data-stars="1" aria-checked="false" aria-label="1 star"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+																			<button type="button" role="radio" data-stars="2" aria-checked="false" aria-label="2 stars"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+																			<button type="button" role="radio" data-stars="3" aria-checked="false" aria-label="3 stars"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+																			<button type="button" role="radio" data-stars="4" aria-checked="false" aria-label="4 stars"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+																			<button type="button" role="radio" data-stars="5" aria-checked="false" aria-label="5 stars"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+																	</div>
+								<button type="button" class="btn btn-ghost btn-sm" data-stars="0" hidden>Remove my rating</button>
+							</div>
+						</span>
+													<span title="Readers who bookmarked this"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>7 bookmarked</span>
+																		<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M3 6h.01"/><path d="M8 12h13M3 12h.01"/><path d="M8 18h13M3 18h.01"/></svg>48 chapters</span>
+											</div>
+											<div class="synopsis is-clamped" id="synopsis">
+							<div class="text">
+<p class="wp-block-paragraph">At my high school, Haimiya-senpai is feared by all and considered too scary. This is apparently due to her intimidating appearance and blunt way of speaking... and those sparkling piercings! The long, gray wolf-cut hair! Even her Kansai accent is intimidating!!!<br>But for some reason, this scary senpai treats me kindly...?<br>As "scary" turns into "cute," this scary (heart-pounding) senpai rom-com begins!</p>
+
+
+
+<p class="wp-block-paragraph">&nbsp;</p>
+</div>
+							<button type="button" class="btn btn-ghost" id="syn-toggle" aria-expanded="false" hidden>Read more</button>
+						</div>
+																<div class="tag-row">
+															<a class="pill-tag" href="https://luminaretranslations.com/series/?genres=comedy">Comedy</a>
+															<a class="pill-tag" href="https://luminaretranslations.com/series/?genres=drama">Drama</a>
+															<a class="pill-tag" href="https://luminaretranslations.com/series/?genres=romance">Romance</a>
+															<a class="pill-tag" href="https://luminaretranslations.com/series/?genres=school-life">School Life</a>
+															<a class="pill-tag" href="https://luminaretranslations.com/series/?genres=slice-of-life">Slice of Life</a>
+													</div>
+															<div class="series-actions">
+																			<a id="primary-read" class="btn btn-primary btn-lg btn-stack" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-1"><span class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span class="lbl">Start reading</span></span><small class="ellipsis">Ch. 1</small></a>
+												<button type="button" class="btn btn-outline btn-lg" data-bookmark="6131" data-labelled aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Bookmark</span></button>
+						<span class="pop-wrap">
+							<button type="button" id="rl-btn" class="btn btn-outline btn-lg" aria-expanded="false" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Readlist</button>
+							<div id="rl-pop" class="popover" hidden></div>
+						</span>
+						<button type="button" id="share" class="btn btn-outline btn-lg btn-square" aria-label="Copy link to this series"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></button>
+					</div>
+									</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="container series-body">
+		<div class="series-main">
+			<section id="chapters" aria-labelledby="chapters-h" class="stack-18" data-default-sort="desc">
+				<div class="h-row-base">
+					<h2 id="chapters-h">Chapters</h2>
+					<span class="muted strong-15">48 chapters</span>
+				</div>
+									<div class="chapters-tools">
+						<label class="field">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>							<span class="sr-only">Find a chapter</span>
+							<input id="ch-q" type="search" placeholder="Find a chapter number" autocomplete="off">
+						</label>
+						<div class="seg" role="group" aria-label="Sort order">
+							<button type="button" data-sort="asc" aria-pressed="false">Oldest first</button>
+							<button type="button" data-sort="desc" aria-pressed="true">Newest first</button>
+						</div>
+											</div>
+					<div id="vols" class="stack-12">
+													<div class="volume is-open">
+								<button type="button" class="vol-head" aria-expanded="true" aria-controls="vol-all">
+																			<span class="vol-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M3 6h.01"/><path d="M8 12h13M3 12h.01"/><path d="M8 18h13M3 18h.01"/></svg></span>
+																		<span class="vol-text">
+										<span class="name">All chapters</span>
+										<span class="sub">48 chapters · updated 4mo ago</span>
+									</span>
+									<span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+								</button>
+								<div class="ch-wrap"><div class="ch-inner">
+								<ol class="ch-list no-kind" id="vol-all">
+																																						<li data-id="6264" class="" data-kind="ch" data-text="ch. 1 chapter 1 1">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-1">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 1</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6265" class="" data-kind="ch" data-text="ch. 2 chapter 2 2">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-2">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 2</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6266" class="" data-kind="ch" data-text="ch. 3 chapter 3 3">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-3">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 3</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6267" class="" data-kind="ch" data-text="ch. 4 chapter 4 4">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-4">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 4</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6268" class="" data-kind="ch" data-text="ch. 5 chapter 5 5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6269" class="" data-kind="ch" data-text="ch. 6 chapter 6 6">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-6">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 6</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6270" class="" data-kind="ch" data-text="ch. 7 chapter 7 7">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-7">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 7</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6271" class="" data-kind="ch" data-text="ch. 8 chapter 8 8">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-8">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 8</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6272" class="" data-kind="ch" data-text="ch. 8.5 chapter 8.5 8.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-8-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 8.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6280" class="" data-kind="ch" data-text="ch. 9 chapter 9 9">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-9">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 9</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6281" class="" data-kind="ch" data-text="ch. 9.5 chapter 9.5 9.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-9-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 9.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6291" class="" data-kind="ch" data-text="ch. 10 chapter 10 10">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-10">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 10</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6292" class="" data-kind="ch" data-text="ch. 11 chapter 11 11">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-11">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 11</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6300" class="" data-kind="ch" data-text="ch. 12 chapter 12 12">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-12">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 12</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6301" class="" data-kind="ch" data-text="ch. 13 chapter 13 13">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-13">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 13</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6304" class="" data-kind="ch" data-text="ch. 14 chapter 14 14">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-14">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 14</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6305" class="" data-kind="ch" data-text="ch. 14.5 chapter 14.5 14.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-14-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 14.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6309" class="" data-kind="ch" data-text="ch. 14.6 chapter 14.6 14.6">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-14-6">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 14.6</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6245" class="" data-kind="ch" data-text="ch. 15 chapter 15 15">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-15">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 15</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9970" class="" data-kind="ch" data-text="ch. 15.5 chapter 15.5 15.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-15-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 15.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="6246" class="" data-kind="ch" data-text="ch. 16 chapter 16 16">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-16">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 16</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9973" class="" data-kind="ch" data-text="ch. 16.5 chapter 16.5 16.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-16-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 16.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="6247" class="" data-kind="ch" data-text="ch. 17 chapter 17 17">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-17">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 17</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6273" class="" data-kind="ch" data-text="ch. 18 chapter 18 18">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-18">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 18</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6293" class="" data-kind="ch" data-text="ch. 19 chapter 19 19">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-19">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 19</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="6317" class="" data-kind="ch" data-text="ch. 20 chapter 20 20">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-20">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 20</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9976" class="" data-kind="ch" data-text="ch. 20.5 chapter 20.5 20.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-20-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 20.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="6392" class="" data-kind="ch" data-text="ch. 21 chapter 21 21">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-21">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 21</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9979" class="" data-kind="ch" data-text="ch. 21.5 chapter 21.5 21.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-21-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 21.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="6393" class="" data-kind="ch" data-text="ch. 22 chapter 22 22">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-22">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 22</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9982" class="" data-kind="ch" data-text="ch. 22.5 chapter 22.5 22.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-22-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 22.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="6467" class="" data-kind="ch" data-text="ch. 23 chapter 23 23">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-23">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 23</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9985" class="" data-kind="ch" data-text="ch. 23.5 chapter 23.5 23.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-23-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 23.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="8379" class="" data-kind="ch" data-text="ch. 24 chapter 24 24">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-24">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 24</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9988" class="" data-kind="ch" data-text="ch. 24.5 chapter 24.5 24.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-24-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 24.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="8380" class="" data-kind="ch" data-text="ch. 25 chapter 25 25">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-25">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 25</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">8mo</span>
+											</a>
+										</li>
+																													<li data-id="9992" class="" data-kind="ch" data-text="ch. 25.5 chapter 25.5 25.5">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-25-5">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 25.5</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="9649" class="" data-kind="ch" data-text="ch. 26 chapter 26 26">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-26">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 26</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">7mo</span>
+											</a>
+										</li>
+																													<li data-id="9665" class="" data-kind="ch" data-text="ch. 27 chapter 27 27">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-27">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 27</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">7mo</span>
+											</a>
+										</li>
+																													<li data-id="9683" class="" data-kind="ch" data-text="ch. 28 chapter 28 28">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-28">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 28</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">7mo</span>
+											</a>
+										</li>
+																													<li data-id="12651" class="" data-kind="ch" data-text="ch. 29 chapter 29 29">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-29">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 29</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="12674" class="" data-kind="ch" data-text="ch. 30 chapter 30 30">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-30">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 30</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="12693" class="" data-kind="ch" data-text="ch. 31 chapter 31 31">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-31">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 31</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">6mo</span>
+											</a>
+										</li>
+																													<li data-id="14192" class="" data-kind="ch" data-text="ch. 32 chapter 32 32">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-32">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 32</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">4mo</span>
+											</a>
+										</li>
+																													<li data-id="14214" class="" data-kind="ch" data-text="ch. 33 chapter 33 33">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-33">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 33</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">4mo</span>
+											</a>
+										</li>
+																													<li data-id="14325" class="" data-kind="ch" data-text="ch. 34 chapter 34 34">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-34">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 34</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">4mo</span>
+											</a>
+										</li>
+																													<li data-id="14238" class="" data-kind="ch" data-text="ch. 35 chapter 35 35">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-35">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 35</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">4mo</span>
+											</a>
+										</li>
+																													<li data-id="14257" class="" data-kind="ch" data-text="ch. 36 chapter 36 36">
+											<a class="ch-row" href="https://luminaretranslations.com/series/haimiya-senpai-is-scary-but-cute/chapter-36">
+												<span class="kind"></span>
+												<span class="ttl">Chapter 36</span>
+																																				<span class="readmark" title="Read"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="sr-only">Read</span></span>
+												<span class="when">4mo</span>
+											</a>
+										</li>
+																	</ol>
+								</div></div>
+							</div>
+											</div>
+					<div id="ch-empty" class="empty" hidden><strong>No chapters match that search</strong></div>
+							</section>
+			<section id="comments" class="comments" aria-labelledby="comments-h" data-post="6131" data-pages="1">
+	<div class="h-row-base">
+		<h2 id="comments-h">Comments</h2>
+		<span class="muted strong-15" id="c-count">2</span>
+	</div>
+
+			<details class="rules">
+			<summary>Comment rules: be kind, tag spoilers, no spam</summary>
+			<ul>
+									<li>No toxicity, racism, or inciting conflict! Those who participate will also be banned!</li>
+									<li>No inappropriate profile pictures!</li>
+									<li>No inappropriate photos or gifs!</li>
+									<li>NO POLITICAL COMMENTS!!</li>
+									<li>Use spoiler tags for anything that happens later in the story.</li>
+									<li>NO ENDING SPOILERS!! Only 1-2 chapters ahead max!</li>
+									<li>NO SPAM COMMENTS FOR LEVELING! Those who spam emojis or the same comment every chapter will also be banned!</li>
+								<li><strong>Breaking the rules gets your account banned. No warnings.</strong></li>
+			</ul>
+		</details>
+	
+						<div class="c-login">
+				<span>Log in to join the conversation.</span>
+				<span class="c-login-btns">
+											<a class="btn btn-quiet btn-sm" data-auth="signup" href="https://luminaretranslations.com/wp-login.php?action=register">Sign up</a>
+										<a class="btn btn-primary btn-sm" data-auth="login" href="https://luminaretranslations.com/wp-login.php?redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F%23comments">Log in</a>
+				</span>
+			</div>
+			
+	<div class="c-sort" role="group" aria-label="Sort comments" >
+		<button type="button" data-csort="top" aria-pressed="true">Top</button>
+		<button type="button" data-csort="newest" aria-pressed="false">Newest</button>
+		<button type="button" data-csort="oldest" aria-pressed="false">Oldest</button>
+	</div>
+
+	<ol class="c-list" id="c-list"><li class="c-item" id="comment-162" data-id="162">
+		<div class="c-row">
+			<img alt='' src='https://secure.gravatar.com/avatar/1219fa356a1d3c4da52a8cc7e80f9b9742d87975ecded167686fd8bd47f0b5be?s=40&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/1219fa356a1d3c4da52a8cc7e80f9b9742d87975ecded167686fd8bd47f0b5be?s=80&#038;d=mm&#038;r=g 2x' class='avatar avatar-40 photo c-avatar' height='40' width='40' decoding='async'/>			<div class="c-main">
+				<div class="c-meta">
+					<b class="c-name">azura7560</b>
+										<a class="c-time" href="#comment-162" title="Sep 3, 2026 1:21 am">3mo ago</a>
+									</div>
+				<div class="c-body">how come this isnt up to date</div>
+								<div class="c-actions">
+					<button type="button" class="c-act c-like" data-like="162" aria-pressed="false" aria-label="Like"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><span></span></button>
+											<button type="button" class="c-act" data-reply="162" data-name="azura7560"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5M4 9h10a6 6 0 0 1 6 6v5"/></svg>Reply</button>
+															</div>
+												</div>
+					</div>
+											</li><li class="c-item" id="comment-107" data-id="107">
+		<div class="c-row">
+			<img alt='' src='https://secure.gravatar.com/avatar/3307f2c7bd89e0a0d5076f67d7c8eaa49a982f402c63e251cc3daa9b5f94b298?s=40&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/3307f2c7bd89e0a0d5076f67d7c8eaa49a982f402c63e251cc3daa9b5f94b298?s=80&#038;d=mm&#038;r=g 2x' class='avatar avatar-40 photo c-avatar' height='40' width='40' decoding='async'/>			<div class="c-main">
+				<div class="c-meta">
+					<b class="c-name">mxd1vine</b>
+										<a class="c-time" href="#comment-107" title="Jul 12, 2026 6:13 am">5mo ago</a>
+									</div>
+				<div class="c-body">chapetr 5 page 7<br />
+<img class="c-media" src="https://tenor.com/view/get-out-my-comment-section-get-tf-out-my-comment-section-go-do-something-man-kevin-hart-get-out-of-here-gif-6719657919507864487" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+								<div class="c-actions">
+					<button type="button" class="c-act c-like" data-like="107" aria-pressed="false" aria-label="Like"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><span></span></button>
+											<button type="button" class="c-act" data-reply="107" data-name="mxd1vine"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5M4 9h10a6 6 0 0 1 6 6v5"/></svg>Reply</button>
+															</div>
+												</div>
+					</div>
+											</li></ol>
+	<p class="muted no-comments" id="c-empty" hidden>No comments yet. Be the first to share your thoughts.</p>
+	<button type="button" class="btn btn-quiet c-load" id="c-more" hidden>Load more comments</button>
+
+	</section>
+		</div>
+
+		<aside class="series-side" aria-label="Series details">
+			<div class="panel stack-14">
+				<h2>About this series</h2>
+				<dl class="facts">
+					<div><dt>Type</dt><dd>Manga</dd></div>
+					<div><dt>Status</dt><dd>Ongoing</dd></div>
+															<div><dt>Author</dt><dd>Kamiyama Sumu</dd></div>
+					<div><dt>Illustrator</dt><dd>Kamiyama Sumu</dd></div>
+					<div><dt>Chapters</dt><dd>48</dd></div>
+					<div><dt>Last update</dt><dd>4mo ago</dd></div>
+				</dl>
+			</div>
+
+									<div class="panel stack-12">
+				<h2>New chapter alerts</h2>
+									<p class="muted small" style="margin: 0">Get notified on Discord when this series updates.</p>
+								<a class="btn btn-soft" href="https://discord.gg/luminaretranslation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Join Discord</a>
+			</div>
+			
+						<div class="panel stack-14">
+				<h2>You might also like</h2>
+				<div class="mini-grid">
+																	<a href="https://luminaretranslations.com/series/tomodachi-no-nee-chan-ni-koishita-hanashi/"><span class="cover cover-sm"><img src="https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-211x300.webp" srcset="https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-211x300.webp 211w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-720x1024.webp 720w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-768x1092.webp 768w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-1081x1536.webp 1081w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-1441x2048.webp 1441w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-400x569.webp 400w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3-540x768.webp 540w, https://luminaretranslations.com/wp-content/uploads/2026/06/1-3.webp 1801w" sizes="120px" alt="" loading="lazy" decoding="async"></span><span class="clamp-2">I Fell for My Friend’s Older Sister</span></a>
+																	<a href="https://luminaretranslations.com/series/living-together-with-the-queen-from-my-high-school-days-who-was-arrogant-surprisingly-isnt-that-uncomfortable/"><span class="cover cover-sm"><img src="https://luminaretranslations.com/wp-content/uploads/2026/10/0000-211x300.webp" srcset="https://luminaretranslations.com/wp-content/uploads/2026/10/0000-211x300.webp 211w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000-720x1024.webp 720w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000-768x1092.webp 768w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000-1080x1536.webp 1080w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000-400x569.webp 400w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000-540x768.webp 540w, https://luminaretranslations.com/wp-content/uploads/2026/10/0000.webp 1440w" sizes="120px" alt="" loading="lazy" decoding="async"></span><span class="clamp-2">Living Together with the Queen from My High School Days Who was Arrogant, Surprisingly isn’t That Uncomfortable</span></a>
+																	<a href="https://luminaretranslations.com/series/sherlock-academy/"><span class="cover cover-sm"><img src="https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-212x300.webp" srcset="https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-212x300.webp 212w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-723x1024.webp 723w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-768x1088.webp 768w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-1084x1536.webp 1084w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-1446x2048.webp 1446w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-scaled-400x567.webp 400w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-scaled-540x765.webp 540w, https://luminaretranslations.com/wp-content/uploads/2026/08/pg1-scaled.webp 1807w" sizes="120px" alt="" loading="lazy" decoding="async"></span><span class="clamp-2">Sherlock + Academy</span></a>
+									</div>
+			</div>
+					</aside>
+	</div>
+</main>
+<footer class="site-footer">
+	<div class="container footer-grid">
+		<div class="about">
+			<a class="brand" href="https://luminaretranslations.com/" rel="home"><img class="brand-icon" src="https://luminaretranslations.com/wp-content/uploads/2026/11/cropped-luminare-book-icon-150x150.webp" alt="" width="32" height="32"><span class="brand-name">Luminare Translations</span></a>			<p>English translations of Japanese light novels and manga.</p>
+		</div>
+		<nav aria-label="Browse">
+			<span>Browse</span>
+			<a href="https://luminaretranslations.com/series/">All series</a>
+			<a href="https://luminaretranslations.com/series/?format=ln">Light novels</a>
+			<a href="https://luminaretranslations.com/series/?format=manga">Manga</a>
+			<a href="https://luminaretranslations.com/library/">Library</a>
+		</nav>
+		<nav aria-label="Community">
+			<span>Community</span>
+							<a href="https://luminaretranslations.com/announcements/">Announcements</a>
+						<a href="https://discord.gg/luminaretranslation">Discord</a>
+					</nav>
+					<nav aria-label="Legal">
+				<span>Legal</span>
+				<a href="https://luminaretranslations.com/dmca/">DMCA</a>
+			</nav>
+			</div>
+	<div class="container footer-base">
+		<span>&copy; 2026 Luminare Translations</span>
+			</div>
+</footer>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+		<dialog class="auth" id="auth" aria-labelledby="auth-title">
+			<div class="auth-in">
+				<div class="auth-top">
+											<div class="auth-tabs" role="tablist" aria-label="Log in or sign up">
+							<button type="button" role="tab" id="auth-t-login" aria-controls="auth-login" aria-selected="true" data-auth-tab="login">Log in</button>
+							<button type="button" role="tab" id="auth-t-signup" aria-controls="auth-signup" aria-selected="false" data-auth-tab="signup" tabindex="-1">Sign up</button>
+						</div>
+										<button type="button" class="auth-x" data-auth-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+				</div>
+				<div class="auth-head">
+					<h2 id="auth-title" data-login="Welcome back" data-signup="Create your account">Welcome back</h2>
+					<p data-login="Log in to keep your library, bookmarks and reading progress on every device." data-signup="Free. Keep your library, bookmarks and reading progress on every device, and join the comments.">Log in to keep your library, bookmarks and reading progress on every device.</p>
+				</div>
+									<div class="oauth-btns"><a class="oauth-btn oauth-google" href="https://luminaretranslations.com/?luminare_login=google&#038;redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Google</span></a><a class="oauth-btn oauth-discord" href="https://luminaretranslations.com/?luminare_login=discord&#038;redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865F2" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span>Discord</span></a></div>					<p class="auth-or"><span data-login="or log in with your username" data-signup="or sign up with a username">or log in with your username</span></p>
+				
+				<form class="auth-form" id="auth-login" role="tabpanel" aria-labelledby="auth-t-login" data-auth-form="login" novalidate>
+					<div class="auth-field"><label for="auth-l-user">Username or email</label><input id="auth-l-user" type="text" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+					<div class="auth-field"><label for="auth-l-pass">Password</label><div class="auth-pass"><input id="auth-l-pass" type="password" name="password" autocomplete="current-password" required><button type="button" class="auth-eye" data-auth-eye aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>					<div class="auth-row">
+						<label class="auth-check"><input type="checkbox" name="remember" value="1" checked> Remember me</label>
+						<a href="https://luminaretranslations.com/wp-login.php?action=lostpassword&#038;redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F">Forgot password?</a>
+					</div>
+					<p class="auth-err" role="alert" hidden></p>
+					<button type="submit" class="btn btn-primary auth-submit">Log in</button>
+											<p class="auth-switch">New here? <button type="button" data-auth-tab="signup">Create an account</button></p>
+									</form>
+
+									<form class="auth-form" id="auth-signup" role="tabpanel" aria-labelledby="auth-t-signup" data-auth-form="signup" novalidate hidden>
+						<div class="auth-field"><label for="auth-s-user">Username</label><input id="auth-s-user" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required><small>Shown next to your comments.</small></div>
+						<div class="auth-field"><label for="auth-s-mail">Email</label><input id="auth-s-mail" type="email" name="email" autocomplete="email" required></div>
+						<div class="auth-field"><label for="auth-s-pass">Password <small>(at least 8 characters)</small></label><div class="auth-pass"><input id="auth-s-pass" type="password" name="password" autocomplete="new-password" required minlength="8"><button type="button" class="auth-eye" data-auth-eye aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>						<div class="auth-field"><label for="auth-s-pass2">Confirm password</label><div class="auth-pass"><input id="auth-s-pass2" type="password" name="password2" autocomplete="new-password" required minlength="8"><button type="button" class="auth-eye" data-auth-eye aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>						<div class="auth-hp" aria-hidden="true"><label for="auth-s-web">Website</label><input id="auth-s-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+						<p class="auth-err" role="alert" hidden></p>
+						<button type="submit" class="btn btn-primary auth-submit">Create account</button>
+						<p class="auth-switch">Already have an account? <button type="button" data-auth-tab="login">Log in</button></p>
+					</form>
+							</div>
+		</dialog>
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/luminare/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"moderate"}]}
+</script>
+<script id="universally-switcher-js" src="https://luminaretranslations.com/wp-content/plugins/universally-language-translation-multilingual-tool/assets/js/language-switcher.js?ver=1.0.11"></script>
+<script id="luminare-core-js-before">
+window.LUMI_WP={"restUrl":"https:\/\/luminaretranslations.com\/wp-json\/","ajaxUrl":"https:\/\/luminaretranslations.com\/wp-admin\/admin-ajax.php","nonce":"","userId":0,"loginUrl":"https:\/\/luminaretranslations.com\/wp-login.php?redirect_to=https%3A%2F%2Fluminaretranslations.com%2Fseries%2Fhaimiya-senpai-is-scary-but-cute%2F","libraryUrl":"https:\/\/luminaretranslations.com\/library\/","exploreUrl":"https:\/\/luminaretranslations.com\/series\/","discordUrl":"https:\/\/discord.gg\/luminaretranslation","viewId":6131,"settingsUrl":"https:\/\/luminaretranslations.com\/settings\/","rulesOk":false,"prefs":null,"topGenres":[["romance","Romance"],["comedy","Comedy"],["school-life","School Life"],["slice-of-life","Slice of Life"],["drama","Drama"],["harem","Harem"]]};window.LUMI_CATALOG=[{"id":16717,"title":"Monochrome Lovers","short":"Monochrome Lovers","url":"https:\/\/luminaretranslations.com\/series\/monochrome-lovers\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/09\/ebe9af06-9336-4b7e-93e7-624bb97c1d78.jpg.512-212x300.webp","type":"manga","tl":"Manga","author":"Hibiki Mio","k":"drama romance school-life slice-of-life supernatural","w":16},{"id":9384,"title":"Aren\u2019t You Too Sweet Salt-God Sato-San?","short":"Aren\u2019t You Too Sweet Salt-God Sato-San?","url":"https:\/\/luminaretranslations.com\/series\/arent-you-too-sweet-salt-god-sato-san\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/05\/image16-1-210x300.webp","type":"ln","tl":"Light Novel","author":"Sawatari Kazami","k":"Atiki  comedy drama romance school-life slice-of-life","w":55},{"id":22371,"title":"I Won\u2019t Choose You","short":"I Won\u2019t Choose You","url":"https:\/\/luminaretranslations.com\/series\/i-wont-choose-you\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/image1-10-211x300.webp","type":"ln","tl":"Light Novel","author":"Kaoru Shiratori","k":"LOWRISE Divorce Friendship Love Triangles Male Protagonist Modern Day Music Rivalry Second Chance Time Travel drama romance school-life sci-fi supernatural","w":58},{"id":22552,"title":"It Was Like Snow, Falling and Piling Up","short":"It Was Like Snow, Falling and Piling Up","url":"https:\/\/luminaretranslations.com\/series\/it-was-like-snow-falling-and-piling-up\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/ff54de6b-4ce5-48b7-b950-ec964df97245-300x169.webp","type":"manga","tl":"Manga","author":"Yu Arisawa","k":"Yo Midorikawa  drama romance school-life slice-of-life","w":39},{"id":23133,"title":"Takasugi from the Sales Department Makes My Heart Race.","short":"Takasugi from the Sales Department Makes My Heart Race.","url":"https:\/\/luminaretranslations.com\/series\/eigyoubu-no-takasugi-san-wa-shinzou-ni-warui\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/12\/569a2540-e408-4416-acdd-46002c653e1b-211x300.webp","type":"manga","tl":"Manga","author":"eruko","k":"eruko  comedy office-worker romance","w":23},{"id":22350,"title":"My Student\u2019s Parent was my Ex-Girlfriend","short":"My Student\u2019s Parent was my Ex-Girlfriend","url":"https:\/\/luminaretranslations.com\/series\/my-students-parent-was-my-ex-girlfriend\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/image1-8-213x300.webp","type":"ln","tl":"Light Novel","author":"Nekokuro","k":"Shino Adopted Children comedy drama romance slice-of-life","w":50},{"id":22419,"title":"The Hero-making Classroom of a Reborn Nobody","short":"The Hero-making Classroom of a Reborn Nobody","url":"https:\/\/luminaretranslations.com\/series\/the-hero-making-classroom-of-a-reborn-nobody\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/image1-16-211x300.webp","type":"ln","tl":"Light Novel","author":"Sasha","k":"Netsuki Adapted to Manga Fantasy World Magic Male Protagonist Multiple POV Reincarnated in Another World Student-Teacher Relationship Teachers action comedy fantasy school-life slice-of-life","w":54},{"id":19742,"title":"Tanabe from the Biology Club","short":"Tanabe from the Biology Club","url":"https:\/\/luminaretranslations.com\/series\/tanabe-from-the-biology-club\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/10\/1bf93a1e-7a37-40aa-85e7-7b4f92b240b8.jpg.512-211x300.webp","type":"manga","tl":"Manga","author":"Ishii Wataru","k":"Ishii Wataru  animals comedy romance slice-of-life","w":34},{"id":22009,"title":"Fun with Music","short":"Fun with Music","url":"https:\/\/luminaretranslations.com\/series\/fun-with-music\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/347366f3-d3d9-414b-a675-c0da73494a93.jpg.512-300x175.webp","type":"manga","tl":"Manga","author":"Io Naomichi","k":"Io Naomichi  comedy romance school-life slice-of-life","w":22},{"id":13217,"title":"The Jack-of-all-trades Kicked Out of the Hero\u2019s Party ~ The Swordsman Who Became a Support Mage Due to Party Circumstances, Becomes All Powerful","short":"The Jack-of-all-trades Kicked Out of the Hero\u2019s Party","url":"https:\/\/luminaretranslations.com\/series\/the-jack-of-all-trades-kicked-out-of-the-heros-party-the-swordsman-who-became-a-support-mage-due-to-party-circumstances-becomes-all-powerful\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-14-211x300.webp","type":"ln","tl":"Light Novel","author":"Togami Itsuki","k":"Kisaragi Yuri  action fantasy harem romance","w":49},{"id":22404,"title":"The Heroines of a Gal Game Who Avoided the End of Death Read My [Diary] and Found Out My Secret [LN]","short":"The Heroines of a Gal Game Who Avoided the End of Death Read My [Diary] and Found Out My Secret [LN]","url":"https:\/\/luminaretranslations.com\/series\/the-heroines-of-a-gal-game-who-avoided-the-end-of-death-read-my-diary-and-found-out-my-secret-2\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/image1-14-210x300.webp","type":"ln","tl":"Light Novel","author":"Addict","k":"Heiro Adapted to Manga Beautiful Female Lead Calm Protagonist Devoted Love Interests Disabilities Male Protagonist Mob Protagonist Modern Day Obsessive Love Polygamy Reincarnated in a Game World Reincarnated in Another World Reincarnation Yandere comedy drama harem psychological romance school-life","w":60},{"id":14407,"title":"Sherlock Academy","short":"Sherlock Academy","url":"https:\/\/luminaretranslations.com\/series\/sherlock-academy-2\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/1-image1-212x300.webp","type":"ln","tl":"Light Novel","author":"Kamishiro Kyousuke","k":"Shirabi  comedy drama mystery psychological romance school-life shounen","w":61},{"id":6133,"title":"Did You Think You Could Live Normally in a World With a 1:5 Gender Ratio? What if Emotionally Intense Girls Were Toyed With by an Oblivious Boy?","short":"Did You Think You Could Live Normally in a World With a 1:5 Gender Ratio? What if Emotionally Intense Girls Were Toyed With by an Oblivious Boy?","url":"https:\/\/luminaretranslations.com\/series\/did-you-think-you-could-live-normally-in-a-world-with-a-15-gender-ratio-what-if-emotionally-intense-girls-were-toyed-with-by-an-oblivious-boy\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/9fa7be5bbb28-1-211x300.webp","type":"ln","tl":"Light Novel","author":"Koutaro1226","k":"Jimmy  comedy drama romance school-life shounen","w":53},{"id":22389,"title":"A Beautiful Model In My Class Comes To The Coffee Shop Where I Work Part-time Only When I\u2019m On Shift","short":"A Beautiful Model In My Class Comes To The Coffee Shop Where I Work Part-time Only When I\u2019m On Shift","url":"https:\/\/luminaretranslations.com\/series\/a-beautiful-model-in-my-class-comes-to-the-coffee-shop-where-i-work-part-time-only-when-im-on-shift\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/image1-12-210x300.webp","type":"ln","tl":"Light Novel","author":"Kishimoto Kazuha","k":"Miwabe Sakura Beautiful Female Lead Dense Protagonist Early Romance Loner Protagonist Male Protagonist Models Modern Day Multiple POV Popular Love Interests Showbiz romance slice-of-life","w":56},{"id":10176,"title":"Three Sisters in Love with You","short":"Three Sisters in Love with You","url":"https:\/\/luminaretranslations.com\/series\/kimi-ni-koisuru-sanshimai\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/05\/d23f4d9c-66a5-4407-ae90-cb1c0078d0b0-211x300.webp","type":"manga","tl":"Manga","author":"Saku","k":"Saku  comedy harem romance shounen slice-of-life","w":43},{"id":20807,"title":"Why Did I, An Older Women Guy, Fall In Love With The Teeny You?","short":"Why Did I, An Older Women Guy, Fall In Love With The Teeny You?","url":"https:\/\/luminaretranslations.com\/series\/why-did-i-an-older-women-guy-fall-in-love-with-the-teeny-you\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/38deac17-3daf-436a-9b3a-08afe572835d.jpg.512-209x300.webp","type":"manga","tl":"Manga","author":"Kagami Yuu","k":"Mitsuya Ryo  adaptation comedy romance school-life slice-of-life","w":26},{"id":18554,"title":"The Jack-of-All-Trades Kicked Out of the Hero\u2019s Party: The Swordsman Who Became a Support Mage Due to Party Circumstances, Becomes All-Powerful (Manga)","short":"The Jack-of-All-Trades Kicked Out of the Hero\u2019s Party: The Swordsman Who Became a Support Mage Due to Party Circumstances, Becomes All-Powerful (Manga)","url":"https:\/\/luminaretranslations.com\/series\/the-jack-of-all-trades-kicked-out-of-the-heros-party-the-swordsman-who-became-a-support-mage-due-to-party-circumstances-becomes-all-powerfulad-manga\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/10\/a65020b2-b3bf-44fb-b676-19585895507d.jpg.512-211x300.webp","type":"manga","tl":"Manga","author":"Itsuki Togami, Yonezou","k":"action adaptation comedy fantasy","w":27},{"id":17293,"title":"Living Together with the Queen from My High School Days Who was Arrogant, Surprisingly isn\u2019t That Uncomfortable","short":"Living Together with the Queen from My High School Days Who was Arrogant, Surprisingly isn\u2019t That Uncomfortable","url":"https:\/\/luminaretranslations.com\/series\/living-together-with-the-queen-from-my-high-school-days-who-was-arrogant-surprisingly-isnt-that-uncomfortable\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/10\/0000-211x300.webp","type":"manga","tl":"Manga","author":"Dozaemon Misoneta","k":"Togawa Ritsu  adaptation comedy drama mystery psychological romance school-life","w":62},{"id":20816,"title":"After I Saved the Cutest Underclassman at School, She Started Coming Over Like My Wife and Pushing for a Relationship","short":"After I Saved the Cutest Underclassman at School, She Started Coming Over Like My Wife and Pushing for a Relationship","url":"https:\/\/luminaretranslations.com\/series\/after-i-saved-the-cutest-underclassman-at-school-she-started-coming-over-like-my-wife-and-pushing-for-a-relationship\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/11\/45ad6412-d8fd-427d-822b-6cd9cff8025a.jpg.512-211x300.webp","type":"manga","tl":"Manga","author":"Amane Megumi","k":"Tiger  adaptation comedy romance school-life","w":35},{"id":6142,"title":"For saving a collapsed woman, I got to date her beautiful twin daughters","short":"For saving a collapsed woman, I got to date her beautiful twin daughters","url":"https:\/\/luminaretranslations.com\/series\/for-saving-a-collapsed-woman-i-got-to-date-her-beautiful-twin-daughters\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/1fc136199fec-1-213x300.webp","type":"manga","tl":"Manga","author":"Takaeda Keisui, Takato Kei","k":"adaptation comedy harem romance school-life slice-of-life","w":19},{"id":15526,"title":"A Romantic Comedy Where the Heroine Dies in the End","short":"A Romantic Comedy Where the Heroine Dies in the End","url":"https:\/\/luminaretranslations.com\/series\/heroine-ga-saigo-ni-shinu-lovecome\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/kkk-300x158.webp","type":"manga","tl":"Manga","author":"Kamioka Torino","k":"Murano Machi  comedy drama mystery romance school-life","w":3},{"id":16905,"title":"Yuuri-chan\u2019s Loyal Dog","short":"Yuuri-chan\u2019s Loyal Dog","url":"https:\/\/luminaretranslations.com\/series\/yuurin-chans-loyal-dog\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/09\/02-03-300x216.webp","type":"manga","tl":"Manga","author":"Gahou Myato","k":"Gahou Myato  comedy romance school-life slice-of-life","w":4},{"id":17062,"title":"I Made the Girl I Liked My Maid, and Now She\u2019s Secretly Doing Something in My Room (Manga)","short":"I Made the Girl I Liked My Maid, and Now She\u2019s Secretly Doing Something in My Room (Manga)","url":"https:\/\/luminaretranslations.com\/series\/i-made-the-girl-i-liked-my-maid-and-now-shes-secretly-doing-something-in-my-room-2\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/10\/i0018-300x169.webp","type":"manga","tl":"Manga","author":"Kagami Yuu","k":"Miyamoto Reimi  comedy harem romance slice-of-life","w":2},{"id":17187,"title":"Kirara Hoshikita Wants to Shine!","short":"Kirara Hoshikita Wants to Shine!","url":"https:\/\/luminaretranslations.com\/series\/kirara-hoshikita-wants-to-shine\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/10\/03-1-300x215.webp","type":"manga","tl":"Manga","author":"Ichiki","k":"Ichika Aliens Gyaru School Life comedy romance school-life slice-of-life","w":13},{"id":13103,"title":"Rich Girl Caretaker","short":"Rich Girl Caretaker","url":"https:\/\/luminaretranslations.com\/series\/rich-girl-caretaker\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/10-image1-1-215x300.webp","type":"ln","tl":"Light Novel","author":"Sakaishi Yusaku","k":"Miwabe Sakura  comedy drama harem romance school-life shounen slice-of-life","w":57},{"id":15289,"title":"I Was Giving Anonymous Love Advice on the School Radio, and Now the Beautiful Girls in School Are Hitting on Me","short":"I Was Giving Anonymous Love Advice on the School Radio, and Now the Beautiful Girls in School Are Hitting on Me","url":"https:\/\/luminaretranslations.com\/series\/i-was-giving-anonymous-love-advice-on-the-school-radio-and-now-the-beautiful-girls-in-school-are-hitting-on-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/image1-10-213x300.webp","type":"ln","tl":"Light Novel","author":"Minori Ono","k":"Harimoji  school-life","w":38},{"id":14371,"title":"Sherlock + Academy","short":"Sherlock + Academy","url":"https:\/\/luminaretranslations.com\/series\/sherlock-academy\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/pg1-212x300.webp","type":"manga","tl":"Manga","author":"Kamishiro Kyousuke","k":"Ame Chaya Academy comedy drama romance school-life","w":9},{"id":6137,"title":"Sensei, starting today, we\u2019re the same age, okay?","short":"Sensei, starting today, we\u2019re the same age, okay?","url":"https:\/\/luminaretranslations.com\/series\/sensei-starting-today-were-the-same-age-okay\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/cover-2-211x300.webp","type":"ln","tl":"Light Novel","author":"Izuka Iwagara","k":"Maruro  comedy romance school-life","w":28},{"id":14423,"title":"Playful Relationships","short":"Playful Relationships","url":"https:\/\/luminaretranslations.com\/series\/playful-relationships\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/image1-2-211x300.webp","type":"ln","tl":"Light Novel","author":"Sekina Aoi","k":"Kurehito Misaki  comedy romance slice-of-life","w":48},{"id":14127,"title":"Why Did I, an Onee-san Enthusiast, Fall for Tiny You?","short":"Why Did I, an Onee-san Enthusiast, Fall for Tiny You?","url":"https:\/\/luminaretranslations.com\/series\/why-did-i-an-onee-san-enthusiast-fall-for-tiny-you\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-12-211x300.webp","type":"ln","tl":"Light Novel","author":"Kagami Yuu","k":"Fujiyama  comedy ecchi romance school-life slice-of-life","w":40},{"id":6139,"title":"Youth is a Love Triangle Loop","short":"Youth is a Love Triangle Loop","url":"https:\/\/luminaretranslations.com\/series\/seishun-wa-sankakukei-no-loop\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/ec3e2bc92427-1-211x300.webp","type":"manga","tl":"Manga","author":"Hozumi Kei","k":"","w":0},{"id":13633,"title":"Waka-chan Is Pushy Again","short":"Waka-chan Is Pushy Again","url":"https:\/\/luminaretranslations.com\/series\/waka-chan-wa-kyou-mo-azatoi\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/3764c25f-c596-421b-b0c7-9eabba109b5a-211x300.webp","type":"manga","tl":"Manga","author":"Shimamura","k":"romance school-life slice-of-life","w":10},{"id":16151,"title":"I Became a Villain in a Fantasy World, But Since the Heroines Loved Me, I Ended Up with a Harem in the Real World Too","short":"I Became a Villain in a Fantasy World, But Since the Heroines Loved Me, I Ended Up with a Harem in the Real World Too","url":"https:\/\/luminaretranslations.com\/series\/i-became-a-villain-in-a-fantasy-world-but-since-the-heroines-loved-me-i-ended-up-with-a-harem-in-the-real-world-too\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/09\/image1-1-211x300.webp","type":"ln","tl":"Light Novel","author":"Haran Tsumugu","k":"Tomoo Beautiful Female Lead Male Protagonist Transported into a Game World adventure comedy fantasy harem","w":33},{"id":16416,"title":"My Clumsy and Cute Kouhai Has Her First Love Sequence Bugged ~We Crossed the Line, But Ended Up in a Pure Relationship~","short":"My Clumsy and Cute Kouhai Has Her First Love Sequence Bugged ~We Crossed the Line, But Ended Up in a Pure Relationship~","url":"https:\/\/luminaretranslations.com\/series\/my-clumsy-and-cute-kouhai-has-her-first-love-sequence-bugged-we-crossed-the-line-but-ended-up-in-a-pure-relationship\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/09\/image1-9-213x300.webp","type":"ln","tl":"Light Novel","author":"Yuu Hidaka","k":"Tandann  comedy drama ecchi mature romance school-life seinen shounen slice-of-life","w":17},{"id":15722,"title":"The School\u2019s Madonna Who Rejected Countless Confessions Has Completely Cornered Me","short":"The School\u2019s Madonna Who Rejected Countless Confessions Has Completely Cornered Me","url":"https:\/\/luminaretranslations.com\/series\/the-schools-madonna-who-rejected-countless-confessions-has-completely-cornered-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/image1-13-210x300.webp","type":"ln","tl":"Light Novel","author":"Nekokuro","k":"\u3072\u3052\u732b  comedy drama romance school-life slice-of-life","w":30},{"id":12527,"title":"After Helping \u201cIce Princess\u201d From Another School, I Decided to Start as a Friend","short":"After Helping \u201cIce Princess\u201d From Another School, I Decided to Start as a Friend","url":"https:\/\/luminaretranslations.com\/series\/after-helping-ice-princess-from-another-school-i-decided-to-start-as-a-friend\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-6-211x300.webp","type":"ln","tl":"Light Novel","author":"Satsuki Hiry\u016b","k":"Misumi  comedy drama romance school-life slice-of-life","w":52},{"id":16452,"title":"The Heroines of a Gal Game Who Avoided the End of Death Read My [Diary] And Found Out My Secret","short":"The Heroines of a Gal Game Who Avoided the End of Death Read My [Diary] And Found Out My Secret","url":"https:\/\/luminaretranslations.com\/series\/the-heroines-of-a-gal-game-who-avoided-the-end-of-death-read-my-diary-and-found-out-my-secret\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/09\/22571b51-18cc-427b-ad05-ea298fa73fb4-300x169.webp","type":"manga","tl":"Manga","author":"ADDICT","k":"HEIRO, Tonari Keru  comedy harem romance school-life","w":14},{"id":13869,"title":"If We Live Next Door, It\u2019s Bound to Come to This Eventually","short":"If We Live Next Door, It\u2019s Bound to Come to This Eventually","url":"https:\/\/luminaretranslations.com\/series\/if-we-live-next-door-its-bound-to-come-to-this-eventually\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-1-211x300.webp","type":"ln","tl":"Light Novel","author":"Kota Kaedehara","k":"pon  comedy romance school-life slice-of-life","w":25},{"id":9705,"title":"My Big Sister\u2019s Friend is Annoying","short":"My Big Sister\u2019s Friend is Annoying","url":"https:\/\/luminaretranslations.com\/series\/my-big-sisters-friend-is-annoying\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/05\/30-1-1-211x300.webp","type":"manga","tl":"Manga","author":"Azusa Kina","k":"Azusa Kina  comedy romance slice-of-life","w":21},{"id":13904,"title":"Kageyama-kun\u2019s Secret Maneuvers x Youth Direction!","short":"Kageyama-kun\u2019s Secret Maneuvers x Youth Direction!","url":"https:\/\/luminaretranslations.com\/series\/kageyama-kuns-secret-maneuvers-x-youth-direction\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-3-215x300.webp","type":"ln","tl":"Light Novel","author":"Kazuki Amamiya","k":"Parum  comedy drama romance school-life shounen","w":31},{"id":15038,"title":"The Losing Heroines are Setting Up Romance Flags For Me","short":"The Losing Heroines are Setting Up Romance Flags For Me","url":"https:\/\/luminaretranslations.com\/series\/the-losing-heroines-are-setting-up-romance-flags-for-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/image1-5-213x300.webp","type":"ln","tl":"Light Novel","author":"Yamasuyama","k":"Kinako  comedy harem romance school-life slice-of-life","w":37},{"id":14032,"title":"Starting Over High School Life as an Ossan at 28. I Never Expected to Be Popular.","short":"Starting Over High School Life as an Ossan at 28. I Never Expected to Be Popular.","url":"https:\/\/luminaretranslations.com\/series\/starting-over-high-school-life-as-an-ossan-at-28-i-never-expected-to-be-popular\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-10-211x300.webp","type":"ln","tl":"Light Novel","author":"Michinoku Koharu","k":"Oryo Academy Character Growth Comedic Undertone Early Romance First Love Friendship Love Interest Falls in Love First Male Protagonist Mature Protagonist Misunderstandings Modern Day Older Love Interests Past Trauma drama romance school-life","w":6},{"id":15041,"title":"The Story of How I Went From Being the Least Popular Character Among Readers to the Most Popular Among Yami-Heroines","short":"The Story of How I Went From Being the Least Popular Character Among Readers to the Most Popular Among Yami-Heroines","url":"https:\/\/luminaretranslations.com\/series\/the-story-of-how-i-went-from-being-the-least-popular-character-among-readers-to-the-most-popular-among-yami-heroines\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/08\/image1-7-213x300.webp","type":"ln","tl":"Light Novel","author":"YamiSaka Yamino","k":"Yugirl  comedy drama ecchi romance school-life slice-of-life","w":32},{"id":14016,"title":"Our Secret Youth in the Night School","short":"Our Secret Youth in the Night School","url":"https:\/\/luminaretranslations.com\/series\/our-secret-youth-in-the-night-school\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-8-210x300.webp","type":"ln","tl":"Light Novel","author":"Kazuki Amamiya","k":"Kuro Shina  drama romance school-life slice-of-life","w":15},{"id":12221,"title":"I Fell for My Friend\u2019s Older Sister","short":"I Fell for My Friend\u2019s Older Sister","url":"https:\/\/luminaretranslations.com\/series\/tomodachi-no-nee-chan-ni-koishita-hanashi\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/1-3-211x300.webp","type":"manga","tl":"Manga","author":"Azusa Kina","k":"Azusa Kina  comedy romance school-life slice-of-life","w":45},{"id":14082,"title":"#Wanting To Secretly Connect With Rom-com Fans","short":"#Wanting To Secretly Connect With Rom-com Fans","url":"https:\/\/luminaretranslations.com\/series\/wanting-to-secretly-connect-with-rom-com-fans\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/38-image1-1-211x300.webp","type":"ln","tl":"Light Novel","author":"Hazuki Aya","k":"Naito Marcey  comedy romance school-life","w":24},{"id":13918,"title":"I Started Doing Housework for the Cool Beauty in My Class, and Now She Asks Me What\u2019s for Dinner Every Day","short":"I Started Doing Housework for the Cool Beauty in My Class, and Now She Asks Me What\u2019s for Dinner Every Day","url":"https:\/\/luminaretranslations.com\/series\/i-started-doing-housework-for-the-cool-beauty-in-my-class-and-now-she-asks-me-whats-for-dinner-every-day\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/07\/image1-5-211x300.webp","type":"ln","tl":"Light Novel","author":"Sakuranomiya Amane","k":"Sendo Senri  comedy romance school-life slice-of-life","w":8},{"id":6127,"title":"I Fixed a Gyaru\u2019s Bicycle and She Became Attached to Me","short":"I Fixed a Gyaru\u2019s Bicycle and She Became Attached to Me","url":"https:\/\/luminaretranslations.com\/series\/i-fixed-a-gyarus-bicycle-and-she-became-attached-to-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/13c256cb7572-1-213x300.webp","type":"ln","tl":"Light Novel","author":"Shouga Neiya","k":"SuperPig  comedy romance school-life slice-of-life","w":25},{"id":6131,"title":"Haimiya-Senpai is Scary But Cute","short":"Haimiya-Senpai is Scary But Cute","url":"https:\/\/luminaretranslations.com\/series\/haimiya-senpai-is-scary-but-cute\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/95c680cddc15-1-300x200.webp","type":"manga","tl":"Manga","author":"Kamiyama Sumu","k":"Kamiyama Sumu  comedy drama romance school-life slice-of-life","w":51},{"id":6135,"title":"I Became Friends with the Second Cutest Girl in My Class","short":"I Became Friends with the Second Cutest Girl in My Class","url":"https:\/\/luminaretranslations.com\/series\/i-became-friends-with-the-second-cutest-girl-in-my-class\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/1-212x300.webp","type":"ln","tl":"Light Novel","author":"Takata","k":"Azuri Hyuuga, Osabe Tom  comedy drama romance school-life seinen slice-of-life","w":65},{"id":12269,"title":"This is Exactly Why Childhood Friends! I\u2019ll Support the Awkward Youth of Heartbroken Childhood Friends (Self-Proclaimed Main Heroines)","short":"This is Exactly Why Childhood Friends! I\u2019ll Support the Awkward Youth of Heartbroken Childhood Friends (Self-Proclaimed Main Heroines)","url":"https:\/\/luminaretranslations.com\/series\/this-is-exactly-why-childhood-friends-ill-support-the-awkward-youth-of-heartbroken-childhood-friends-self-proclaimed-main-heroines\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/cover_b-211x300.webp","type":"ln","tl":"Light Novel","author":"Tomoe Shiotsuki","k":"samo*cha","w":12},{"id":13215,"title":"How to Choose the No. 1 Pair in a Classroom Full of Hotties","short":"How to Choose the No. 1 Pair in a Classroom Full of Hotties","url":"https:\/\/luminaretranslations.com\/series\/how-to-choose-the-no-1-pair-in-a-classroom-full-of-hotties\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-13-210x300.webp","type":"ln","tl":"Light Novel","author":"Sakuya Azumi","k":"Miruro  comedy drama romance school-life","w":20},{"id":12479,"title":"I\u2019m Just a Mob Priest, but Since I Realized This World is an Otome Game, I\u2019ll Train the Heroine","short":"I\u2019m Just a Mob Priest, but Since I Realized This World is an Otome Game, I\u2019ll Train the Heroine","url":"https:\/\/luminaretranslations.com\/series\/im-just-a-mob-priest-but-since-i-realized-this-world-is-an-otome-game-ill-train-the-heroine\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-4-211x300.webp","type":"ln","tl":"Light Novel","author":"Leonar D","k":"Tohsaka Asagi  comedy fantasy romance shounen","w":59},{"id":6134,"title":"When I Started Working as a Part-Time Housekeeper, I Ended Up Being Liked by the Family of the Most Beautiful Girl in the School","short":"When I Started Working as a Part-Time Housekeeper, I Ended Up Being Liked by the Family of the Most Beautiful Girl in the School","url":"https:\/\/luminaretranslations.com\/series\/when-i-started-working-as-a-part-time-housekeeper-i-ended-up-being-liked-by-the-family-of-the-most-beautiful-girl-in-the-school\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/1-13-210x300.webp","type":"ln","tl":"Light Novel","author":"Shiohon","k":"Akino Ell  comedy romance school-life slice-of-life","w":63},{"id":6128,"title":"Life Reversal ~ I Was Cheated On and Falsely Accused, but Now the Most Beautiful Girl in the School Is Getting Close to Me ~","short":"Life Reversal","url":"https:\/\/luminaretranslations.com\/series\/life-reversal-i-was-cheated-on-and-falsely-accused-but-now-the-most-beautiful-girl-in-the-school-is-getting-close-to-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/1-11-211x300.webp","type":"ln","tl":"Light Novel","author":"D","k":"\u3072\u3052\u732b  comedy drama psychological romance school-life slice-of-life tragedy","w":64},{"id":6141,"title":"My Youth Supremacy After Becoming Popular","short":"My Youth Supremacy After Becoming Popular","url":"https:\/\/luminaretranslations.com\/series\/my-youth-supremacy-after-becoming-popular\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/666e58061cba-1-211x300.webp","type":"manga","tl":"Manga","author":"Mochizaki Yuba","k":"Coa (\u3053\u3042)  comedy romance slice-of-life","w":1},{"id":12567,"title":"My Childhood Friend Thought I Was Dead, and Now Her Love Is Way Too Heavy","short":"My Childhood Friend Thought I Was Dead, and Now Her Love Is Way Too Heavy","url":"https:\/\/luminaretranslations.com\/series\/my-childhood-friend-thought-i-was-dead-and-now-her-love-is-way-too-heavy-series\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-8-210x300.webp","type":"ln","tl":"Light Novel","author":"Osada Hiro","k":"Parum  comedy romance school-life","w":46},{"id":12047,"title":"My Part-Time Job Became a Hangout Spot for Losing Heroines","short":"My Part-Time Job Became a Hangout Spot for Losing Heroines","url":"https:\/\/luminaretranslations.com\/series\/my-part-time-job-became-a-hangout-spot-for-losing-heroines\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/06\/image1-213x300.webp","type":"ln","tl":"Light Novel","author":"Hatogami Kei","k":"Yuuki hare  comedy harem school-life shounen slice-of-life","w":25},{"id":11702,"title":"The Beautiful Girl Who Confessed to Socially Awkward Me as a Punishment Game is Becoming More and More Obsessive Since We Started Dating","short":"The Beautiful Girl Who Confessed to Socially Awkward Me as a Punishment Game is Becoming More and More Obsessive Since We Started Dating","url":"https:\/\/luminaretranslations.com\/series\/the-beautiful-girl-who-confessed-to-socially-awkward-me-as-a-punishment-game-is-becoming-more-and-more-obsessive-since-we-started-dating\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/05\/image1-3-211x300.webp","type":"ln","tl":"Light Novel","author":"Hametsu","k":"Niwata  comedy romance school-life slice-of-life","w":44},{"id":9643,"title":"The Revenge of My Youth Re Life with an Angelic Girl","short":"The Revenge of My Youth Re Life with an Angelic Girl","url":"https:\/\/luminaretranslations.com\/series\/the-revenge-of-my-youth-re-life-with-an-angelic-girl\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/05\/ChatGPT-Image-12-Mei-2026-21.35.42-211x300.webp","type":"ln","tl":"Light Novel","author":"Yuzi Keino","k":"Tantan Adapted to Manga Beautiful Female Lead Male Protagonist Modern Day Popular Love Interests Protagonist Falls in Love First Second Chance Time Travel","w":5},{"id":8576,"title":"The Master Plan: Turning My Noble Girls Into Villainesses","short":"The Master Plan: Turning My Noble Girls Into Villainesses","url":"https:\/\/luminaretranslations.com\/series\/the-master-plan-turning-my-noble-girls-into-villainesses\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/cover-211x300.webp","type":"other","tl":"Series","author":"Kinome","k":"Netsuki","w":18},{"id":6132,"title":"Expressionless Kashiwada-san and Emotional Oota-kun","short":"Expressionless Kashiwada-san and Emotional Oota-kun","url":"https:\/\/luminaretranslations.com\/series\/expressionless-kashiwada-san-and-emotional-oota-kun\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/55f38e3a0e74-1-211x300.webp","type":"manga","tl":"Manga","author":"Azuma Fuyu","k":"Azuma Fuyu  comedy romance school-life slice-of-life","w":11},{"id":6138,"title":"I Made the Girl I Liked My Maid, and Now She\u2019s Secretly Doing Something in My Room","short":"I Made the Girl I Liked My Maid, and Now She\u2019s Secretly Doing Something in My Room","url":"https:\/\/luminaretranslations.com\/series\/i-made-the-girl-i-liked-my-maid-and-now-shes-secretly-doing-something-in-my-room\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/03\/377ce4edd3e4-1-211x300.webp","type":"ln","tl":"Light Novel","author":"Kagami Yuu","k":"Higeneko  comedy drama romance school-life slice-of-life","w":47},{"id":6125,"title":"My Childhood Friend Seems to be The Main Heroine","short":"My Childhood Friend Seems to be The Main Heroine","url":"https:\/\/luminaretranslations.com\/series\/my-childhood-friend-seems-to-be-the-main-heroine\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/v1-211x300.webp","type":"ln","tl":"Light Novel","author":"3pu","k":"Bcoca  drama romance school-life seinen slice-of-life","w":42},{"id":6130,"title":"Why Not Take Both Twins as Your \u2018Girlfriend\u2019?","short":"Why Not Take Both Twins as Your \u2018Girlfriend\u2019?","url":"https:\/\/luminaretranslations.com\/series\/why-not-take-both-twins-as-your-girlfriend\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/v1-4-211x300.webp","type":"ln","tl":"Light Novel","author":"Shirai Muku","k":"Minori Chigusa  comedy harem romance school-life slice-of-life","w":41},{"id":6140,"title":"My Cheeky, God-Tier Artist Childhood Friend Is Becoming Unable to Defy Me.","short":"My Cheeky, God-Tier Artist Childhood Friend Is Becoming Unable to Defy Me.","url":"https:\/\/luminaretranslations.com\/series\/my-cheeky-god-tier-artist-childhood-friend-is-becoming-unable-to-defy-me\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/v1-6-211x300.webp","type":"ln","tl":"Light Novel","author":"Sakawa Ninomiya","k":"Unasaka  comedy romance","w":7},{"id":6129,"title":"When the Introverted Me Got Surrounded by S-Tier Beauties After a Seat Change, a Secret Relationship Began","short":"When the Introverted Me Got Surrounded by S-Tier Beauties After a Seat Change, a Secret Relationship Began","url":"https:\/\/luminaretranslations.com\/series\/when-the-introverted-me-got-surrounded-by-s-tier-beauties-after-a-seat-change-a-secret-relationship-began\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/v1-2-211x300.webp","type":"ln","tl":"Light Novel","author":"Hoshino Hoshino","k":"Kurota Yuu  comedy ecchi romance school-life slice-of-life","w":36},{"id":6136,"title":"The Mob Girl Tanaka-san Is Cuter Than the Main Heroine","short":"The Mob Girl Tanaka-san Is Cuter Than the Main Heroine","url":"https:\/\/luminaretranslations.com\/series\/the-mob-girl-tanaka-san-is-cuter-than-the-main-heroine\/","thumb":"https:\/\/luminaretranslations.com\/wp-content\/uploads\/2026\/04\/1-15-213x300.webp","type":"ln","tl":"Light Novel","author":"3pu","k":"Niwada","w":29}];
+//# sourceURL=luminare-core-js-before
+</script>
+<script id="luminare-core-js" src="https://luminaretranslations.com/wp-content/themes/luminare/assets/js/core.min.js?ver=2.27.1.1797247436"></script>
+<script id="luminare-series-js" src="https://luminaretranslations.com/wp-content/themes/luminare/assets/js/series.min.js?ver=2.27.1.1797247436"></script>
+<script id="luminare-comments-js" src="https://luminaretranslations.com/wp-content/themes/luminare/assets/js/comments.min.js?ver=2.27.1.1797247436"></script>
+<script id="wp-statistics-tracker-js-extra">
+var WP_Statistics_Tracker_Object = {"requestUrl":"https://luminaretranslations.com/wp-json/wp-statistics/v2","ajaxUrl":"https://luminaretranslations.com/wp-admin/admin-ajax.php","hitParams":{"wp_statistics_hit":1,"source_type":"post_type_series","source_id":6131,"search_query":"","signature":"1dd3a0369ac1d9a750fd63921e220d6e","endpoint":"hit"},"option":{"dntEnabled":false,"bypassAdBlockers":false,"consentIntegration":{"name":null,"status":[]},"isPreview":false,"userOnline":false,"isWpConsentApiActive":false},"isLegacyEventLoaded":"","customEventNonce":"84015bcac8","onlineParams":{"wp_statistics_hit":1,"source_type":"post_type_series","source_id":6131,"search_query":"","signature":"1dd3a0369ac1d9a750fd63921e220d6e","action":"wp_statistics_online_check"},"jsCheckTime":"60000"};
+//# sourceURL=wp-statistics-tracker-js-extra
+</script>
+<script id="wp-statistics-tracker-js" src="https://luminaretranslations.com/wp-content/plugins/wp-statistics/assets/js/tracker.js?ver=14.16.20"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d86e1c8a2b7c2',t:'MTc5NzI1NDY0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d86e1c8a2b7c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d5478c9e86b747f6a408df40d890735a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

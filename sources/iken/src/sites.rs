@@ -111,7 +111,7 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 8);
+        assert_eq!(count, 7);
     }
 
     #[test]
@@ -124,10 +124,6 @@ mod tests {
 
         let hive = site("hivescans").unwrap();
         assert!(hive.has_quirk(Quirk::ImageNoCache));
-
-        let magus = site("magusmanga").unwrap();
-        assert!(magus.sort_pages_by_filename);
-        assert_eq!(magus.version_id, 3);
 
         let nyx = site("nyxscans").unwrap();
         assert!(nyx.hide_novels_listed_as_comics);

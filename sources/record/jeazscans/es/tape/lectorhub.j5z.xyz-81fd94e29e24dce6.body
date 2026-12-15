@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <style>
+        /* Evitar un lienzo blanco mientras se cargan los estilos de la sección. */
+        html { color-scheme: dark; background-color: #030303; }
+        /* Conservar la página anterior hasta que la siguiente esté preparada.
+           El reemplazo es directo: sin fundido ni movimiento, también en reduce. */
+        @view-transition { navigation: auto; }
+        ::view-transition-group(root),
+        ::view-transition-old(root),
+        ::view-transition-new(root) { animation: none; }
+        ::view-transition-old(root),
+        ::view-transition-new(root) { mix-blend-mode: normal; }
+    </style>
+    <title>Directorio de manga, manhwa y manhua | JeazScan</title>
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+
+    
+    <meta name="description" content="Catálogo de JeazScan: manga, manhwa, manhua y novelas en español. Filtra por género, estado, popularidad y actualización.">
+    <meta name="keywords" content="directorio manga, catálogo manga en español, manhwa, manhua, novelas, JeazScan">
+    <meta name="robots" content="noindex, follow, max-image-preview:large">
+    <meta name="googlebot" content="noindex, follow, max-image-preview:large">
+    <link rel="canonical" href="https://lectorhub.j5z.xyz/directorio.php?orden=vistas&amp;page=2">
+
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="JeazScan">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Directorio de manga, manhwa y manhua | JeazScan">
+    <meta property="og:description" content="Catálogo de JeazScan: manga, manhwa, manhua y novelas en español. Filtra por género, estado, popularidad y actualización.">
+    <meta property="og:image" content="https://lectorhub.j5z.xyz/assets/favicons/favicon-512x512.png">
+    <meta property="og:image:alt" content="Directorio de manga, manhwa y manhua | JeazScan">
+    <meta property="og:url" content="https://lectorhub.j5z.xyz/directorio.php?orden=vistas&amp;page=2">
+            
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Directorio de manga, manhwa y manhua | JeazScan">
+    <meta name="twitter:description" content="Catálogo de JeazScan: manga, manhwa, manhua y novelas en español. Filtra por género, estado, popularidad y actualización.">
+    <meta name="twitter:image" content="https://lectorhub.j5z.xyz/assets/favicons/favicon-512x512.png">
+    <meta name="twitter:image:alt" content="Directorio de manga, manhwa y manhua | JeazScan">
+
+    <link rel="icon" href="/assets/favicons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicons/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#08050d">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lectorhub.j5z.xyz/#organization","name":"JeazScan","alternateName":["LectorHub","JeazScans","JeazScanlation","Jeaz Scan"],"url":"https://lectorhub.j5z.xyz/","logo":{"@type":"ImageObject","url":"https://lectorhub.j5z.xyz/assets/favicons/favicon-512x512.png","width":512,"height":512},"sameAs":["https://www.facebook.com/JeazScanlation2","https://discord.gg/ejemplo"]},{"@type":"WebSite","@id":"https://lectorhub.j5z.xyz/#website","url":"https://lectorhub.j5z.xyz/","name":"JeazScan","alternateName":["LectorHub","JeazScans","JeazScanlation","Jeaz Scan"],"description":"JeazScan (LectorHub) es la web oficial de la scan: lee manga, manhwa, manhua y novelas en español con capítulos nuevos cada semana.","inLanguage":"es","publisher":{"@id":"https://lectorhub.j5z.xyz/#organization"}},{"@type":"WebPage","@id":"https://lectorhub.j5z.xyz/directorio.php?orden=vistas\u0026page=2#webpage","url":"https://lectorhub.j5z.xyz/directorio.php?orden=vistas\u0026page=2","name":"Directorio de manga, manhwa y manhua | JeazScan","description":"Catálogo de JeazScan: manga, manhwa, manhua y novelas en español. Filtra por género, estado, popularidad y actualización.","inLanguage":"es","isPartOf":{"@id":"https://lectorhub.j5z.xyz/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://lectorhub.j5z.xyz/assets/favicons/favicon-512x512.png"}}]}</script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4WZ03L9Y0V"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-4WZ03L9Y0V');
+    </script>
+
+
+    <style>
+        .modal {
+            display: none; position: fixed; z-index: 99999;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7); overflow: auto;
+        }
+    </style>
+
+        <!-- Tokens de marca compartidos (colores, radios, tipografía): van antes que el resto de hojas. -->
+    <link href="/css/tokens.css?v=1797124450" rel="stylesheet">
+    <link href="/css/output.css?v=1797124450" rel="stylesheet">
+    <link href="/css/comment-cosmetics.css?v=1797129640" rel="stylesheet">
+    <link href="/css/modern-ui.css?v=1797124450" rel="stylesheet">
+    <link href="/css/footer-modern.css?v=1797181804" rel="stylesheet">
+    <!-- Los avisos se dibujan ya con su tamaño definitivo desde el primer pintado. -->
+    <link rel="stylesheet" href="/css/kofi-announcement.css?v=1797124450">
+    <link rel="stylesheet" href="/css/premium-announcement.css?v=1797124450">
+    <script>
+    (function () {
+        // Respaldo para avisos cerrados antes de existir la cookie: se ocultan antes
+        // del primer pintado y se copia el cierre a la cookie que lee PHP.
+        try {
+            var week = 7 * 24 * 60 * 60 * 1000, now = Date.now(), cls = document.documentElement.classList;
+            ['kofi', 'premium'].forEach(function (key) {
+                var closedAt = Number(localStorage.getItem('lh_announcement_closed_' + key));
+                if (closedAt && now - closedAt < week) {
+                    cls.add('lh-hide-announcement-' + key);
+                    if (document.cookie.indexOf('lh_announcement_closed_' + key + '=') === -1) {
+                        document.cookie = 'lh_announcement_closed_' + key + '=1; Max-Age=' + Math.ceil((week - (now - closedAt)) / 1000) + '; Path=/; SameSite=Lax';
+                    }
+                }
+            });
+        } catch (e) {}
+    })();
+    </script>
+            <!-- Mismas familias, servidas localmente para evitar conexiones de fuentes externas. -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-1a551706.woff2" crossorigin>
+    <!-- Los iconos de la barra superior: sin precarga aparecen tarde y la barra parpadea. -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/phosphor-bold-ui-d57c6a7a7f.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts-local.css?v=1797124450">
+            <link href="/css/directory-modern.css?v=1797124450" rel="stylesheet">
+        <link rel="stylesheet" href="/css/icons-local.css?v=1797124450">
+    <link rel="stylesheet" href="/css/avatar-frame-layout.css?v=1797135752">
+    <script defer src="/js/avatar-frame-autofit.js?v=1797134870"></script>
+                <!-- Tema navideño (Configuración > Temporada en el panel). -->
+        <link rel="stylesheet" href="/css/theme-navidad.css?v=1797124450">
+        <script defer src="/js/theme-navidad.js?v=1797124450"></script>
+    </head>
+
+<body class="bg-dark-900 text-gray-200 font-sans antialiased min-h-screen flex flex-col page-directory theme-xmas">
+<script>window.LH_APP_PROMO = {"href":"https://lectorhub.j5z.xyz/descargas/jeazscan-vip-1.2.5.apk","webp":"/assets/images/app-promo/banner-app.webp?v=1797223319","webp600":"/assets/images/app-promo/banner-app-600.webp?v=1797223952","png":"/assets/images/app-promo/banner-app.png?v=1797223318","lqip":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASoUABkAPt1mrFEopSQiqAgBEBuJQBTiu4APS/BW4uomyrpXlMvdRFN23O1s4AAA/uzfLRCwskTHbDsJBI23FdwdxHo5d1umFc9BmruMHlM5w6jX+oQNIOgQdXa09J8y3i+BFHFaF47+8UzeQfHzoZ4acLfp0kY4hyaFInMGc47cx9bDrv7s8RnXNR4isvHSDDS2yO2O6sAHkFdnBPGif02b7FUU5FmXFwAAAA==","w":1122,"h":1402};
+/*
+ * Aviso «Descarga la app»: la imagen a pantalla completa, una vez por visita.
+ * Datos en window.LH_APP_PROMO (includes/app_promo_modal.php). Se apaga con APP_PROMO_MODAL=0 en el .env.
+ *
+ * - Sale al instante (el script va en línea al final de la página): primero una vista previa
+ *   difuminada de la imagen y, en cuanto llega, la imagen real (600 px en móvil, 1122 px en PC).
+ * - Si hay otra ventana abierta (aviso, confirmación…), espera a que se cierre; no se apila.
+ * - Al cerrar (X, Esc, tocar fuera) o al tocar la imagen, no vuelve hasta la próxima visita.
+ */
+(function () {
+    'use strict';
+    var cfg = window.LH_APP_PROMO;
+    var KEY = 'lh_app_promo_visto';
+    if (!cfg || !cfg.href) return;
+    try {
+        if (window.sessionStorage.getItem(KEY)) return;
+    } catch (e) { return; }
+    if (/JeazScan/i.test(navigator.userAgent) || navigator.webdriver) return;
+
+    function markSeen() {
+        try { window.sessionStorage.setItem(KEY, '1'); } catch (e) { /* sin almacenamiento: igual se cierra */ }
+    }
+
+    var CSS = '' +
+        '.lhap{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;' +
+        'padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));' +
+        'background:rgba(9,7,16,.62);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);' +
+        'outline:none;opacity:0;transition:opacity .32s cubic-bezier(.16,1,.3,1);overscroll-behavior:contain}' +
+        '.lhap.is-in{opacity:1}' +
+        '.lhap-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;' +
+        'transform:translateY(14px) scale(.965);transition:transform .42s cubic-bezier(.16,1,.3,1)}' +
+        '.lhap.is-in .lhap-box{transform:none}' +
+        '.lhap-link{display:block;position:relative;overflow:hidden;border-radius:22px;outline:none;line-height:0;' +
+        'width:min(560px,calc(100vw - 32px),calc((100vh - 130px) * .8003));' +
+        'width:min(560px,calc(100vw - 32px),calc((100dvh - 130px) * .8003));aspect-ratio:1122/1402;' +
+        'background:#1a1430 center/cover no-repeat;' +
+        'box-shadow:0 24px 60px -12px rgba(0,0,0,.7),0 8px 22px -8px rgba(76,29,149,.55);' +
+        'transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}' +
+        '.lhap-link:hover{transform:translateY(-2px);box-shadow:0 30px 70px -12px rgba(0,0,0,.75),0 10px 28px -8px rgba(124,58,237,.6)}' +
+        '.lhap-link:focus-visible{box-shadow:0 0 0 3px #0b0910,0 0 0 6px #c4b5fd,0 24px 60px -12px rgba(0,0,0,.7)}' +
+        '.lhap-link::before{content:"";position:absolute;inset:-8%;background:inherit;filter:blur(18px);transform:scale(1.05)}' +
+        '.lhap-img{position:relative;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}' +
+        '.lhap-img.is-ok{opacity:1}' +
+        '.lhap-hint{margin:0;display:flex;align-items:center;gap:8px;font:500 14px/1.3 Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
+        'color:#ece9f6;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.5)}' +
+        '.lhap-hint svg{flex:none;width:18px;height:18px;color:#c4b5fd}' +
+        '.lhap-x{position:absolute;top:-48px;right:-6px;width:44px;height:44px;border:0;border-radius:8px;background:none;' +
+        'color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.85;' +
+        '-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 3px rgba(0,0,0,.65));transition:opacity .2s}' +
+        '.lhap-x:hover,.lhap-x:active{opacity:1}' +
+        '.lhap-x:focus{outline:none}' +
+        '.lhap-x:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}' +
+        '.lhap-x svg{width:26px;height:26px}' +
+        '@media (max-width:600px){.lhap-img,.lhap-link{border-radius:18px}}' +
+        '@media (prefers-reduced-motion:reduce){.lhap,.lhap-box,.lhap-link{transition:opacity .15s linear}.lhap-box{transform:none}}' +
+        'html.lhap-lock{overflow:hidden}';
+
+    var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var TAP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V9a1.5 1.5 0 0 1 3 0v1.5"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.2 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg>';
+
+    var root = null, prevFocus = null, lastPad = '';
+
+    function otherDialogOpen() {
+        var list = document.querySelectorAll('[aria-modal="true"],dialog[open],[role="dialog"],[role="alertdialog"]');
+        for (var i = 0; i < list.length; i++) {
+            var el = list[i];
+            if (el.closest && el.closest('.lhap')) continue;
+            if (el.getAttribute('aria-hidden') === 'true') continue;
+            var r = el.getBoundingClientRect();
+            var st = window.getComputedStyle(el);
+            if (r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none' && st.opacity !== '0') return true;
+        }
+        return false;
+    }
+
+    function focusables() {
+        return root ? root.querySelectorAll('a[href],button') : [];
+    }
+
+    function onKey(e) {
+        if (!root) return;
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+        if (e.key === 'Tab') {
+            var f = focusables();
+            if (!f.length) return;
+            var first = f[0], last = f[f.length - 1];
+            if (document.activeElement === root) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            else if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        }
+    }
+
+    function close() {
+        if (!root) return;
+        markSeen();
+        var el = root;
+        root = null;
+        document.removeEventListener('keydown', onKey, true);
+        el.classList.remove('is-in');
+        var done = function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+            document.documentElement.classList.remove('lhap-lock');
+            document.body.style.paddingRight = lastPad;
+            if (prevFocus && prevFocus.focus) { try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+        };
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(done, reduce ? 160 : 330);
+    }
+
+    function open(img) {
+        if (!document.body) return false;
+        if (root || otherDialogOpen()) return false;
+        var touch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        var st = document.createElement('style');
+        st.textContent = CSS;
+        document.head.appendChild(st);
+
+        root = document.createElement('div');
+        root.className = 'lhap';
+        root.setAttribute('role', 'dialog');
+        root.setAttribute('aria-modal', 'true');
+        root.setAttribute('aria-labelledby', 'lhap-hint');
+        root.tabIndex = -1;
+
+        var box = document.createElement('div');
+        box.className = 'lhap-box';
+
+        var a = document.createElement('a');
+        a.className = 'lhap-link';
+        a.href = cfg.href;
+        a.setAttribute('aria-label', 'Descargar la app LectorHub para Android');
+        a.addEventListener('click', function () { markSeen(); setTimeout(close, 60); });
+
+        a.setAttribute('download', '');
+        if (cfg.lqip) a.style.backgroundImage = 'url("' + cfg.lqip + '")';
+        img.className = img.complete && img.naturalWidth ? 'lhap-img is-ok' : 'lhap-img';
+        img.alt = 'LectorHub App by JeazScans: descárgala gratis para Android';
+        img.width = cfg.w;
+        img.height = cfg.h;
+        a.appendChild(img);
+
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'lhap-x';
+        x.setAttribute('aria-label', 'Cerrar');
+        x.innerHTML = X_SVG;
+        x.addEventListener('click', close);
+
+        var hint = document.createElement('p');
+        hint.className = 'lhap-hint';
+        hint.id = 'lhap-hint';
+        hint.innerHTML = TAP_SVG + '<span></span>';
+        hint.lastChild.textContent = touch ? 'Toca la imagen para descargar' : 'Haz clic en la imagen para descargar';
+
+        box.appendChild(a);
+        box.appendChild(x);
+        box.appendChild(hint);
+        root.appendChild(box);
+        root.addEventListener('click', function (e) { if (e.target === root) close(); });
+
+        // Bloquea el fondo sin que la página salte (compensa la barra de desplazamiento).
+        var sb = window.innerWidth - document.documentElement.clientWidth;
+        lastPad = document.body.style.paddingRight;
+        if (sb > 0) document.body.style.paddingRight = sb + 'px';
+        document.documentElement.classList.add('lhap-lock');
+
+        prevFocus = document.activeElement;
+        document.body.appendChild(root);
+        document.addEventListener('keydown', onKey, true);
+        // Doble frame: la transición de entrada arranca desde el estado inicial.
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (root) root.classList.add('is-in'); }); });
+        // El foco va a la ventana (sin marco): la X solo se marca si se llega con el teclado.
+        try { root.focus({ preventScroll: true }); } catch (e) { root.focus(); }
+        return true;
+    }
+
+    function start() {
+        // La imagen se pide ya, con prioridad alta; el aviso no la espera (sale con la vista previa).
+        // WebP si el navegador lo entiende (casi todos): 600 px en móvil, 1122 px en pantallas grandes. Si no, el PNG.
+        var webpOk = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
+        var img = new Image();
+        var tries = 0;
+        img.decoding = 'async';
+        try { img.fetchPriority = 'high'; img.setAttribute('fetchpriority', 'high'); } catch (e) { /* nada */ }
+        img.onload = function () { img.classList.add('is-ok'); };
+        // Móvil: siempre la de 600 px (80 KB), que llega y se decodifica rápido. PC: la que toque.
+        var small = Math.min(window.innerWidth, window.screen ? window.screen.width : 9999) <= 700;
+        if (webpOk && cfg.webp600 && !small) {
+            img.sizes = 'min(560px, calc(100vw - 32px))';
+            img.srcset = cfg.webp600 + ' 600w, ' + cfg.webp + ' 1122w';
+        }
+        img.src = !webpOk ? cfg.png : (small && cfg.webp600 ? cfg.webp600 : cfg.webp);
+        (function wait() {
+            if (open(img)) return;
+            if (root) return;
+            if (++tries > 15) return; // otra ventana sigue abierta: lo dejamos para la próxima página
+            setTimeout(wait, document.body ? 2000 : 30);
+        })();
+    }
+
+    start();
+})();
+
+</script>
+
+<div class="xmas-snowfield" aria-hidden="true"><div class="xmas-snow-sway"><div class="xmas-snow-layer xmas-snow-a"></div><div class="xmas-snow-layer xmas-snow-b"></div><div class="xmas-snow-layer xmas-snow-c"></div><div class="xmas-snow-layer xmas-snow-d"></div></div></div>
+
+
+    <div class="flex-1">
+
+
+<style>
+    .reader-access-svg { display:inline-block; flex-shrink:0; vertical-align:middle; }
+    [data-reader-wallet] [data-wallet-value] { white-space:nowrap; }
+    @media (max-width: 639px) {
+        body .modern-navbar [data-reader-wallet].modern-balance { padding-inline:.45rem; }
+        body .modern-navbar [data-reader-wallet] .navbar-balance-value { margin-left:.4rem; padding-left:.4rem; font-size:.75rem; }
+    }
+    /* ESTILO MANHUA DE CULTIVO - NAVBAR OSCURO */
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 0.5rem;
+        background: #080808;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        min-width: 240px;
+        z-index: 100;
+    }
+
+    .dropdown-container.active .dropdown-menu {
+        display: block;
+        animation: slideDown 0.2s ease-out;
+    }
+
+    .site-search-form {
+        position: relative;
+    }
+    .site-search-form .search-leading-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        z-index: 2;
+        color: #77717f;
+        font-size: 1.08rem;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: color 150ms ease;
+    }
+    .site-search-form:focus-within .search-leading-icon {
+        color: #a78bfa;
+    }
+    .site-search-form .search-input {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.72rem 1rem 0.72rem 2.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        outline: none;
+        color: #f5f3f7;
+        background: #0a090b;
+        font-size: 0.78rem;
+        transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+    .site-search-form .search-input::placeholder {
+        color: #6f6975;
+    }
+    .site-search-form .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.52);
+        background: #0c0a0f;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.09);
+    }
+    .cultivation-avatar { animation: none; }
+    .nav-cultivation { background: #030303; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .nav-link-active { background: rgba(255, 255, 255, 0.065); color: #fff !important; border: 1px solid rgba(255, 255, 255, 0.12); }
+    
+    /* Animación de campana */
+    @keyframes swing {
+        20% { transform: rotate(15deg); }
+        40% { transform: rotate(-10deg); }
+        60% { transform: rotate(5deg); }
+        80% { transform: rotate(-5deg); }
+        100% { transform: rotate(0deg); }
+    }
+    .group:hover .group-hover\:animate-swing { animation: swing 0.5s ease-in-out; }
+
+    /* --- ESTILOS PARA EL BUSCADOR EN VIVO --- */
+    .search-results-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 10px;
+        padding: 0.4rem;
+        background: rgba(8, 7, 10, 0.98);
+        border: 1px solid rgba(139, 92, 246, 0.24);
+        border-radius: 15px;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+        z-index: 999;
+        max-height: 400px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0b0b0b; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #71717a; }
+
+    .search-results-dropdown.active { display: block; animation: slideDown 0.16s ease-out; }
+    .search-item {
+        display: flex;
+        align-items: center;
+        gap: 0.72rem;
+        padding: 0.58rem;
+        border-radius: 10px;
+        color: #e5e5e5;
+        transition: background-color 140ms ease;
+    }
+    .search-item:hover,
+    .search-item:focus-visible {
+        outline: none;
+        background: rgba(139, 92, 246, 0.1);
+        text-decoration: none;
+    }
+    .search-item img {
+        width: 42px;
+        height: 56px;
+        flex: 0 0 42px;
+        object-fit: cover;
+        border: 1px solid rgba(167, 139, 250, 0.16);
+        border-radius: 7px;
+        background: #111014;
+    }
+    .search-item-info {
+        min-width: 0;
+        flex: 1;
+    }
+    .search-item-info h4 {
+        overflow: hidden;
+        margin: 0;
+        color: #f7f5f8;
+        font-size: 0.79rem;
+        font-weight: 760;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .search-item-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-top: 0.35rem;
+    }
+    .search-item-meta span {
+        margin: 0;
+        color: #8e8795;
+        font-size: 0.59rem;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .search-item-meta b {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        color: #a78bfa;
+        font-size: 0.59rem;
+        white-space: nowrap;
+    }
+    .search-feedback {
+        display: flex;
+        min-height: 4.5rem;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 1rem;
+        color: #8b8590;
+        font-size: 0.72rem;
+        text-align: center;
+    }
+    .search-feedback i {
+        color: #a78bfa;
+        font-size: 1rem;
+    }
+</style>
+
+<nav class="nav-cultivation modern-navbar" id="site-navbar" aria-label="Navegación principal">
+    <div class="max-w-[1600px] mx-auto px-4 md:px-6">
+        <div class="modern-navbar-shell flex items-center justify-between h-16 gap-4">
+
+            <div class="navbar-brand-group flex items-center gap-8">
+                <!-- CORRECCIÓN: Ruta absoluta para el logo -->
+                <a href="/index.php" class="modern-brand flex items-center gap-2.5 group flex-shrink-0" aria-label="Ir al inicio de LectorHub">
+                    <span class="modern-brand-mark" aria-hidden="true">
+                        <img src="/assets/images/branding/lectorhub-navbar-logo.webp?v=20260729b"
+                             width="44"
+                             height="44"
+                             alt=""
+                             decoding="async">
+                    </span>
+                    <img class="modern-brand-wordmark hidden md:block"
+                         src="/assets/images/branding/lectorhub-navbar-wordmark-neon.png?v=20260906b"
+                         width="174"
+                         height="58"
+                         alt="LectorHub"
+                         decoding="async">
+                </a>
+
+                <a href="/login_lector.php?redirect=%2Fdirectorio.php%3Forden%3Dvistas%26page%3D2"
+                   class="navbar-mobile-profile-shortcut sm:hidden"
+                   aria-label="Iniciar sesión"
+                   title="Iniciar sesión">
+                                            <i class="ph-duotone ph-user-circle"></i>
+                                    </a>
+
+                <!-- CORRECCIÓN: Rutas absolutas para el menú de escritorio -->
+                <div class="modern-nav-links hidden lg:flex items-center">
+                    <a href="/index.php" class="relative px-4 py-2 text-sm font-bold rounded-lg transition-all nav-link-idle">
+                        <i class="ph-duotone ph-house-line"></i> <span class="ml-1">Inicio</span>
+                    </a>
+                    <a href="/directorio.php" class="relative px-4 py-2 text-sm font-bold rounded-lg transition-all nav-link-active">
+                        <i class="ph-duotone ph-compass"></i> <span class="ml-1">Directorio</span>
+                    </a>
+                    <a href="/tienda.php" class="relative px-4 py-2 text-sm font-bold rounded-lg transition-all nav-link-idle">
+                        <i class="ph-duotone ph-shopping-bag-open"></i> <span class="ml-1">Tienda</span>
+                    </a>
+                    <a href="/pedidos.php" class="relative px-4 py-2 text-sm font-bold rounded-lg transition-all nav-link-idle">
+                        <i class="ph-duotone ph-paper-plane-tilt"></i> <span class="ml-1">Pedidos</span>
+                    </a>
+                    <a href="https://discord.gg/a8aYAb7QaE" target="_blank" class="px-4 py-2 text-sm font-bold text-gray-400 hover:text-[#5865F2] hover:bg-zinc-900 rounded-lg transition-all flex items-center gap-2">
+                        <i class="ph-fill ph-discord-logo text-lg"></i> <span>Discord</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- BUSCADOR DE ESCRITORIO -->
+            <div class="modern-search flex-1 max-w-lg hidden md:block relative z-50">
+                <!-- CORRECCIÓN: Ruta absoluta para action -->
+                <form action="/buscar.php" method="GET" class="site-search-form" autocomplete="off" role="search">
+                    <i class="ph-bold ph-magnifying-glass search-leading-icon"></i>
+                    <input type="search"
+                           id="desktop-search-input"
+                           name="q"
+                           placeholder="Buscar manga, manhwa, manhua o novela..."
+                           class="search-input"
+                           role="combobox"
+                           aria-autocomplete="list"
+                           aria-controls="desktop-search-results"
+                           aria-expanded="false"
+                           required>
+                    <div id="desktop-search-results" class="search-results-dropdown" role="listbox"></div>
+                </form>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button id="mobile-search-trigger" class="nav-icon-button md:hidden p-2 rounded-lg transition" aria-label="Abrir buscador">
+                    <i class="ph-duotone ph-magnifying-glass text-xl"></i>
+                </button>
+
+                <!-- ACCESO A MEMBRESÍA ESCRITORIO -->
+                                
+                
+                <!-- MENÚ DE ESCRITORIO (PERFIL) -->
+                <div class="relative dropdown-container hidden sm:block" id="desktop-profile-container">
+                    <button class="modern-profile-button flex items-center gap-2 px-3 py-2 rounded-xl transition-all">
+                                                    <i class="ph-duotone ph-user-circle text-2xl"></i>
+                        
+                        <span class="hidden lg:block text-sm font-bold text-white max-w-[120px] truncate">Iniciar Sesión</span>
+                        <i class="ph-bold ph-caret-down text-gray-400 hidden lg:block text-xs"></i>
+                    </button>
+
+                    <div class="dropdown-menu">
+                                                    <div class="p-4 space-y-2">
+                                <!-- CORRECCIÓN: Usamos $login_url que ya tiene el '/' y el redirect -->
+                                <a href="/login_lector.php?redirect=%2Fdirectorio.php%3Forden%3Dvistas%26page%3D2" class="w-full text-center block bg-red-950 text-red-200 py-2 rounded-lg font-bold hover:bg-red-900 transition">Iniciar Sesión</a>
+                                <!-- CORRECCIÓN: Ruta absoluta para registro -->
+                                <a href="/registro.php" class="w-full text-center block border border-zinc-800 text-gray-400 py-2 rounded-lg hover:bg-zinc-900 transition text-sm">Crear Cuenta</a>
+                            </div>
+                        
+                                            </div>
+                </div>
+
+                <button id="mobile-menu-btn" class="modern-mobile-toggle p-2 rounded-lg transition lg:hidden" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <i class="ph-duotone ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENÚ MÓVIL -->
+    <div id="mobile-menu" class="modern-mobile-menu hidden lg:hidden border-t shadow-2xl mobile-menu-enter">
+        <div class="navbar-mobile-inner max-w-7xl mx-auto px-4 py-4">
+            <div class="navbar-mobile-heading">
+                <div>
+                    <span class="navbar-mobile-eyebrow">Navegación</span>
+                    <strong>Explora LectorHub</strong>
+                </div>
+                <button type="button" id="mobile-menu-close" class="navbar-mobile-close" aria-label="Cerrar menú">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+                            <div class="navbar-mobile-auth">
+                    <a href="/login_lector.php?redirect=%2Fdirectorio.php%3Forden%3Dvistas%26page%3D2">
+                        <i class="ph-bold ph-sign-in"></i> Iniciar
+                    </a>
+                    <a href="/registro.php">
+                        <i class="ph-bold ph-user-plus"></i> Registro
+                    </a>
+                </div>
+            
+            <div class="navbar-mobile-search relative">
+                <form action="/buscar.php" method="GET" class="site-search-form" autocomplete="off" role="search">
+                    <i class="ph-bold ph-magnifying-glass search-leading-icon"></i>
+                    <input type="search"
+                           id="mobile-search-input"
+                           name="q"
+                           placeholder="Buscar manga, manhwa, manhua o novela..."
+                           class="search-input"
+                           role="combobox"
+                           aria-autocomplete="list"
+                           aria-controls="mobile-search-results"
+                           aria-expanded="false">
+                    <div id="mobile-search-results" class="search-results-dropdown" role="listbox"></div>
+                </form>
+            </div>
+
+            <div class="modern-mobile-links" role="navigation" aria-label="Navegación móvil">
+                <span class="navbar-mobile-section-label">Explorar</span>
+                <div class="navbar-mobile-route-grid">
+                    <a href="/index.php" class="nav-link-idle">
+                        <i class="ph-bold ph-house-line"></i><span>Inicio</span>
+                    </a>
+                    <a href="/directorio.php" class="nav-link-active">
+                        <i class="ph-bold ph-compass"></i><span>Directorio</span>
+                    </a>
+                    <a href="/tienda.php" class="nav-link-idle">
+                        <i class="ph-bold ph-shopping-bag-open"></i><span>Tienda</span>
+                    </a>
+                    <a href="/pedidos.php" class="nav-link-idle">
+                        <i class="ph-bold ph-paper-plane-tilt"></i><span>Pedidos</span>
+                    </a>
+                </div>
+                            </div>
+        </div>
+    </div>
+<div class="xmas-lights" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div></nav>
+
+<!-- Scripts existentes para notificaciones y menús -->
+<script>
+    const APP_BASE_PATH = "";
+    const appClientUrl = (path) => `${APP_BASE_PATH}/${String(path).replace(/^\/+/, '')}`;
+    const NAV_IS_READER = false;
+    const NAV_CSRF_TOKEN = "41893852c79667b5f927694ea8ce5161b31ce11c83ad08ba6c7b5375e0ad8d66";
+
+    function escapeHtml(text) {
+        const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+        return text.replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- LÓGICA DE NOTIFICACIONES ---
+        if (NAV_IS_READER) {
+            checkNotificaciones();
+            // No se consulta con la pestaña oculta; al volver se actualiza.
+            setInterval(() => { if (!document.hidden) checkNotificaciones(); }, 60000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNotificaciones(); });
+        }
+
+        async function checkNotificaciones() {
+            try {
+                // CORRECCIÓN: Ruta absoluta para API
+                const response = await fetch(appClientUrl('api_notificaciones.php?action=obtener&limit=5'));
+                if (!response.ok) return;
+                const data = await response.json();
+                if (data.success) {
+                    const badge = document.getElementById('notif-badge');
+                    const list = document.getElementById('notif-list');
+                    const countText = document.getElementById('notif-count-text');
+
+                    if (data.no_leidas > 0) {
+                        badge.classList.remove('hidden');
+                        countText.textContent = `${data.no_leidas} nuevas`;
+                    } else {
+                        badge.classList.add('hidden');
+                        countText.textContent = `Sin novedades`;
+                    }
+
+                    if (data.notificaciones && data.notificaciones.length > 0) {
+                        list.innerHTML = data.notificaciones.map(n => {
+                            const mensajeSeguro = escapeHtml(n.mensaje || 'Nueva notificación');
+                            const enlaceSeguro = resolveNotificationUrl(n.enlace);
+                            const tiempoSeguro = escapeHtml(timeSince(n.fecha_creacion));
+                            const notificationId = Number(n.id) || 0;
+                            const noLeida = Number(n.leida) === 0;
+                            return `
+                                <a href="${escapeHtml(enlaceSeguro)}" class="notification-item${noLeida ? ' is-unread' : ''}" data-notification-id="${notificationId}">
+                                    <span class="notification-item-icon"><i class="ph-duotone ph-scroll"></i></span>
+                                    <span class="notification-item-copy">
+                                        <span class="notification-item-message">${mensajeSeguro}</span>
+                                        <span class="notification-item-time"><i class="ph-bold ph-clock"></i>${tiempoSeguro}</span>
+                                    </span>
+                                    ${noLeida ? '<span class="notification-unread-dot" aria-label="No leída"></span>' : ''}
+                                </a>`;
+                        }).join('');
+                        list.querySelectorAll('.notification-item[data-notification-id]').forEach(item => {
+                            item.addEventListener('click', () => {
+                                const notificationId = Number(item.dataset.notificationId) || 0;
+                                if (!notificationId) return;
+                                const body = new URLSearchParams({
+                                    id: String(notificationId),
+                                    csrf_token: NAV_CSRF_TOKEN
+                                });
+                                fetch(appClientUrl('api_notificaciones.php?action=marcar_leida'), {
+                                    method: 'POST',
+                                    body,
+                                    keepalive: true
+                                }).catch(() => {});
+                            });
+                        });
+                    } else {
+                        list.innerHTML = '<div class="navbar-notifications-empty"><i class="ph-duotone ph-bell-slash"></i><strong>Todo al día</strong><span>Aún no tienes notificaciones nuevas.</span></div>';
+                    }
+                }
+            } catch (err) { }
+        }
+
+        function resolveNotificationUrl(rawLink) {
+            const raw = String(rawLink || '').trim();
+            if (!raw) return appClientUrl('perfil_lector.php?tab=notificaciones');
+
+            try {
+                if (/^https?:\/\//i.test(raw)) {
+                    const parsed = new URL(raw);
+                    return parsed.origin === window.location.origin
+                        ? parsed.href
+                        : appClientUrl('perfil_lector.php?tab=notificaciones');
+                }
+
+                if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith('//')) {
+                    return appClientUrl('perfil_lector.php?tab=notificaciones');
+                }
+
+                let normalized = raw.replace(/^\.?\//, '');
+                const normalizedBase = APP_BASE_PATH.replace(/^\/+|\/+$/g, '');
+                if (normalizedBase && normalized.startsWith(`${normalizedBase}/`)) {
+                    normalized = normalized.slice(normalizedBase.length + 1);
+                }
+                return appClientUrl(normalized);
+            } catch (error) {
+                return appClientUrl('perfil_lector.php?tab=notificaciones');
+            }
+        }
+
+        window.toggleNotificaciones = function() {
+            const dropdown = document.getElementById('notif-dropdown');
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        };
+
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('notif-container');
+            const dropdown = document.getElementById('notif-dropdown');
+            if (container && dropdown && !container.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+        
+        function timeSince(dateString) {
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return "Fecha inválida"; 
+            const seconds = Math.floor((new Date() - date) / 1000);
+            if (seconds < 60) return "Hace instantes";
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return "Hace " + minutes + " min";
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return "Hace " + hours + " h";
+            const days = Math.floor(hours / 24);
+            if (days < 7) return "Hace " + days + " días";
+            return date.toLocaleDateString();
+        }
+
+        // --- LÓGICA DE MENÚ MÓVIL Y PERFIL DE ESCRITORIO ---
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const btnMenuClose = document.getElementById('mobile-menu-close');
+        const btnSearchTrigger = document.getElementById('mobile-search-trigger');
+        const menu = document.getElementById('mobile-menu');
+        const mobileInput = document.getElementById('mobile-search-input');
+
+        function setMobileMenu(open) {
+            if (!menu) return;
+            menu.classList.toggle('hidden', !open);
+            if (btnMenu) {
+                btnMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+                const icon = btnMenu.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('ph-list', !open);
+                    icon.classList.toggle('ph-x', open);
+                }
+            }
+        }
+
+        function toggleMobileMenu(e) { 
+            if (e) e.stopPropagation(); 
+            setMobileMenu(menu ? menu.classList.contains('hidden') : false);
+        }
+
+        if (btnMenu && menu) btnMenu.addEventListener('click', toggleMobileMenu);
+        if (btnMenuClose) btnMenuClose.addEventListener('click', () => setMobileMenu(false));
+
+        if (btnSearchTrigger && menu && mobileInput) {
+            btnSearchTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileMenu(true);
+                setTimeout(() => mobileInput.focus(), 100);
+            });
+        }
+
+        const profileContainer = document.getElementById('desktop-profile-container');
+        if (profileContainer) {
+            const profileButton = profileContainer.querySelector('button');
+            profileButton.addEventListener('click', (e) => {
+                if (window.innerWidth >= 1024) {
+                    e.stopPropagation();
+                    const dropdownMenu = profileContainer.querySelector('.dropdown-menu');
+                    if (e.target.closest('.dropdown-menu')) return; 
+                    profileContainer.classList.toggle('active');
+
+                    if (profileContainer.classList.contains('active')) {
+                        const closeMenu = (ev) => { 
+                            if (!profileContainer.contains(ev.target)) { 
+                                profileContainer.classList.remove('active'); 
+                                document.removeEventListener('click', closeMenu); 
+                            }
+                        };
+                        setTimeout(() => document.addEventListener('click', closeMenu), 10);
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('resize', () => { 
+            if (window.innerWidth >= 1024 && menu) {
+                setMobileMenu(false);
+            }
+        });
+
+        // --- LÓGICA DEL BUSCADOR EN VIVO ---
+        function activarBuscador(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+            let timeoutId;
+            let lastQuery = '';
+
+            if (!input || !results) return;
+
+            function escapeSearchHtml(text) {
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+                return String(text).replace(/[&<>"']/g, (m) => map[m]);
+            }
+
+            function setResultsOpen(isOpen) {
+                results.classList.toggle('active', isOpen);
+                input.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+
+            input.addEventListener('input', function() {
+                const query = this.value.trim();
+                clearTimeout(timeoutId);
+                
+                if (query.length < 2) { 
+                    lastQuery = '';
+                    results.innerHTML = ''; 
+                    setResultsOpen(false);
+                    return; 
+                }
+
+                if (query === lastQuery) return;
+                lastQuery = query;
+
+                timeoutId = setTimeout(async () => {
+                    results.innerHTML = '<div class="search-feedback"><i class="ph-bold ph-spinner-gap ph-spin"></i><span>Buscando en el catálogo…</span></div>';
+                    setResultsOpen(true);
+                    try {
+                        // CORRECCIÓN: Ruta absoluta para API de búsqueda
+                        const response = await fetch(appClientUrl(`ajax_search.php?q=${encodeURIComponent(query)}`));
+                        if (!response.ok) throw new Error('Error al obtener resultados de búsqueda');
+
+                        const data = await response.json();
+                        results.innerHTML = '';
+
+                        if (data.error) {
+                            results.innerHTML = '<div class="search-feedback"><i class="ph-bold ph-warning-circle"></i><span>No pudimos completar la búsqueda.</span></div>';
+                            setResultsOpen(true);
+                            return;
+                        }
+
+                        if (data.length > 0) {
+                            data.forEach(m => {
+                                const tituloSeguro = escapeSearchHtml(m.titulo || 'Título Desconocido');
+                                const portadaRaw = String(m.portada || '');
+                                const portadaUrl = /^(?:https?:)?\/\//i.test(portadaRaw)
+                                    ? portadaRaw
+                                    : appClientUrl(portadaRaw.replace(/^\/+/, ''));
+                                const portadaSegura = escapeSearchHtml(portadaUrl);
+                                const idSeguro = escapeSearchHtml(m.id || '#');
+                                const tipoSeguro = escapeSearchHtml(m.tipo || 'Serie');
+
+                                const a = document.createElement('a'); 
+                                // CORRECCIÓN: Ruta absoluta para enlaces de resultados
+                                a.href = appClientUrl(`manga.php?id=${idSeguro}`);
+                                a.className = 'search-item';
+                                a.setAttribute('role', 'option');
+                                a.innerHTML = `<img src="${portadaSegura}" alt="" loading="lazy" decoding="async"><div class="search-item-info"><h4>${tituloSeguro}</h4><div class="search-item-meta"><span>${tipoSeguro}</span><b>Ver ficha <i class="ph-bold ph-arrow-right"></i></b></div></div>`;
+                                const cover = a.querySelector('img');
+                                cover.addEventListener('error', () => {
+                                    cover.style.visibility = 'hidden';
+                                }, { once: true });
+                                results.appendChild(a);
+                            });
+                            setResultsOpen(true);
+                        } else { 
+                            results.innerHTML = '<div class="search-feedback"><i class="ph-bold ph-magnifying-glass-minus"></i><span>No encontramos coincidencias.</span></div>'; 
+                            setResultsOpen(true);
+                        }
+                    } catch(e) {
+                        results.innerHTML = '<div class="search-feedback"><i class="ph-bold ph-wifi-slash"></i><span>Revisa tu conexión e inténtalo otra vez.</span></div>';
+                        setResultsOpen(true);
+                    }
+                }, 300);
+            });
+
+            document.addEventListener('click', (e) => { 
+                if (!input.contains(e.target) && !results.contains(e.target)) {
+                    setResultsOpen(false);
+                }
+            });
+            input.addEventListener('focus', () => { 
+                if (input.value.trim().length >= 2 && results.children.length > 0) {
+                    setResultsOpen(true);
+                }
+            });
+        }
+        
+        activarBuscador('desktop-search-input', 'desktop-search-results');
+        activarBuscador('mobile-search-input', 'mobile-search-results');
+    });
+</script>
+<aside class="kofi-purchase-announcement" data-kofi-announcement aria-label="Nuevo método para comprar monedas">
+    <div class="kofi-purchase-announcement__inner">
+        <span class="kofi-purchase-announcement__icon" aria-hidden="true">
+            <i class="ph-fill ph-coffee"></i>
+        </span>
+        <div class="kofi-purchase-announcement__copy">
+            <span>Nuevo método de pago</span>
+            <strong><span class="kofi-purchase-announcement__long">Ahora las compras de monedas serán mediante Ko-fi.</span><span class="kofi-purchase-announcement__short">Las monedas ahora se compran en Ko-fi.</span></strong>
+            <small>Elige tu paquete en la tienda, copia tu código de lector y realiza el aporte en Ko-fi.</small>
+        </div>
+        <a class="kofi-purchase-announcement__action" href="/tienda.php#monedas-kofi">
+            <span class="kofi-purchase-announcement__cta-long">Comprar monedas</span><span class="kofi-purchase-announcement__cta-short">Comprar</span> <i class="ph-bold ph-arrow-right"></i>
+        </a>
+        <button class="kofi-purchase-announcement__close" type="button" data-kofi-announcement-close aria-label="Cerrar aviso de Ko-fi">
+            <i class="ph-bold ph-x"></i>
+        </button>
+    </div>
+</aside>
+<script defer src="/js/announcement-visibility.js?v=1797124450"></script>
+<aside class="premium-announcement" data-premium-announcement aria-label="Conoce LectorHub+ Premium">
+    <div class="premium-announcement-inner">
+        <span class="premium-announcement-icon" aria-hidden="true">
+            <img src="/assets/branding/lectorhub-plus-banner-v2.png" alt="">
+        </span>
+        <div class="premium-announcement-copy">
+            <strong>Tu lectura, sin interrupciones</strong>
+            <span>Estrenos anticipados, cero anuncios y estilos exclusivos para tus comentarios.</span>
+            <em class="premium-announcement-note">$2,99 al mes</em>
+        </div>
+        <div class="premium-announcement-price" aria-label="Precio de la membresía">
+            <strong>$2,99</strong><small>/ mes</small>
+        </div>
+        <a href="/premium.php" class="premium-announcement-action">
+            <span class="premium-announcement-cta-long">Explorar Premium</span><span class="premium-announcement-cta-short">Premium</span> <i class="ph-bold ph-arrow-right"></i>
+        </a>
+        <button type="button" class="premium-announcement-close" aria-label="Ocultar aviso de Premium" data-premium-announcement-close>
+            <i class="ph-bold ph-x"></i>
+        </button>
+    </div>
+</aside>
+
+<main class="directory-main">
+    <div class="directory-ambient" aria-hidden="true"></div>
+
+    <section class="directory-hero" aria-labelledby="directory-title">
+        <div class="directory-hero-copy">
+            <span class="directory-kicker"><i class="ph-bold ph-books"></i> Biblioteca LectorHub</span>
+            <h1 id="directory-title">Encuentra tu próxima <span>historia</span></h1>
+            <p>Explora el catálogo completo de manga, manhua, manhwa y novelas. Filtra por formato, estado o género sin perder de vista lo importante.</p>
+        </div>
+        <div class="directory-summary" aria-label="Resumen del directorio">
+            <div>
+                <strong>43</strong>
+                <span>series disponibles</span>
+            </div>
+            <span class="directory-summary-divider"></span>
+            <div>
+                <strong>2</strong>
+                <span>de 3 páginas</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="directory-layout">
+        <aside class="directory-sidebar" aria-label="Filtros del directorio">
+            <details class="directory-filter-panel">
+                <summary>
+                    <span><i class="ph-bold ph-sliders-horizontal"></i> Filtros</span>
+                    <b class="directory-filter-count">1</b>
+                    <i class="ph-bold ph-caret-down directory-filter-chevron"></i>
+                </summary>
+
+                <form method="GET" action="/directorio.php" class="directory-filter-content" id="directory-filter-form">
+                    <div class="directory-filter-heading">
+                        <div>
+                            <span>Explorar</span>
+                            <h2>Filtrar catálogo</h2>
+                        </div>
+                        <i class="ph-bold ph-faders"></i>
+                    </div>
+
+                    <label class="directory-search-field">
+                        <span>Buscar por título</span>
+                        <span class="directory-search-wrap">
+                            <i class="ph-bold ph-magnifying-glass"></i>
+                            <input type="search"
+                                   name="q"
+                                   value=""
+                                   maxlength="80"
+                                   autocomplete="off"
+                                   placeholder="Nombre de la serie…">
+                        </span>
+                    </label>
+
+                    <fieldset class="directory-choice-group">
+                        <legend>Tipo de proyecto</legend>
+                        <div class="directory-choice-grid">
+                                                                                                                        <input type="radio"
+                                       name="tipo"
+                                       id="directory-type-all"
+                                       value=""
+                                       checked>
+                                <label for="directory-type-all">
+                                    <i class="ph-bold ph-stack"></i>
+                                    <span>
+                                        <strong>Todos</strong>
+                                        <small>Catálogo completo</small>
+                                    </span>
+                                </label>
+                                                                                            <input type="radio"
+                                       name="tipo"
+                                       id="directory-type-manhua"
+                                       value="manhua"
+                                       >
+                                <label for="directory-type-manhua">
+                                    <i class="ph-bold ph-book-open-text"></i>
+                                    <span>
+                                        <strong>Manhua</strong>
+                                        <small>China</small>
+                                    </span>
+                                </label>
+                                                                                            <input type="radio"
+                                       name="tipo"
+                                       id="directory-type-manhwa"
+                                       value="manhwa"
+                                       >
+                                <label for="directory-type-manhwa">
+                                    <i class="ph-bold ph-book-open"></i>
+                                    <span>
+                                        <strong>Manhwa</strong>
+                                        <small>Corea</small>
+                                    </span>
+                                </label>
+                                                                                            <input type="radio"
+                                       name="tipo"
+                                       id="directory-type-manga"
+                                       value="manga"
+                                       >
+                                <label for="directory-type-manga">
+                                    <i class="ph-bold ph-book"></i>
+                                    <span>
+                                        <strong>Manga</strong>
+                                        <small>Japón</small>
+                                    </span>
+                                </label>
+                                                                                            <input type="radio"
+                                       name="tipo"
+                                       id="directory-type-novela"
+                                       value="novela"
+                                       >
+                                <label for="directory-type-novela">
+                                    <i class="ph-bold ph-notebook"></i>
+                                    <span>
+                                        <strong>Novela</strong>
+                                        <small>Lectura</small>
+                                    </span>
+                                </label>
+                                                    </div>
+                    </fieldset>
+
+                    <fieldset class="directory-choice-group">
+                        <legend>Estado del proyecto</legend>
+                        <div class="directory-status-grid">
+                                                                                                                        <input type="radio"
+                                       name="estado"
+                                       id="directory-status-all"
+                                       value=""
+                                       checked>
+                                <label for="directory-status-all">
+                                    <i class=""></i>
+                                    Todos                                </label>
+                                                                                            <input type="radio"
+                                       name="estado"
+                                       id="directory-status-emision"
+                                       value="emision"
+                                       >
+                                <label for="directory-status-emision">
+                                    <i class="is-live"></i>
+                                    En emisión                                </label>
+                                                                                            <input type="radio"
+                                       name="estado"
+                                       id="directory-status-finalizado"
+                                       value="finalizado"
+                                       >
+                                <label for="directory-status-finalizado">
+                                    <i class=""></i>
+                                    Finalizado                                </label>
+                                                                                            <input type="radio"
+                                       name="estado"
+                                       id="directory-status-pausado"
+                                       value="pausado"
+                                       >
+                                <label for="directory-status-pausado">
+                                    <i class=""></i>
+                                    Pausado                                </label>
+                                                                                            <input type="radio"
+                                       name="estado"
+                                       id="directory-status-hiatus"
+                                       value="hiatus"
+                                       >
+                                <label for="directory-status-hiatus">
+                                    <i class=""></i>
+                                    Hiatus                                </label>
+                                                    </div>
+                    </fieldset>
+
+                    <label class="directory-field">
+                        <span>Ordenar por</span>
+                        <span class="directory-select-wrap">
+                            <select name="orden">
+                                                                    <option value="actualizado" >Actualizados recientemente</option>
+                                                                    <option value="vistas" selected>Más populares</option>
+                                                                    <option value="votos" >Mejor valorados</option>
+                                                                    <option value="nuevo" >Nuevas incorporaciones</option>
+                                                                    <option value="viejo" >Más antiguos</option>
+                                                                    <option value="az" >Título A–Z</option>
+                                                                    <option value="za" >Título Z–A</option>
+                                                            </select>
+                            <i class="ph-bold ph-caret-down"></i>
+                        </span>
+                    </label>
+
+                    <fieldset class="directory-genres">
+                        <legend>
+                            <span>Géneros</span>
+                            <small>57 disponibles</small>
+                        </legend>
+                        <div class="directory-genre-list">
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Acción"
+                                       id="directory-genre-0"
+                                       >
+                                <label for="directory-genre-0">Acción</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Artes marciales"
+                                       id="directory-genre-1"
+                                       >
+                                <label for="directory-genre-1">Artes marciales</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Aventura"
+                                       id="directory-genre-2"
+                                       >
+                                <label for="directory-genre-2">Aventura</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Cazadores"
+                                       id="directory-genre-3"
+                                       >
+                                <label for="directory-genre-3">Cazadores</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Ciencia Ficción"
+                                       id="directory-genre-4"
+                                       >
+                                <label for="directory-genre-4">Ciencia Ficción</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Comedia"
+                                       id="directory-genre-5"
+                                       >
+                                <label for="directory-genre-5">Comedia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Crimen"
+                                       id="directory-genre-6"
+                                       >
+                                <label for="directory-genre-6">Crimen</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="cultivacion"
+                                       id="directory-genre-7"
+                                       >
+                                <label for="directory-genre-7">cultivacion</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Cultivo"
+                                       id="directory-genre-8"
+                                       >
+                                <label for="directory-genre-8">Cultivo</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Demonios"
+                                       id="directory-genre-9"
+                                       >
+                                <label for="directory-genre-9">Demonios</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Deportes"
+                                       id="directory-genre-10"
+                                       >
+                                <label for="directory-genre-10">Deportes</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Drama"
+                                       id="directory-genre-11"
+                                       >
+                                <label for="directory-genre-11">Drama</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Ecchi"
+                                       id="directory-genre-12"
+                                       >
+                                <label for="directory-genre-12">Ecchi</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Escolar"
+                                       id="directory-genre-13"
+                                       >
+                                <label for="directory-genre-13">Escolar</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Familia"
+                                       id="directory-genre-14"
+                                       >
+                                <label for="directory-genre-14">Familia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Fantasía"
+                                       id="directory-genre-15"
+                                       >
+                                <label for="directory-genre-15">Fantasía</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Gore"
+                                       id="directory-genre-16"
+                                       >
+                                <label for="directory-genre-16">Gore</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Harem"
+                                       id="directory-genre-17"
+                                       >
+                                <label for="directory-genre-17">Harem</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="harén"
+                                       id="directory-genre-18"
+                                       >
+                                <label for="directory-genre-18">harén</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Histórico"
+                                       id="directory-genre-19"
+                                       >
+                                <label for="directory-genre-19">Histórico</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Isekai"
+                                       id="directory-genre-20"
+                                       >
+                                <label for="directory-genre-20">Isekai</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Josei"
+                                       id="directory-genre-21"
+                                       >
+                                <label for="directory-genre-21">Josei</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Magia"
+                                       id="directory-genre-22"
+                                       >
+                                <label for="directory-genre-22">Magia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Manga"
+                                       id="directory-genre-23"
+                                       >
+                                <label for="directory-genre-23">Manga</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Manhua"
+                                       id="directory-genre-24"
+                                       >
+                                <label for="directory-genre-24">Manhua</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Manhwa"
+                                       id="directory-genre-25"
+                                       >
+                                <label for="directory-genre-25">Manhwa</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Mecha"
+                                       id="directory-genre-26"
+                                       >
+                                <label for="directory-genre-26">Mecha</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Militar"
+                                       id="directory-genre-27"
+                                       >
+                                <label for="directory-genre-27">Militar</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Misterio"
+                                       id="directory-genre-28"
+                                       >
+                                <label for="directory-genre-28">Misterio</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Murim"
+                                       id="directory-genre-29"
+                                       >
+                                <label for="directory-genre-29">Murim</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Policiaco"
+                                       id="directory-genre-30"
+                                       >
+                                <label for="directory-genre-30">Policiaco</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Post-Apocalíptico"
+                                       id="directory-genre-31"
+                                       >
+                                <label for="directory-genre-31">Post-Apocalíptico</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Psicológico"
+                                       id="directory-genre-32"
+                                       >
+                                <label for="directory-genre-32">Psicológico</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Realidad Virtual"
+                                       id="directory-genre-33"
+                                       >
+                                <label for="directory-genre-33">Realidad Virtual</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Recuentos de la vida"
+                                       id="directory-genre-34"
+                                       >
+                                <label for="directory-genre-34">Recuentos de la vida</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Reencarnación"
+                                       id="directory-genre-35"
+                                       >
+                                <label for="directory-genre-35">Reencarnación</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Regresión"
+                                       id="directory-genre-36"
+                                       >
+                                <label for="directory-genre-36">Regresión</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Romance"
+                                       id="directory-genre-37"
+                                       >
+                                <label for="directory-genre-37">Romance</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Seinen"
+                                       id="directory-genre-38"
+                                       >
+                                <label for="directory-genre-38">Seinen</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Shonen"
+                                       id="directory-genre-39"
+                                       >
+                                <label for="directory-genre-39">Shonen</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Shoujo"
+                                       id="directory-genre-40"
+                                       >
+                                <label for="directory-genre-40">Shoujo</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Sistemas"
+                                       id="directory-genre-41"
+                                       >
+                                <label for="directory-genre-41">Sistemas</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Sobrenatural"
+                                       id="directory-genre-42"
+                                       >
+                                <label for="directory-genre-42">Sobrenatural</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Superpoderes"
+                                       id="directory-genre-43"
+                                       >
+                                <label for="directory-genre-43">Superpoderes</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Supervivencia"
+                                       id="directory-genre-44"
+                                       >
+                                <label for="directory-genre-44">Supervivencia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Terror"
+                                       id="directory-genre-45"
+                                       >
+                                <label for="directory-genre-45">Terror</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Torre"
+                                       id="directory-genre-46"
+                                       >
+                                <label for="directory-genre-46">Torre</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Tragedia"
+                                       id="directory-genre-47"
+                                       >
+                                <label for="directory-genre-47">Tragedia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Transmigración"
+                                       id="directory-genre-48"
+                                       >
+                                <label for="directory-genre-48">Transmigración</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Vampiros"
+                                       id="directory-genre-49"
+                                       >
+                                <label for="directory-genre-49">Vampiros</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Venganza"
+                                       id="directory-genre-50"
+                                       >
+                                <label for="directory-genre-50">Venganza</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Viaje en el tiempo"
+                                       id="directory-genre-51"
+                                       >
+                                <label for="directory-genre-51">Viaje en el tiempo</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Videojuegos"
+                                       id="directory-genre-52"
+                                       >
+                                <label for="directory-genre-52">Videojuegos</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Wuxia"
+                                       id="directory-genre-53"
+                                       >
+                                <label for="directory-genre-53">Wuxia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Xianxia"
+                                       id="directory-genre-54"
+                                       >
+                                <label for="directory-genre-54">Xianxia</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Xuanhuan"
+                                       id="directory-genre-55"
+                                       >
+                                <label for="directory-genre-55">Xuanhuan</label>
+                                                                                            <input type="checkbox"
+                                       name="generos[]"
+                                       value="Zombies"
+                                       id="directory-genre-56"
+                                       >
+                                <label for="directory-genre-56">Zombies</label>
+                                                    </div>
+                    </fieldset>
+
+                    <div class="directory-filter-actions">
+                        <button type="submit">
+                            <i class="ph-bold ph-magnifying-glass"></i>
+                            Aplicar filtros
+                        </button>
+                        <a href="/directorio.php"
+                           class="directory-clear-filters">
+                            Limpiar todo
+                        </a>
+                    </div>
+                    <p class="directory-filter-auto-note" id="directory-filter-status" aria-live="polite">
+                        <i class="ph-bold ph-lightning"></i>
+                        Los cambios se aplican automáticamente
+                    </p>
+                </form>
+            </details>
+        </aside>
+
+        <section class="directory-results" aria-labelledby="directory-results-title">
+            <header class="directory-results-header">
+                <div>
+                    <span class="directory-results-label">Catálogo</span>
+                    <h2 id="directory-results-title">Más populares</h2>
+                </div>
+                <p>
+                    43                    resultados encontrados                </p>
+            </header>
+
+                            <div class="directory-active-filters" aria-label="Filtros activos">
+                                                                                                </div>
+            
+                            <div class="directory-grid">
+                                                                    <a href="/manga.php?id=245"
+                           class="directory-card"
+                           aria-label="Abrir La personaje yandere que dibujé se hizo realidad.">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/9a0d958ac85874b90ebd47c2606acbda.webp&amp;w=480&amp;v=1779039273"
+                                         alt="La personaje yandere que dibujé se hizo realidad."
+                                         width="320"
+                                         height="470"
+                                         loading="eager"
+                                         decoding="async"
+                                         fetchpriority="high"                                         onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>15,880</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="La personaje yandere que dibujé se hizo realidad.">La personaje yandere que dibujé se hizo realidad.</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>29/11/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=280"
+                           class="directory-card"
+                           aria-label="Abrir Soy un Magnate Divino, Es Lógico que Sea un Canalla, ¿No?">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/soy-un-magnate-divino-es-l-gico-que-sea-un-canalla-no-/portada_1784499623.webp&amp;w=480&amp;v=1784499624"
+                                         alt="Soy un Magnate Divino, Es Lógico que Sea un Canalla, ¿No?"
+                                         width="320"
+                                         height="470"
+                                         loading="eager"
+                                         decoding="async"
+                                         fetchpriority="high"                                         onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>14,512</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Soy un Magnate Divino, Es Lógico que Sea un Canalla, ¿No?">Soy un Magnate Divino, Es Lógico que Sea un Canalla, ¿No?</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=250"
+                           class="directory-card"
+                           aria-label="Abrir El asesino es el yerno de la familia">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/0c2e2a7b798136f75040b66ff498d349.webp&amp;w=480&amp;v=1779043929"
+                                         alt="El asesino es el yerno de la familia"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.8</span>
+                                    <span><i class="ph-bold ph-eye"></i>14,340</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="El asesino es el yerno de la familia">El asesino es el yerno de la familia</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>28/11/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=283"
+                           class="directory-card"
+                           aria-label="Abrir Guía de supervivencia del extra de la academia">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/guia-de-supervivencia-del-extra-de-la-academia/portada_1785726950.webp&amp;w=480&amp;v=1785726950"
+                                         alt="Guía de supervivencia del extra de la academia"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhwa</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>12,319</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Guía de supervivencia del extra de la academia">Guía de supervivencia del extra de la academia</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=246"
+                           class="directory-card"
+                           aria-label="Abrir Me convierto en Dios devorando almas en el crematorio">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/ebb9770f0fa76e4a96d37916587aa78c.webp&amp;w=480&amp;v=1779041291"
+                                         alt="Me convierto en Dios devorando almas en el crematorio"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.9</span>
+                                    <span><i class="ph-bold ph-eye"></i>11,453</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Me convierto en Dios devorando almas en el crematorio">Me convierto en Dios devorando almas en el crematorio</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>28/11/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=261"
+                           class="directory-card"
+                           aria-label="Abrir ¡Mataré A Todas Las Razas!">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/matar-a-todas-las-razas/portada_c8e7cac2b4a91b24.webp&amp;w=480&amp;v=1779457030"
+                                         alt="¡Mataré A Todas Las Razas!"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-hiatus">
+                                        <i></i>Hiatus                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>11,050</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="¡Mataré A Todas Las Razas!">¡Mataré A Todas Las Razas!</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>22/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=279"
+                           class="directory-card"
+                           aria-label="Abrir Sobreviviendo En El Apocalipsis Glacial">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/sobreviviendo-en-el-apocalipsis-glacial/portada_778e028ddcd48582.webp&amp;w=480&amp;v=1781132499"
+                                         alt="Sobreviviendo En El Apocalipsis Glacial"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-hiatus">
+                                        <i></i>Hiatus                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.9</span>
+                                    <span><i class="ph-bold ph-eye"></i>11,012</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Sobreviviendo En El Apocalipsis Glacial">Sobreviviendo En El Apocalipsis Glacial</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>10/06/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=248"
+                           class="directory-card"
+                           aria-label="Abrir ¡Soy un maldito champiñon y estoy rotísimo!">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/863441c7962d2842b347c5c8b00d48cf.webp&amp;w=480&amp;v=1779042806"
+                                         alt="¡Soy un maldito champiñon y estoy rotísimo!"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>9,982</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="¡Soy un maldito champiñon y estoy rotísimo!">¡Soy un maldito champiñon y estoy rotísimo!</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>18/11/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=240"
+                           class="directory-card"
+                           aria-label="Abrir Fiscal de la Península">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/30e0227e16c6b2c872d85cfe95bcf43a.webp&amp;w=480&amp;v=1779029091"
+                                         alt="Fiscal de la Península"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>9,066</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Fiscal de la Península">Fiscal de la Península</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>25/11/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=293"
+                           class="directory-card"
+                           aria-label="Abrir Después De Diez Años Cortando Leña, Una Inmortal Me Rogó Que La Tomara Como Discípula">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/despues-de-diez-anos-cortando-lena-una-inmortal-me-rogo-que-la-tomara-como-discipula/portada_1166489f50a8f777.webp&amp;w=480&amp;v=1786906115"
+                                         alt="Después De Diez Años Cortando Leña, Una Inmortal Me Rogó Que La Tomara Como Discípula"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-hiatus">
+                                        <i></i>Hiatus                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.4</span>
+                                    <span><i class="ph-bold ph-eye"></i>7,926</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Después De Diez Años Cortando Leña, Una Inmortal Me Rogó Que La Tomara Como Discípula">Después De Diez Años Cortando Leña, Una Inmortal Me Rogó Que La Tomara Como Discípula</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=254"
+                           class="directory-card"
+                           aria-label="Abrir Inu to Yuusha wa Kazaranai">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/68fd9b6674f3ec28128dbf1e37a897b2.webp&amp;w=480&amp;v=1779051501"
+                                         alt="Inu to Yuusha wa Kazaranai"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manga</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.8</span>
+                                    <span><i class="ph-bold ph-eye"></i>7,050</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Inu to Yuusha wa Kazaranai">Inu to Yuusha wa Kazaranai</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>17/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=247"
+                           class="directory-card"
+                           aria-label="Abrir mi sistema académico me está obligando a tener citas">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/957ba59b884fd9fc89adad3c0790cc13.webp&amp;w=480&amp;v=1779041484"
+                                         alt="mi sistema académico me está obligando a tener citas"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>6,099</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="mi sistema académico me está obligando a tener citas">mi sistema académico me está obligando a tener citas</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Aventura</span>
+                                                                                    <span>Romance</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>17/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=288"
+                           class="directory-card"
+                           aria-label="Abrir El Regreso del Héroe de Clase Desastre">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/el-regreso-del-heroe-de-clase-desastre/portada_1786662210_fdfdbd64.webp&amp;w=480&amp;v=1786662210"
+                                         alt="El Regreso del Héroe de Clase Desastre"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhwa</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.5</span>
+                                    <span><i class="ph-bold ph-eye"></i>5,432</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="El Regreso del Héroe de Clase Desastre">El Regreso del Héroe de Clase Desastre</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=255"
+                           class="directory-card"
+                           aria-label="Abrir Shikisaki Shimai Wa Abakaretai">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/ab950879b5d06e40f00831a1bab4d4ad.webp&amp;w=480&amp;v=1779054960"
+                                         alt="Shikisaki Shimai Wa Abakaretai"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manga</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.5</span>
+                                    <span><i class="ph-bold ph-eye"></i>4,907</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Shikisaki Shimai Wa Abakaretai">Shikisaki Shimai Wa Abakaretai</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Aventura</span>
+                                                                                    <span>Drama</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>17/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=290"
+                           class="directory-card"
+                           aria-label="Abrir Asesino de la luna">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/asesino-de-la-luna/portada_bcc59e9a111573cb.webp&amp;w=480&amp;v=1786853221"
+                                         alt="Asesino de la luna"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-hiatus">
+                                        <i></i>Hiatus                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>4,522</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Asesino de la luna">Asesino de la luna</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Sistemas</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>18/08/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=289"
+                           class="directory-card"
+                           aria-label="Abrir El Dios Demonio">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/el-dios-demonio/portada_1786676730_230c7991.webp&amp;w=480&amp;v=1786676730"
+                                         alt="El Dios Demonio"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhwa</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.5</span>
+                                    <span><i class="ph-bold ph-eye"></i>3,721</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="El Dios Demonio">El Dios Demonio</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=295"
+                           class="directory-card"
+                           aria-label="Abrir Yo mate al jugador de la Academia">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/yo-mate-al-jugador-de-la-academia/portada_1787259652_71519ad2.webp&amp;w=480&amp;v=1787259652"
+                                         alt="Yo mate al jugador de la Academia"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhwa</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.5</span>
+                                    <span><i class="ph-bold ph-eye"></i>3,459</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Yo mate al jugador de la Academia">Yo mate al jugador de la Academia</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>Actualizado ahora</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=243"
+                           class="directory-card"
+                           aria-label="Abrir El Renacimiento Número Diez Mil">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/419bfdcf22e4fa2c044d6a8a0be8b97b.webp&amp;w=480&amp;v=1779031802"
+                                         alt="El Renacimiento Número Diez Mil"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-hiatus">
+                                        <i></i>Hiatus                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.3</span>
+                                    <span><i class="ph-bold ph-eye"></i>1,694</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="El Renacimiento Número Diez Mil">El Renacimiento Número Diez Mil</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>18/08/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=249"
+                           class="directory-card"
+                           aria-label="Abrir Reencarnación de ensueño: Me convertí en el Dios Supremo de las Artes Marciales">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/a0a979aae89fe42912ed1f2025ffe36e.webp&amp;w=480&amp;v=1779043848"
+                                         alt="Reencarnación de ensueño: Me convertí en el Dios Supremo de las Artes Marciales"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>4.5</span>
+                                    <span><i class="ph-bold ph-eye"></i>1,161</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Reencarnación de ensueño: Me convertí en el Dios Supremo de las Artes Marciales">Reencarnación de ensueño: Me convertí en el Dios Supremo de las Artes Marciales</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Acción</span>
+                                                                                    <span>Aventura</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>17/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                                                    <a href="/manga.php?id=253"
+                           class="directory-card"
+                           aria-label="Abrir Eres la única persona a la que veo">
+                            <div class="directory-cover">
+                                <span class="directory-cover-fallback" aria-hidden="true">
+                                    <i class="ph-duotone ph-book-open-text"></i>
+                                </span>
+                                                                    <img src="/miniatura.php?f=uploads/mangas/5c27a0a2733e822e31f4b210d7e0b607.webp&amp;w=480&amp;v=1779050537"
+                                         alt="Eres la única persona a la que veo"
+                                         width="320"
+                                         height="470"
+                                         loading="lazy"
+                                         decoding="async"
+                                                                                  onerror="this.hidden=true;this.parentElement.classList.add('is-missing')">
+                                                                <div class="directory-cover-top">
+                                    <span class="directory-type">manhua</span>
+                                    <span class="directory-state is-emision">
+                                        <i></i>En emisión                                    </span>
+                                </div>
+                                <span class="directory-cover-shade" aria-hidden="true"></span>
+                                <div class="directory-cover-stats">
+                                    <span><i class="ph-fill ph-star"></i>5.0</span>
+                                    <span><i class="ph-bold ph-eye"></i>1,035</span>
+                                </div>
+                            </div>
+
+                            <div class="directory-card-body">
+                                <div class="directory-card-title-row">
+                                    <h3 title="Eres la única persona a la que veo">Eres la única persona a la que veo</h3>
+                                    <span class="directory-card-arrow" aria-hidden="true">
+                                        <i class="ph-bold ph-arrow-up-right"></i>
+                                    </span>
+                                </div>
+                                                                    <div class="directory-card-genres">
+                                                                                    <span>Romance</span>
+                                                                                    <span>Comedia</span>
+                                                                            </div>
+                                                                <div class="directory-card-updated">
+                                    <i class="ph-bold ph-clock"></i>
+                                    <span>17/05/2026</span>
+                                </div>
+                            </div>
+                        </a>
+                                    </div>
+
+                                                        <nav class="directory-pagination" aria-label="Paginación del directorio">
+                                                    <a href="/directorio.php?orden=vistas&amp;page=1" aria-label="Página anterior">
+                                <i class="ph-bold ph-caret-left"></i>
+                            </a>
+                        
+                        
+                                                    <a href="/directorio.php?orden=vistas&amp;page=1"
+                               class=""
+                               >
+                                1                            </a>
+                                                    <a href="/directorio.php?orden=vistas&amp;page=2"
+                               class="is-current"
+                               aria-current="page">
+                                2                            </a>
+                                                    <a href="/directorio.php?orden=vistas&amp;page=3"
+                               class=""
+                               >
+                                3                            </a>
+                        
+                        
+                                                    <a href="/directorio.php?orden=vistas&amp;page=3" aria-label="Página siguiente">
+                                <i class="ph-bold ph-caret-right"></i>
+                            </a>
+                                            </nav>
+                                    </section>
+    </div>
+
+    <script>
+    (() => {
+        const filterPanel = document.querySelector('.directory-filter-panel');
+        const filterForm = document.getElementById('directory-filter-form');
+        if (!filterPanel || !filterForm) return;
+
+        const desktopFilters = window.matchMedia('(min-width: 821px)');
+        const filterStatus = document.getElementById('directory-filter-status');
+        const filterCount = filterPanel.querySelector('.directory-filter-count');
+        const clearFilters = filterForm.querySelector('.directory-clear-filters');
+        const defaultStatus = '<i class="ph-bold ph-lightning"></i> Los cambios se aplican automáticamente';
+        let resultsSection = document.querySelector('.directory-results');
+        let summarySection = document.querySelector('.directory-summary');
+        let submitTimer = 0;
+        let activeRequest = null;
+
+        const selectedFilterCount = () => {
+            const search = filterForm.querySelector('input[name="q"]')?.value.trim() || '';
+            const type = filterForm.querySelector('input[name="tipo"]:checked')?.value || '';
+            const status = filterForm.querySelector('input[name="estado"]:checked')?.value || '';
+            const order = filterForm.querySelector('select[name="orden"]')?.value || 'actualizado';
+            const genres = filterForm.querySelectorAll('input[name="generos[]"]:checked').length;
+            return (search ? 1 : 0) + (type ? 1 : 0) + (status ? 1 : 0)
+                + genres + (order !== 'actualizado' ? 1 : 0);
+        };
+
+        const updateFilterCounter = () => {
+            const count = selectedFilterCount();
+            if (filterCount) {
+                filterCount.textContent = String(count);
+                filterCount.classList.toggle('is-hidden', count === 0);
+            }
+            clearFilters?.classList.toggle('is-hidden', count === 0);
+        };
+
+        const buildFilterUrl = () => {
+            const url = new URL(filterForm.action, window.location.href);
+            const params = new URLSearchParams();
+            new FormData(filterForm).forEach((value, key) => {
+                const normalized = String(value).trim();
+                if (normalized !== '' && !(key === 'orden' && normalized === 'actualizado')) {
+                    params.append(key, normalized);
+                }
+            });
+            url.search = params.toString();
+            return url;
+        };
+
+        const setLoading = isLoading => {
+            filterForm.classList.toggle('is-updating', isLoading);
+            resultsSection?.classList.toggle('is-updating', isLoading);
+            filterForm.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+            if (filterStatus) {
+                filterStatus.innerHTML = isLoading
+                    ? '<i class="ph-bold ph-spinner-gap ph-spin"></i> Actualizando resultados…'
+                    : defaultStatus;
+            }
+        };
+
+        const syncFormFromDocument = parsedDocument => {
+            const incomingForm = parsedDocument.getElementById('directory-filter-form');
+            if (!incomingForm) return;
+
+            filterForm.querySelectorAll('input, select').forEach(control => {
+                if (!control.name) return;
+                const source = control.id ? parsedDocument.getElementById(control.id) : null;
+                if (source && (control.type === 'radio' || control.type === 'checkbox')) {
+                    control.checked = source.checked;
+                    return;
+                }
+                const sourceByName = incomingForm.elements.namedItem(control.name);
+                if (sourceByName && typeof sourceByName.value !== 'undefined') {
+                    control.value = sourceByName.value;
+                }
+            });
+            updateFilterCounter();
+        };
+
+        const loadDirectory = async (url, options = {}) => {
+            const { historyMode = 'push', syncForm = false, scrollResults = false } = options;
+            activeRequest?.abort();
+            const requestController = new AbortController();
+            activeRequest = requestController;
+            setLoading(true);
+            let requestFailed = false;
+
+            try {
+                const response = await fetch(url, {
+                    signal: requestController.signal,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'text/html'
+                    }
+                });
+                if (!response.ok) throw new Error('No se pudo actualizar el directorio');
+
+                const html = await response.text();
+                const parsed = new DOMParser().parseFromString(html, 'text/html');
+                const nextResults = parsed.querySelector('.directory-results');
+                const nextSummary = parsed.querySelector('.directory-summary');
+                if (!nextResults || !nextSummary || !resultsSection || !summarySection) {
+                    throw new Error('Respuesta incompleta del directorio');
+                }
+
+                nextResults.classList.add('directory-results-enter');
+                resultsSection.replaceWith(nextResults);
+                summarySection.replaceWith(nextSummary);
+                resultsSection = nextResults;
+                summarySection = nextSummary;
+
+                if (syncForm) {
+                    syncFormFromDocument(parsed);
+                }
+                if (parsed.title) {
+                    document.title = parsed.title;
+                }
+
+                if (historyMode === 'push') {
+                    window.history.pushState({ directory: true }, '', url);
+                } else if (historyMode === 'replace') {
+                    window.history.replaceState({ directory: true }, '', url);
+                }
+
+                if (scrollResults) {
+                    resultsSection.scrollIntoView({
+                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    requestFailed = true;
+                }
+            } finally {
+                if (activeRequest === requestController) {
+                    activeRequest = null;
+                    setLoading(false);
+                    if (requestFailed && filterStatus) {
+                        filterStatus.innerHTML = '<i class="ph-bold ph-warning-circle"></i> No pudimos actualizar. Inténtalo otra vez.';
+                    }
+                }
+            }
+        };
+
+        const requestFilters = (delay = 0, historyMode = 'push') => {
+            window.clearTimeout(submitTimer);
+            if (activeRequest) {
+                activeRequest.abort();
+                activeRequest = null;
+                setLoading(false);
+            }
+            updateFilterCounter();
+            submitTimer = window.setTimeout(() => {
+                loadDirectory(buildFilterUrl(), { historyMode });
+            }, delay);
+        };
+
+        filterForm.classList.add('has-auto-filtering');
+        updateFilterCounter();
+
+        filterForm.querySelectorAll('input[type="radio"], select').forEach(control => {
+            control.addEventListener('change', () => requestFilters(60, 'push'));
+        });
+
+        filterForm.querySelectorAll('input[type="checkbox"]').forEach(control => {
+            control.addEventListener('change', () => requestFilters(320, 'push'));
+        });
+
+        const searchInput = filterForm.querySelector('input[type="search"]');
+        if (searchInput) {
+            searchInput.addEventListener('input', () => requestFilters(480, 'replace'));
+            searchInput.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    searchInput.value = '';
+                    requestFilters(0, 'replace');
+                }
+            });
+        }
+
+        filterForm.addEventListener('submit', event => {
+            event.preventDefault();
+            requestFilters(0, 'push');
+        });
+
+        clearFilters?.addEventListener('click', event => {
+            event.preventDefault();
+            const search = filterForm.querySelector('input[name="q"]');
+            if (search) search.value = '';
+            filterForm.querySelectorAll('input[name="generos[]"]').forEach(input => {
+                input.checked = false;
+            });
+            const allTypes = filterForm.querySelector('input[name="tipo"][value=""]');
+            const allStatuses = filterForm.querySelector('input[name="estado"][value=""]');
+            if (allTypes) allTypes.checked = true;
+            if (allStatuses) allStatuses.checked = true;
+            const defaultOrder = filterForm.querySelector('select[name="orden"]');
+            if (defaultOrder) defaultOrder.value = 'actualizado';
+            requestFilters(0, 'push');
+        });
+
+        document.addEventListener('click', event => {
+            const paginationLink = event.target.closest('.directory-pagination a, .directory-empty a');
+            if (!paginationLink || !resultsSection?.contains(paginationLink)) return;
+            event.preventDefault();
+            loadDirectory(new URL(paginationLink.href, window.location.href), {
+                historyMode: 'push',
+                syncForm: true,
+                scrollResults: true
+            });
+        });
+
+        window.addEventListener('popstate', () => {
+            loadDirectory(new URL(window.location.href), {
+                historyMode: 'none',
+                syncForm: true
+            });
+        });
+
+        const keepDesktopFiltersVisible = event => {
+            if ((event?.matches ?? desktopFilters.matches) && !filterPanel.open) {
+                filterPanel.open = true;
+            }
+        };
+
+        keepDesktopFiltersVisible();
+        if (typeof desktopFilters.addEventListener === 'function') {
+            desktopFilters.addEventListener('change', keepDesktopFiltersVisible);
+        } else {
+            desktopFilters.addListener(keepDesktopFiltersVisible);
+        }
+    })();
+    </script>
+
+</main>
+
+<footer class="site-footer" id="site-footer">
+    <div class="xmas-footer"><div class="xmas-card"><div class="xmas-card-art xmas-card-art--left" aria-hidden="true"><i class="xi xi-arbol xmas-float"></i><i class="xi xi-regalo xmas-float"></i></div><div class="xmas-card-copy"><p class="xmas-eyebrow">Temporada navideña</p><p class="xmas-title">¡Felices fiestas!</p><p class="xmas-text">Gracias por leer con nosotros este año.</p></div><div class="xmas-card-art xmas-card-art--right" aria-hidden="true"><i class="xi xi-bola xmas-float"></i><i class="xi xi-muneco xmas-float"></i></div></div></div>    <div class="site-footer-shell">
+        <div class="site-footer-grid">
+            <section class="site-footer-brand" aria-label="Acerca de LectorHub">
+                <a href="/index.php" class="site-footer-logo">
+                    <span class="site-footer-logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="M7 8.5c3.2 0 6 .9 9 3.1 3-2.2 5.8-3.1 9-3.1v15c-3.1 0-5.9.8-9 2.8-3.1-2-5.9-2.8-9-2.8v-15Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M16 11.8v14M20.6 5.5l-5 7.2h4.2l-4.1 7.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <strong>Lector<span>Hub</span></strong>
+                </a>
+                <p>Historias para leer a tu ritmo. Descubre manga, manhua, manhwa y novelas en una biblioteca creada para la comunidad.</p>
+                <span class="site-footer-trust">
+                    <i class="ph-fill ph-shield-check"></i>
+                    Plataforma protegida por NexysGroup
+                </span>
+            </section>
+
+            <nav class="site-footer-column" aria-label="Enlaces de exploración">
+                <h3>Explorar</h3>
+                <div class="site-footer-links">
+                    <a href="/index.php"><i class="ph-bold ph-house"></i> Inicio</a>
+                    <a href="/directorio.php"><i class="ph-bold ph-books"></i> Directorio</a>
+                    <a href="/tienda.php"><i class="ph-bold ph-storefront"></i> Tienda</a>
+                    <a href="/pedidos.php"><i class="ph-bold ph-paper-plane-tilt"></i> Pedidos</a>
+                    <a href="#avisos" data-lh-push-open class="site-footer-link--hint"><i class="ph-bold ph-bell"></i> <span>Avisos de capítulos<small class="site-footer-hint">En el navegador. En la app JeazScan VIP llegan solos.</small></span></a>
+                </div>
+            </nav>
+
+            <nav class="site-footer-column" aria-label="Enlaces legales">
+                <h3>Información</h3>
+                <div class="site-footer-links">
+                    <a href="/privacy.php"><i class="ph-bold ph-lock-key"></i> Privacidad</a>
+                    <a href="/cookies.php"><i class="ph-bold ph-cookie"></i> Cookies</a>
+                    <a href="/terms.php"><i class="ph-bold ph-file-text"></i> Términos</a>
+                    <a href="/dmca.php"><i class="ph-bold ph-copyright"></i> DMCA</a>
+                </div>
+            </nav>
+
+            <section class="site-footer-community">
+                <h3>Comunidad</h3>
+                <p>Recibe novedades, comparte recomendaciones y acompaña el crecimiento de LectorHub.</p>
+                <div class="site-footer-socials">
+                                            <a href="https://discord.gg/mvjnecpn"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Discord">
+                            <i class="ph-fill ph-discord-logo"></i>
+                        </a>
+                                        <a href="https://www.facebook.com/JeazScanlation2"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="ph-fill ph-facebook-logo"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <div class="site-footer-bottom">
+            <p>© 2026 LectorHub. Todos los derechos reservados.</p>
+            <span><i class="ph-fill ph-heart"></i> Hecho para lectores</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const swiperEl = document.querySelector('.hero-slider');
+    if (!swiperEl) return;
+
+    const initHeroSlider = () => {
+        if (typeof window.Swiper !== 'function' || swiperEl.dataset.swiperReady === 'true') return;
+        swiperEl.dataset.swiperReady = 'true';
+        new Swiper('.hero-slider', {
+            loop: true,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            effect: 'fade',
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            }
+        });
+    };
+
+    if (typeof window.Swiper === 'function') {
+        initHeroSlider();
+        return;
+    }
+
+    const script = document.createElement('script');
+    script.src = "\/assets\/vendor\/swiper\/swiper-bundle.min.js?v=1797124450";
+    script.defer = true;
+    script.onload = initHeroSlider;
+    document.head.appendChild(script);
+});
+</script>
+
+<link rel="stylesheet" href="/css/push-notifications.css?v=1796594564">
+<script>window.LH_PUSH = {"key":"BNqCKdoPP3GVLgMvDZYh54uodNCyd6pnErjyYjnaQWmcV6Y343vd7BD-i5JiepA3t0M510Cqsvradaeh2d4Whwc","api":"/push_suscripcion.php","sw":"/sw.js","csrf":"41893852c79667b5f927694ea8ce5161b31ce11c83ad08ba6c7b5375e0ad8d66","logged":false,"userKey":"guest","loginUrl":"/login_lector.php"};</script>
+<script defer src="/js/push-notifications.js?v=1797198570"></script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d86a988dfae45',t:'MTc5NzI1NDYzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d86a988dfae45',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"714c3824595d4d2ca6a958151a3005bf","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.rizzcomic",
+    "name": "Rizz Comic",
+    "lang": "en",
+    "versionCode": 106019,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 3062320139670175675,
+      "name": "Rizz Comic",
+      "lang": "en",
+      "baseUrl": "https://rizzfables.com",
+      "versionId": 4,
+      "mangaUrlDirectory": "/series",
+      "datePattern": "dd MMM yyyy",
+      "pageSelector": "div#readerarea > img",
+      "supportsFilterFetching": false,
+      "listUrl": "/series",
+      "listSelector": "div.bsx a",
+      "rateLimit": {
+        "requests": 1,
+        "seconds": 1
+      },
+      "quirks": ["variableSlug", "rizzComicApi"]
+    }
+  ]
+}

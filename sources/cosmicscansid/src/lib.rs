@@ -9,6 +9,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::markdown::escape_markdown;
 use ext_common::{Net, Request};
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
 use serde::Deserialize;
@@ -25,11 +26,11 @@ const SOURCE_ID: i64 = 6_559_481_336_553_833_282;
 const PAGE_SIZE: i32 = 24;
 
 const ORDERS: &[(&str, &str)] = &[
+    ("Popular", "popular"),
     ("Update", "update"),
     ("A–Z", "az"),
     ("Z–A", "za"),
     ("Baru Ditambahkan", "added"),
-    ("Popular", "popular"),
 ];
 const STATUSES: &[(&str, &str)] = &[
     ("Semua", ""),
@@ -133,6 +134,9 @@ struct MangaDetailDto {
     artist: Option<String>,
     genre: Option<Vec<String>>,
     status: Option<String>,
+    rating: Option<String>,
+    published: Option<String>,
+    serialization: Option<String>,
     chapters: Option<Vec<ChapterDto>>,
 }
 
@@ -184,7 +188,81 @@ fn parse_instant(raw: Option<&str>) -> i64 {
 }
 
 fn join_genres(genres: Option<&Vec<String>>) -> Option<String> {
-    genres.map(|genres| genres.join(", "))
+    genres
+        .filter(|genres| !genres.is_empty())
+        .map(|genres| genres.join(", "))
+}
+
+const DESCRIPTION_SEPARATOR: &str = "---";
+
+fn rating_stars(rating: f64) -> String {
+    let halves = (0..=10_u8)
+        .find(|step| f64::from(*step) >= rating - 0.5)
+        .unwrap_or(10);
+    let full = usize::from(halves / 2);
+    let half = usize::from(halves % 2);
+    let empty = 5 - usize::from(halves.div_ceil(2));
+    format!(
+        "{}{}{}",
+        "★".repeat(full),
+        "✬".repeat(half),
+        "☆".repeat(empty)
+    )
+}
+
+fn rating_text(rating: f64) -> String {
+    let number = format!("{rating:.2}");
+    let trimmed = number.trim_end_matches('0').trim_end_matches('.');
+    format!("{} {trimmed}", rating_stars(rating))
+}
+
+fn build_description(
+    rating: Option<f64>,
+    facts: &[Option<&str>],
+    synopsis: Option<&str>,
+) -> Option<String> {
+    let facts_line = facts
+        .iter()
+        .flatten()
+        .map(|fact| fact.trim())
+        .filter(|fact| !fact.is_empty())
+        .map(escape_markdown)
+        .collect::<Vec<_>>()
+        .join(" · ");
+    let head = match (
+        rating.filter(|value| value.is_finite()),
+        facts_line.is_empty(),
+    ) {
+        (Some(rating), false) => Some(format!("{}\n{facts_line}", rating_text(rating))),
+        (Some(rating), true) => Some(rating_text(rating)),
+        (None, false) => Some(facts_line),
+        (None, true) => None,
+    };
+    let synopsis = synopsis
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+        .map(escape_markdown);
+    let mut kept: Vec<String> = Vec::new();
+    for section in [head, Some(DESCRIPTION_SEPARATOR.to_owned()), synopsis]
+        .into_iter()
+        .flatten()
+    {
+        if section != DESCRIPTION_SEPARATOR
+            || kept
+                .last()
+                .is_some_and(|last| last != DESCRIPTION_SEPARATOR)
+        {
+            kept.push(section);
+        }
+    }
+    if kept
+        .last()
+        .is_some_and(|last| last == DESCRIPTION_SEPARATOR)
+    {
+        kept.pop();
+    }
+    let text = kept.join("\n\n");
+    (!text.is_empty()).then_some(text)
 }
 
 fn slug_of(url: &str) -> String {
@@ -202,7 +280,7 @@ impl MangaDto {
             thumbnail_url: self.cover.clone(),
             genre: join_genres(self.genres.as_ref()),
             status: status_code(self.status.as_deref()),
-            description: self.r#type.as_ref().map(|kind| format!("Type: {kind}")),
+            description: build_description(None, &[self.r#type.as_deref()], None),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             ..SManga::default()
         }
@@ -211,19 +289,23 @@ impl MangaDto {
 
 impl MangaDetailDto {
     fn to_smanga(&self, slug: &str) -> SManga {
-        let mut parts: Vec<String> = Vec::new();
-        if let Some(sinopsis) = &self.sinopsis {
-            parts.push(sinopsis.clone());
-        }
-        if let Some(kind) = &self.r#type {
-            parts.push(format!("Type: {kind}"));
-        }
-        let description: String = parts.join("\n\n");
+        let rating = self
+            .rating
+            .as_deref()
+            .and_then(|value| value.parse::<f64>().ok());
         SManga {
             url: format!("/series/{slug}"),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover.clone(),
-            description: (!description.is_empty()).then_some(description),
+            description: build_description(
+                rating,
+                &[
+                    self.r#type.as_deref(),
+                    self.published.as_deref(),
+                    self.serialization.as_deref(),
+                ],
+                self.sinopsis.as_deref(),
+            ),
             genre: join_genres(self.genre.as_ref()),
             author: self.author.clone(),
             artist: self.artist.clone(),
@@ -692,7 +774,7 @@ mod tests {
             join_genres(Some(&vec!["Comedy".to_owned(), "Ecchi".to_owned()])).as_deref(),
             Some("Comedy, Ecchi")
         );
-        assert_eq!(join_genres(Some(&Vec::new())).as_deref(), Some(""));
+        assert_eq!(join_genres(Some(&Vec::new())), None);
         assert_eq!(join_genres(None), None);
     }
 
@@ -701,7 +783,7 @@ mod tests {
         let filters = vec![
             FilterChange {
                 position: 0,
-                select_state: Some(1),
+                select_state: Some(2),
                 ..FilterChange::default()
             },
             FilterChange {

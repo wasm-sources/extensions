@@ -1,0 +1,28 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.setsuscans",
+    "name": "Setsu Scans",
+    "lang": "en",
+    "versionCode": 106069,
+    "contentWarning": 0
+  },
+  "sites": [
+    {
+      "id": 8546397272954539389,
+      "name": "Setsu Scans",
+      "lang": "en",
+      "baseUrl": "https://setsuscans.com",
+      "chapterMode": "mangaAjax",
+      "mangaDetailsSelectorStatus": "div.summary-heading:contains(status) + div.summary-content",
+      "rateLimit": {
+        "permits": 2,
+        "seconds": 1,
+        "scope": "all"
+      },
+      "quirks": [
+        "rateLimited",
+        "wpComImageRetries"
+      ]
+    }
+  ]
+}

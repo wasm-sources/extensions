@@ -9,13 +9,16 @@ mod image_tiles;
 mod markdown;
 mod parse;
 mod protector;
+mod reader_checks;
 mod settings;
 mod site_browse;
 mod site_chapters;
 mod site_parse;
+mod token_search;
 mod toonfr_date;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
+mod wp_com;
 
 use std::collections::VecDeque;
 use std::fmt::Write;
@@ -56,6 +59,8 @@ pub struct Madara {
     drive_sessions: tokio::sync::Mutex<VecDeque<(String, String)>>,
     discovered_base: tokio::sync::OnceCell<()>,
     first_search_path: Mutex<Option<FirstSearchPage>>,
+    home_archive_path: Mutex<Option<String>>,
+    search_token: Mutex<Option<String>>,
 }
 
 impl Madara {
@@ -89,6 +94,8 @@ impl Madara {
             drive_sessions: tokio::sync::Mutex::default(),
             discovered_base: tokio::sync::OnceCell::new(),
             first_search_path: Mutex::new(None),
+            home_archive_path: Mutex::new(None),
+            search_token: Mutex::new(None),
             site,
             info,
             net,
@@ -112,6 +119,12 @@ impl Madara {
     }
 
     async fn send(&self, mut request: Request) -> Result<Response, SourceError> {
+        if self.site.has(Quirk::WpComImageRetries) {
+            request = wp_com::without_fit(request);
+        }
+        let original = (self.site.has(Quirk::WpComImageRetries)
+            || self.site.has(Quirk::AnswerReaderChecks))
+        .then(|| request.clone());
         if self.site.quirks.contains(&Quirk::RateLimited) && !matches!(self.net, Net::Tape(_)) {
             self.wait_for_slot(&request.url);
         }
@@ -146,6 +159,10 @@ impl Madara {
             request = request.header("Accept", "image/webp,*/*");
         }
         let response = self.net.send(request).await?;
+        let response = match original {
+            Some(original) => self.after_send(&original, response).await?,
+            None => response,
+        };
         if self.site.has(Quirk::NoticeForLoginRequired)
             && let Ok(url) = url(&response.url)
         {
@@ -161,6 +178,22 @@ impl Madara {
                     "Autentique-se atrav\u{e9}s da WebView e tente novamente.",
                 ));
             }
+        }
+        Ok(response)
+    }
+
+    async fn after_send(
+        &self,
+        request: &Request,
+        response: Response,
+    ) -> Result<Response, SourceError> {
+        let response = if self.site.has(Quirk::WpComImageRetries) {
+            self.retry_wp_com(request, response).await?
+        } else {
+            response
+        };
+        if self.site.has(Quirk::AnswerReaderChecks) {
+            return self.answer_reader_checks(request, response).await;
         }
         Ok(response)
     }
@@ -285,8 +318,40 @@ impl Madara {
             .map_err(|err| error(err.to_string()))
     }
 
-    fn archive_root(&self) -> String {
-        format!("{}/{}/", self.base_url(), self.site.manga_sub_string)
+    async fn archive_root(&self) -> Result<String, SourceError> {
+        Ok(format!("{}{}", self.base_url(), self.archive_path().await?))
+    }
+
+    async fn archive_path(&self) -> Result<String, SourceError> {
+        if !self.site.archive_path_from_home {
+            return Ok(format!("/{}/", self.site.manga_sub_string));
+        }
+        if let Some(path) = self
+            .home_archive_path
+            .lock()
+            .ok()
+            .and_then(|cached| cached.clone())
+        {
+            return Ok(path);
+        }
+        let home = self.get_doc(self.base()?.to_string()).await?;
+        let link = home
+            .all(&self.site.archive_selector)
+            .into_iter()
+            .find_map(|item| {
+                home.inside(item, &self.site.archive_url_selector)
+                    .and_then(|link| home.url(link, "href"))
+            });
+        let segment = link
+            .as_ref()
+            .and_then(Url::path_segments)
+            .and_then(|mut segments| segments.next())
+            .ok_or_else(|| error("Couldn't find the series list on the site's home page"))?;
+        let path = format!("/{segment}/");
+        if let Ok(mut cached) = self.home_archive_path.lock() {
+            *cached = Some(path.clone());
+        }
+        Ok(path)
     }
 
     fn admin_ajax(&self) -> String {
@@ -368,6 +433,11 @@ impl Madara {
             .get("mangaPath")
             .and_then(Value::as_str)
             .ok_or_else(|| error("Refresh the chapter list."))?;
+        let path = if self.site.archive_path_from_home {
+            first_segment_replaced(path, &self.site.manga_sub_string)
+        } else {
+            path.to_owned()
+        };
         let base = if self.site.has(Quirk::LocalizedArchivePath) {
             self.base()?.origin().ascii_serialization()
         } else {
@@ -805,6 +875,9 @@ impl Source for Madara {
                 has_next_page: false,
             });
         }
+        if self.site.has(Quirk::TokenSearch) && !query.trim().is_empty() {
+            return self.token_search(page, query).await;
+        }
         let mut result = self.browse(page, Browse::Search, query, filters).await?;
         self.clean_list_titles(&mut result);
         Ok(result)
@@ -889,6 +962,8 @@ impl Source for Madara {
         let image = self.image_url(page).await?;
         let tiles = if self.site.has(Quirk::PackedImageTiles) {
             image_tiles::tiles_from_url(&image)?
+        } else if self.site.has(Quirk::SovleImageTiles) {
+            image_tiles::sovle_tiles(&image)?.map(|tiles| (image.as_str(), tiles))
         } else {
             None
         };
@@ -919,6 +994,14 @@ impl Source for Madara {
             .await?
             .success()?
             .into_fetched())
+    }
+}
+
+fn first_segment_replaced(path: &str, segment: &str) -> String {
+    let rest = path.trim_start_matches('/');
+    match rest.split_once('/') {
+        Some((_, tail)) if !tail.is_empty() => format!("/{segment}/{tail}"),
+        _ => format!("/{segment}"),
     }
 }
 

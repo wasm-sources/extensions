@@ -118,6 +118,8 @@ pub struct Site {
     pub reader_image_attribute: Option<String>,
     #[serde(default)]
     pub reader_challenge_host: Option<String>,
+    #[serde(default)]
+    pub archive_path_from_home: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
@@ -224,6 +226,12 @@ pub enum Quirk {
     MhclMathUnlock,
     ProgressiveReaderFallback,
     EncryptedSrcImage,
+    AnswerReaderChecks,
+    TokenSearch,
+    WpComImageRetries,
+    ReversedObfuscatedImage,
+    SovleImageTiles,
+    DataSrcsetImage,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -408,8 +416,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 202);
-        assert_eq!(sites, 210);
+        assert_eq!(files, 208);
+        assert_eq!(sites, 216);
     }
 
     #[test]

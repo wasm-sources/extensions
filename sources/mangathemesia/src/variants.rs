@@ -13,6 +13,7 @@ use url::Url;
 use crate::date::parse_date;
 use crate::filters::{self, Genres};
 use crate::html::{abs, error, first, select, strip_domain, text};
+use crate::lector;
 use crate::parse::{
     self, captured, decode64, decode64_bytes, pages, parse_chapters, parse_details, parse_pages,
 };
@@ -62,6 +63,10 @@ impl MangaThemesia {
         genres: &Genres,
     ) -> Result<Option<String>, SourceError> {
         let site = &self.site;
+        if site.has(Quirk::LectorHentaiListing) {
+            let base = self.base_url();
+            return lector::list_url(site, &base, page, query, order, changes).map(Some);
+        }
         let project =
             site.has(Quirk::ProjectPathPagination) && filters::project(site, changes, genres);
         let paged_search = site.has(Quirk::PagedTextSearch) && !query.is_empty() && order.is_none();
@@ -147,6 +152,9 @@ impl MangaThemesia {
     }
 
     pub(crate) fn document_chapters(&self, doc: &Document) -> Result<Vec<SChapter>, SourceError> {
+        if self.site.has(Quirk::LectorHentaiChapter) {
+            return lector::chapters(&doc.html, &doc.base);
+        }
         if !self.site.has(Quirk::ScriptLockedChapters) {
             return parse_chapters(&doc.html, &doc.base, &self.site, self.hide_paid());
         }

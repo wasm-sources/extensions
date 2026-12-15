@@ -1,8 +1,11 @@
 mod date;
 mod filters;
+mod hijala;
 mod html;
+mod lector;
 mod parse;
 mod preferences;
+mod rizz;
 pub mod sites;
 mod variants;
 
@@ -134,7 +137,7 @@ impl MangaThemesia {
         if !self.dynamic_urls() {
             return format!("{base_url}{}", manga.url);
         }
-        let slug = permanent_slug(manga.url.split('#').next().unwrap_or_default());
+        let slug = permanent_slug_for(&self.site, manga.url.split('#').next().unwrap_or_default());
         let random_slug = self
             .slugs
             .lock()
@@ -296,7 +299,7 @@ impl MangaThemesia {
                 manga.url = format!(
                     "{}/{}/",
                     self.site.manga_url_directory,
-                    permanent_slug(&manga.url)
+                    permanent_slug_for(&self.site, &manga.url)
                 );
             }
         }
@@ -321,6 +324,9 @@ impl MangaThemesia {
     }
 
     async fn by_url(&self, mut url: Url) -> Result<MangasPage, SourceError> {
+        if self.site.has(Quirk::LectorHentaiListing) {
+            return lector::by_url(self, &url).await;
+        }
         let base = Url::parse(&self.base_url()).map_err(|err| error(err.to_string()))?;
         if url.host_str() != base.host_str() {
             if !self.site.has(Quirk::SameDomainDeeplinks)
@@ -362,6 +368,12 @@ impl MangaThemesia {
     }
 
     async fn fetch_genres(&self) -> Result<Genres, SourceError> {
+        if self.site.has(Quirk::LectorHentaiListing) {
+            let doc = self
+                .get_doc(format!("{}/tipo/all", self.base_url()))
+                .await?;
+            return lector::genres(&doc.html);
+        }
         if self.site.has(Quirk::SearchPathAndGenreLinks) {
             let doc = self.get_doc(format!("{}/", self.base_url())).await?;
             return variants::widget_genres(&doc.html);
@@ -413,23 +425,22 @@ impl MangaThemesia {
         {
             return Ok(());
         }
-        let doc = self
-            .get_doc(format!(
-                "{}{}/list-mode/",
-                self.base_url(),
-                self.site.manga_url_directory
-            ))
-            .await?;
-        let data = select(
-            doc.html.root_element(),
-            "div#content div.soralist ul li a.series",
-        )?
-        .into_iter()
-        .map(|link| {
-            let full = abs(&doc.base, link.attr("href").unwrap_or_default());
-            (permanent_slug(&full).to_owned(), slug(&full).to_owned())
-        })
-        .collect();
+        let list = self
+            .site
+            .list_url
+            .clone()
+            .unwrap_or_else(|| format!("{}/list-mode/", self.site.manga_url_directory));
+        let doc = self.get_doc(format!("{}{list}", self.base_url())).await?;
+        let data = select(doc.html.root_element(), &self.site.list_selector)?
+            .into_iter()
+            .map(|link| {
+                let full = abs(&doc.base, link.attr("href").unwrap_or_default());
+                (
+                    permanent_slug_for(&self.site, &full).to_owned(),
+                    slug(&full).to_owned(),
+                )
+            })
+            .collect();
         if let Ok(mut cache) = self.slugs.lock() {
             *cache = Some(Cached {
                 data,
@@ -509,6 +520,11 @@ impl MangaThemesia {
     }
 
     async fn fetch_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        if self.site.has(Quirk::HijalaPairedPages)
+            && let Some((left, right)) = hijala::pieces(url)?
+        {
+            return hijala::compose(self, &left, &right).await;
+        }
         let mut request = Request::get(url);
         if self.site.has(Quirk::ImageAccept)
             && Url::parse(url).is_ok_and(|url| {
@@ -565,6 +581,17 @@ fn slug(url: &str) -> &str {
         .unwrap_or_default()
 }
 
+fn permanent_slug_for<'a>(site: &Site, url: &'a str) -> &'a str {
+    if !site.has(Quirk::RizzComicApi) {
+        return permanent_slug(url);
+    }
+    let slug = slug(url);
+    slug.strip_prefix('r')
+        .and_then(|rest| rest.split_once('-'))
+        .filter(|(id, _)| !id.is_empty() && id.bytes().all(|byte| byte.is_ascii_digit()))
+        .map_or(slug, |(_, permanent)| permanent)
+}
+
 fn permanent_slug(url: &str) -> &str {
     let slug = slug(url);
     slug.split_once('-')
@@ -580,6 +607,9 @@ impl Source for MangaThemesia {
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
         self.resolve_base().await;
+        if self.site.has(Quirk::RizzComicApi) {
+            return rizz::browse(self, "popular").await;
+        }
         if self.site.has(Quirk::HomepageBrowseSections) {
             return self.homepage_browse(1, "Popular").await;
         }
@@ -588,10 +618,18 @@ impl Source for MangaThemesia {
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
         self.resolve_base().await;
+        if self.site.has(Quirk::RizzComicApi) {
+            return rizz::browse(self, "update").await;
+        }
         if self.site.has(Quirk::HomepageBrowseSections) {
             return self.homepage_browse(page, "Latest").await;
         }
-        self.fetch_browse(page, "update").await
+        let order = if self.site.has(Quirk::LectorHentaiListing) {
+            "latest"
+        } else {
+            "update"
+        };
+        self.fetch_browse(page, order).await
     }
 
     async fn search(
@@ -601,6 +639,9 @@ impl Source for MangaThemesia {
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         self.resolve_base().await;
+        if self.site.has(Quirk::RizzComicApi) {
+            return rizz::search(self, query, filters).await;
+        }
         if let Ok(url) = Url::parse(query)
             && matches!(url.scheme(), "http" | "https")
         {
@@ -658,6 +699,12 @@ impl Source for MangaThemesia {
                 .encoded_update(manga, chapters, fetch_details, fetch_chapters)
                 .await;
         }
+        if self.site.has(Quirk::RizzComicApi) {
+            let description = manga.description.clone();
+            let mut update = self.fetch_update(manga).await?;
+            update.manga.description = description;
+            return Ok(update);
+        }
         self.fetch_update(manga).await
     }
 
@@ -699,15 +746,15 @@ impl Source for MangaThemesia {
                     Some((id.to_owned(), doc.location.to_string())),
                 )
             } else {
-                (
-                    post,
-                    if self.site.has(Quirk::PackedReader) {
-                        variants::packed_pages(&doc.html)?
-                    } else {
-                        parse_pages(&doc.html, &doc.base, &self.site, &self.base_url())?
-                    },
-                    None,
-                )
+                let mut pages = if self.site.has(Quirk::PackedReader) {
+                    variants::packed_pages(&doc.html)?
+                } else {
+                    parse_pages(&doc.html, &doc.base, &self.site, &self.base_url())?
+                };
+                if self.site.has(Quirk::HijalaPairedPages) {
+                    pages = hijala::paired_pages(&doc.html, &doc.location, pages)?;
+                }
+                (post, pages, None)
             }
         };
         self.send_view(post.as_deref()).await;

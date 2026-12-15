@@ -107,6 +107,7 @@ impl Hwalumi {
         };
         let manga = SManga {
             url: slug.to_owned(),
+            title: Some(slug.to_owned()),
             ..SManga::default()
         };
         Ok(Some(self.fetch_update(manga).await?.manga))

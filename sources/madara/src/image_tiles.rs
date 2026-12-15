@@ -122,6 +122,78 @@ fn rearrange(source: &RgbImage, tiles: &Tiles) -> RgbImage {
     output
 }
 
+pub(crate) fn sovle_page(code: &str, index: usize) -> Option<Page> {
+    if !code.trim_start().starts_with("eval(") {
+        return None;
+    }
+    let code = unpack(code)?;
+    let (_, src) = code.split_once("<img src='")?;
+    let (src, _) = src.split_once("'/>")?;
+    let (_, groups) = code.split_once("var sovleImage=[[")?;
+    let (groups, _) = groups.split_once("]]")?;
+    let segments: Vec<String> = groups
+        .split("],[")
+        .map(|group| {
+            group
+                .replace(['[', ']'], "")
+                .split(',')
+                .map(|value| value.trim_matches('"'))
+                .collect::<Vec<_>>()
+                .join(",")
+        })
+        .collect();
+    let (_, width) = code.split_once("width:\"+")?;
+    let (width, _) = width.split_once("+\"px")?;
+    let (_, height) = code.split_once("height: \"+")?;
+    let (height, _) = height.split_once("+\"px")?;
+    Some(Page {
+        index: i32::try_from(index).unwrap_or(i32::MAX),
+        url: String::new(),
+        image_url: Some(format!(
+            "{src}?sovleImage={}&segmentWidth={width}&segmentHeight={height}",
+            segments.join("::")
+        )),
+    })
+}
+
+pub(crate) fn sovle_tiles(image: &str) -> Result<Option<Tiles>, SourceError> {
+    let url = url::Url::parse(image).map_err(|err| error(err.to_string()))?;
+    let query: std::collections::HashMap<String, String> = url.query_pairs().into_owned().collect();
+    let Some(segments) = query.get("sovleImage") else {
+        return Ok(None);
+    };
+    let parse_number = |value: &str| {
+        value
+            .split('.')
+            .next()
+            .and_then(|whole| whole.parse::<f64>().ok())
+            .ok_or_else(|| error("Invalid scrambled segment"))
+    };
+    let matrix = segments
+        .split("::")
+        .map(|segment| {
+            let values: Vec<&str> = segment.split(',').collect();
+            let [x, y, px, py] = values.as_slice() else {
+                return Err(error("Invalid scrambled segment"));
+            };
+            Ok([x, y, px, py]
+                .map(|value| parse_number(value))
+                .map(|value| value.unwrap_or(0.0)))
+        })
+        .collect::<Result<Vec<[f64; 4]>, SourceError>>()?;
+    let dimension = |name: &str| {
+        query
+            .get(name)
+            .and_then(|value| value.parse::<u32>().ok())
+            .ok_or_else(|| error("Missing scrambled segment size"))
+    };
+    Ok(Some(Tiles {
+        block_width: dimension("segmentWidth")?,
+        block_height: dimension("segmentHeight")?,
+        matrix,
+    }))
+}
+
 pub(crate) fn tiles_from_url(image: &str) -> Result<Option<(&str, Tiles)>, SourceError> {
     let Some((url, fragment)) = image.split_once('#') else {
         return Ok(None);

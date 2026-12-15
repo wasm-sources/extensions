@@ -1,6 +1,8 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use ext_common::api::{Page, SChapter, SManga, SourceError, UpdateStrategy};
 use regex::Regex;
 use scraper::ElementRef;
@@ -83,6 +85,15 @@ fn largest_srcset(value: &str) -> Option<String> {
 }
 
 fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> {
+    if site.has(Quirk::ReversedObfuscatedImage)
+        && let Some(encoded) = el.attr("data-obf")
+    {
+        let reversed: String = encoded.chars().rev().collect();
+        return STANDARD
+            .decode(reversed.trim())
+            .ok()
+            .and_then(|bytes| String::from_utf8(bytes).ok());
+    }
     if site.has(Quirk::IgnorePlaceholderImages)
         && el
             .value()
@@ -98,6 +109,11 @@ fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> 
         if site.has(quirk) && el.attr(attr).is_some() {
             return Some(doc.url(el, attr).map_or_else(String::new, Into::into));
         }
+    }
+    if site.has(Quirk::DataSrcsetImage)
+        && let Some(full) = el.attr("data-srcset").and_then(largest_srcset)
+    {
+        return Some(full);
     }
     if site.has(Quirk::EncryptedSrcImage)
         && let Some(url) = doc.url(el, "data-encrypted-src")
@@ -235,10 +251,20 @@ pub(crate) fn manga_id(doc: &Document, site: &Site) -> Option<String> {
             return Some(id.to_owned());
         }
     }
-    let url = doc.url(doc.first("link[rel=shortlink]")?, "href")?;
-    url.query_pairs()
-        .find(|(key, val)| key == "p" && nonblank(val))
-        .map(|(_, val)| val.into_owned())
+    let shortlink = doc
+        .first("link[rel=shortlink]")
+        .and_then(|el| doc.url(el, "href"))
+        .and_then(|url| {
+            url.query_pairs()
+                .find(|(key, val)| key == "p" && nonblank(val))
+                .map(|(_, val)| val.into_owned())
+        });
+    shortlink.or_else(|| {
+        doc.first("#manga-reading-nav-head[data-id]")
+            .and_then(|el| el.attr("data-id"))
+            .filter(|id| nonblank(id))
+            .map(str::to_owned)
+    })
 }
 
 fn archive_entry(
@@ -444,6 +470,7 @@ const STATUSES: [(i32, &[&str]); 4] = [
             "publicandose",
             "publicándose",
             "en emision",
+            "en emisión",
             "连载中",
             "đang làm",
             "em postagem",
@@ -541,7 +568,7 @@ pub(crate) fn details(
         .ok_or_else(|| error("Missing manga title"))?;
     if site.has(Quirk::TitleHasTypeSuffix)
         && let Some((name, kind)) = title.rsplit_once(">>")
-        && kind.split_whitespace().count() == 1
+        && kind.split_whitespace().count() <= 1
     {
         title = name.trim_end().to_owned();
     }
@@ -729,6 +756,22 @@ pub(crate) fn pages(doc: &Document, site: &Site) -> Result<Vec<Page>, SourceErro
             .is_some()
     {
         return Err(error("Log in via WebView to read this chapter"));
+    }
+    if site.has(Quirk::SovleImageTiles) {
+        return Ok(doc
+            .all(&site.page_list_parse_selector)
+            .into_iter()
+            .enumerate()
+            .filter_map(|(index, el)| match el.value().name() {
+                "img" => Some(Page {
+                    index: i32::try_from(index).unwrap_or(i32::MAX),
+                    url: String::new(),
+                    image_url: Some(el.attr("src").unwrap_or_default().to_owned()),
+                }),
+                "script" => crate::image_tiles::sovle_page(&el.text().collect::<String>(), index),
+                _ => None,
+            })
+            .collect());
     }
     if site.has(Quirk::PackedImageTiles) {
         return doc

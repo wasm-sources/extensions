@@ -338,7 +338,7 @@ impl Madara {
         } else if let Some(path) = genre_path {
             self.resolve(&path)?
         } else {
-            crate::url(&self.archive_root())?
+            crate::url(&self.archive_root().await?)?
         };
         let mut url = if self.site.archive_page_parameter.is_some()
             || (direct_search && self.site.has(Quirk::SearchQueryPage))
@@ -347,28 +347,7 @@ impl Madara {
         } else {
             html_page_url(url, page)
         };
-        let mut form = Form::new();
-        if !direct_search && !order.is_empty() {
-            form.add(&self.site.order_query_parameter, order);
-        }
-        if !query.trim().is_empty() {
-            form.add(&self.site.search_query_parameter, query);
-        }
-        if direct_search {
-            form.add("post_type", "wp-manga");
-        }
-        if page > 1
-            && let Some(param) = self
-                .site
-                .archive_page_parameter
-                .as_deref()
-                .or((direct_search && self.site.has(Quirk::SearchQueryPage)).then_some("page"))
-        {
-            form.add(param, page.to_string());
-        }
-        if !form.is_empty() {
-            url.set_query(Some(form.as_str()));
-        }
+        self.set_browse_query(&mut url, order, query, direct_search, page);
         let (mangas, has_next_page, cards) = {
             let doc = match self.get_doc(url.to_string()).await {
                 Err(SourceError::Http { code: 404 })
@@ -395,6 +374,12 @@ impl Madara {
             (mangas, next, cards)
         };
         if direct_search && mangas.is_empty() {
+            if !self.site.supports_post_id {
+                return Ok(MangasPage {
+                    mangas: cards,
+                    has_next_page,
+                });
+            }
             return Ok(MangasPage {
                 mangas: self.resolve_cards(query, cards).await?,
                 has_next_page: false,
@@ -404,6 +389,38 @@ impl Madara {
             mangas,
             has_next_page,
         })
+    }
+
+    fn set_browse_query(
+        &self,
+        url: &mut Url,
+        order: &str,
+        query: &str,
+        direct_search: bool,
+        page: i32,
+    ) {
+        let mut form = Form::new();
+        if !direct_search && !order.is_empty() {
+            form.add(&self.site.order_query_parameter, order);
+        }
+        if !query.trim().is_empty() {
+            form.add(&self.site.search_query_parameter, query);
+        }
+        if direct_search {
+            form.add("post_type", "wp-manga");
+        }
+        if page > 1
+            && let Some(param) = self
+                .site
+                .archive_page_parameter
+                .as_deref()
+                .or((direct_search && self.site.has(Quirk::SearchQueryPage)).then_some("page"))
+        {
+            form.add(param, page.to_string());
+        }
+        if !form.is_empty() {
+            url.set_query(Some(form.as_str()));
+        }
     }
 
     async fn resolve_cards(
@@ -646,6 +663,7 @@ pub(crate) fn filter_hint(lang: &str) -> &'static str {
     match lang {
         "pt-BR" => "Toque em 'Redefinir' para carregar os filtros",
         "ar" => "اضغط على 'إعادة تعيين' لتحميل الفلاتر",
+        "es" => "Pulse 'Restablecer' para cargar los filtros",
         _ => "Tap 'Reset' to load filters",
     }
 }

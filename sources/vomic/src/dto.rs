@@ -1,4 +1,5 @@
 use ext_common::api::{SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::markdown::MarkdownDescription;
 use serde::Deserialize;
 use serde_json::Map;
 
@@ -16,17 +17,37 @@ impl<T> Envelope<T> {
         if self.code != Some(200) {
             let message = self
                 .message
-                .unwrap_or_else(|| format!("Request Failed ({})", self.code.unwrap_or_default()));
-            return Err(SourceError::Other(message));
+                .unwrap_or_else(|| format!("请求失败 ({})", self.code.unwrap_or_default()));
+            return Err(SourceError::Other(format!(
+                "java.lang.Exception: {message}"
+            )));
         }
         self.data
-            .ok_or_else(|| SourceError::Other("missing data".to_owned()))
+            .ok_or_else(|| SourceError::Other("java.lang.NullPointerException: null".to_owned()))
     }
 }
 
 #[derive(Deserialize)]
-pub struct Token {
-    pub token: String,
+pub struct LoginResult {
+    token: Option<String>,
+    code: Option<i32>,
+    message: Option<String>,
+}
+
+impl LoginResult {
+    pub fn result(self) -> Result<String, SourceError> {
+        match self.token {
+            Some(token) if self.code == Some(200) => Ok(token),
+            _ => {
+                let message = self
+                    .message
+                    .unwrap_or_else(|| format!("登录失败 ({})", self.code.unwrap_or_default()));
+                Err(SourceError::Other(format!(
+                    "java.lang.Exception: {message}"
+                )))
+            }
+        }
+    }
 }
 
 #[derive(serde::Serialize)]
@@ -76,27 +97,18 @@ impl Manga {
             }
             fresh
         });
-        let mut description = format!(
-            " 👁️ {} - ❤️ {}",
-            group_digits(i64::from(self.views)),
-            group_digits(i64::from(self.likes))
-        );
-        if let Some(intro) = self
-            .intro
-            .as_deref()
-            .filter(|intro| !intro.trim().is_empty())
-        {
-            description.push_str("\n\n");
-            description.push_str(intro);
-        }
+        let mut description = MarkdownDescription::default();
+        description.info(&format!("👁️ {}", group_digits(i64::from(self.views))));
+        description.info(&format!("❤️ {}", group_digits(i64::from(self.likes))));
+        description.description_text(self.intro.as_deref().unwrap_or_default());
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
             thumbnail_url: self.cover.clone(),
             artist: None,
             author: self.author.clone(),
-            description: Some(description),
-            genre: Some(genre.join(", ")),
+            description: description.build(),
+            genre: (!genre.is_empty()).then(|| genre.join(", ")),
             status: match self.process.as_deref() {
                 Some("连载中") => 1,
                 Some("已完结") => 2,

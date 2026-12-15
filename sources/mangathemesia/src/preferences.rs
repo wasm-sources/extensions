@@ -18,7 +18,7 @@ fn settings(site: &Site) -> Vec<Setting> {
     if site.custom_base_url {
         settings.push(Setting::Base);
     }
-    if site.has(Quirk::VariableSlug) {
+    if site.has(Quirk::VariableSlug) && !site.has(Quirk::RizzComicApi) {
         settings.push(Setting::Dynamic);
     }
     if site.has_paid_chapters() {

@@ -3,6 +3,7 @@ use std::collections::HashSet;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::markdown::MarkdownDescription;
 use scraper::{ElementRef, Html};
 use url::Url;
 
@@ -52,13 +53,15 @@ pub fn parse_manga_list(
         let Some(img) = element.select(&img_sel).next() else {
             continue;
         };
-        let title = img
+        let alt = img
             .attr("alt")
-            .filter(|alt| !alt.trim().is_empty())
-            .map_or_else(|| jsoup_text(element), str::to_owned);
-        if title.trim().is_empty() {
+            .map(str::trim)
+            .filter(|alt| !alt.is_empty())
+            .map(str::to_owned);
+        let Some(title) = alt.or_else(|| Some(jsoup_text(element)).filter(|text| !text.is_empty()))
+        else {
             continue;
-        }
+        };
         let slug = manga_slug(base_url, &abs_url(base, element, "href"))?;
         if !seen.insert(slug.clone()) {
             continue;
@@ -94,6 +97,7 @@ pub fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, S
         .select(&h1_sel)
         .next()
         .map(jsoup_text)
+        .filter(|text| !text.is_empty())
         .or_else(|| manga.title.clone());
     let thumbnail_url = doc
         .select(&cover_sel)
@@ -106,17 +110,17 @@ pub fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, S
         .next()
         .and_then(|el| el.attr("data-sr"))
         .filter(|value| !value.trim().is_empty());
-    let description = encoded.and_then(decode_base64).or_else(|| {
+    let summary = encoded.and_then(decode_base64).or_else(|| {
         doc.select(&desc_sel)
             .next()
             .map(jsoup_text)
             .filter(|text| !text.is_empty())
     });
-
-    let author = find_labeled_child(doc, "span", "author")?
-        .filter(|value| !value.eq_ignore_ascii_case("Updating"));
-    let artist = find_labeled_child(doc, "span", "artist")?
-        .filter(|value| !value.eq_ignore_ascii_case("Updating"));
+    let mut description = MarkdownDescription::default();
+    description.description_text(summary.as_deref().unwrap_or_default());
+    description.field("Tahun", sidebar_field(doc, "tahun")?.as_deref());
+    let author = sidebar_field(doc, "author")?;
+    let artist = sidebar_field(doc, "artist")?;
 
     let mut seen_genres = HashSet::new();
     let genres: Vec<String> = doc
@@ -139,14 +143,19 @@ pub fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, S
         url: manga.url.clone(),
         title,
         thumbnail_url,
-        description,
+        description: description.build(),
         author,
         artist,
-        genre: Some(genres.join(", ")),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
         initialized: true,
         ..SManga::default()
     })
+}
+
+fn sidebar_field(doc: &Html, label_lower: &str) -> Result<Option<String>, SourceError> {
+    Ok(find_labeled_child(doc, "span", label_lower)?
+        .filter(|value| !value.eq_ignore_ascii_case("Updating")))
 }
 
 fn find_labeled_child(
@@ -174,35 +183,29 @@ fn find_labeled_child(
 
 pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = parse_selector("a[href*=\"/read/\"][data-chapter]")?;
-    let name_sel = parse_selector("span.text-sm, span[class*=\"font-semibold\"]")?;
-    let date_sel = parse_selector("span.tabular-nums, span[class*=\"tabular-nums\"]")?;
+    let date_sel = parse_selector("span.tabular-nums:not([title])")?;
 
-    let chapters = doc
-        .select(&link_sel)
+    doc.select(&link_sel)
         .map(|element| {
-            let url = strip_domain(&abs_url(base, element, "href"));
-            let name = element
-                .select(&name_sel)
-                .next()
-                .map_or_else(|| jsoup_text(element), jsoup_text);
-            let chapter_number = element
-                .attr("data-chapter")
-                .map(str::trim)
-                .and_then(|value| value.parse::<f32>().ok())
-                .unwrap_or(-1.0);
+            let href = strip_domain(&abs_url(base, element, "href"));
+            let url = href.split(['?', '#']).next().unwrap_or_default().to_owned();
+            let name = child_elements(element)
+                .find(|child| child.value().name() == "div")
+                .map(jsoup_text)
+                .ok_or_else(|| {
+                    SourceError::Other("java.lang.NullPointerException: null".to_owned())
+                })?;
             let date_str = element.select(&date_sel).next().map(jsoup_text);
             let date_upload = parse_relative_date(date_str.as_deref(), now_ms);
-            SChapter {
+            Ok(SChapter {
                 url,
                 name,
-                chapter_number,
+                chapter_number: -1.0,
                 date_upload,
                 ..SChapter::default()
-            }
+            })
         })
-        .collect();
-
-    Ok(chapters)
+        .collect()
 }
 
 pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {

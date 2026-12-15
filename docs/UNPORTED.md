@@ -1,31 +1,31 @@
 # Unported upstream extensions
 
-**342 of 1,728 upstream extensions still need a Rust implementation.** The other 1,386 have a Rust port (80.2%). Three of those use a different package ID, so 345 upstream packages lack an exact ID match.
+**308 of 1,728 upstream extensions still need a Rust implementation.** The other 1,420 have a Rust port (82.2%). Three of those use a different package ID, so 311 upstream packages lack an exact ID match.
 
 Compared [upstream main at `b33ebd8cff`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d) with local `sources/` on 2026-12-15, after the sync from `755aba3059` (23 upstream commits).
 
 | Implementation status | Extensions |
 |---|---:|
-| Standalone Rust port with matching package ID | 723 |
-| Shared Rust engine with matching package ID | 660 |
+| Standalone Rust port with matching package ID | 751 |
+| Shared Rust engine with matching package ID | 666 |
 | Shared Rust engine with a different package ID | 3 |
-| Missing standalone port | 252 |
-| Missing theme site | 90 |
+| Missing standalone port | 224 |
+| Missing theme site | 84 |
 | **Total** | **1,728** |
 
 ## Port feasibility
 
-**Start with the 145 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 68 have an account or browser dependency in the upstream workflow.
+**Start with the 111 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 68 have an account or browser dependency in the upstream workflow.
 
 | Status | Count | What to do |
 |---|---:|---|
-| Doable | 145 | Try recording and replay first. No account or WebView requirement was found for ordinary use. |
+| Doable | 111 | Try recording and replay first. No account or WebView requirement was found for ordinary use. |
 | Limited | 88 | Target public content first. Expect gaps such as locked chapters, bookmarks or browser history. |
 | Check | 41 | Verify guest access, server setup or a conditional challenge before deciding. |
 | Account | 6 | Defer anonymous use. The source expects credentials or a signed-in session. |
 | WebView | 56 | Defer full parity without browser support. The source uses browser rendering, storage or verification. |
 | Both | 6 | Defer until both account access and a browser session are available. |
-| **Total** | **342** | |
+| **Total** | **308** | |
 
 These are estimates from the upstream Kotlin code and shared themes. “Doable” means no identified account or browser blocker. The site may still be offline or fail replay. A browser challenge may only occur on some requests. FlareSolverr does not provide account access or replace browser-dependent readers.
 
@@ -143,6 +143,47 @@ Manga Multi’s Portuguese language override remains untested. Mangaverse suppor
 
 Four ports remain deferred because of reader gaps. Three passed replay without exercising the missing image processing. Lector Hentai failed the page-list case. The missing list gives the reason for each deferral.
 
+### Follow-up ports at `b33ebd8cff` (2026-12-15)
+
+The 28 standalone ports and six sites on five new shared engines pass 948 recorded cases. Original replay results are from the December 14 run. FastScan loads genres on the first filter request and shows them after reset.
+
+| Upstream path | Extension | Original replay | Rust verification | Status |
+|---|---|---:|---|---|
+| `all/cloudinsect` | CloudInsect | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `all/comicomoe` | Comico.moe | 16/16 | 16/16, tests, fmt, Clippy, WASM | Done |
+| `all/doudoudoujin` | DouDouDoujin | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `all/dragonballmultiverse` | Dragon Ball Multiverse | 13/13 | 13/13, tests, fmt, Clippy, WASM | Done |
+| `all/manhuarm` | Manhuarm | 20/20 | 20/20, tests, fmt, Clippy, WASM | Done |
+| `all/novelcool` | NovelCool | 97/97 | 97/97, tests, fmt, Clippy, WASM | Done |
+| `all/yaoime` | Yaoi.me | 437/437 | 437/437, tests, fmt, Clippy, WASM | Done |
+| `ar/mangadar` | MangaDar | 13/13 | 13/13, tests, fmt, Clippy, WASM | Done |
+| `en/bakaloli` | Bakaloli | 8/8 | 8/8, tests, fmt, Clippy, WASM | Done |
+| `en/hentaifull` | HentaiFull | 15/15 | 15/15, tests, fmt, Clippy, WASM | Done |
+| `en/mangamtl` | Manga MTL | 23/23 | 23/23, tests, fmt, Clippy, WASM | Done |
+| `en/streamexunoriginal` | StreameX (unoriginal) | 9/9 | 9/9, tests, fmt, Clippy, WASM | Done |
+| `en/toonz` | Toonz/Toonx | 15/15 | 15/15, tests, fmt, Clippy, WASM | Done |
+| `en/visionhaze` | Vision Haze | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `es/manhwaonline` | ManhwaOnline | 20/20 | 20/20, tests, fmt, Clippy, WASM | Done |
+| `es/submanhwa` | Submanhwa | 16/16 | 16/16, tests, fmt, Clippy, WASM | Done |
+| `es/tmohentaiunoriginal` | TMOHentai (unoriginal) | 8/8 | 8/8, tests, fmt, Clippy, WASM | Done |
+| `es/zonatmoorgunoriginal` | ZonaTMO.org (unoriginal) | 15/15 | 15/15, tests, fmt, Clippy, WASM | Done |
+| `fr/lelscanvf` | Lelscan-VF | 8/8 | 8/8, tests, fmt, Clippy, WASM | Done |
+| `fr/yureiscan` | Yurei Scan | 8/8 | 8/8, tests, fmt, Clippy, WASM | Done |
+| `id/kiryuu` | Kiryuu | 13/13 | 13/13, tests, fmt, Clippy, WASM | Done |
+| `id/komiknesia` | KomikNesia | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `id/omicaso` | Omicaso | 9/9 | 9/9, tests, fmt, Clippy, WASM | Done |
+| `ja/comicgrast` | Comic Grast | 7/7 | 7/7, tests, fmt, Clippy, WASM | Done |
+| `pt/apecomics` | Capitoons | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `pt/mangaflix` | Manga Flix | 8/8 | 8/8, tests, fmt, Clippy, WASM | Done |
+| `pt/mangastop` | Manga Stop | 10/10 | 10/10, tests, fmt, Clippy, WASM | Done |
+| `pt/sssscanlator` | Yomu Comics | 11/11 | 11/11, tests, fmt, Clippy, WASM | Done |
+| `pt/yomumangas` | Yomu Mangás | 12/12 | 12/12, tests, fmt, Clippy, WASM | Done |
+| `ru/mangachan` | MangaChan | 17/17 | 17/17, tests, fmt, Clippy, WASM | Done |
+| `tr/mangaportali` | Manga Portalı | 13/13 | 13/13, tests, fmt, Clippy, WASM | Done |
+| `vi/fastscan` | FastScan | 19/19 | 19/19, tests, fmt, Clippy, WASM | Done |
+| `vi/vietmanhwa` | VietManhwa | 17/17 | 17/17, tests, fmt, Clippy, WASM | Done |
+| `zh/cmanhua` | CManhua | 11/11 | 11/11, tests, fmt, Clippy, WASM | Done |
+
 ## Package IDs to reconcile
 
 These three sites match by name and base URL. Check package identity before treating them as drop-in updates. The table omits the common `eu.kanade.tachiyomi.extension.` prefix.
@@ -167,53 +208,46 @@ Recordings alone do not count as implementations. This inventory measures code c
 
 | Directory | Upstream | Implemented | Missing standalone | Missing theme sites | Total missing |
 |---|---:|---:|---:|---:|---:|
-| [all](#all-45) | 196 | 151 | 44 | 1 | 45 |
-| [ar](#ar-7) | 62 | 55 | 6 | 1 | 7 |
+| [all](#all-38) | 196 | 158 | 38 | 0 | 38 |
+| [ar](#ar-6) | 62 | 56 | 5 | 1 | 6 |
 | bg | 1 | 1 | 0 | 0 | 0 |
 | bn | 1 | 1 | 0 | 0 | 0 |
 | ca | 2 | 2 | 0 | 0 | 0 |
 | cs | 2 | 2 | 0 | 0 | 0 |
 | [de](#de-1) | 2 | 1 | 1 | 0 | 1 |
-| [en](#en-63) | 479 | 416 | 43 | 20 | 63 |
-| [es](#es-32) | 134 | 102 | 26 | 6 | 32 |
-| [fr](#fr-26) | 63 | 37 | 11 | 15 | 26 |
+| [en](#en-57) | 479 | 422 | 38 | 19 | 57 |
+| [es](#es-28) | 134 | 106 | 22 | 6 | 28 |
+| [fr](#fr-24) | 63 | 39 | 10 | 14 | 24 |
 | hi | 1 | 1 | 0 | 0 | 0 |
-| [id](#id-13) | 96 | 83 | 10 | 3 | 13 |
+| [id](#id-10) | 96 | 86 | 8 | 2 | 10 |
 | [it](#it-1) | 20 | 19 | 1 | 0 | 1 |
-| [ja](#ja-30) | 158 | 128 | 28 | 2 | 30 |
+| [ja](#ja-29) | 158 | 129 | 27 | 2 | 29 |
 | [ko](#ko-9) | 19 | 10 | 9 | 0 | 9 |
-| [pt](#pt-35) | 133 | 98 | 25 | 10 | 35 |
-| [ru](#ru-17) | 33 | 16 | 5 | 12 | 17 |
+| [pt](#pt-30) | 133 | 103 | 21 | 9 | 30 |
+| [ru](#ru-16) | 33 | 17 | 5 | 11 | 16 |
 | [th](#th-3) | 54 | 51 | 2 | 1 | 3 |
-| [tr](#tr-17) | 98 | 81 | 10 | 7 | 17 |
+| [tr](#tr-16) | 98 | 82 | 9 | 7 | 16 |
 | [uk](#uk-1) | 7 | 6 | 0 | 1 | 1 |
-| [vi](#vi-17) | 84 | 67 | 14 | 3 | 17 |
-| [zh](#zh-25) | 83 | 58 | 17 | 8 | 25 |
-| **Total** | **1,728** | **1,386** | **252** | **90** | **342** |
+| [vi](#vi-15) | 84 | 69 | 12 | 3 | 15 |
+| [zh](#zh-24) | 83 | 59 | 16 | 8 | 24 |
+| **Total** | **1,728** | **1,420** | **224** | **84** | **308** |
 
-### all (45)
+### all (38)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`all/achymanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/achymanga) | AchyManga | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`all/cloudinsect`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/cloudinsect) | CloudInsect | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/comicklive`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/comicklive) | Comick (Unoriginal) | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`all/comicomoe`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/comicomoe) | Comico.moe | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/danbooru`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/danbooru) | Danbooru | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`all/doudoudoujin`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/doudoudoujin) | DouDouDoujin | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`all/dragonballmultiverse`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/dragonballmultiverse) | Dragon Ball Multiverse | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/freeadultcomix`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/freeadultcomix) | Free Adult Comix | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`all/hennojin`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/hennojin) | Hennojin | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/koakuma`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/koakuma) | Koakuma | Standalone | Doable | Replaces HDoujin and SchaleNetwork upstream. Original replay failed at `b33ebd8c`: the page-list request differs from the recording. |
 | [`all/mangamillion`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/mangamillion) | Manga Million | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/mangatoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/mangatoon) | MangaToon (Limited) | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`all/manhuarm`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/manhuarm) | Manhuarm | manhuarm | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/myreadingmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/myreadingmanga) | MyReadingManga | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`all/novelcool`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/novelcool) | NovelCool | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/swarm`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/swarm) | Swarm | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/xasiatalbums`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/xasiatalbums) | Xasiat Albums | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`all/xcomic`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/xcomic) | XCOMIC | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`all/yaoime`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/yaoime) | Yaoi.me | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`all/akuma`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/akuma) | Akuma | Standalone | Limited | Account-only filters, library or extra results |
 | [`all/cubari`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/cubari) | Cubari | Standalone | Limited | WebView history lists, direct lookup separate |
 | [`all/dlsite`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/dlsite) | DLsite | Standalone | Limited | Account-only filters, library or extra results |
@@ -241,12 +275,11 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`all/comikey`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/comikey) | Comikey | Standalone | WebView | Browser rendering or verification |
 | [`all/lunaranime`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/lunaranime) | Lunar Manga | Standalone | WebView | Browser rendering or verification |
 
-### ar (7)
+### ar (6)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`ar/goonscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/goonscans) | Goon Scans | mangathemesia | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`ar/mangadar`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/mangadar) | MangaDar | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`ar/stellarsaber`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/stellarsaber) | StellarSaber | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ar/duskoryvile`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/duskoryvile) | Duskoryvile | Standalone | Check | Session or credential check on request |
 | [`ar/mangatek`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/mangatek) | MangaTek | Standalone | Check | Turnstile on protected overlays |
@@ -259,17 +292,15 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`de/mangatube`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/de/mangatube) | Manga Tube | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 
-### en (63)
+### en (57)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`en/atsumaru`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/atsumaru) | Atsumaru | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`en/bakaloli`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/bakaloli) | Bakaloli | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/comizy`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/comizy) | Comizy | mangak | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/digitalcomicmuseum`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/digitalcomicmuseum) | Digital Comic Museum | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/gwtb`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/gwtb) | Gone with the Blastwave | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/hentai4free`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/hentai4free) | Hentai4Free | madara | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`en/hentaifull`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/hentaifull) | HentaiFull | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/hiveworks`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/hiveworks) | Hiveworks Comics | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangabuddy`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangabuddy) | MangaK | mangak | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangafoxfun`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangafoxfun) | MangaFox.fun | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
@@ -278,7 +309,6 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`en/mangakakalotfun`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangakakalotfun) | Mangakakalot.fun | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangalix`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangalix) | MangaLix | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/mangamob`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangamob) | Comivex | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`en/mangamtl`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangamtl) | Manga MTL | manhuarm | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/manganel`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/manganel) | MangaNel | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangaonlinefun`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangaonlinefun) | MangaOnline.fun | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangapandaonl`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangapandaonl) | MangaPanda.onl | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
@@ -290,10 +320,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`en/onemangainfo`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/onemangainfo) | OneManga.info | mangahub | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/oppaistream`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/oppaistream) | Oppai Stream | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/roliascan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/roliascan) | Rolia Scan | mangataro | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`en/streamexunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/streamexunoriginal) | StreameX (unoriginal) | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/toonilyme`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/toonilyme) | ToonTop | mangak | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`en/toonz`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/toonz) | Toonz/Toonx | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`en/visionhaze`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/visionhaze) | Vision Haze | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`en/vyvymanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/vyvymanga) | VyvyManga | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/alphamanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/alphamanga) | Alpha Manga | Standalone | Limited | Restricted titles or chapters |
 | [`en/bookwalker`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/bookwalker) | BookWalker | Standalone | Limited | Restricted titles or chapters |
@@ -327,7 +354,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`en/theblank`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/theblank) | The Blank | Standalone | Both | Signed-in WebView session for API calls |
 | [`en/toptoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/toptoon) | Toptoon | Standalone | Both | Reader needs session and browser device ID |
 
-### es (32)
+### es (28)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -341,13 +368,9 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`es/mangasin`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mangasin) | Mangas.in | mmrcms | Doable | Original replay passes at `b33ebd8c`. Port deferred: the chapter list needs the synchrony JS deobfuscator and CryptoJS AES, which need a shared port first. |
 | [`es/mangasnosekai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mangasnosekai) | Mangas No Sekai | madara | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`es/mangavault`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mangavault) | MangaVault | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`es/manhwaonline`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/manhwaonline) | ManhwaOnline | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`es/mantrazscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mantrazscan) | Mantraz Scan | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`es/plottwistnofansub`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/plottwistnofansub) | Plot Twist No Fansub | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`es/submanhwa`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/submanhwa) | Submanhwa | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`es/tenkaiscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/tenkaiscan) | Falco Scan | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`es/tmohentaiunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/tmohentaiunoriginal) | TMOHentai (unoriginal) | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`es/zonatmoorgunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/zonatmoorgunoriginal) | ZonaTMO.org (unoriginal) | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`es/mangacrab`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mangacrab) | Manga Crab | Standalone | Limited | Locked, paid or VIP content |
 | [`es/mangako`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mangako) | MangaKo | Standalone | Limited | Locked, paid or VIP content |
 | [`es/mhscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/mhscans) | MHScans | Standalone | Limited | Locked, paid or VIP content |
@@ -364,7 +387,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`es/kumanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/kumanga) | Kumanga | Standalone | WebView | Browser rendering or verification |
 | [`es/yupmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/yupmanga) | Yupmanga | Standalone | WebView | Browser rendering or verification |
 
-### fr (26)
+### fr (24)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -372,10 +395,8 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`fr/astralmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/astralmanga) | Astral-Manga | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`fr/hentaiscanreader`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/hentaiscanreader) | Hentai Scan Reader | scanreader | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`fr/hentaizonebeta`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/hentaizonebeta) | HentaiZone (Beta) | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`fr/lelscanvf`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/lelscanvf) | Lelscan-VF | fuzzydoodle | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`fr/manganova`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/manganova) | MangaNova | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`fr/scanreader`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/scanreader) | Scan Reader | scanreader | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`fr/yureiscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/yureiscan) | Yurei Scan | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`fr/aniverse`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/aniverse) | Aniverse | Standalone | Limited | Restricted titles or chapters |
 | [`fr/mangahubfr`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/mangahubfr) | MangaHub.fr | madara | Limited | Locked, paid or VIP content |
 | [`fr/poseidonscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/poseidonscans) | Poseidon Scans | Standalone | Limited | Restricted titles or chapters |
@@ -395,19 +416,16 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`fr/sushiscanst`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/sushiscanst) | Sushiscan (unoriginal) | crunchyscanst | WebView | Turnstile verification |
 | [`fr/universotakust`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/universotakust) | Univers Otaku (unoriginal) | crunchyscanst | WebView | Turnstile verification |
 
-### id (13)
+### id (10)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`id/Luvyaa`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/Luvyaa) | Luvyaa | mangathemesia | Doable |  |
 | [`id/cgbum`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/cgbum) | CGBUM | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`id/holotoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/holotoon) | Holotoon | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`id/kiryuu`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/kiryuu) | Kiryuu | natsuid | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`id/komiknesia`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/komiknesia) | KomikNesia | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`id/komikucom`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/komikucom) | Komiku.com | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`id/mikoroku`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/mikoroku) | MikoRoku | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`id/natsu`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/natsu) | Natsu | natsuid | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`id/omicaso`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/omicaso) | Omicaso | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`id/pramramadhan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/pramramadhan) | Pramramadhan | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`id/westmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/westmanga) | West Manga | Standalone | Limited | Browser account state for extra access |
 | [`id/softkomik`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/softkomik) | Softkomik | Standalone | WebView | Browser rendering or verification |
@@ -419,11 +437,10 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`it/hentaizone`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/it/hentaizone) | Hentai Zone | Standalone | Limited | Restricted titles or chapters |
 
-### ja (30)
+### ja (29)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`ja/comicgrast`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/comicgrast) | Comic Grast | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`ja/gaugaumonsterplus`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/gaugaumonsterplus) | Gaugau Monster Plus | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ja/klto9`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/klto9) | Klto9 | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ja/miuraw`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/miuraw) | RawNaver | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
@@ -468,21 +485,18 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ko/ridibooks`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/ridibooks) | RidiBooks | Standalone | Limited | Restricted titles or chapters |
 | [`ko/sbxh`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/sbxh) | Newtoki (SBXH) | Standalone | WebView | Browser rendering or verification |
 
-### pt (35)
+### pt (30)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`pt/apecomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/apecomics) | Capitoons | mangawork | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`pt/blitztoons`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/blitztoons) | Blitz Toons | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/brasilhentai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/brasilhentai) | Brasil Hentai | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/hentaitecanet`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/hentaitecanet) | Hentai Teca.net | madara | Doable | Original replay passes at `b33ebd8c`. Port deferred: the site class overrides filters, search, details and a re-upload preference, beyond what a Madara descriptor can express. |
 | [`pt/leitordemangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/leitordemangas) | Leitor de Mangas | aurora | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`pt/littletyrant`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/littletyrant) | Little Tyrant | madara | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/lycantoons`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/lycantoons) | Lycan Toons | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`pt/mangaflix`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangaflix) | Manga Flix | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`pt/manganyx`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/manganyx) | Manga NXY | aurora | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/mangasbrasuka`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangasbrasuka) | Mangas Brasuka | aurora | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`pt/mangastop`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangastop) | Manga Stop | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`pt/mangeek`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangeek) | ManGeek | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/mugiwarasoficial`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mugiwarasoficial) | Mugiwaras Oficial | aurora | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/muitohentai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/muitohentai) | Muito Hentai | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
@@ -491,8 +505,6 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`pt/remangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/remangas) | NoxManga | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/saikaiscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/saikaiscan) | Saikai Scan | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`pt/spectralscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/spectralscan) | Nexus Toons | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`pt/sssscanlator`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/sssscanlator) | Yomu Comics | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`pt/yomumangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/yomumangas) | Yomu Mangás | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`pt/blackoutcomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/blackoutcomics) | Blackout Comics | Standalone | Check | Login redirect or access guard, test guest reading |
 | [`pt/funktoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/funktoon) | Funktoon | Standalone | Check | Browser token refresh in reader |
 | [`pt/huntersscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/huntersscans) | Hunters Scans | madara | Check | Login redirect or access guard, test guest reading |
@@ -508,12 +520,11 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`pt/argosscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/argosscan) | Argos Scan | Standalone | Both | Discord login through WebView for API access |
 | [`pt/gibiverso`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/gibiverso) | Gibiverso | Standalone | Both | Catalog and reader API require a WebView login session |
 
-### ru (17)
+### ru (16)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`ru/henchan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/henchan) | HenChan | multichan | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`ru/mangachan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/mangachan) | MangaChan | multichan | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`ru/mangamen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/mangamen) | MangaMen | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`ru/yagamiproject`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/yagamiproject) | YagamiProject | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ru/yaoichan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/yaoichan) | YaoiChan | multichan | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
@@ -538,13 +549,12 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`th/whytoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/th/whytoon) | WhyToon | Standalone | Limited | Restricted titles or chapters |
 | [`th/readtoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/th/readtoon) | ReadToon | Standalone | Check | Manual browser or cookie prompt |
 
-### tr (17)
+### tr (16)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`tr/averisfansub`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/averisfansub) | Averis Fansub | madara | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`tr/juratempest`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/juratempest) | JuraTempest | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
-| [`tr/mangaportali`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/mangaportali) | Manga Portalı | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`tr/mangitto`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/mangitto) | Mangitto | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`tr/ailurascans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/ailurascans) | Ailura Scans | duckscans | Limited | Protected chapters may require login or unlock |
 | [`tr/duckscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/duckscans) | Duck Scans | duckscans | Limited | Protected chapters may require login or unlock |
@@ -566,13 +576,11 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`uk/mangarama`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/uk/mangarama) | Mangarama | madara | Limited | Locked, paid or VIP content |
 
-### vi (17)
+### vi (15)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`vi/fastscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/fastscan) | FastScan | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`vi/hentaivnx`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/hentaivnx) | HentaiVNx | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`vi/vietmanhwa`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/vietmanhwa) | VietManhwa | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`vi/ariverse`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/ariverse) | Ariverse | Standalone | Limited | Browser account state for extra access |
 | [`vi/lavibitwindroom`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/lavibitwindroom) | LavibitWindroom | Standalone | Limited | Locked, paid or VIP content |
 | [`vi/moetruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/moetruyen) | MoeTruyen | bfang | Limited | Protected chapters may require login or unlock |
@@ -588,11 +596,10 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`vi/yurigarden`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurigarden) | YuriGarden | Standalone | Both | Reader needs browser account token |
 | [`vi/yurineko`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurineko) | YuriNeko | Standalone | Both | Reader needs browser account token |
 
-### zh (25)
+### zh (24)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`zh/cmanhua`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/cmanhua) | CManhua | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |
 | [`zh/iqiyi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/iqiyi) | Iqiyi | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`zh/manwamanhua`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/manwamanhua) | Manwa Manhua | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`zh/mh160`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/mh160) | Manhua160 | Standalone | Doable | Original replay passes at `b33ebd8c` (recorded 2026-12-14). Rust port pending. |

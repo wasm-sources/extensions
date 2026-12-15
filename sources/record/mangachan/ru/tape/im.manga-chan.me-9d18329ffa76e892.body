@@ -1,0 +1,800 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Манга-тян - манга онлайн бесплатно</title>
+<meta name="description" content="Манга-тян - манга на русском. Большой качественный каталог. У нас можно читать мангу онлайн бесплатно" />
+<meta name="keywords" content="манга, на русском, скачать, бесплатно" />
+<meta name="robots" content="all" />
+<script type="text/javascript" src="/engine/classes/js/jquery.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dialog.js"></script>
+<script type="text/javascript" src="/engine/classes/js/effects.js"></script>
+<script type="text/javascript" src="/engine/classes/js/menu.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dle_ajax.js"></script>
+<script type="text/javascript" src="/engine/classes/js/js_edit.js"></script>
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/engine4.css" />
+<script language="javascript" type="text/javascript">
+<!--
+function bookmarkthis(title,url) {
+  if (window.sidebar) { // Firefox
+     window.sidebar.addPanel(title, url, "");
+  } else if (document.all) { // IE
+     window.external.AddFavorite(url, title);
+  } else if (window.opera && window.print) { // Opera
+     var elem = document.createElement('a');
+     elem.setAttribute('href',url);
+     elem.setAttribute('title',title);
+     elem.setAttribute('rel','sidebar');
+     elem.click();
+  }
+}
+//-->
+</script>
+
+<script>
+/*
+    if(!~document.location.href.indexOf('/manga' + 'chan.me')) {
+        document.location.href = 'http://manga' + 'chan.me' + window.location.pathname;
+        window.location = 'http://manga' + 'chan.me' + window.location.pathname;
+    }
+*/
+</script>
+
+<script type="text/javascript" src="/templates/mangachan/js/base.js"></script>
+
+
+	<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/style.css" />	
+
+</head>
+
+
+
+
+
+
+	<body id="wrap">
+	<div id="loading-layer" style="display:none"><div id="loading-layer-text">Загрузка. Пожалуйста, подождите...</div></div>
+<script language="javascript" type="text/javascript">
+<!--
+var dle_root       = '/';
+var dle_admin      = '';
+var dle_login_hash = '';
+var dle_group      = 5;
+var dle_skin       = 'mangachan';
+var dle_wysiwyg    = 'no';
+var quick_wysiwyg  = '0';
+var dle_act_lang   = ["Да", "Нет", "Ввод", "Отмена"];
+var menu_short     = 'Быстрое редактирование';
+var menu_full      = 'Полное редактирование';
+var menu_profile   = 'Просмотр профиля';
+var menu_send      = 'Отправить сообщение';
+var menu_uedit     = 'Админцентр';
+var dle_info       = 'Информация';
+var dle_confirm    = 'Подтверждение';
+var dle_prompt     = 'Ввод информации';
+var dle_req_field  = 'Заполните все необходимые поля';
+var dle_del_agree  = 'Вы действительно хотите удалить? Данное действие невозможно будет отменить';
+var dle_del_news   = 'Удалить новость';
+var allow_dle_delete_news   = false;
+var dle_search_delay   = false;
+var dle_search_value   = '';
+$(function(){
+	FastSearch();
+});//-->
+</script>
+	
+
+<style>
+    .news_wrap img {
+        max-width: 100%;
+    }
+</style>
+
+<script type="text/javascript" src="/templates/mangachan/js/hover.js"></script>
+
+<div id="top">
+	<div id="top_user">
+						   <div style='margin-top:-1px;'>
+               <form method="post" action=''>
+               	 <input name="login" type="hidden" id="login" value="submit" />
+	 			 <input name="login_name" type="text" class="a_field" style="width:70px;height:12px;" placeholder="Логин" />
+  				 <input name="login_password" type="password" class="a_field" style="width:70px;height:12px;" placeholder="Пароль" onclick="this.value='';" />
+				<input onclick="submit();" name="image" type="submit" style="border:0px solid red;" value="Вход" />
+				 <a class="bordr" href="https://im.manga-chan.me/index.php?do=lostpassword" title="Забыли пароль?">?</a>
+				 <a href="https://im.manga-chan.me/index.php?do=register">Быстрая регистрация</a>
+               </form>
+               </div>
+		</div>
+	<div id="top_site">
+		<a href="/contact" title="Связатся с администрацией Манга-тян!">Контакты</a>
+	</div>
+	<div id="top_search" style="width:324px;">
+            <form method="get" action='/' id="search" style="width:324px;">
+                <input type="hidden" name="do" value="search" />
+                <input type="hidden" name="subaction" value="search" />
+       			<input id='story' name='story' type='text' class='query' style="width:302px;" placeholder='Ищем мангу, серию, автора...' />
+            </form>
+	</div>
+	<div id="top_rss" style="width:29px;">
+		<img alt="Submit Search" id="search_button" onclick="javascript:getElementById('search').submit();" onmouseover="javascript:this.style.background='#6396be';" onmouseout="javascript:this.style.background='#0086bb';" src="/templates/mangachan/images/search.gif" />
+	</div>
+</div>
+
+<div><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>
+<!--<div id="top_banner"><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>-->
+
+<div id="navigator">
+	<ul class="main_set">
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/" >Главная</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/catalog" id="manga_link" title="манга бесплатно">Каталог Манги</a><a href="" class="global_menu_arrow" onclick="return optional_drop_down_menu(this, ge('manga_link'), ge('manga_drop'), event);">&nbsp;&nbsp;&nbsp;</a>
+			</div>
+			<div id="manga_drop" class="navigator_menu" style="display: none">
+				<ul>
+					<li><a href="/manga/new">Новинки!</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/catalog" ><b>по...</b> алфавиту</a></li>
+					<li><a href="/mangaka/"><b>по...</b> авторам</a></li>
+					<li><a href="/translation/"><b>по...</b> переводчикам</a></li>
+					<li><a href="/sortch"><b>по...</b> кол-ву глав</a></li>
+					<li><a href="/mostfavorites" title="Самая популярная манга"><b>по...</b> популярности</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/manga/random" title="случайная манга">Случайная манга</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/manga/random">Случайная манга</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank' href="https://anime-chan.me/" id="forums_link">Аниме-тян</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="http://v18.yaoi-chan.me/" id="forums_link">Яой манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="https://manga.h-chan.me/" id="forums_link">Хентай манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow"  style='margin-right:-5px;'>
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' href="/faq" id="forums_link">FAQ</a>
+			</div>
+		</li>
+	</ul>
+</div>
+
+<div class="main_fon">
+
+
+
+
+<ul id="top_left" style="width:515px;">
+				<li>
+					<a href='/catalog' title='Каталог манги'>Каталог манги</a>
+				</li> &#187;
+				<li>
+					<a href='' title=''></a>
+				</li>
+</ul>
+<ul id="top_right">
+	<div id="sort_by" style="font-size:15px;display:none;"><a rel='nofollow' href='&n=dateasc' style="text-decoration:none;"><img src='/templates/mangachan/images/sort2.gif' title='Сортировка по дате' /> Дата</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=favdesc' style="text-decoration:none;">&nbsp;&nbsp; Популярность</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=abcasc' style="text-decoration:none;">&nbsp;&nbsp; Имя</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=chdesc' style="text-decoration:none;">&nbsp;&nbsp; Главы</a></div>
+	<div id="sort_container"></div>
+</ul>
+
+<table width="100%">
+    <tr>
+        <td width="15"></td>
+        <td background="" class="ntitle" valign="top" colspan="2"><br>Внимание, обнаружена ошибка<br><br></td>
+        <td width="5"></td>
+    </tr>
+    <tr>
+        <td background="" width="5" border="0"></td>
+        <td width=""></td>
+        <td class="news" style="padding-bottom:10px;">По данному критерию новости не найдены, либо у вас нет доступа для просмотра этих новостей</td>
+        <td background=""></td>
+    </tr>
+    <tr>
+        <td><img src="" width="5" height="10" border="0"></td>
+        <td background="" colspan="2"></td>
+        <td></td>
+    </tr>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+<div id="content" style="overflow:hidden;">
+
+        
+        
+        
+        
+        
+		        
+		        
+
+
+
+
+
+
+
+
+
+
+<style>#content{width:665px;}</style>
+<div id='dle-content'></div>
+
+
+
+</div>
+
+
+
+
+
+<div id="side">
+	
+
+	
+	
+    
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;">Мои списки</span> (нужно <a href='/index.php?do=register'>зарегистрироваться</a>)</div>
+        <ul class="area_rightNews linkStyle">
+        
+        <li><a href="#">— Хочу прочитать</a><br /></li>
+        <li><a href="#">— Список прочитанного</a><br /></li>
+        <li><a href="#">— Слежу за этой мангой</a><br /></li>
+        <li><a href="#">— Редактировать профиль</a><br /></li>
+        
+        
+        </ul>
+    </div>
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/user//newest" style="color:#000000;" title="Еще">Новинки для меня</a></span></div>
+        <ul class="area_rightNews linkStyle" style="margin-top:5px;">
+        	Вы пока не следите ни за одной мангой
+            <br />Чтобы начать <b>следить за выходом новых глав</b> нужно <a href='/index.php?do=register'>зарегистрироваться</a>
+        </ul>
+        <p class="area_rightMore"><a href="/user//newest" title="Еще">Еще&#8230;</a></p>
+    </div>
+
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/lastcomment/" style="color:#000000;">Свежие комментарии</a></span></div>
+        <ul class="area_rightNews linkStyle">
+		  	<div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />tgladko2000, Я думаю приложения не будет пока не появится доброво&#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/17079-onepunch-man.html' title="">Onepunch-Man</a>
+		            <br />Пока сайт шевелится, поделюсь радостью:  Тайтл начал выходить на &#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/19952-owari-no-seraph.html' title="">Owari no Seraph</a>
+		            <br />Что ж, конец уже через пару глав, а история подходит к концу. Над&#133;
+		        </div><div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />А приложение для Андроид будет? Я ее яблочник просто А ещё страни&#133;
+		        </div><div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />Метеорит, очень надеюсь что я-чан восстановят, полмесяца уже как &#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/135493-choujin-x.html' title="">Choujin X</a>
+		            <br />Погодите т.е тут главы выходят быстрее  &#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/9011-shinken-de-watashi-ni-koi-shinasai.html' title="">Shinken de watashi ni koi shinasai</a>
+		            <br />Добрый день! https://im.manga-chan.me/manga/163087-maji_..._shina&#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/163087-maji_de_watashi_ni_koi_shinasai_.html' title="">Maji de Watashi ni Koi Shinasai!</a>
+		            <br />Добрый день! https://im.manga-chan.me/manga/163087-maji_..._shina&#133;
+		        </div><div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />Метеорит,  всё-таки Москва и обл большая, так что хз. Опять же оп&#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/17079-onepunch-man.html' title="">Onepunch-Man</a>
+		            <br />Теперь и страницы манги не открываются. Походу, пора прощаться с &#133;
+		        </div><div class="recent-row">
+		        	<a href='https://im.manga-chan.me/manga/99639-fairy-tail-100-years-quest.html' title="">Fairy Tail: 100 Years Quest</a>
+		            <br />Всё, манга сдохла?
+		        </div><div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />freaking_2021, ну, я тоже считай в Москве - Мытищи, приложением н&#133;
+		        </div><div class="recent-row">
+		        	<a href="news/131601-pereboi-s-mangoy-v-chitalne-i-tormoza.html" title="">Перебои с мангой в читальне и Тормоза</a>
+		            <br />Метеорит,  тут внизу пишут у кого айфон и приложение работает, хо&#133;
+		        </div>    
+        </ul>
+        <p class="area_rightMore"><a href="/lastcomment/">Еще&#8230;</a></p>
+    </div>
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/mostfavorites" style="color:#000000;">Популярные серии</a></span></div>
+        <div id="new" style="margin-top:-13px;">
+	        <ol> 
+		  	<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2012-07/thumbs/1341859425_i125583.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/33-girl-the-wilds.html' class="top" title="Girl the Wild's">Girl the Wild's</a><br />
+        <span><a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2017-09/thumbs/1504441962_cover.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/5335-the-breaker-new-waves.html' class="top" title="The Breaker: New waves">The Breaker: New waves</a><br />
+        <span><a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2017-09/thumbs/1506511592_01.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/13614-monster-musume-no-iru-nichijou.html' class="top" title="Monster Musume no Iru Nichijou">Monster Musume no Iru Nichijou</a><br />
+        <span><a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="/tags/%D0%B2%D0%B0%D0%BC%D0%BF%D0%B8%D1%80%D1%8B/">вампиры</a>, <a href="/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a>, <a href="/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="/tags/%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">фантастика</a>, <a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="/tags/%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%8B/">демоны</a>, <a href="/tags/%D0%BC%D0%B0%D0%B3%D0%B8%D1%8F/">магия</a>, <a href="/tags/%D0%B1%D0%B5%D0%B7%D1%83%D0%BC%D0%B8%D0%B5/">безумие</a>, <a href="/tags/%D1%8D%D1%82%D1%82%D0%B8/">этти</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2016-08/thumbs/1472293666_1472254405_5340712-.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/3154-one-piece.html' class="top" title="One Piece">One Piece</a><br />
+        <span><a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%B0%D1%8F_%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">научная_фантастика</a>, <a href="/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%81%D0%B0%D0%BC%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">самурайский_боевик</a>, <a href="/tags/%D1%81%D1%83%D0%BF%D0%B5%D1%80_%D1%81%D0%B8%D0%BB%D0%B0/">супер_сила</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2013-09/thumbs/1379001468_1378758199_234.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/24788-the-gamer.html' class="top" title="The gamer">The gamer</a><br />
+        <span><a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%BB%D0%B8%D1%82%D0%A0%D0%9F%D0%93/">литРПГ</a>, <a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D0%B8%D0%B3%D1%80%D0%B0/">игра</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D0%B3%D0%B5%D1%80%D0%BE%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">героическое_фэнтези</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2020-06/thumbs/1591990432_cover.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/10622-minamoto-kun-monogatari.html' class="top" title="Minamoto-kun Monogatari">Minamoto-kun Monogatari</a><br />
+        <span><a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="/tags/%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%82/">инцест</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2011-09/thumbs/1315697697_fairy-tail.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/3004-fairy-tail.html' class="top" title="Fairy Tail">Fairy Tail</a><br />
+        <span><a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="/tags/%D0%B3%D0%B5%D1%80%D0%BE%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">героическое_фэнтези</a>, <a href="/tags/%D1%8D%D1%82%D1%82%D0%B8/">этти</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2020-02/thumbs/1581529422_01.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/17079-onepunch-man.html' class="top" title="Onepunch-Man">Onepunch-Man</a><br />
+        <span><a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%81%D1%83%D0%BF%D0%B5%D1%80%D0%B3%D0%B5%D1%80%D0%BE%D0%B8/">супергерои</a>, <a href="/tags/%D0%BD%D0%B0%D1%83%D1%87%D0%BD%D0%B0%D1%8F_%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">научная_фантастика</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="/tags/%D0%B3%D0%B5%D1%80%D0%BE%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">героическое_фэнтези</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">фантастика</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%BF%D0%BE%D0%BA%D0%B0%D0%BB%D0%B8%D0%BF%D1%82%D0%B8%D0%BA%D0%B0/">постапокалиптика</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2019-04/thumbs/1556175945_1556117602_sa.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/166655-solo-leveling.html' class="top" title="Solo Leveling">Solo Leveling</a><br />
+        <span><a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%BB%D0%B8%D1%82%D0%A0%D0%9F%D0%93/">литРПГ</a>, <a href="/tags/%D0%B8%D0%B3%D1%80%D0%B0/">игра</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">военное</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2013-10/thumbs/1380646482_maidsama01-000a.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/4306-kaichou-wa-maid-sama.html' class="top" title="Kaichou wa Maid-sama!">Kaichou wa Maid-sama!</a><br />
+        <span><a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a></span>
+    </div>
+</li>    
+    
+            </ol>
+        </div>
+        <p class="area_rightMore"><a href="/mostfavorites">Еще&#8230;</a></p>
+    </div>
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/tags/" style="color:#000000;">Тэги</a></span></div>
+        <ul class="area_rightNews linkStyle_normal" style="word-wrap: break-word;">
+		   	﻿
+<div style=''>
+	<div class="sidetags" style="clear:both;width:100%">
+
+
+
+
+    	  	
+	    	<div style='margin-bottom:4px;font-size:14px;font-weight:bold;'><a style='color:#333333;' href='/tags/'>Тэги</a></div>
+        
+
+		<ul style='font-size:14px;'>
+			            <li class='sidetag'>
+                <a href='/tags/18_плюс'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-18_плюс' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/18_плюс'>18 плюс</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/bdsm'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-bdsm' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/bdsm'>bdsm</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/арт'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-арт' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/арт'>арт</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/боевик'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-боевик' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/боевик'>боевик</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/боевые_искусства'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-боевые_искусства' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/боевые_искусства'>боевые искусства</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/вампиры'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-вампиры' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/вампиры'>вампиры</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/веб'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-веб' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/веб'>веб</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/гарем'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-гарем' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/гарем'>гарем</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/гендерная_интрига'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-гендерная_интрига' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/гендерная_интрига'>гендерная интрига</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/героическое_фэнтези'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-героическое_фэнтези' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/героическое_фэнтези'>героическое фэнтези</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/детектив'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-детектив' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/детектив'>детектив</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/дзёсэй'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-дзёсэй' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/дзёсэй'>дзёсэй</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/додзинси'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-додзинси' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/додзинси'>додзинси</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/драма'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-драма' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/драма'>драма</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/игра'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-игра' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/игра'>игра</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/инцест'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-инцест' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/инцест'>инцест</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/искусство'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-искусство' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/искусство'>искусство</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/история'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-история' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/история'>история</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/киберпанк'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-киберпанк' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/киберпанк'>киберпанк</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/кодомо'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-кодомо' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/кодомо'>кодомо</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/комедия'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-комедия' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/комедия'>комедия</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/литРПГ'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-литРПГ' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/литРПГ'>литРПГ</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/махо-сёдзё'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-махо-сёдзё' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/махо-сёдзё'>махо-сёдзё</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/меха'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-меха' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/меха'>меха</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/мистика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-мистика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/мистика'>мистика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/музыка'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-музыка' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/музыка'>музыка</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/научная_фантастика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-научная_фантастика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/научная_фантастика'>научная фантастика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/омегаверс'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-омегаверс' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/омегаверс'>омегаверс</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/повседневность'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-повседневность' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/повседневность'>повседневность</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/постапокалиптика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-постапокалиптика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/постапокалиптика'>постапокалиптика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/приключения'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-приключения' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/приключения'>приключения</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/психология'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-психология' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/психология'>психология</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/романтика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-романтика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/романтика'>романтика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/самурайский_боевик'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-самурайский_боевик' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/самурайский_боевик'>самурайский боевик</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сборник'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сборник' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сборник'>сборник</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сверхъестественное'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сверхъестественное' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сверхъестественное'>сверхъестественное</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сказка'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сказка' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сказка'>сказка</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/спорт'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-спорт' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/спорт'>спорт</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/супергерои'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-супергерои' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/супергерои'>супергерои</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сэйнэн'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сэйнэн' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сэйнэн'>сэйнэн</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёдзё'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёдзё' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёдзё'>сёдзё</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёдзё-ай'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёдзё-ай' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёдзё-ай'>сёдзё-ай</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёнэн'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёнэн' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёнэн'>сёнэн</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёнэн-ай'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёнэн-ай' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёнэн-ай'>сёнэн-ай</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/танцы'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-танцы' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/танцы'>танцы</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/трагедия'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-трагедия' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/трагедия'>трагедия</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/триллер'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-триллер' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/триллер'>триллер</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/ужасы'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-ужасы' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/ужасы'>ужасы</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фантастика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фантастика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фантастика'>фантастика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фурри'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фурри' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фурри'>фурри</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фэнтези'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фэнтези' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фэнтези'>фэнтези</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/школа'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-школа' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/школа'>школа</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/эротика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-эротика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/эротика'>эротика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/юри'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-юри' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/юри'>юри</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/ёнкома'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-ёнкома' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/ёнкома'>ёнкома</a>
+            </li>   
+        </ul>
+    	    
+    </div>
+</div>
+
+        </ul>
+        <p class="area_rightMore"><a href="/tags/">Все</a></p>
+    </div>
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/type/" style="color:#000000;">Типы манги</a></span></div>
+        <ul class="area_rightNews linkStyle_normal">
+		   	<div><a href='/type/'>・ </a></div><div><a href='/type/OEL Manga'>・ OEL Manga</a></div><div><a href='/type/OEL-манга'>・ OEL-манга</a></div><div><a href='/type/Другое'>・ Другое</a></div><div><a href='/type/Комикс'>・ Комикс</a></div><div><a href='/type/Манга'>・ Манга</a></div><div><a href='/type/Манхва'>・ Манхва</a></div><div><a href='/type/Маньхуа'>・ Маньхуа</a></div><div><a href='/type/Новелла'>・ Новелла</a></div><div><a href='/type/Ранобэ'>・ Ранобэ</a></div><div><a href='/type/Руманга'>・ Руманга</a></div><div><a href='/type/Стрип'>・ Стрип</a></div>
+        </ul>
+    </div>
+
+    <div class="area_right">
+        <div class="area_rightSpace"><span style="font-weight:bold;color:#000000;"><a href="/manga/new" style="color:#000000;">Новая манга</a></span></div>
+        <div id="new" style="margin-top:-13px;">
+	        <ol> 
+            <li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-11/thumbs/1794749354_evils_return_cover_.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175133-evils-return.html' class="top" title="Evil's Return">Evil's Return</a><br />
+        <span><a href="/tags/%D1%83%D0%B6%D0%B0%D1%81%D1%8B/">ужасы</a>, <a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D1%8D%D1%82%D1%82%D0%B8/">этти</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-11/thumbs/1794737178_perednyaya-oblozhka.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175132-oh-my-goddess-the-adventures-of-mini-goddess.html' class="top" title="Oh My Goddess! The Adventures of Mini-Goddess">Oh My Goddess! The Adventures of Mini-Goddess</a><br />
+        <span><a href="/tags/%D1%91%D0%BD%D0%BA%D0%BE%D0%BC%D0%B0/">ёнкома</a>, <a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="/tags/%D1%81%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA/">сборник</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-11/thumbs/1794238555_000.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175125-yaoyorozu-toriatsukai-setsumeisho.html' class="top" title="Yaoyorozu Toriatsukai Setsumeisho">Yaoyorozu Toriatsukai Setsumeisho</a><br />
+        <span><a href="/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-11/thumbs/1794041191_1.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175124-peulleimeiteu-19.html' class="top" title="Peulleimeiteu 19">Peulleimeiteu 19</a><br />
+        <span><a href="/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="/tags/%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%BE%D0%B2%D0%BE%D0%B9_%D1%81%D0%B5%D0%BA%D1%81/">групповой_секс</a>, <a href="/tags/%D0%B8%D0%B3%D1%80%D0%B0/">игра</a>, <a href="/tags/bdsm/">bdsm</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-10/thumbs/1793110486_936842-mksb1a.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175111-mortal-kombat-just-a-game.html' class="top" title="Mortal Kombat: Just a Game">Mortal Kombat: Just a Game</a><br />
+        <span><a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B8%D0%B3%D1%80%D0%B0/">игра</a>, <a href="/tags/%D0%B6%D0%B5%D1%81%D1%82%D0%BE%D0%BA%D0%BE%D1%81%D1%82%D1%8C/">жестокость</a>, <a href="/tags/%D1%81%D0%BF%D0%BE%D1%80%D1%82/">спорт</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">фантастика</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-10/thumbs/1792516670_cover.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175100-yukseong-game-i-hyeonsiri-dwaetda.html' class="top" title="Yukseong Game-i Hyeonsiri Dwaetda">Yukseong Game-i Hyeonsiri Dwaetda</a><br />
+        <span><a href="/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="/tags/%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0/">система</a>, <a href="/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-10/thumbs/1791592197_e22a6a6e-4d48-4508-8f31-8d40a7c669d1_orig.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175079-girls-interstellar-adventure.html' class="top" title="Girl's Interstellar Adventure">Girl's Interstellar Adventure</a><br />
+        <span><a href="/tags/%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81/">космос</a>, <a href="/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="/tags/%D1%84%D0%B0%D0%BD%D1%82%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">фантастика</a>, <a href="/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-10/thumbs/1791559822_07233a13-045a-4856-8ec0-70aab741d586_orig.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175075-my-possession-became-a-ghost-story.html' class="top" title="My Possession Became a Ghost Story">My Possession Became a Ghost Story</a><br />
+        <span><a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D0%B8%D1%81%D0%B5%D0%BA%D0%B0%D0%B9/">исекай</a>, <a href="/tags/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F/">история</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="/tags/%D1%82%D1%80%D0%B8%D0%BB%D0%BB%D0%B5%D1%80/">триллер</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-09/thumbs/1790606672_04548f47-6791-43aa-9bfb-61f6dd22c4f0_orig.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175055-odalisque.html' class="top" title="Odalisque">Odalisque</a><br />
+        <span><a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="/tags/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F/">история</a></span>
+    </div>
+</li>    
+<li>
+    <div class="icon" style="overflow:hidden;"><div><img style="width:39px;" src="https://imgcover.manga-chan.me/popular_top/uploads/posts/2026-09/thumbs/1790605759_fpd6y9raeaaisxd.jpg" /></div></div>
+        <div class="manga" style="margin-top:-2px;">
+            <a href='https://im.manga-chan.me/manga/175052-the-reason-i-decided-to-die.html' class="top" title="The Reason I Decided to Die">The Reason I Decided to Die</a><br />
+        <span><a href="/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></span>
+    </div>
+</li>    
+  
+            </ol>
+        </div>
+        <p class="area_rightMore"><a href="/manga/new">Еще&#8230;</a></p>
+    </div>
+
+</div>
+
+<div id="extra_main_news" style="float:left; width:682px;background-color:#FFF; border:1px solid #d6dee5;border-top:none;border-bottom-left-radius:5px;border-bottom-right-radius:5px;display:none;height:30px;">
+	<div style="float:right;margin-right:16px;margin-top:8px;background-color:#FFF;"><a href='/newestch' style="font-size:14px;">Показать больше</a></div>
+</div>
+
+
+
+
+
+
+
+<br style="clear:both" />
+
+
+<div style="float:left;background-color:#FFF;border-top-left-radius:5px;border-top-right-radius:5px;margin-bottom:-10px;padding-bottom:10px;border:1px solid #d6dee5;padding-top:10px;margin-top:-15px;">
+
+
+
+
+
+
+
+
+<div id="footer" style="width:100%;background:#0096db;float:left;height:22px;	margin:0 auto 10px auto !important;">
+
+
+	<div id="footer_left"></div>
+    <div id="footer_right">
+<!--    	<a rel='nofollow' href="http://twitter.com/ru_mangachan" target="_blank" style="margin-right:5px;"><img src="/templates/mangachan/images/icon-twi.png" /></a> -->
+    </div>
+</div>
+
+<div id="bottom_ads">
+		
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+	</body>
+</html>
+<div style='font-size: 14px;'>8.8300704956055</div>

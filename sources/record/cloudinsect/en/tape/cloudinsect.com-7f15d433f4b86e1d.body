@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="v5.2.55" name="cloudinsect-version"/>
+<title>云虫 第五章 乌骓 · 二 · v5.2.55</title>
+<link href="assets/cloud-insect-logo-v4.2.03.png" rel="icon"/>
+<style>
+    :root {
+      --page-width: 1440px;
+      --text-width: 1120px;
+      --bg: #090a0b;
+      --paper: #101112;
+      --text: #d9d9d9;
+      --moon: #fa1c78;
+      --xiyang: #05b5fc;
+      --reader-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); }
+    body {
+      font-family: Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .comic {
+      width: min(94vw, var(--page-width));
+      margin: 0 auto;
+      background: var(--paper);
+      padding: clamp(28px, 4vw, 84px) clamp(18px, 4.5vw, 88px);
+    }
+    .comic[hidden] { display: none; }
+    .opening {
+      max-width: var(--text-width);
+      margin: 0 auto clamp(54px, 7.5vw, 108px);
+      padding-top: clamp(10px, 2.8vw, 40px);
+    }
+    .opening-brand {
+      margin: 0 0 clamp(72px, 8.8vw, 124px);
+      font-size: clamp(calc(38px * var(--reader-scale)), calc(4vw * var(--reader-scale)), calc(64px * var(--reader-scale)));
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: rgba(230, 230, 230, 0.92);
+    }
+    .opening-title {
+      margin: 0 0 clamp(42px, 4.8vw, 72px);
+      font-size: clamp(calc(36px * var(--reader-scale)), calc(3.2vw * var(--reader-scale)), calc(56px * var(--reader-scale)));
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: rgba(224, 224, 224, 0.9);
+    }
+    .opening-time {
+      display: flex;
+      align-items: center;
+      gap: 0.72em;
+      margin: 0;
+      font-size: clamp(calc(21px * var(--reader-scale)), calc(1.72vw * var(--reader-scale)), calc(30px * var(--reader-scale)));
+      line-height: 1.5;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: rgba(217, 217, 217, 0.76);
+    }
+    .opening-icon {
+      width: auto;
+      height: 1.18em;
+      flex: 0 0 auto;
+      opacity: 0.78;
+      filter: drop-shadow(0 0 8px rgba(235, 235, 230, 0.11));
+    }
+
+    .lang-option:disabled { opacity: 0.34; cursor: not-allowed; }
+    .opening-audit { display: grid; gap: 4px; margin-top: 0; justify-items: stretch; text-align: left; }
+    .opening-audit .text { margin: 0; width: 100%; max-width: none; justify-self: stretch; text-align: left; }
+    .tag-row {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 0.45em;
+      align-items: baseline;
+    }
+    .tag-row .tag-body { min-width: 0; }
+    .tag-row .tag-spacer { visibility: hidden; white-space: pre; }
+    .historical-figure { text-align: left; }
+    .text.shared { color: rgba(232, 232, 226, 0.9); text-align: center; }
+    .text.appendix {
+      font-size: clamp(calc(14px * var(--reader-scale)), calc(1.08vw * var(--reader-scale)), calc(18px * var(--reader-scale)));
+      line-height: 1.58;
+      font-style: italic;
+      font-weight: 600;
+      color: rgba(217, 217, 217, 0.48);
+    }
+    .text.appendix-title {
+      margin-top: clamp(72px, 8vw, 132px);
+      color: rgba(217, 217, 217, 0.58);
+    }
+    .panel {
+      width: calc(100% + clamp(36px, 9vw, 176px));
+      aspect-ratio: 1 / var(--ratio);
+      position: relative;
+      overflow: hidden;
+      margin: 0 calc(clamp(18px, 4.5vw, 88px) * -1) clamp(24px, 4.8vw, 54px);
+      background: #050607;
+    }
+    .panel img {
+      position: absolute;
+      width: var(--img-w);
+      height: var(--img-h);
+      left: var(--img-left);
+      top: var(--img-top);
+      max-width: none;
+      object-fit: fill;
+      display: block;
+    }
+    .motion-panel {
+      aspect-ratio: 1 / var(--motion-ratio);
+      transition: aspect-ratio 180ms ease;
+    }
+    .motion-panel.is-still {
+      aspect-ratio: 1 / var(--still-ratio);
+    }
+    .motion-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      object-fit: fill;
+      display: block;
+      opacity: 1;
+      transition: opacity 180ms ease;
+    }
+    .motion-poster {
+      z-index: 0;
+    }
+    .motion-panel.is-still .motion-video {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .motion-toggle {
+      position: absolute;
+      z-index: 3;
+      top: clamp(10px, 1.4vw, 18px);
+      right: clamp(10px, 1.4vw, 18px);
+      width: clamp(34px, 3.6vw, 44px);
+      height: clamp(34px, 3.6vw, 44px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 50%;
+      background: rgba(8, 9, 10, 0.62);
+      color: rgba(245, 245, 240, 0.9);
+      font: 700 clamp(13px, 1.25vw, 16px)/1 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .motion-toggle svg {
+      width: 52%;
+      height: 52%;
+      fill: currentColor;
+      display: block;
+      margin: auto;
+    }
+    .motion-toggle .icon-still {
+      display: none;
+    }
+    .motion-panel.is-still .motion-toggle .icon-motion {
+      display: none;
+    }
+    .motion-panel.is-still .motion-toggle .icon-still {
+      display: block;
+    }
+    .motion-toggle:hover {
+      background: rgba(20, 22, 24, 0.76);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    .motion-toggle:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.86);
+      outline-offset: 3px;
+    }
+    .text {
+      max-width: var(--text-width);
+      margin: 0 auto clamp(18px, 3.8vw, 38px);
+      font-size: clamp(calc(21px * var(--reader-scale)), calc(1.75vw * var(--reader-scale)), calc(30px * var(--reader-scale)));
+      line-height: 1.62;
+      font-weight: 700;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+      color: var(--text);
+    }
+    .scene-break {
+      width: 100%;
+      min-height: clamp(420px, 82vh, 820px);
+      margin: clamp(24px, 5vw, 60px) auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .scene-break img {
+      width: clamp(44px, 6vw, 72px);
+      height: auto;
+      display: block;
+      opacity: 0.74;
+      filter: drop-shadow(0 0 10px rgba(235, 235, 230, 0.14));
+    }
+    .left { text-align: left; }
+    .right { text-align: right; }
+    .moon { color: var(--moon); text-align: left; }
+    .xiyang { color: var(--xiyang); text-align: right; }
+    .quote {
+      margin-top: clamp(82px, 9vw, 148px);
+      margin-bottom: clamp(10px, 2vw, 22px);
+      font-size: clamp(calc(14px * var(--reader-scale)), calc(1.08vw * var(--reader-scale)), calc(18px * var(--reader-scale)));
+      line-height: 1.55;
+      font-style: italic;
+      font-weight: 600;
+      color: rgba(217, 217, 217, 0.46);
+    }
+    .quote + .quote {
+      margin-top: clamp(8px, 1.4vw, 18px);
+    }
+
+    .settings-toggle {
+      display: none;
+    }
+    .controls-panel {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 50;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 6px;
+      border: 1px solid rgba(217, 217, 217, 0.26);
+      border-radius: 999px;
+      background: rgba(10, 11, 12, 0.74);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .lang-option {
+      min-width: 58px;
+      min-height: 42px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(217, 217, 217, 0.72);
+      font-family: Arial, "PingFang SC", "PingFang TC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      padding: 0 15px;
+      cursor: pointer;
+    }
+    .lang-option:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .lang-option[aria-pressed="true"] {
+      color: #090a0b;
+      background: rgba(235, 235, 230, 0.92);
+    }
+    .font-controls {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+      padding: 6px;
+      border: 1px solid rgba(217, 217, 217, 0.24);
+      border-radius: 999px;
+      background: rgba(10, 11, 12, 0.74);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .font-button {
+      min-width: 54px;
+      min-height: 42px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(217, 217, 217, 0.82);
+      font-family: Arial, "PingFang SC", "PingFang TC", "Microsoft YaHei", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .font-button:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .font-button:disabled {
+      color: rgba(217, 217, 217, 0.28);
+      cursor: default;
+    }
+    .font-button:disabled:hover {
+      background: transparent;
+    }
+    .chapter-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: max-content;
+      margin-top: 10px;
+      padding: 6px;
+      border: 1px solid rgba(217, 217, 217, 0.24);
+      border-radius: 999px;
+      background: rgba(10, 11, 12, 0.74);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .site-version {
+      width: max-content;
+      min-height: 32px;
+      margin-top: 8px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(217, 217, 217, 0.18);
+      border-radius: 999px;
+      background: rgba(10, 11, 12, 0.54);
+      color: rgba(217, 217, 217, 0.52);
+      font-family: Arial, "PingFang SC", "PingFang TC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .toc-link,
+    .chapter-select {
+      min-height: 42px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(217, 217, 217, 0.82);
+      font-family: Arial, "PingFang SC", "PingFang TC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      text-decoration: none;
+    }
+    .toc-link:hover,
+    .chapter-select:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .chapter-select option {
+      background: #101112;
+      color: rgba(245, 245, 240, 0.94);
+    }
+    .chapter-select option:checked {
+      background: #2a2a24;
+      color: #ffffff;
+    }
+    .chapter-select {
+      max-width: min(270px, 58vw);
+      padding: 0 32px 0 14px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, rgba(217, 217, 217, 0.78) 50%), linear-gradient(135deg, rgba(217, 217, 217, 0.78) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 18px, calc(100% - 12px) 18px;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .sound-effect {
+      font-size: clamp(calc(36px * var(--reader-scale)), calc(3.2vw * var(--reader-scale)), calc(56px * var(--reader-scale)));
+      line-height: 1.35;
+      font-style: italic;
+      font-weight: 800;
+      color: rgba(232, 232, 226, 0.9);
+      text-align: center;
+    }
+
+    html[lang="en"] .text {
+      font-size: clamp(calc(19px * var(--reader-scale)), calc(1.48vw * var(--reader-scale)), calc(27px * var(--reader-scale)));
+      line-height: 1.58;
+    }
+    html[lang="en"] .quote { font-size: clamp(calc(13px * var(--reader-scale)), calc(0.98vw * var(--reader-scale)), calc(17px * var(--reader-scale))); }
+    .chapter-pager {
+      max-width: var(--text-width);
+      margin: clamp(44px, 7vw, 96px) auto clamp(18px, 4vw, 52px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(18px, 4vw, 36px);
+    }
+    .chapter-pager-button {
+      width: clamp(50px, 6vw, 68px);
+      height: clamp(50px, 6vw, 68px);
+      border: 1px solid rgba(217, 217, 217, 0.24);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(232, 232, 226, 0.88);
+      background: rgba(10, 11, 12, 0.74);
+      text-decoration: none;
+      font-size: clamp(34px, 4.2vw, 48px);
+      line-height: 1;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .chapter-pager-icon {
+      width: 58%;
+      height: 58%;
+      display: block;
+      object-fit: contain;
+      transform: translateX(0);
+      filter: drop-shadow(0 0 8px rgba(5, 181, 252, 0.14));
+    }
+    .chapter-pager-button:hover,
+    .chapter-pager-button:focus-visible {
+      color: #ffffff;
+      border-color: rgba(5, 181, 252, 0.68);
+      background: rgba(5, 181, 252, 0.16);
+      outline: none;
+    }
+    .chapter-pager-button.is-disabled {
+      opacity: 0.24;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+
+
+    @media (max-width: 520px) {
+      .comic { width: 100vw; padding-left: 18px; padding-right: 18px; }
+      .opening {
+        max-width: 100%;
+        margin-bottom: 48px;
+        padding-top: 14px;
+      }
+      .opening-brand {
+        margin-bottom: 58px;
+        font-size: calc(34px * var(--reader-scale));
+      }
+      .opening-title {
+        margin-bottom: 34px;
+        font-size: calc(30px * var(--reader-scale));
+      }
+      .opening-time {
+        font-size: calc(20px * var(--reader-scale));
+      }
+      .panel { width: calc(100% + 36px); margin-left: -18px; margin-right: -18px; }
+      .text { max-width: 100%; font-size: calc(21px * var(--reader-scale)); line-height: 1.68; }
+      .scene-break { min-height: 72svh; margin: 24px auto; }
+      html[lang="en"] .text { font-size: calc(19px * var(--reader-scale)); }
+      .settings-toggle {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(217, 217, 217, 0.24);
+        border-radius: 999px;
+        background: rgba(10, 11, 12, 0.64);
+        color: rgba(235, 235, 230, 0.92);
+        font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .settings-toggle img {
+        width: 30px;
+        height: 34px;
+        object-fit: contain;
+        display: block;
+      }
+      .settings-toggle[aria-expanded="true"] {
+        border-color: rgba(235, 235, 230, 0.42);
+        background: rgba(10, 11, 12, 0.84);
+      }
+      .controls-panel {
+        top: 62px;
+        left: 12px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .controls-panel.is-open {
+        display: flex;
+      }
+      .lang-toggle,
+      .font-controls,
+      .chapter-controls {
+        position: static;
+      }
+      .lang-option {
+        min-width: 50px;
+        min-height: 36px;
+        font-size: 14px;
+        padding: 0 11px;
+      }
+      .font-button {
+        min-width: 48px;
+        min-height: 36px;
+        font-size: 16px;
+        padding: 0 12px;
+      }
+      .chapter-controls {
+        max-width: calc(100vw - 24px);
+        gap: 6px;
+      }
+      .toc-link,
+      .chapter-select {
+        min-height: 36px;
+        font-size: 14px;
+      }
+      .toc-link {
+        padding: 0 11px;
+      }
+      .chapter-select {
+        max-width: calc(100vw - 116px);
+        padding-left: 11px;
+      }
+    }
+    @media print {
+      html, body { background: var(--paper); }
+      .comic { width: var(--page-width); padding: 84px 88px; }
+      .comic[hidden] { display: none; }
+    }
+    /* cloudinsect-text-style:start */
+    .text {
+      font-size: clamp(calc(21px * var(--reader-scale)), calc(1.75vw * var(--reader-scale)), calc(30px * var(--reader-scale)));
+      line-height: 1.62;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: #dddddd;
+    }
+    .chapter-title, .opening-title {
+      color: rgba(232, 232, 226, 0.9);
+    }
+    .prose {
+      font-size: clamp(calc(19.5px * var(--reader-scale)), calc(1.62vw * var(--reader-scale)), calc(28px * var(--reader-scale)));
+      color: #dddddd;
+    }
+    .moon { color: #ff2b91; text-align: left; }
+    .xiyang { color: #28b7ff; text-align: right; }
+    .other { color: #f5e9b8; text-align: right; }
+    .tag-caption {
+      font-size: clamp(calc(16px * var(--reader-scale)), calc(1.25vw * var(--reader-scale)), calc(22px * var(--reader-scale)));
+      line-height: 1.58;
+      font-weight: 700;
+      color: rgba(205, 205, 198, 0.78);
+      text-align: left;
+    }
+    .tag-caption .tag { color: rgba(245, 233, 184, 0.84); }
+    .quote {
+      font-size: clamp(calc(14px * var(--reader-scale)), calc(1.08vw * var(--reader-scale)), calc(18px * var(--reader-scale)));
+      line-height: 1.58;
+      font-style: italic;
+      font-weight: 600;
+      color: rgba(217, 217, 217, 0.48);
+    }
+    html[lang="en"] .text {
+      font-size: clamp(calc(21px * var(--reader-scale)), calc(1.75vw * var(--reader-scale)), calc(30px * var(--reader-scale)));
+    }
+    html[lang="en"] .prose {
+      font-size: clamp(calc(19.5px * var(--reader-scale)), calc(1.62vw * var(--reader-scale)), calc(28px * var(--reader-scale)));
+    }
+    html[lang="en"] .tag-caption {
+      font-size: clamp(calc(16px * var(--reader-scale)), calc(1.25vw * var(--reader-scale)), calc(22px * var(--reader-scale)));
+    }
+    html[lang="en"] .quote {
+      font-size: clamp(calc(14px * var(--reader-scale)), calc(1.08vw * var(--reader-scale)), calc(18px * var(--reader-scale)));
+    }
+    html[lang="en"] .sound-effect {
+      font-size: clamp(calc(36px * var(--reader-scale)), calc(3.2vw * var(--reader-scale)), calc(56px * var(--reader-scale)));
+    }
+
+    @media (max-width: 760px) {
+      .chapter-title, .opening-title { font-size: calc(30px * var(--reader-scale)); }
+      .sound-effect { font-size: calc(30px * var(--reader-scale)); line-height: 1.35; }
+      .text { font-size: calc(21px * var(--reader-scale)); line-height: 1.68; }
+      .prose { font-size: calc(19.5px * var(--reader-scale)); }
+      .tag-caption { font-size: calc(16px * var(--reader-scale)); }
+      .quote { font-size: calc(14px * var(--reader-scale)); }
+      html[lang="en"] .sound-effect { font-size: calc(30px * var(--reader-scale)); }
+      html[lang="en"] .text { font-size: calc(21px * var(--reader-scale)); }
+      html[lang="en"] .prose { font-size: calc(19.5px * var(--reader-scale)); }
+      html[lang="en"] .tag-caption { font-size: calc(16px * var(--reader-scale)); }
+      html[lang="en"] .quote { font-size: calc(14px * var(--reader-scale)); }
+    }
+    .text.sound-effect {
+      font-size: clamp(calc(36px * var(--reader-scale)), calc(3.2vw * var(--reader-scale)), calc(56px * var(--reader-scale)));
+      line-height: 1.35;
+      font-style: italic;
+      font-weight: 800;
+      color: rgba(232, 232, 226, 0.9);
+      text-align: center;
+    }
+    html[lang="en"] .text.sound-effect {
+      font-size: clamp(calc(36px * var(--reader-scale)), calc(3.2vw * var(--reader-scale)), calc(56px * var(--reader-scale)));
+    }
+    @media (max-width: 760px) {
+      .text.sound-effect { font-size: calc(30px * var(--reader-scale)); line-height: 1.35; }
+      html[lang="en"] .text.sound-effect { font-size: calc(30px * var(--reader-scale)); }
+    }
+    /* cloudinsect-text-style:end */
+  </style>
+<link href="assets/site-footer.css?v=5.2.55" rel="stylesheet"/>
+<style data-cloudinsect-language-select="true">
+.language-select {
+  min-height: 36px;
+  max-width: min(180px, 48vw);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 9px;
+  padding: 0 30px 0 12px;
+  color: rgba(255,255,255,.92);
+  background: rgba(14,16,18,.94);
+  font: 700 13px/1.2 Arial, "PingFang SC", "Hiragino Sans", sans-serif;
+}
+</style>
+<style data-cloudinsect-history-cards="true">
+  .history-card {
+    position: absolute;
+    left: var(--history-card-left, 43%);
+    bottom: var(--history-card-bottom, 5%);
+    z-index: 5;
+    width: fit-content;
+    min-width: min(148px, calc(100% - 24px));
+    max-width: min(440px, calc(100% - 24px));
+    color: rgba(241, 238, 228, 0.68);
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif;
+    text-align: left;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 9px 18px rgba(0, 0, 0, 0.28));
+  }
+  .history-card[open] {
+    width: min(440px, calc(100% - 24px));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .history-card summary {
+    position: relative;
+    order: 2;
+    display: block;
+    padding: 8px 9px 7px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(9, 11, 13, 0.50), rgba(16, 19, 21, 0.34));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(9px) saturate(0.82);
+    -webkit-backdrop-filter: blur(9px) saturate(0.82);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+  .history-card summary::-webkit-details-marker { display: none; }
+  .history-card summary::marker { content: ""; }
+  .history-card summary:hover,
+  .history-card[open] summary {
+    background: linear-gradient(135deg, rgba(11, 13, 15, 0.60), rgba(18, 21, 23, 0.42));
+  }
+  .history-card summary:focus-visible {
+    outline: 2px solid rgba(229, 208, 161, 0.86);
+    outline-offset: 3px;
+  }
+  .history-card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(223, 202, 157, 0.26);
+  }
+  .history-card-kicker {
+    min-width: 0;
+    color: rgba(224, 200, 145, 0.70);
+    font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(14px, 1.18vw, 17px);
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .history-card-identity {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    row-gap: 2px;
+    margin-top: 5px;
+  }
+  .history-card-name {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    color: rgba(255, 253, 246, 0.80);
+    font-size: clamp(25px, 2vw, 31px);
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    line-height: 1.05;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+  .history-card-courtesy {
+    flex: 0 0 auto;
+    color: rgba(241, 238, 228, 0.56);
+    font-size: clamp(11px, 0.94vw, 14px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .history-card-action {
+    flex: 0 0 auto;
+    color: rgba(224, 200, 145, 0.65);
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 180ms ease;
+  }
+  .history-card[open] .history-card-action {
+    transform: rotate(45deg);
+  }
+  .history-card-detail {
+    order: 1;
+    padding: 10px 12px 11px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(8, 10, 12, 0.64);
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+    animation: history-card-reveal 160ms ease-out both;
+  }
+  .history-card-detail p {
+    margin: 0;
+    color: rgba(244, 241, 232, 0.72);
+    font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(11px, 0.9vw, 13px);
+    font-weight: 500;
+    line-height: 1.62;
+    letter-spacing: 0.02em;
+  }
+  @keyframes history-card-reveal {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 760px) {
+    .history-card {
+      left: var(--history-card-left, 43%);
+      bottom: var(--history-card-bottom, 4%);
+      width: fit-content;
+      min-width: min(148px, calc(100% - 20px));
+      max-width: min(260px, calc(100% - 20px));
+    }
+    .history-card summary { padding: 7px 8px 7px; border-radius: 8px; }
+    .history-card-title-row { padding-bottom: 5px; }
+    .history-card-kicker { font-size: 14px; }
+    .history-card-identity { margin-top: 5px; }
+    .history-card-name { font-size: 24px; }
+    .history-card-detail { padding: 9px 10px 10px; border-radius: 8px; }
+    .history-card-detail p { font-size: 11px; line-height: 1.56; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .history-card-action { transition: none; }
+    .history-card-detail { animation: none; }
+  }
+</style>
+<style data-cloudinsect-language-select-refinement="v5.2.55">
+.language-select {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  cursor: pointer;
+  color-scheme: dark;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8e8e2' stroke-opacity='.82' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 10px 6px;
+}
+.language-select:focus,
+.language-select:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.language-toggle:has(.language-select:focus-visible),
+.lang-toggle:has(.language-select:focus-visible) {
+  border-color: rgba(232, 232, 226, 0.52);
+}
+</style>
+<style data-cloudinsect-select-option-contrast="true">
+.language-select,
+.chapter-select {
+  color-scheme: dark;
+}
+.language-select option,
+.chapter-select option {
+  background-color: #101112;
+  color: rgba(245, 245, 240, 0.96);
+}
+</style>
+<style data-cloudinsect-adaptive-chapter-menu="true">
+.chapter-controls {
+  max-width: calc(100vw - 24px);
+}
+.chapter-select {
+  width: min(var(--chapter-select-width, 270px), var(--chapter-select-cap, calc(100vw - 160px)));
+  max-width: min(var(--chapter-select-width, 270px), var(--chapter-select-cap, calc(100vw - 160px)));
+  text-overflow: clip;
+}
+.chapter-controls.is-stacked {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  align-items: stretch;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  border-radius: 24px;
+}
+.chapter-controls.is-stacked .toc-link {
+  justify-content: flex-start;
+}
+.chapter-controls.is-stacked .chapter-select {
+  width: min(var(--chapter-select-width, 270px), var(--chapter-select-cap, calc(100vw - 36px)));
+  max-width: min(var(--chapter-select-width, 270px), var(--chapter-select-cap, calc(100vw - 36px)));
+  padding-right: 32px;
+}
+@media (max-width: 520px) {
+  .chapter-select {
+    font-size: 14px;
+  }
+  .chapter-controls.is-stacked .chapter-select {
+    font-size: 13px;
+  }
+}
+</style>
+<style data-cloudinsect-arabic-rtl="true">
+html[lang="ar"] body {
+  direction: ltr;
+  text-align: initial;
+  font-family: Arial, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+}
+html[lang="ar"] .controls-panel,
+html[lang="ar"] .reader-controls,
+html[lang="ar"] .settings-panel,
+html[lang="ar"] .chapter-controls,
+html[lang="ar"] .lang-toggle,
+html[lang="ar"] .language-toggle,
+html[lang="ar"] .font-controls,
+html[lang="ar"] .chapter-pager,
+html[lang="ar"] .pager,
+html[lang="ar"] .topbar,
+html[lang="ar"] .thumb-rail,
+html[lang="ar"] .links,
+html[lang="ar"] .cloudinsect-site-footer {
+  direction: ltr;
+}
+html[lang="ar"] main[data-lang-page="ar"] {
+  direction: rtl;
+}
+html[lang="ar"] main[data-lang-page="ar"] .text,
+html[lang="ar"] main[data-lang-page="ar"] p,
+html[lang="ar"] [data-ar],
+html[lang="ar"] #itemTagText,
+html[lang="ar"] #itemTitle,
+html[lang="ar"] #itemSpec,
+html[lang="ar"] #itemQuote,
+html[lang="ar"] #itemDesc,
+html[lang="ar"] .cloudinsect-copyright,
+html[lang="ar"] .cloudinsect-contact-label {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+html[lang="ar"] #itemTitle,
+html[lang="ar"] #itemSpec,
+html[lang="ar"] #itemQuote,
+html[lang="ar"] #itemDesc,
+html[lang="ar"] .cloudinsect-copyright {
+  text-align: right;
+}
+html[lang="ar"] .language-select,
+html[lang="ar"] .chapter-select {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="ar"] .chapter-select option,
+html[lang="ar"] .language-select option {
+  direction: rtl;
+  text-align: right;
+}
+html[lang="ar"] .chapter-pager .label,
+html[lang="ar"] .pager .label,
+html[lang="ar"] .toc-link {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+html[lang="ar"] .formula,
+html[lang="ar"] code,
+html[lang="ar"] [data-ltr] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+</style>
+<style data-cloudinsect-ptbr-style="true">
+html[lang="pt-BR"] main[data-lang-page="ptBR"] { direction: ltr; }
+html[lang="pt-BR"] .history-card { max-width: min(340px, calc(100% - 24px)); }
+html[lang="pt-BR"] .history-card-kicker { white-space: normal; letter-spacing: 0.03em; line-height: 1.24; }
+html[lang="pt-BR"] .chapter-select option,
+html[lang="pt-BR"] .language-select option { direction: ltr; text-align: left; }
+@media (max-width: 760px) {
+  html[lang="pt-BR"] .history-card { max-width: min(280px, calc(100% - 20px)); }
+  html[lang="pt-BR"] .history-card-kicker { font-size: 12px; }
+}
+</style>
+<style data-cloudinsect-ru-style="true">
+html[lang="ru"] main[data-lang-page="ru"] { direction: ltr; }
+html[lang="ru"] .history-card { max-width: min(350px, calc(100% - 24px)); }
+html[lang="ru"] .history-card-kicker { white-space: normal; letter-spacing: 0.02em; line-height: 1.24; }
+html[lang="ru"] .chapter-select option,
+html[lang="ru"] .language-select option { direction: ltr; text-align: left; }
+@media (max-width: 760px) {
+  html[lang="ru"] .history-card { max-width: min(288px, calc(100% - 20px)); }
+  html[lang="ru"] .history-card-kicker { font-size: 12px; }
+  html[lang="ru"] .title-line { flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+  html[lang="ru"] .title-line h1 { width: 100%; max-width: 100%; overflow-wrap: normal; }
+  html[lang="ru"] .title-line .wallpaper-entry { margin-left: 0; }
+}
+</style>
+<style data-cloudinsect-toc-return-icon="v5.2.55">
+.toc-return-icon {
+  width: 52px;
+  min-width: 52px;
+  padding: 0 10px;
+  justify-content: center;
+}
+.toc-return-icon svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+  overflow: visible;
+}
+.language-select {
+  field-sizing: content;
+  width: auto !important;
+  min-width: 72px;
+  max-width: min(210px, calc(100vw - 48px));
+}
+@media (min-width: 761px) {
+  body {
+    padding-top: 0 !important;
+  }
+  main.comic {
+    padding-top: 200px !important;
+  }
+  .controls-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100vw - 36px);
+    max-height: none;
+    overflow: visible;
+  }
+  .reader-control-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+  }
+  .controls-panel .lang-toggle,
+  .controls-panel .font-controls,
+  .controls-panel .chapter-controls,
+  .controls-panel .site-version {
+    position: static;
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+    transform: none;
+  }
+  .controls-panel .lang-toggle {
+    width: max-content;
+  }
+  .controls-panel .site-version {
+    align-self: center;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    padding-top: 0 !important;
+  }
+  main.comic {
+    padding-top: 128px !important;
+  }
+  .reader-control-row {
+    display: contents;
+  }
+  .toc-return-icon {
+    width: 46px;
+    min-width: 46px;
+    padding: 0 8px;
+  }
+  .toc-return-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+</style>
+<style data-cloudinsect-wg2-draft="v5.2.55">
+.draft-panel { display:grid; place-items:center; border-block:1px solid rgba(217,217,217,.065); }
+.draft-panel-label { margin:0; color:rgba(217,217,217,.25); font:400 12px/1.6 Arial,"Microsoft YaHei",sans-serif; letter-spacing:.14em; }
+.text.appendix { margin-bottom:clamp(10px,2vw,22px); font-size:clamp(calc(14px * var(--reader-scale)),calc(1.08vw * var(--reader-scale)),calc(18px * var(--reader-scale))); line-height:1.58; font-style:italic; font-weight:600; color:rgba(217,217,217,.48); }
+.text.appendix-title { margin-top:clamp(80px,9vw,144px); color:rgba(217,217,217,.58); }
+.text.appendix + .text.appendix-title { margin-top:clamp(28px,4vw,58px); }
+@media (max-width:760px) { .text.appendix { font-size:calc(14px * var(--reader-scale)); } }
+.speech .i18n-fragment { color:#dddddd; }
+.text.speech.center { text-align:center; }
+</style>
+<style data-cloudinsect-wg2-artwork="v5.2.55">@media (max-width:760px) { .comic { width:100%; } .history-card[data-history-person="liu-xiu"][open] { left:50%; } }</style>
+<style data-cloudinsect-chapter-teaser="">
+.chapter-teaser { padding:0 18px clamp(28px,5vw,60px); text-align:center; }
+.chapter-teaser p { margin:0; line-height:1.8; }
+.chapter-teaser .chapter-teaser-kicker { color:rgba(217,217,217,.56); font-size:calc(16px * var(--reader-scale)); letter-spacing:.18em; }
+.chapter-teaser .chapter-teaser-title { margin-top:12px; color:var(--text); font-size:clamp(calc(17px * var(--reader-scale)),1.8vw,calc(28px * var(--reader-scale))); letter-spacing:.06em; font-weight:600; }
+</style><style data-cloudinsect-wg2-ending-space="">.comic > [data-source-id="69"] + .appendix-title { margin-top:clamp(240px,27vw,432px); }</style><style data-cloudinsect-wg2-rtl="">html[lang="ar"] main.comic { direction:rtl; } html[lang="ar"] .chapter-pager { direction:ltr; }</style><style id="cloudinsect-reader-typography">
+/* Shared story body type. The builder embeds this in every chapter. */
+:root {
+  --reader-font-family: Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --reader-body-size: clamp(calc(21px * var(--reader-scale)), calc(1.75vw * var(--reader-scale)), calc(30px * var(--reader-scale)));
+  --reader-body-weight: 700;
+  --reader-body-leading: 1.62;
+}
+
+html[lang="ar"] {
+  --reader-font-family: Arial, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+}
+
+/* Narration keeps the same size when it appears inside a dialogue paragraph. */
+html body .comic .text:not(.quote):not(.appendix):not(.tag-caption):not(.sound-effect) {
+  font-family: var(--reader-font-family);
+  font-size: var(--reader-body-size);
+  font-weight: var(--reader-body-weight);
+  line-height: var(--reader-body-leading);
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --reader-body-size: calc(21px * var(--reader-scale));
+    --reader-body-leading: 1.68;
+  }
+}
+</style>
+</head>
+<body>
+<button aria-expanded="false" aria-label="阅读设置" class="settings-toggle" data-i18n-aria-label-ar="إعدادات القراءة" data-i18n-aria-label-en="Reading settings" data-i18n-aria-label-es="Ajustes de lectura" data-i18n-aria-label-fr="Paramètres de lecture" data-i18n-aria-label-ja="閲覧設定" data-i18n-aria-label-ko="읽기 설정" data-i18n-aria-label-pt-br="Configurações de leitura" data-i18n-aria-label-ru="Настройки чтения" data-i18n-aria-label-zh="阅读设置" data-i18n-aria-label-zh-hant="閱讀設置" type="button">
+<img alt="" src="assets/cloud-insect-logo-v4.2.03.png"/>
+</button>
+<div class="controls-panel" id="reader-controls">
+<div class="reader-control-row reader-control-row-primary">
+<div aria-label="语言选择" class="lang-toggle" data-i18n-aria-label-ar="اختيار اللغة" data-i18n-aria-label-en="Language selection" data-i18n-aria-label-es="Selección de idioma" data-i18n-aria-label-fr="Choix de la langue" data-i18n-aria-label-ja="言語選択" data-i18n-aria-label-ko="언어 선택" data-i18n-aria-label-pt-br="Seleção de idioma" data-i18n-aria-label-ru="Выбор языка" data-i18n-aria-label-zh="语言选择" data-i18n-aria-label-zh-hant="語言選擇" role="group"><select aria-label="语言" class="language-select" data-i18n-aria-label-ar="اللغة" data-i18n-aria-label-en="Language" data-i18n-aria-label-es="Idioma" data-i18n-aria-label-fr="Langue" data-i18n-aria-label-ja="言語" data-i18n-aria-label-ko="언어" data-i18n-aria-label-pt-br="Idioma" data-i18n-aria-label-ru="Язык" data-i18n-aria-label-zh="语言" data-i18n-aria-label-zh-hant="語言"><option value="zh">简体</option><option value="zhHant">繁體</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ptBR">Português do Brasil</option><option value="ru">Русский</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option></select></div>
+<div aria-label="字号设置" class="font-controls" data-i18n-aria-label-ar="حجم الخط" data-i18n-aria-label-en="Font size settings" data-i18n-aria-label-es="Tamaño del texto" data-i18n-aria-label-fr="Taille du texte" data-i18n-aria-label-ja="文字サイズ設定" data-i18n-aria-label-ko="글자 크기 설정" data-i18n-aria-label-pt-br="Tamanho do texto" data-i18n-aria-label-ru="Размер шрифта" data-i18n-aria-label-zh="字号设置" data-i18n-aria-label-zh-hant="字號設置" role="group">
+<button aria-label="缩小字号" class="font-button" data-font-step="-1" data-i18n-aria-label-ar="تصغير الخط" data-i18n-aria-label-en="Decrease font size" data-i18n-aria-label-es="Reducir el tamaño del texto" data-i18n-aria-label-fr="Réduire la taille du texte" data-i18n-aria-label-ja="文字を小さくする" data-i18n-aria-label-ko="글자 작게" data-i18n-aria-label-pt-br="Diminuir o tamanho do texto" data-i18n-aria-label-ru="Уменьшить шрифт" data-i18n-aria-label-zh="缩小字号" data-i18n-aria-label-zh-hant="縮小字號" type="button">A−</button>
+<button aria-label="放大字号" class="font-button" data-font-step="1" data-i18n-aria-label-ar="تكبير الخط" data-i18n-aria-label-en="Increase font size" data-i18n-aria-label-es="Aumentar el tamaño del texto" data-i18n-aria-label-fr="Agrandir le texte" data-i18n-aria-label-ja="文字を大きくする" data-i18n-aria-label-ko="글자 크게" data-i18n-aria-label-pt-br="Aumentar o tamanho do texto" data-i18n-aria-label-ru="Увеличить шрифт" data-i18n-aria-label-zh="放大字号" data-i18n-aria-label-zh-hant="放大字號" type="button">A+</button>
+</div>
+</div>
+<div class="reader-control-row reader-control-row-secondary">
+<div aria-label="章节导航" class="chapter-controls" data-i18n-aria-label-ar="التنقل بين الفصول" data-i18n-aria-label-en="Chapter navigation" data-i18n-aria-label-es="Navegación por capítulos" data-i18n-aria-label-fr="Navigation entre les chapitres" data-i18n-aria-label-ja="章の移動" data-i18n-aria-label-ko="장 탐색" data-i18n-aria-label-pt-br="Navegação entre capítulos" data-i18n-aria-label-ru="Навигация по главам" data-i18n-aria-label-zh="章节导航" data-i18n-aria-label-zh-hant="章節導航">
+<a aria-label="返回主目录" class="toc-link toc-return-icon" data-i18n-aria-label-ar="العودة إلى الفهرس الرئيسي" data-i18n-aria-label-en="Return to main contents" data-i18n-aria-label-es="Volver al índice principal" data-i18n-aria-label-fr="Retour au sommaire principal" data-i18n-aria-label-ja="総目次に戻る" data-i18n-aria-label-ko="전체 목차로 돌아가기" data-i18n-aria-label-pt-br="Voltar ao índice principal" data-i18n-aria-label-ru="К оглавлению" data-i18n-aria-label-zh="返回主目录" data-i18n-aria-label-zh-hant="返回主目錄" data-i18n-title-ar="العودة إلى الفهرس الرئيسي" data-i18n-title-en="Return to main contents" data-i18n-title-es="Volver al índice principal" data-i18n-title-fr="Retour au sommaire principal" data-i18n-title-ja="総目次に戻る" data-i18n-title-ko="전체 목차로 돌아가기" data-i18n-title-pt-br="Voltar ao índice principal" data-i18n-title-ru="К оглавлению" data-i18n-title-zh="返回主目录" data-i18n-title-zh-hant="返回主目錄" href="/" title="返回主目录">
+<svg aria-hidden="true" viewbox="0 0 32 32">
+<path d="M13 6L3.5 14.5 13 23v-5.6c7.6.3 11.9 3 15 7.6 0-8.4-5-13.7-15-14V6Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</a>
+<select aria-label="选择章节" class="chapter-select" data-i18n-aria-label-ar="اختيار الفصل" data-i18n-aria-label-en="Select chapter" data-i18n-aria-label-es="Seleccionar capítulo" data-i18n-aria-label-fr="Choisir un chapitre" data-i18n-aria-label-ja="章を選ぶ" data-i18n-aria-label-ko="장 선택" data-i18n-aria-label-pt-br="Selecionar capítulo" data-i18n-aria-label-ru="Выбрать главу" data-i18n-aria-label-zh="选择章节" data-i18n-aria-label-zh-hant="選擇章節">
+<option data-ar="الفصل صفر: تمهيد" data-en="Chapter 0: Prologue" data-es="Capítulo cero: Prólogo" data-fr="Chapitre zéro : Prologue" data-ja="第零章 プロローグ" data-ko="제0장 프롤로그" data-pt-br="Capítulo Zero: Prólogo" data-ru="Глава нулевая: Пролог" data-zh="第零章 楔子" data-zh-hant="第零章 楔子" value="chapter-0-prologue.html">第零章 楔子</option>
+<option data-ar="الفصل الأول: سوفان" data-en="Chapter 1: Suvan" data-es="Capítulo uno: Suvan" data-fr="Chapitre 1 : Suvan" data-ja="第一章 スヴァン" data-ko="제1장 수반" data-pt-br="Capítulo Um: Suvan" data-ru="Глава первая: Сиян" data-zh="第一章 希扬" data-zh-hant="第一章 希揚" value="chapter-1-xiyang.html">第一章 希扬</option>
+<option data-ar="الفصل الثاني: سكان السحاب · 1" data-en="Chapter 2: Cloud Dwellers - 1" data-es="Capítulo 2: Habitantes de las nubes · 1" data-fr="Chapitre 2 : Les Habitants des nuages · I" data-ja="第二章 雲中人 · 一" data-ko="제2장 운중인 · 1" data-pt-br="Capítulo Dois: Habitantes das Nuvens · I" data-ru="Глава вторая: Обитатели облаков · I" data-zh="第二章 云中人 · 一" data-zh-hant="第二章 雲中人 · 一" value="chapter-2-cloud-dwellers.html">第二章 云中人 · 一</option>
+<option data-ar="الفصل الثاني: سكان السحاب · 2" data-en="Chapter 2: Cloud Dwellers - 2" data-es="Capítulo 2: Habitantes de las nubes · 2" data-fr="Chapitre 2 : Les Habitants des nuages · II" data-ja="第二章 雲中人 · 二" data-ko="제2장 운중인 · 2" data-pt-br="Capítulo Dois: Habitantes das Nuvens · II" data-ru="Глава вторая: Обитатели облаков · II" data-zh="第二章 云中人 · 二" data-zh-hant="第二章 雲中人 · 二" value="chapter-2-cloud-dwellers-2.html">第二章 云中人 · 二</option>
+<option data-ar="الفصل الثاني: سكان السحاب · 3" data-en="Chapter 2: Cloud Dwellers - 3" data-es="Capítulo 2: Habitantes de las nubes · 3" data-fr="Chapitre 2 : Les Habitants des nuages · III" data-ja="第二章 雲中人 · 三" data-ko="제2장 운중인 · 3" data-pt-br="Capítulo Dois: Habitantes das Nuvens · III" data-ru="Глава вторая: Обитатели облаков · III" data-zh="第二章 云中人 · 三" data-zh-hant="第二章 雲中人 · 三" value="chapter-2-cloud-dwellers-3.html">第二章 云中人 · 三</option>
+<option data-ar="الفصل الثالث: ما وراء مخروط الضوء · 1" data-en="Chapter 3: Beyond the Light Cone - 1" data-es="Capítulo 3: Más allá del cono de luz · 1" data-fr="Chapitre 3 : Au-delà du cône de lumière · I" data-ja="第三章 光円錐の外 · 一" data-ko="제3장 광추 너머 · 1" data-pt-br="Capítulo Três: Além do Cone de Luz · I" data-ru="Глава третья: За пределами светового конуса · I" data-zh="第三章 光锥之外 · 一" data-zh-hant="第三章 光錐之外 · 一" value="chapter-3-beyond-light-cone-1.html">第三章 光锥之外 · 一</option>
+<option data-ar="الفصل الثالث: ما وراء مخروط الضوء · 2" data-en="Chapter 3: Beyond the Light Cone - 2" data-es="Capítulo 3: Más allá del cono de luz · 2" data-fr="Chapitre 3 : Au-delà du cône de lumière · II" data-ja="第三章 光円錐の外 · 二" data-ko="제3장 광추 너머 · 2" data-pt-br="Capítulo Três: Além do Cone de Luz · II" data-ru="Глава третья: За пределами светового конуса · II" data-zh="第三章 光锥之外 · 二" data-zh-hant="第三章 光錐之外 · 二" value="chapter-3-beyond-light-cone-2.html">第三章 光锥之外 · 二</option>
+<option data-ar="الفصل الرابع: مخروط القدر · 1" data-en="Chapter 4: The Cone of Fate - 1" data-es="Capítulo 4: El cono del destino · 1" data-fr="Chapitre 4 : Le Cône du destin · I" data-ja="第四章 運命の円錐 · 一" data-ko="제4장 운명의 추 · 1" data-pt-br="Capítulo Quatro: O Cone do Destino · I" data-ru="Глава четвёртая: Конус судьбы · I" data-zh="第四章 命运之锥 · 一" data-zh-hant="第四章 命運之錐 · 一" value="chapter-4-fate-1.html">第四章 命运之锥 · 一</option>
+<option data-ar="الفصل الرابع: مخروط القدر · 2" data-en="Chapter 4: The Cone of Fate - 2" data-es="Capítulo 4: El cono del destino · 2" data-fr="Chapitre 4 : Le Cône du destin · II" data-ja="第四章 運命の円錐 · 二" data-ko="제4장 운명의 추 · 2" data-pt-br="Capítulo Quatro: O Cone do Destino · II" data-ru="Глава четвёртая: Конус судьбы · II" data-zh="第四章 命运之锥 · 二" data-zh-hant="第四章 命運之錐 · 二" value="chapter-4-fate-2.html">第四章 命运之锥 · 二</option>
+<option data-ar="الفصل الخامس: ووتشوي · 1" data-en="Chapter 5: Wuzhui - 1" data-es="Capítulo 5: Wuzhui · 1" data-fr="Chapitre 5 : Wuzhui · I" data-ja="第五章 烏騅・一" data-ko="제5장 오추 · 1" data-pt-br="Capítulo Cinco: Wuzhui · I" data-ru="Глава 5. Учжуй · I" data-zh="第五章 乌骓 · 一" data-zh-hant="第五章 烏騅 · 一" value="chapter-5-wuzhui-1.html">第五章 乌骓 · 一</option>
+<option data-ar="الفصل الخامس: ووتشوي · 2" data-en="Chapter 5: Wuzhui - 2" data-es="Capítulo 5: Wuzhui · 2" data-fr="Chapitre 5 : Wuzhui · II" data-ja="第五章 烏騅・二" data-ko="제5장 오추 · 2" data-pt-br="Capítulo Cinco: Wuzhui · II" data-ru="Глава 5. Учжуй · II" data-zh="第五章 乌骓 · 二" data-zh-hant="第五章 烏騅 · 二" selected="" value="chapter-5-wuzhui-2.html">第五章 乌骓 · 二</option>
+</select>
+</div>
+<div class="site-version" data-cloudinsect-version="">v5.2.55</div>
+</div>
+</div>
+<main class="comic" data-chapter-code="WG2" id="comic"><figure class="panel" data-image-slot="wg2-01" data-panel="pro-38" data-scene="乌骓长嘶" data-source-image="38" style="--ratio:0.5625000000;"><img alt="乌骓长嘶" data-i18n-alt-ar="ووتشوي يطلق صهيلًا طويلًا" data-i18n-alt-en="Wuzhui neighing" data-i18n-alt-es="Wuzhui lanza un largo relincho" data-i18n-alt-fr="Wuzhui pousse un long hennissement" data-i18n-alt-ja="長くいななく烏騅" data-i18n-alt-ko="길게 우는 오추" data-i18n-alt-pt-br="Wuzhui solta um longo relincho" data-i18n-alt-ru="Протяжное ржание Учжуя" data-i18n-alt-zh="乌骓长嘶" data-i18n-alt-zh-hant="烏騅長嘶" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/38.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="فجأة، ارتفع صهيل." data-en="Suddenly, a horse neighed." data-es="De pronto, un relincho." data-fr="Soudain, un hennissement." data-ja="不意に、馬がいなないた。" data-ko="갑자기 말이 울었다." data-pt-br="De repente, um relincho." data-ru="Вдруг раздалось ржание." data-source-id="0" data-zh="忽然，一声马嘶。" data-zh-hant="忽然，一聲馬嘶。">忽然，一声马嘶。</p><p class="text left prose" data-ar="كان الحصان الأسود قد اقترب من دون أن يشعر به أحد. أسند رأسه إلى ظهر شيانغ يو وأخذ يحتك به برفق، وفي صوته تعلق يعجز الوصف عنه. وبين الضباب، تناثرت في شعره أضواء دقيقة، تومض وتخبو كسماء مرصعة بالنجوم." data-en="At some point the black horse had drawn close. It pressed its head against Xiang Yu’s back and nuzzled him gently, its voice carrying a reluctance to part that no words could name. In the fog, tiny lights shimmered through its coat, kindling and fading like a field of stars." data-es="Sin que nadie advirtiera cuándo, el caballo negro se había acercado. Apoyaba la cabeza contra la espalda de Xiang Yu y la frotaba con suavidad; en su voz había una pena de despedida imposible de expresar. En la niebla, pequeños destellos recorrían su pelaje, encendiéndose y apagándose como un cielo de estrellas." data-fr="Sans qu’on s’en aperçoive, le cheval noir s’était approché. Il appuyait la tête contre le dos de Xiang Yu et s’y frottait doucement ; sa voix portait une peine de séparation indicible. Dans la brume, de menus éclats parcouraient son pelage, s’allumant et s’éteignant comme un ciel étoilé." data-ja="いつのまにか、あの黒馬がそばに来ていた。項羽の背に頭を押し当て、そっとすり寄せる。その声には、言葉にならない別れがたさがにじんでいた。霧の中、毛並みのあいだに細かな光が浮かび、星空のように明滅していた。" data-ko="검은 말이 어느새 다가와 있었다. 항우의 등에 머리를 대고 살며시 비볐다. 울음소리에는 차마 떠나보내지 못하는, 말로 다 할 수 없는 마음이 배어 있었다. 안개 속에서 털 사이로 잘게 빛이 떠올랐다. 별이 가득한 하늘처럼 가물거리며 켜졌다 꺼졌다 했다." data-pt-br="Sem que ninguém percebesse quando, o cavalo negro havia se aproximado. Encostava a cabeça nas costas de Xiang Yu e a esfregava de leve; em sua voz havia uma tristeza de despedida impossível de expressar. Na névoa, pequenos pontos de luz surgiam em sua pelagem, acendendo e se apagando como um céu estrelado." data-ru="Чёрный конь незаметно подошёл и теперь ласково тёрся головой о спину Сян Юя. В его голосе слышалась невыразимая тоска расставания. В тумане на его шерсти проступила россыпь крошечных огней; они то вспыхивали, то гасли, словно звёздное небо." data-source-id="1" data-zh="那匹黑马不知何时已靠了上来，头抵着项羽的后背，轻轻摩挲，声音里有种说不出的不舍。雾里，它的皮毛间泛起一层细碎的光，明明灭灭，宛若星空。" data-zh-hant="那匹黑馬不知何時已靠了上來，頭抵着項羽的後背，輕輕摩挲，聲音裏有種說不出的不捨。霧裏，它的皮毛間泛起一層細碎的光，明明滅滅，宛若星空。">那匹黑马不知何时已靠了上来，头抵着项羽的后背，轻轻摩挲，声音里有种说不出的不舍。雾里，它的皮毛间泛起一层细碎的光，明明灭灭，宛若星空。</p><figure class="panel" data-image-slot="wg2-pro-37" data-panel="pro-37" data-scene="项羽回头望向乌骓" data-source-image="37" style="--ratio:0.5625000000;"><img alt="项羽回头望向乌骓" data-i18n-alt-ar="شيانغ يو يلتفت نحو ووتشوي" data-i18n-alt-en="Xiang Yu looking back at Wuzhui" data-i18n-alt-es="Xiang Yu vuelve la cabeza hacia Wuzhui" data-i18n-alt-fr="Xiang Yu tourne la tête vers Wuzhui" data-i18n-alt-ja="烏騅を振り返る項羽" data-i18n-alt-ko="오추를 돌아보는 항우" data-i18n-alt-pt-br="Xiang Yu vira a cabeça para Wuzhui" data-i18n-alt-ru="Сян Юй оборачивается к Учжую" data-i18n-alt-zh="项羽回头望向乌骓" data-i18n-alt-zh-hant="項羽回頭望向烏騅" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/37.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text speech right" data-source-id="2"><span class="i18n-fragment" data-ar="التفت شيانغ يو، ومسح برفق على حصانه الذي رافقه في الحروب، ثم أسند جبينه إلى جبينه، كأنه يواسيه، أو كأنه يودعه. وبعد برهة، استدار نحو مقدمة القارب وقال: " data-en="Xiang Yu turned and gently stroked his warhorse, resting his forehead against its own, as though to soothe it, or to say goodbye. Only after a while did he turn toward the bow and speak: " data-es="Xiang Yu volvió la cabeza y acarició con suavidad a su caballo de guerra. Apoyó la frente contra la suya, como para calmarlo, o para despedirse. Solo al cabo de un momento se volvió hacia la proa y dijo: " data-fr="Xiang Yu tourna la tête et caressa doucement son cheval de guerre. Il posa son front contre le sien, comme pour l’apaiser, ou lui faire ses adieux. Ce ne fut qu’après un moment qu’il se tourna vers la proue et dit : " data-ja="項羽は振り返り、戦馬を優しくなでた。額と額を合わせるその仕草は、なだめているようでも、別れを告げているようでもあった。しばらくして、ようやく舳先へ向き直り、言った。" data-ko="항우는 돌아보며 전장을 함께한 말을 가만히 쓰다듬었다. 이마를 맞댄 모습은 달래는 듯도, 작별을 고하는 듯도 했다. 한참 뒤에야 그는 뱃머리 쪽으로 고개를 돌려 말했다. " data-pt-br="Xiang Yu virou a cabeça e acariciou suavemente seu cavalo de guerra. Encostou a testa na dele, como se o acalmasse, ou se despedisse. Só depois de um momento voltou-se para a proa e disse: " data-ru="Сян Юй обернулся, нежно погладил своего боевого коня и прижался лбом к его лбу, словно утешая — или прощаясь. Лишь спустя несколько мгновений он повернулся к носу лодки и сказал:" data-zh="项羽回过头，轻轻抚摸着自己的战马，与它额头相抵，像是在安抚，也似是在告别。过了片刻，他才转向船头，说道：" data-zh-hant="項羽回過頭，輕輕撫摸着自己的戰馬，與它額頭相抵，像是在安撫，也似是在告別。過了片刻，他才轉向船頭，說道：">项羽回过头，轻轻抚摸着自己的战马，与它额头相抵，像是在安抚，也似是在告别。过了片刻，他才转向船头，说道：</span><span class="other" data-ar="«اسم هذا الحصان ووتشوي. رافقني في الحروب أعوامًا طويلة، ولا يهون علي أن يموت معي هنا. إن كنتم لا تزالون مستعدين لتلبية طلب أخير لي، فأحسنوا إليه.»" data-en="“This horse is called Wuzhui. He has followed me through years of war. I cannot bear to let him die here with me. If you would do one last thing for me, treat him well.”" data-es="«Este caballo se llama Wuzhui. Me ha acompañado en la guerra durante muchos años. No soporto que muera aquí conmigo. Si aún queréis hacer algo por mí, tratadlo bien.»" data-fr="« Ce cheval se nomme Wuzhui. Il m’accompagne à la guerre depuis de longues années. Je ne puis me résoudre à le voir mourir ici avec moi. Si vous voulez encore faire une chose pour moi, prenez soin de lui. »" data-ja="「この馬は烏騅という。長年、私とともに戦場を駆けてきた。ここでともに死なせるには忍びない。もし、なお一つだけ願いを聞いてくれるのなら、この馬を大切にしてほしい。」" data-ko="“이 말의 이름은 오추요. 오랜 세월 나와 함께 전장을 누볐소. 이곳에서 함께 죽게 할 수는 없소. 나를 위해 한 가지만 더 해 줄 뜻이 있다면, 부디 잘 돌보아 주시오.”" data-pt-br="“Este cavalo se chama Wuzhui. Há muitos anos me acompanha na guerra. Não suporto a ideia de que morra aqui comigo. Se ainda estiverem dispostos a fazer algo por mim, cuidem bem dele.”" data-ru="«Этого коня зовут Учжуй. Много лет он был моим спутником в походах и битвах. Я не хочу, чтобы он погиб здесь вместе со мной. Если вы готовы исполнить ещё одну мою просьбу — позаботьтесь о нём»." data-zh="“此马名乌骓，随我征战多年。我不忍它同死于此。若尔等还愿替我做一件事，便善待它。”" data-zh-hant="“此馬名烏騅，隨我征戰多年。我不忍它同死於此。若爾等還願替我做一件事，便善待它。”">“此马名乌骓，随我征战多年。我不忍它同死于此。若尔等还愿替我做一件事，便善待它。”</span></p><figure class="panel" data-image-slot="wg2-pro-36" data-panel="pro-36" data-scene="项羽转身面向将士" data-source-image="36" style="--ratio:0.5625000000;"><img alt="项羽转身面向将士" data-i18n-alt-ar="شيانغ يو يستدير إلى رجاله" data-i18n-alt-en="Xiang Yu turning to face his soldiers" data-i18n-alt-es="Xiang Yu se vuelve hacia sus hombres" data-i18n-alt-fr="Xiang Yu se retourne vers ses hommes" data-i18n-alt-ja="将兵に向き直る項羽" data-i18n-alt-ko="장병들을 향해 몸을 돌리는 항우" data-i18n-alt-pt-br="Xiang Yu se vira para seus homens" data-i18n-alt-ru="Сян Юй поворачивается к своим воинам" data-i18n-alt-zh="项羽转身面向将士" data-i18n-alt-zh-hant="項羽轉身面向將士" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/36.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text right prose" data-ar="ثم استدار إلى رجاله." data-en="With that, he turned to face his soldiers." data-es="Dicho esto, se volvió hacia sus hombres." data-fr="Sur ces mots, il se retourna vers ses hommes." data-ja="そう言い終えると、項羽は自らの将兵へ向き直った。" data-ko="말을 마친 그는 몸을 돌려 제 장병들을 마주했다." data-pt-br="Dito isso, virou-se para seus homens." data-ru="Сказав это, он повернулся к своим воинам." data-source-id="4" data-zh="说罢，他转身面向自己的将士。" data-zh-hant="說罷，他轉身面向自己的將士。">说罢，他转身面向自己的将士。</p><p class="text speech right" data-source-id="5"><span class="other" data-ar="«ارحلوا أنتم أيضًا. لا يريد جيش هان إلا رأسي وحدي، رأس جي. امضوا بمحاذاة النهر قبل أن ينقشع الضباب، ولن يتبعكم أحد.»" data-en="“You should go too. The Han army wants only my head. Follow the river while the fog still holds. No one will pursue you.”" data-es="«Marchaos vosotros también. Los Han solo quieren mi cabeza. Seguid el río antes de que se disipe la niebla. Nadie os perseguirá.»" data-fr="« Partez, vous aussi. Les Han ne veulent que ma tête. Longez le fleuve avant que la brume se dissipe. Personne ne vous poursuivra. »" data-ja="「お前たちも行け。漢軍が欲しいのは、私一人の首だ。霧が晴れぬうちに、川沿いに去れ。追う者はいない。」" data-ko="“너희도 가거라. 한군이 원하는 것은 내 머리 하나뿐이다. 안개가 걷히기 전에 강을 따라 떠나라. 쫓는 자는 없을 것이다.”" data-pt-br="“Partam vocês também. O exército de Han quer apenas a minha cabeça. Sigam pelo rio antes que a névoa se dissipe. Ninguém os perseguirá.”" data-ru="«Вы тоже уходите. Ханьскому войску нужна лишь моя голова. Пока туман не рассеялся, идите вдоль реки. Никто не станет вас преследовать»." data-zh="“你们也走吧。汉军要的，只是籍一人之头。趁雾未散，沿江而去，不会有人追。”" data-zh-hant="“你們也走吧。漢軍要的，只是籍一人之頭。趁霧未散，沿江而去，不會有人追。”">“你们也走吧。汉军要的，只是籍一人之头。趁雾未散，沿江而去，不会有人追。”</span></p><p class="text right prose" data-addition-id="xiang-yu-walks-alone" data-ar="وبينما يقول ذلك، مر بين صفوف رجاله خلفه، ومضى وحده نحو صيحات القتال القادمة من الضباب." data-en="As he spoke, he passed through the men behind him and walked alone toward the cries of battle coming through the fog." data-es="Mientras hablaba, atravesó las filas que tenía a su espalda y avanzó solo hacia los gritos de combate que llegaban de la niebla." data-fr="Tout en parlant, il traversa les rangs derrière lui et s’avança seul vers les cris de combat qui montaient de la brume." data-ja="言いながら、背後の兵たちの間を抜け、霧の向こうから届く鬨の声へ、一人で歩いていった。" data-ko="그렇게 말하며 그는 뒤에 선 병사들 사이를 지나, 안개 너머에서 들려오는 함성을 향해 홀로 걸어갔다." data-pt-br="Enquanto falava, atravessou as fileiras atrás de si e avançou sozinho em direção aos gritos de combate que vinham da névoa." data-ru="С этими словами он прошёл сквозь ряды стоявших за ним воинов и один направился навстречу боевым крикам, доносившимся из тумана." data-zh="他说着，便穿过身后的队伍，独自迎着雾中传来的喊杀声走去。" data-zh-hant="他說着，便穿過身後的隊伍，獨自迎着霧中傳來的喊殺聲走去。">他说着，便穿过身后的队伍，独自迎着雾中传来的喊杀声走去。</p><figure class="panel" data-image-slot="wg2-pro-42" data-panel="pro-42" data-scene="将士拔刃追随项羽" data-source-image="42" style="--ratio:0.5625000000;"><img alt="将士拔刃追随项羽" data-i18n-alt-ar="الرجال يسلون نصالهم ويتبعون شيانغ يو" data-i18n-alt-en="Soldiers drawing their blades to follow Xiang Yu" data-i18n-alt-es="Los soldados desenvainan sus hojas y siguen a Xiang Yu" data-i18n-alt-fr="Les soldats tirent leurs lames et suivent Xiang Yu" data-i18n-alt-ja="刃を抜いて項羽に従う将兵" data-i18n-alt-ko="칼을 뽑아 항우를 따르는 장병들" data-i18n-alt-pt-br="Os soldados sacam suas lâminas e seguem Xiang Yu" data-i18n-alt-ru="Воины обнажают клинки и следуют за Сян Юем" data-i18n-alt-zh="将士拔刃追随项羽" data-i18n-alt-zh-hant="將士拔刃追隨項羽" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/42.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="لم يرحل أحد." data-en="No one left." data-es="Nadie se marchó." data-fr="Personne ne partit." data-ja="立ち去る者はいなかった。" data-ko="아무도 떠나지 않았다." data-pt-br="Ninguém partiu." data-ru="Никто не ушёл." data-source-id="6" data-zh="没有人离去。" data-zh-hant="沒有人離去。">没有人离去。</p><p class="text left prose" data-ar="ترجل بعض أولئك الرجال الذين تجاوز عددهم العشرين، وسل آخرون نصالهم القصيرة. تبعوه في صمت، واصطفوا وراء شيانغ يو. لا أحد يدري من أطلق الهتاف أولًا، ثم هتفوا جميعًا: " data-en="The twenty-odd men dismounted or drew their short blades. Silently they followed, forming a line behind Xiang Yu. Someone shouted first; then they were all shouting:" data-es="Los más de veinte hombres desmontaron o desenvainaron sus hojas cortas. Lo siguieron en silencio y se desplegaron en una línea detrás de Xiang Yu. No se supo quién dio el primer grito; después gritaron todos:" data-fr="Les vingt et quelques hommes mirent pied à terre ou tirèrent leurs lames courtes. Ils le suivirent en silence et se déployèrent sur une ligne derrière Xiang Yu. Nul ne sut qui cria le premier ; puis tous se mirent à crier :" data-ja="二十数人の兵は、馬を降り、あるいは短い刃を抜いた。黙って項羽に続き、その背後に一列に並ぶ。誰かが最初に叫び、やがて全員が声を上げた。" data-ko="스무 명이 넘는 병사들이 말에서 내리거나 짧은 칼을 뽑았다. 그들은 말없이 따라가 항우의 뒤에 한 줄로 늘어섰다. 누군가 먼저 외쳤고, 곧 모두가 외치기 시작했다." data-pt-br="Os vinte e tantos homens desmontaram ou sacaram suas lâminas curtas. Seguiram-no em silêncio e se alinharam atrás de Xiang Yu. Não se soube quem gritou primeiro; em seguida, todos começaram a gritar:" data-ru="Два с лишним десятка воинов — одни спешиваясь, другие обнажая короткие клинки — молча двинулись следом и выстроились за спиной Сян Юя. Кто-то крикнул первым, а затем подхватили все:" data-source-id="7" data-zh="二十余人或翻身下马，或拔出短刃。他们默然跟上，在项羽身后一字排开。不知是谁先喊了一声，接着所有人都喊了起来：" data-zh-hant="二十餘人或翻身下馬，或拔出短刃。他們默然跟上，在項羽身後一字排開。不知是誰先喊了一聲，接着所有人都喊了起來：">二十余人或翻身下马，或拔出短刃。他们默然跟上，在项羽身后一字排开。不知是谁先喊了一声，接着所有人都喊了起来：</p><p class="text speech right" data-source-id="8"><span class="other" data-ar="«نتبع الملك شيانغ حتى الموت!»" data-en="“We follow King Xiang to the death!”" data-es="«¡Juramos seguir al rey Xiang hasta la muerte!»" data-fr="« Nous jurons de suivre le roi Xiang jusqu’à la mort ! »" data-ja="「命に代えても、項王に従う！」" data-ko="“죽는 날까지 항왕을 따르겠습니다!”" data-pt-br="“Juramos seguir o rei Xiang até a morte!”" data-ru="«Клянёмся следовать за государем Сяном до самой смерти!»" data-zh="“誓死追随项王！”" data-zh-hant="“誓死追隨項王！”">“誓死追随项王！”</span></p><p class="text speech right" data-source-id="9"><span class="other" data-ar="«نتبع الملك شيانغ حتى الموت——!»" data-en="“We follow King Xiang to the death—!”" data-es="«¡Juramos seguir al rey Xiang hasta la muerte…!»" data-fr="« Nous jurons de suivre le roi Xiang jusqu’à la mort — ! »" data-ja="「命に代えても、項王に従う——！」" data-ko="“죽는 날까지 항왕을 따르겠습니다——!”" data-pt-br="“Juramos seguir o rei Xiang até a morte —!”" data-ru="«Клянёмся следовать за государем Сяном — до самой смерти!»" data-zh="“誓死追随项王——！”" data-zh-hant="“誓死追隨項王——！”">“誓死追随项王——！”</span></p><p class="text left prose" data-ar="اندفعت الهتافات في الضباب الكثيف، فأفزعت طيور الماء على امتداد الشاطئ وأطارتها." data-en="Their cries struck the thick fog, startling waterbirds into flight all along the shore." data-es="Los gritos golpearon la espesa niebla e hicieron levantar el vuelo a las aves acuáticas de toda la ribera." data-fr="Leurs cris heurtèrent l’épaisse brume et firent s’envoler les oiseaux d’eau de toute la grève." data-ja="叫びは濃霧にぶつかり、岸を埋めていた水鳥が一斉に飛び立った。" data-ko="외침이 짙은 안개에 부딪히자, 강가를 가득 메웠던 물새들이 놀라 날아올랐다." data-pt-br="Os gritos atingiram a névoa espessa e fizeram levantar voo as aves aquáticas de toda a praia." data-ru="Крики ударили в густой туман, подняв с отмели стаи водяных птиц." data-source-id="11" data-zh="喊声撞进浓雾里，惊起满滩水鸟。" data-zh-hant="喊聲撞進濃霧裏，驚起滿灘水鳥。">喊声撞进浓雾里，惊起满滩水鸟。</p><figure class="panel" data-image-slot="wg2-02" data-panel="pro-22" data-scene="汉军骑兵" data-source-image="22" style="--ratio:0.5000000000;"><img alt="汉军骑兵" data-i18n-alt-ar="فرسان جيش هان" data-i18n-alt-en="Han cavalry" data-i18n-alt-es="La caballería Han" data-i18n-alt-fr="La cavalerie des Han" data-i18n-alt-ja="漢軍の騎兵" data-i18n-alt-ko="한군 기병" data-i18n-alt-pt-br="A cavalaria de Han" data-i18n-alt-ru="Ханьская конница" data-i18n-alt-zh="汉军骑兵" data-i18n-alt-zh-hant="漢軍騎兵" decoding="async" height="1024" loading="lazy" src="images/chapter-5-wuzhui-2/22.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="وصل جيش هان." data-en="The Han army had arrived." data-es="El ejército Han había llegado." data-fr="L’armée des Han était arrivée." data-ja="漢軍が来た。" data-ko="한군이 왔다." data-pt-br="O exército de Han havia chegado." data-ru="Ханьское войско подошло." data-source-id="13" data-zh="汉军到了。" data-zh-hant="漢軍到了。">汉军到了。</p><p class="text left prose" data-ar="اندفع الفرسان من الضباب كريح عاتية تجتاح المكان، وفي طرفة عين صاروا على مرمى خطوة." data-en="Cavalry poured out of the fog, sweeping toward them like a gale. In an instant they were almost upon them." data-es="La caballería surgió de la niebla, arrasándolo todo como un vendaval. En un instante estaba ya a unos pasos." data-fr="La cavalerie jaillit de la brume et déferla comme une bourrasque. En un instant, elle était tout près." data-ja="騎兵が霧から湧き出し、烈風のように押し寄せた。瞬く間に、もう眼前に迫っていた。" data-ko="기병이 안개 속에서 쏟아져 나와 광풍처럼 밀려들었다. 눈 깜짝할 사이, 바로 코앞까지 다가와 있었다." data-pt-br="A cavalaria surgiu da névoa, avançando como um vendaval. Num instante, já estava a poucos passos." data-ru="Всадники вырвались из тумана, словно ураган, и в считаные мгновения оказались совсем рядом." data-source-id="14" data-zh="骑兵从雾里涌了出来，如狂风席卷而至，转瞬之间，已近在咫尺。" data-zh-hant="騎兵從霧裏湧了出來，如狂風席捲而至，轉瞬之間，已近在咫尺。">骑兵从雾里涌了出来，如狂风席卷而至，转瞬之间，已近在咫尺。</p><figure class="panel" data-image-slot="wg2-pro-40" data-panel="pro-40" data-scene="项羽独自迎向汉军" data-source-image="40" style="--ratio:0.5625000000;"><img alt="项羽独自迎向汉军" data-i18n-alt-ar="شيانغ يو يمضي وحده نحو جيش هان" data-i18n-alt-en="Xiang Yu walking alone toward the Han army" data-i18n-alt-es="Xiang Yu avanza solo al encuentro del ejército Han" data-i18n-alt-fr="Xiang Yu s’avance seul vers l’armée des Han" data-i18n-alt-ja="一人で漢軍に向かって歩く項羽" data-i18n-alt-ko="홀로 한군을 향해 걸어가는 항우" data-i18n-alt-pt-br="Xiang Yu avança sozinho ao encontro do exército de Han" data-i18n-alt-ru="Сян Юй один идёт навстречу ханьскому войску" data-i18n-alt-zh="项羽独自迎向汉军" data-i18n-alt-zh-hant="項羽獨自迎向漢軍" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/40.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text right prose" data-ar="رفع شيانغ يو ببطء نصله الهائل المكسور، ومضى بخطوات راسخة نحو جيش هان المتدفق. خطوة بعد خطوة، دخل الفصل الأخير من حكايته." data-en="Xiang Yu slowly raised the great broken blade in his hand and walked with steady steps to meet the oncoming Han army. Step by step, he entered the final chapter of his own story." data-es="Xiang Yu alzó despacio la enorme hoja rota que llevaba en la mano y, con paso firme, salió al encuentro de los Han que se precipitaban hacia él. Paso a paso, entró en el último capítulo de su propia historia." data-fr="Xiang Yu leva lentement l’immense lame brisée qu’il tenait à la main et, d’un pas ferme, alla au-devant des Han qui se ruaient vers lui. Pas après pas, il entra dans le dernier chapitre de sa propre histoire." data-ja="項羽は折れた大きな戦刃をゆっくりと持ち上げ、確かな足取りで、押し寄せる漢軍へ歩み出した。一歩、また一歩。自らの物語の終章へと入っていった。" data-ko="항우는 손에 든 부러진 거대한 칼을 천천히 들어 올리고, 밀려드는 한군을 향해 흔들림 없는 걸음을 내디뎠다. 한 걸음, 또 한 걸음. 자신의 이야기 마지막 장으로 걸어 들어갔다." data-pt-br="Xiang Yu ergueu devagar a enorme lâmina quebrada que segurava e, com passos firmes, foi ao encontro do exército de Han que avançava sobre ele. Passo a passo, entrou no último capítulo de sua própria história." data-ru="Сян Юй медленно поднял свой огромный сломанный клинок и твёрдым шагом пошёл навстречу ханьскому войску. Шаг за шагом он вступал в последнюю главу собственной истории." data-source-id="12" data-zh="项羽缓缓提起手中那柄折断的巨刃，迈着沉稳的步子，迎向奔涌而来的汉军。一步一步，走进了自己故事的终章。" data-zh-hant="項羽緩緩提起手中那柄折斷的巨刃，邁着沉穩的步子，迎向奔湧而來的漢軍。一步一步，走進了自己故事的終章。">项羽缓缓提起手中那柄折断的巨刃，迈着沉稳的步子，迎向奔涌而来的汉军。一步一步，走进了自己故事的终章。</p><figure class="panel" data-image-slot="wg2-pro-41" data-panel="pro-41" data-scene="汉军黑潮漫过滩头" data-source-image="41" style="--ratio:0.4248046875;"><img alt="汉军黑潮漫过滩头" data-i18n-alt-ar="المد الأسود لجيش هان يغمر الشاطئ" data-i18n-alt-en="The black tide of the Han army flooding the shore" data-i18n-alt-es="La marea negra del ejército Han inunda la ribera" data-i18n-alt-fr="La marée noire de l’armée des Han submerge la grève" data-i18n-alt-ja="岸を覆う漢軍の黒い潮" data-i18n-alt-ko="강가를 뒤덮는 한군의 검은 밀물" data-i18n-alt-pt-br="A maré negra do exército de Han inunda a praia" data-i18n-alt-ru="Чёрная волна ханьского войска затопляет отмель" data-i18n-alt-zh="汉军黑潮漫过滩头" data-i18n-alt-zh-hant="漢軍黑潮漫過灘頭" decoding="async" height="870" loading="lazy" src="images/chapter-5-wuzhui-2/41.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-addition-id="wujiang-black-tide" data-ar="كمد أسود خرق السد، غمر جيش هان الشاطئ في لحظات. ظلت ظلال أولئك الرجال، العشرين ونيف، قائمة في قلب التيار برهة، ثم ابتلعها." data-en="The Han army broke over the shore like a black tide through a breached embankment. Those twenty-odd figures stood within it for a moment, then were swallowed." data-es="El ejército Han inundó la ribera como una marea negra que hubiera roto sus diques. Aquellas veintitantas figuras se mantuvieron un momento entre las aguas, y luego fueron engullidas." data-fr="L’armée des Han submergea la grève comme une marée noire rompant ses digues. Les vingt et quelques silhouettes tinrent un moment dans ce flot, puis furent englouties." data-ja="漢軍は堤を破った黒い潮のように、たちまち岸を覆った。二十数人の影は、その流れの中にわずかなあいだ立っていたが、やがて呑み込まれた。" data-ko="한군은 둑을 무너뜨린 검은 밀물처럼 순식간에 강가를 뒤덮었다. 스무 개 남짓한 형체가 그 물결 속에 잠시 서 있다가 이내 삼켜졌다." data-pt-br="Como uma maré negra que rompesse os diques, o exército de Han inundou a praia num instante. Aquelas vinte e tantas silhuetas se mantiveram por um momento em meio à correnteza, antes de serem engolidas." data-ru="Ханьское войско, точно чёрная волна, прорвавшая плотину, вмиг затопило отмель. Два с лишним десятка силуэтов продержались в этом потоке лишь мгновение — и исчезли под ним." data-zh="汉军像决了堤的黑潮，转眼漫过滩头。那二十几道身影在潮水里站了片刻，便被吞没了。" data-zh-hant="漢軍像決了堤的黑潮，轉眼漫過灘頭。那二十幾道身影在潮水裏站了片刻，便被吞沒了。">汉军像决了堤的黑潮，转眼漫过滩头。那二十几道身影在潮水里站了片刻，便被吞没了。</p><figure class="panel" data-image-slot="wg2-03" data-panel="pro-24" data-scene="乌江船上" data-source-image="24" style="--ratio:0.5625000000;"><img alt="乌江船上" data-i18n-alt-ar="على القارب في ووجيانغ" data-i18n-alt-en="Aboard the boat on the Wujiang" data-i18n-alt-es="A bordo de la barca en el Wujiang" data-i18n-alt-fr="Dans la barque sur le Wujiang" data-i18n-alt-ja="烏江の舟の上" data-i18n-alt-ko="오강 위의 배 안" data-i18n-alt-pt-br="No barco sobre o Wujiang" data-i18n-alt-ru="В лодке на Уцзяне" data-i18n-alt-zh="乌江船上" data-i18n-alt-zh-hant="烏江船上" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/24.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="لم تكن أصوات التحام السلاح صافية رنانة كما تخيلتها ماهينا. كانت ضربات مكتومة تختلط بعواء أجش، دامية وقاسية. وبعد قليل، أخذت صيحات القتال على الضفة تتبدل؛ صارت تنازعًا وتخاطفًا، ثم صخب احتفال محموم. وحملت الريح تلك الأصوات عبر النهر، دفعة بعد أخرى: " data-en="The sound of blades meeting was nothing like the clear, ringing clash Mahina had imagined. Dull impacts mingled with hoarse howls, bloody and brutal. After a while, the cries on shore began to change: into a scramble, into a frenzy of celebration. The wind carried their voices across the river in gusts:" data-es="El choque de las armas cuerpo a cuerpo distaba mucho del sonido limpio y resonante que Mahina había imaginado. Los golpes sordos se mezclaban con aullidos roncos. Era sangriento, cruel. Al cabo de un rato, los gritos de combate en la orilla fueron cambiando: se volvieron disputa, se volvieron júbilo. El viento llevaba aquellas voces sobre el río, una ráfaga tras otra:" data-fr="Le choc des armes au corps à corps n’avait rien du son clair et sonore que Mahina avait imaginé. Les coups sourds se mêlaient aux hurlements rauques. C’était sanglant, cruel. Au bout d’un moment, les cris de combat sur la rive changèrent peu à peu de nature : ils devinrent dispute, puis liesse. Par rafales, le vent portait ces voix au-dessus du fleuve :" data-ja="刃を交える音は、マヒナが思い描いていたような、澄んだ響きではなかった。鈍い衝突音に、かすれた叫びが混じる。血なまぐさく、残酷だった。しばらくすると、岸の鬨の声は次第に様相を変えた。奪い合う声へ、狂喜の声へ。風がその声を、幾度も川面の向こうから運んできた。" data-ko="칼과 칼이 맞붙는 소리는 마히나가 상상하던 것처럼 맑고 쨍하지 않았다. 둔탁한 충돌음에 목이 쉰 울부짖음이 뒤섞였다. 피비린내 나고 잔혹했다. 얼마 뒤 강가의 함성이 조금씩 다른 소리로 변했다. 서로 빼앗는 소리로, 미친 듯이 환호하는 소리로. 바람이 그 목소리들을 강물 너머로 실어 왔다." data-pt-br="O som das armas no combate corpo a corpo estava longe de ser tão límpido e ressoante quanto Mahina imaginara. Impactos surdos se misturavam a uivos roucos. Era sangrento e cruel. Depois de algum tempo, os gritos de combate na margem foram mudando: tornaram-se disputa, tornaram-se euforia. O vento carregava aquelas vozes sobre o rio, uma rajada após outra:" data-ru="Звуки ближнего боя оказались совсем не такими звонкими и отчётливыми, как представляла себе Юэя. Глухие удары смешивались с хриплыми воплями — кроваво и жестоко. Спустя некоторое время боевые крики на берегу стали меняться: теперь в них слышались споры из-за добычи и исступлённое ликование. Ветер порывами доносил эти голоса через реку:" data-source-id="16" data-zh="短兵相接的声音，远没有月牙儿想象中那样清脆响亮。沉闷的撞击声混着嘶哑的嚎叫，血腥而残酷。过了一会儿，岸上的喊杀声渐渐变了味，变成争抢，变成狂欢。风把那些声音一阵阵送过江面：" data-zh-hant="短兵相接的聲音，遠沒有月牙兒想象中那樣清脆響亮。沉悶的撞擊聲混着嘶啞的嚎叫，血腥而殘酷。過了一會兒，岸上的喊殺聲漸漸變了味，變成爭搶，變成狂歡。風把那些聲音一陣陣送過江面：">短兵相接的声音，远没有月牙儿想象中那样清脆响亮。沉闷的撞击声混着嘶哑的嚎叫，血腥而残酷。过了一会儿，岸上的喊杀声渐渐变了味，变成争抢，变成狂欢。风把那些声音一阵阵送过江面：</p><p class="text speech right" data-source-id="17"><span class="other" data-ar="«هنا! هذه القطعة لي——!»" data-en="“Here! This piece is mine—!”" data-es="«¡Aquí! ¡Este pedazo es mío…!»" data-fr="« Ici ! Ce morceau est à moi — ! »" data-ja="「ここだ！　これは俺のものだ——！」" data-ko="“여기다! 이 조각은 내 거야——!”" data-pt-br="“Aqui! Este pedaço é meu —!”" data-ru="«Здесь! Этот кусок — мой!»" data-zh="“在这儿！这块是我的——！”" data-zh-hant="“在這兒！這塊是我的——！”">“在这儿！这块是我的——！”</span></p><p class="text speech right" data-source-id="18"><span class="other" data-ar="«أعطني قطعة!»" data-en="“Give me a piece!”" data-es="«¡Dame un pedazo!»" data-fr="« Donne-m’en un morceau ! »" data-ja="「俺にもひとかけよこせ！」" data-ko="“나도 한 조각 줘!”" data-pt-br="“Me dá um pedaço!”" data-ru="«И мне кусок!»" data-zh="“分我一块！”" data-zh-hant="“分我一塊！”">“分我一块！”</span></p><p class="text left prose" data-ar="أشاحت ماهينا بوجهها، فلم تعد تطيق النظر." data-en="Mahina turned her head away. She could not bear to watch." data-es="Mahina volvió la cara, incapaz de seguir mirando." data-fr="Mahina détourna la tête, incapable de regarder davantage." data-ja="マヒナは顔を背けた。もう見ていられなかった。" data-ko="마히나는 고개를 돌렸다. 더는 차마 볼 수 없었다." data-pt-br="Mahina virou o rosto, sem suportar continuar olhando." data-ru="Юэя отвернулась, не в силах больше смотреть." data-source-id="19" data-zh="月牙儿别过头去,不忍再看。" data-zh-hant="月牙兒別過頭去,不忍再看。">月牙儿别过头去,不忍再看。</p><figure class="panel" data-image-slot="wg2-pro-25" data-panel="pro-25" data-scene="青年望向岸上" data-source-image="25" style="--ratio:0.5625000000;"><img alt="青年望向岸上" data-i18n-alt-ar="الشاب ينظر إلى الضفة" data-i18n-alt-en="The young man looking toward the shore" data-i18n-alt-es="El joven mira la orilla" data-i18n-alt-fr="Le jeune homme regarde la rive" data-i18n-alt-ja="岸を見つめる若者" data-i18n-alt-ko="강가를 바라보는 젊은이" data-i18n-alt-pt-br="O jovem olha para a margem" data-i18n-alt-ru="Юноша смотрит на берег" data-i18n-alt-zh="青年望向岸上" data-i18n-alt-zh-hant="青年望向岸上" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/25.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text right prose" data-ar="ظل الشاب واقفًا في مكانه، هادئ الملامح، ينظر إلى الضفة من دون أن يتحرك." data-en="The young man still stood there, his face calm, gazing at the shore without moving." data-es="El joven seguía de pie, inmóvil, contemplando la orilla con expresión serena." data-fr="Le jeune homme était toujours debout, immobile, les yeux fixés sur la rive, le visage calme." data-ja="若者はなおそこに立ち、穏やかな表情のまま、身じろぎもせず岸を見つめていた。" data-ko="젊은이는 여전히 그 자리에 서 있었다. 평온한 얼굴로, 미동도 없이 강가를 바라보고 있었다." data-pt-br="O jovem permanecia de pé, imóvel, contemplando a margem com o rosto sereno." data-ru="Юноша всё так же стоял на месте и неподвижно смотрел на берег. Лицо его оставалось спокойным." data-source-id="20" data-zh="青年依旧立在那里,神色平静,一动不动地望着岸上。" data-zh-hant="青年依舊立在那裏,神色平靜,一動不動地望着岸上。">青年依旧立在那里,神色平静,一动不动地望着岸上。</p><figure class="panel" data-image-slot="wg2-04" data-panel="pro-26" data-scene="汉字大旗" data-source-image="26" style="--ratio:0.5664062500;"><img alt="汉字大旗" data-i18n-alt-ar="راية كبيرة تحمل اسم «هان»" data-i18n-alt-en="A great banner bearing the character for Han" data-i18n-alt-es="El gran estandarte con la palabra «Han»" data-i18n-alt-fr="Le grand étendard portant le mot « Han »" data-i18n-alt-ja="『漢』の字を掲げた大旗" data-i18n-alt-ko="‘한(漢)’ 자가 쓰인 커다란 깃발" data-i18n-alt-pt-br="A grande bandeira com a palavra “Han”" data-i18n-alt-ru="Большое знамя с иероглифом «Хань»" data-i18n-alt-zh="汉字大旗" data-i18n-alt-zh-hant="漢字大旗" decoding="async" height="1160" loading="lazy" src="images/chapter-5-wuzhui-2/26.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text right prose" data-addition-id="han-banner-gaze" data-ar="تبعت ماهينا نظره، فاكتشفت أنه لا يحدق في تلك الفوضى، بل في الراية الكبيرة التي تحمل اسم «هان»، ترتفع وتهبط بين الضباب. ظل ينظر إليها طويلًا، طويلًا." data-en="Following his gaze, Mahina realized that he was watching not the chaos, but the great banner bearing the character for Han as it rose and fell in the fog. He watched for a long, long time." data-es="Al seguir su mirada, Mahina descubrió que no observaba aquel caos, sino el gran estandarte con la palabra «Han» que ondulaba entre la niebla. Lo miró durante mucho, mucho tiempo." data-fr="En suivant son regard, Mahina comprit qu’il ne contemplait pas le chaos, mais le grand étendard portant le mot « Han », qui ondulait dans la brume. Il le regarda longtemps, très longtemps." data-ja="その視線をたどり、マヒナは気づいた。彼が見つめているのは、あの混乱ではない。霧の中でうねる、『漢』の一字を掲げた大旗だった。彼はいつまでも、いつまでも見つめていた。" data-ko="그 시선을 따라간 마히나는 그가 혼란스러운 광경을 보는 것이 아님을 알았다. 안개 속에서 오르내리는, ‘한(漢)’ 자가 쓰인 커다란 깃발이었다. 그는 오래도록, 아주 오래도록 바라보았다." data-pt-br="Ao seguir o olhar dele, Mahina percebeu que ele não observava a confusão, mas a grande bandeira com a palavra “Han”, que ondulava na névoa. Ele a fitou por muito, muito tempo." data-ru="Проследив за его взглядом, Юэя поняла: он смотрит не на ту свалку, а на огромное знамя с иероглифом «Хань», колыхавшееся в тумане. Он смотрел долго. Очень долго." data-zh="顺着他的目光,月牙儿发现他盯着的不是那片混乱,而是那面在雾中起伏的“汉”字大旗。他看了很久,很久。" data-zh-hant="順着他的目光,月牙兒發現他盯着的不是那片混亂,而是那面在霧中起伏的“漢”字大旗。他看了很久,很久。">顺着他的目光,月牙儿发现他盯着的不是那片混乱,而是那面在雾中起伏的“汉”字大旗。他看了很久,很久。</p><figure class="panel" data-image-slot="wg2-pro-39" data-panel="pro-39" data-scene="滩头上的乌骓" data-source-image="39" style="--ratio:0.5625000000;"><img alt="滩头上的乌骓" data-i18n-alt-ar="ووتشوي على الشاطئ" data-i18n-alt-en="Wuzhui on the shore" data-i18n-alt-es="Wuzhui en la ribera" data-i18n-alt-fr="Wuzhui sur la grève" data-i18n-alt-ja="岸辺の烏騅" data-i18n-alt-ko="강가에 남은 오추" data-i18n-alt-pt-br="Wuzhui na praia" data-i18n-alt-ru="Учжуй на отмели" data-i18n-alt-zh="滩头上的乌骓" data-i18n-alt-zh-hant="灘頭上的烏騅" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/39.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="كان ووتشوي لا يزال على الشاطئ." data-en="Wuzhui was still on the shore." data-es="Wuzhui seguía en la ribera." data-fr="Sur la grève, Wuzhui était encore là." data-ja="岸辺には、まだ烏騅がいた。" data-ko="강가에는 아직 오추가 있었다." data-pt-br="Na praia, Wuzhui ainda estava lá." data-ru="Учжуй всё ещё был на отмели." data-source-id="22" data-zh="滩头上，乌骓还在。" data-zh-hant="灘頭上，烏騅還在。">滩头上，乌骓还在。</p><p class="text left prose" data-ar="لم يصعد إلى القارب، وأبى أن يرحل. كان يرفع قائمتيه الأماميتين نحو الجهة التي اختفى فيها صاحبه، ويطلق صهيلًا طويلًا إثر صهيل، ولا يبرح مكانه. وعند أقصى الضباب، أصدر الظل الهائل في الأفق فجأة طنينًا مكتومًا، كزفرة مديدة، وقع تمامًا في الفسحة بين صهيلين." data-en="He had not boarded the boat, and would not leave. He only reared toward the place where his master had vanished, neighing again and again, lingering there. Beyond the fog, the immense shadow on the horizon suddenly gave a low insect cry, like a long sigh, falling precisely into the silence between the horse’s calls." data-es="No había subido a la barca y tampoco quería marcharse. Se alzaba sobre las patas traseras en la dirección por la que había desaparecido su amo y lanzaba un largo relincho tras otro, sin alejarse. Al fondo de la niebla, la sombra gigantesca del horizonte emitió de pronto un zumbido sordo, como un suspiro prolongado, justo entre dos relinchos." data-fr="Il n’était pas monté dans la barque et refusait de partir. Il se cabrait dans la direction où son maître avait disparu, poussant un long hennissement après l’autre, sans s’éloigner. Au bout de la brume, l’ombre gigantesque à l’horizon émit soudain un cri d’insecte assourdi, tel un long soupir, qui vint se glisser exactement entre deux hennissements." data-ja="舟には乗らず、立ち去ろうともしない。主人の消えた方へ前脚を上げ、繰り返し長くいななき、その場を離れなかった。霧の果て、空の際に立つ巨大な影が、不意に低い虫の声を上げた。長いため息のようなその声は、ちょうど馬のいななきの合間に落ちた。" data-ko="배에도 오르지 않았고 떠나려 하지도 않았다. 그저 주인이 사라진 쪽을 향해 앞발을 치켜들고, 길게 울고 또 울며 오래도록 그 자리를 지켰다. 안개 끝, 하늘가의 거대한 그림자가 문득 낮고 둔중한 벌레 울음소리를 냈다. 긴 한숨 같은 그 소리는, 말 울음이 잦아든 틈으로 꼭 맞게 내려앉았다." data-pt-br="Não havia embarcado e se recusava a partir. Empinava-se na direção em que o dono desaparecera e soltava um longo relincho após o outro, sem ir embora. No fim da névoa, a sombra gigantesca no horizonte emitiu de repente um zumbido abafado, como um suspiro demorado, que veio se encaixar entre dois relinchos." data-ru="Он не взошёл на лодку и не хотел уходить. Поднимаясь на дыбы в ту сторону, где исчез его хозяин, он снова и снова протяжно ржал, не покидая берега. За краем тумана огромная тень у горизонта вдруг издала глухой гул насекомого, похожий на долгий вздох. Он пришёлся как раз на паузу между криками коня." data-source-id="23" data-zh="它没有上船，也不肯走，只是朝着主人消失的方向扬起前蹄，一声又一声地长嘶，久久不去。雾的尽头，天边那个巨大的影子突然发出一声沉闷的虫鸣，像一声绵长的叹息，正正落在马嘶的间隙里。" data-zh-hant="它沒有上船，也不肯走，只是朝着主人消失的方向揚起前蹄，一聲又一聲地長嘶，久久不去。霧的盡頭，天邊那個巨大的影子突然發出一聲沉悶的蟲鳴，像一聲綿長的嘆息，正正落在馬嘶的間隙裏。">它没有上船，也不肯走，只是朝着主人消失的方向扬起前蹄，一声又一声地长嘶，久久不去。雾的尽头，天边那个巨大的影子突然发出一声沉闷的虫鸣，像一声绵长的叹息，正正落在马嘶的间隙里。</p><p class="text left prose" data-ar="صهيل حصان، وطنين حشرة. نداء، وجواب." data-en="A horse’s neigh. An insect’s cry. A call, an answer." data-es="Un relincho, un zumbido. Una llamada, una respuesta." data-fr="Un hennissement, un cri d’insecte. Un appel, une réponse." data-ja="馬のいななき。虫の声。呼びかけ、応える。" data-ko="한 번은 말이 울고, 한 번은 벌레가 울었다. 부르고, 답했다." data-pt-br="Um relincho, um zumbido. Um chamado, uma resposta." data-ru="Ржание коня. Гул насекомого. Зов — и ответ." data-source-id="24" data-zh="一声马嘶，一声虫鸣。一应，一答。" data-zh-hant="一聲馬嘶，一聲蟲鳴。一應，一答。">一声马嘶，一声虫鸣。一应，一答。</p><figure aria-hidden="true" class="scene-break" data-scene-transition="wujiang-before-conversation">
+<img alt="" src="assets/cloud-insect-logo-v4.2.03.png"/>
+</figure><figure class="panel" data-image-slot="wg2-05" data-panel="pro-27" data-scene="月牙儿与青年" data-source-image="27" style="--ratio:0.5625000000;"><img alt="月牙儿与青年" data-i18n-alt-ar="ماهينا والشاب" data-i18n-alt-en="Mahina and the young man" data-i18n-alt-es="Mahina y el joven" data-i18n-alt-fr="Mahina et le jeune homme" data-i18n-alt-ja="マヒナと若者" data-i18n-alt-ko="마히나와 젊은이" data-i18n-alt-pt-br="Mahina e o jovem" data-i18n-alt-ru="Юэя и юноша" data-i18n-alt-zh="月牙儿与青年" data-i18n-alt-zh-hant="月牙兒與青年" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/27.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-addition-id="boat-dawn-stillness" data-ar="أخذ ضوء النهار يزداد شيئًا فشيئًا، وراح الضباب فوق النهر ينقشع ببطء. جلس الملاح الشاب عند مقدمة القارب، ساكنًا كتمثال." data-en="The sky was growing light, and the fog over the river slowly thinned. The young boatman sat at the bow, as still as a statue." data-es="El cielo fue clareando y la niebla del río comenzó a disiparse. El joven barquero estaba sentado en la proa, tan quieto como una estatua." data-fr="Le jour se leva peu à peu et la brume du fleuve commença à se dissiper. Le jeune passeur était assis à la proue, aussi tranquille qu’une statue." data-ja="空は少しずつ明るみ、川を覆う霧もゆっくりと晴れていった。若い船頭は舳先に座り、彫像のように静かだった。" data-ko="하늘이 차츰 밝아지고, 강을 덮은 안개도 서서히 걷혔다. 젊은 뱃사공은 뱃머리에 앉아 있었다. 조각상처럼 고요했다." data-pt-br="O céu clareou aos poucos, e a névoa sobre o rio começou a se dissipar. O jovem barqueiro estava sentado na proa, quieto como uma estátua." data-ru="Небо понемногу светлело, туман над рекой медленно рассеивался. Молодой лодочник сидел на носу, безмолвный, словно изваяние." data-zh="天光渐渐放亮，江上的雾气也缓缓散去。年轻的船夫坐在船头，安静得像一尊塑像。" data-zh-hant="天光漸漸放亮，江上的霧氣也緩緩散去。年輕的船伕坐在船頭，安靜得像一尊塑像。">天光渐渐放亮，江上的雾气也缓缓散去。年轻的船夫坐在船头，安静得像一尊塑像。</p><p class="text speech left" data-source-id="26"><span class="moon" data-ar="«…ما اسمك؟»" data-en="“…What’s your name?”" data-es="«…¿Cómo se llama?»" data-fr="« … Comment vous appelez-vous ? »" data-ja="「……名前は、何ていうの？」" data-ko="“……이름이 뭐예요?”" data-pt-br="“…Como você se chama?”" data-ru="«…Как тебя зовут?»" data-zh="“……你叫什么名字？”" data-zh-hant="“……你叫什麼名字？”">“……你叫什么名字？”</span><span class="i18n-fragment" data-ar=" سألت ماهينا بصوت خافت، كأنها لم ترد إلا كسر الصمت في القارب." data-en=" Mahina asked softly, as if she wanted only to break the silence on the boat." data-es=" preguntó Mahina en voz baja, como si solo quisiera romper el silencio de la barca." data-fr=" demanda doucement Mahina, comme si elle voulait seulement rompre le silence de la barque." data-ja="マヒナは小声で尋ねた。ただ、舟の沈黙を破りたかっただけのようだった。" data-ko=" 마히나가 나직이 물었다. 그저 배 안의 침묵을 깨고 싶은 듯했다." data-pt-br=" perguntou Mahina em voz baixa, como se quisesse apenas quebrar o silêncio do barco." data-ru=" — тихо спросила Юэя, словно желая лишь нарушить царившую в лодке тишину." data-zh="月牙儿轻声问，似乎只是想打破船上的沉默。" data-zh-hant="月牙兒輕聲問，似乎只是想打破船上的沉默。">月牙儿轻声问，似乎只是想打破船上的沉默。</span></p><p class="text right prose" data-ar="لم يجب الشاب. ظل ينظر إلى راية هان، وقال كأنه يحدث نفسه، أو كأنه يسألها: " data-en="The young man did not answer. Still watching the Han banner, he spoke as if to himself, or as if asking her:" data-es="El joven no respondió. Seguía mirando el estandarte Han y, como si hablara consigo mismo o le preguntara a ella, dijo:" data-fr="Le jeune homme ne répondit pas. Il regardait toujours l’étendard des Han, comme s’il se parlait à lui-même, ou lui posait la question :" data-ja="若者は答えなかった。漢の旗を見つめたまま、独り言のように、彼女に問うように言った。" data-ko="젊은이는 대답하지 않았다. 여전히 한나라 깃발을 바라보며, 혼잣말 같기도 하고 그녀에게 묻는 것 같기도 한 말을 했다." data-pt-br="O jovem não respondeu. Continuava olhando a bandeira de Han, como se falasse consigo mesmo, ou perguntasse a ela:" data-ru="Юноша не ответил. По-прежнему глядя на ханьское знамя, он произнёс — то ли обращаясь к самому себе, то ли спрашивая её:" data-source-id="27" data-zh="青年没有回答。他仍望着那面汉旗，像是自言自语，又像是在问她：" data-zh-hant="青年沒有回答。他仍望着那面漢旗，像是自言自語，又像是在問她：">青年没有回答。他仍望着那面汉旗，像是自言自语，又像是在问她：</p><p class="text speech right" data-source-id="28"><span class="other" data-ar="«إذا كانت مشيئة السماء لا ترد، فلماذا يقودنا القدر إلى استراق النظر في القدر؟»" data-en="“If Heaven’s will cannot be defied, why does fate lead us here to glimpse fate itself?”" data-es="«Si no se puede desafiar la voluntad del Cielo, ¿por qué nos guía el destino a contemplar el destino?»" data-fr="« Si l’on ne peut aller contre la volonté du Ciel, pourquoi le destin nous guide-t-il pour entrevoir le destin ? »" data-ja="「天意に逆らえぬのなら、運命はなぜ我々を導き、運命を垣間見せるのだろう。」" data-ko="“하늘의 뜻을 거스를 수 없다면, 운명은 어찌하여 우리를 이끌어 운명을 엿보게 하는 것일까.”" data-pt-br="“Se não podemos contrariar a vontade do Céu, por que o destino nos guia para vislumbrar o destino?”" data-ru="«Раз воле Неба нельзя противиться, зачем же судьба побуждает нас заглянуть в саму судьбу?»" data-zh="“既然天意不可违，命运又为何要指引我们来窥探命运？”" data-zh-hant="“既然天意不可違，命運又爲何要指引我們來窺探命運？”">“既然天意不可违，命运又为何要指引我们来窥探命运？”</span></p><p class="text right prose" data-ar="ومضى وقت طويل قبل أن يلتفت. وحين رأى الحيرة على وجهها، ارتسمت على وجهه فجأة ابتسامة خفيفة." data-en="Only after a long while did he turn. Seeing her bewildered face, he suddenly gave a faint smile." data-es="Tardó un buen rato en volver la cabeza. Al ver su expresión desconcertada, esbozó de pronto una leve sonrisa." data-fr="Ce ne fut qu’après un long moment qu’il tourna la tête. En voyant son air déconcerté, il eut soudain un léger sourire." data-ja="長い間を置いてから、彼はようやく振り返った。ぽかんとした彼女の顔を見て、不意にかすかな笑みを浮かべた。" data-ko="한참 뒤에야 그가 돌아보았다. 어리둥절한 마히나의 얼굴을 보고 문득 엷은 미소를 지었다." data-pt-br="Só depois de um bom tempo ele virou a cabeça. Ao ver a expressão perdida dela, esboçou de repente um leve sorriso." data-ru="Лишь спустя долгое время он обернулся и, увидев её растерянное лицо, вдруг едва заметно улыбнулся." data-source-id="29" data-zh="过了好一会儿，他才回过头，看见她一脸茫然的样子，忽然淡淡一笑。" data-zh-hant="過了好一會兒，他纔回過頭，看見她一臉茫然的樣子，忽然淡淡一笑。">过了好一会儿，他才回过头，看见她一脸茫然的样子，忽然淡淡一笑。</p><p class="text speech right" data-source-id="30"><span class="other" data-ar="«يبدو أن هذه أول مرة تسيرين فيها بين السحاب.»" data-en="“It seems this is your first walk through the clouds.”" data-es="«Parece que es la primera vez que camina usted entre las nubes.»" data-fr="« Il semble que ce soit la première fois que vous marchez parmi les nuages. »" data-ja="「どうやら、雲の中を歩くのは初めてのようだ。」" data-ko="“보아하니 구름 속을 걷는 것은 처음인 모양이오.”" data-pt-br="“Parece que é a primeira vez que você caminha entre as nuvens.”" data-ru="«Похоже, ты впервые путешествуешь среди облаков»." data-zh="“看来，你是头一回于云中行走。”" data-zh-hant="“看來，你是頭一回於雲中行走。”">“看来，你是头一回于云中行走。”</span></p><p class="text right prose" data-ar="تنهد." data-en="He sighed." data-es="Suspiró." data-fr="Il soupira." data-ja="彼はため息をついた。" data-ko="그는 한숨을 쉬었다." data-pt-br="Ele suspirou." data-ru="Он вздохнул." data-source-id="31" data-zh="他叹了口气。" data-zh-hant="他嘆了口氣。">他叹了口气。</p><p class="text speech right" data-source-id="32"><span class="other" data-ar="«لست أنا أيضًا إلا رجلًا من عامة الناس. مجرد فلاح في زمن الفوضى، بعد سقوط بيت هان. ولا أدري لماذا حظيت أنا بالذات بهذا الشرف، أن أكون من سكان السحاب، وأن آتي إلى ضفة ووجيانغ هذه لأرى سيد تشو المهيمن.»" data-en="“I am only a common man myself. A farmer in a time of turmoil, after the fall of the Han. I do not know why I, of all people, should have the honor of coming as a Cloud Dweller to the banks of the Wujiang, to see the Hegemon-King of Chu.”" data-es="«Yo no soy más que un hombre del pueblo. Un campesino de estos tiempos revueltos, tras la caída de la dinastía Han. No sé por qué me ha correspondido a mí este honor: venir como habitante de las nubes a la orilla del Wujiang y conocer al Rey Hegemón de Chu.»" data-fr="« Je ne suis moi-même qu’un homme du peuple. Un simple paysan de ces temps troublés, après la chute de la maison Han. J’ignore pourquoi cet honneur m’échoit : pouvoir venir au bord du Wujiang, en tant qu’Habitant des nuages, rencontrer le Roi-hégémon du Chu. »" data-ja="「私も、ただの民の一人にすぎない。漢の世が倒れたあとの乱世を生きる、一介の農夫だ。なぜ私にこの栄誉が与えられたのかはわからない。雲中人となって、この烏江のほとりへ来て、楚の覇王にお会いできるとは。」" data-ko="“나 역시 한낱 백성에 불과하오. 한나라 천하가 무너진 뒤, 난세를 살아가는 농부일 뿐이지. 어찌하여 하필 내게 이런 영광이 주어졌는지는 모르겠소. 운중인이 되어 이 오강 가에 와서, 초패왕을 뵙게 되다니.”" data-pt-br="“Eu também não passo de um homem do povo. Apenas um agricultor destes tempos conturbados, depois da queda da dinastia Han. Não sei por que coube justamente a mim a honra de vir, como Habitante das Nuvens, à margem do Wujiang, conhecer o Rei-Hegemônico de Chu.”" data-ru="«Я и сам всего лишь простолюдин. После падения дома Хань — обычный земледелец в смутные времена. Не ведаю, почему именно мне выпала честь стать Облачным человеком, прийти сюда, к Уцзяну, и увидеть самого Властителя Чу»." data-zh="“我也不过是一介草民。汉家天下倾覆之后，乱世里的一个农夫罢了。也不知为何偏偏是我有此荣幸，能以云中人之身，来这乌江边，见一见楚霸王。”" data-zh-hant="“我也不過是一介草民。漢家天下傾覆之後，亂世裏的一個農夫罷了。也不知爲何偏偏是我有此榮幸，能以雲中人之身，來這烏江邊，見一見楚霸王。”">“我也不过是一介草民。汉家天下倾覆之后，乱世里的一个农夫罢了。也不知为何偏偏是我有此荣幸，能以云中人之身，来这乌江边，见一见楚霸王。”</span></p><figure class="panel" data-image-slot="wg2-pro-28" data-panel="pro-28" data-scene="刘秀近景" data-source-image="28" style="--ratio:0.5317382812;"><img alt="刘秀近景" data-i18n-alt-ar="لقطة قريبة لليو شيو" data-i18n-alt-en="A close view of Liu Xiu" data-i18n-alt-es="Liu Xiu en primer plano" data-i18n-alt-fr="Gros plan sur Liu Xiu" data-i18n-alt-ja="劉秀のクローズアップ" data-i18n-alt-ko="가까이서 본 유수" data-i18n-alt-pt-br="Liu Xiu em primeiro plano" data-i18n-alt-ru="Лю Сю крупным планом" data-i18n-alt-zh="刘秀近景" data-i18n-alt-zh-hant="劉秀近景" decoding="async" height="1089" loading="lazy" src="images/chapter-5-wuzhui-2/28.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/><details class="history-card" data-history-person="liu-xiu" style="--history-card-left:32%; --history-card-bottom:7%;"><summary data-i18n-title-ar="انقر لعرض نبذة عن الشخصية" data-i18n-title-en="Click to view biography" data-i18n-title-es="Haz clic para ver la biografía" data-i18n-title-fr="Cliquer pour voir la biographie" data-i18n-title-ja="クリックして人物紹介を表示" data-i18n-title-ko="클릭하여 인물 소개 보기" data-i18n-title-pt-br="Clique para ver a biografia" data-i18n-title-ru="Нажмите, чтобы прочитать краткую биографию" data-i18n-title-zh="点击查看人物简介" data-i18n-title-zh-hant="點擊查看人物簡介" title="点击查看人物简介"><span class="history-card-title-row"><span class="history-card-kicker" data-ar="غوانغ وو، إمبراطور هان" data-en="Emperor Guangwu of Han" data-es="Emperador Guangwu de Han" data-fr="Empereur Guangwu des Han" data-ja="漢の光武帝" data-ko="한 광무제" data-pt-br="Imperador Guangwu de Han" data-ru="Ханьский император Гуанъу" data-zh="汉光武帝" data-zh-hant="漢光武帝">汉光武帝</span><span aria-hidden="true" class="history-card-action">+</span></span><span class="history-card-identity"><span class="history-card-name" data-ar="ليو شيو" data-en="Liu Xiu" data-es="Liu Xiu" data-fr="Liu Xiu" data-ja="劉秀" data-ko="유수" data-pt-br="Liu Xiu" data-ru="Лю Сю" data-zh="刘秀" data-zh-hant="劉秀">刘秀</span><span class="history-card-courtesy" data-ar="اسمه الأدبي ونشو" data-en="Courtesy name: Wenshu" data-es="Nombre de cortesía: Wenshu" data-fr="Nom de courtoisie : Wenshu" data-ja="字は文叔" data-ko="자는 문숙" data-pt-br="Nome de cortesia: Wenshu" data-ru="Второе имя — Вэньшу" data-zh="字文叔" data-zh-hant="字文叔">字文叔</span></span></summary><div class="history-card-detail"><p data-ar="اسمه الأدبي ونشو، من تساييانغ في نانيانغ. فلح الأرض بيديه في شبابه، ثم رفع راية القتال في زمن الفوضى، وأعاد حكم هان، واتخذ لويانغ عاصمة. وعرفت دولته في التاريخ باسم هان الشرقية. لقبه بعد الوفاة الإمبراطور غوانغ وو، واسمه المعبدي شيزو." data-en="Courtesy name Wenshu; a native of Caiyang in Nanyang. He worked the fields in his early years, then raised an army amid the turmoil, restored the Han dynasty, and established his capital at Luoyang. His dynasty is known to history as the Eastern Han. His posthumous title was Emperor Guangwu; his temple name, Shizu." data-es="De nombre de cortesía Wenshu, nació en Caiyang, Nanyang. En su juventud trabajó la tierra con sus propias manos. Más tarde se alzó en armas en tiempos de caos, restauró la dinastía Han y estableció la capital en Luoyang. Esta dinastía se conoce como Han Oriental. Su nombre póstumo fue emperador Guangwu y su nombre de templo, Shizu." data-fr="De son nom de courtoisie Wenshu, il était originaire de Caiyang, dans la région de Nanyang. Dans sa jeunesse, il cultiva lui-même la terre. Il prit ensuite les armes en des temps troublés, rétablit la dynastie Han et fixa sa capitale à Luoyang. Cette dynastie est connue sous le nom de Han orientaux. Son nom posthume fut empereur Guangwu et son nom de temple, Shizu." data-ja="字は文叔。南陽郡蔡陽の人。若いころは自ら田畑を耕し、のちに乱世の中で挙兵、漢室を再興して洛陽に都を定めた。歴史上、後漢と呼ばれる。諡号は光武皇帝、廟号は世祖。" data-ko="자는 문숙. 남양 채양 사람이다. 젊어서는 직접 밭을 갈았고, 뒤에 난세 속에서 군사를 일으켜 한 왕실을 재건하고 낙양에 도읍을 정했다. 역사에서는 동한이라 부른다. 시호는 광무황제, 묘호는 세조다." data-pt-br="De nome de cortesia Wenshu, era natural de Caiyang, em Nanyang. Na juventude, cultivou a terra com as próprias mãos. Mais tarde, ergueu-se em armas em tempos de caos, restaurou a dinastia Han e estabeleceu a capital em Luoyang. Essa dinastia ficou conhecida como Han Oriental. Seu nome póstumo foi imperador Guangwu, e seu nome de templo, Shizu." data-ru="Второе имя — Вэньшу. Родом из Цайяна, округ Наньян. В молодости сам возделывал землю, затем в годы смуты поднял войска и восстановил династию Хань со столицей в Лояне; в истории она известна как Восточная Хань. Посмертное имя — император Гуанъу, храмовое имя — Шицзу." data-zh="字文叔，南阳蔡阳人。早年躬耕田亩，后于乱世起兵，重建汉室，定都洛阳，史称东汉。谥光武皇帝，庙号世祖。" data-zh-hant="字文叔，南陽蔡陽人。早年躬耕田畝，後於亂世起兵，重建漢室，定都洛陽，史稱東漢。諡光武皇帝，廟號世祖。">字文叔，南阳蔡阳人。早年躬耕田亩，后于乱世起兵，重建汉室，定都洛阳，史称东汉。谥光武皇帝，庙号世祖。</p></div></details></figure><p class="text speech right" data-source-id="33"><span class="other" data-ar="«اسم عائلتي ليو، واسمي شيو، واسمي الأدبي ونشو.»" data-en="“My family name is Liu, my given name Xiu. My courtesy name is Wenshu.”" data-es="«Mi apellido es Liu y mi nombre, Xiu. Mi nombre de cortesía es Wenshu.»" data-fr="« Mon nom de famille est Liu, mon prénom Xiu, et mon nom de courtoisie Wenshu. »" data-ja="「姓は劉、名は秀。字は文叔という。」" data-ko="“성은 유, 이름은 수, 자는 문숙이라 하오.”" data-pt-br="“Meu sobrenome é Liu, meu nome é Xiu, e meu nome de cortesia é Wenshu.”" data-ru="«Моя фамилия Лю, имя — Сю, второе имя — Вэньшу»." data-zh="“在下姓刘，名秀，字文叔。”" data-zh-hant="“在下姓劉，名秀，字文叔。”">“在下姓刘，名秀，字文叔。”</span></p><figure class="panel" data-image-slot="wg2-06" data-panel="pro-29" data-scene="月牙儿听见刘秀的名字" data-source-image="29" style="--ratio:0.5625000000;"><img alt="月牙儿听见刘秀的名字" data-i18n-alt-ar="ماهينا تسمع اسم ليو شيو" data-i18n-alt-en="Mahina hearing Liu Xiu’s name" data-i18n-alt-es="Mahina oye el nombre de Liu Xiu" data-i18n-alt-fr="Mahina entend le nom de Liu Xiu" data-i18n-alt-ja="劉秀の名を聞くマヒナ" data-i18n-alt-ko="유수의 이름을 듣는 마히나" data-i18n-alt-pt-br="Mahina ouve o nome de Liu Xiu" data-i18n-alt-ru="Юэя слышит имя Лю Сю" data-i18n-alt-zh="月牙儿听见刘秀的名字" data-i18n-alt-zh-hant="月牙兒聽見劉秀的名字" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/29.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text speech left" data-source-id="35"><span class="moon" data-ar="«ليو شيو؟!»" data-en="“Liu Xiu?!”" data-es="«¿Liu Xiu?!»" data-fr="« Liu Xiu ?! »" data-ja="「劉秀？！」" data-ko="“유수?!”" data-pt-br="“Liu Xiu?!”" data-ru="«Лю Сю?!" data-zh="“刘秀？！”" data-zh-hant="“劉秀？！”">“刘秀？！”</span><span class="i18n-fragment" data-ar=" شهقت ماهينا من الدهشة، " data-en=" Mahina exclaimed, startled. " data-es=" exclamó Mahina, asombrada. " data-fr=" s’exclama Mahina, stupéfaite. " data-ja="マヒナは仰天した。" data-ko=" 마히나는 깜짝 놀랐다. " data-pt-br=" exclamou Mahina, espantada. " data-ru=" — ахнула Юэя. — " data-zh="月牙儿大惊，" data-zh-hant="月牙兒大驚，">月牙儿大惊，</span><span class="moon" data-ar="«غوانغ وو من هان——!»" data-en="“Guangwu of Han—!”" data-es="«¡Guangwu de Han…!»" data-fr="« Guangwu des Han — ! »" data-ja="「漢の光武——！」" data-ko="“한 광무——!”" data-pt-br="“Guangwu de Han —!”" data-ru="Гуанъу Ханьский—!»" data-zh="“汉光武——！”" data-zh-hant="“漢光武——！”">“汉光武——！”</span></p><p class="text left prose" data-ar="وفي اللحظة التي ارتفع فيها صوتها، اسود العالم." data-en="The instant her voice rose, the world went black." data-es="En el instante en que se elevó su voz, el mundo se oscureció." data-fr="À l’instant où sa voix s’éleva, le monde devint noir." data-ja="その声が高まった瞬間、世界は暗転した。" data-ko="그 목소리가 높아진 순간, 세상이 까맣게 변했다." data-pt-br="No instante em que sua voz se elevou, o mundo escureceu." data-ru="Её голос взлетел — и в тот же миг мир погас." data-source-id="36" data-zh="话音扬起的一瞬,世界黑了。" data-zh-hant="話音揚起的一瞬,世界黑了。">话音扬起的一瞬,世界黑了。</p><figure aria-hidden="true" class="scene-break" data-scene-transition="wujiang-to-workshop">
+<img alt="" src="assets/cloud-insect-logo-v4.2.03.png"/>
+</figure><figure class="panel" data-image-slot="wg2-08" data-panel="pro-31" data-scene="回到工厦，两人相对而坐" data-source-image="31" style="--ratio:0.5625000000;"><img alt="回到工厦，两人相对而坐" data-i18n-alt-ar="العودة إلى المبنى الصناعي، والاثنان يجلسان متقابلين" data-i18n-alt-en="Back in the industrial building, the two sit facing each other" data-i18n-alt-es="De vuelta en el edificio industrial, los dos se sientan frente a frente" data-i18n-alt-fr="De retour dans l’immeuble industriel, ils sont assis face à face" data-i18n-alt-ja="工業ビルに戻り、向かい合って座る二人" data-i18n-alt-ko="공업용 건물로 돌아와 마주 앉은 두 사람" data-i18n-alt-pt-br="De volta ao prédio industrial, os dois estão sentados frente a frente" data-i18n-alt-ru="Снова в промышленном здании: двое сидят друг напротив друга" data-i18n-alt-zh="回到工厦，两人相对而坐" data-i18n-alt-zh-hant="回到工廈，兩人相對而坐" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/31.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text speech left" data-source-id="38"><span class="moon" data-ar="«——وبعدها، صار كل شيء أسود.»" data-en="“—And then everything went black.”" data-es="«…Y entonces todo se quedó negro.»" data-fr="« — Et là, tout est devenu noir. »" data-ja="「——それで、何もかも真っ暗になったの。」" data-ko="“——그러고는 전부 캄캄해졌어.”" data-pt-br="“— E então ficou tudo escuro.”" data-ru="«— А потом всё стало чёрным»." data-zh="“——然后，就全黑了。”" data-zh-hant="“——然後，就全黑了。”">“——然后，就全黑了。”</span></p><p class="text left prose" data-ar="كان الليل ساكنًا في المبنى الصناعي، وضوء المصباح الصغير أصفر خافتًا. أما رسوم مخروط الضوء التي تركها سوفان على زجاج النافذة، فكانت تتلألأ في ضوء القمر ببريق غريب، كأن الحياة سرت فيها." data-en="Night lay quiet in the industrial building. The little lamp cast a dim yellow light. On the window, Suvan’s sketches of light cones gleamed strangely in the moonlight, as though they had come alive." data-es="La noche estaba en calma en el edificio industrial, bajo la tenue luz amarilla de una lámpara. Los apuntes sobre el cono de luz que Suvan había trazado en el cristal de la ventana adquirían un extraño brillo bajo la luna, como si hubieran cobrado vida." data-fr="La nuit était calme dans l’immeuble industriel, sous la faible lumière jaune d’une petite lampe. Les notes sur le cône de lumière que Suvan avait tracées sur la vitre prenaient un éclat étrange au clair de lune, comme si elles s’étaient animées." data-ja="工業ビルの夜は静かで、小さな灯りは淡い黄色をしていた。窓ガラスにスヴァンが描き残した光円錐の図は、月明かりの中で不思議な光沢を帯び、命を宿したように見えた。" data-ko="공업용 건물의 밤은 고요했고, 작은 등은 누렇게 어두웠다. 수반이 유리창에 그려 둔 광추 도식이 달빛 아래서 기묘하게 빛났다. 마치 생명이 깃든 듯했다." data-pt-br="A noite estava quieta no prédio industrial, sob a luz amarelada de uma pequena lâmpada. As anotações sobre o cone de luz que Suvan havia traçado no vidro da janela ganhavam um brilho estranho ao luar, como se tivessem vida." data-ru="Ночью в промышленном здании было тихо. Маленькая лампа давала тусклый жёлтый свет. Наброски световых конусов, оставленные Сияном на оконном стекле, странно мерцали в лунном сиянии, словно обрели жизнь." data-source-id="39" data-zh="工厦的夜很静，小灯昏黄。希扬留在玻璃窗上的光锥手稿，在月光下泛着奇异的光泽，仿佛有了生命。" data-zh-hant="工廈的夜很靜，小燈昏黃。希揚留在玻璃窗上的光錐手稿，在月光下泛着奇異的光澤，彷彿有了生命。">工厦的夜很静，小灯昏黄。希扬留在玻璃窗上的光锥手稿，在月光下泛着奇异的光泽，仿佛有了生命。</p><p class="text speech left" data-source-id="40"><span class="moon" data-ar="«حين أفقت،»" data-en="“When I came to,”" data-es="«Cuando desperté»," data-fr="« Quand je me suis réveillée, »" data-ja="「気がついたときは、」" data-ko="“정신이 들었을 땐,”" data-pt-br="“Quando acordei,”" data-ru="«Когда я очнулась," data-zh="“我醒过来的时候，”" data-zh-hant="“我醒過來的時候，”">“我醒过来的时候，”</span><span class="i18n-fragment" data-ar=" قالت ماهينا، " data-en=" Mahina said, " data-es=" dijo Mahina, " data-fr=" dit Mahina, " data-ja="とマヒナは言った。" data-ko=" 마히나가 말했다. " data-pt-br=" disse Mahina, " data-ru=" — сказала Юэя, — " data-zh="月牙儿说，" data-zh-hant="月牙兒說，">月牙儿说，</span><span class="moon" data-ar="«كنت ما زلت منبطحة على منصة الرصد، والكاميرا في يدي. لم يتغير إلا أن السماء أظلمت قليلًا. كأنني لم أغادر مكاني أصلًا.»" data-en="“I was still slumped over the observation platform, still holding my camera. The sky was just a little darker. It was as if I’d never left.”" data-es="«seguía apoyada sobre la plataforma de observación, con la cámara aún en la mano. El cielo apenas se había oscurecido un poco. Era como si nunca me hubiera ido.»" data-fr="« j’étais toujours penchée sur la plateforme d’observation, l’appareil photo encore à la main. Le ciel s’était juste un peu assombri. Comme si je n’étais jamais partie. »" data-ja="「まだ観測台に突っ伏してて、手にはカメラを持ってた。空が少し暗くなっただけ。まるで、どこにも行ってなかったみたいだった。」" data-ko="“여전히 관측대에 엎드려 있었고, 손에는 카메라를 쥐고 있었어. 하늘만 조금 어두워졌더라. 어디에도 다녀오지 않은 것 같았어.”" data-pt-br="“eu ainda estava debruçada na plataforma de observação, com a câmera na mão. O céu só tinha escurecido um pouquinho. Era como se eu nem tivesse saído de lá.”" data-ru="я всё ещё лежала ничком на наблюдательной площадке, с камерой в руке. Только небо чуть потемнело. Будто я никуда и не уходила»." data-zh="“人还趴在观测台上，手里还拿着相机，天就暗了一点。好像我根本没有离开过。”" data-zh-hant="“人還趴在觀測臺上，手裏還拿着相機，天就暗了一點。好像我根本沒有離開過。”">“人还趴在观测台上，手里还拿着相机，天就暗了一点。好像我根本没有离开过。”</span></p><p class="text left prose" data-ar="توقفت برهة." data-en="She paused." data-es="Hizo una pausa." data-fr="Elle marqua une pause." data-ja="彼女は少し言葉を切った。" data-ko="그녀는 잠깐 말을 멈췄다." data-pt-br="Ela fez uma pausa." data-ru="Она помолчала." data-source-id="41" data-zh="她顿了顿。" data-zh-hant="她頓了頓。">她顿了顿。</p><p class="text speech left" data-source-id="42"><span class="moon" data-ar="«لم أكن أتذكر شيئًا وقتها، وظننت أنني شردت قليلًا فحسب. وحين تذكرت بعض الأشياء لاحقًا، ظللت أحسبها هلوسة بسبب نقص الأكسجين. لم تكتمل الصورة عندي إلا اليوم، عندما تحدثت عن مخروط الضوء والمعلومات المنظمة.»" data-en="“At the time, I didn’t remember anything. I just thought I’d blanked out for a while. Even when a little of it came back later, I kept putting it down to hallucinations from lack of oxygen. It wasn’t until today, when you talked about light cones and ordered information, that I finally pieced it all together.”" data-es="«En aquel momento no recordaba nada. Solo me parecía que me había quedado ida un rato. Después me acordé de algunas cosas, pero siempre creí que había sido una alucinación por la falta de oxígeno. Hoy, cuando has hablado del cono de luz y de la información ordenada, he podido encajarlo todo.»" data-fr="« Sur le moment, je ne me souvenais de rien. J’avais seulement l’impression d’avoir eu une absence. Des souvenirs me sont revenus ensuite, mais j’ai toujours cru que c’était une hallucination due au manque d’oxygène. C’est seulement aujourd’hui, quand tu as parlé du cône de lumière et de l’information ordonnée, que j’ai pu tout remettre en place. »" data-ja="「あのときは何も覚えてなくて、ちょっとぼうっとしてただけだと思ったの。あとで少し思い出しても、ずっと酸欠のときに見た幻覚だと思ってた。今日、光円錐とか、有序情報の話を聞いて、やっと全部つながった。」" data-ko="“그때는 아무것도 기억이 안 났어. 그냥 잠깐 넋이 나갔나 보다 했지. 나중에 조금 떠올랐을 때도 줄곧 산소가 부족해서 본 환각이라고 생각했고. 오늘 네가 광추랑 질서 정보 얘기를 해 주고 나서야, 그 일들이 전부 맞춰졌어.”" data-pt-br="“Na hora, eu não lembrava de nada. Só parecia que tinha ficado meio fora do ar por um tempo. Depois lembrei de algumas coisas, mas sempre achei que fosse uma alucinação por falta de oxigênio. Só hoje, quando você falou do cone de luz e da informação ordenada, consegui juntar tudo.”" data-ru="«Тогда я ничего не помнила. Казалось, я просто на какое-то время выпала из реальности. Потом кое-что вспомнилось, но я всё равно считала это галлюцинацией от нехватки кислорода. Только сегодня, когда ты заговорил о световых конусах и упорядоченной информации, всё наконец сложилось»." data-zh="“那时候我什么都不记得，只觉得自己失了一阵神。后来想起来一点，也一直当它是缺氧时的幻觉。直到今天你讲光锥，讲有序信息，我才把这些事全拼上了。”" data-zh-hant="“那時候我什麼都不記得，只覺得自己失了一陣神。後來想起來一點，也一直當它是缺氧時的幻覺。直到今天你講光錐，講有序信息，我才把這些事全拼上了。”">“那时候我什么都不记得，只觉得自己失了一阵神。后来想起来一点，也一直当它是缺氧时的幻觉。直到今天你讲光锥，讲有序信息，我才把这些事全拼上了。”</span></p><p class="text right prose" data-ar="صمت سوفان قليلًا، ثم أومأ برأسه." data-en="Suvan was silent for a moment, then nodded." data-es="Suvan guardó silencio un momento y asintió." data-fr="Suvan garda un moment le silence, puis hocha la tête." data-ja="スヴァンはしばらく黙ってから、うなずいた。" data-ko="수반은 잠시 말이 없다가 고개를 끄덕였다." data-pt-br="Suvan ficou em silêncio por um momento e assentiu." data-ru="Сиян помолчал, затем кивнул." data-source-id="43" data-zh="希扬沉默了一会儿，点了点头。" data-zh-hant="希揚沉默了一會兒，點了點頭。">希扬沉默了一会儿，点了点头。</p><p class="text speech right" data-source-id="44"><span class="xiyang" data-ar="«إذًا، هتفت بلقب ليو شيو الذي منح له بعد وفاته، وهو واقف أمامك.»" data-en="“So you shouted Liu Xiu’s posthumous title right in front of him.”" data-es="«O sea que gritaste el nombre póstumo de Liu Xiu delante de él.»" data-fr="« Donc tu as crié le nom posthume de Liu Xiu devant lui. »" data-ja="「つまり、劉秀の目の前で、本人の諡号を叫んじゃったんだ。」" data-ko="“그러니까 유수 앞에서 본인의 시호를 외친 거네.”" data-pt-br="“Então você gritou o nome póstumo de Liu Xiu na frente dele.”" data-ru="«Значит, ты выкрикнула посмертное имя Лю Сю прямо при нём»." data-zh="“所以，你当着刘秀的面，喊出了他的谥号。”" data-zh-hant="“所以，你當着劉秀的面，喊出了他的諡號。”">“所以，你当着刘秀的面，喊出了他的谥号。”</span></p><figure class="panel" data-image-slot="wg2-pro-32" data-panel="pro-32" data-scene="月牙儿掩嘴而笑" data-source-image="32" style="--ratio:0.5625000000;"><img alt="月牙儿掩嘴而笑" data-i18n-alt-ar="ماهينا تضحك وتغطي فمها بيدها" data-i18n-alt-en="Mahina covering her mouth as she laughs" data-i18n-alt-es="Mahina se tapa la boca al reír" data-i18n-alt-fr="Mahina rit en se couvrant la bouche" data-i18n-alt-ja="口元を手で覆って笑うマヒナ" data-i18n-alt-ko="입을 가리고 웃는 마히나" data-i18n-alt-pt-br="Mahina ri com a mão sobre a boca" data-i18n-alt-ru="Юэя смеётся, прикрыв рот ладонью" data-i18n-alt-zh="月牙儿掩嘴而笑" data-i18n-alt-zh-hant="月牙兒掩嘴而笑" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/32.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="نظرت ماهينا إلى سوفان مطبقة شفتيها، وسكت الاثنان برهة. ثم أفلتت منهما فجأة ضحكة، في اللحظة نفسها تقريبًا." data-en="Mahina pressed her lips together and looked at Suvan. Neither spoke for a moment. Then, almost at once, they both burst out laughing." data-es="Mahina miró a Suvan con los labios apretados. Por un momento ninguno dijo nada. De pronto, casi a la vez, soltaron una carcajada." data-fr="Mahina regarda Suvan en pinçant les lèvres. Un instant, ils ne dirent rien. Puis, presque en même temps, ils laissèrent échapper un éclat de rire." data-ja="マヒナは唇を結び、スヴァンを見た。二人ともしばらく黙っていたが、不意に、ほとんど同時に吹き出した。" data-ko="마히나는 입술을 꾹 다물고 수반을 바라보았다. 둘 다 한동안 아무 말도 하지 않았다. 그러다 갑자기, 거의 동시에 웃음이 터졌다." data-pt-br="Mahina olhou para Suvan com os lábios apertados. Por um instante, nenhum dos dois disse nada. De repente, quase ao mesmo tempo, soltaram uma risada." data-ru="Юэя смотрела на Сияна, сжав губы. Некоторое время оба молчали. А потом почти одновременно прыснули со смеху." data-source-id="45" data-zh="月牙儿抿着嘴看着希扬，两人一时都没说话。忽然，几乎同时扑哧一声笑了出来。" data-zh-hant="月牙兒抿着嘴看着希揚，兩人一時都沒說話。忽然，幾乎同時撲哧一聲笑了出來。">月牙儿抿着嘴看着希扬，两人一时都没说话。忽然，几乎同时扑哧一声笑了出来。</p><p class="text speech left" data-source-id="46"><span class="moon" data-ar="«وكيف كنت سأعرف وقتها؟»" data-en="“Oh, how was I supposed to know?”" data-es="«Ay, ¿cómo iba a saberlo entonces?»" data-fr="« Mais comment j’aurais pu savoir, à l’époque ? »" data-ja="「もう、あのときは知らなかったんだって。」" data-ko="“아, 그땐 내가 뭘 알았겠어.”" data-pt-br="“Ah, como é que eu ia saber naquela hora?”" data-ru="«Ой, ну откуда я тогда могла знать!" data-zh="“哎呀，我那时候哪知道嘛。”" data-zh-hant="“哎呀，我那時候哪知道嘛。”">“哎呀，我那时候哪知道嘛。”</span><span class="i18n-fragment" data-ar=" خفضت ماهينا رأسها، لكن ابتسامتها لم تفارق شفتيها بعد، " data-en=" Mahina lowered her head, still unable to quite suppress her smile. " data-es=" Mahina bajó la cabeza, aunque aún sonreía. " data-fr=" Mahina baissa la tête, sans parvenir à effacer son sourire. " data-ja="マヒナはうつむいたが、口元にはまだ笑みが残っていた。" data-ko=" 마히나는 고개를 숙였지만 입가의 웃음은 아직 가시지 않았다. " data-pt-br=" Mahina baixou a cabeça, mas ainda não conseguia conter o sorriso. " data-ru=" — Юэя опустила голову, но уголки губ всё ещё подрагивали в улыбке. — " data-zh="月牙儿低下头，嘴角却还没收住，" data-zh-hant="月牙兒低下頭，嘴角卻還沒收住，">月牙儿低下头，嘴角却还没收住，</span><span class="moon" data-ar="«ما إن سمعت أنه ليو شيو حتى… تحمست، وخرجت الصيحة مني.»" data-en="“As soon as I heard he was Liu Xiu, I just… got excited and blurted it out.”" data-es="«En cuanto oí que era Liu Xiu, me… me emocioné y lo grité.»" data-fr="« Dès que j’ai entendu que c’était Liu Xiu, j’ai… je me suis emballée et je l’ai crié. »" data-ja="「劉秀だって聞いたら、つい……興奮して、叫んじゃったの。」" data-ko="“유수라는 말을 듣자마자, 그냥…… 신이 나서 외쳐 버렸지.”" data-pt-br="“Quando ouvi que era Liu Xiu, eu… me empolguei e acabei gritando.”" data-ru="Услышала, что это Лю Сю, и… так разволновалась, что само вырвалось»." data-zh="“一听是刘秀，我就……一激动，喊出来了。”" data-zh-hant="“一聽是劉秀，我就……一激動，喊出來了。”">“一听是刘秀，我就……一激动，喊出来了。”</span></p><p class="text speech right" data-source-id="48"><span class="xiyang" data-ar="«كان وقتها مجرد فلاح. لم يكن يعرف حتى أنه سيصبح إمبراطورًا. أما أنت، فقد رتبت له حتى لقبه بعد الوفاة.»" data-en="“He was still just a farmer. He didn’t even know he’d become an emperor, and there you were, arranging his posthumous title for him.”" data-es="«Por entonces solo era un campesino. Ni siquiera sabía que iba a ser emperador. Y tú ya le habías elegido hasta el nombre póstumo.»" data-fr="« À l’époque, ce n’était encore qu’un paysan. Il ne savait même pas qu’il deviendrait empereur. Et toi, tu lui avais déjà choisi jusqu’à son nom posthume. »" data-ja="「そのころの彼は、まだただの農夫で、自分が皇帝になることさえ知らなかった。なのに君は、諡号まで用意してあげたわけだ。」" data-ko="“그때 그는 아직 농사만 짓던 사람이었잖아. 나중에 자기가 황제가 될 줄도 몰랐는데, 넌 시호까지 정해 준 거네.”" data-pt-br="“Naquela época, ele era só um agricultor. Nem sabia que ia ser imperador. E você já tinha arranjado até um nome póstumo para ele.”" data-ru="«Он тогда был всего лишь земледельцем. Ещё даже не знал, что станет императором. А ты ему уже и посмертное имя подобрала»." data-zh="“他那时候还只是个种地的，连自己以后会当皇帝都不知道。你倒好，连谥号都替他安排上了。”" data-zh-hant="“他那時候還只是個種地的，連自己以後會當皇帝都不知道。你倒好，連諡號都替他安排上了。”">“他那时候还只是个种地的，连自己以后会当皇帝都不知道。你倒好，连谥号都替他安排上了。”</span></p><p class="text speech left" data-source-id="49"><span class="moon" data-ar="«كف عن الضحك علي.»" data-en="“Stop laughing at me.”" data-es="«Deja ya de reírte de mí.»" data-fr="« Arrête de te moquer de moi. »" data-ja="「もう笑わないでよ。」" data-ko="“그만 놀려.”" data-pt-br="“Para de rir de mim.”" data-ru="«Ну не смейся надо мной»," data-zh="“你就别笑我了。”" data-zh-hant="“你就別笑我了。”">“你就别笑我了。”</span><span class="i18n-fragment" data-ar=" عاتبته ماهينا بصوت خافت، لكنها ظلت تغطي فمها بيدها، وعيناها تضيقان بابتسامة." data-en=" Mahina’s complaint was soft, but her hand still covered her mouth, her eyes curved with laughter." data-es=" Mahina protestaba en voz baja, pero seguía tapándose la boca, con los ojos arqueados por la sonrisa." data-fr=" Mahina protestait à voix basse, mais gardait la main devant la bouche, les yeux plissés par son sourire." data-ja="マヒナは小声で文句を言いながらも、まだ口を手で覆い、笑みに目を細めていた。" data-ko=" 마히나는 나직이 투덜대면서도, 아직 입을 손으로 가린 채 눈웃음을 짓고 있었다." data-pt-br=" Mahina reclamava baixinho, mas continuava com a mão sobre a boca e os olhos curvados pelo sorriso." data-ru=" — тихонько проворчала Юэя, всё ещё прикрывая рот ладонью; глаза её весело щурились." data-zh="月牙儿轻声埋怨着，却还捂着嘴，眉眼弯弯。" data-zh-hant="月牙兒輕聲埋怨着，卻還捂着嘴，眉眼彎彎。">月牙儿轻声埋怨着，却还捂着嘴，眉眼弯弯。</span></p><p class="text speech right" data-source-id="52"><span class="i18n-fragment" data-ar="نظر إليها سوفان، وانتظر حتى هدأت ضحكتها قليلًا، ثم تابع: " data-en="Suvan watched her, waiting for her laughter to subside a little before he went on: " data-es="Suvan la miró y esperó a que se le pasara un poco la risa antes de continuar: " data-fr="Suvan la regarda et attendit que son rire se calme un peu avant de reprendre : " data-ja="スヴァンは彼女を見つめ、笑いが少し収まるのを待ってから続けた。" data-ko="수반은 그녀를 바라보다가, 웃음이 조금 가라앉고 나서야 말을 이었다. " data-pt-br="Suvan olhou para ela e esperou que a risada se acalmasse um pouco antes de continuar: " data-ru="Сиян смотрел на неё и продолжил лишь тогда, когда она немного справилась со смехом: " data-zh="希扬望着她，等她稍稍收住了笑，才接着说：" data-zh-hant="希揚望着她，等她稍稍收住了笑，才接着說：">希扬望着她，等她稍稍收住了笑，才接着说：</span><span class="xiyang" data-ar="«إذًا، تلك الصيحة: ‹غوانغ وو، إمبراطور هان›…»" data-en="“So, that cry of ‘Emperor Guangwu of Han’…”" data-es="«Así que aquel “emperador Guangwu de Han”…»" data-fr="« Alors, ce “Guangwu des Han”… »" data-ja="「つまり、あの『漢の光武帝』という叫びは……」" data-ko="“그러니까, 그 ‘한 광무제’라는 외침은……”" data-pt-br="“Então, aquele ‘imperador Guangwu de Han’…”" data-ru="«Значит, тот возглас — „Ханьский император Гуанъу“…»" data-zh="“所以，那声‘汉光武帝’……”" data-zh-hant="“所以，那聲‘漢光武帝’……”">“所以，那声‘汉光武帝’……”</span></p><figure class="panel" data-image-slot="wg2-pro-30" data-panel="pro-30" data-scene="两人指着对方，一同说出有序信息" data-source-image="30" style="--ratio:0.5219726562;"><img alt="两人指着对方，一同说出有序信息" data-i18n-alt-ar="يشير الاثنان أحدهما إلى الآخر ويقولان معًا: «معلومات منظمة»" data-i18n-alt-en="The two point at each other and say “ordered information” together" data-i18n-alt-es="Los dos se señalan y dicen a la vez «información ordenada»" data-i18n-alt-fr="Ils se montrent du doigt et disent ensemble « information ordonnée »" data-i18n-alt-ja="互いを指さし、同時に『有序情報』と言う二人" data-i18n-alt-ko="서로를 가리키며 함께 ‘질서 정보’라고 말하는 두 사람" data-i18n-alt-pt-br="Os dois apontam um para o outro e dizem juntos “informação ordenada”" data-i18n-alt-ru="Оба указывают друг на друга и вместе произносят: «Упорядоченная информация»" data-i18n-alt-zh="两人指着对方，一同说出有序信息" data-i18n-alt-zh-hant="兩人指着對方，一同說出有序信息" decoding="async" height="1069" loading="lazy" src="images/chapter-5-wuzhui-2/30.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text left prose" data-ar="وعند هذه الكلمات، التقت نظراتهما، فأكملا بقية العبارة معًا تقريبًا: " data-en="Their eyes happened to meet, and the rest slipped out almost in unison:" data-es="Sus miradas se encontraron justo entonces, y casi al mismo tiempo se les escapó el resto de la frase:" data-fr="Leurs regards se croisèrent à cet instant, et la fin de la phrase leur échappa presque en même temps :" data-ja="そこでふと視線が合い、残りの言葉が、ほとんど同時に二人の口をついて出た。" data-ko="거기서 마침 눈이 마주쳤고, 나머지 말이 거의 동시에 두 사람의 입에서 튀어나왔다." data-pt-br="Naquele instante, seus olhares se encontraram, e o restante da frase escapou quase ao mesmo tempo dos dois:" data-ru="На этих словах их взгляды встретились, и оба почти одновременно закончили фразу:" data-source-id="53" data-zh="话到这里，两人的目光恰好碰在一处，余下的半句几乎同时脱口而出：" data-zh-hant="話到這裏，兩人的目光恰好碰在一處，餘下的半句幾乎同時脫口而出：">话到这里，两人的目光恰好碰在一处，余下的半句几乎同时脱口而出：</p><p class="text speech center" data-source-id="54"><span class="moon" data-ar="«——معلومات منظمة!»" data-en="“—Ordered information!”" data-es="«…¡Información ordenada!»" data-fr="« — De l’information ordonnée ! »" data-ja="「——有序情報！」" data-ko="“——질서 정보!”" data-pt-br="“— Informação ordenada!”" data-ru="«— Упорядоченная информация!»" data-zh="“——有序信息！”" data-zh-hant="“——有序信息！”">“——有序信息！”</span></p><p class="text speech center" data-source-id="54"><span class="xiyang" data-ar="«——معلومات منظمة!»" data-en="“—Ordered information!”" data-es="«…¡Información ordenada!»" data-fr="« — De l’information ordonnée ! »" data-ja="「——有序情報！」" data-ko="“——질서 정보!”" data-pt-br="“— Informação ordenada!”" data-ru="«— Упорядоченная информация!»" data-zh="“——有序信息！”" data-zh-hant="“——有序信息！”">“——有序信息！”</span></p><p class="text left prose" data-addition-id="shared-reaction" data-ar="امتزج الصوتان، فعادت الابتسامة تتسع على وجه ماهينا بعدما كادت تهدأ. وضحك سوفان معها. ولم يتعجل أي منهما متابعة الكلام." data-en="As their voices overlapped, the smile Mahina had only just subdued spread across her face again. Suvan laughed too. For a while, neither was in any hurry to go on." data-es="Las dos voces se superpusieron, y la sonrisa que Mahina apenas había logrado contener volvió a abrirse. Suvan también se echó a reír. Durante un rato, ninguno tuvo prisa por seguir hablando." data-fr="Les deux voix se superposèrent, et le sourire que Mahina venait à peine de contenir s’épanouit de nouveau. Suvan se mit lui aussi à rire. Un moment, aucun d’eux ne se pressa de poursuivre." data-ja="二つの声が重なると、ようやく収まったマヒナの笑みがまた広がった。スヴァンもつられて笑い、しばらくは、どちらも先を急がなかった。" data-ko="두 목소리가 겹치자, 겨우 가라앉았던 마히나의 웃음이 다시 번졌다. 수반도 함께 웃었다. 잠시 동안은 누구도 서둘러 말을 잇지 않았다." data-pt-br="As duas vozes se sobrepuseram, e o sorriso que Mahina mal havia contido se abriu de novo. Suvan também começou a rir. Por um momento, nenhum dos dois teve pressa de continuar." data-ru="Два голоса слились в один, и едва сдержанная улыбка вновь расцвела на лице Юэи. Сиян тоже засмеялся. Некоторое время ни один из них не спешил продолжать." data-zh="两个声音叠在一起，月牙儿才收住的笑意便又漾了开来。希扬也跟着笑了，一时谁都没有急着往下说。" data-zh-hant="兩個聲音疊在一起，月牙兒才收住的笑意便又漾了開來。希揚也跟着笑了，一時誰都沒有急着往下說。">两个声音叠在一起，月牙儿才收住的笑意便又漾了开来。希扬也跟着笑了，一时谁都没有急着往下说。</p><figure class="panel" data-image-slot="wg2-09" data-panel="pro-34" data-scene="希扬低头在小本子上记笔记" data-source-image="34" style="--ratio:0.5625000000;"><img alt="希扬低头在小本子上记笔记" data-i18n-alt-ar="سوفان يطأطئ رأسه ويدون ملاحظات في دفتر صغير" data-i18n-alt-en="Suvan looking down as he takes notes in a small notebook" data-i18n-alt-es="Suvan toma notas en su pequeño cuaderno, con la cabeza inclinada" data-i18n-alt-fr="Suvan prend des notes dans son petit carnet, la tête baissée" data-i18n-alt-ja="うつむいて小さなノートに書き留めるスヴァン" data-i18n-alt-ko="고개를 숙여 작은 공책에 메모하는 수반" data-i18n-alt-pt-br="Suvan toma notas em seu pequeno caderno, de cabeça baixa" data-i18n-alt-ru="Сиян, склонив голову, делает записи в небольшой тетради" data-i18n-alt-zh="希扬低头在小本子上记笔记" data-i18n-alt-zh-hant="希揚低頭在小本子上記筆記" decoding="async" height="1152" loading="lazy" src="images/chapter-5-wuzhui-2/34.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text right prose" data-ar="فتح سوفان الدفتر القريب من يده. أخذ الضحك يخفت شيئًا فشيئًا، وتحت المصباح سمع صوت القلم الرقيق وهو يلامس الورق." data-en="Suvan opened the notebook beside him. Their laughter slowly faded, and under the lamplight came the faint sound of pen touching paper." data-es="Suvan abrió el cuaderno que tenía al lado. La risa fue apagándose y, bajo la lámpara, se oyó el leve roce de la pluma." data-fr="Suvan ouvrit le carnet posé près de lui. Leurs rires s’éteignirent peu à peu et, sous la lampe, on entendit le léger bruit de la plume sur le papier." data-ja="スヴァンは手元のノートを開いた。さっきまでの笑い声が次第に静まり、灯りの下で、ペンが紙に触れるかすかな音がした。" data-ko="수반은 곁에 둔 공책을 펼쳤다. 웃음소리가 차츰 잦아들고, 등불 아래서 펜이 종이에 닿는 작은 소리가 났다." data-pt-br="Suvan abriu o caderno ao lado. As risadas foram cessando aos poucos e, sob a lâmpada, ouviu-se o leve som da caneta sobre o papel." data-ru="Сиян открыл лежавший рядом блокнот. Смех постепенно стих, и под лампой послышался тихий шорох пера по бумаге." data-source-id="56" data-zh="希扬翻开手边的本子。刚才的笑声渐渐歇了，灯下响起细微的落笔声。" data-zh-hant="希揚翻開手邊的本子。剛纔的笑聲漸漸歇了，燈下響起細微的落筆聲。">希扬翻开手边的本子。刚才的笑声渐渐歇了，灯下响起细微的落笔声。</p><p class="text speech right" data-source-id="57"><span class="xiyang" data-ar="«إذًا، يتوزع سكان السحاب على عصور مختلفة. نحن هنا، وليو شيو قبل ألفي عام. لكن حين نسير بين السحاب، لا تعود القرون الطويلة حاجزًا يستحيل عبوره. جئتما إلى ووجيانغ، وركبتما القارب نفسه، ونظرتما إلى الضفة نفسها، وشاهدتما شيانغ يو يمضي في رحلته الأخيرة.»" data-en="“So Cloud Dwellers are scattered across different eras. We’re here; Liu Xiu was two thousand years ago. But when you walk through the clouds, even all those years cease to be an impassable barrier. You came to the Wujiang, rode in the same boat, looked toward the same stretch of shore, and watched Xiang Yu take the last steps of his journey.”" data-es="«Así que los habitantes de las nubes están dispersos en distintas épocas. Nosotros estamos aquí y Liu Xiu, dos mil años atrás. Pero al caminar entre las nubes, los largos siglos dejan de ser una barrera infranqueable. Llegasteis al Wujiang, subisteis a la misma barca y mirasteis la misma orilla, mientras Xiang Yu recorría su último camino.»" data-fr="« Les Habitants des nuages sont donc dispersés à travers les époques. Nous sommes ici, Liu Xiu vivait deux mille ans avant nous. Mais lorsqu’on marche parmi les nuages, les longs siècles cessent d’être une barrière infranchissable. Vous êtes arrivés au Wujiang, vous avez pris place dans la même barque, regardé la même rive, et vu Xiang Yu parcourir son dernier chemin. »" data-ja="「だから、雲中人は違う時代に散らばっているんだ。僕たちはここにいて、劉秀は二千年前にいる。でも、雲の中を歩くときは、その長い歳月も、越えられない隔たりではなくなる。君たちは烏江へ来て、同じ舟に乗り、同じ岸を眺め、項羽が最期の道を歩み終えるのを見届けた。」" data-ko="“그러니까 운중인은 서로 다른 시대에 흩어져 있는 거야. 우리는 여기에 있고, 유수는 이천 년 전에 있지. 하지만 구름 속을 걸을 때는 그 긴 세월도 더 이상 넘을 수 없는 장벽이 아니게 돼. 너희는 오강에 와서 같은 배를 타고, 같은 강가를 바라보면서 항우가 마지막 길을 다 가는 모습을 지켜본 거야.”" data-pt-br="“Então, os Habitantes das Nuvens estão espalhados por épocas diferentes. Nós estamos aqui; Liu Xiu, dois mil anos atrás. Mas, quando se caminha entre as nuvens, os longos séculos deixam de ser uma barreira intransponível. Vocês chegaram ao Wujiang, entraram no mesmo barco, olharam para a mesma margem e viram Xiang Yu percorrer seu último caminho.”" data-ru="«Значит, Облачные люди рассеяны по разным эпохам. Мы — здесь, Лю Сю — за две тысячи лет до нас. Но когда путешествуешь среди облаков, даже долгие столетия перестают быть непреодолимой преградой. Вы пришли к Уцзяну, оказались в одной лодке, смотрели на один и тот же берег и видели, как Сян Юй проходит свой последний путь»." data-zh="“所以，云中人散落在不同的年代。我们在这里，刘秀在两千年前。可在云中行走时，漫长的岁月也不再是无法跨越的阻隔。你们来到乌江，乘着同一条船，望着同一片江岸，看着项羽走完最后一程。”" data-zh-hant="“所以，雲中人散落在不同的年代。我們在這裏，劉秀在兩千年前。可在雲中行走時，漫長的歲月也不再是無法跨越的阻隔。你們來到烏江，乘着同一條船，望着同一片江岸，看着項羽走完最後一程。”">“所以，云中人散落在不同的年代。我们在这里，刘秀在两千年前。可在云中行走时，漫长的岁月也不再是无法跨越的阻隔。你们来到乌江，乘着同一条船，望着同一片江岸，看着项羽走完最后一程。”</span></p><p class="text right prose" data-ar="توقف سن القلم فوق الورق لحظة." data-en="The pen paused briefly on the page." data-es="La punta de la pluma se detuvo un instante sobre el papel." data-fr="La pointe de la plume s’arrêta un instant sur le papier." data-ja="ペン先が、紙の上で少し止まった。" data-ko="펜촉이 종이 위에서 잠시 멎었다." data-pt-br="A ponta da caneta parou por um instante sobre o papel." data-ru="Перо на мгновение замерло на бумаге." data-source-id="58" data-zh="笔尖在纸上稍停。" data-zh-hant="筆尖在紙上稍停。">笔尖在纸上稍停。</p><p class="text speech right" data-source-id="59"><span class="xiyang" data-ar="«لكن اللقاء لا يعني أن بإمكانكما كشف مصير أحدكما للآخر. فليو شيو نفسه يقع، في نهاية الأمر، خارج مخروط الضوء الخاص بك. ‹غوانغ وو، إمبراطور هان› اسم كتبه اللاحقون في كتب التاريخ، أما ليو شيو الذي كان على القارب فلم يكن قد بلغ تلك الصفحة بعد. كانت صيحتك ستتيح له أن يعرف مستقبله قبل أوانه. ولهذا انقطعت رحلتكما بين السحاب في تلك اللحظة، لكليكما.»" data-en="“But meeting doesn’t mean you can reveal each other’s fate. Liu Xiu himself is outside your light cone, after all. ‘Emperor Guangwu of Han’ is a name later generations wrote into the histories. The Liu Xiu on that boat hadn’t reached that page yet. That cry of yours would have let him learn his own future before its time. So that was where your walk through the clouds ended—for both of you.”" data-es="«Pero encontrarse no significa poder revelar el destino del otro. Al fin y al cabo, el propio Liu Xiu también está fuera de tu cono de luz. “Emperador Guangwu de Han” es un nombre que las generaciones posteriores escribieron en los libros de historia, pero el Liu Xiu de la barca aún no había llegado a esa página. Aquel grito tuyo le habría revelado su futuro antes de tiempo. Por eso vuestro viaje entre las nubes se interrumpió allí, para los dos.»" data-fr="« Mais se rencontrer ne signifie pas qu’on puisse dévoiler le destin de l’autre. Après tout, Liu Xiu lui-même est aussi en dehors de ton cône de lumière. “Empereur Guangwu des Han” est un nom que les générations suivantes ont inscrit dans les livres d’histoire. Mais le Liu Xiu de la barque n’était pas encore arrivé à cette page. Ton exclamation lui aurait révélé son avenir avant l’heure. Alors, pour vous deux, cette marche parmi les nuages s’est interrompue là. »" data-ja="「でも、出会えたからといって、互いの運命を明かせるわけじゃない。劉秀自身も、君の光円錐の外にいるんだから。『漢の光武帝』は、後世の人が史書に記した名前だ。舟の上の劉秀は、まだそのページにたどり着いていなかった。君のあの叫びが届けば、彼は自分の未来を先に知ってしまう。だから、あのときの君たち二人の雲の中の歩みは、そこで途切れたんだ。」" data-ko="“하지만 만날 수 있다고 해서 서로의 운명을 밝혀 줄 수 있다는 뜻은 아니야. 유수 자신도 결국 네 광추 바깥에 있잖아. ‘한 광무제’는 후대 사람들이 역사책에 써 넣은 이름이야. 배 위의 유수는 아직 그 페이지에 이르지 않았지. 네 그 외침이 들렸다면, 그는 자기 미래를 미리 알게 됐을 거야. 그래서 그때 너희 두 사람의 구름 속 걸음은 거기서 끊긴 거지.”" data-pt-br="“Mas se encontrar não significa poder revelar o destino um do outro. Afinal, o próprio Liu Xiu também está fora do seu cone de luz. ‘Imperador Guangwu de Han’ é um nome que as gerações seguintes escreveram nos livros de história. Só que o Liu Xiu daquele barco ainda não tinha chegado a essa página. A sua exclamação teria revelado a ele o próprio futuro antes da hora. Por isso, aquela caminhada entre as nuvens foi interrompida ali, para vocês dois.”" data-ru="«Но встреча ещё не означает, что можно открыть друг другу судьбу. Ведь сам Лю Сю тоже находится за пределами твоего светового конуса. „Ханьский император Гуанъу“ — имя, которое потомки вписали в книги по истории, а Лю Сю в той лодке ещё не дошёл до этой страницы. Твой возглас позволил бы ему узнать своё будущее раньше времени. Поэтому ваше тогдашнее странствие среди облаков оборвалось именно в тот миг — для вас обоих»." data-zh="“但相逢，并不意味着可以说破彼此的命运。刘秀本身毕竟也在你的光锥之外。‘汉光武帝’，是后人写进史书的名字，船上的刘秀却还没有走到那一页。你的那一声惊呼，会让他提前知道自己的未来。于是，你们两个人那次的云中行走，就在那里中断了。”" data-zh-hant="“但相逢，並不意味着可以說破彼此的命運。劉秀本身畢竟也在你的光錐之外。‘漢光武帝’，是後人寫進史書的名字，船上的劉秀卻還沒有走到那一頁。你的那一聲驚呼，會讓他提前知道自己的未來。於是，你們兩個人那次的雲中行走，就在那裏中斷了。”">“但相逢，并不意味着可以说破彼此的命运。刘秀本身毕竟也在你的光锥之外。‘汉光武帝’，是后人写进史书的名字，船上的刘秀却还没有走到那一页。你的那一声惊呼，会让他提前知道自己的未来。于是，你们两个人那次的云中行走，就在那里中断了。”</span></p><p class="text left prose" data-ar="ضمت ماهينا ركبتيها إلى صدرها، وظلت تنظر إليه في هدوء. شطب جملة كتبها لتوه، وأعاد صياغتها إلى جانبها. وتحت ضوء المصباح، كان يدون تلك الحكاية العجيبة من الماضي على الورق، كلمة كلمة، بكل عناية وجدية." data-en="Mahina hugged her knees and watched him quietly. He crossed out a sentence he had just written and wrote it anew beside it. There beneath the lamp, he was carefully committing that strange passage of her past to paper, word by word." data-es="Mahina lo miraba en silencio, abrazada a sus rodillas. Él tachó una frase que acababa de escribir y la redactó de nuevo al lado. A la luz de la lámpara, iba dejando constancia de aquel extraño episodio del pasado, palabra por palabra, con toda seriedad." data-fr="Mahina le regardait en silence, les bras autour des genoux. Il raya une phrase qu’il venait d’écrire et la reprit à côté. Sous la lampe, il consignait sur le papier, mot après mot, avec gravité, cet étrange épisode du passé." data-ja="マヒナは膝を抱え、静かに彼を見つめていた。彼は今書いた一文に線を引き、その脇に書き直した。灯りの下で、あの奇妙な過去の出来事が、一字一句、大切に紙へ記されていく。" data-ko="마히나는 무릎을 끌어안고 조용히 그를 바라보았다. 그는 방금 쓴 문장 하나에 줄을 긋고 옆에 다시 적었다. 등불 아래서 그 기묘한 지난 일이 한 글자 한 글자, 소중히 종이 위에 기록되고 있었다." data-pt-br="Abraçada aos joelhos, Mahina o observava em silêncio. Ele riscou uma frase que acabara de escrever e a refez ao lado. Sob a lâmpada, aquele episódio estranho do passado dela era registrado no papel, palavra por palavra, com toda a seriedade." data-ru="Юэя сидела, обхватив колени, и молча смотрела на него. Он зачеркнул только что написанную фразу и вписал рядом новую. В свете лампы та невероятная история из прошлого ложилась на бумагу — слово за словом, бережно и серьёзно." data-source-id="60" data-zh="月牙儿抱着膝，安静地望着他。他把刚写下的一句话划去，在旁边重新补写。灯下，那段离奇的往事正被他一字一句，郑重地记在纸上。" data-zh-hant="月牙兒抱着膝，安靜地望着他。他把剛寫下的一句話劃去，在旁邊重新補寫。燈下，那段離奇的往事正被他一字一句，鄭重地記在紙上。">月牙儿抱着膝，安静地望着他。他把刚写下的一句话划去，在旁边重新补写。灯下，那段离奇的往事正被他一字一句，郑重地记在纸上。</p><figure class="panel" data-image-slot="wg2-pro-33" data-panel="pro-33" data-scene="月牙儿探身看希扬的小本子" data-source-image="33" style="--ratio:0.5883789062;"><img alt="月牙儿探身看希扬的小本子" data-i18n-alt-ar="ماهينا تميل لتنظر إلى دفتر سوفان الصغير" data-i18n-alt-en="Mahina leaning over to look at Suvan’s small notebook" data-i18n-alt-es="Mahina se inclina para mirar el pequeño cuaderno de Suvan" data-i18n-alt-fr="Mahina se penche pour regarder le petit carnet de Suvan" data-i18n-alt-ja="身を乗り出し、スヴァンの小さなノートをのぞくマヒナ" data-i18n-alt-ko="몸을 내밀어 수반의 작은 공책을 들여다보는 마히나" data-i18n-alt-pt-br="Mahina se inclina para olhar o pequeno caderno de Suvan" data-i18n-alt-ru="Юэя наклоняется к тетради Сияна" data-i18n-alt-zh="月牙儿探身看希扬的小本子" data-i18n-alt-zh-hant="月牙兒探身看希揚的小本子" decoding="async" height="1205" loading="lazy" src="images/chapter-5-wuzhui-2/33.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="2048"/></figure><p class="text speech left" data-source-id="61"><span class="moon" data-ar="«اسمع.»" data-en="“Hey.”" data-es="«Oye.»" data-fr="« Dis. »" data-ja="「ねえ。」" data-ko="“있잖아.”" data-pt-br="“Ei.”" data-ru="«Слушай»." data-zh="“哎。”" data-zh-hant="“哎。”">“哎。”</span></p><p class="text speech right" data-source-id="62"><span class="xiyang" data-ar="«نعم؟»" data-en="“Hm?”" data-es="«¿Sí?»" data-fr="« Oui ? »" data-ja="「ん？」" data-ko="“응?”" data-pt-br="“Hum?”" data-ru="«Мм?»" data-zh="“嗯？”" data-zh-hant="“嗯？”">“嗯？”</span></p><p class="text speech left" data-source-id="63"><span class="moon" data-ar="«أحكي لك شيئًا لا يصدق إلى هذا الحد، فتصدقني هكذا؟»" data-en="“Something this absurd, and you believe it just because I tell you?”" data-es="«¿Te cuento algo tan disparatado y te lo crees así, sin más?»" data-fr="« Je te raconte un truc aussi invraisemblable et tu me crois comme ça ? »" data-ja="「こんな突拍子もない話、私が言えば信じるの？」" data-ko="“이렇게 말도 안 되는 얘긴데, 내가 말하면 그냥 믿어?”" data-pt-br="“Eu te conto uma coisa tão absurda e você acredita assim?”" data-ru="«Такая дикая история, а ты просто взял и поверил мне?»" data-zh="“这么离谱的事，我说，你就信啊？”" data-zh-hant="“這麼離譜的事，我說，你就信啊？”">“这么离谱的事，我说，你就信啊？”</span></p><p class="text left prose" data-ar="استندت ماهينا إلى يديها واقتربت منه خلسة، ثم أمالت رأسها ورفعت وجهها، تبحث عن عينيه خلف عدستي نظارته." data-en="Bracing herself on her hands, Mahina edged closer. She tilted her head and lifted her face, seeking his eyes behind the lenses." data-es="Apoyándose en las manos, Mahina se acercó discretamente, ladeó la cabeza y alzó el rostro para buscar su mirada detrás de las gafas." data-fr="Prenant appui sur ses mains, Mahina se rapprocha discrètement, pencha la tête et leva le visage pour chercher son regard derrière ses lunettes." data-ja="マヒナは両手をつき、そっと身を寄せた。首を傾げ、顔を上げて、レンズの向こうの彼の目を探した。" data-ko="마히나는 손으로 몸을 받치고 살며시 다가앉았다. 고개를 기울이고 얼굴을 들어, 안경 너머 그의 눈을 찾았다." data-pt-br="Apoiando-se nas mãos, Mahina se aproximou discretamente, inclinou a cabeça e ergueu o rosto para procurar o olhar dele por trás dos óculos." data-ru="Опёршись на ладони, Юэя тихонько придвинулась ближе. Склонив голову набок и приподняв лицо, она попыталась поймать его взгляд за стёклами очков." data-source-id="64" data-zh="月牙儿撑着手悄悄凑近，歪着头，仰起脸去寻他镜片后的目光。" data-zh-hant="月牙兒撐着手悄悄湊近，歪着頭，仰起臉去尋他鏡片後的目光。">月牙儿撑着手悄悄凑近，歪着头，仰起脸去寻他镜片后的目光。</p><p class="text speech left" data-source-id="65"><span class="moon" data-ar="«ألا تخشى أن أكون قد اختلقت كل هذا لأمازحك؟»" data-en="“Aren’t you worried I made it all up just to tease you?”" data-es="«¿No te preocupa que me lo haya inventado para tomarte el pelo?»" data-fr="« Tu n’as pas peur que j’aie tout inventé pour te faire marcher ? »" data-ja="「からかうために、でたらめ言ってるかもって思わない？」" data-ko="“내가 놀리려고 다 지어낸 거면 어쩌려고?”" data-pt-br="“Não tem medo de eu ter inventado tudo só para brincar com você?”" data-ru="«Не боишься, что я всё выдумала, чтобы тебя разыграть?»" data-zh="“不怕是我瞎编出来逗你的？”" data-zh-hant="“不怕是我瞎編出來逗你的？”">“不怕是我瞎编出来逗你的？”</span></p><p class="text right prose" data-ar="لم يفعل سوفان سوى أن رفع زاويتي فمه قليلًا، من دون أن يتوقف عن الكتابة." data-en="Suvan only let the corners of his mouth lift a little. His pen did not stop." data-es="Suvan apenas curvó los labios y siguió escribiendo." data-fr="Suvan eut seulement un léger sourire, sans cesser d’écrire." data-ja="スヴァンはただ、口の端を少し上げただけで、ペンを止めなかった。" data-ko="수반은 그저 입꼬리를 조금 올렸을 뿐, 펜을 멈추지 않았다." data-pt-br="Suvan apenas esboçou um leve sorriso, sem parar de escrever." data-ru="Сиян лишь чуть приподнял уголки губ, не переставая писать." data-source-id="66" data-zh="希扬只弯了弯嘴角，笔下未停。" data-zh-hant="希揚只彎了彎嘴角，筆下未停。">希扬只弯了弯嘴角，笔下未停。</p><figure class="panel" data-image-slot="wg2-10" data-panel="pro-35" data-scene="工厦夜色，月牙儿托腮与楚服倒影" data-source-image="35" style="--ratio:1.6266878475;"><img alt="工厦夜色，月牙儿托腮与楚服倒影" data-i18n-alt-ar="ليل المبنى الصناعي، وماهينا تسند خدها إلى كفها، وانعكاس صورتها بثياب تشو" data-i18n-alt-en="Night in the industrial building, Mahina resting her chin on her hand, and a reflection in Chu dress" data-i18n-alt-es="La noche en el edificio industrial: Mahina apoya la barbilla en la mano y se ve su reflejo con vestimenta de Chu" data-i18n-alt-fr="La nuit dans l’immeuble industriel : Mahina, le menton dans la main, et son reflet en tenue de Chu" data-i18n-alt-ja="工業ビルの夜、頬杖をつくマヒナと楚の衣装の映り姿" data-i18n-alt-ko="공업용 건물의 밤, 턱을 괸 마히나와 초나라 옷차림으로 비친 모습" data-i18n-alt-pt-br="A noite no prédio industrial: Mahina com o queixo apoiado na mão e seu reflexo em trajes de Chu" data-i18n-alt-ru="Ночь в промышленном здании: Юэя подпирает щёку ладонью, рядом её отражение в одежде Чу" data-i18n-alt-zh="工厦夜色，月牙儿托腮与楚服倒影" data-i18n-alt-zh-hant="工廈夜色，月牙兒托腮與楚服倒影" decoding="async" height="2048" loading="lazy" src="images/chapter-5-wuzhui-2/35.jpg" style="--img-w:100%; --img-h:100%; --img-left:0%; --img-top:0%;" width="1259"/></figure><p class="text left prose" data-ar="بدا أن ماهينا تريد أن تقول شيئًا آخر، لكنها ابتلعت الكلمات عند طرف لسانها، ثم تراجعت برفق وعادت إلى جلستها." data-en="Mahina seemed about to say something more, then swallowed the words. Gently, she drew back and settled into her place." data-es="Mahina pareció querer añadir algo, pero se tragó las palabras antes de pronunciarlas. Se retiró suavemente y volvió a sentarse en su sitio." data-fr="Mahina parut vouloir ajouter quelque chose, mais retint les mots au bord des lèvres. Elle se recula doucement et reprit sa place." data-ja="マヒナはまだ何か言いたそうだったが、口にしかけた言葉をのみ込んだ。そっと身を引き、元の場所に座り直した。" data-ko="마히나는 무언가 더 말하려는 듯하다가 입가에 맴돌던 말을 삼켰다. 그러고는 살며시 몸을 거두어 제자리에 앉았다." data-pt-br="Mahina pareceu querer dizer mais alguma coisa, mas engoliu as palavras antes que saíssem. Recuou suavemente e voltou a se sentar em seu lugar." data-ru="Юэя словно хотела сказать что-то ещё, но проглотила уже готовые сорваться слова и тихо отодвинулась на своё место." data-source-id="68" data-zh="月牙儿似乎还想说什么，话到嘴边却又咽下，便轻轻收回身子，坐了回去。" data-zh-hant="月牙兒似乎還想說什麼，話到嘴邊卻又咽下，便輕輕收回身子，坐了回去。">月牙儿似乎还想说什么，话到嘴边却又咽下，便轻轻收回身子，坐了回去。</p><p class="text left prose" data-addition-id="quiet-reflection-moonlight" data-ar="بدا ليل المدينة ساكنًا على نحو خاص قبل مجيء حشرة السحاب. وكانت الرموز الرياضية على النافذة، في ضوء القمر الفضي، كأرواح صغيرة تتقافز في صمت. وغمرها فجأة شيء من الشرود؛ خيل إليها أنها تجلس على صفحة بحيرة معلقة في الفراغ، أو أنها عادت ألفي عام إلى الوراء، إلى ذلك القارب على ووجيانغ." data-en="The city’s night seemed especially quiet before the CloudInsects arrived. In the silver-white moonlight, the mathematical symbols on the window were like a gathering of spirits leaping without a sound. For a moment she felt unmoored, as though she were sitting on a lake suspended in empty space, or had returned to that boat on the Wujiang two thousand years before." data-es="La noche de la ciudad parecía especialmente silenciosa antes de la llegada del CloudInsect. Los símbolos matemáticos de la ventana, bajo la luz plateada de la luna, parecían espíritus que danzaban sin un sonido. Por un instante, Mahina se sintió algo perdida, como si estuviera sentada en la superficie de un lago suspendido en el vacío, o como si hubiera vuelto dos mil años atrás, a aquella barca del Wujiang." data-fr="La nuit de la ville semblait particulièrement silencieuse avant l’arrivée de l’Insecte-Nuage. Dans la clarté argentée de la lune, les symboles mathématiques sur la vitre ressemblaient à des esprits dansant sans bruit. Elle eut soudain un léger vertige, comme si elle était assise à la surface d’un lac suspendu dans le vide, ou revenue deux mille ans en arrière, dans cette barque sur le Wujiang." data-ja="雲虫が来る前の街の夜は、ひときわ静かに感じられた。窓の数式の記号は、銀白の月明かりの中で、音もなく跳ねる精霊の群れのようだった。ふと、心が遠のいた。虚空に浮かぶ湖の上に座っているようでも、二千年前、烏江に浮かぶあの舟へ戻ったようでもあった。" data-ko="운충이 오기 전, 도시의 밤은 유난히 고요하게 느껴졌다. 유리창의 수학 기호들은 은백색 달빛 속에서 소리 없이 뛰노는 정령들 같았다. 문득 정신이 아득해졌다. 허공에 매달린 호수 위에 앉아 있는 것 같기도, 이천 년 전 오강 위의 그 배로 돌아간 것 같기도 했다." data-pt-br="A noite da cidade parecia especialmente silenciosa antes da chegada do Inseto-Nuvem. Sob o luar prateado, os símbolos matemáticos na janela lembravam espíritos dançando sem fazer ruído. Por um instante, tudo lhe pareceu irreal, como se estivesse sentada na superfície de um lago suspenso no vazio, ou tivesse voltado dois mil anos no tempo, àquele barco no Wujiang." data-ru="Перед приходом Облачного насекомого городская ночь казалась особенно тихой. Математические символы на стекле в серебристом лунном свете напоминали безмолвно резвящихся духов. На миг реальность поплыла: ей почудилось, будто она сидит на глади озера, повисшего в пустоте, — или снова очутилась две тысячи лет назад, в той лодке на Уцзяне." data-zh="城市的夜在云虫来临前显得格外安静。窗上的数学符号在银白的月光里，像一群无声跃动的精灵。她忽然有些恍惚，仿佛正坐在一片悬于虚空的湖面上，又像回到了两千年前，身在乌江的那条船上。" data-zh-hant="城市的夜在雲蟲來臨前顯得格外安靜。窗上的數學符號在銀白的月光裏，像一羣無聲躍動的精靈。她忽然有些恍惚，彷彿正坐在一片懸於虛空的湖面上，又像回到了兩千年前，身在烏江的那條船上。">城市的夜在云虫来临前显得格外安静。窗上的数学符号在银白的月光里，像一群无声跃动的精灵。她忽然有些恍惚，仿佛正坐在一片悬于虚空的湖面上，又像回到了两千年前，身在乌江的那条船上。</p><p class="text left prose" data-addition-id="quiet-reflection-memories" data-ar="شجارات والديها التي لا تنتهي، وسخرية أقرانها وعجزهم عن فهمها، والنظرات العابثة الموحية في الحانة؛ كل ذلك الصخب الذي كان يومًا جزءًا من حياتها بدا في تلك اللحظة بعيدًا، كأنه جرى في حياة سابقة." data-en="Her parents’ endless quarrels, the mockery and incomprehension of people her own age, the flippant, suggestive looks in bars—all the noise that had once belonged to her life now seemed as distant as something from a previous existence." data-es="Las discusiones interminables de sus padres, las burlas y la incomprensión de los de su edad, las miradas frívolas e insinuantes del bar: todo aquel ruido que había formado parte de su vida parecía ahora tan lejano como si perteneciera a una vida anterior." data-fr="Les disputes sans fin de ses parents, les moqueries et l’incompréhension de ceux de son âge, les regards désinvoltes et équivoques au bar : tout ce tumulte qui avait autrefois fait partie de sa vie lui semblait, à cet instant, aussi lointain qu’une vie antérieure." data-ja="記憶の中の、両親の果てしない口論。同世代の者たちの嘲りと無理解。バーで向けられた、軽薄で思わせぶりな視線。かつて自分にまとわりついていたあの喧騒は、今この瞬間、前世の出来事のように遠かった。" data-ko="기억 속 부모님의 끝없는 다툼, 또래들의 비웃음과 몰이해, 술집에서 마주하던 가볍고 은근한 시선들——한때 그녀를 둘러싸고 있던 소란이, 이 순간에는 전생의 일처럼 아득했다." data-pt-br="As discussões intermináveis dos pais, as zombarias e a incompreensão dos jovens de sua idade, os olhares levianos e insinuantes no bar — todo aquele tumulto que um dia fizera parte de sua vida parecia, naquele instante, tão distante quanto uma vida anterior." data-ru="Бесконечные ссоры родителей, насмешки и непонимание сверстников, развязные, двусмысленные взгляды в баре — весь тот шум, который когда-то был частью её жизни, в эту минуту казался таким далёким, будто остался в прошлой жизни." data-zh="记忆里父母无休止的争吵、同龄人的嘲讽与不解、酒吧里轻佻暧昧的目光——那些曾经与她有关的喧闹，在这一刻都遥远得像发生在前世。" data-zh-hant="記憶裏父母無休止的爭吵、同齡人的嘲諷與不解、酒吧裏輕佻曖昧的目光——那些曾經與她有關的喧鬧，在這一刻都遙遠得像發生在前世。">记忆里父母无休止的争吵、同龄人的嘲讽与不解、酒吧里轻佻暧昧的目光——那些曾经与她有关的喧闹，在这一刻都遥远得像发生在前世。</p><p class="text left prose" data-addition-id="quiet-reflection-stillness" data-ar="لم يكن إلى جوارها إلا حفيف سن القلم على الورق. أسندت ماهينا خدها إلى كفها، وظلت تتابع القلم في يد سوفان بصمت، وتبطئ أنفاسها شيئًا فشيئًا. لم تتمن إلا أن تطول هذه اللحظة قليلًا، وأن تبقى الصفحة التي أمامه عصية على الاكتمال إلى الأبد." data-en="Beside her there was only the soft scratch of the pen across the paper. Mahina rested her chin on her hand and quietly watched the pen in Suvan’s fingers, letting her breathing slow little by little. She only wished this moment could last a little longer, that the page before him might never be filled." data-es="A su lado solo se oía el susurro de la pluma sobre el papel. Mahina apoyó la barbilla en la mano y contempló en silencio la pluma de Suvan, mientras iba serenando poco a poco la respiración. Solo deseaba que aquel instante durara un poco más; que la página que él tenía delante no se terminara nunca." data-fr="Près d’elle, seul demeurait le froissement de la plume sur le papier. Le menton posé dans la main, Mahina regardait en silence la plume de Suvan, ralentissant peu à peu sa respiration. Elle souhaitait seulement que cet instant dure encore un peu, que la page devant lui ne soit jamais achevée." data-ja="隣では、ペン先が紙を走る、さらさらという音だけがしていた。マヒナは頬杖をつき、スヴァンの手の中のペンを静かに見つめながら、少しずつ呼吸を緩めた。ただ、このひとときがもう少し長く続いてほしかった。彼の前の一ページが、いつまでも書き終わらなければいいと思った。" data-ko="곁에서는 펜촉이 종이를 스치는 사각거림만 들렸다. 마히나는 턱을 괴고 수반의 손에 들린 펜을 가만히 바라보며, 조금씩 호흡을 늦췄다. 그저 이 순간이 조금만 더 머물러 주기를 바랐다. 그의 앞에 놓인 종이 한 장이, 영영 다 채워지지 않기를." data-pt-br="Ao seu lado, só se ouvia o roçar da caneta sobre o papel. Com o queixo apoiado na mão, Mahina observava em silêncio a caneta de Suvan e ia desacelerando a respiração, pouco a pouco. Só queria que aquele instante durasse mais um pouco, que a página diante dele nunca chegasse ao fim." data-ru="Рядом слышался лишь шорох пера по бумаге. Подперев щёку ладонью, Юэя молча следила за пером в руке Сияна и понемногу замедляла дыхание. Ей хотелось только одного: чтобы этот миг длился ещё немного, чтобы страница перед ним никогда не была дописана до конца." data-zh="身旁只有笔尖划过纸面的沙沙声。月牙托着腮，安静地看着希扬手中的那支笔，一点一点放缓自己的呼吸。她只希望这一刻能停留得再久一点，盼着他面前的那一页纸，永远也写不完。" data-zh-hant="身旁只有筆尖劃過紙面的沙沙聲。月牙託着腮，安靜地看着希揚手中的那支筆，一點一點放緩自己的呼吸。她只希望這一刻能停留得再久一點，盼着他面前的那一頁紙，永遠也寫不完。">身旁只有笔尖划过纸面的沙沙声。月牙托着腮，安静地看着希扬手中的那支笔，一点一点放缓自己的呼吸。她只希望这一刻能停留得再久一点，盼着他面前的那一页纸，永远也写不完。</p><p class="text left prose" data-ar="ازداد الليل عمقًا. وتسلل من بعيد طنين حشرة السحاب رقم 9، خافتًا وعميقًا ومديدًا، وأخذ يندمج ببطء مع ذلك الطنين على ضفة ووجيانغ قبل ألفي عام." data-en="The night deepened. Far away, the faint cry of CloudInsect No. 9 sounded, low and long, slowly merging with that other cry on the banks of the Wujiang two thousand years before." data-es="La noche se hizo más profunda. A lo lejos llegaba, apenas perceptible, el zumbido del CloudInsect n.º 9, grave y prolongado. Poco a poco fue fundiéndose con aquel otro sonido de la orilla del Wujiang, dos mil años atrás." data-fr="La nuit se fit plus profonde. Au loin parvenait faiblement le cri de l’Insecte-Nuage no 9, grave et prolongé. Peu à peu, il se confondit avec celui qui avait retenti au bord du Wujiang, deux mille ans auparavant." data-ja="夜はさらに深まった。遠くで雲虫第九号の声がかすかに響いていた。低く、長いその声は、二千年前、烏江のほとりに響いたあの声と、ゆっくり重なっていった。" data-ko="밤이 더 깊어졌다. 멀리서 9호 운충의 울음소리가 희미하게 들려왔다. 낮고도 긴 그 소리가, 이천 년 전 오강 가의 그 울음과 서서히 포개졌다." data-pt-br="A noite se aprofundou. Ao longe, mal se ouvia o zumbido do Inseto-Nuvem nº 9, grave e prolongado. Aos poucos, ele foi se sobrepondo àquele outro som, ouvido na margem do Wujiang dois mil anos antes." data-ru="Ночь становилась глубже. Издалека едва доносился низкий, протяжный гул Облачного насекомого № 9, постепенно сливаясь с тем звуком, что прозвучал на берегу Уцзяна две тысячи лет назад." data-source-id="69" data-zh="夜更深了。远处九号云虫的虫鸣隐隐传来，低沉而又绵长，和两千年前乌江边的那一声慢慢地叠在了一起。" data-zh-hant="夜更深了。遠處九號雲蟲的蟲鳴隱隱傳來，低沉而又綿長，和兩千年前烏江邊的那一聲慢慢地疊在了一起。">夜更深了。远处九号云虫的虫鸣隐隐传来，低沉而又绵长，和两千年前乌江边的那一声慢慢地叠在了一起。</p><p class="text left prose appendix appendix-title" data-ar="«سجلات المؤرخ الكبير: الحوليات الأساسية لشيانغ يو» — سيما تشيان" data-en="Records of the Grand Historian, “The Basic Annals of Xiang Yu” — Sima Qian" data-es="Memorias históricas · Anales de Xiang Yu — Sima Qian" data-fr="Mémoires historiques · Annales de Xiang Yu — Sima Qian" data-ja="『史記・項羽本紀』 — 司馬遷" data-ko="《사기·항우본기》 — 사마천" data-pt-br="Registros do Historiador · Anais de Xiang Yu — Sima Qian" data-ru="«Исторические записки. Основные записи о Сян Юе» — Сыма Цянь" data-zh="《史记·项羽本纪》 — 司马迁" data-zh-hant="《史記·項羽本紀》 — 司馬遷">《史记·项羽本纪》 — 司马迁</p><p class="text left prose appendix" data-ar="عندئذ أراد الملك شيانغ أن يعبر ووجيانغ شرقًا. وكان رئيس مخفر ووجيانغ قد أدنى قاربه من الضفة ينتظره، فقال له: «جيانغدونغ، وإن كانت صغيرة، تمتد ألف لي، وفيها مئات الآلاف من السكان، وهي تكفي لأن تكون لكم مملكة. أرجو من مولاي أن يعجل بالعبور. ليس هنا قارب إلا قاربي؛ فإذا وصل جيش هان، فلن يجد ما يعبر به.» فضحك الملك شيانغ وقال: «إن كانت السماء قد قضت بهلاكي، ففيم العبور؟ ثم إنني، أنا جي، عبرت النهر غربًا ومعي ثمانية آلاف من أبناء جيانغدونغ، ولم يعد منهم اليوم أحد. حتى لو رق لي آباؤهم وإخوتهم وجعلوني ملكًا عليهم، فبأي وجه ألقاهم؟ وحتى لو لم يقولوا شيئًا، أفلا أستحي أنا في قرارة نفسي؟» ثم قال لرئيس المخفر: «أعرف أنك رجل كريم الخلق. ركبت هذا الحصان خمس سنين، ولم يصمد أمامه خصم. وقد قطع ألف لي في يوم واحد. لا يهون علي أن أقتله، فأهبه لك.»" data-en="Then King Xiang wished to cross the Wujiang eastward. The headman of Wujiang had moored a boat and was waiting. He said to King Xiang, “Though the land east of the river is small, it extends a thousand li and has several hundred thousand people. It is enough for you to rule as king. I beg Your Majesty to cross at once. Only I have a boat here. When the Han army arrives, they will have no means to cross.” King Xiang laughed and said, “Heaven is destroying me. Why should I cross? I crossed the river westward with eight thousand sons of the land east of the river, and now not one has returned. Even if their fathers and brothers took pity on me and made me king, how could I face them? Even if they said nothing, would I not feel shame in my own heart?” Then he said to the headman, “I know you are an honorable man. I have ridden this horse for five years, and none who stood against him could prevail. Once he traveled a thousand li in a single day. I cannot bear to kill him, and so I give him to you.”" data-es="Entonces el rey Xiang quiso cruzar el Wujiang hacia el este. El jefe del puesto de Wujiang lo esperaba con una barca amarrada y le dijo: «Aunque Jiangdong sea pequeño, su territorio abarca mil li y cuenta con varios cientos de miles de habitantes. Es suficiente para que reinéis allí. Os ruego, gran rey, que crucéis sin demora. Ahora solo yo tengo una barca; cuando lleguen los Han, no tendrán con qué cruzar». El rey Xiang sonrió y dijo: «¡El Cielo quiere mi perdición! ¿Para qué habría de cruzar? Además, yo, Ji, crucé el río hacia el oeste con ocho mil jóvenes de Jiangdong, y ahora no regresa ninguno. Aunque sus padres y hermanos se apiadaran de mí y me hicieran rey, ¿con qué cara podría presentarme ante ellos? Aunque no dijeran nada, ¿acaso no sentiría vergüenza en mi corazón?». Luego dijo al jefe del puesto: «Sé que sois un hombre de bien. Hace cinco años que monto este caballo y nada ha podido hacerle frente. Una vez recorrió mil li en un solo día. No soporto matarlo; os lo regalo»." data-fr="Alors le roi Xiang voulut traverser le Wujiang vers l’est. Le chef du poste de Wujiang l’attendait avec une barque amarrée et lui dit : « Le Jiangdong est certes petit, mais il s’étend sur mille li et compte plusieurs centaines de milliers d’habitants. Cela suffit pour y régner. Je vous prie, grand roi, de traverser sans tarder. Je suis seul à posséder une barque ; lorsque les Han arriveront, ils n’auront aucun moyen de passer. » Le roi Xiang sourit : « Le Ciel veut ma perte ! À quoi bon traverser ? De plus, moi, Ji, j’ai franchi le fleuve vers l’ouest avec huit mille jeunes gens du Jiangdong, et aucun ne revient aujourd’hui. Même si leurs pères et leurs frères me prenaient en pitié et me faisaient roi, de quel front pourrais-je me présenter devant eux ? Même s’ils ne disaient rien, n’aurais-je pas honte au fond de moi ? » Puis il dit au chef du poste : « Je sais que vous êtes un homme de bien. Voilà cinq ans que je monte ce cheval ; rien n’a pu lui résister. Il a un jour parcouru mille li en une journée. Je ne puis me résoudre à le tuer ; je vous le donne. »" data-ja="そこで項王は、烏江を東へ渡ろうとした。烏江の亭長は舟を岸につけて待ち、項王に言った。「江東は小さいとはいえ、千里の土地があり、民は数十万おります。王となるには十分です。大王、どうか急いでお渡りください。今、舟を持っているのは私だけです。漢軍が来ても、渡るすべはありません。」項王は笑って言った。「天が私を滅ぼすのだ。渡って何になる。私は江東の若者八千人とともに川を渡って西へ向かったが、今や一人も戻らぬ。たとえ江東の父兄が哀れんで私を王としてくれたとしても、どんな顔で会えようか。彼らが何も言わずとも、私の心に恥がないはずがあろうか。」そして亭長に言った。「あなたが徳のある方だとはわかっている。私はこの馬に五年乗ってきたが、向かうところ敵はなく、一日に千里を駆けたこともある。殺すには忍びない。あなたに差し上げよう。」" data-ko="이에 항왕은 오강을 건너 동쪽으로 가려 했다. 오강의 정장이 배를 대고 기다리다가 항왕에게 말했다. “강동이 비록 작으나 땅이 천 리에 백성이 수십만이니, 왕이 되시기에 충분합니다. 대왕께서는 서둘러 건너소서. 지금 배를 가진 이는 저뿐입니다. 한군이 오더라도 건널 방도가 없습니다.” 항왕이 웃으며 말했다. “하늘이 나를 망하게 하는데, 내가 강을 건너 무엇 하겠는가! 나는 강동의 젊은이 팔천 명과 함께 강을 건너 서쪽으로 갔으나, 이제 한 사람도 돌아가지 못했다. 강동의 부형들이 나를 불쌍히 여겨 왕으로 삼는다 한들, 무슨 낯으로 그들을 만나겠는가? 그들이 아무 말도 하지 않는다 해도, 내 마음에 어찌 부끄러움이 없겠는가?” 그러고는 정장에게 말했다. “그대가 덕 있는 분임을 알고 있소. 나는 이 말을 오 년 동안 탔는데, 맞서는 자마다 당해 내지 못했고, 하루에 천 리를 달린 적도 있소. 차마 죽일 수 없으니 그대에게 주겠소.”" data-pt-br="Então o rei Xiang quis atravessar o Wujiang rumo ao leste. O chefe do posto de Wujiang o esperava com um barco amarrado e lhe disse: “Embora Jiangdong seja pequeno, seu território se estende por mil li e tem várias centenas de milhares de habitantes. É suficiente para que reine ali. Peço ao grande rei que atravesse sem demora. Agora só eu tenho um barco; quando o exército de Han chegar, não terá como atravessar.” O rei Xiang sorriu e disse: “O Céu quer a minha ruína! Para que haveria eu de atravessar? Além disso, eu, Ji, atravessei o rio rumo ao oeste com oito mil jovens de Jiangdong, e agora nenhum deles retorna. Ainda que seus pais e irmãos se compadecessem de mim e me fizessem rei, com que rosto eu poderia me apresentar diante deles? Mesmo que nada dissessem, não sentiria vergonha em meu coração?” Então disse ao chefe do posto: “Sei que o senhor é um homem de bem. Há cinco anos monto este cavalo, e nada pôde resistir à sua passagem. Certa vez percorreu mil li em um só dia. Não suporto matá-lo; por isso o dou ao senhor.”" data-ru="Тогда государь Сян решил переправиться через Уцзян на восток. Начальник заставы Уцзян подвёл лодку к берегу и ждал его. Он сказал государю Сяну: «Хоть Цзяндун и невелик, земли его простираются на тысячу ли, а жителей в нём несколько сотен тысяч. Этого довольно, чтобы править. Прошу великого государя скорее переправиться. Сейчас лодка есть лишь у меня; когда подойдёт ханьское войско, переправиться ему будет не на чем». Государь Сян рассмеялся: «Небо губит меня — к чему мне переправа! Я, Цзи, с восемью тысячами сынов Цзяндуна перешёл реку на запад, а теперь ни один из них не вернулся. Пусть даже их отцы и братья пожалеют меня и вновь сделают своим правителем — с каким лицом я предстану перед ними? Даже если они промолчат, разве мне самому не будет стыдно?» Затем он сказал начальнику заставы: «Знаю, вы человек благородный. Пять лет я езжу на этом коне, и никто не мог устоять против него; бывало, он проходил тысячу ли за день. Я не могу убить его. Дарю его вам»." data-source-id="73" data-zh="于是项王乃欲东渡乌江。乌江亭长檥船待，谓项王曰：“江东虽小，地方千里，众数十万人，亦足王也。愿大王急渡。今独臣有船，汉军至，无以渡。”项王笑曰：“天之亡我，我何渡为！且籍与江东子弟八千人渡江而西，今无一人还，纵江东父兄怜而王我，我何面目见之？纵彼不言，籍独不愧于心乎？”乃谓亭长曰：“吾知公长者。吾骑此马五岁，所当无敌，尝一日行千里，不忍杀之，以赐公。”" data-zh-hant="於是項王乃欲東渡烏江。烏江亭長檥船待，謂項王曰：“江東雖小，地方千里，衆數十萬人，亦足王也。願大王急渡。今獨臣有船，漢軍至，無以渡。”項王笑曰：“天之亡我，我何渡爲！且籍與江東子弟八千人渡江而西，今無一人還，縱江東父兄憐而王我，我何面目見之？縱彼不言，籍獨不愧於心乎？”乃謂亭長曰：“吾知公長者。吾騎此馬五歲，所當無敵，嘗一日行千里，不忍殺之，以賜公。”">于是项王乃欲东渡乌江。乌江亭长檥船待，谓项王曰：“江东虽小，地方千里，众数十万人，亦足王也。愿大王急渡。今独臣有船，汉军至，无以渡。”项王笑曰：“天之亡我，我何渡为！且籍与江东子弟八千人渡江而西，今无一人还，纵江东父兄怜而王我，我何面目见之？纵彼不言，籍独不愧于心乎？”乃谓亭长曰：“吾知公长者。吾骑此马五岁，所当无敌，尝一日行千里，不忍杀之，以赐公。”</p><p class="text left prose appendix" data-ar="…ثم نحر نفسه فمات. وأخذ وانغ يي رأسه، أما بقية الفرسان فتدافعوا وداس بعضهم بعضًا يتنازعون جسد الملك شيانغ، وقتل بعضهم بعضًا حتى بلغ القتلى عشرات. وفي النهاية، نال كل من يانغ شي، الفارس من حرس القصر، ولو ماتونغ، قائد الفرسان، ولو شنغ ويانغ وو، وهما من رجال القصر، جزءًا من جسده. وجمع الخمسة أجزاءه، ونالوا جميعًا ألقاب هو الإقطاعية." data-en="…Then he cut his own throat and died. Wang Yi took his head. The other horsemen trampled one another in their struggle for King Xiang’s body, and dozens killed one another. At last, the palace cavalryman Yang Xi, the cavalry commander Lü Matong, and the palace attendants Lü Sheng and Yang Wu each obtained a part of his body. The five men brought the parts together, and all were granted the rank of marquis." data-es="…Entonces se cortó el cuello y murió. Wang Yi tomó su cabeza. Los demás jinetes se pisoteaban disputándose el cuerpo del rey Xiang, y varias decenas murieron a manos de sus propios compañeros. Al final, Yang Xi, jinete de la guardia de palacio; Lü Matong, comandante de caballería; y Lü Sheng y Yang Wu, guardias de palacio, obtuvieron cada uno una parte de su cuerpo. Los cinco reunieron las partes y todos recibieron el rango de marqués." data-fr="… Alors il se trancha la gorge et mourut. Wang Yi prit sa tête. Les autres cavaliers se piétinèrent en se disputant le corps du roi Xiang, et plusieurs dizaines s’entretuèrent. Finalement, Yang Xi, cavalier de la garde du palais, Lü Matong, commandant de cavalerie, ainsi que Lü Sheng et Yang Wu, gardes du palais, obtinrent chacun une partie du corps. Les cinq hommes réunirent ces parties et reçurent tous le rang de marquis." data-ja="……そして自ら喉を切って死んだ。王翳がその首を取り、残りの騎兵は項王の遺体を奪い合って互いに踏みつけ、殺し合って死んだ者は数十人に及んだ。最後には、郎中騎の楊喜、騎司馬の呂馬童、郎中の呂勝と楊武が、それぞれ遺体の一部を得た。五人はその遺体を合わせ、全員が列侯の爵位を授けられた。" data-ko="……그러고는 스스로 목을 베어 죽었다. 왕예가 그 머리를 취했다. 나머지 기병들은 항왕의 시신을 차지하려 서로 짓밟았고, 서로 죽이다 목숨을 잃은 자가 수십 명이었다. 마지막에는 낭중 기병 양희, 기사마 여마동, 낭중 여승과 양무가 각각 시신의 일부를 얻었다. 다섯 사람이 시신을 모았고, 모두 열후의 작위를 받았다." data-pt-br="…Então cortou a própria garganta e morreu. Wang Yi tomou sua cabeça. Os outros cavaleiros se atropelaram na disputa pelo corpo do rei Xiang, e várias dezenas mataram uns aos outros. Por fim, Yang Xi, cavaleiro da guarda do palácio; Lü Matong, comandante de cavalaria; e Lü Sheng e Yang Wu, guardas do palácio, ficaram cada um com uma parte do corpo. Os cinco reuniram as partes e todos receberam o título de marquês." data-ru="…И он перерезал себе горло и умер. Ван И взял его голову. Остальные всадники, растаптывая друг друга, боролись за тело государя Сяна; в этой схватке несколько десятков человек убили друг друга. В конце концов дворцовый всадник Ян Си, начальник конницы Люй Матун, дворцовые служители Люй Шэн и Ян У получили каждый по части тела. Пятеро собрали эти части вместе, и всем были пожалованы титулы владетельных хоу." data-source-id="74" data-zh="……乃自刎而死。王翳取其头，余骑相蹂践争项王，相杀者数十人。最其后，郎中骑杨喜、骑司马吕马童、郎中吕胜、杨武各得其一体。五人共会其体，皆赐爵列侯。" data-zh-hant="……乃自刎而死。王翳取其頭，餘騎相蹂踐爭項王，相殺者數十人。最其後，郎中騎楊喜、騎司馬呂馬童、郎中呂勝、楊武各得其一體。五人共會其體，皆賜爵列侯。">……乃自刎而死。王翳取其头，余骑相蹂践争项王，相杀者数十人。最其后，郎中骑杨喜、骑司马吕马童、郎中吕胜、杨武各得其一体。五人共会其体，皆赐爵列侯。</p><p class="text left prose appendix appendix-title" data-ar="شيانغ يو (232–202 قبل الميلاد)" data-en="Xiang Yu (232–202 BCE)" data-es="Xiang Yu (232 a. C.—202 a. C.)" data-fr="Xiang Yu (232 av. J.-C. — 202 av. J.-C.)" data-ja="項羽（紀元前232年—紀元前202年）" data-ko="항우(기원전 232년—기원전 202년)" data-pt-br="Xiang Yu (232 a.C. — 202 a.C.)" data-ru="Сян Юй (232–202 гг. до н. э.)" data-source-id="75" data-zh="项羽（前232年—前202年）" data-zh-hant="項羽（前232年—前202年）">项羽（前232年—前202年）</p><p class="text left prose appendix" data-ar="اسمه جي، واسمه الأدبي يو، من شياشيانغ. ثار في أواخر عهد تشين مع عمه شيانغ ليانغ. وفي معركة جولو حطم القدور وأغرق القوارب، قاطعًا سبيل التراجع، وقضى على القوة الرئيسية لجيش تشين. ثم قسم البلاد إلى إقطاعات، ولقب نفسه بالسيد المهيمن على تشو الغربية. استمر صراع تشو وهان خمس سنوات، ثم حوصر في غايشيا، وأحاطت به أغاني تشو من كل جانب. فشق الحصار بمن بقي من فرسانه ووصل إلى ووجيانغ. أبى أن يعبر النهر، ونحر نفسه فمات في الثلاثين من عمره. وقال المؤرخ الكبير في حكمه عليه: «وإن لم يدم له مقامه إلى النهاية، فلم يكن له نظير منذ الأزمنة القديمة.»" data-en="Given name Ji, courtesy name Yu; a native of Xiaxiang. At the end of the Qin dynasty, he joined his uncle Xiang Liang in rebellion. At the Battle of Julu, he broke his cooking pots and sank his boats, destroying the main force of the Qin army. He divided the realm into fiefs and proclaimed himself Hegemon-King of Western Chu. After five years of war between Chu and Han, he was surrounded at Gaixia, with songs of Chu rising on every side. Leading his remaining horsemen, he broke out and reached the Wujiang. Refusing to cross, he cut his own throat and died at thirty. The Grand Historian wrote: “Though his rule did not endure, nothing like it had been seen since antiquity.”" data-es="Su nombre personal era Ji y su nombre de cortesía, Yu. Era natural de Xiaxiang. Al final de la dinastía Qin se alzó en armas junto a su tío Xiang Liang. En la batalla de Julu rompió las calderas y hundió las barcas, decidido a no retroceder, y aniquiló al grueso del ejército Qin. Repartió los territorios del imperio entre señores feudales y se proclamó Rey Hegemón de Chu Occidental. Tras cinco años de guerra entre Chu y Han, quedó cercado en Gaixia, rodeado por cantos de Chu. Abrió una brecha con los jinetes que le quedaban y llegó al Wujiang. Se negó a cruzar el río y se cortó el cuello. Tenía treinta años. El Gran Historiador escribió: «Aunque su poder no perduró, nada semejante se había visto desde la antigüedad más reciente»." data-fr="De son prénom Ji et de son nom de courtoisie Yu, il était originaire de Xiaxiang. À la fin de la dynastie Qin, il prit les armes avec son oncle Xiang Liang. À la bataille de Julu, il fit briser les chaudrons et couler les bateaux, renonçant à toute retraite, puis anéantit le gros des forces Qin. Il répartit les territoires de l’empire en fiefs et se proclama Roi-hégémon du Chu occidental. Après cinq ans de guerre entre Chu et Han, il fut encerclé à Gaixia, où les chants de Chu résonnaient de toutes parts. Il rompit l’encerclement avec les cavaliers qui lui restaient et atteignit le Wujiang. Refusant de traverser le fleuve, il se trancha la gorge à l’âge de trente ans. Le Grand Historien écrivit : « Bien que son pouvoir n’ait pas duré, rien de tel ne s’était vu depuis l’Antiquité récente. »" data-ja="名は籍、字は羽。下相の人。秦末、叔父の項梁に従って挙兵。鉅鹿の戦いでは釜を壊し、舟を沈めて退路を断ち、秦軍の主力を殲滅した。天下を分封し、自ら西楚の覇王と称した。楚漢の争いは五年に及び、垓下で包囲され、四方から楚の歌が聞こえる中、残った騎兵を率いて包囲を破り、烏江へ至った。川を渡ることを拒み、自ら喉を切って死んだ。享年三十。太史公は評して言う。「その地位は最後まで続かなかったが、近古以来、かつてないことであった。」" data-ko="이름은 적, 자는 우. 하상 사람이다. 진나라 말기에 숙부 항량을 따라 군사를 일으켰다. 거록 전투에서 솥을 깨뜨리고 배를 가라앉혀 퇴로를 끊은 뒤 진군의 주력을 섬멸했다. 천하를 나누어 제후들을 봉하고 스스로 서초패왕이라 칭했다. 초한의 다툼이 오 년 동안 이어진 끝에 해하에서 포위되어 사방에서 초나라 노래가 들려왔다. 남은 기병을 이끌고 포위를 뚫어 오강에 이르렀으나, 강을 건너기를 거부하고 스스로 목을 베어 죽었다. 서른 살이었다. 태사공은 이렇게 평했다. “그 지위를 끝까지 지키지는 못했으나, 근고 이래 일찍이 없던 일이었다.”" data-pt-br="Seu nome pessoal era Ji, e seu nome de cortesia, Yu. Era natural de Xiaxiang. No fim da dinastia Qin, ergueu-se em armas com seu tio Xiang Liang. Na batalha de Julu, mandou quebrar os caldeirões e afundar os barcos, decidido a não recuar, e aniquilou o grosso do exército Qin. Distribuiu os territórios do império em feudos e se proclamou Rei-Hegemônico de Chu Ocidental. Após cinco anos de guerra entre Chu e Han, foi cercado em Gaixia, com cantos de Chu vindo de todas as direções. Rompeu o cerco com os cavaleiros que lhe restavam e chegou ao Wujiang. Recusou-se a atravessar o rio e cortou a própria garganta, aos trinta anos. O Grande Historiador escreveu: “Embora seu poder não tenha durado, nada semelhante se vira desde a Antiguidade recente.”" data-ru="Имя — Цзи, второе имя — Юй. Родился в Сясяне. На закате династии Цинь поднял восстание вместе с дядей Сян Ляном. В битве при Цзюйлу разбил котлы и потопил лодки, отрезав своим воинам путь к отступлению, и уничтожил основные силы Цинь. Разделил Поднебесную на уделы и провозгласил себя Властителем Западного Чу. Пять лет воевал с Хань. Окружённый при Гайся, где со всех сторон звучали чуские песни, прорвался с остатками конницы к Уцзяну. Отказавшись переправляться через реку, перерезал себе горло и умер в возрасте тридцати лет. Великий историограф писал: «Хоть и не удержал он своего положения до конца, с древних времён не было ему подобного»." data-source-id="76" data-zh="名籍，字羽，下相人。秦末随叔父项梁起兵，巨鹿一战破釜沉舟，歼灭秦军主力，分封天下，自号西楚霸王。楚汉相争五年，垓下被围，四面楚歌，率残骑突围至乌江，不肯过江，自刎而死，年三十。太史公论曰：“位虽不终，近古以来未尝有也。”" data-zh-hant="名籍，字羽，下相人。秦末隨叔父項梁起兵，鉅鹿一戰破釜沉舟，殲滅秦軍主力，分封天下，自號西楚霸王。楚漢相爭五年，垓下被圍，四面楚歌，率殘騎突圍至烏江，不肯過江，自刎而死，年三十。太史公論曰：“位雖不終，近古以來未嘗有也。”">名籍，字羽，下相人。秦末随叔父项梁起兵，巨鹿一战破釜沉舟，歼灭秦军主力，分封天下，自号西楚霸王。楚汉相争五年，垓下被围，四面楚歌，率残骑突围至乌江，不肯过江，自刎而死，年三十。太史公论曰：“位虽不终，近古以来未尝有也。”</p><p class="text left prose appendix appendix-title" data-ar="ليو شيو (5 قبل الميلاد–57 ميلادية)" data-en="Liu Xiu (5 BCE–57 CE)" data-es="Liu Xiu (5 a. C.—57 d. C.)" data-fr="Liu Xiu (5 av. J.-C. — 57 apr. J.-C.)" data-ja="劉秀（紀元前5年—西暦57年）" data-ko="유수(기원전 5년—서기 57년)" data-pt-br="Liu Xiu (5 a.C. — 57 d.C.)" data-ru="Лю Сю (5 г. до н. э. — 57 г. н. э.)" data-source-id="77" data-zh="刘秀（前5年—57年）" data-zh-hant="劉秀（前5年—57年）">刘秀（前5年—57年）</p><p class="text left prose appendix" data-ar="اسمه الأدبي ونشو، من تساييانغ في نانيانغ، ومن ذرية غاوزو مؤسس هان في الجيل التاسع. استولى وانغ مانغ على عرش هان، فتراجعت أحوال أسرته. وفي أيام فقره وخموله فلح الأرض بيديه، وذكرت كتب التاريخ أنه «كان بطبعه دؤوبًا على الزراعة». ثم رفع راية القتال في زمن الفوضى. وفي معركة كونيانغ هزم ببضعة آلاف من الرجال المستميتين جيش وانغ مانغ ودولته شين، البالغ أربعمئة وعشرين ألفًا. وقضى على الأمراء المتنافسين، وأعاد حكم هان، واتخذ لويانغ عاصمة؛ فعرفت دولته في التاريخ باسم هان الشرقية. حكم ثلاثة وثلاثين عامًا، وخفف السخرة والضرائب، وأوقف الحروب وأتاح للرعية أن تستعيد عافيتها. وسمى اللاحقون ذلك «نهضة غوانغ وو». لقبه بعد الوفاة الإمبراطور غوانغ وو، واسمه المعبدي شيزو." data-en="Courtesy name Wenshu; a native of Caiyang in Nanyang and a ninth-generation descendant of Emperor Gaozu of Han. After Wang Mang usurped the Han throne, his family’s fortunes declined. In his humble early years he worked the fields himself; the histories record that he was “by nature diligent in farming.” He later raised an army amid the turmoil. At the Battle of Kunyang, a few thousand men prepared to fight to the death defeated the 420,000-strong army of Wang Mang’s Xin dynasty. He subdued the rival warlords, restored the Han dynasty, and established his capital at Luoyang. His dynasty is known to history as the Eastern Han. During his thirty-three-year reign, he reduced labor levies and taxes, ended warfare, and allowed the people to recover. Later generations called this the “Guangwu Restoration.” His posthumous title was Emperor Guangwu; his temple name, Shizu." data-es="De nombre de cortesía Wenshu, nació en Caiyang, Nanyang, y era descendiente de novena generación del emperador Gaozu de Han. Después de que Wang Mang usurpara el trono Han, su familia cayó en declive. En sus años humildes trabajó la tierra con sus propias manos; las crónicas dicen que «por naturaleza era diligente en las labores del campo». Más tarde se alzó en armas en tiempos de caos. En la batalla de Kunyang, con unos pocos miles de hombres dispuestos a morir, derrotó al ejército de cuatrocientos veinte mil soldados de la dinastía Xin de Wang Mang. Sometió a los caudillos rivales, restauró la dinastía Han y fijó la capital en Luoyang. Esta dinastía se conoce como Han Oriental. Reinó treinta y tres años, redujo las prestaciones de trabajo y los impuestos, puso fin a las guerras y permitió que el pueblo se recuperara. La posteridad llamó a este periodo «Restauración de Guangwu». Su nombre póstumo fue emperador Guangwu y su nombre de templo, Shizu." data-fr="De son nom de courtoisie Wenshu, il était originaire de Caiyang, dans la région de Nanyang, et descendait à la neuvième génération de l’empereur Gaozu des Han. Après l’usurpation des Han par Wang Mang, sa famille déclina. Durant ses années modestes, il cultiva lui-même la terre ; les chroniques le disent « naturellement assidu aux travaux des champs ». Il prit ensuite les armes en des temps troublés. À la bataille de Kunyang, avec quelques milliers d’hommes prêts à mourir, il vainquit les quatre cent vingt mille soldats de la dynastie Xin de Wang Mang. Il soumit les chefs rivaux, rétablit la dynastie Han et fixa sa capitale à Luoyang. Cette dynastie est connue sous le nom de Han orientaux. Il régna trente-trois ans, allégea les corvées et les impôts, mit fin aux guerres et laissa le peuple se rétablir. La postérité appela cette période la « restauration de Guangwu ». Son nom posthume fut empereur Guangwu et son nom de temple, Shizu." data-ja="字は文叔。南陽郡蔡陽の人。漢の高祖の九世の孫。王莽が漢を簒奪すると家運は衰え、身分の低かったころは自ら田畑を耕した。史書には「生来、農耕に勤勉であった」と記される。のちに乱世の中で挙兵。昆陽の戦いでは、死を覚悟した数千の兵で王莽の新軍四十二万を破った。群雄を平定し、漢室を再興して洛陽に都を定めた。歴史上、後漢と呼ばれる。在位三十三年。賦役と租税を軽減し、戦をやめて民を休ませた。後世に「光武中興」と呼ばれる。諡号は光武皇帝、廟号は世祖。" data-ko="자는 문숙. 남양 채양 사람이며 한 고조의 구대손이다. 왕망이 한나라를 찬탈한 뒤 가세가 기울었다. 미천하던 시절에는 직접 밭을 갈았으며, 역사에는 “본래 농사에 부지런했다”고 기록되어 있다. 뒤에 난세 속에서 군사를 일으켰다. 곤양 전투에서는 죽음을 각오한 수천의 병사로 왕망의 신나라 사십이만 대군을 격파했다. 군웅을 평정하고 한 왕실을 재건하여 낙양에 도읍을 정했다. 역사에서는 동한이라 부른다. 삼십삼 년 동안 재위하며 부역과 세금을 줄이고, 전쟁을 멈추어 백성이 쉬며 살아갈 수 있게 했다. 후세에는 이를 ‘광무중흥’이라 불렀다. 시호는 광무황제, 묘호는 세조다." data-pt-br="De nome de cortesia Wenshu, era natural de Caiyang, em Nanyang, e descendente de nona geração do imperador Gaozu de Han. Quando Wang Mang usurpou o trono Han, sua família entrou em declínio. Em seus anos humildes, cultivou a terra com as próprias mãos; as crônicas dizem que era “por natureza diligente no trabalho dos campos”. Mais tarde, ergueu-se em armas em tempos de caos. Na batalha de Kunyang, com alguns milhares de homens dispostos a morrer, derrotou os quatrocentos e vinte mil soldados da dinastia Xin de Wang Mang. Subjugou os chefes rivais, restaurou a dinastia Han e estabeleceu a capital em Luoyang. Essa dinastia ficou conhecida como Han Oriental. Reinou por trinta e três anos, reduziu os trabalhos compulsórios e os impostos, encerrou as guerras e permitiu que o povo se recuperasse. A posteridade chamou esse período de “Restauração de Guangwu”. Seu nome póstumo foi imperador Guangwu, e seu nome de templo, Shizu." data-ru="Второе имя — Вэньшу. Родом из Цайяна, округ Наньян, потомок ханьского Гаоцзу в девятом поколении. После того как Ван Ман узурпировал престол Хань, его семья пришла в упадок. В годы безвестности он сам трудился в поле; историки отмечали, что он «по натуре был усерден в земледелии». Затем в смутные годы поднял войска. В битве при Куньяне с несколькими тысячами воинов, готовых умереть, разгромил четырёхсотдвадцатитысячную армию Ван Мана и его династии Синь. Победил соперничавших военачальников и восстановил династию Хань со столицей в Лояне; в истории она известна как Восточная Хань. Правил тридцать три года, облегчал трудовые повинности и налоги, прекращал войны и давал народу восстановить силы. Потомки назвали это время «Возрождением Гуанъу». Посмертное имя — император Гуанъу, храмовое имя — Шицзу." data-source-id="78" data-zh="字文叔，南阳蔡阳人，汉高祖九世孙。王莽篡汉，家道中落，微时躬耕于田亩，史称“性勤于稼穑”。后于乱世起兵，昆阳之战以数千敢死之士破新莽四十二万大军，扫平群雄，重建汉室，定都洛阳，史称东汉。在位三十三年，轻徭薄赋，息兵养民，后世谓之“光武中兴”。谥光武皇帝，庙号世祖。" data-zh-hant="字文叔，南陽蔡陽人，漢高祖九世孫。王莽篡漢，家道中落，微時躬耕于田畝，史稱“性勤於稼穡”。後於亂世起兵，昆陽之戰以數千敢死之士破新莽四十二萬大軍，掃平羣雄，重建漢室，定都洛陽，史稱東漢。在位三十三年，輕徭薄賦，息兵養民，後世謂之“光武中興”。諡光武皇帝，廟號世祖。">字文叔，南阳蔡阳人，汉高祖九世孙。王莽篡汉，家道中落，微时躬耕于田亩，史称“性勤于稼穑”。后于乱世起兵，昆阳之战以数千敢死之士破新莽四十二万大军，扫平群雄，重建汉室，定都洛阳，史称东汉。在位三十三年，轻徭薄赋，息兵养民，后世谓之“光武中兴”。谥光武皇帝，庙号世祖。</p><figure aria-hidden="true" class="scene-break">
+<img alt="" src="assets/cloud-insect-logo-v4.2.03.png"/>
+</figure><section aria-label="下一章预告" class="chapter-teaser" data-i18n-aria-label-ar="لمحة عن الفصل القادم" data-i18n-aria-label-en="Next chapter preview" data-i18n-aria-label-es="Avance del próximo capítulo" data-i18n-aria-label-fr="Aperçu du prochain chapitre" data-i18n-aria-label-ja="次章予告" data-i18n-aria-label-ko="다음 장 예고" data-i18n-aria-label-pt-br="Prévia do próximo capítulo" data-i18n-aria-label-ru="Анонс следующей главы" data-i18n-aria-label-zh="下一章预告" data-i18n-aria-label-zh-hant="下一章預告"><p class="chapter-teaser-kicker" data-ar="ترقبوا" data-en="Coming soon" data-es="Próximamente" data-fr="À suivre" data-ja="次章をお楽しみに" data-ko="다음 장을 기대해 주세요" data-pt-br="Em breve" data-ru="Продолжение следует" data-zh="敬请期待" data-zh-hant="敬請期待">敬请期待</p><p class="chapter-teaser-title" data-ar="«حشرة السحاب» — الفصل السادس · محاكمة الحضارة" data-en="CloudInsect · Chapter 6: Civilization on Trial" data-es="CloudInsect · Capítulo 6: El juicio de la civilización" data-fr="Insecte-Nuage · Chapitre 6 : Le jugement de la civilisation" data-ja="『雲虫』第六章・文明の審判" data-ko="《운충》 제6장 · 문명의 심판" data-pt-br="Inseto-Nuvem · Capítulo Seis: O julgamento da civilização" data-ru="«Облачное насекомое». Глава 6 · Суд над цивилизацией" data-zh="《云虫》第六章 · 文明审判" data-zh-hant="《雲蟲》第六章 · 文明審判">《云虫》第六章 · 文明审判</p></section><nav aria-label="章节导航" class="chapter-pager" data-i18n-aria-label-ar="التنقل بين الفصول" data-i18n-aria-label-en="Chapter navigation" data-i18n-aria-label-es="Navegación por capítulos" data-i18n-aria-label-fr="Navigation entre les chapitres" data-i18n-aria-label-ja="章の移動" data-i18n-aria-label-ko="장 탐색" data-i18n-aria-label-pt-br="Navegação entre capítulos" data-i18n-aria-label-ru="Навигация по главам" data-i18n-aria-label-zh="章节导航" data-i18n-aria-label-zh-hant="章節導航">
+<a aria-label="上一节" class="chapter-pager-button" data-i18n-aria-label-ar="الجزء السابق" data-i18n-aria-label-en="Previous section" data-i18n-aria-label-es="Sección anterior" data-i18n-aria-label-fr="Section précédente" data-i18n-aria-label-ja="前の節" data-i18n-aria-label-ko="이전 절" data-i18n-aria-label-pt-br="Seção anterior" data-i18n-aria-label-ru="Предыдущая часть" data-i18n-aria-label-zh="上一节" data-i18n-aria-label-zh-hant="上一節" data-i18n-title-ar="الجزء السابق" data-i18n-title-en="Previous section" data-i18n-title-es="Sección anterior" data-i18n-title-fr="Section précédente" data-i18n-title-ja="前の節" data-i18n-title-ko="이전 절" data-i18n-title-pt-br="Seção anterior" data-i18n-title-ru="Предыдущая часть" data-i18n-title-zh="上一节" data-i18n-title-zh-hant="上一節" href="chapter-5-wuzhui-1.html" title="上一节"><img alt="" class="chapter-pager-icon" src="assets/pager-prev.png"/></a>
+<span aria-disabled="true" class="chapter-pager-button is-disabled" data-i18n-title-ar="الجزء التالي" data-i18n-title-en="Next section" data-i18n-title-es="Sección siguiente" data-i18n-title-fr="Section suivante" data-i18n-title-ja="次の節" data-i18n-title-ko="다음 절" data-i18n-title-pt-br="Próxima seção" data-i18n-title-ru="Следующая часть" data-i18n-title-zh="下一节" data-i18n-title-zh-hant="下一節" data-pager-disabled="next" title="下一节"><img alt="" class="chapter-pager-icon" src="assets/pager-next.png"/></span>
+</nav></main>
+<script data-cloudinsect-lang="true">
+(function () {
+  const settingsToggle = document.querySelector('.settings-toggle');
+  const controlsPanel = document.querySelector('.controls-panel');
+  const controls = Array.from(document.querySelectorAll('.lang-option'));
+  const fontButtons = Array.from(document.querySelectorAll('.font-button'));
+  const chapterSelect = document.querySelector('.chapter-select');
+  const targets = Array.from(document.querySelectorAll('[data-zh][data-zh-hant]'));
+  const languageMeta = {"zh": {"htmlLang": "zh-CN", "title": "第五章 乌骓 · 二 · v5.2.55"}, "zhHant": {"htmlLang": "zh-Hant", "title": "第五章 烏騅 · 二 · v5.2.55"}, "en": {"htmlLang": "en", "title": "Chapter 5: Wuzhui - 2 · v5.2.55"}, "ja": {"htmlLang": "ja", "title": "第五章 烏騅・二 · v5.2.55"}, "ko": {"htmlLang": "ko", "title": "제5장 오추 · 2 · v5.2.55"}, "ptBR": {"htmlLang": "pt-BR", "title": "Capítulo Cinco: Wuzhui · II · v5.2.55"}, "ru": {"htmlLang": "ru", "title": "Глава 5. Учжуй · II · v5.2.55"}, "es": {"htmlLang": "es", "title": "Capítulo 5: Wuzhui · 2 · v5.2.55"}, "fr": {"htmlLang": "fr", "title": "Chapitre 5 : Wuzhui · II · v5.2.55"}, "ar": {"htmlLang": "ar", "title": "الفصل الخامس: ووتشوي · 2 · v5.2.55"}};
+  const fontScales = [0.74, 0.80, 0.86, 0.94, 1, 1.1, 1.22, 1.36];
+  function readStoredValue(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+  }
+  function writeStoredValue(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (error) {
+      // Some mobile file viewers block localStorage for standalone HTML files.
+    }
+  }
+  function removeStoredValue(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (error) {
+      // Controls should still work when preferences cannot be persisted.
+    }
+  }
+  let lang = readStoredValue('cloudinsect-lang') || 'zh';
+  let fontIndex = 3;
+  if (!languageMeta[lang]) lang = 'zh';
+  removeStoredValue('cloudinsect-font-index');
+
+  function setControlsOpen(open) {
+    if (!settingsToggle || !controlsPanel) return;
+    controlsPanel.classList.toggle('is-open', open);
+    settingsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function captureReadingAnchor() {
+    const viewportAnchor = window.innerHeight * 0.45;
+    const centered = document.elementFromPoint(window.innerWidth / 2, viewportAnchor);
+    const centeredAnchor = centered && centered.closest('.panel, .text, .next-chapter, .chapter-pager');
+    if (centeredAnchor) {
+      return { el: centeredAnchor, top: centeredAnchor.getBoundingClientRect().top };
+    }
+    const candidates = Array.from(document.querySelectorAll('.panel, .text, .next-chapter, .chapter-pager'));
+    let best = null;
+    candidates.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const distance = Math.abs((rect.top + rect.bottom) / 2 - viewportAnchor);
+      if (!best || distance < best.distance) {
+        best = { el, top: rect.top, distance };
+      }
+    });
+    return best;
+  }
+
+  function restoreReadingAnchor(anchor) {
+    if (!anchor) return;
+    const nextTop = anchor.el.getBoundingClientRect().top;
+    window.scrollBy(0, nextTop - anchor.top);
+  }
+
+  function applyLanguage(nextLang) {
+    const anchor = captureReadingAnchor();
+    lang = languageMeta[nextLang] ? nextLang : 'zh';
+    document.documentElement.lang = languageMeta[lang].htmlLang;
+    const attributeSuffix = lang === 'zhHant' ? 'zh-hant' : (lang === 'ptBR' ? 'pt-br' : lang);
+    ['alt', 'title', 'aria-label'].forEach((attribute) => {
+      document.querySelectorAll('[data-i18n-' + attribute + '-zh]').forEach((el) => {
+        el.setAttribute(attribute, el.getAttribute('data-i18n-' + attribute + '-' + attributeSuffix));
+      });
+    });
+    document.title = languageMeta[lang].title;
+    targets.forEach((el) => {
+      const key = lang === 'zhHant' ? 'zhHant' : (lang === 'ptBR' ? 'ptBr' : lang);
+      el.textContent = el.dataset[key] || el.dataset.zh;
+    });
+    controls.forEach((control) => {
+      const selected = control.dataset.lang === lang;
+      control.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    writeStoredValue('cloudinsect-lang', lang);
+    restoreReadingAnchor(anchor);
+  }
+
+  function applyFontScale(nextIndex, preserveAnchor) {
+    const anchor = preserveAnchor ? captureReadingAnchor() : null;
+    fontIndex = Math.min(fontScales.length - 1, Math.max(0, nextIndex));
+    document.documentElement.style.setProperty('--reader-scale', fontScales[fontIndex]);
+    fontButtons.forEach((button) => {
+      const step = Number(button.dataset.fontStep);
+      const disabled = (step < 0 && fontIndex === 0) || (step > 0 && fontIndex === fontScales.length - 1);
+      button.disabled = disabled;
+    });
+    restoreReadingAnchor(anchor);
+  }
+
+  controls.forEach((control) => {
+    control.addEventListener('click', () => {
+      applyLanguage(control.dataset.lang);
+      setControlsOpen(false);
+    });
+  });
+  fontButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      button.blur();
+      applyFontScale(fontIndex + Number(button.dataset.fontStep), true);
+    });
+  });
+  if (chapterSelect) {
+    chapterSelect.addEventListener('change', () => {
+      if (!chapterSelect.value) return;
+      window.location.href = chapterSelect.value;
+    });
+  }
+  if (settingsToggle && controlsPanel) {
+    settingsToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setControlsOpen(!controlsPanel.classList.contains('is-open'));
+    });
+    controlsPanel.addEventListener('click', (event) => event.stopPropagation());
+    document.addEventListener('click', () => setControlsOpen(false));
+    window.addEventListener('scroll', () => setControlsOpen(false), { passive: true });
+  }
+  document.querySelectorAll('.motion-panel').forEach((panel) => {
+    const video = panel.querySelector('.motion-video');
+    const button = panel.querySelector('.motion-toggle');
+    if (!video || !button) return;
+    button.addEventListener('click', () => {
+      const nextStill = !panel.classList.contains('is-still');
+      panel.classList.toggle('is-still', nextStill);
+      button.setAttribute('aria-pressed', nextStill ? 'false' : 'true');
+      if (nextStill) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  });
+  applyLanguage(lang);
+  applyFontScale(fontIndex);
+}());
+</script>
+<script src="assets/site-footer.js?v=5.2.55"></script>
+<script data-cloudinsect-language-select="true">
+(function () {
+  const select = document.querySelector('.language-select');
+  if (!select) return;
+  let stored = 'zh';
+  try { stored = localStorage.getItem('cloudinsect-lang') || 'zh'; } catch (error) {}
+  if (Array.from(select.options).some((option) => option.value === stored)) select.value = stored;
+  select.addEventListener('change', function () {
+    try { localStorage.setItem('cloudinsect-lang', select.value); } catch (error) {}
+    window.location.reload();
+  });
+}());
+</script>
+<script data-cloudinsect-adaptive-chapter-menu="true">
+(function () {
+  const select = document.querySelector('.chapter-select');
+  const controls = select && select.closest('.chapter-controls');
+  if (!select || !controls) return;
+  const probe = document.createElement('span');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:fixed;left:-10000px;top:-10000px;visibility:hidden;white-space:pre;pointer-events:none;';
+  document.body.appendChild(probe);
+  let frame = 0;
+
+  function number(value) {
+    const parsed = Number.parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  function measure() {
+    frame = 0;
+    const style = getComputedStyle(select);
+    probe.style.font = style.font;
+    probe.style.fontFamily = style.fontFamily;
+    probe.style.fontSize = style.fontSize;
+    probe.style.fontWeight = style.fontWeight;
+    probe.style.letterSpacing = style.letterSpacing;
+    let textWidth = 0;
+    Array.from(select.options).forEach(function (option) {
+      probe.textContent = option.textContent.trim();
+      textWidth = Math.max(textWidth, probe.getBoundingClientRect().width);
+    });
+    const chrome = number(style.paddingLeft) + number(style.paddingRight) +
+      number(style.borderLeftWidth) + number(style.borderRightWidth) + 4;
+    const desired = Math.ceil(textWidth + chrome);
+    const toc = controls.querySelector('.toc-link');
+    const controlsStyle = getComputedStyle(controls);
+    const gap = number(controlsStyle.columnGap || controlsStyle.gap);
+    const outerPadding = number(controlsStyle.paddingLeft) + number(controlsStyle.paddingRight);
+    const left = controls.getBoundingClientRect().left;
+    const edge = Math.max(12, left);
+    const inlineCap = Math.max(120, window.innerWidth - edge - 12 - outerPadding - gap - (toc ? toc.getBoundingClientRect().width : 0));
+    const shouldStack = desired > inlineCap && window.innerWidth <= 760;
+    controls.classList.toggle('is-stacked', shouldStack);
+    const cap = shouldStack
+      ? Math.max(120, window.innerWidth - edge - 12 - outerPadding)
+      : inlineCap;
+    select.style.setProperty('--chapter-select-width', desired + 'px');
+    select.style.setProperty('--chapter-select-cap', Math.floor(cap) + 'px');
+  }
+
+  function schedule() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(measure);
+  }
+
+  select.addEventListener('change', schedule);
+  const settingsToggle = document.querySelector('.settings-toggle');
+  if (settingsToggle) {
+    settingsToggle.addEventListener('click', function () {
+      window.setTimeout(schedule, 0);
+    });
+  }
+  window.addEventListener('resize', schedule, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule).catch(function () {});
+  schedule();
+  window.setTimeout(schedule, 0);
+}());
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69d71dc3c4dfe07',t:'MTc5NzI1Mzc4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69d71dc3c4dfe07',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"170f009c93644909bbd6441de24fa3a3","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

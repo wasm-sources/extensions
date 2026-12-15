@@ -1,0 +1,423 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 5414998368888208528
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Ordenar por",
+   "values": [
+    "Actualización",
+    "Más vistos",
+    "Mejor valorados",
+    "Título",
+    "Nº de capítulos",
+    "Año",
+    "Relevancia"
+   ],
+   "default": {
+    "index": 1,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Select",
+   "name": "Buscar en",
+   "values": [
+    "Todo",
+    "Título",
+    "Autor",
+    "Artista"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Tipo",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Estado",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "En emisión",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Completo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "En pausa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Cancelado",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Demografía",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Group",
+   "name": "Géneros",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "+18",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Acción",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Adulto",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Apocalíptico",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Artes Marciales",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Aventura",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Boys Love",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ciencia Ficción",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Comedia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Cosas de la vida",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Crimen",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Demonios",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Deporte",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Detective",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Diferencia de edad",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Doujinshi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Drama",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Ecchi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Familia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Fantasía",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Furros",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Girls Love",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Guerra",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Guideverse",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Harem",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Historia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Horror",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Isekai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Magia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Misterio",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Murim",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Música",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Niños",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Oficina",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Omegaverse",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "One shot",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Policiaco",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Psicológico",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Realidad",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Realidad virtual",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Recuentos de la vida",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Reencarnación",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Regresión",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Romance",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sistema",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Sobrenatural",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Superpoderes",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Supervivencia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Thriller",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Tragedia",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Vampiros",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Vida Escolar",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Yaoi",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Yuri",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Condición de los géneros incluidos",
+   "values": [
+    "Cualquiera",
+    "Todos"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Text",
+   "name": "Año desde",
+   "default": ""
+  },
+  {
+   "type": "Text",
+   "name": "Año hasta",
+   "default": ""
+  },
+  {
+   "type": "Select",
+   "name": "Contenido +18",
+   "values": [
+    "Todo",
+    "Sin +18",
+    "Solo +18"
+   ],
+   "default": 0
+  }
+ ],
+ "recordedAt": 1797256140726
+}

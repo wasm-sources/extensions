@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="fCP3NCxUvTAXPPzNvNEgkuZd3AlCtpNOxG3yTbkH">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="https://fastscan.org/assets/fonts/quicksand-v8-vietnamese_latin-ext_latin-regular.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="https://fastscan.org/assets/fonts/fontawesome-webfont.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/dark_style.css">
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/font-awesome.min.css">
+            <title>Tìm kiếm nâng cao</title>
+    <meta property="og:title" content="Tìm kiếm nâng cao">
+    <meta property="robots" content="noindex, nofollow">
+        <script>
+        var urlSearch = 'https://fastscan.org/apiSearch';
+        var csrf_token = 'fCP3NCxUvTAXPPzNvNEgkuZd3AlCtpNOxG3yTbkH';
+        var urlRegister = 'https://fastscan.org/auth-register';
+        var urlLogin = 'https://fastscan.org/auth-login';
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQBGRP132W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-VQBGRP132W');
+    </script>
+</head>
+
+<body class="    homepage
+">
+        <header>
+    <div class="top">
+        <div class="div_middle">
+            <div class="logo">
+                <a href="/" title="Truyện tranh online">
+                    <p class="pc_display">
+                        <img src="/logo.png" width="146" height="34" alt="">
+                    </p>
+                    <img alt="FastScan" class="mobile_display" src="https://fastscan.org/favicon.png">
+                </a>
+                <div class="clear"></div>
+            </div>
+            <div class="right">
+                <ul>
+                    <li onclick="$('header .top_search').slideDown()" class="other"><i class="fa fa-search" aria-hidden="true"></i></li>
+                                        <li><button onclick="popup('register')">Đăng ký</button></li>
+                    <li><button onclick="popup('login')">Đăng nhập</button></li>
+                                    </ul>
+                <div class="clear"></div>
+            </div>
+            <button id="setting_dark_mode" onclick="setting_active_dark_mode(this);" class="dark_mode">
+                <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+            </button>
+            <div class="top_search">
+                <input class="search" id="search_input" placeholder="Bạn muốn tìm truyện gì">
+                <button>
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="search_result">
+                    <ul></ul>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="div_middle">
+            <ul id="header_left_menu">
+                <li>
+                    <a class="tags_name pc_hover" href="https://fastscan.org">Trang Chủ</a>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Thể Loại <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                                                    <p><a title="Action" href="https://fastscan.org/the-loai/action">Action</a></p>
+                                                                    <p><a title="Comedy" href="https://fastscan.org/the-loai/comedy">Comedy</a></p>
+                                                                    <p><a title="Manga" href="https://fastscan.org/the-loai/manga">Manga</a></p>
+                                                                    <p><a title="School Life" href="https://fastscan.org/the-loai/school-life">School Life</a></p>
+                                                                    <p><a title="Shounen" href="https://fastscan.org/the-loai/shounen">Shounen</a></p>
+                                                                    <p><a title="Manhwa" href="https://fastscan.org/the-loai/manhwa">Manhwa</a></p>
+                                                                    <p><a title="Ngôn Tình" href="https://fastscan.org/the-loai/ngon-tinh">Ngôn Tình</a></p>
+                                                                    <p><a title="Romance" href="https://fastscan.org/the-loai/romance">Romance</a></p>
+                                                                    <p><a title="Truyện Màu" href="https://fastscan.org/the-loai/truyen-mau">Truyện Màu</a></p>
+                                                                    <p><a title="Webtoon" href="https://fastscan.org/the-loai/webtoon">Webtoon</a></p>
+                                                                    <p><a title="Xuyên Không" href="https://fastscan.org/the-loai/xuyen-khong">Xuyên Không</a></p>
+                                                                    <p><a title="Manhua" href="https://fastscan.org/the-loai/manhua">Manhua</a></p>
+                                                                    <p><a title="Mystery" href="https://fastscan.org/the-loai/mystery">Mystery</a></p>
+                                                                    <p><a title="Sci-fi" href="https://fastscan.org/the-loai/sci-fi">Sci-fi</a></p>
+                                                                    <p><a title="Đam Mỹ" href="https://fastscan.org/the-loai/dam-my">Đam Mỹ</a></p>
+                                                                    <p><a title="Gender Bender" href="https://fastscan.org/the-loai/gender-bender">Gender Bender</a></p>
+                                                                    <p><a title="Seinen" href="https://fastscan.org/the-loai/seinen">Seinen</a></p>
+                                                                    <p><a title="Slice of Life" href="https://fastscan.org/the-loai/slice-of-life">Slice of Life</a></p>
+                                                                    <p><a title="Comic" href="https://fastscan.org/the-loai/comic">Comic</a></p>
+                                                                    <p><a title="Fantasy" href="https://fastscan.org/the-loai/fantasy">Fantasy</a></p>
+                                                                    <p><a title="Supernatural" href="https://fastscan.org/the-loai/supernatural">Supernatural</a></p>
+                                                                    <p><a title="Chuyển Sinh" href="https://fastscan.org/the-loai/chuyen-sinh">Chuyển Sinh</a></p>
+                                                                    <p><a title="Cổ Đại" href="https://fastscan.org/the-loai/co-dai">Cổ Đại</a></p>
+                                                                    <p><a title="Adventure" href="https://fastscan.org/the-loai/adventure">Adventure</a></p>
+                                                                    <p><a title="Martial Arts" href="https://fastscan.org/the-loai/martial-arts">Martial Arts</a></p>
+                                                                    <p><a title="Ecchi" href="https://fastscan.org/the-loai/ecchi">Ecchi</a></p>
+                                                                    <p><a title="Horror" href="https://fastscan.org/the-loai/horror">Horror</a></p>
+                                                                    <p><a title="Psychological" href="https://fastscan.org/the-loai/psychological">Psychological</a></p>
+                                                                    <p><a title="Smut" href="https://fastscan.org/the-loai/smut">Smut</a></p>
+                                                                    <p><a title="Harem" href="https://fastscan.org/the-loai/harem">Harem</a></p>
+                                                                    <p><a title="Mature" href="https://fastscan.org/the-loai/mature">Mature</a></p>
+                                                                    <p><a title="Historical" href="https://fastscan.org/the-loai/historical">Historical</a></p>
+                                                                    <p><a title="Drama" href="https://fastscan.org/the-loai/drama">Drama</a></p>
+                                                                    <p><a title="Trọng Sinh" href="https://fastscan.org/the-loai/trong-sinh">Trọng Sinh</a></p>
+                                                                    <p><a title="Shoujo" href="https://fastscan.org/the-loai/shoujo">Shoujo</a></p>
+                                                                    <p><a title="Josei" href="https://fastscan.org/the-loai/josei">Josei</a></p>
+                                                                    <p><a title="Adult" href="https://fastscan.org/the-loai/adult">Adult</a></p>
+                                                                    <p><a title="One Shot" href="https://fastscan.org/the-loai/one-shot">One Shot</a></p>
+                                                                    <p><a title="Tragedy" href="https://fastscan.org/the-loai/tragedy">Tragedy</a></p>
+                                                                    <p><a title="Huyền Huyễn" href="https://fastscan.org/the-loai/huyen-huyen">Huyền Huyễn</a></p>
+                                                                    <p><a title="Anime" href="https://fastscan.org/the-loai/anime">Anime</a></p>
+                                                                    <p><a title="Yuri" href="https://fastscan.org/the-loai/yuri">Yuri</a></p>
+                                                                    <p><a title="Isekai" href="https://fastscan.org/the-loai/isekai">Isekai</a></p>
+                                                                    <p><a title="Sports" href="https://fastscan.org/the-loai/sports">Sports</a></p>
+                                                                    <p><a title="Doujinshi" href="https://fastscan.org/the-loai/doujinshi">Doujinshi</a></p>
+                                                                    <p><a title="Yaoi" href="https://fastscan.org/the-loai/yaoi">Yaoi</a></p>
+                                                                    <p><a title="Hệ Thống" href="https://fastscan.org/the-loai/he-thong">Hệ Thống</a></p>
+                                                                    <p><a title="Soft Yaoi" href="https://fastscan.org/the-loai/soft-yaoi">Soft Yaoi</a></p>
+                                                                    <p><a title="BoyLove" href="https://fastscan.org/the-loai/boylove">BoyLove</a></p>
+                                                                    <p><a title="Detective" href="https://fastscan.org/the-loai/detective">Detective</a></p>
+                                                                    <p><a title="Magic" href="https://fastscan.org/the-loai/magic">Magic</a></p>
+                                                                    <p><a title="Mafia" href="https://fastscan.org/the-loai/mafia">Mafia</a></p>
+                                                                    <p><a title="Mecha" href="https://fastscan.org/the-loai/mecha">Mecha</a></p>
+                                                                    <p><a title="Trinh Thám" href="https://fastscan.org/the-loai/trinh-tham">Trinh Thám</a></p>
+                                                                    <p><a title="Shounen Ai" href="https://fastscan.org/the-loai/shounen-ai">Shounen Ai</a></p>
+                                                                    <p><a title="Demons" href="https://fastscan.org/the-loai/demons">Demons</a></p>
+                                                                    <p><a title="18+" href="https://fastscan.org/the-loai/18">18+</a></p>
+                                                                    <p><a title="Soft Yuri" href="https://fastscan.org/the-loai/soft-yuri">Soft Yuri</a></p>
+                                                                    <p><a title="Shoujo Ai" href="https://fastscan.org/the-loai/shoujo-ai">Shoujo Ai</a></p>
+                                                                    <p><a title="16+" href="https://fastscan.org/the-loai/16">16+</a></p>
+                                                                    <p><a title="Live action" href="https://fastscan.org/the-loai/live-action">Live action</a></p>
+                                                                    <p><a title="Military" href="https://fastscan.org/the-loai/military">Military</a></p>
+                                                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Xếp Hạng <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-ngay">Top Ngày</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-tuan">Top Tuần</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-thang">Top Tháng</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-yeu-thich">Yêu Thích</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-moi-cap-nhat">Mới Cập Nhật</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-tranh-moi">Truyện Mới</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-full">Truyện Full</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-ngau-nhien">Truyện Ngẫu Nhiên</a></p>
+                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/danh-sach/truyen-con-gai">Con Gái</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/danh-sach/truyen-con-trai">Con Trai</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/tim-kiem-nang-cao">Tìm Truyện</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://fastscan.org/lich-su">Lịch Sử</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://fastscan.org/truyen-dang-theo-doi">Theo Dõi</a>
+                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="nav_menu mobile_display"><i onclick="show_bottom_menu(this)" class="fa fa-list" aria-hidden="true"></i></div>
+    </div>
+</header>
+        <div class="content">
+        <div class="div_middle">
+            <div class="alert-note-fix"></div>
+            <div class="main_content">
+                <div id="main_homepage">
+                    <div class="homepage_tags">
+                        <h1>
+                            <p class="text_list_update">
+                                <i class="fa fa-font-awesome" aria-hidden="true"></i> Tìm kiếm nâng cao
+                            </p>
+                        </h1>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="story-list-bl01 box">
+                        <div class="text-center">
+                            <button type="button" class="btn btn-info btn-collapse">
+                                <span class="show-text">Hiện</span>
+                                <span class="hide-text hidden">Ẩn </span>khung tìm kiếm
+                            </button>
+                        </div>
+                        <div class="advsearch-form hidden">
+                            <div class="form-group clearfix">
+                                <p><span class="icon-tick"></span> Tìm trong những thể loại này</p>
+                                <p><span class="icon-cross"></span> Loại trừ những thể loại này</p>
+                                <p><span class="icon-checkbox"></span> Truyện có thể thuộc hoặc không thuộc thể loại này</p>
+                            </div>
+                            <div class="form-group row text-center">
+                                <a class="btn btn-primary btn-sm btn-reset" href="https://fastscan.org/tim-kiem-nang-cao"><i
+                                        class="fa fa-repeat"></i> Reset</a>
+                            </div>
+                            <div class="form-group row">
+                                <div class="label-search">Thể loại truyện</div>
+                                <div class="">
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="1"></span>Action
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="2"></span>Comedy
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="3"></span>Manga
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="4"></span>School Life
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="5"></span>Shounen
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="6"></span>Manhwa
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="7"></span>Ngôn Tình
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="8"></span>Romance
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="9"></span>Truyện Màu
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="10"></span>Webtoon
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="11"></span>Xuyên Không
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="12"></span>Manhua
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="13"></span>Mystery
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="14"></span>Sci-fi
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="15"></span>Đam Mỹ
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="16"></span>Gender Bender
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="17"></span>Seinen
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="18"></span>Slice of Life
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="19"></span>Comic
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="20"></span>Fantasy
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="21"></span>Supernatural
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="22"></span>Chuyển Sinh
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="23"></span>Cổ Đại
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="24"></span>Adventure
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="25"></span>Martial Arts
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="26"></span>Ecchi
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="27"></span>Horror
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="28"></span>Psychological
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="29"></span>Smut
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="30"></span>Harem
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="31"></span>Mature
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="32"></span>Historical
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="33"></span>Drama
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="34"></span>Trọng Sinh
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="35"></span>Shoujo
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="36"></span>Josei
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="37"></span>Adult
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="38"></span>One Shot
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="39"></span>Tragedy
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="40"></span>Huyền Huyễn
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="41"></span>Anime
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="42"></span>Yuri
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="43"></span>Isekai
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="44"></span>Sports
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="45"></span>Doujinshi
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="46"></span>Yaoi
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="47"></span>Hệ Thống
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="48"></span>Soft Yaoi
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="49"></span>BoyLove
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="50"></span>Detective
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="51"></span>Magic
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="52"></span>Mafia
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="53"></span>Mecha
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="54"></span>Trinh Thám
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="55"></span>Shounen Ai
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="56"></span>Demons
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="57"></span>18+
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="58"></span>Soft Yuri
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="59"></span>Shoujo Ai
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="60"></span>16+
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="61"></span>Live action
+                                        </div>
+                                                                            <div class="genre-item">
+                                            <span
+                                                class="icon-checkbox"
+                                                data-id="62"></span>Military
+                                        </div>
+                                                                    </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="label-search">Số lượng chương</div>
+                                <div class="select select-search is-warning">
+                                    <select class="custom-select" id="minchapter">
+                                        <option  selected  value="0">&gt; 0
+                                        </option>
+                                        <option  value="50">&gt;= 50
+                                        </option>
+                                        <option  value="100">&gt;= 100
+                                        </option>
+                                        <option  value="200">&gt;= 200
+                                        </option>
+                                        <option  value="300">&gt;= 300
+                                        </option>
+                                        <option  value="400">&gt;= 400
+                                        </option>
+                                        <option  value="500">&gt;= 500
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="label-search">Sắp xếp</div>
+                                <div class="select select-search is-warning">
+                                    <select class="custom-select" id="sort">
+                                        <option  value="0">
+                                            Ngày đăng giảm dần</option>
+                                        <option  value="1">
+                                            Ngày đăng tăng dần</option>
+                                        <option  value="2">
+                                            Ngày cập nhật giảm dần</option>
+                                        <option  value="3">
+                                            Ngày cập nhật tăng dần</option>
+                                        <option  selected  value="4">
+                                            Lượt xem giảm dần</option>
+                                        <option  value="5">
+                                            Lượt xem tăng dần</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="label-search">Tình trạng</div>
+                                <div class="select select-search is-warning">
+                                    <select class="custom-select" id="status">
+                                        <option  selected  value="0">
+                                            Tất cả</option>
+                                        <option  value="1">
+                                            Đang tiến hành</option>
+                                        <option  value="2">
+                                            Hoàn thành</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group clearfix">
+                                <div class="text-center">
+                                    <button type="button"
+                                        class="btn btn-success btn-search is-danger">Tìm Truyện</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list_grid_out">
+                                                <ul class="list_grid grid">
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/dai-tuong-vo-hinh-141">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/dai-tuong-vo-hinh.jpg"
+                                                alt="Đại Tượng Vô Hình">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-141">
+                                            <h3><a title="Đại Tượng Vô Hình"
+                                                    href="https://fastscan.org/dai-tuong-vo-hinh-141">Đại Tượng Vô Hình</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/dai-tuong-vo-hinh/chuong-1130"
+                                                    title="Chapter 1130">Chapter
+                                                    1130</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/thanh-thoi-thu-the-chung-chung-dien-sinh-sinh-te-4193">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/thanh-thoi-thu-the-chung-chung-dien-sinh-sinh-te.jpg"
+                                                alt="Thảnh Thơi Thú Thế Chủng Chủng Điền, Sinh Sinh Tể">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-4193">
+                                            <h3><a title="Thảnh Thơi Thú Thế Chủng Chủng Điền, Sinh Sinh Tể"
+                                                    href="https://fastscan.org/thanh-thoi-thu-the-chung-chung-dien-sinh-sinh-te-4193">Thảnh Thơi Thú Thế Chủng Chủng Điền, Sinh Sinh Tể</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/thanh-thoi-thu-the-chung-chung-dien-sinh-sinh-te/chuong-783"
+                                                    title="Chapter 783">Chapter
+                                                    783</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/tha-vu-nu-do-ra-1052">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/tha-vu-nu-do-ra.jpg"
+                                                alt="Thả Vu Nữ Đó Ra">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-1052">
+                                            <h3><a title="Thả Vu Nữ Đó Ra"
+                                                    href="https://fastscan.org/tha-vu-nu-do-ra-1052">Thả Vu Nữ Đó Ra</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/tha-vu-nu-do-ra/chuong-695"
+                                                    title="Chapter 695">Chapter
+                                                    695</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/toan-tri-doc-gia-582">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/toan-tri-doc-gia.jpg"
+                                                alt="Toàn Trí Độc Giả">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">6 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-582">
+                                            <h3><a title="Toàn Trí Độc Giả"
+                                                    href="https://fastscan.org/toan-tri-doc-gia-582">Toàn Trí Độc Giả</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/toan-tri-doc-gia/chuong-699"
+                                                    title="Chapter 699">Chapter
+                                                    699</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/ky-nguyen-ky-la-113">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/ky-nguyen-ky-la.jpg"
+                                                alt="Kỷ Nguyên Kỳ Lạ">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-113">
+                                            <h3><a title="Kỷ Nguyên Kỳ Lạ"
+                                                    href="https://fastscan.org/ky-nguyen-ky-la-113">Kỷ Nguyên Kỳ Lạ</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/ky-nguyen-ky-la/chuong-638"
+                                                    title="Chapter 638">Chapter
+                                                    638</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/do-de-cua-ta-deu-la-dai-phan-phai-96">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/do-de-cua-ta-deu-la-dai-phan-phai.jpg"
+                                                alt="Đồ Đệ Của Ta Đều Là Đại Phản Phái">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-96">
+                                            <h3><a title="Đồ Đệ Của Ta Đều Là Đại Phản Phái"
+                                                    href="https://fastscan.org/do-de-cua-ta-deu-la-dai-phan-phai-96">Đồ Đệ Của Ta Đều Là Đại Phản Phái</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/do-de-cua-ta-deu-la-dai-phan-phai/chuong-555"
+                                                    title="Chapter 555">Chapter
+                                                    555</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/chat-di-ung-dang-yeu-640">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/chat-di-ung-dang-yeu.jpg"
+                                                alt="Chất Dị Ứng Đáng Yêu">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-640">
+                                            <h3><a title="Chất Dị Ứng Đáng Yêu"
+                                                    href="https://fastscan.org/chat-di-ung-dang-yeu-640">Chất Dị Ứng Đáng Yêu</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/chat-di-ung-dang-yeu/chuong-157"
+                                                    title="Chapter 157">Chapter
+                                                    157</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/van-co-chi-ton-427">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/van-co-chi-ton.jpg"
+                                                alt="Vạn Cổ Chí Tôn">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-427">
+                                            <h3><a title="Vạn Cổ Chí Tôn"
+                                                    href="https://fastscan.org/van-co-chi-ton-427">Vạn Cổ Chí Tôn</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/van-co-chi-ton/chuong-566"
+                                                    title="Chapter 566">Chapter
+                                                    566</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/hoa-phung-lieu-nguyen-169">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/hoa-phung-lieu-nguyen.jpg"
+                                                alt="Hỏa Phụng Liêu Nguyên">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-169">
+                                            <h3><a title="Hỏa Phụng Liêu Nguyên"
+                                                    href="https://fastscan.org/hoa-phung-lieu-nguyen-169">Hỏa Phụng Liêu Nguyên</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/hoa-phung-lieu-nguyen/chuong-600"
+                                                    title="Chapter 600">Chapter
+                                                    600</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/van-tuong-chi-vuong-646">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/van-tuong-chi-vuong.jpg"
+                                                alt="Vạn Tướng Chi Vương">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-646">
+                                            <h3><a title="Vạn Tướng Chi Vương"
+                                                    href="https://fastscan.org/van-tuong-chi-vuong-646">Vạn Tướng Chi Vương</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/van-tuong-chi-vuong/chuong-512"
+                                                    title="Chapter 512">Chapter
+                                                    512</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/danh-mon-chi-ai-1823">
+                                            <img class="center lozad" data-src="https://www.toptruyen28.net/images/default/image_default.png"
+                                                alt="Danh Môn Chí Ái">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">8 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-1823">
+                                            <h3><a title="Danh Môn Chí Ái"
+                                                    href="https://fastscan.org/danh-mon-chi-ai-1823">Danh Môn Chí Ái</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/danh-mon-chi-ai/chuong-551"
+                                                    title="Chapter 551">Chapter
+                                                    551</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/nga-lao-ma-than-76">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/nga-lao-ma-than.jpg"
+                                                alt="Ngã Lão Ma Thần">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-76">
+                                            <h3><a title="Ngã Lão Ma Thần"
+                                                    href="https://fastscan.org/nga-lao-ma-than-76">Ngã Lão Ma Thần</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/nga-lao-ma-than/chuong-329"
+                                                    title="Chapter 329">Chapter
+                                                    329</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/chang-re-manh-nhat-lich-su-236">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/chang-re-manh-nhat-lich-su.jpg"
+                                                alt="Chàng Rể Mạnh Nhất Lịch Sử">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">6 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-236">
+                                            <h3><a title="Chàng Rể Mạnh Nhất Lịch Sử"
+                                                    href="https://fastscan.org/chang-re-manh-nhat-lich-su-236">Chàng Rể Mạnh Nhất Lịch Sử</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/chang-re-manh-nhat-lich-su/chuong-406"
+                                                    title="Chapter 406">Chapter
+                                                    406</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/ta-co-mot-toa-mat-the-me-cung-377">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/ta-co-mot-toa-mat-the-me-cung.jpg"
+                                                alt="Ta Có Một Tòa Mạt Thế Mê Cung">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">6 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-377">
+                                            <h3><a title="Ta Có Một Tòa Mạt Thế Mê Cung"
+                                                    href="https://fastscan.org/ta-co-mot-toa-mat-the-me-cung-377">Ta Có Một Tòa Mạt Thế Mê Cung</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/ta-co-mot-toa-mat-the-me-cung/chuong-617"
+                                                    title="Chapter 617">Chapter
+                                                    617</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/thap-dai-de-hoang-deu-la-de-tu-cua-ta-19">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/thumbnails/thap-dai-de-hoang-deu-la-de-tu-cua-ta.jpg"
+                                                alt="Thập Đại Đế Hoàng Đều Là Đệ Tử Của Ta">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-19">
+                                            <h3><a title="Thập Đại Đế Hoàng Đều Là Đệ Tử Của Ta"
+                                                    href="https://fastscan.org/thap-dai-de-hoang-deu-la-de-tu-cua-ta-19">Thập Đại Đế Hoàng Đều Là Đệ Tử Của Ta</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/thap-dai-de-hoang-deu-la-de-tu-cua-ta/chuong-418"
+                                                    title="Chapter 418">Chapter
+                                                    418</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/sat-thu-peter-32">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/thumbnails/sat-thu-peter.jpg"
+                                                alt="Sát Thủ Peter">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-32">
+                                            <h3><a title="Sát Thủ Peter"
+                                                    href="https://fastscan.org/sat-thu-peter-32">Sát Thủ Peter</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/sat-thu-peter/chuong-148"
+                                                    title="Chapter 148">Chapter
+                                                    148</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/dich-vu-thue-ban-gai-109">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/dich-vu-thue-ban-gai.jpg"
+                                                alt="Dịch Vụ Thuê Bạn Gái">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-109">
+                                            <h3><a title="Dịch Vụ Thuê Bạn Gái"
+                                                    href="https://fastscan.org/dich-vu-thue-ban-gai-109">Dịch Vụ Thuê Bạn Gái</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/dich-vu-thue-ban-gai/chuong-439"
+                                                    title="Chapter 439">Chapter
+                                                    439</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/nguyen-lai-ta-la-tu-tien-dai-lao-102">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/nguyen-lai-ta-la-tu-tien-dai-lao.jpg"
+                                                alt="Nguyên Lai Ta Là Tu Tiên Đại Lão">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-102">
+                                            <h3><a title="Nguyên Lai Ta Là Tu Tiên Đại Lão"
+                                                    href="https://fastscan.org/nguyen-lai-ta-la-tu-tien-dai-lao-102">Nguyên Lai Ta Là Tu Tiên Đại Lão</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/nguyen-lai-ta-la-tu-tien-dai-lao/chuong-609"
+                                                    title="Chapter 609">Chapter
+                                                    609</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/toan-cau-bang-phong-ta-che-tao-phong-an-toan-tai-tan-the-104">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/toan-cau-bang-phong-ta-che-tao-phong-an-toan-tai-tan-the.jpg"
+                                                alt="Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tại Tận Thế">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">7 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-104">
+                                            <h3><a title="Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tại Tận Thế"
+                                                    href="https://fastscan.org/toan-cau-bang-phong-ta-che-tao-phong-an-toan-tai-tan-the-104">Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tại Tận Thế</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/toan-cau-bang-phong-ta-che-tao-phong-an-toan-tai-tan-the/chuong-636"
+                                                    title="Chapter 636">Chapter
+                                                    636</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/co-linh-thu-2969">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/co-linh-thu.jpg"
+                                                alt="Có Linh Thú">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">4 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2969">
+                                            <h3><a title="Có Linh Thú"
+                                                    href="https://fastscan.org/co-linh-thu-2969">Có Linh Thú</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/co-linh-thu/oneshot"
+                                                    title="Chapter Oneshot">Chapter
+                                                    Oneshot</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/ong-xa-ket-hon-thu-manh-them-chut-nua-di-2148">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/ong-xa-ket-hon-thu-manh-them-chut-nua-di.jpg"
+                                                alt="Ông Xã Kết Hôn Thử, Mạnh Thêm Chút Nữa Đi">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2148">
+                                            <h3><a title="Ông Xã Kết Hôn Thử, Mạnh Thêm Chút Nữa Đi"
+                                                    href="https://fastscan.org/ong-xa-ket-hon-thu-manh-them-chut-nua-di-2148">Ông Xã Kết Hôn Thử, Mạnh Thêm Chút Nữa Đi</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/ong-xa-ket-hon-thu-manh-them-chut-nua-di/chuong-639"
+                                                    title="Chapter 639">Chapter
+                                                    639</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/chuong-mon-khiem-ton-chut-374">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/chuong-mon-khiem-ton-chut.jpg"
+                                                alt="Chưởng Môn Khiêm Tốn Chút">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">6 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-374">
+                                            <h3><a title="Chưởng Môn Khiêm Tốn Chút"
+                                                    href="https://fastscan.org/chuong-mon-khiem-ton-chut-374">Chưởng Môn Khiêm Tốn Chút</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/chuong-mon-khiem-ton-chut/chuong-594"
+                                                    title="Chapter 594">Chapter
+                                                    594</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/ky-tu-d-3435">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/ky-tu-d.jpg"
+                                                alt="Ký Tự D">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-3435">
+                                            <h3><a title="Ký Tự D"
+                                                    href="https://fastscan.org/ky-tu-d-3435">Ký Tự D</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/ky-tu-d/chuong-719.3"
+                                                    title="Chapter 719.3">Chapter
+                                                    719.3</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/nguoi-o-re-bi-ep-thanh-phan-dien-389">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/nguoi-o-re-bi-ep-thanh-phan-dien.jpg"
+                                                alt="Người Ở Rể Bị Ép Thành Phản Diện">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-389">
+                                            <h3><a title="Người Ở Rể Bị Ép Thành Phản Diện"
+                                                    href="https://fastscan.org/nguoi-o-re-bi-ep-thanh-phan-dien-389">Người Ở Rể Bị Ép Thành Phản Diện</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/nguoi-o-re-bi-ep-thanh-phan-dien/chuong-659"
+                                                    title="Chapter 659">Chapter
+                                                    659</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/vua-choi-da-co-tai-khoan-vuong-gia-892">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/vua-choi-da-co-tai-khoan-vuong-gia.jpg"
+                                                alt="Vừa Chơi Đã Có Tài Khoản Vương Giả">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-892">
+                                            <h3><a title="Vừa Chơi Đã Có Tài Khoản Vương Giả"
+                                                    href="https://fastscan.org/vua-choi-da-co-tai-khoan-vuong-gia-892">Vừa Chơi Đã Có Tài Khoản Vương Giả</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/vua-choi-da-co-tai-khoan-vuong-gia/chuong-569"
+                                                    title="Chapter 569">Chapter
+                                                    569</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/tinh-giap-hon-tuong-537">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/tinh-giap-hon-tuong.jpg"
+                                                alt="Tinh Giáp Hồn Tướng">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-537">
+                                            <h3><a title="Tinh Giáp Hồn Tướng"
+                                                    href="https://fastscan.org/tinh-giap-hon-tuong-537">Tinh Giáp Hồn Tướng</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/tinh-giap-hon-tuong/chuong-391"
+                                                    title="Chapter 391">Chapter
+                                                    391</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/tu-la-vo-than-2495">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/tu-la-vo-than.jpg"
+                                                alt="Tu La Võ Thần">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2495">
+                                            <h3><a title="Tu La Võ Thần"
+                                                    href="https://fastscan.org/tu-la-vo-than-2495">Tu La Võ Thần</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/tu-la-vo-than/chuong-800"
+                                                    title="Chapter 800">Chapter
+                                                    800</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/long-vuong-truyen-thuyet-428">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/long-vuong-truyen-thuyet.jpg"
+                                                alt="Long Vương Truyền Thuyết">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">9 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-428">
+                                            <h3><a title="Long Vương Truyền Thuyết"
+                                                    href="https://fastscan.org/long-vuong-truyen-thuyet-428">Long Vương Truyền Thuyết</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/long-vuong-truyen-thuyet/chuong-465"
+                                                    title="Chapter 465">Chapter
+                                                    465</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/pham-nhan-tu-tien-467">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/pham-nhan-tu-tien.jpg"
+                                                alt="Phàm Nhân Tu Tiên">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-467">
+                                            <h3><a title="Phàm Nhân Tu Tiên"
+                                                    href="https://fastscan.org/pham-nhan-tu-tien-467">Phàm Nhân Tu Tiên</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/pham-nhan-tu-tien/chuong-407"
+                                                    title="Chapter 407">Chapter
+                                                    407</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/van-toc-chi-kiep-223">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/van-toc-chi-kiep.jpg"
+                                                alt="Vạn Tộc Chi Kiếp">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">4 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-223">
+                                            <h3><a title="Vạn Tộc Chi Kiếp"
+                                                    href="https://fastscan.org/van-toc-chi-kiep-223">Vạn Tộc Chi Kiếp</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/van-toc-chi-kiep/chuong-582"
+                                                    title="Chapter 582">Chapter
+                                                    582</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/tu-hom-nay-bat-dau-lam-thanh-chu-2551">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/tu-hom-nay-bat-dau-lam-thanh-chu.jpg"
+                                                alt="Từ Hôm Nay Bắt Đầu Làm Thành Chủ">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">4 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2551">
+                                            <h3><a title="Từ Hôm Nay Bắt Đầu Làm Thành Chủ"
+                                                    href="https://fastscan.org/tu-hom-nay-bat-dau-lam-thanh-chu-2551">Từ Hôm Nay Bắt Đầu Làm Thành Chủ</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/tu-hom-nay-bat-dau-lam-thanh-chu/chuong-554"
+                                                    title="Chapter 554">Chapter
+                                                    554</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao-943">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao.jpg"
+                                                alt="Bỏ Làm Simp Chúa, Ta Có Trong Tay Cả Tỉ Thần Hào">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-943">
+                                            <h3><a title="Bỏ Làm Simp Chúa, Ta Có Trong Tay Cả Tỉ Thần Hào"
+                                                    href="https://fastscan.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao-943">Bỏ Làm Simp Chúa, Ta Có Trong Tay Cả Tỉ Thần Hào</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao/chuong-331"
+                                                    title="Chapter 331">Chapter
+                                                    331</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/hoa-hong-nien-dai-hac-cot-duong-2107">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/hoa-hong-nien-dai-hac-cot-duong.jpg"
+                                                alt="Hỏa Hồng Niên Đại Hắc Cốt Đường">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2107">
+                                            <h3><a title="Hỏa Hồng Niên Đại Hắc Cốt Đường"
+                                                    href="https://fastscan.org/hoa-hong-nien-dai-hac-cot-duong-2107">Hỏa Hồng Niên Đại Hắc Cốt Đường</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="#">Đang cập nhật</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/mat-the-vi-vuong-2634">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/mat-the-vi-vuong.jpg"
+                                                alt="Mạt Thế Vi Vương">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">4 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2634">
+                                            <h3><a title="Mạt Thế Vi Vương"
+                                                    href="https://fastscan.org/mat-the-vi-vuong-2634">Mạt Thế Vi Vương</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/mat-the-vi-vuong/chuong-664"
+                                                    title="Chapter 664">Chapter
+                                                    664</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/cao-vo-ha-canh-den-mot-van-nam-sau-99">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/cao-vo-ha-canh-den-mot-van-nam-sau.jpg"
+                                                alt="Cao Võ: Hạ Cánh Đến Một Vạn Năm Sau">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">2 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-99">
+                                            <h3><a title="Cao Võ: Hạ Cánh Đến Một Vạn Năm Sau"
+                                                    href="https://fastscan.org/cao-vo-ha-canh-den-mot-van-nam-sau-99">Cao Võ: Hạ Cánh Đến Một Vạn Năm Sau</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/cao-vo-ha-canh-den-mot-van-nam-sau/chuong-352"
+                                                    title="Chapter 352">Chapter
+                                                    352</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/ta-khong-muon-trung-sinh-dau-131">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/ta-khong-muon-trung-sinh-dau.jpg"
+                                                alt="Ta Không Muốn Trùng Sinh Đâu">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">2 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-131">
+                                            <h3><a title="Ta Không Muốn Trùng Sinh Đâu"
+                                                    href="https://fastscan.org/ta-khong-muon-trung-sinh-dau-131">Ta Không Muốn Trùng Sinh Đâu</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/ta-khong-muon-trung-sinh-dau/chuong-495"
+                                                    title="Chapter 495">Chapter
+                                                    495</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/tho-ren-huyen-thoai-17">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/thumbnails/tho-ren-huyen-thoai.jpg"
+                                                alt="Thợ Rèn Huyền Thoại">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">3 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-17">
+                                            <h3><a title="Thợ Rèn Huyền Thoại"
+                                                    href="https://fastscan.org/tho-ren-huyen-thoai-17">Thợ Rèn Huyền Thoại</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/tho-ren-huyen-thoai/chuong-351"
+                                                    title="Chapter 351">Chapter
+                                                    351</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/toi-cuong-phan-sao-lo-he-thong-1007">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/toi-cuong-phan-sao-lo-he-thong.jpg"
+                                                alt="Tối Cường Phản Sáo Lộ Hệ Thống">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">2 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-1007">
+                                            <h3><a title="Tối Cường Phản Sáo Lộ Hệ Thống"
+                                                    href="https://fastscan.org/toi-cuong-phan-sao-lo-he-thong-1007">Tối Cường Phản Sáo Lộ Hệ Thống</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="#">Đang cập nhật</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/phong-khoi-thuong-lam-2358">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/phong-khoi-thuong-lam.jpg"
+                                                alt="Phong Khởi Thương Lam">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-2358">
+                                            <h3><a title="Phong Khởi Thương Lam"
+                                                    href="https://fastscan.org/phong-khoi-thuong-lam-2358">Phong Khởi Thương Lam</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/phong-khoi-thuong-lam/chuong-709"
+                                                    title="Chapter 709">Chapter
+                                                    709</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/truyen-vo-1830">
+                                            <img class="center lozad" data-src="https://www.toptruyen28.net/images/default/image_default.png"
+                                                alt="Truyền Võ">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">8 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-1830">
+                                            <h3><a title="Truyền Võ"
+                                                    href="https://fastscan.org/truyen-vo-1830">Truyền Võ</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/truyen-vo/chuong-504"
+                                                    title="Chapter 504">Chapter
+                                                    504</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/xuan-thu-ba-do-1158">
+                                            <img class="center lozad" data-src="https://fastscan.org/storage/thumbnails/xuan-thu-ba-do.jpg"
+                                                alt="Xuân Thu Bá Đồ">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">1 năm trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-1158">
+                                            <h3><a title="Xuân Thu Bá Đồ"
+                                                    href="https://fastscan.org/xuan-thu-ba-do-1158">Xuân Thu Bá Đồ</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/xuan-thu-ba-do/chuong-349"
+                                                    title="Chapter 349">Chapter
+                                                    349</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                            <li>
+                                    <div class="book_avatar">
+                                        <a href="https://fastscan.org/dau-pha-thuong-khung-307">
+                                            <img class="center lozad" data-src="https://fastscan.org/assets/images/dau-pha-thuong-khung.jpg"
+                                                alt="Đấu Phá Thương Khung">
+                                        </a>
+                                        <div class="top-notice">
+                                            <span class="time-ago">4 tháng trước</span>
+                                                                                            <span class="type-label hot">Hot</span>
+                                                                                    </div>
+                                    </div>
+                                    <div class="book_info">
+                                        <div class="book_name qtip" data-qtip="#truyen-tranh-307">
+                                            <h3><a title="Đấu Phá Thương Khung"
+                                                    href="https://fastscan.org/dau-pha-thuong-khung-307">Đấu Phá Thương Khung</a>
+                                            </h3>
+                                        </div>
+                                        <div class="clear"></div>
+                                        <div class="last_chapter">
+                                                                                            <a href="https://fastscan.org/dau-pha-thuong-khung/527-ngoai-truyen-1"
+                                                    title="Chapter 527: Ngoại Truyện 1">Chapter
+                                                    527: Ngoại Truyện 1</a>
+                                                                                    </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </li>
+                                                    </ul>
+                    </div>
+                    <div class="clear"></div>
+                    <div class="page_redirect">
+                    <a href="https://fastscan.org/tim-kiem-nang-cao?page=1" >
+                <p><span aria-hidden="true">«</span></p>
+            </a>
+                            <a href="https://fastscan.org/tim-kiem-nang-cao?page=1" >
+                <p><span aria-hidden="true">‹</span></p>
+            </a>
+                                            <a href="https://fastscan.org/tim-kiem-nang-cao?page=1" >
+                    <p class="">1</p>
+                </a>
+                                                <a href="https://fastscan.org/tim-kiem-nang-cao?page=2" >
+                    <p class="active">2</p>
+                </a>
+                                                <a href="https://fastscan.org/tim-kiem-nang-cao?page=3" >
+                    <p class="">3</p>
+                </a>
+                                                <a href="https://fastscan.org/tim-kiem-nang-cao?page=4" >
+                    <p class="">4</p>
+                </a>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <a href="https://fastscan.org/tim-kiem-nang-cao?page=3" >
+                <p><span aria-hidden="true">›</span></p>
+            </a>
+                            <a href="https://fastscan.org/tim-kiem-nang-cao?page=213">
+                <p><span aria-hidden="true">»</span></p>
+            </a>
+            </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+        <div class="popup" style="display: none;">
+        <div id="popup_content">
+        <div class="popup_content popup_center_important">
+            <h2 class="module_login" style="display: none;">Đăng nhập</h2>
+            <h2 class="module_register" style="">Đăng ký mới</h2>
+            <h2 class="module_forgot" style="display: none;">Quên mật khẩu</h2>
+            <div class="clear"></div>
+            <ul class="module_login" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_login" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu</p>
+                    <input type="password" id="password_login" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_register" style="">
+                <li>
+                    <p>Tên</p>
+                    <input maxlength="150" id="name_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu:</p>
+                    <input type="password" id="password_register" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_forgot" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email-forgot" value="" autocomplete="chrome-off">
+                </li>
+                <li class="forgot-captcha">
+                    <input type="text" class="captcha" id="captcha_forgot" name="captcha_forgot" placeholder="Mã xác nhận">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mã Xác Nhận">
+                    <span class="refresh-captcha" onclick="captcha('forgot')"><i class="fa fa-refresh" aria-hidden="true"></i></span>
+                    <input type="hidden" name="captcha-forgot" id="captcha-forgot" value="">
+                </li>
+                <li class="step_1"><button class="button-forgot">Gửi</button></li>
+            </ul>
+            <ul class="module_success" style="display: none;">
+                <li>
+                    <div class="sent-password-section">
+                        <i class="fa fa-check-circle check-icon"></i>
+                        <span class="caption">Mật khẩu mới đã được gửi vào hộp thư của bạn.</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="clear"></div>
+            <div>
+                <div class="login_redirect">
+                    <p><span class="module_login" style="display: none;"><a onclick="popup('register')">Đăng ký</a> </span><a onclick="popup('login')" class="module_register module_forgot module_success" style="">Đăng nhập</a></p>
+                </div>
+                <div class="yes_no">
+                    <button type="button" class="module_register" onclick="register()" style="">Đăng ký</button>
+                    <button type="button" class="module_login button_login" style="display: none;">Đăng nhập</button>
+                    <button onclick="$('.popup').hide();" type="button" class="no">Hủy</button>
+                    <div class="clear"></div>
+                </div>
+            </div>
+            <div class="clear"></div>
+
+            <div class="social-login">
+
+                
+
+                <a href="https://fastscan.org/get-google-sign-in-url" class="google-link"><i class="fa fa-google" aria-hidden="true"></i></a>
+            </div>
+            <div class="clear"></div>
+        </div>
+        </div>
+        <div class="popup_layer"></div>
+    </div>
+        <a id="back-to-top" style="display: none;">
+        <i class="fa fa-angle-up"></i>
+    </a>
+    <footer class="">
+    <div class="div_middle">
+        <div class="left">
+            <h2>Thể loại truyện tranh</h2>
+            <ul>
+                <li><a href="/">Truyện Tranh</a></li>
+                <li><a href="/">Truyện Tranh Online</a></li>
+                <li><a href="/">Truyện Tranh Mới</a></li>
+                <li><a href="/">Truyện Tranh Hay</a></li>
+                <li><a href="/">Đọc Truyện Tranh</a></li>
+            </ul>
+        </div>
+        <div class="center">
+            <h2>Liên kết</h2>
+            <ul>
+                <li><a href="https://fastscan.org/">fastscan truyện</a></li>
+                <li><a href="https://fastscan.org/">fastscans</a></li>
+                <li><a href="https://fastscan.org/">fastscan truyện tranh</a></li>
+                <li><a href="https://fastscan.org/">fastscans8</a></li>
+            <li style="display: none;">
+                <ul>
+                <li><a href="https://thienthanxinhxinh.com/">thiên thần xinh</a></li>
+                <li><a href="https://say789.com/">say789</a></li>
+                <li><a href="https://u888id.cc/">u888 id</a></li>
+                <li><a href="https://u888cc.com/">u888 cc</a></li>
+                <li><a href="https://u888vip1.biz/">u888vip1</a></li>
+                <li><a href="https://u888love.com/">u888 love</a></li>
+                <li><a href="https://fun88.social/">Fun88</a></li>
+                <li><a href="https://rr88.auction/">https://rr88.auction/</a></li>
+                <li><a href="https://rr88.gratis/">https://rr88.gratis/</a></li>
+                <li><a href="https://pg88.mom/">https://pg88.mom/</a></li>
+                <li><a href="https://rr88.com.se/">https://rr88.com.se/</a></li>
+                <li><a href="https://rr88ka.com/">rr88.com</a></li>
+                <li><a href="https://gdfm.net/">8kbet</a></li>
+                <li><a href="https://nohus.live/">https://nohus.live/</a></li>
+                </ul>
+            </li>
+            </ul>
+        </div>
+        <div class="right">
+            <h2>Thông tin Web</h2>
+            <p>Hãy DMCA để chúng tôi gỡ bỏ những nội dung bản quyền</p>
+            <p>FastScan không lưu trữ bất kì tệp tin nào trên máy chủ, chúng tôi chỉ liên kết tới những phương tiện truyền thông được lưu trữ bên dịch vụ thứ 3. Trang web này dùng để giải trí, không sử dụng để tạo thu nhập, nếu có vấn đề về bản quền hãy liên hệ với chúng tôi để được xử lý ngay bằng cách xoá bỏ, hình ảnh hoặc mã QR được thu thập từ những trang web khác trên internet tự động nên sẽ không kiểm soát được hoàn toàn, xin lỗi vì sự bất tiện này</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+</footer>
+    <script type="text/javascript">
+        var device = 0;
+    </script>
+    <script src="https://fastscan.org/assets/js/jquery.min.js"></script>
+    <script src="https://fastscan.org/assets/js/jquery.lazy.min.js"></script>
+    <script src="https://fastscan.org/assets/js/readmore.min.js"></script>
+    <script src="https://fastscan.org/assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.0.8/lozad.min.js"></script>
+    <script>
+        const observer = lozad();
+        observer.observe();
+    </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33bb4983f36a47d69452e98e35689b74","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

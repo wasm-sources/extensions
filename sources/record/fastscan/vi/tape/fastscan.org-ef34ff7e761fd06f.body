@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="fCP3NCxUvTAXPPzNvNEgkuZd3AlCtpNOxG3yTbkH">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="https://fastscan.org/assets/fonts/quicksand-v8-vietnamese_latin-ext_latin-regular.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="https://fastscan.org/assets/fonts/fontawesome-webfont.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/dark_style.css">
+    <link rel="stylesheet" type="text/css" href="https://fastscan.org/assets/css/font-awesome.min.css">
+            <title>Kết quả tìm kiếm</title>
+    <meta property="og:title" content="Kết quả tìm kiếm">
+    <meta property="robots" content="noindex, nofollow">
+        <script>
+        var urlSearch = 'https://fastscan.org/apiSearch';
+        var csrf_token = 'fCP3NCxUvTAXPPzNvNEgkuZd3AlCtpNOxG3yTbkH';
+        var urlRegister = 'https://fastscan.org/auth-register';
+        var urlLogin = 'https://fastscan.org/auth-login';
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQBGRP132W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-VQBGRP132W');
+    </script>
+</head>
+
+<body class="    homepage
+">
+        <header>
+    <div class="top">
+        <div class="div_middle">
+            <div class="logo">
+                <a href="/" title="Truyện tranh online">
+                    <p class="pc_display">
+                        <img src="/logo.png" width="146" height="34" alt="">
+                    </p>
+                    <img alt="FastScan" class="mobile_display" src="https://fastscan.org/favicon.png">
+                </a>
+                <div class="clear"></div>
+            </div>
+            <div class="right">
+                <ul>
+                    <li onclick="$('header .top_search').slideDown()" class="other"><i class="fa fa-search" aria-hidden="true"></i></li>
+                                        <li><button onclick="popup('register')">Đăng ký</button></li>
+                    <li><button onclick="popup('login')">Đăng nhập</button></li>
+                                    </ul>
+                <div class="clear"></div>
+            </div>
+            <button id="setting_dark_mode" onclick="setting_active_dark_mode(this);" class="dark_mode">
+                <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+            </button>
+            <div class="top_search">
+                <input class="search" id="search_input" placeholder="Bạn muốn tìm truyện gì">
+                <button>
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="search_result">
+                    <ul></ul>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="div_middle">
+            <ul id="header_left_menu">
+                <li>
+                    <a class="tags_name pc_hover" href="https://fastscan.org">Trang Chủ</a>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Thể Loại <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                                                    <p><a title="Action" href="https://fastscan.org/the-loai/action">Action</a></p>
+                                                                    <p><a title="Comedy" href="https://fastscan.org/the-loai/comedy">Comedy</a></p>
+                                                                    <p><a title="Manga" href="https://fastscan.org/the-loai/manga">Manga</a></p>
+                                                                    <p><a title="School Life" href="https://fastscan.org/the-loai/school-life">School Life</a></p>
+                                                                    <p><a title="Shounen" href="https://fastscan.org/the-loai/shounen">Shounen</a></p>
+                                                                    <p><a title="Manhwa" href="https://fastscan.org/the-loai/manhwa">Manhwa</a></p>
+                                                                    <p><a title="Ngôn Tình" href="https://fastscan.org/the-loai/ngon-tinh">Ngôn Tình</a></p>
+                                                                    <p><a title="Romance" href="https://fastscan.org/the-loai/romance">Romance</a></p>
+                                                                    <p><a title="Truyện Màu" href="https://fastscan.org/the-loai/truyen-mau">Truyện Màu</a></p>
+                                                                    <p><a title="Webtoon" href="https://fastscan.org/the-loai/webtoon">Webtoon</a></p>
+                                                                    <p><a title="Xuyên Không" href="https://fastscan.org/the-loai/xuyen-khong">Xuyên Không</a></p>
+                                                                    <p><a title="Manhua" href="https://fastscan.org/the-loai/manhua">Manhua</a></p>
+                                                                    <p><a title="Mystery" href="https://fastscan.org/the-loai/mystery">Mystery</a></p>
+                                                                    <p><a title="Sci-fi" href="https://fastscan.org/the-loai/sci-fi">Sci-fi</a></p>
+                                                                    <p><a title="Đam Mỹ" href="https://fastscan.org/the-loai/dam-my">Đam Mỹ</a></p>
+                                                                    <p><a title="Gender Bender" href="https://fastscan.org/the-loai/gender-bender">Gender Bender</a></p>
+                                                                    <p><a title="Seinen" href="https://fastscan.org/the-loai/seinen">Seinen</a></p>
+                                                                    <p><a title="Slice of Life" href="https://fastscan.org/the-loai/slice-of-life">Slice of Life</a></p>
+                                                                    <p><a title="Comic" href="https://fastscan.org/the-loai/comic">Comic</a></p>
+                                                                    <p><a title="Fantasy" href="https://fastscan.org/the-loai/fantasy">Fantasy</a></p>
+                                                                    <p><a title="Supernatural" href="https://fastscan.org/the-loai/supernatural">Supernatural</a></p>
+                                                                    <p><a title="Chuyển Sinh" href="https://fastscan.org/the-loai/chuyen-sinh">Chuyển Sinh</a></p>
+                                                                    <p><a title="Cổ Đại" href="https://fastscan.org/the-loai/co-dai">Cổ Đại</a></p>
+                                                                    <p><a title="Adventure" href="https://fastscan.org/the-loai/adventure">Adventure</a></p>
+                                                                    <p><a title="Martial Arts" href="https://fastscan.org/the-loai/martial-arts">Martial Arts</a></p>
+                                                                    <p><a title="Ecchi" href="https://fastscan.org/the-loai/ecchi">Ecchi</a></p>
+                                                                    <p><a title="Horror" href="https://fastscan.org/the-loai/horror">Horror</a></p>
+                                                                    <p><a title="Psychological" href="https://fastscan.org/the-loai/psychological">Psychological</a></p>
+                                                                    <p><a title="Smut" href="https://fastscan.org/the-loai/smut">Smut</a></p>
+                                                                    <p><a title="Harem" href="https://fastscan.org/the-loai/harem">Harem</a></p>
+                                                                    <p><a title="Mature" href="https://fastscan.org/the-loai/mature">Mature</a></p>
+                                                                    <p><a title="Historical" href="https://fastscan.org/the-loai/historical">Historical</a></p>
+                                                                    <p><a title="Drama" href="https://fastscan.org/the-loai/drama">Drama</a></p>
+                                                                    <p><a title="Trọng Sinh" href="https://fastscan.org/the-loai/trong-sinh">Trọng Sinh</a></p>
+                                                                    <p><a title="Shoujo" href="https://fastscan.org/the-loai/shoujo">Shoujo</a></p>
+                                                                    <p><a title="Josei" href="https://fastscan.org/the-loai/josei">Josei</a></p>
+                                                                    <p><a title="Adult" href="https://fastscan.org/the-loai/adult">Adult</a></p>
+                                                                    <p><a title="One Shot" href="https://fastscan.org/the-loai/one-shot">One Shot</a></p>
+                                                                    <p><a title="Tragedy" href="https://fastscan.org/the-loai/tragedy">Tragedy</a></p>
+                                                                    <p><a title="Huyền Huyễn" href="https://fastscan.org/the-loai/huyen-huyen">Huyền Huyễn</a></p>
+                                                                    <p><a title="Anime" href="https://fastscan.org/the-loai/anime">Anime</a></p>
+                                                                    <p><a title="Yuri" href="https://fastscan.org/the-loai/yuri">Yuri</a></p>
+                                                                    <p><a title="Isekai" href="https://fastscan.org/the-loai/isekai">Isekai</a></p>
+                                                                    <p><a title="Sports" href="https://fastscan.org/the-loai/sports">Sports</a></p>
+                                                                    <p><a title="Doujinshi" href="https://fastscan.org/the-loai/doujinshi">Doujinshi</a></p>
+                                                                    <p><a title="Yaoi" href="https://fastscan.org/the-loai/yaoi">Yaoi</a></p>
+                                                                    <p><a title="Hệ Thống" href="https://fastscan.org/the-loai/he-thong">Hệ Thống</a></p>
+                                                                    <p><a title="Soft Yaoi" href="https://fastscan.org/the-loai/soft-yaoi">Soft Yaoi</a></p>
+                                                                    <p><a title="BoyLove" href="https://fastscan.org/the-loai/boylove">BoyLove</a></p>
+                                                                    <p><a title="Detective" href="https://fastscan.org/the-loai/detective">Detective</a></p>
+                                                                    <p><a title="Magic" href="https://fastscan.org/the-loai/magic">Magic</a></p>
+                                                                    <p><a title="Mafia" href="https://fastscan.org/the-loai/mafia">Mafia</a></p>
+                                                                    <p><a title="Mecha" href="https://fastscan.org/the-loai/mecha">Mecha</a></p>
+                                                                    <p><a title="Trinh Thám" href="https://fastscan.org/the-loai/trinh-tham">Trinh Thám</a></p>
+                                                                    <p><a title="Shounen Ai" href="https://fastscan.org/the-loai/shounen-ai">Shounen Ai</a></p>
+                                                                    <p><a title="Demons" href="https://fastscan.org/the-loai/demons">Demons</a></p>
+                                                                    <p><a title="18+" href="https://fastscan.org/the-loai/18">18+</a></p>
+                                                                    <p><a title="Soft Yuri" href="https://fastscan.org/the-loai/soft-yuri">Soft Yuri</a></p>
+                                                                    <p><a title="Shoujo Ai" href="https://fastscan.org/the-loai/shoujo-ai">Shoujo Ai</a></p>
+                                                                    <p><a title="16+" href="https://fastscan.org/the-loai/16">16+</a></p>
+                                                                    <p><a title="Live action" href="https://fastscan.org/the-loai/live-action">Live action</a></p>
+                                                                    <p><a title="Military" href="https://fastscan.org/the-loai/military">Military</a></p>
+                                                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Xếp Hạng <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-ngay">Top Ngày</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-tuan">Top Tuần</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/top-thang">Top Tháng</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-yeu-thich">Yêu Thích</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-moi-cap-nhat">Mới Cập Nhật</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-tranh-moi">Truyện Mới</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-full">Truyện Full</a></p>
+                                <p><a rel="nofollow" href="https://fastscan.org/danh-sach/truyen-ngau-nhien">Truyện Ngẫu Nhiên</a></p>
+                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/danh-sach/truyen-con-gai">Con Gái</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/danh-sach/truyen-con-trai">Con Trai</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://fastscan.org/tim-kiem-nang-cao">Tìm Truyện</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://fastscan.org/lich-su">Lịch Sử</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://fastscan.org/truyen-dang-theo-doi">Theo Dõi</a>
+                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="nav_menu mobile_display"><i onclick="show_bottom_menu(this)" class="fa fa-list" aria-hidden="true"></i></div>
+    </div>
+</header>
+        <div class="content">
+        <div class="div_middle">
+            <div class="alert-note-fix"></div>
+            <div class="main_content">
+                <div id="main_homepage">
+                    <div class="homepage_tags">
+                        <h1>
+                            <p class="text_list_update">
+                                <i class="fa fa-font-awesome" aria-hidden="true"></i> Kết quả tìm kiếm
+                            </p>
+                        </h1>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="list_grid_out">
+                                                    <div class="warning-list box">Xin lỗi, không tìm thấy kết quả nào!!</div>
+                                                <ul class="list_grid grid">
+                                                    </ul>
+                    </div>
+                    <div class="clear"></div>
+                    <div class="page_redirect">
+                    <a href="https://fastscan.org/tim-kiem?page=1" >
+                <p><span aria-hidden="true">«</span></p>
+            </a>
+                            <a href="https://fastscan.org/tim-kiem?page=1" >
+                <p><span aria-hidden="true">‹</span></p>
+            </a>
+                                            <a href="https://fastscan.org/tim-kiem?page=1" >
+                    <p class="">1</p>
+                </a>
+                                        </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="clear"></div>
+    </div>
+        <div class="popup" style="display: none;">
+        <div id="popup_content">
+        <div class="popup_content popup_center_important">
+            <h2 class="module_login" style="display: none;">Đăng nhập</h2>
+            <h2 class="module_register" style="">Đăng ký mới</h2>
+            <h2 class="module_forgot" style="display: none;">Quên mật khẩu</h2>
+            <div class="clear"></div>
+            <ul class="module_login" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_login" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu</p>
+                    <input type="password" id="password_login" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_register" style="">
+                <li>
+                    <p>Tên</p>
+                    <input maxlength="150" id="name_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu:</p>
+                    <input type="password" id="password_register" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_forgot" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email-forgot" value="" autocomplete="chrome-off">
+                </li>
+                <li class="forgot-captcha">
+                    <input type="text" class="captcha" id="captcha_forgot" name="captcha_forgot" placeholder="Mã xác nhận">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mã Xác Nhận">
+                    <span class="refresh-captcha" onclick="captcha('forgot')"><i class="fa fa-refresh" aria-hidden="true"></i></span>
+                    <input type="hidden" name="captcha-forgot" id="captcha-forgot" value="">
+                </li>
+                <li class="step_1"><button class="button-forgot">Gửi</button></li>
+            </ul>
+            <ul class="module_success" style="display: none;">
+                <li>
+                    <div class="sent-password-section">
+                        <i class="fa fa-check-circle check-icon"></i>
+                        <span class="caption">Mật khẩu mới đã được gửi vào hộp thư của bạn.</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="clear"></div>
+            <div>
+                <div class="login_redirect">
+                    <p><span class="module_login" style="display: none;"><a onclick="popup('register')">Đăng ký</a> </span><a onclick="popup('login')" class="module_register module_forgot module_success" style="">Đăng nhập</a></p>
+                </div>
+                <div class="yes_no">
+                    <button type="button" class="module_register" onclick="register()" style="">Đăng ký</button>
+                    <button type="button" class="module_login button_login" style="display: none;">Đăng nhập</button>
+                    <button onclick="$('.popup').hide();" type="button" class="no">Hủy</button>
+                    <div class="clear"></div>
+                </div>
+            </div>
+            <div class="clear"></div>
+
+            <div class="social-login">
+
+                
+
+                <a href="https://fastscan.org/get-google-sign-in-url" class="google-link"><i class="fa fa-google" aria-hidden="true"></i></a>
+            </div>
+            <div class="clear"></div>
+        </div>
+        </div>
+        <div class="popup_layer"></div>
+    </div>
+        <a id="back-to-top" style="display: none;">
+        <i class="fa fa-angle-up"></i>
+    </a>
+    <footer class="">
+    <div class="div_middle">
+        <div class="left">
+            <h2>Thể loại truyện tranh</h2>
+            <ul>
+                <li><a href="/">Truyện Tranh</a></li>
+                <li><a href="/">Truyện Tranh Online</a></li>
+                <li><a href="/">Truyện Tranh Mới</a></li>
+                <li><a href="/">Truyện Tranh Hay</a></li>
+                <li><a href="/">Đọc Truyện Tranh</a></li>
+            </ul>
+        </div>
+        <div class="center">
+            <h2>Liên kết</h2>
+            <ul>
+                <li><a href="https://fastscan.org/">fastscan truyện</a></li>
+                <li><a href="https://fastscan.org/">fastscans</a></li>
+                <li><a href="https://fastscan.org/">fastscan truyện tranh</a></li>
+                <li><a href="https://fastscan.org/">fastscans8</a></li>
+            <li style="display: none;">
+                <ul>
+                <li><a href="https://thienthanxinhxinh.com/">thiên thần xinh</a></li>
+                <li><a href="https://say789.com/">say789</a></li>
+                <li><a href="https://u888id.cc/">u888 id</a></li>
+                <li><a href="https://u888cc.com/">u888 cc</a></li>
+                <li><a href="https://u888vip1.biz/">u888vip1</a></li>
+                <li><a href="https://u888love.com/">u888 love</a></li>
+                <li><a href="https://fun88.social/">Fun88</a></li>
+                <li><a href="https://rr88.auction/">https://rr88.auction/</a></li>
+                <li><a href="https://rr88.gratis/">https://rr88.gratis/</a></li>
+                <li><a href="https://pg88.mom/">https://pg88.mom/</a></li>
+                <li><a href="https://rr88.com.se/">https://rr88.com.se/</a></li>
+                <li><a href="https://rr88ka.com/">rr88.com</a></li>
+                <li><a href="https://gdfm.net/">8kbet</a></li>
+                <li><a href="https://nohus.live/">https://nohus.live/</a></li>
+                </ul>
+            </li>
+            </ul>
+        </div>
+        <div class="right">
+            <h2>Thông tin Web</h2>
+            <p>Hãy DMCA để chúng tôi gỡ bỏ những nội dung bản quyền</p>
+            <p>FastScan không lưu trữ bất kì tệp tin nào trên máy chủ, chúng tôi chỉ liên kết tới những phương tiện truyền thông được lưu trữ bên dịch vụ thứ 3. Trang web này dùng để giải trí, không sử dụng để tạo thu nhập, nếu có vấn đề về bản quền hãy liên hệ với chúng tôi để được xử lý ngay bằng cách xoá bỏ, hình ảnh hoặc mã QR được thu thập từ những trang web khác trên internet tự động nên sẽ không kiểm soát được hoàn toàn, xin lỗi vì sự bất tiện này</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+</footer>
+    <script type="text/javascript">
+        var device = 0;
+    </script>
+    <script src="https://fastscan.org/assets/js/jquery.min.js"></script>
+    <script src="https://fastscan.org/assets/js/jquery.lazy.min.js"></script>
+    <script src="https://fastscan.org/assets/js/readmore.min.js"></script>
+    <script src="https://fastscan.org/assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.0.8/lozad.min.js"></script>
+    <script>
+        const observer = lozad();
+        observer.observe();
+    </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33bb4983f36a47d69452e98e35689b74","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

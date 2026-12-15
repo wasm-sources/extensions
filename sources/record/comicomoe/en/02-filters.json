@@ -1,0 +1,110 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 3559700891137241617
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Sort",
+   "values": [
+    "Relevance",
+    "Popular",
+    "Latest",
+    "Title"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Status",
+   "values": [
+    "Any",
+    "Ongoing",
+    "Completed",
+    "Hiatus",
+    "Cancelled",
+    "Unknown"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Format",
+   "values": [
+    "Any",
+    "Manga",
+    "Manhwa",
+    "Manhua",
+    "Webtoon"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Demographic",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Content rating",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Safe",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Suggestive",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Erotica",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pornographic",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "name": "Comick tags (comma-separated)",
+   "default": ""
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1797253798827
+}

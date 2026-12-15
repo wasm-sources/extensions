@@ -1,0 +1,2612 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Поиск по сайту &raquo; Манга-тян - манга онлайн бесплатно</title>
+<meta name="description" content="Манга-тян - манга на русском. Большой качественный каталог. У нас можно читать мангу онлайн бесплатно" />
+<meta name="keywords" content="манга, на русском, скачать, бесплатно" />
+<meta name="robots" content="all" />
+<script type="text/javascript" src="/engine/classes/js/jquery.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dialog.js"></script>
+<script type="text/javascript" src="/engine/classes/js/effects.js"></script>
+<script type="text/javascript" src="/engine/classes/js/menu.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dle_ajax.js"></script>
+<script type="text/javascript" src="/engine/classes/js/js_edit.js"></script>
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/engine4.css" />
+<script language="javascript" type="text/javascript">
+<!--
+function bookmarkthis(title,url) {
+  if (window.sidebar) { // Firefox
+     window.sidebar.addPanel(title, url, "");
+  } else if (document.all) { // IE
+     window.external.AddFavorite(url, title);
+  } else if (window.opera && window.print) { // Opera
+     var elem = document.createElement('a');
+     elem.setAttribute('href',url);
+     elem.setAttribute('title',title);
+     elem.setAttribute('rel','sidebar');
+     elem.click();
+  }
+}
+//-->
+</script>
+
+<script>
+/*
+    if(!~document.location.href.indexOf('/manga' + 'chan.me')) {
+        document.location.href = 'http://manga' + 'chan.me' + window.location.pathname;
+        window.location = 'http://manga' + 'chan.me' + window.location.pathname;
+    }
+*/
+</script>
+
+<script type="text/javascript" src="/templates/mangachan/js/base.js"></script>
+
+
+	<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/style.css" />	
+
+</head>
+
+
+
+
+
+
+	<body id="wrap">
+	<div id="loading-layer" style="display:none"><div id="loading-layer-text">Загрузка. Пожалуйста, подождите...</div></div>
+<script language="javascript" type="text/javascript">
+<!--
+var dle_root       = '/';
+var dle_admin      = '';
+var dle_login_hash = '';
+var dle_group      = 5;
+var dle_skin       = 'mangachan';
+var dle_wysiwyg    = 'no';
+var quick_wysiwyg  = '0';
+var dle_act_lang   = ["Да", "Нет", "Ввод", "Отмена"];
+var menu_short     = 'Быстрое редактирование';
+var menu_full      = 'Полное редактирование';
+var menu_profile   = 'Просмотр профиля';
+var menu_send      = 'Отправить сообщение';
+var menu_uedit     = 'Админцентр';
+var dle_info       = 'Информация';
+var dle_confirm    = 'Подтверждение';
+var dle_prompt     = 'Ввод информации';
+var dle_req_field  = 'Заполните все необходимые поля';
+var dle_del_agree  = 'Вы действительно хотите удалить? Данное действие невозможно будет отменить';
+var dle_del_news   = 'Удалить новость';
+var allow_dle_delete_news   = false;
+var dle_search_delay   = false;
+var dle_search_value   = '';
+$(function(){
+	FastSearch();
+});//-->
+</script>
+	
+
+<style>
+    .news_wrap img {
+        max-width: 100%;
+    }
+</style>
+
+<script type="text/javascript" src="/templates/mangachan/js/hover.js"></script>
+
+<div id="top">
+	<div id="top_user">
+						   <div style='margin-top:-1px;'>
+               <form method="post" action=''>
+               	 <input name="login" type="hidden" id="login" value="submit" />
+	 			 <input name="login_name" type="text" class="a_field" style="width:70px;height:12px;" placeholder="Логин" />
+  				 <input name="login_password" type="password" class="a_field" style="width:70px;height:12px;" placeholder="Пароль" onclick="this.value='';" />
+				<input onclick="submit();" name="image" type="submit" style="border:0px solid red;" value="Вход" />
+				 <a class="bordr" href="https://im.manga-chan.me/index.php?do=lostpassword" title="Забыли пароль?">?</a>
+				 <a href="https://im.manga-chan.me/index.php?do=register">Быстрая регистрация</a>
+               </form>
+               </div>
+		</div>
+	<div id="top_site">
+		<a href="/contact" title="Связатся с администрацией Манга-тян!">Контакты</a>
+	</div>
+	<div id="top_search" style="width:324px;">
+            <form method="get" action='/' id="search" style="width:324px;">
+                <input type="hidden" name="do" value="search" />
+                <input type="hidden" name="subaction" value="search" />
+       			<input id='story' name='story' type='text' class='query' style="width:302px;" placeholder='Ищем мангу, серию, автора...' />
+            </form>
+	</div>
+	<div id="top_rss" style="width:29px;">
+		<img alt="Submit Search" id="search_button" onclick="javascript:getElementById('search').submit();" onmouseover="javascript:this.style.background='#6396be';" onmouseout="javascript:this.style.background='#0086bb';" src="/templates/mangachan/images/search.gif" />
+	</div>
+</div>
+
+<div><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>
+<!--<div id="top_banner"><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>-->
+
+<div id="navigator">
+	<ul class="main_set">
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/" >Главная</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/catalog" id="manga_link" title="манга бесплатно">Каталог Манги</a><a href="" class="global_menu_arrow" onclick="return optional_drop_down_menu(this, ge('manga_link'), ge('manga_drop'), event);">&nbsp;&nbsp;&nbsp;</a>
+			</div>
+			<div id="manga_drop" class="navigator_menu" style="display: none">
+				<ul>
+					<li><a href="/manga/new">Новинки!</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/catalog" ><b>по...</b> алфавиту</a></li>
+					<li><a href="/mangaka/"><b>по...</b> авторам</a></li>
+					<li><a href="/translation/"><b>по...</b> переводчикам</a></li>
+					<li><a href="/sortch"><b>по...</b> кол-ву глав</a></li>
+					<li><a href="/mostfavorites" title="Самая популярная манга"><b>по...</b> популярности</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/manga/random" title="случайная манга">Случайная манга</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/manga/random">Случайная манга</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank' href="https://anime-chan.me/" id="forums_link">Аниме-тян</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="http://v18.yaoi-chan.me/" id="forums_link">Яой манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="https://manga.h-chan.me/" id="forums_link">Хентай манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow"  style='margin-right:-5px;'>
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' href="/faq" id="forums_link">FAQ</a>
+			</div>
+		</li>
+	</ul>
+</div>
+
+<div class="main_fon">
+
+
+
+
+<ul id="top_left" style="width:515px;">
+				<li>
+					<a href='/index.php?do=search' title='Поиск по сайту'>Поиск по сайту</a>
+				</li>
+				<li>
+					<a href='' title=''></a>
+				</li>
+</ul>
+<ul id="top_right">
+	<div id="sort_by" style="font-size:15px;display:none;"><a rel='nofollow' href='&n=dateasc' style="text-decoration:none;"><img src='/templates/mangachan/images/sort2.gif' title='Сортировка по дате' /> Дата</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=favdesc' style="text-decoration:none;">&nbsp;&nbsp; Популярность</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=abcasc' style="text-decoration:none;">&nbsp;&nbsp; Имя</a>&nbsp;&nbsp;<a rel='nofollow' href='&n=chdesc' style="text-decoration:none;">&nbsp;&nbsp; Главы</a></div>
+	<div id="sort_container"></div>
+</ul>
+
+
+
+
+
+
+<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/category.css" />
+
+
+
+
+
+
+
+
+	
+
+
+<div id="content" style="overflow:hidden;">
+
+        
+        
+        
+        
+        
+		        
+		        
+
+
+
+
+
+
+
+
+<div id='dle-content'>                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tr>
+                            <td width="20" align="left" valign="top" class="abl31"></td>
+                            <td align="left" valign="top" class="stext">
+                              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                  <td valign="top"><div id="searchtable"><form name="fullsearch" id="fullsearch" action="https://im.manga-chan.me/index.php?do=search" method="get">
+<input type="hidden" name="do" id="do" value="search" />
+<input type="hidden" name="subaction" id="subaction" value="search" />
+<input type="hidden" name="search_start" id="search_start" value="2" />
+<input type="hidden" name="full_search" id="full_search" value="0" /><input type="hidden" name="result_from" id="result_from" value="1" />
+<input type="hidden" name="result_num" id="result_num" value="40" />
+
+<table cellpadding="4" cellspacing="0" width="100%">
+  <tr>
+    <td class="search">
+      <div style="margin:10px;">
+                <input type="text" name="story" id="searchinput" value="love" class="textin" style="width:700px;font-size:16px;font-weight:bold;padding:5px;" /><br /><br />
+                <input type="button" class="bbcodes" name="dosearch" id="dosearch" value="Начать поиск" style="font-size:14px; padding: 4px 15px; margin-left: 15px; height: 26px; cursor:pointer;" onclick="javascript:list_submit(-1); return false;" />
+                <input type="button" class="bbcodes" name="dosearch" id="dosearch" value="Сортировка по дате" style="font-size:14px; padding: 4px 15px; margin-left: 15px; height: 26px; cursor:pointer;" onclick="$('#need_sort_date').val('true');javascript:list_submit(-1); return false;" />
+                <input type="hidden" name="need_sort_date" id="need_sort_date" value="false" />
+                
+            </div>
+
+        </td>
+    </tr>
+</table>
+</form></div></td>
+                                </tr>
+                              </table>
+                            </td>
+                            <td width="20" align="right" valign="top" class="abl33"></td>
+                          </tr>
+                        </table>
+
+<div><span class="sresult">По Вашему запросу найдено 1605 ответов (Результаты запроса 41 - 80) :</span></div><br />
+<script type="text/javascript" language="javascript">
+<!-- begin
+function clearform(frmname){
+  var frm = document.getElementById(frmname);
+  for (var i=0;i<frm.length;i++) {
+    var el=frm.elements[i];
+    if (el.type=="checkbox" || el.type=="radio") {
+    	if (el.name=='showposts') {document.getElementById('rb_showposts_0').checked=1; } else {el.checked=0; }
+    }
+    if ((el.type=="text") || (el.type=="textarea") || (el.type == "password")) { el.value=""; continue; }
+    if ((el.type=="select-one") || (el.type=="select-multiple")) { el.selectedIndex=0; }
+  }
+  document.getElementById('result_num').value = "40";
+  document.getElementById('replylimit').value = 0;
+  document.getElementById('search_start').value = 0;
+  document.getElementById('result_from').value = 1;
+}
+function list_submit(prm){
+  var frm = document.getElementById('fullsearch');
+	if (prm == -1) {
+		prm=Math.ceil(frm.result_from.value / frm.result_num.value);
+	} else {
+		frm.result_from.value=(prm-1) * frm.result_num.value + 1;
+	}
+	frm.search_start.value=prm;
+
+  frm.submit();
+  return false;
+}
+function full_submit(prm){
+    document.getElementById('fullsearch').full_search.value=prm;
+    list_submit(-1);
+}
+function reg_keys(key) {
+	var code;
+	if (!key) var key = window.event;
+	if (key.keyCode) code = key.keyCode;
+	else if (key.which) code = key.which;
+
+	if (code == 13) {
+		list_submit(-1);
+	}
+};
+
+document.onkeydown = reg_keys;
+// end -->
+</script>
+
+
+<div class="content_row" title="This Is a Lovestory (Это история о любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-03/thumbs/1332324410_i112610.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/12913-this-is-a-lovestory.html" >This Is a Lovestory (Это история о любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/12912/' title='Chika манга'>Chika</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	11 томов, выпуск завершен <span style='margin-left:20px;'><b>54 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/11785/' title='Halisen '>Halisen</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-12913'>Что такое "любовь"? И существует ли она вообще? А если и существует, то как мы понимаем, что это именно то чувство? На эти поистине риторические вопросы человечество искало ответ тысячелетиями, и вряд ли найдёт окончательные, абсолютно исчерпывающие истинные ответы. Вот и автор этой замечательной работы - Chika - предлагает нам увидеть ещё один вариант проявления этого чувства... <br /><br />Для меня слово "любовь" является чем-то таким громадным, что в понятие этого слова я включаю абсолютно все чувства, кроме, разве что, равнодушия. Ведь любовь - это первопричина зарождения всех эмоций, и даже самой жизни. Чтобы нагляднее объяснить, использую стереометрию. Любовь - это некая фигура из нескольких сотен или тысяч скреплённых вместе икосаэдров, а каждая из граней этого выпуклого многоугольника является какая-либо эмоция или чувство, будь то привязанность, дружба или даже ненависть. <br /><br />Манга "Это история о любви" (в оригинале "Kore wa Koi no Hanashi") показывает нам сразу несколько таких граней: здесь есть и неразделённая мужская и женская любовь, здесь есть искренняя любовь детей, чистейшая любовь родителей, любовь, именуемая "передружба-недоотношения", и даже любовь в виде привязанности... <br /><br />Сам сюжет довольно необычен: довольно известный писатель встречает у себя во дворе маленького ребёнка, который со слезами на глазах просит оставить у него кошку, которой нужна помощь, и позволяет этой девочке пользоваться его двором, совершенно не подозревая, что через относительно короткий отрезок времени услышит от неё признание. Но что делать этому мужчине, как не обидеть кроху, к которой успел привязаться, и как смотреть на эту чёртову разницу в возрасте в двадцать с небольшим лет? <br /><br />Романтика, подкреплённая поразительной рисовкой; драма, продиктованная, возможно, даже жизненным опытом; такая нудная и любимая повседневность; этот вечный дзёсэй, нацеленный на женскую аудиторию от 18 и старше; тонна такой плюралистичной в своих школах и направлениях философии и тонны две-три не совсем грузящей, но заставляющей задуматься, причём очень серьёзно, психологии межличностных отношений - именно так бы я описала эту работу в одном предложении. Поэтому советую всем и каждому прочитать эту историю, возможно, она научит многих жизни, ну, если не ей, то уж точно расширит мировоззрение многих, а некоторых даже поменяет. <br /><br />Читайте действительно хорошие вещи, ценя своё время, и помните, что любовь глубже любого океана, ярче всех вместе взятых солнц и безграничнее распростёртых над нами небесами. Она иногда уходит и всегда приходит именно тогда, когда меньше всего её ждёшь. Она приносит смех и слёзы, счастье и боль. Но в любом случае она оставляет после себя что-то необыкновенное… как снег в середине июля!<br /><br />Описание предоставлено пользователем <a href="https://im.manga-chan.me/user/НастЮША/" >НастЮША</a></div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="AKB49: The Rules Against Love (AKB49: Правила против любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2016-06/thumbs/1465125763_1465024200_61dn9k8wz.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/1500-akb49-the-rules-against-love.html" >AKB49: The Rules Against Love (AKB49: Правила против любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1498/' title='Motoazabu Factory манга'>Motoazabu Factory</a>, <a href='/mangaka/1499/' title='Miyajima Reiji манга'>Miyajima Reiji</a>, <a href='/mangaka/141937/' title='TAKAHASHI Hisashi манга'>TAKAHASHI Hisashi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	29 тома, выпуск завершен <span style='margin-left:20px;'><b>287 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a>, <a href="https://im.manga-chan.me/tags/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0/">музыка</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/26/' title='Kanablog '>Kanablog</a>, <a href='/translation/14981/' title='JazzWay team '>JazzWay team</a>, <a href='/translation/20637/' title='Trap Manga '>Trap Manga</a>, <a href='/translation/130650/' title='Grand Caso translate '>Grand Caso translate</a>, <a href='/translation/74869/' title='Baby Team '>Baby Team</a>, <a href='/translation/102565/' title='Клан Морана '>Клан Морана</a>, <a href='/translation/%D0%A1%D0%BE%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%B8%D0%B5+%D0%9A%D0%B2%D0%B0%D0%B7%D0%B0%D1%80' title='Созвездие Квазар '>Созвездие Квазар</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-1500'>Описание:   Главный герой узнает что его одноклассница является фанаткой Идол-группы AKB48 и открывает ему секрет что она хочет быть одной из них. И чтобы помочь своей однокласснице, он бреет ноги, напяливает парик, опрокидывает на себя кучу косметики и идет на прослушивание.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Can't see, can't hear, but love (Не вижу, не слышу, но люблю)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-01/thumbs/1326818569_i121630.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/11729-cant-see-cant-hear-but-love.html" >Can't see, can't hear, but love (Не вижу, не слышу, но люблю)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/11728/' title='Nasty Cat манга'>Nasty Cat</a>, <a href='/mangaka/4990/' title='Go Yeong-hun манга'>Go Yeong-hun</a>, <a href='/mangaka/9772/' title='Go Young-hoon манга'>Go Young-hoon</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>84 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D0%B8%D1%8F/">трагедия</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/186/' title='Rikudou-Sennin Clan '>Rikudou-Sennin Clan</a>, <a href='/translation/11706/' title='Cress '>Cress</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-11729'>Местами смешная, местами трагичная, но всегда очень добрая история любви... между слепым мужчиной и глухой женщиной.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="My Love Tiger (Мой Любимый Тигр)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2019-01/thumbs/1548868236_1231548693459_14598.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/38692-my-love-tiger.html" >My Love Tiger (Мой Любимый Тигр)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1277/' title='Yoon Jae Ho манга'>Yoon Jae Ho</a>, <a href='/mangaka/38693/' title='Carnel манга'>Carnel</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	30 тома, выпуск завершен <span style='margin-left:20px;'><b>101 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/37562/' title='Chudo '>Chudo</a>, <a href='/translation/66878/' title='Breier studio '>Breier studio</a>, <a href='/translation/35674/' title='Get Atom '>Get Atom</a>, <a href='/translation/137269/' title='Royal blood '>Royal blood</a>, <a href='/translation/141441/' title='The Empress '>The Empress</a>, <a href='/translation/141442/' title='ОАО "Зарин" '>ОАО "Зарин"</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-38692'>Сон Хун обычный старшеклассник, но в один прекрасный день он встречает на своем пути богиню-тигра, которая до сих пор не замужем. Существует предсказание, что миру придет конец, если Сон Хун не женится на тигре. История начинается с милого тигриного оскала...</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Tyranny evil less: tune a small escape his wife (Воспитание сбежавшей жены)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2017-05/thumbs/1495523717__rusifikatsiya_tyranny_evil_less_vol01_ch01_p001.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Маньхуа" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Маньхуа">Маньхуа</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/70163-tyranny-evil-less-tune-a-small-escape-his-wife.html" >Tyranny evil less: tune a small escape his wife (Воспитание сбежавшей жены)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/70161/' title='Qixi Wanzi манга'>Qixi Wanzi</a>, <a href='/mangaka/70162/' title='Xian Yu манга'>Xian Yu</a>, <a href='/mangaka/136925/' title='Chan Ming манга'>Chan Ming</a>, <a href='/mangaka/136926/' title='Tianya манга'>Tianya</a>, <a href='/mangaka/98708/' title='Youlu Wenhua манга'>Youlu Wenhua</a>, <a href='/mangaka/123060/' title='Yoolook Culture манга'>Yoolook Culture</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>273 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/55459/' title='Русификация '>Русификация</a>, <a href='/translation/58234/' title='Alive Shredicats '>Alive Shredicats</a>, <a href='/translation/144311/' title='Kinder der stars '>Kinder der stars</a>, <a href='/translation/DAWN' title='DAWN '>DAWN</a>, <a href='/translation/146506/' title='Dead Yumi '>Dead Yumi</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-70163'>Он увидел эту женщину с двумя детьми… Красивую молодую маму, простую и невинную… Но несколько лет назад её имя опорочили. Была ли это её вина, или она жертва? И почему её сын так на него похож? Неужели…</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Our Relationship Is... (Отношения между нами....)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2015-09/thumbs/1442234374_0.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/42479-our-relationship-is....html" >Our Relationship Is... (Отношения между нами....)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/40888/' title='LEE Yun Ji манга'>LEE Yun Ji</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>118 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16476/' title='Sky of Love '>Sky of Love</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-42479'>Чем ближе мы, тем больше пропасть между нами. Наши отношения тёплые, как пастель, но не жгучие, словно пламя. Это история, которая заставит ваши сердца биться быстрее.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Sex=Love^2; (Sex=Love^2;)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-10/thumbs/1318827801_sexlove2.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/9270-sexlove2.html" >Sex=Love^2; (Sex=Love^2;)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/578/' title='Shinjo Mayu манга'>Shinjo Mayu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>9 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/314/' title='SweetDreams '>SweetDreams</a>, <a href='/translation/2803/' title='Romanticu shoujo '>Romanticu shoujo</a>, <a href='/translation/10466/' title='Dashka.104 '>Dashka.104</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-9270'>Нелегко придётся молодой, начинающей  учительнице, если к ней в ученики попадёт красивый молодой человек,  энергия которого направлена исключительно на удовлетворение своих  сексуальных потребностей&hellip; Сэйондзи Камико прилагает максимум усилий  для того, чтобы её подопечный Рио взялся за учёбу. Девушке во что бы то  ни стало нужно поднять уровень его знаний, иначе она больше не сможет  заниматься любимой работой&hellip; Однако так ли легко устоять  перед неоспоримой привлекательностью юноши?</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="The Silent Concubine (В рабстве безмолвной любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-03/thumbs/1332515858_07-ghost-sebun-ghost_v1_ch0_000.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/4621-07-ghost.html" >The Silent Concubine (В рабстве безмолвной любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/4620/' title='Amemiya Yuki манга'>Amemiya Yuki</a>, <a href='/mangaka/14630/' title='ICHIHARA Yukino манга'>ICHIHARA Yukino</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	17 томов, выпуск завершен <span style='margin-left:20px;'><b>113 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="https://im.manga-chan.me/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/2199/' title='Devils-scan '>Devils-scan</a>, <a href='/translation/1206/' title='Welcome to Wonderland '>Welcome to Wonderland</a>, <a href='/translation/2295/' title='The Black Hawks '>The Black Hawks</a>, <a href='/translation/2186/' title='Sakuras Library '>Sakuras Library</a>, <a href='/translation/13126/' title='Pandoras Box '>Pandoras Box</a>, <a href='/translation/20674/' title='Anime-nya.ru '>Anime-nya.ru</a>, <a href='/translation/32274/' title='Soft Blue '>Soft Blue</a>, <a href='/translation/93292/' title='Кузница магии '>Кузница магии</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-4621'>Юный Тейто Кляйн учится в военной академии Барсбургской Империи. Бывшего пленника из захваченной страны взяли в элитную школу из-за редкого дара владения &laquo;зайфоном&raquo; - местным эквивалентом магической энергии. Хотя среди невзгод военного времени Тейто утратил память о детстве и своем происхождении, недавнее рабское прошлое он помнит хорошо &ndash; как и окружающие учителя и ученики из &laquo;стержневой нации&raquo;. Единственный способ выжить &ndash; пробиться в выпускники, а заканчивает академию лишь 1 из 25 кадетов. Так что днем парень грызет гранит науки, а ночью борется с кошмарами, в которых иногда приоткрывается прошлое. Если бы не единственный друг Микагэ &ndash; не дожил бы Тейто до суровых экзаменов. Вот только, собрав волю и силы в кулак, он и прошлое стал видеть отчетливей, и вдруг понял, что безжалостный ректор Аянами &ndash; тот человек, что убил его отца.<br /><br /><a href="https://im.manga-chan.me/manga/14631-07-ghost-children.html" >07-Ghost: Children</a> (Побочная история)</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Ayakashi Koi Emaki (Повесть о влюбившемся демоне)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1315572882_ayakashi-koi-emaki.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/1160-ayakashi-koi-emaki.html" >Ayakashi Koi Emaki (Повесть о влюбившемся демоне)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/578/' title='Shinjo Mayu манга'>Shinjo Mayu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	6 томов, выпуск завершен <span style='margin-left:20px;'><b>26 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1159/' title='Cheeza '>Cheeza</a>, <a href='/translation/971/' title='Manga-Art '>Manga-Art</a>, <a href='/translation/30261/' title='_Blair_ '>_Blair_</a>, <a href='/translation/35770/' title='One Project '>One Project</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-1160'>Эта манга о потомственной жрице Миико у которой в  семье все обладают мистической способностью, видеть и изгонять демонов и  духов, но она в отличии от них не может их видеть, только ощущать. А  история началась с того, что она подумала, что в школьного ловеласа  вселился демон, и решила его изгнать, но что то напутала с заклинанием и  превратила его в лилипута, но сначала подумала что она его просто  убила, а потом оказалось, что он на самом деле демон который должен  делать с девушками ХХХ, чтобы оставаться таким же красавчиком...</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="100 million Love (Сто миллионов за любовь)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-03/thumbs/1332915637_100-million-love_v1_ch1_001.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8522-100-million-love.html" >100 million Love (Сто миллионов за любовь)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/16673/' title='Saijou Ayano (Saijo Ayano) манга'>Saijou Ayano (Saijo Ayano)</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>3 главы</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA/">сборник</a>, <a href="https://im.manga-chan.me/tags/%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%82/">инцест</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/232/' title='Луч надежды '>Луч надежды</a>, <a href='/translation/10116/' title='Tsumi no Niwa '>Tsumi no Niwa</a>, <a href='/translation/1085/' title='Manga-Kya '>Manga-Kya</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8522'>Младший братец, Яко, притягивает и обнимает меня. Он особенный для меня, но это слишком большой грех. Я не могу быть с ним! <br /> Может быть, будет правильнее, если Яко будет делать со своим братом все, что хочет…?<br /><br />Описание: <a href="http://manga-kya.ucoz.ru/publ/mitsu_no_yoru/1-1-0-15" target="_blank">Manga-Kya</a></div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love DNA XX (Ген любви ХХ)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1317307601_love-dna-xx-renai-idenshi-xx.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8603-love-dna-xx.html" >Love DNA XX (Ген любви ХХ)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1263/' title='Eiki Eiki манга'>Eiki Eiki</a>, <a href='/mangaka/1896/' title='Zaou Taishi манга'>Zaou Taishi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>19 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%8E%D1%80%D0%B8/">юри</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/625/' title='MoonLight Team '>MoonLight Team</a>, <a href='/translation/17834/' title='MidnightRiddle '>MidnightRiddle</a>, <a href='/translation/30682/' title='DarkShine '>DarkShine</a>, <a href='/translation/20698/' title='Kate Larkin '>Kate Larkin</a>, <a href='/translation/10113/' title='Rea-l '>Rea-l</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8603'>Действие этой научно-фантастической манги происходит в будущем, где все мужчины вымерли. Женщины были разделены на две группы: Адамы и Евы. У каждой группы своя роль в обществе. Главный герой, адам, только что поступила в Королевскую Академию. Романтические отношения между адамами запрещены, таким образом, Вы можете предположить, к чему все идет..</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Koi Neko (Кошачья любовь)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-10/thumbs/1318441747_koi-neko-koineko.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8923-koi-neko.html" >Koi Neko (Кошачья любовь)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/8324/' title='MASHIMA Etsuya манга'>MASHIMA Etsuya</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	12 томов, выпуск завершен <span style='margin-left:20px;'><b>100 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/478/' title='Anime Together '>Anime Together</a>, <a href='/translation/39721/' title='S7M '>S7M</a>, <a href='/translation/68/' title='Noah Studio '>Noah Studio</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8923'>&laquo;Признания  в любви всегда приходят неожиданно&raquo; - возможно подумал наш герой,  Шинта, получив признание от девушки на крыше остановки. &laquo;Нынешним  девушкам храбрости не занимать&raquo; - могло прийти парню в голову, когда эта  девушка вымогала из него поцелуй в классе. &laquo;Вот чудеса, неужели канал  ДИСКАВЕРИ пересмотрел?&raquo; - пробежала мысля у протагониста, когда он узнал  что эта девушка на самом деле ***. Читаем?</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="I love Yoo (Я люблю-Ю)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-08/thumbs/1534075096_e63fcdbaf41b2ff0f9282f5f7.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/OEL-манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только OEL-манга">OEL-манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/65842-i-love-yoo.html" >I love Yoo (Я люблю-Ю)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/65841/' title='Quimchee манга'>Quimchee</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск продолжается <span style='margin-left:20px;'><b>267 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/63013/' title='Sirenen Lied '>Sirenen Lied</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-65842'>Когда я была младше, мои родители говорили мне, что в один прекрасный день я испытаю каково это - «любить» кого-то…<br /> Насколько моя жизнь неполноценна, пока я не найду родственную душу, и каково это - считать, что это лучшая в мире вещь…<br />Они лгали. Все они…<br />Мы рождены одинокими…<br /> И мы умрем в одиночестве… <br /> Именно поэтому, я никогда не влюблюсь…</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Ranma Nibun no Ichi (Ранма 1/2)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2013-12/thumbs/1386882240_81e3c2a75bd68c5e6222742c0a76a34d.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/2885-ranma-nibun-no-ichi.html" >Ranma Nibun no Ichi (Ранма 1/2)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1239/' title='Takahashi Rumiko манга'>Takahashi Rumiko</a>, <a href='/mangaka/160129/' title='Rumiko Takahashi манга'>Rumiko Takahashi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	38 тома, выпуск завершен <span style='margin-left:20px;'><b>383 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="https://im.manga-chan.me/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/2884/' title='Сакура-Пресс '>Сакура-Пресс</a>, <a href='/translation/27646/' title='RG Lucky Clover '>RG Lucky Clover</a>, <a href='/translation/141395/' title='Verdia '>Verdia</a>, <a href='/translation/65790/' title='Булочки '>Булочки</a>, <a href='/translation/168030/' title='NoKanji '>NoKanji</a>, <a href='/translation/166162/' title='Rumic Team '>Rumic Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-2885'>Токио, наши дни. Владелец школы боевых искусств по имени Соун Тендо объявляет трём своим дочерям, Акане, Набики и Касуми, что скоро приедет его давний друг, Генма Саотоме, вместе со своим сыном Ранмой, и одна из девушек должна будет выйти за него замуж &mdash; Соун и Генма договорились об этом много лет назад. Но вот на пороге появляются&hellip; огромная панда и симпатичная девушка! Что? Эта девушка &mdash; Ранма?!   Оказывается, во время своего тренировочного путешествия по Китаю Ранма и Генма попали под действие древнего проклятия, и теперь, стоит им прикоснуться к холодной воде, как Ранма превращается в девушку, а его отец &mdash; в панду. К счастью, горячая вода возвращает их в прежнее состояние.   Две старшие дочери Тендо тут же решают, что Ранминой невестой станет Акане &mdash; ведь она ненавидит парней, а Ранма &mdash; наполовину девушка. Отцы не возражают, но что скажет сам новоиспечённый жених? И что предпримут многочисленные поклонники Акане? А главное &mdash; что Ранма будет делать со своим проклятием?</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Maou no Ore ga Dorei Elf wo Yome ni Shitanda ga, Dou Medereba Ii? (Я, Владыка демонов, взял эльфийку-рабыню в жёны. И как же мне её любить?)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-06/thumbs/1528792292_254951.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/97685-i-the-demon-lord-took-a-slave-elf-as-my-wife-but-how-do-i-love-her.html" >Maou no Ore ga Dorei Elf wo Yome ni Shitanda ga, Dou Medereba Ii? (Я, Владыка демонов, взял эльфийку-рабыню в жёны. И как же мне её любить?)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/97684/' title='Teshima Fuminori манга'>Teshima Fuminori</a>, <a href='/mangaka/67342/' title='Itagaki Hako манга'>Itagaki Hako</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	4 тома, выпуск продолжается <span style='margin-left:20px;'><b>72 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/92149/' title='Kurai Labs '>Kurai Labs</a>, <a href='/translation/66627/' title='Кусочек жизни '>Кусочек жизни</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-97685'>Заган — злой маг, не без странностей и острый на язык. В один прекрасный день он совершал очередной обход своих владений, когда внезапно шайка неизвестных решила глянуть, что там, за забором. Показательно открутив им головы, неожиданно для себя, он встретил прекрасную белокурую эльфийку в рабском ошейнике. Влюбившись в неё с первого взгляда, он, не колеблясь, взял её и купил. Так и началась совместная жизнь злого мага, не знающего, как донести свои чувства, и милой эльфийки, преданной своему хозяину. (с) Translater</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Lovely Complex (Трогательный комплекс)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1315835012_lovely-complex.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/3488-lovely-complex.html" >Lovely Complex (Трогательный комплекс)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1862/' title='Nakahara Aya манга'>Nakahara Aya</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	17 томов, выпуск завершен <span style='margin-left:20px;'><b>69 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/859/' title='АнимашкА '>АнимашкА</a>, <a href='/translation/3166/' title='Легенды Мейфу '>Легенды Мейфу</a>, <a href='/translation/43/' title='DarkEssence '>DarkEssence</a>, <a href='/translation/10218/' title='Yh11 '>Yh11</a>, <a href='/translation/9043/' title='Butterfly Manga '>Butterfly Manga</a>, <a href='/translation/10224/' title='Remanga '>Remanga</a>, <a href='/translation/753/' title='Кошка Мартовская & Кошкин Дом '>Кошка Мартовская & Кошкин Дом</a>, <a href='/translation/2803/' title='Romanticu shoujo '>Romanticu shoujo</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-3488'>Часто ли Вы сталкивались с тем, что Ваша фамилия или фамилия какого-то друга не подходит её обладателю? По характеру ли или из-за внешность? Думаю, часто. Вот и Накахара Ая знакомит нас с двумя героями, чьи фамилии им совершенно не подходят из-за роста. <br /><br />Вроде бы ничего особенного из этого вытянуть невозможно, за исключением обоюдной неприязни, вражды, ненависти... Однако, как говорится, от ненависти до любви всего один шаг, другое дело - какой он длины или сложности... <br /><br />Так, для супер-высокой девочки-старшеклассницы Коидзуми Рисы, этот шаг оказался намного короче, чем для Отани Ацуси - настоящего карлика в старшей школе. А может такое быть, что этот шаг окажется невозможен? Узнаете, как только прочитаете замечательную мангу "Трогательный комплекс". <br /><br />Продолжение: <a href="https://im.manga-chan.me/manga/14594-lovely-complex-two.html" >Трогательный комплекс 2</a><br /><br />Описание предоставлено пользователем <a href="https://im.manga-chan.me/user/НастЮША/" >НастЮША</a></div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Lovely Vampire Weddings (Свадьба Вампиров)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2013-06/thumbs/1372535660_i143768.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/22768-lovely-vampire-weddings.html" >Lovely Vampire Weddings (Свадьба Вампиров)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1024/' title='Kajiyama Mika манга'>Kajiyama Mika</a>, <a href='/mangaka/22171/' title='HASHIMOTO Kanari манга'>HASHIMOTO Kanari</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>3 главы</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B0%D0%BC%D0%BF%D0%B8%D1%80%D1%8B/">вампиры</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16905/' title='Neko Scans '>Neko Scans</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-22768'>1 история - Ложь, ставшая любовью под луной<br /><br />Меня зовут Стелла, до своего семнадцатилетия я спокойно жила в княжестве вампиров Лукании, не зная тревог и печали. А потом меня похитил человек, чьим именем родители пугают маленьких вампиров. Он хочет уничтожить всех жителей нашей страны... но почему?..<br /><br />2 история - Невеста и князь<br /><br />Сегодня ночью я, четвертая княжна Гарланда, дабы укрепить мир между моей родиной и Луканией, стану женой молодого князя Арно. Но что ждет меня в незнакомой стране, населенной вампирами?..<br /><br />3 история - Красавица и вампир<br /><br />Мне "посчастливилось" родиться княжной великого государства вампиров Лукании, а потому я ежедневно получаю пачки писем с предложениями руки и сердца. Эти послания наполнены словами о любви, вот только за глаза кандидаты в мужья говорят обо мне совсем другое. И все же я полна решимости выйти замуж по любви, так что придется самостоятельно отправиться на ее поиски!</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="I'll fall in love with devil (Я влюбилась в дьявола)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-08/thumbs/1343846561_i127545.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/15616-ill-fall-in-love-with-devil.html" >I'll fall in love with devil (Я влюбилась в дьявола)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/15615/' title='Anashin манга'>Anashin</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>4 главы</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/17874/' title='Pandora Team '>Pandora Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-15616'>Минами, ученица 1-го класса старшей школы, имеет историю неудачных отношений в любви. И вот, в ее школе появляется Сена,мальчик, в которого она влюбляется. Он кажется идеальным, но, однажды, Минами находит кое-что жуткое, что переворачивает полностью все представления о любимом.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="S.L.H Stray Love Hearts (Заблудшие сердца любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-10/thumbs/1319024014_i87375.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/3494-s.l.h-stray-love-hearts.html" >S.L.H Stray Love Hearts (Заблудшие сердца любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3493/' title='Shouoto Aya манга'>Shouoto Aya</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	5 томов, выпуск завершен <span style='margin-left:20px;'><b>20 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%84%D1%8D%D0%BD%D1%82%D0%B5%D0%B7%D0%B8/">фэнтези</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/189/' title='YumeDream '>YumeDream</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-3494'>В ночь, когда Хиёки исполнилось 16 лет, ей приснился странный сон. Незнакомец с длинными светлыми волосами и татуировкой забрал ее сердце. И с той самой ночи она ничего не чувствует &ndash; ни радости, ни грусти. Судьба приводит ее в элитную гимназию и загадочный корпус &laquo;S&raquo;. Найдет ли она похитителя и вернет ли себе сердце?<br /><br /><div style='ss_des'>Описание: <a href="http://www.yumedream.ru/" target="_blank">www.yumedream.ru</a></div></div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Our Love is as Painful as Reaching Death (Наша любовь мучительна, как смерть)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-07/thumbs/1342464816_i118521.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/11277-our-love-is-as-painful-as-reaching-death.html" >Our Love is as Painful as Reaching Death (Наша любовь мучительна, как смерть)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/492/' title='Kurumatani Haruko манга'>Kurumatani Haruko</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	3 тома, выпуск завершен <span style='margin-left:20px;'><b>20 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="https://im.manga-chan.me/tags/%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D0%B8%D1%8F/">трагедия</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/11150/' title='M-F Team '>M-F Team</a>, <a href='/translation/15050/' title='Vesperum '>Vesperum</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-11277'>Бенико уже 4 года встречается со своим другом детства, Сорой. Сора признался, что когда ему исполнится 18, то он сделает ей предложение, но умирает, спасая ее от дорожного происшествия. После этого перед ней предстает младший брат Соры, Уми, который выглядит и имеет голос, как у брата. Бенико сталкивается с пугающей привязанностью Уми к Соре, который имеет извращенные чувства к ней...?!</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="The Lady and Her Butler (Её слуга)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2017-08/thumbs/1503511660_img_4347.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/74960-the-lady-and-her-butler.html" >The Lady and Her Butler (Её слуга)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/46456/' title='JADE манга'>JADE</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	4 тома, выпуск завершен <span style='margin-left:20px;'><b>147 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16476/' title='Sky of Love '>Sky of Love</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-74960'>Мужчина - последнее, что нужно Со Ха для жизни. Она сыта по горло звонками от матери с рассказами о проблемах ее возлюбленного, друзьями, пытающимися затащить ее на свидания, девушками, что мечтают о принце на белом коне. Но когда бездомный предлагает услуги домработника в обмен на крышу над головой, она впервые в жизни говорит "Да" мужчине. В конце концов, кто же не хочет прийти домой и увидеть вкусный ужин, чистую постель и выглаженную одежду?</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Under Observation: My First Loves and I (Под наблюдением: Моя первая любовь и я)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2019-03/thumbs/1553066643_wide-2.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/100738-under-observation-my-first-loves-and-i.html" >Under Observation: My First Loves and I (Под наблюдением: Моя первая любовь и я)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/66515/' title='Gae Ho Joo манга'>Gae Ho Joo</a>, <a href='/mangaka/62213/' title='Warpic манга'>Warpic</a>, <a href='/mangaka/116317/' title='Gaehoju манга'>Gaehoju</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>53 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B5%D0%BD%D0%B4%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D1%80%D0%B8%D0%B3%D0%B0/">гендерная_интрига</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/37562/' title='Chudo '>Chudo</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-100738'>Чанхи довольно бесхребетный и не смог отказать, когда у него просили в долг… чтобы исправить свое бедное положение он нашел отличную работу… да вот один нюанс, она только для женщин… однако ему повезло, что он довольно женоподобный… кто же знал, что это медицинские испытания женских возбудителей… и ему придется в течении недели быть закрытым с девушками…</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Akuma ga Kitarite (Когда дьявол влюбился)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2013-01/thumbs/1357114942_i143576.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/18796-akuma-ga-kitarite.html" >Akuma ga Kitarite (Когда дьявол влюбился)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/525/' title='Shiiba Nana манга'>Shiiba Nana</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	Сингл <span style='margin-left:20px;'><b>1 глава</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/20696/' title='Chihaya-chan '>Chihaya-chan</a>, <a href='/translation/17874/' title='Pandora Team '>Pandora Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-18796'>Очень милый сингл, рассказывающий о "демоне", который вовсе не демон, а милый ангел...)<br /><br /><a href="https://im.manga-chan.me/manga/19632-may-i-love-you.html" target="_blank">Kimi ni Koishitei desu ka</a>. (Сиквел)</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="S love - sweet, spicy, so special... (Любовь С - сладкая, непристойная, особенная...)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2015-01/thumbs/1421652386_pts_love_vol01_ch01_001.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/37161-s-love-sweet-spicy-so-special....html" >S love - sweet, spicy, so special... (Любовь С - сладкая, непристойная, особенная...)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/589/' title='Mitsuki Kako манга'>Mitsuki Kako</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>9 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/214/' title='Pink Tears '>Pink Tears</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-37161'>27, обычная офисная работница, одинока. Не то чтобы она не интересовалась отношениями... Но замуж пока как-то не хочется. И тем более не хочется влюбляться в неожиданно объявившегося старого знакомого. Никогда и ни за что.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="unTOUCHable (неприКАСАЕМый)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2014-03/thumbs/1393964814_23e04f3da806f22c289f9f75aa979068.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/29827-untouchable.html" >unTOUCHable (неприКАСАЕМый)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/29826/' title='Massstar манга'>Massstar</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>142 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B0%D0%BC%D0%BF%D0%B8%D1%80%D1%8B/">вампиры</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1195/' title='CAFE of DREAMS '>CAFE of DREAMS</a>, <a href='/translation/16476/' title='Sky of Love '>Sky of Love</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-29827'>История об одной легкомысленной вампирше, обуреваемой страстью и желанием прикоснуться к предмету ее любви.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Awkward Love (Неуклюжая любовь)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1317270212_awkward-love-hetakoi.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8271-awkward-love.html" >Awkward Love (Неуклюжая любовь)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3893/' title='Nakano Junko манга'>Nakano Junko</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	10 томов, выпуск завершен <span style='margin-left:20px;'><b>60 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/13648/' title='Onibaku '>Onibaku</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8271'>На свой  двадцатый день рождения Шидзука решает посетить горячие  источники  в одиночку. К его удивлению, все заканчивается тем, что он  видит голую девушку впервые в своей жизни ... пьяную девушку потерявшую  сознание. Вскоре после этого он поступает в колледж, и его друг из  средней школы убеждает его присоединиться к путешествию с девушками и к  клубу горячих источников. К его удивлению девушка, которую он видел  голой, Рука, также является членом клуба! Он прилагает усилия к общению  со всеми членами клуба, и делает вид, что он не представляет себе Руку  голой каждый раз, когда видит ее. Он опасается, что его смущающий секрет  будет обнаружен! Но когда же Шидзука признается в любви к девушке,  которую он видел в горячих источниках и какие тайны она утаивает о своем  прошлом и бывшем парне ....</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love ninja (Влюбленный ниндзя)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2016-10/thumbs/1476171923_01.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/61884-love-ninja.html" >Love ninja (Влюбленный ниндзя)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/112708/' title='ENDOU Tatsuya (炎堂たつや) манга'>ENDOU Tatsuya (炎堂たつや)</a>, <a href='/mangaka/139403/' title='Endo Tatsuya манга'>Endo Tatsuya</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	3 тома, выпуск завершен <span style='margin-left:20px;'><b>18 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA/">боевик</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/61666/' title='HeartNo '>HeartNo</a>, <a href='/translation/144973/' title='MaNmAnTeam '>MaNmAnTeam</a>, <a href='/translation/137335/' title='Frozen Team '>Frozen Team</a>, <a href='/translation/144974/' title='Coyote '>Coyote</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-61884'>Микадо Сюдзи просто обычный парень с весьма необычным клинком, который он использует для приготовления пищи. На самом деле это знаменитый клинок, владелец которого автоматически выступает в роли главы над ниндзями. И сейчас, девушки-ниндзя приходят, чтобы забрать клинок обратно. Хинамори является одной из трех девушек-ниндзя, но ее усилия в получении клинка и убийстве Микадо весьма не успешны. Она приходит к выводу, что она не хочет красть клинок и убивать Микадо, а наоборот хочет встать на его защиту. Теперь она должна защитить его от других ниндзя, чтобы претендовать на свой клинок и свою жизнь!</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Fluttering Feelings (Трепетные чувства)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2015-02/thumbs/1423720818_image.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/37650-fluttering-feelings.html" >Fluttering Feelings (Трепетные чувства)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/125065/' title='Ssamba манга'>Ssamba</a>, <a href='/mangaka/125066/' title='Lenm манга'>Lenm</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>86 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91-%D0%B0%D0%B9/">сёдзё-ай</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/41673/' title='Akai Soul '>Akai Soul</a>, <a href='/translation/37286/' title='Canory '>Canory</a>, <a href='/translation/16476/' title='Sky of Love '>Sky of Love</a>, <a href='/translation/37285/' title='Risen_Ghost '>Risen_Ghost</a>, <a href='/translation/125067/' title='Ave Yuri '>Ave Yuri</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-37650'>История об обычной девушке Ким Норэ, которая волей случая знакомится с красивой, умной и популярной Пэк Сольа. Ну, а дальше начинается милая история заботы, дружбы и любви.<br /> <br />Выпуск был приостановлен в марте 2016 года из-за тяжёлой болезни автора. <br />В январе 2020 новый автор взялся за продолжение данной манхвы, сохраняя каноничность оригинала.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Hanagimi to Koisuru Watashi (Хана-кун - тот, кого я люблю)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-03/thumbs/1331715536_hanagimi-to-koisuru-watashi_v1_ch1_000.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8536-hanagimi-to-koisuru-watashi.html" >Hanagimi to Koisuru Watashi (Хана-кун - тот, кого я люблю)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/9049/' title='Kumaoka Fuyu манга'>Kumaoka Fuyu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	11 томов, выпуск заморожен <span style='margin-left:20px;'><b>45 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/45693/' title='SilverSnow '>SilverSnow</a>, <a href='/translation/75786/' title='Daisy_Mae '>Daisy_Mae</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8536'>Нанасэ Сакасита хорошо играет роль примерной ученицы, но это не помешало ей заинтересоваться школьным хулиганом Хана-куном. Во время своей вылазки он случайно роняет коробочку. Когда же Нанасэ пытается вернуть ему эту коробочку, Хана-кун говорит, что собирался подарить ее своей любимой. Кто же этот человек?</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Chuuko demo Koi ga Shitai! (Даже использованный товар желает испытать любовь)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-03/thumbs/1520805801_01.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/72550-chuuko-demo-koi-ga-shitai.html" >Chuuko demo Koi ga Shitai! (Даже использованный товар желает испытать любовь)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/72548/' title='TAO Noritake манга'>TAO Noritake</a>, <a href='/mangaka/72549/' title='MIKUMO George манга'>MIKUMO George</a>, <a href='/mangaka/164517/' title='Noritake Tao манга'>Noritake Tao</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	7 томов, выпуск завершен <span style='margin-left:20px;'><b>105 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F/">приключения</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%BD%D1%8D%D0%BD/">сёнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%82%D1%82%D0%B8/">этти</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/41279/' title='Семья Друля '>Семья Друля</a>, <a href='/translation/77024/' title='Кофейный домик '>Кофейный домик</a>, <a href='/translation/92149/' title='Kurai Labs '>Kurai Labs</a>, <a href='/translation/63311/' title='New Hope Translation '>New Hope Translation</a>, <a href='/translation/164518/' title='Foxtom '>Foxtom</a>, <a href='/translation/164519/' title='[KP]Kuuderephile '>[KP]Kuuderephile</a>, <a href='/translation/163288/' title='wWorst '>wWorst</a>, <a href='/translation/164520/' title='Лунные Сырники '>Лунные Сырники</a>, <a href='/translation/160206/' title='CCG Project '>CCG Project</a>, <a href='/translation/Ollonik+mangaproebs' title='Ollonik mangaproebs '>Ollonik mangaproebs</a>, <a href='/translation/134747/' title='Kuuderephile '>Kuuderephile</a>, <a href='/translation/Ccg' title='Ccg '>Ccg</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-72550'>Арамия Сеичи обычный ученик старшей школы… эроге-отаку, потерявший всю надежду относительно 3Д девушек из-за определенного инцидента. Однажды, после того, как он купил кучу нового материала, он испытывает разочарование, в результате которого его образ идеального эроге-персонажа становится “использованным товаром ”, столкнувшись с правонарушительницей, которая была почти изнасилована группой парней, он случайно спасает её. Несколько дней спустя, когда снова начались школьные занятия, оказалось, что она его одноклассница Аямэ, внушающая страх правонарушительница, на которую есть все виды слухов – тем более что она “использованный товар”. И кажется, что она собирается стать его идеальной девушкой, чтобы заставить его влюбиться в неё.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love Celeb (Любовь и слава)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-06/thumbs/1340527073_0love_celeb_vol01_cover1.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/9147-love-celeb.html" >Love Celeb (Любовь и слава)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/578/' title='Shinjo Mayu манга'>Shinjo Mayu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	7 томов, выпуск завершен <span style='margin-left:20px;'><b>39 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1763/' title='Manga Translations Industry '>Manga Translations Industry</a>, <a href='/translation/314/' title='SweetDreams '>SweetDreams</a>, <a href='/translation/10464/' title='Миура '>Миура</a>, <a href='/translation/10465/' title='Nono '>Nono</a>, <a href='/translation/42545/' title='My Manga Company '>My Manga Company</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-9147'>Кирара мечтает стать знаменитостью. Но пока что ей не достаётся ничего, кроме мелких и страшных ролей на телевидении. Но, как выясняется, хорошие роли в этой игре получают лишь те девушки, которые сумели понравиться тому или иному продюссеру, режиссёру и т.д. Но такой метод достижения цели не для Кирары. Но, кажется, ей всё-таки удаётся пробиться к вершинам. И помог ей в этом не кто иной, как Гин - богатый Серебрянный Волк телевидения.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Ore no Genjitsu wa Ren'ai Game?? Ka to Omottara Inochigake no Game datta (Мир, который я считал симулятором свиданий, оказался смертельной игрой)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-07/thumbs/1532001849_cover_250x350.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/99255-ore-no-genjitsu-wa-renai-game-ka-to-omottara-inochigake-no-game-datta.html" >Ore no Genjitsu wa Ren'ai Game?? Ka to Omottara Inochigake no Game datta (Мир, который я считал симулятором свиданий, оказался смертельной игрой)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/99253/' title='Waruiotoko манга'>Waruiotoko</a>, <a href='/mangaka/99254/' title='Nashyu манга'>Nashyu</a>, <a href='/mangaka/16655/' title='Pon Jea манга'>Pon Jea</a>, <a href='/mangaka/120435/' title='Yu Nagi манга'>Yu Nagi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	18 томов, выпуск продолжается <span style='margin-left:20px;'><b>129 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D0%B8%D0%B3%D1%80%D0%B0/">игра</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B5%D1%82%D0%B5%D0%BA%D1%82%D0%B8%D0%B2/">детектив</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%82%D1%80%D0%B8%D0%BB%D0%BB%D0%B5%D1%80/">триллер</a>, <a href="https://im.manga-chan.me/tags/%D0%B8%D1%81%D0%B5%D0%BA%D0%B0%D0%B9/">исекай</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D0%BC%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0/">мистика</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D0%B8%D1%8F/">трагедия</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%82%D1%82%D0%B8/">этти</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/37014/' title='Forgotten Manga '>Forgotten Manga</a>, <a href='/translation/120384/' title='Assley Team '>Assley Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-99255'>Однажды 25-летний Хасегава Рё просыпается и видит парящий перед ним голографический экран. На экране отображаются опции — сохранить/загрузить, магазин предметов и статистика. Похоже, что его затянуло в какую-то эроге, так как его статистика зависит от соблазнённых им женщин и их «поимки». Найдя цель и сделав несколько игровых выборов, Рё думает, что уже понял, что надо сделать, чтобы поймать цель. Конечно же, он должен заняться с ней сексом, верно? Но когда женщина оказывается убийцей, Рё узнает шокирующую правду: он должен поймать этих женщин и раскрыть их секреты! А если он потерпит неудачу… он умрет.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love Arrow (Стрела Любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1315928778_love-arrow-purikyu.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/3733-love-arrow.html" >Love Arrow (Стрела Любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3246/' title='Motomi Kyousuke манга'>Motomi Kyousuke</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>5 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%BF%D0%BE%D1%80%D1%82/">спорт</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/2513/' title='КоРиШи '>КоРиШи</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-3733'>Главная героиня этой манги гениальная прима балерина Кацураги Анна,  поступив в старшую школу, мечтает о жизни обычной страршеклассницы, но  не тут то было. Ей приходится вступить в клуб стрельбы из лука,  президентом которого является Дзиннай Такеру. &quot;Даже гениальной балерине  не будет никаких поблажек! А ну, вперед, с луком и стрелами!&quot;</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Deep Love: Real (Сильная любовь: Реальность)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2014-03/1395676377_107e4b3951baf2ea73f8a643f1fa80652_cover.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/8299-deep-love-real.html" >Deep Love: Real (Сильная любовь: Реальность)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3097/' title='Yoshi манга'>Yoshi</a>, <a href='/mangaka/8733/' title='Tetsu манга'>Tetsu</a>, <a href='/mangaka/Yoshi+%28II%29' title='Yoshi (II) манга'>Yoshi (II)</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	19 томов, выпуск завершен <span style='margin-left:20px;'><b>23 главы</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D0%B8%D1%8F/">трагедия</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/19925/' title='Daiyamondo Team '>Daiyamondo Team</a>, <a href='/translation/314/' title='SweetDreams '>SweetDreams</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-8299'>Описание: Ёсиюки - парень с мертвым взглядом.  В 18 лет его жизнь потеряла всякий смысл, из-за чего он оказался  перед дверьми хост-клуба &quot;Платина&quot;. Но никто не поверил, что такой  парень, как он сможет продавать свое тело, пока владелец клуба Таку  не обратил внимание на его глаза, которые так отличают его от обычных  людей.<br /><br /><a href="https://im.manga-chan.me/manga/9242-deep-love-ayus-story.html" >Deep <span style='background-color:yellow;'><font color='red'>Love</font></span>: Ayu</a> (приквел)<br /><a href="https://im.manga-chan.me/manga/9366-deep-love-host.html" >Deep <span style='background-color:yellow;'><font color='red'>Love</font></span>: Host</a> (альтернативная история)<br /><a href="https://im.manga-chan.me/manga/3098-deep-love-paos-tale.html" >Deep <span style='background-color:yellow;'><font color='red'>Love</font></span>: Pao</a> (побочная история)<br /><a href="https://im.manga-chan.me/manga/9121-deep-love-reinas-fate.html" >Deep <span style='background-color:yellow;'><font color='red'>Love</font></span>: Reina</a> (побочная история)</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="My shining world (Мой сияющий мир)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2014-03/thumbs/1395930462_996.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/30387-my-shining-world.html" >My shining world (Мой сияющий мир)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/591/' title='Maru манга'>Maru</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	3 тома, выпуск завершен <span style='margin-left:20px;'><b>71 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16476/' title='Sky of Love '>Sky of Love</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-30387'>Каждый человек в этом мире со временем меняется. А что если за улыбкой этих людей скрывается тьма? Как они отреагируют, если встретятся с человеком способным увидеть их маску? История о девушке, которая способна видеть даже самые мельчайшие изменения.</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love Parameter (Параметр любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2016-03/thumbs/1457258749_mg3.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манхва" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/52168-love-parameter.html" >Love Parameter (Параметр любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/52166/' title='Kkun манга'>Kkun</a>, <a href='/mangaka/52167/' title='Insane манга'>Insane</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>103 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B3%D0%B0%D1%80%D0%B5%D0%BC/">гарем</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%8A%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5/">сверхъестественное</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%8D%D0%B9%D0%BD%D1%8D%D0%BD/">сэйнэн</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a>, <a href="https://im.manga-chan.me/tags/%D0%B2%D0%B5%D0%B1/">веб</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B2_%D1%86%D0%B2%D0%B5%D1%82%D0%B5/">в_цвете</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/47324/' title='Japit Comics '>Japit Comics</a>, <a href='/translation/37562/' title='Chudo '>Chudo</a>, <a href='/translation/108430/' title='Iron Word '>Iron Word</a>, <a href='/translation/137444/' title='Laugh Tale '>Laugh Tale</a>, <a href='/translation/137445/' title='Rumics '>Rumics</a>, <a href='/translation/%2FYj' title='/Yj '>/Yj</a>, <a href='/translation/Jade+Empire' title='Jade Empire '>Jade Empire</a>, <a href='/translation/Bananchiki' title='Bananchiki '>Bananchiki</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-52168'>Янг Хун, тормоз, который полный ноль в любовных делах. У него проблемы с пониманием чувств женщин и следовательно все девушки его отшивали. Но однажды появляется таинственный парень, который дает ему специальные очки. Эти очки изменят его жизнь навсегда!</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="If this is called love (Если это называется любовь)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-02/thumbs/1328720817_i122601.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/12178-if-this-is-called-love.html" >If this is called love (Если это называется любовь)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/72/' title='Aikawa Saki манга'>Aikawa Saki</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style='margin-left:20px;'><b>14 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/173/' title='Maid Latte '>Maid Latte</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-12178'>Сора всегда мечтала о простой счастливой школьной жизни. Но это было невозможно, так как её постоянно сравнивали с её замечательной старшей сестрой Сакурой. Именно поэтому она поступает в школу далеко от дома, где никто не знает Сакуру. Но не успела Сора насладиться своими школьными деньками, как судьба преподносит ей новый сюрприз...</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Love's Supreme Principle (Высший принцип любви)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-10/thumbs/1319052700_loves-supreme-principle_v1_ch1_002.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/5997-loves-supreme-principle.html" >Love's Supreme Principle (Высший принцип любви)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1762/' title='Minami Kanan манга'>Minami Kanan</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	8 томов, выпуск завершен <span style='margin-left:20px;'><b>42 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D0%BE%D0%B2%D1%81%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C/">повседневность</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D0%BA%D0%BE%D0%BC%D0%B5%D0%B4%D0%B8%D1%8F/">комедия</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D0%B1%D0%BE%D0%B5%D0%B2%D1%8B%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B0/">боевые_искусства</a>, <a href="https://im.manga-chan.me/tags/%D1%88%D0%BA%D0%BE%D0%BB%D0%B0/">школа</a>, <a href="https://im.manga-chan.me/tags/18_%D0%BF%D0%BB%D1%8E%D1%81/">18_плюс</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1159/' title='Cheeza '>Cheeza</a>, <a href='/translation/35584/' title='Malvina '>Malvina</a>, <a href='/translation/72689/' title='Уголок Вайфу '>Уголок Вайфу</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-5997'>Сэйри - бывшая каратистка, которая хочет найти себе парня, но парни не воспринимают её как девушку. И вот на очередном гоуконе она встречает Тамаки - своего давнего соперника, которого когда-то победила. Всё бы ничего, если бы Тамаки не был причиной ухода Сэйри из карате. Интересно почему, когда Тамаки вновь увидел Сэйри, он засмущался. Неужели он что-то скрывает...</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="A Fool's Love (Любовь глупцов)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-08/thumbs/1346052389_i119515.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/16069-a-fools-love.html" >A Fool's Love (Любовь глупцов)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/10838/' title='Nanao Mio манга'>Nanao Mio</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>4 главы</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D1%91%D0%B4%D0%B7%D1%91/">сёдзё</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D1%81%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA/">сборник</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/214/' title='Pink Tears '>Pink Tears</a>, <a href='/translation/24197/' title='Amaliya '>Amaliya</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-16069'>Кто-нибудь обязательно скажет тебе: "Это мог быть кто угодно, но это не он" или "Он может выглядеть крутым, но это не значит, что это его настоящая сущность."<br /> "Пусть он и выглядит хорошим человеком, но ты никогда не сможешь сказать, так ли это". "Вместе вы не ощущаете одиночества". "Но ты не можешь упасть вслед за ним". "Ты способна видеть его лишь сквозь розовые очки".<br /> И глупцы, подобные мне, способны делать лишь то, что им говорят...</div>
+    </div>    
+</div>	
+
+
+
+
+
+
+<div class="content_row" title="Blind Love Paradox (Парадокс страсти)">
+	<div class="manga_images" style="margin-right:-60px;">
+		<img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2013-01/thumbs/1357730253_dekiai_paradox_ch01-01.jpg" style="display: inline" />
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;"><a href="/type/Манга" style="color:#006ffa;margin-right:10px;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href="https://im.manga-chan.me/manga/18965-blind-love-paradox.html" >Blind Love Paradox (Парадокс страсти)</a></a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/7579/' title='Anisaki Yuna манга'>Anisaki Yuna</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	1 том, выпуск завершен <span style='margin-left:20px;'><b>3 главы</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2"><a href="https://im.manga-chan.me/tags/%D0%B4%D1%80%D0%B0%D0%BC%D0%B0/">драма</a>, <a href="https://im.manga-chan.me/tags/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/">психология</a>, <a href="https://im.manga-chan.me/tags/%D1%8D%D1%80%D0%BE%D1%82%D0%B8%D0%BA%D0%B0/">эротика</a>, <a href="https://im.manga-chan.me/tags/%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D0%BA%D0%B0/">романтика</a>, <a href="https://im.manga-chan.me/tags/%D0%B4%D0%B7%D1%91%D1%81%D1%8D%D0%B9/">дзёсэй</a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/152/' title='Aniblog '>Aniblog</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		<div id='news-id-18965'>В этой школе учеников распределяют по классам, основываясь на их успеваемости. Милый и застенчивый Рейндзё Каору – Принц, по которому сохнет вся школа. Но только не Амакава Юми из 11 класса. Она влюблена в своего одноклассника Коконоэ Юкиту. А Юкита – друг детства Каору. Юми никак не ожидала, что милый и застенчивый парень, на самом деле окажется совсем другим…</div>
+    </div>    
+</div>	
+
+
+
+<div class="navigation" align="center" style="margin:0px 0px 20px 0px;"><a name="prevlink" id="prevlink" onclick="javascript:list_submit(1); return(false)" href=#>Назад</a> <a onclick="javascript:list_submit(1); return(false)" href=#>1</a>  <span>2</span> <a onclick="javascript:list_submit(3); return(false)" href=#>3</a> <a onclick="javascript:list_submit(4); return(false)" href=#>4</a> <a onclick="javascript:list_submit(5); return(false)" href=#>5</a> <a onclick="javascript:list_submit(6); return(false)" href=#>6</a> <a onclick="javascript:list_submit(7); return(false)" href=#>7</a> ... <a onclick="javascript:list_submit(35); return(false)" href=#>35</a> <a onclick="javascript:list_submit(36); return(false)" href=#>36</a> <a onclick="javascript:list_submit(37); return(false)" href=#>37</a> <a onclick="javascript:list_submit(38); return(false)" href=#>38</a> <a onclick="javascript:list_submit(39); return(false)" href=#>39</a> <a onclick="javascript:list_submit(40); return(false)" href=#>40</a> <a onclick="javascript:list_submit(41); return(false)" href=#>41</a>  <a name="nextlink" id="nextlink" onclick="javascript:list_submit(3); return(false)" href=#>Далее</a></div></div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<br style="clear:both" />
+
+
+<div style="float:left;background-color:#FFF;border-top-left-radius:5px;border-top-right-radius:5px;margin-bottom:-10px;padding-bottom:10px;border:1px solid #d6dee5;padding-top:10px;margin-top:-15px;">
+
+
+
+
+
+
+
+
+<div id="footer" style="width:100%;background:#0096db;float:left;height:22px;	margin:0 auto 10px auto !important;">
+
+
+	<div id="footer_left"></div>
+    <div id="footer_right">
+<!--    	<a rel='nofollow' href="http://twitter.com/ru_mangachan" target="_blank" style="margin-right:5px;"><img src="/templates/mangachan/images/icon-twi.png" /></a> -->
+    </div>
+</div>
+
+<div id="bottom_ads">
+		
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+	</body>
+</html>
+<div style='font-size: 14px;'>522.80306816101</div>

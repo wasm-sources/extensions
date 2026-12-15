@@ -1,0 +1,2361 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Популярная манга</title>
+<meta name="description" content="Самая популярная манга на русском. Читать онлайн бесплатно" />
+<meta name="keywords" content="популярная, манга, manga, читать, онлайн, бесплатно" />
+<meta name="robots" content="all" />
+<script type="text/javascript" src="/engine/classes/js/jquery.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dialog.js"></script>
+<script type="text/javascript" src="/engine/classes/js/effects.js"></script>
+<script type="text/javascript" src="/engine/classes/js/menu.js"></script>
+<script type="text/javascript" src="/engine/classes/js/dle_ajax.js"></script>
+<script type="text/javascript" src="/engine/classes/js/js_edit.js"></script>
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/engine4.css" />
+<script language="javascript" type="text/javascript">
+<!--
+function bookmarkthis(title,url) {
+  if (window.sidebar) { // Firefox
+     window.sidebar.addPanel(title, url, "");
+  } else if (document.all) { // IE
+     window.external.AddFavorite(url, title);
+  } else if (window.opera && window.print) { // Opera
+     var elem = document.createElement('a');
+     elem.setAttribute('href',url);
+     elem.setAttribute('title',title);
+     elem.setAttribute('rel','sidebar');
+     elem.click();
+  }
+}
+//-->
+</script>
+
+<script>
+/*
+    if(!~document.location.href.indexOf('/manga' + 'chan.me')) {
+        document.location.href = 'http://manga' + 'chan.me' + window.location.pathname;
+        window.location = 'http://manga' + 'chan.me' + window.location.pathname;
+    }
+*/
+</script>
+
+<script type="text/javascript" src="/templates/mangachan/js/base.js"></script>
+
+
+	<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/style.css" />	
+
+</head>
+
+
+
+
+
+
+	<body id="wrap">
+	<div id="loading-layer" style="display:none"><div id="loading-layer-text">Загрузка. Пожалуйста, подождите...</div></div>
+<script language="javascript" type="text/javascript">
+<!--
+var dle_root       = '/';
+var dle_admin      = '';
+var dle_login_hash = '';
+var dle_group      = 5;
+var dle_skin       = 'mangachan';
+var dle_wysiwyg    = 'no';
+var quick_wysiwyg  = '0';
+var dle_act_lang   = ["Да", "Нет", "Ввод", "Отмена"];
+var menu_short     = 'Быстрое редактирование';
+var menu_full      = 'Полное редактирование';
+var menu_profile   = 'Просмотр профиля';
+var menu_send      = 'Отправить сообщение';
+var menu_uedit     = 'Админцентр';
+var dle_info       = 'Информация';
+var dle_confirm    = 'Подтверждение';
+var dle_prompt     = 'Ввод информации';
+var dle_req_field  = 'Заполните все необходимые поля';
+var dle_del_agree  = 'Вы действительно хотите удалить? Данное действие невозможно будет отменить';
+var dle_del_news   = 'Удалить новость';
+var allow_dle_delete_news   = false;
+var dle_search_delay   = false;
+var dle_search_value   = '';
+$(function(){
+	FastSearch();
+});//-->
+</script>
+	
+
+<style>
+    .news_wrap img {
+        max-width: 100%;
+    }
+</style>
+
+<script type="text/javascript" src="/templates/mangachan/js/hover.js"></script>
+
+<div id="top">
+	<div id="top_user">
+						   <div style='margin-top:-1px;'>
+               <form method="post" action=''>
+               	 <input name="login" type="hidden" id="login" value="submit" />
+	 			 <input name="login_name" type="text" class="a_field" style="width:70px;height:12px;" placeholder="Логин" />
+  				 <input name="login_password" type="password" class="a_field" style="width:70px;height:12px;" placeholder="Пароль" onclick="this.value='';" />
+				<input onclick="submit();" name="image" type="submit" style="border:0px solid red;" value="Вход" />
+				 <a class="bordr" href="https://im.manga-chan.me/index.php?do=lostpassword" title="Забыли пароль?">?</a>
+				 <a href="https://im.manga-chan.me/index.php?do=register">Быстрая регистрация</a>
+               </form>
+               </div>
+		</div>
+	<div id="top_site">
+		<a href="/contact" title="Связатся с администрацией Манга-тян!">Контакты</a>
+	</div>
+	<div id="top_search" style="width:324px;">
+            <form method="get" action='/' id="search" style="width:324px;">
+                <input type="hidden" name="do" value="search" />
+                <input type="hidden" name="subaction" value="search" />
+       			<input id='story' name='story' type='text' class='query' style="width:302px;" placeholder='Ищем мангу, серию, автора...' />
+            </form>
+	</div>
+	<div id="top_rss" style="width:29px;">
+		<img alt="Submit Search" id="search_button" onclick="javascript:getElementById('search').submit();" onmouseover="javascript:this.style.background='#6396be';" onmouseout="javascript:this.style.background='#0086bb';" src="/templates/mangachan/images/search.gif" />
+	</div>
+</div>
+
+<div><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>
+<!--<div id="top_banner"><a href="/" ><img src="/templates/mangachan/images/header3.jpg" /></a></div>-->
+
+<div id="navigator">
+	<ul class="main_set">
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/" >Главная</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/catalog" id="manga_link" title="манга бесплатно">Каталог Манги</a><a href="" class="global_menu_arrow" onclick="return optional_drop_down_menu(this, ge('manga_link'), ge('manga_drop'), event);">&nbsp;&nbsp;&nbsp;</a>
+			</div>
+			<div id="manga_drop" class="navigator_menu" style="display: none">
+				<ul>
+					<li><a href="/manga/new">Новинки!</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/catalog" ><b>по...</b> алфавиту</a></li>
+					<li><a href="/mangaka/"><b>по...</b> авторам</a></li>
+					<li><a href="/translation/"><b>по...</b> переводчикам</a></li>
+					<li><a href="/sortch"><b>по...</b> кол-ву глав</a></li>
+					<li><a href="/mostfavorites" title="Самая популярная манга"><b>по...</b> популярности</a></li>
+					<li class="menu_divider">&nbsp;</li>
+					<li><a href="/manga/random" title="случайная манга">Случайная манга</a></li>
+				</ul>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a href="/manga/random">Случайная манга</a>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank' href="https://anime-chan.me/" id="forums_link">Аниме-тян</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="http://v18.yaoi-chan.me/" id="forums_link">Яой манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow">
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' TARGET='_blank'  href="https://manga.h-chan.me/" id="forums_link">Хентай манга</a>
+			</div>
+		</li>
+		<li class="r_border">
+			<div class="with_arrow"  style='margin-right:-5px;'>
+			<div class="cir"><img src='/templates/mangachan/images/white_cir.png' /></div><a rel='nofollow' href="/faq" id="forums_link">FAQ</a>
+			</div>
+		</li>
+	</ul>
+</div>
+
+<div class="main_fon">
+
+
+
+
+<ul id="top_left" style="width:515px;">
+				<li>
+					<a href='/catalog' title='Каталог манги'>Каталог манги</a>
+				</li> &#187;
+				<li>
+					<a href='/mostfavorites' title='Популярность'>Популярность</a>
+				</li>
+</ul>
+<ul id="top_right">
+	<div id="sort_by" style="font-size:15px;"><a rel='nofollow' href='/manga/new' style="text-decoration:none;"> Дата</a>&nbsp;&nbsp;<a rel='nofollow' href='/manga/new&n=favasc' style="text-decoration:none;"><img src='/templates/mangachan/images/sort1.gif' title='Сортировка по популярности' /> Популярность</a>&nbsp;&nbsp;<a rel='nofollow' href='/catalog' style="text-decoration:none;">&nbsp;&nbsp; Имя</a>&nbsp;&nbsp;<a rel='nofollow' href='/sortch' style="text-decoration:none;">&nbsp;&nbsp; Главы</a></div>
+	<div id="sort_container"></div>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+<div id="content" style="overflow:hidden;">
+
+        
+        
+        
+			<link rel="stylesheet" type="text/css" href="/templates/mangachan/css/category.css" />
+        	<div class="content_row" title="Re:Monster">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/32360-remonster.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-03/thumbs/1520777090_01.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3808</b></font> <span id="ratig-layer-32360" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '32360'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/32360-remonster.html' title="Re:Monster" class="title_link">Re:Monster (Перерождение: Монстр)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/249/' title='Kobayakawa Haruyoshi манга'>Kobayakawa Haruyoshi</a>, <a href='/mangaka/32336/' title='KANEKIRU Kogitsune манга'>KANEKIRU Kogitsune</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	10 томов, выпуск продолжается <span style="margin-left:20px;"><b>111 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/приключения'>приключения</a>, <a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/18_плюс'>18_плюс</a>, <a href='/tags/литРПГ'>литРПГ</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/мистика'>мистика</a>, <a href='/tags/игра'>игра</a>, <a href='/tags/вампиры'>вампиры</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/повседневность'>повседневность</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/фантастика'>фантастика</a>, <a href='/tags/исекай'>исекай</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/эротика'>эротика</a>, <a href='/tags/веб'>веб</a>, <a href='/tags/этти'>этти</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/9635/' title='Уроборос '>Уроборос</a>, <a href='/translation/56646/' title='Majin Scanlation '>Majin Scanlation</a>, <a href='/translation/36878/' title='The Sleeping City Project '>The Sleeping City Project</a>, <a href='/translation/90547/' title='Nippa Team '>Nippa Team</a>, <a href='/translation/75040/' title='AllianceOfBushes '>AllianceOfBushes</a>, <a href='/translation/119782/' title='Dead Inside Team '>Dead Inside Team</a>, <a href='/translation/163200/' title='Kiriko '>Kiriko</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-32360" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-32360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-32360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-32360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','32360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		После глупой смерти Томоки Каната возрождается слабым гоблином по имени Роу. Сохранив все воспоминания своей прежней жизни, он необычайно быстро эволюционирует, становясь сильнее и получая способности того, кого съест. В этом альт...
+    </div>
+</div>	<div class="content_row" title="Naruto">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3170-naruto.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1315650086_naruto.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3804</b></font> <span id="ratig-layer-3170" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3170'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3170-naruto.html' title="Naruto" class="title_link">Naruto (Наруто)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/396/' title='Masashi Kishimoto манга'>Masashi Kishimoto</a>, <a href='/mangaka/32180/' title='Kishimoto Masashi манга'>Kishimoto Masashi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	72 тома, выпуск завершен <span style="margin-left:20px;"><b>709 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/приключения'>приключения</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/боевые_искусства'>боевые_искусства</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/психология'>психология</a>, <a href='/tags/драма'>драма</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1477/' title='Манга - Русский проект '>Манга - Русский проект</a>, <a href='/translation/2184/' title='Death Note - KIRA Revival Project '>Death Note - KIRA Revival Project</a>, <a href='/translation/383/' title='Narutoproject '>Narutoproject</a>, <a href='/translation/11165/' title='Naruto-Base.Ru '>Naruto-Base.Ru</a>, <a href='/translation/19558/' title='Vanime team '>Vanime team</a>, <a href='/translation/21648/' title='Валик-Проджект '>Валик-Проджект</a>, <a href='/translation/23323/' title='Chidori.su '>Chidori.su</a>, <a href='/translation/123223/' title='NP-Team '>NP-Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3170" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3170">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3170">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3170">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3170','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Манга знакомит нас с двенадцатилетним Наруто (Naruto) - неудачником, лузером, живущим в селении ниндзя. Но этот неудачник лелеет свою мечту - стать главой селения скрытого в листе. За двенадцать лет до начала описываемых событий, ...
+    </div>
+</div>	<div class="content_row" title="Tate no Yuusha no Nariagari">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/35017-tate-no-yuusha-no-nariagari.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-07/thumbs/1531734032_1531568764_81zsi0s.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3744</b></font> <span id="ratig-layer-35017" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '35017'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/35017-tate-no-yuusha-no-nariagari.html' title="Tate no Yuusha no Nariagari" class="title_link">Tate no Yuusha no Nariagari (Восхождение героя Щита)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/33257/' title='ANEKO Yusagi манга'>ANEKO Yusagi</a>, <a href='/mangaka/11705/' title='Aiya Kyu манга'>Aiya Kyu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	21 тома, выпуск продолжается <span style="margin-left:20px;"><b>135 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/романтика'>романтика</a>, <a href='/tags/приключения'>приключения</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/литРПГ'>литРПГ</a>, <a href='/tags/игра'>игра</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/героическое_фэнтези'>героическое_фэнтези</a>, <a href='/tags/исекай'>исекай</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16905/' title='Neko Scans '>Neko Scans</a>, <a href='/translation/48816/' title='Zeus '>Zeus</a>, <a href='/translation/47324/' title='Japit Comics '>Japit Comics</a>, <a href='/translation/67542/' title='NOT_404_TEAM '>NOT_404_TEAM</a>, <a href='/translation/52210/' title='Восхождение Героя Щита Tate no Yuusha no Nariagari '>Восхождение Героя Щита Tate no Yuusha no Nariagari</a>, <a href='/translation/65790/' title='Булочки '>Булочки</a>, <a href='/translation/136212/' title='Независимый Azazeles '>Независимый Azazeles</a>, <a href='/translation/%D0%9E%D0%B4%D0%B8%D0%BD%D0%BE%D1%87%D0%BD%D0%B0%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F+M.Dev' title='Одиночная организация M.Dev '>Одиночная организация M.Dev</a>, <a href='/translation/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9+%D0%9A%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%BD%D0%BE%D1%81%D0%B5%D1%86.' title='Последний Корононосец. '>Последний Корононосец.</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-35017" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-35017">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-35017">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-35017">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','35017','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Однажды, просматривая фонд местной публичной библиотеки, Иватани Наофуми наткнулся на подозрительный том под названием "Орудия четырех Святых" ."И ходит среди людей последнее пророчество об ином мире, откуда призвали героев, да...
+    </div>
+</div>	<div class="content_row" title="Skip Beat!">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3403-skip-beat.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2021-05/thumbs/1622087879_k6100022018661.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3720</b></font> <span id="ratig-layer-3403" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3403'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3403-skip-beat.html' title="Skip Beat!" class="title_link">Skip Beat! (Не сдавайся!)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/2166/' title='Nakamura Yoshiki манга'>Nakamura Yoshiki</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	48 тома, выпуск продолжается <span style="margin-left:20px;"><b>386 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сёдзё'>сёдзё</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/повседневность'>повседневность</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/42/' title='LME '>LME</a>, <a href='/translation/39430/' title='мари007 '>мари007</a>, <a href='/translation/54439/' title='Игараси Кагура '>Игараси Кагура</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3403" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3403">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3403">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3403">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3403','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Могами Кёко с детства любила сказку про Золушку. Поэтому она твердо знает, что в начале сказки героине надо много работать, ходить замарашкой и уповать на лучшее — тогда в конце её ждут сказочные наряды, череда балов и свадьба с п...
+    </div>
+</div>	<div class="content_row" title="L-DK">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/5594-l-dk.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-07/thumbs/1343302575_ldk.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3671</b></font> <span id="ratig-layer-5594" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '5594'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/5594-l-dk.html' title="L-DK" class="title_link">L-DK (Л-ДК)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/2879/' title='Watanabe Ayu манга'>Watanabe Ayu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	24 тома, выпуск завершен <span style="margin-left:20px;"><b>101 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сёдзё'>сёдзё</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/драма'>драма</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/2513/' title='КоРиШи '>КоРиШи</a>, <a href='/translation/10224/' title='Remanga '>Remanga</a>, <a href='/translation/10102/' title='AniTube.su '>AniTube.su</a>, <a href='/translation/14981/' title='JazzWay team '>JazzWay team</a>, <a href='/translation/11139/' title='YesINastya '>YesINastya</a>, <a href='/translation/34224/' title='Star Team '>Star Team</a>, <a href='/translation/214/' title='Pink Tears '>Pink Tears</a>, <a href='/translation/124382/' title='Каваи манга '>Каваи манга</a>, <a href='/translation/10244/' title='ufamanga '>ufamanga</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-5594" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-5594">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-5594">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-5594">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','5594','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Кугаяма Сюсэй, школьный &quot;принц&quot;, отказывает всем девушкам, которые хотят с ним встречаться. Лучшая подруга Аой не исключение. За то, что парень отверг её подругу Моэ, девушка ненавидит его... До тех пор, пока по стечению...
+    </div>
+</div>	<div class="content_row" title="Tower of God">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3094-tower-of-god.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1315647805_tower-of-god.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3529</b></font> <span id="ratig-layer-3094" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3094'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манхва" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манхва">Манхва</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3094-tower-of-god.html' title="Tower of God" class="title_link">Tower of God (Башня Бога)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3093/' title='Siu манга'>Siu</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	3 тома, выпуск продолжается <span style="margin-left:20px;"><b>655 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/приключения'>приключения</a>, <a href='/tags/фантастика'>фантастика</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/веб'>веб</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/мистика'>мистика</a>, <a href='/tags/психология'>психология</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/в_цвете'>в_цвете</a>, <a href='/tags/детектив'>детектив</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/игра'>игра</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/130/' title='Kufufufu_team '>Kufufufu_team</a>, <a href='/translation/59/' title='Gemini Manga Clan '>Gemini Manga Clan</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3094" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3094">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3094">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3094">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3094','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		О чём ты всегда мечтал? Деньги? Слава? Месть? Власть? Или что-то большее? Всё это можно найти на вершине Башни. Но ты не единственный, кто стремится забраться туда. Далеко не единственный......
+    </div>
+</div>	<div class="content_row" title="Shokugeki no Soma">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/18109-shokugeki-no-soma.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2017-11/thumbs/1510319842_tawvigv.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3423</b></font> <span id="ratig-layer-18109" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '18109'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/18109-shokugeki-no-soma.html' title="Shokugeki no Soma" class="title_link">Shokugeki no Soma (В поисках божественного рецепта)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/17939/' title='Tsukuda Yuuto манга'>Tsukuda Yuuto</a>, <a href='/mangaka/18111/' title='SAEKI Shun манга'>SAEKI Shun</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	36 тома, выпуск завершен <span style="margin-left:20px;"><b>340 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/эротика'>эротика</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/приключения'>приключения</a>, <a href='/tags/повседневность'>повседневность</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/16936/' title='Rulate Project '>Rulate Project</a>, <a href='/translation/47324/' title='Japit Comics '>Japit Comics</a>, <a href='/translation/62281/' title='Райзенс Тим '>Райзенс Тим</a>, <a href='/translation/55438/' title='Castmount '>Castmount</a>, <a href='/translation/97457/' title='AniStar Team '>AniStar Team</a>, <a href='/translation/119968/' title='AkaiYuhiMun team '>AkaiYuhiMun team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-18109" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-18109">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-18109">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-18109">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','18109','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Молодой, одаренный повар в столовке общественного питания создает совершенно новое блюдо. Не поддающееся здравому смыслу новое вкусноство какое же оно? Здесь и разворачивается новое действие "Очень приятное чувство и новое на вку...
+    </div>
+</div>	<div class="content_row" title="Nana and Kaoru">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/7367-nana-and-kaoru.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1317071998_nana-and-kaoru-nana-to-kaoru.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3300</b></font> <span id="ratig-layer-7367" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '7367'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/7367-nana-and-kaoru.html' title="Nana and Kaoru" class="title_link">Nana and Kaoru (Нана и Каору)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/2129/' title='Amazume Ryuta манга'>Amazume Ryuta</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	18 томов, выпуск завершен <span style="margin-left:20px;"><b>160 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/эротика'>эротика</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/18_плюс'>18_плюс</a>, <a href='/tags/bdsm'>bdsm</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/3460/' title='OJS-team '>OJS-team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-7367" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-7367">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-7367">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-7367">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','7367','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Каору – 17-летний школьник, девственник, неравнодушный к садо-мазо. Он втайне от всех мечтает о СМ отношениях со своей подругой детства Наной. Однажды мама Каору просит Нану спрятать все СМ-игрушки Каору у себя, чтобы он начал бол...
+    </div>
+</div>	<div class="content_row" title="To Love-Ru Darkness">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/9497-to-love-ru-darkness.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2017-08/thumbs/1503925387_00.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3149</b></font> <span id="ratig-layer-9497" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '9497'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/9497-to-love-ru-darkness.html' title="To Love-Ru Darkness" class="title_link">To Love-Ru Darkness (Любовные неприятности - тьма)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3236/' title='Yabuki Kentaro манга'>Yabuki Kentaro</a>, <a href='/mangaka/9910/' title='Hasemi Saki манга'>Hasemi Saki</a>, <a href='/mangaka/162097/' title='Kentarou Yabuki манга'>Kentarou Yabuki</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	18 томов, выпуск завершен <span style="margin-left:20px;"><b>103 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/гарем'>гарем</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/эротика'>эротика</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/научная_фантастика'>научная_фантастика</a>, <a href='/tags/18_плюс'>18_плюс</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/сэйнэн'>сэйнэн</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/186/' title='Rikudou-Sennin Clan '>Rikudou-Sennin Clan</a>, <a href='/translation/478/' title='Anime Together '>Anime Together</a>, <a href='/translation/13425/' title='Eragot '>Eragot</a>, <a href='/translation/64625/' title='Тыжпереводчик '>Тыжпереводчик</a>, <a href='/translation/134028/' title='KEPLOPワークス '>KEPLOPワークス</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-9497" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-9497">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-9497">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-9497">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','9497','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Даже если это сиквел To-Love-Ru, все наши герои почти не изменились. Рито по прежнему продолжает попадать во всякие сверх-извращённые неприятности. Сёстры-принцессы из Девилюка по прежнему, используя свои уникальные способности, п...
+    </div>
+</div>	<div class="content_row" title="Nisekoi">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/2442-nisekoi.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-08/thumbs/1344583927_230px-nisekoi_volume_1.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3119</b></font> <span id="ratig-layer-2442" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '2442'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/2442-nisekoi.html' title="Nisekoi" class="title_link">Nisekoi (Притворная любовь)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/382/' title='Komi Naoshi манга'>Komi Naoshi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	26 тома, выпуск завершен <span style="margin-left:20px;"><b>241 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/комедия'>комедия</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/гарем'>гарем</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/186/' title='Rikudou-Sennin Clan '>Rikudou-Sennin Clan</a>, <a href='/translation/10222/' title='Grand Line Pirates '>Grand Line Pirates</a>, <a href='/translation/2441/' title='Nyama-sama '>Nyama-sama</a>, <a href='/translation/40824/' title='auswahlen '>auswahlen</a>, <a href='/translation/31748/' title='anidim '>anidim</a>, <a href='/translation/33238/' title='dizirt '>dizirt</a>, <a href='/translation/34380/' title='Deeps of Aniverse '>Deeps of Aniverse</a>, <a href='/translation/37012/' title='Saazzex '>Saazzex</a>, <a href='/translation/20444/' title='akari '>akari</a>, <a href='/translation/35327/' title='R1PER.EP. '>R1PER.EP.</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-2442" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-2442">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-2442">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-2442">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','2442','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Новая работа от Коми Наоши - Автора &quot;Double Arts&quot;:Ничем не примечательный Ичиджу Раку, мечтающий только об обычной школьной жизни, в первый же день старшей школы встречает Кирисаки Читоге, загадочную ученицу из Америки. ...
+    </div>
+</div>	<div class="content_row" title="Horimiya">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/16291-horimiya.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-09/thumbs/1347089380_i128411.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3115</b></font> <span id="ratig-layer-16291" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '16291'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/16291-horimiya.html' title="Horimiya" class="title_link">Horimiya (Хоримия)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/16289/' title='Hagiwara Daisuke манга'>Hagiwara Daisuke</a>, <a href='/mangaka/16290/' title='HERO манга'>HERO</a>, <a href='/mangaka/Daisuke+Hagiwara' title='Daisuke Hagiwara манга'>Daisuke Hagiwara</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	17 томов, выпуск завершен <span style="margin-left:20px;"><b>141 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/романтика'>романтика</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/повседневность'>повседневность</a>, <a href='/tags/сёдзё'>сёдзё</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/12527/' title='Innermost World '>Innermost World</a>, <a href='/translation/55459/' title='Русификация '>Русификация</a>, <a href='/translation/119782/' title='Dead Inside Team '>Dead Inside Team</a>, <a href='/translation/148692/' title='Mirayi Kingdom '>Mirayi Kingdom</a>, <a href='/translation/162640/' title='Mirayi.Kingdom '>Mirayi.Kingdom</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-16291" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-16291">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-16291">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-16291">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','16291','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Хори пытается казаться обычной старшеклассницей, когда на самом деле уделяет все свое время уходу за домом. Из-за постоянного отсутствия родителей-трудоголиков девушке приходится заменять младшему брату семью, заниматься уборкой, ...
+    </div>
+</div>	<div class="content_row" title="Strongest Disciple Kenichi">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3360-strongest-disciple-kenichi.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-08/thumbs/1344525101_i131096.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>3021</b></font> <span id="ratig-layer-3360" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3360'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3360-strongest-disciple-kenichi.html' title="Strongest Disciple Kenichi" class="title_link">Strongest Disciple Kenichi (Сильнейший в истории ученик Кеничи)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1255/' title='Matsuena Syun манга'>Matsuena Syun</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	61 томов, выпуск завершен <span style="margin-left:20px;"><b>585 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/боевые_искусства'>боевые_искусства</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/эротика'>эротика</a>, <a href='/tags/драма'>драма</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/1958/' title='Takai group '>Takai group</a>, <a href='/translation/149/' title='Regios team '>Regios team</a>, <a href='/translation/19668/' title='Venasera Team '>Venasera Team</a>, <a href='/translation/19717/' title='DEATHAN '>DEATHAN</a>, <a href='/translation/499/' title='Езерган (Т) '>Езерган (Т)</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3360" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3360">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3360','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Манга начинается с рассказа, казалось бы, про обычного ученика старшей школы Сирахаму Кеничи (Shirahama Kenichi). У него есть одна плохая привычка, опаздывать с утра в школу. Потому что по ночам зачитывался, на самом деле, бесполе...
+    </div>
+</div>	<div class="content_row" title="The One">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/5097-the-one.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-09/thumbs/1316251555_the-one-the-one.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2845</b></font> <span id="ratig-layer-5097" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '5097'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Маньхуа" style="color:#006ffa;" rel="nofollow" title="Выбрать только Маньхуа">Маньхуа</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/5097-the-one.html' title="The One" class="title_link">The One (Первый номер)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/2847/' title='Lee Nicky манга'>Lee Nicky</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	18 томов, выпуск завершен <span style="margin-left:20px;"><b>112 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/комедия'>комедия</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/сёдзё'>сёдзё</a>, <a href='/tags/повседневность'>повседневность</a>, <a href='/tags/дзёсэй'>дзёсэй</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/20043/' title='Youjin Tsukino '>Youjin Tsukino</a>, <a href='/translation/10226/' title='Bon_Bon Band '>Bon_Bon Band</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-5097" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-5097">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-5097">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-5097">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','5097','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Кейн Лиль с самого рождения светила модная индустрия. Воспитанная бабушкой, Кейн даже не думала становиться моделью и идти по стопам родителей, погибших в авиакатастрофе. Неудивительно, что она ненавидит модельный бизнес, потому ч...
+    </div>
+</div>	<div class="content_row" title="Tensei Shitara Slime Datta Ken">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/41271-tensei-shitara-slime-datta-ken.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2018-03/thumbs/1522340923_pllgqu_n0pc.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2809</b></font> <span id="ratig-layer-41271" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '41271'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/41271-tensei-shitara-slime-datta-ken.html' title="Tensei Shitara Slime Datta Ken" class="title_link">Tensei Shitara Slime Datta Ken (О моём перерождении в слизь)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/15107/' title='KAWAKAMI Taiki манга'>KAWAKAMI Taiki</a>, <a href='/mangaka/41270/' title='Fuse манга'>Fuse</a>, <a href='/mangaka/134746/' title='OKAGIRI Shou манга'>OKAGIRI Shou</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	23 тома, выпуск продолжается <span style="margin-left:20px;"><b>138 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/приключения'>приключения</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/литРПГ'>литРПГ</a>, <a href='/tags/гендерная_интрига'>гендерная_интрига</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/игра'>игра</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/героическое_фэнтези'>героическое_фэнтези</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/исекай'>исекай</a>, <a href='/tags/боевые_искусства'>боевые_искусства</a>, <a href='/tags/вампиры'>вампиры</a>, <a href='/tags/демоны'>демоны</a>, <a href='/tags/магия'>магия</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/41712/' title='Viole '>Viole</a>, <a href='/translation/53367/' title='Vento of the Front '>Vento of the Front</a>, <a href='/translation/69580/' title='IceCreamSandwich '>IceCreamSandwich</a>, <a href='/translation/90854/' title='DTProject '>DTProject</a>, <a href='/translation/102028/' title='Beach Team '>Beach Team</a>, <a href='/translation/75040/' title='AllianceOfBushes '>AllianceOfBushes</a>, <a href='/translation/120828/' title='ArticaProject '>ArticaProject</a>, <a href='/translation/134747/' title='Kuuderephile '>Kuuderephile</a>, <a href='/translation/145868/' title='Световой Раскат '>Световой Раскат</a>, <a href='/translation/119782/' title='Dead Inside Team '>Dead Inside Team</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-41271" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-41271">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-41271">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-41271">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','41271','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		37-ми летний японец холостяк был зарезан на улице каким-то мерзавцем-грабителем. Тут бы и истории конец, да все обернулось иначе, неожиданно он переродился слизью в фэнтези мире. Но что может сделать, пускай и разумная, но слизь?T...
+    </div>
+</div>	<div class="content_row" title="I am the devil, she is the wife">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/13818-i-am-the-devil-she-is-the-wife.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-05/1336280746_thm.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2767</b></font> <span id="ratig-layer-13818" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '13818'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/13818-i-am-the-devil-she-is-the-wife.html' title="I am the devil, she is the wife" class="title_link">I am the devil, she is the wife (Я демон, а она моя жена)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/13817/' title='ARUMA Rumi манга'>ARUMA Rumi</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	2 тома, выпуск завершен <span style="margin-left:20px;"><b>17 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/комедия'>комедия</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/сёдзё'>сёдзё</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/488/' title='Anigai-clan '>Anigai-clan</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-13818" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-13818">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-13818">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-13818">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','13818','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Демоны могут исполнить любые человеческие желания в обмен на их душу. Азамия, амбициозный демон, который находится на низшей ступени и для того, чтобы подняться и стать могущественнее других, он должен собрать, как можно больше ду...
+    </div>
+</div>	<div class="content_row" title="Beelzebub">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3762-beelzebub.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-03/thumbs/1332516011_i124311.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2762</b></font> <span id="ratig-layer-3762" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3762'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3762-beelzebub.html' title="Beelzebub" class="title_link">Beelzebub (Вельзевул)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/37403/' title='TAMURA Ryuuhei манга'>TAMURA Ryuuhei</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	27 тома, выпуск завершен <span style="margin-left:20px;"><b>250 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/боевик'>боевик</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/боевые_искусства'>боевые_искусства</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/186/' title='Rikudou-Sennin Clan '>Rikudou-Sennin Clan</a>, <a href='/translation/3167/' title='Animecult '>Animecult</a>, <a href='/translation/10234/' title='GANGXXX '>GANGXXX</a>, <a href='/translation/435/' title='Allmanga-TEAM '>Allmanga-TEAM</a>, <a href='/translation/10340/' title='MIrGroup '>MIrGroup</a>, <a href='/translation/10192/' title='BeelzebubTeam '>BeelzebubTeam</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3762" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3762">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3762">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3762">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3762','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Главный герой, страшный и сильный хулиган по имени Ога, вдруг находит мужчину, плывущего по реке, и, будучи добрым малым, вытаскивает его на берег, но тот неожиданно распахивается надвое, как чемодан, и из него появляется маленьки...
+    </div>
+</div>	<div class="content_row" title="Mushoku Tensei - Isekai Ittara Honki Dasu">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/34678-mushoku-tensei-isekai-ittara-honki-dasu.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2017-08/thumbs/1503925073_00.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2748</b></font> <span id="ratig-layer-34678" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '34678'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/34678-mushoku-tensei-isekai-ittara-honki-dasu.html' title="Mushoku Tensei - Isekai Ittara Honki Dasu" class="title_link">Mushoku Tensei - Isekai Ittara Honki Dasu (Реинкарнация безработного - История о приключениях в другом мире)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/35003/' title='Rifujin na Magonote манга'>Rifujin na Magonote</a>, <a href='/mangaka/14337/' title='FUJIKAWA Yuka манга'>FUJIKAWA Yuka</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	19 томов, выпуск продолжается <span style="margin-left:20px;"><b>128 глав</b>, перевод продолжается</span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/комедия'>комедия</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/приключения'>приключения</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/фэнтези'>фэнтези</a>, <a href='/tags/18_плюс'>18_плюс</a>, <a href='/tags/эротика'>эротика</a>, <a href='/tags/гендерная_интрига'>гендерная_интрига</a>, <a href='/tags/исекай'>исекай</a>, <a href='/tags/психология'>психология</a>, <a href='/tags/боевые_искусства'>боевые_искусства</a>, <a href='/tags/героическое_фэнтези'>героическое_фэнтези</a>, <a href='/tags/повседневность'>повседневность</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/трагедия'>трагедия</a>, <a href='/tags/этти'>этти</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/19410/' title='asdasdgfrw '>asdasdgfrw</a>, <a href='/translation/47324/' title='Japit Comics '>Japit Comics</a>, <a href='/translation/67542/' title='NOT_404_TEAM '>NOT_404_TEAM</a>, <a href='/translation/90547/' title='Nippa Team '>Nippa Team</a>, <a href='/translation/102756/' title='Old school '>Old school</a>, <a href='/translation/119968/' title='AkaiYuhiMun team '>AkaiYuhiMun team</a>, <a href='/translation/77024/' title='Кофейный Домик '>Кофейный Домик</a>, <a href='/translation/133681/' title='Haru no Yoru '>Haru no Yoru</a>, <a href='/translation/170469/' title='Таверна Гога '>Таверна Гога</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-34678" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-34678">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-34678">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-34678">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','34678','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		34-летний отаку-затворник был выгнан из дома своей семьёй. Этот жирный и уродливый девственник без гроша в кармане осознал, что его жизнь подошла к концу. Затем он понял, что его жизнь вообще могла бы быть намного лучше, если бы о...
+    </div>
+</div>	<div class="content_row" title="Rosario to Vampire II">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/9288-rosario-to-vampire-ii.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2011-10/thumbs/1318827984_rosario-to-vampire-ii.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2654</b></font> <span id="ratig-layer-9288" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '9288'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/9288-rosario-to-vampire-ii.html' title="Rosario to Vampire II" class="title_link">Rosario to Vampire II (Розарио и вампир II)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/1273/' title='Ikeda Akihisa манга'>Ikeda Akihisa</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	14 томов, выпуск завершен <span style="margin-left:20px;"><b>76 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/эротика'>эротика</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/вампиры'>вампиры</a>, <a href='/tags/гарем'>гарем</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/25974/' title='Shikifujin '>Shikifujin</a>, <a href='/translation/25975/' title='Shikei '>Shikei</a>, <a href='/translation/478/' title='Anime Together '>Anime Together</a>, <a href='/translation/1579/' title='Jiyuu Manga '>Jiyuu Manga</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-9288" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-9288">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-9288">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-9288">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','9288','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Продолжение манги Розарио и вампир
+    </div>
+</div>	<div class="content_row" title="Toukyou Kushu: Re">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/35139-toukyou-kushu-re.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2014-10/thumbs/1413632845_01.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2619</b></font> <span id="ratig-layer-35139" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '35139'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/35139-toukyou-kushu-re.html' title="Toukyou Kushu: Re" class="title_link">Toukyou Kushu: Re (Токийский гуль: Перерождение)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/12582/' title='ISHIDA Sui манга'>ISHIDA Sui</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	16 томов, выпуск завершен <span style="margin-left:20px;"><b>182 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сэйнэн'>сэйнэн</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a>, <a href='/tags/мистика'>мистика</a>, <a href='/tags/ужасы'>ужасы</a>, <a href='/tags/боевик'>боевик</a>, <a href='/tags/драма'>драма</a>, <a href='/tags/психология'>психология</a>, <a href='/tags/детектив'>детектив</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/трагедия'>трагедия</a>, <a href='/tags/фэнтези'>фэнтези</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/14414/' title='Flaming Rose '>Flaming Rose</a>, <a href='/translation/23710/' title='104th squad '>104th squad</a>, <a href='/translation/97457/' title='AniStar Team '>AniStar Team</a>, <a href='/translation/77944/' title='Risens Team '>Risens Team</a>, <a href='/translation/161413/' title='Neon Style '>Neon Style</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-35139" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-35139">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-35139">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-35139">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','35139','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Загадочные существа, пожирающие людей, гули, снова разгуливают по Токио. Скрываясь под личинами простых людей, они продолжают наводить ужас на мирных жителей. Единственная организация, которая занимается их уничтожением, CCG, ни н...
+    </div>
+</div>	<div class="content_row" title="The World God only Knows">
+	<div class="manga_images" style="margin-right:-60px;">
+    	<a href='https://im.manga-chan.me/manga/3746-the-world-god-only-knows.html'><img src="https://imgcover.manga-chan.me/showfull_retina/uploads/posts/2012-07/thumbs/1342196249_i133139.jpg" style="display: inline;" /></a>
+        <div style="font-size:12px;margin-left:17px;margin-top:6px;">
+        	Плюсиков: <font style="color:green;"><b>2589</b></font> <span id="ratig-layer-3746" style="float:left;"><a rel="nofollow" style="text-decoration:none;" href="#" class="fav_plus" onclick="dleRate('6', '3746'); return false;" title="Эта манга мне понравилась!"><img src="/templates/mangachan/images/plusplus.png" style="width:13px;height:13px;" /></a>&nbsp;</span>
+        </div>
+	</div>
+	<div class="manga_row1">
+        <div style="background-color:#f2f4f6;padding-left:5px;margin-left:-5px;padding-top:5px;padding-bottom:8px;margin-right:-22px;margin-top:-1px;">
+            <div style="float:right;font-size:14px;margin-left:5px;margin-top:3px;margin-right:10px;"><a href="/type/Манга" style="color:#006ffa;" rel="nofollow" title="Выбрать только Манга">Манга</a></div>
+	        <h2><a href='https://im.manga-chan.me/manga/3746-the-world-god-only-knows.html' title="The World God only Knows" class="title_link">The World God only Knows (Одному лишь Богу ведомый мир)</a></h2>
+        </div>
+	</div>
+	<div class="manga_row2">
+		<div class="item">Автор</div>
+		<div class="row3_left">
+			<div class="item2">
+				<h3 class="item2">﻿<a href='/mangaka/3745/' title='Wakaki Tamiki манга'>Wakaki Tamiki</a><a href='/mangaka/' title=' манга'></a></h3>
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Статус (томов)</div>
+		<div class="row3_left">
+			<div class="item2" style="font-size:14px;">
+            	26 тома, выпуск завершен <span style="margin-left:20px;"><b>293 глав</b>, <font style='color:green;'>перевод завершен</font></span>
+			</div>
+		</div>
+		<div class="row3_right">
+			
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Тэги</div>
+		<div class="row3_left">
+			<div class="item4">
+            	<div class="genre"><a href='/tags/сёнэн'>сёнэн</a>, <a href='/tags/школа'>школа</a>, <a href='/tags/романтика'>романтика</a>, <a href='/tags/фантастика'>фантастика</a>, <a href='/tags/комедия'>комедия</a>, <a href='/tags/гарем'>гарем</a>, <a href='/tags/сверхъестественное'>сверхъестественное</a></div>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row3">
+		<div class="item">Переводчики</div>
+		<div class="row3_left">
+			<div class="item2">
+            	<h3 class="item2">﻿<a href='/translation/186/' title='Rikudou-Sennin Clan '>Rikudou-Sennin Clan</a>, <a href='/translation/2871/' title='Маленькое сокровище '>Маленькое сокровище</a><a href='/translation/' title=' '></a></h3>	 
+			</div>
+		</div>
+	</div>
+	<div class="manga_row4">
+		<div class="row4_left">
+            <div style="font-size:15px;">
+							<div class="user_link_short" id="ratig-layer-folow-3746" >
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '7','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> <b>Отслеживать</b> новое</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('folow', '17','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_folow.png" /> Не <b>отслеживать</b></a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-read-3746">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '8','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Хочу прочитать!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('read', '18','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_read.png" /> Не хочу прочитать</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-wanted-3746">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '9','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Прочитано!</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('wanted', '19','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_wanted.png" /> Не прочитано!</a>
+                 </span>
+            </div>            
+			<div class="user_link_short" id="ratig-layer-fav-3746">
+            	<span style=""><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '10','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Добавить в коллекцию</a>
+                 </span>
+            	<span style="display:none;"><a rel="nofollow" href="#" class="fav_plus" onclick="megaRate('fav', '110','3746','hc_short');return false;" title="">
+                	<img src="/templates/mangachan/images/button_fav.png" /> Удалить из коллекции</a>
+                 </span>
+            </div>               
+            </div>
+		</div>
+	</div>
+	<div class="line_break"></div>
+	<div class="tags">    	
+		Если юноша обожает девушек &ndash; это естественно.Если юноша обожает виртуальных девушек &ndash; это еще куда ни шло.Если юноша обожает виртуальных девушек, а на настоящих смотрит с презрением, считая их жалкой пародией &ndash; э...
+    </div>
+</div>	
+        
+        
+        
+		        
+		        
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="side">
+	
+	
+    ﻿
+<div style=''>
+	<div class="sidetags" style="clear:both;width:100%">
+
+
+
+<div style='margin-bottom:4px;font-size:14px;font-weight:bold;'>Статуc</div>
+<div class="only">
+・ <a href="/mostfavorites/all_done">Перевод завершен</a><br />
+・ <a href="/mostfavorites/end">Выпуск завершен</a><br />
+・ <a href="/mostfavorites/ongoing">Онгоинг</a><br />
+・ <a href="/mostfavorites/new_ch">Новые главы</a><br />
+・ <a href="/mostfavorites/without_ch">Без глав</a><br />
+・ <a href="/mostfavorites">Весь каталог</a><br />
+<br />
+</div>
+
+
+    	  	
+	    	<div style='margin-bottom:4px;font-size:14px;font-weight:bold;'><a style='color:#333333;' href='/tags/'>Тэги</a></div>
+        
+
+		<ul style='font-size:14px;'>
+			            <li class='sidetag'>
+                <a href='/tags/18_плюс'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-18_плюс' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/18_плюс'>18 плюс</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/bdsm'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-bdsm' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/bdsm'>bdsm</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/арт'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-арт' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/арт'>арт</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/боевик'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-боевик' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/боевик'>боевик</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/боевые_искусства'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-боевые_искусства' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/боевые_искусства'>боевые искусства</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/вампиры'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-вампиры' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/вампиры'>вампиры</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/веб'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-веб' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/веб'>веб</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/гарем'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-гарем' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/гарем'>гарем</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/гендерная_интрига'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-гендерная_интрига' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/гендерная_интрига'>гендерная интрига</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/героическое_фэнтези'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-героическое_фэнтези' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/героическое_фэнтези'>героическое фэнтези</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/детектив'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-детектив' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/детектив'>детектив</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/дзёсэй'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-дзёсэй' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/дзёсэй'>дзёсэй</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/додзинси'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-додзинси' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/додзинси'>додзинси</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/драма'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-драма' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/драма'>драма</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/игра'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-игра' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/игра'>игра</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/инцест'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-инцест' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/инцест'>инцест</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/искусство'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-искусство' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/искусство'>искусство</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/история'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-история' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/история'>история</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/киберпанк'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-киберпанк' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/киберпанк'>киберпанк</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/кодомо'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-кодомо' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/кодомо'>кодомо</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/комедия'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-комедия' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/комедия'>комедия</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/литРПГ'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-литРПГ' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/литРПГ'>литРПГ</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/махо-сёдзё'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-махо-сёдзё' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/махо-сёдзё'>махо-сёдзё</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/меха'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-меха' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/меха'>меха</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/мистика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-мистика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/мистика'>мистика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/музыка'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-музыка' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/музыка'>музыка</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/научная_фантастика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-научная_фантастика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/научная_фантастика'>научная фантастика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/омегаверс'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-омегаверс' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/омегаверс'>омегаверс</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/повседневность'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-повседневность' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/повседневность'>повседневность</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/постапокалиптика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-постапокалиптика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/постапокалиптика'>постапокалиптика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/приключения'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-приключения' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/приключения'>приключения</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/психология'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-психология' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/психология'>психология</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/романтика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-романтика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/романтика'>романтика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/самурайский_боевик'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-самурайский_боевик' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/самурайский_боевик'>самурайский боевик</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сборник'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сборник' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сборник'>сборник</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сверхъестественное'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сверхъестественное' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сверхъестественное'>сверхъестественное</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сказка'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сказка' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сказка'>сказка</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/спорт'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-спорт' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/спорт'>спорт</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/супергерои'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-супергерои' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/супергерои'>супергерои</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сэйнэн'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сэйнэн' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сэйнэн'>сэйнэн</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёдзё'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёдзё' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёдзё'>сёдзё</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёдзё-ай'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёдзё-ай' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёдзё-ай'>сёдзё-ай</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёнэн'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёнэн' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёнэн'>сёнэн</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/сёнэн-ай'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-сёнэн-ай' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/сёнэн-ай'>сёнэн-ай</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/танцы'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-танцы' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/танцы'>танцы</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/трагедия'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-трагедия' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/трагедия'>трагедия</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/триллер'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-триллер' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/триллер'>триллер</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/ужасы'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-ужасы' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/ужасы'>ужасы</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фантастика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фантастика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фантастика'>фантастика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фурри'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фурри' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фурри'>фурри</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/фэнтези'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-фэнтези' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/фэнтези'>фэнтези</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/школа'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-школа' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/школа'>школа</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/эротика'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-эротика' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/эротика'>эротика</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/юри'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-юри' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/юри'>юри</a>
+            </li>            <li class='sidetag'>
+                <a href='/tags/ёнкома'  title='Добавить к поиску'>+</a>
+                <a href='/tags/-ёнкома' rel='nofollow' title='Удалить из поиска'>-</a>
+                <a href='/tags/ёнкома'>ёнкома</a>
+            </li>   
+        </ul>
+    	    
+    </div>
+</div>
+
+
+</div>
+
+
+<div id="pagination" style=" width: 925px; padding: 5px;">
+	<a href='/mostfavorites'>Назад</a>
+	<b>23331 Результатов</b>
+	<a href='?offset=40'>Вперед</a>	
+
+	<br/><br/>
+
+    <a href='/mostfavorites'><<</a>
+    <a href='/mostfavorites'><</a>
+	
+    <span style="line-height: 28px;">
+    <a href='/mostfavorites'>1</a> &nbsp;<b>2</b> &nbsp;<a href='?offset=40'>3</a> &nbsp;<a href='?offset=60'>4</a> &nbsp;<a href='?offset=80'>5</a> &nbsp;<a href='?offset=100'>6</a> &nbsp;<a href='?offset=120'>7</a> &nbsp;<a href='?offset=140'>8</a> &nbsp;<a href='?offset=160'>9</a> &nbsp;<a href='?offset=180'>10</a> &nbsp;<a href='?offset=200'>11</a> &nbsp;<a href='?offset=220'>12</a> &nbsp;<a href='?offset=240'>13</a> &nbsp;<a href='?offset=260'>14</a> &nbsp;<a href='?offset=280'>15</a> &nbsp;<a href='?offset=300'>16</a> &nbsp;<a href='?offset=320'>17</a> &nbsp;<a href='?offset=340'>18</a> &nbsp;<a href='?offset=360'>19</a> &nbsp;<a href='?offset=380'>20</a> &nbsp;<a href='?offset=400'>21</a> &nbsp;<a href='?offset=420'>22</a> &nbsp;<a href='?offset=440'>23</a> &nbsp;<a href='?offset=460'>24</a> &nbsp;<a href='?offset=480'>25</a> &nbsp;<a href='?offset=500'>26</a> &nbsp;<a href='?offset=520'>27</a> &nbsp;<a href='?offset=540'>28</a> &nbsp;<a href='?offset=560'>29</a> &nbsp;<a href='?offset=580'>30</a> &nbsp;<a href='?offset=600'>31</a> &nbsp;<a href='?offset=620'>32</a> &nbsp;<a href='?offset=640'>33</a> &nbsp;<a href='?offset=660'>34</a> &nbsp;<a href='?offset=680'>35</a> &nbsp;<a href='?offset=700'>36</a> &nbsp;<a href='?offset=720'>37</a> &nbsp;<a href='?offset=740'>38</a> &nbsp;<a href='?offset=760'>39</a> &nbsp;<a href='?offset=780'>40</a> &nbsp;<a href='?offset=800'>41</a> &nbsp;<a href='?offset=820'>42</a> &nbsp;<a href='?offset=840'>43</a> &nbsp;<a href='?offset=860'>44</a> &nbsp;<a href='?offset=880'>45</a> &nbsp;<a href='?offset=900'>46</a> &nbsp;<a href='?offset=920'>47</a> &nbsp;<a href='?offset=940'>48</a> &nbsp;<a href='?offset=960'>49</a> &nbsp;<a href='?offset=980'>50</a> &nbsp;<a href='?offset=1000'>51</a> &nbsp;<a href='?offset=1020'>52</a> &nbsp;<a href='?offset=1040'>53</a> &nbsp;<a href='?offset=1060'>54</a> &nbsp;<a href='?offset=1080'>55</a> &nbsp;<a href='?offset=1100'>56</a> &nbsp;<a href='?offset=1120'>57</a> &nbsp;<a href='?offset=1140'>58</a> &nbsp;<a href='?offset=1160'>59</a> &nbsp;<a href='?offset=1180'>60</a> &nbsp;<a href='?offset=1200'>61</a> &nbsp;<a href='?offset=1220'>62</a> &nbsp;<a href='?offset=1240'>63</a> &nbsp;<a href='?offset=1260'>64</a> &nbsp;<a href='?offset=1280'>65</a> &nbsp;<a href='?offset=1300'>66</a> &nbsp;<a href='?offset=1320'>67</a> &nbsp;<a href='?offset=1340'>68</a> &nbsp;<a href='?offset=1360'>69</a> &nbsp;<a href='?offset=1380'>70</a> &nbsp;<a href='?offset=1400'>71</a> &nbsp;<a href='?offset=1420'>72</a> &nbsp;<a href='?offset=1440'>73</a> &nbsp;<a href='?offset=1460'>74</a> &nbsp;<a href='?offset=1480'>75</a> &nbsp;<a href='?offset=1500'>76</a> &nbsp;<a href='?offset=1520'>77</a> &nbsp;<a href='?offset=1540'>78</a> &nbsp;<a href='?offset=1560'>79</a> &nbsp;<a href='?offset=1580'>80</a> &nbsp;<a href='?offset=1600'>81</a> &nbsp;<a href='?offset=1620'>82</a> &nbsp;<a href='?offset=1640'>83</a> &nbsp;<a href='?offset=1660'>84</a> &nbsp;<a href='?offset=1680'>85</a> &nbsp;<a href='?offset=1700'>86</a> &nbsp;<a href='?offset=1720'>87</a> &nbsp;<a href='?offset=1740'>88</a> &nbsp;<a href='?offset=1760'>89</a> &nbsp;<a href='?offset=1780'>90</a> &nbsp;<a href='?offset=1800'>91</a> &nbsp;<a href='?offset=1820'>92</a> &nbsp;<a href='?offset=1840'>93</a> &nbsp;<a href='?offset=1860'>94</a> &nbsp;<a href='?offset=1880'>95</a> &nbsp;<a href='?offset=1900'>96</a> &nbsp;<a href='?offset=1920'>97</a> &nbsp;<a href='?offset=1940'>98</a> &nbsp;<a href='?offset=1960'>99</a> &nbsp;<a href='?offset=1980'>100</a> &nbsp;<a href='?offset=2000'>101</a> &nbsp;<a href='?offset=2020'>102</a> &nbsp;<a href='?offset=2040'>103</a> &nbsp;<a href='?offset=2060'>104</a> &nbsp;<a href='?offset=2080'>105</a> &nbsp;<a href='?offset=2100'>106</a> &nbsp;<a href='?offset=2120'>107</a> &nbsp;<a href='?offset=2140'>108</a> &nbsp;<a href='?offset=2160'>109</a> &nbsp;<a href='?offset=2180'>110</a> &nbsp;<a href='?offset=2200'>111</a> &nbsp;<a href='?offset=2220'>112</a> &nbsp;<a href='?offset=2240'>113</a> &nbsp;<a href='?offset=2260'>114</a> &nbsp;<a href='?offset=2280'>115</a> &nbsp;<a href='?offset=2300'>116</a> &nbsp;<a href='?offset=2320'>117</a> &nbsp;<a href='?offset=2340'>118</a> &nbsp;<a href='?offset=2360'>119</a> &nbsp;<a href='?offset=2380'>120</a> &nbsp;<a href='?offset=2400'>121</a> &nbsp;<a href='?offset=2420'>122</a> &nbsp;<a href='?offset=2440'>123</a> &nbsp;<a href='?offset=2460'>124</a> &nbsp;<a href='?offset=2480'>125</a> &nbsp;<a href='?offset=2500'>126</a> &nbsp;<a href='?offset=2520'>127</a> &nbsp;<a href='?offset=2540'>128</a> &nbsp;<a href='?offset=2560'>129</a> &nbsp;<a href='?offset=2580'>130</a> &nbsp;<a href='?offset=2600'>131</a> &nbsp;<a href='?offset=2620'>132</a> &nbsp;<a href='?offset=2640'>133</a> &nbsp;<a href='?offset=2660'>134</a> &nbsp;<a href='?offset=2680'>135</a> &nbsp;<a href='?offset=2700'>136</a> &nbsp;<a href='?offset=2720'>137</a> &nbsp;<a href='?offset=2740'>138</a> &nbsp;<a href='?offset=2760'>139</a> &nbsp;<a href='?offset=2780'>140</a> &nbsp;<a href='?offset=2800'>141</a> &nbsp;<a href='?offset=2820'>142</a> &nbsp;<a href='?offset=2840'>143</a> &nbsp;<a href='?offset=2860'>144</a> &nbsp;<a href='?offset=2880'>145</a> &nbsp;<a href='?offset=2900'>146</a> &nbsp;<a href='?offset=2920'>147</a> &nbsp;<a href='?offset=2940'>148</a> &nbsp;<a href='?offset=2960'>149</a> &nbsp;<a href='?offset=2980'>150</a> &nbsp;<a href='?offset=3000'>151</a> &nbsp;<a href='?offset=3020'>152</a> &nbsp;<a href='?offset=3040'>153</a> &nbsp;<a href='?offset=3060'>154</a> &nbsp;<a href='?offset=3080'>155</a> &nbsp;<a href='?offset=3100'>156</a> &nbsp;<a href='?offset=3120'>157</a> &nbsp;<a href='?offset=3140'>158</a> &nbsp;<a href='?offset=3160'>159</a> &nbsp;<a href='?offset=3180'>160</a> &nbsp;<a href='?offset=3200'>161</a> &nbsp;<a href='?offset=3220'>162</a> &nbsp;<a href='?offset=3240'>163</a> &nbsp;<a href='?offset=3260'>164</a> &nbsp;<a href='?offset=3280'>165</a> &nbsp;<a href='?offset=3300'>166</a> &nbsp;<a href='?offset=3320'>167</a> &nbsp;<a href='?offset=3340'>168</a> &nbsp;<a href='?offset=3360'>169</a> &nbsp;<a href='?offset=3380'>170</a> &nbsp;<a href='?offset=3400'>171</a> &nbsp;<a href='?offset=3420'>172</a> &nbsp;<a href='?offset=3440'>173</a> &nbsp;<a href='?offset=3460'>174</a> &nbsp;<a href='?offset=3480'>175</a> &nbsp;<a href='?offset=3500'>176</a> &nbsp;<a href='?offset=3520'>177</a> &nbsp;<a href='?offset=3540'>178</a> &nbsp;<a href='?offset=3560'>179</a> &nbsp;<a href='?offset=3580'>180</a> &nbsp;<a href='?offset=3600'>181</a> &nbsp;<a href='?offset=3620'>182</a> &nbsp;<a href='?offset=3640'>183</a> &nbsp;<a href='?offset=3660'>184</a> &nbsp;<a href='?offset=3680'>185</a> &nbsp;<a href='?offset=3700'>186</a> &nbsp;<a href='?offset=3720'>187</a> &nbsp;<a href='?offset=3740'>188</a> &nbsp;<a href='?offset=3760'>189</a> &nbsp;<a href='?offset=3780'>190</a> &nbsp;<a href='?offset=3800'>191</a> &nbsp;<a href='?offset=3820'>192</a> &nbsp;<a href='?offset=3840'>193</a> &nbsp;<a href='?offset=3860'>194</a> &nbsp;<a href='?offset=3880'>195</a> &nbsp;<a href='?offset=3900'>196</a> &nbsp;<a href='?offset=3920'>197</a> &nbsp;<a href='?offset=3940'>198</a> &nbsp;<a href='?offset=3960'>199</a> &nbsp;<a href='?offset=3980'>200</a> &nbsp;<a href='?offset=4000'>201</a> &nbsp;<a href='?offset=4020'>202</a> &nbsp;<a href='?offset=4040'>203</a> &nbsp;<a href='?offset=4060'>204</a> &nbsp;<a href='?offset=4080'>205</a> &nbsp;<a href='?offset=4100'>206</a> &nbsp;<a href='?offset=4120'>207</a> &nbsp;<a href='?offset=4140'>208</a> &nbsp;<a href='?offset=4160'>209</a> &nbsp;<a href='?offset=4180'>210</a> &nbsp;<a href='?offset=4200'>211</a> &nbsp;<a href='?offset=4220'>212</a> &nbsp;<a href='?offset=4240'>213</a> &nbsp;<a href='?offset=4260'>214</a> &nbsp;<a href='?offset=4280'>215</a> &nbsp;<a href='?offset=4300'>216</a> &nbsp;<a href='?offset=4320'>217</a> &nbsp;<a href='?offset=4340'>218</a> &nbsp;<a href='?offset=4360'>219</a> &nbsp;<a href='?offset=4380'>220</a> &nbsp;<a href='?offset=4400'>221</a> &nbsp;<a href='?offset=4420'>222</a> &nbsp;<a href='?offset=4440'>223</a> &nbsp;<a href='?offset=4460'>224</a> &nbsp;<a href='?offset=4480'>225</a> &nbsp;<a href='?offset=4500'>226</a> &nbsp;<a href='?offset=4520'>227</a> &nbsp;<a href='?offset=4540'>228</a> &nbsp;<a href='?offset=4560'>229</a> &nbsp;<a href='?offset=4580'>230</a> &nbsp;<a href='?offset=4600'>231</a> &nbsp;<a href='?offset=4620'>232</a> &nbsp;<a href='?offset=4640'>233</a> &nbsp;<a href='?offset=4660'>234</a> &nbsp;<a href='?offset=4680'>235</a> &nbsp;<a href='?offset=4700'>236</a> &nbsp;<a href='?offset=4720'>237</a> &nbsp;<a href='?offset=4740'>238</a> &nbsp;<a href='?offset=4760'>239</a> &nbsp;<a href='?offset=4780'>240</a> &nbsp;<a href='?offset=4800'>241</a> &nbsp;<a href='?offset=4820'>242</a> &nbsp;<a href='?offset=4840'>243</a> &nbsp;<a href='?offset=4860'>244</a> &nbsp;<a href='?offset=4880'>245</a> &nbsp;<a href='?offset=4900'>246</a> &nbsp;<a href='?offset=4920'>247</a> &nbsp;<a href='?offset=4940'>248</a> &nbsp;<a href='?offset=4960'>249</a> &nbsp;<a href='?offset=4980'>250</a> &nbsp;<a href='?offset=5000'>251</a> &nbsp;<a href='?offset=5020'>252</a> &nbsp;<a href='?offset=5040'>253</a> &nbsp;<a href='?offset=5060'>254</a> &nbsp;<a href='?offset=5080'>255</a> &nbsp;<a href='?offset=5100'>256</a> &nbsp;<a href='?offset=5120'>257</a> &nbsp;<a href='?offset=5140'>258</a> &nbsp;<a href='?offset=5160'>259</a> &nbsp;<a href='?offset=5180'>260</a> &nbsp;<a href='?offset=5200'>261</a> &nbsp;<a href='?offset=5220'>262</a> &nbsp;<a href='?offset=5240'>263</a> &nbsp;<a href='?offset=5260'>264</a> &nbsp;<a href='?offset=5280'>265</a> &nbsp;<a href='?offset=5300'>266</a> &nbsp;<a href='?offset=5320'>267</a> &nbsp;<a href='?offset=5340'>268</a> &nbsp;<a href='?offset=5360'>269</a> &nbsp;<a href='?offset=5380'>270</a> &nbsp;<a href='?offset=5400'>271</a> &nbsp;<a href='?offset=5420'>272</a> &nbsp;<a href='?offset=5440'>273</a> &nbsp;<a href='?offset=5460'>274</a> &nbsp;<a href='?offset=5480'>275</a> &nbsp;<a href='?offset=5500'>276</a> &nbsp;<a href='?offset=5520'>277</a> &nbsp;<a href='?offset=5540'>278</a> &nbsp;<a href='?offset=5560'>279</a> &nbsp;<a href='?offset=5580'>280</a> &nbsp;<a href='?offset=5600'>281</a> &nbsp;<a href='?offset=5620'>282</a> &nbsp;<a href='?offset=5640'>283</a> &nbsp;<a href='?offset=5660'>284</a> &nbsp;<a href='?offset=5680'>285</a> &nbsp;<a href='?offset=5700'>286</a> &nbsp;<a href='?offset=5720'>287</a> &nbsp;<a href='?offset=5740'>288</a> &nbsp;<a href='?offset=5760'>289</a> &nbsp;<a href='?offset=5780'>290</a> &nbsp;<a href='?offset=5800'>291</a> &nbsp;<a href='?offset=5820'>292</a> &nbsp;<a href='?offset=5840'>293</a> &nbsp;<a href='?offset=5860'>294</a> &nbsp;<a href='?offset=5880'>295</a> &nbsp;<a href='?offset=5900'>296</a> &nbsp;<a href='?offset=5920'>297</a> &nbsp;<a href='?offset=5940'>298</a> &nbsp;<a href='?offset=5960'>299</a> &nbsp;<a href='?offset=5980'>300</a> &nbsp;<a href='?offset=6000'>301</a> &nbsp;<a href='?offset=6020'>302</a> &nbsp;<a href='?offset=6040'>303</a> &nbsp;<a href='?offset=6060'>304</a> &nbsp;<a href='?offset=6080'>305</a> &nbsp;<a href='?offset=6100'>306</a> &nbsp;<a href='?offset=6120'>307</a> &nbsp;<a href='?offset=6140'>308</a> &nbsp;<a href='?offset=6160'>309</a> &nbsp;<a href='?offset=6180'>310</a> &nbsp;<a href='?offset=6200'>311</a> &nbsp;<a href='?offset=6220'>312</a> &nbsp;<a href='?offset=6240'>313</a> &nbsp;<a href='?offset=6260'>314</a> &nbsp;<a href='?offset=6280'>315</a> &nbsp;<a href='?offset=6300'>316</a> &nbsp;<a href='?offset=6320'>317</a> &nbsp;<a href='?offset=6340'>318</a> &nbsp;<a href='?offset=6360'>319</a> &nbsp;<a href='?offset=6380'>320</a> &nbsp;<a href='?offset=6400'>321</a> &nbsp;<a href='?offset=6420'>322</a> &nbsp;<a href='?offset=6440'>323</a> &nbsp;<a href='?offset=6460'>324</a> &nbsp;<a href='?offset=6480'>325</a> &nbsp;<a href='?offset=6500'>326</a> &nbsp;<a href='?offset=6520'>327</a> &nbsp;<a href='?offset=6540'>328</a> &nbsp;<a href='?offset=6560'>329</a> &nbsp;<a href='?offset=6580'>330</a> &nbsp;<a href='?offset=6600'>331</a> &nbsp;<a href='?offset=6620'>332</a> &nbsp;<a href='?offset=6640'>333</a> &nbsp;<a href='?offset=6660'>334</a> &nbsp;<a href='?offset=6680'>335</a> &nbsp;<a href='?offset=6700'>336</a> &nbsp;<a href='?offset=6720'>337</a> &nbsp;<a href='?offset=6740'>338</a> &nbsp;<a href='?offset=6760'>339</a> &nbsp;<a href='?offset=6780'>340</a> &nbsp;<a href='?offset=6800'>341</a> &nbsp;<a href='?offset=6820'>342</a> &nbsp;<a href='?offset=6840'>343</a> &nbsp;<a href='?offset=6860'>344</a> &nbsp;<a href='?offset=6880'>345</a> &nbsp;<a href='?offset=6900'>346</a> &nbsp;<a href='?offset=6920'>347</a> &nbsp;<a href='?offset=6940'>348</a> &nbsp;<a href='?offset=6960'>349</a> &nbsp;<a href='?offset=6980'>350</a> &nbsp;<a href='?offset=7000'>351</a> &nbsp;<a href='?offset=7020'>352</a> &nbsp;<a href='?offset=7040'>353</a> &nbsp;<a href='?offset=7060'>354</a> &nbsp;<a href='?offset=7080'>355</a> &nbsp;<a href='?offset=7100'>356</a> &nbsp;<a href='?offset=7120'>357</a> &nbsp;<a href='?offset=7140'>358</a> &nbsp;<a href='?offset=7160'>359</a> &nbsp;<a href='?offset=7180'>360</a> &nbsp;<a href='?offset=7200'>361</a> &nbsp;<a href='?offset=7220'>362</a> &nbsp;<a href='?offset=7240'>363</a> &nbsp;<a href='?offset=7260'>364</a> &nbsp;<a href='?offset=7280'>365</a> &nbsp;<a href='?offset=7300'>366</a> &nbsp;<a href='?offset=7320'>367</a> &nbsp;<a href='?offset=7340'>368</a> &nbsp;<a href='?offset=7360'>369</a> &nbsp;<a href='?offset=7380'>370</a> &nbsp;<a href='?offset=7400'>371</a> &nbsp;<a href='?offset=7420'>372</a> &nbsp;<a href='?offset=7440'>373</a> &nbsp;<a href='?offset=7460'>374</a> &nbsp;<a href='?offset=7480'>375</a> &nbsp;<a href='?offset=7500'>376</a> &nbsp;<a href='?offset=7520'>377</a> &nbsp;<a href='?offset=7540'>378</a> &nbsp;<a href='?offset=7560'>379</a> &nbsp;<a href='?offset=7580'>380</a> &nbsp;<a href='?offset=7600'>381</a> &nbsp;<a href='?offset=7620'>382</a> &nbsp;<a href='?offset=7640'>383</a> &nbsp;<a href='?offset=7660'>384</a> &nbsp;<a href='?offset=7680'>385</a> &nbsp;<a href='?offset=7700'>386</a> &nbsp;<a href='?offset=7720'>387</a> &nbsp;<a href='?offset=7740'>388</a> &nbsp;<a href='?offset=7760'>389</a> &nbsp;<a href='?offset=7780'>390</a> &nbsp;<a href='?offset=7800'>391</a> &nbsp;<a href='?offset=7820'>392</a> &nbsp;<a href='?offset=7840'>393</a> &nbsp;<a href='?offset=7860'>394</a> &nbsp;<a href='?offset=7880'>395</a> &nbsp;<a href='?offset=7900'>396</a> &nbsp;<a href='?offset=7920'>397</a> &nbsp;<a href='?offset=7940'>398</a> &nbsp;<a href='?offset=7960'>399</a> &nbsp;<a href='?offset=7980'>400</a> &nbsp;<a href='?offset=8000'>401</a> &nbsp;<a href='?offset=8020'>402</a> &nbsp;<a href='?offset=8040'>403</a> &nbsp;<a href='?offset=8060'>404</a> &nbsp;<a href='?offset=8080'>405</a> &nbsp;<a href='?offset=8100'>406</a> &nbsp;<a href='?offset=8120'>407</a> &nbsp;<a href='?offset=8140'>408</a> &nbsp;<a href='?offset=8160'>409</a> &nbsp;<a href='?offset=8180'>410</a> &nbsp;<a href='?offset=8200'>411</a> &nbsp;<a href='?offset=8220'>412</a> &nbsp;<a href='?offset=8240'>413</a> &nbsp;<a href='?offset=8260'>414</a> &nbsp;<a href='?offset=8280'>415</a> &nbsp;<a href='?offset=8300'>416</a> &nbsp;<a href='?offset=8320'>417</a> &nbsp;<a href='?offset=8340'>418</a> &nbsp;<a href='?offset=8360'>419</a> &nbsp;<a href='?offset=8380'>420</a> &nbsp;<a href='?offset=8400'>421</a> &nbsp;<a href='?offset=8420'>422</a> &nbsp;<a href='?offset=8440'>423</a> &nbsp;<a href='?offset=8460'>424</a> &nbsp;<a href='?offset=8480'>425</a> &nbsp;<a href='?offset=8500'>426</a> &nbsp;<a href='?offset=8520'>427</a> &nbsp;<a href='?offset=8540'>428</a> &nbsp;<a href='?offset=8560'>429</a> &nbsp;<a href='?offset=8580'>430</a> &nbsp;<a href='?offset=8600'>431</a> &nbsp;<a href='?offset=8620'>432</a> &nbsp;<a href='?offset=8640'>433</a> &nbsp;<a href='?offset=8660'>434</a> &nbsp;<a href='?offset=8680'>435</a> &nbsp;<a href='?offset=8700'>436</a> &nbsp;<a href='?offset=8720'>437</a> &nbsp;<a href='?offset=8740'>438</a> &nbsp;<a href='?offset=8760'>439</a> &nbsp;<a href='?offset=8780'>440</a> &nbsp;<a href='?offset=8800'>441</a> &nbsp;<a href='?offset=8820'>442</a> &nbsp;<a href='?offset=8840'>443</a> &nbsp;<a href='?offset=8860'>444</a> &nbsp;<a href='?offset=8880'>445</a> &nbsp;<a href='?offset=8900'>446</a> &nbsp;<a href='?offset=8920'>447</a> &nbsp;<a href='?offset=8940'>448</a> &nbsp;<a href='?offset=8960'>449</a> &nbsp;<a href='?offset=8980'>450</a> &nbsp;<a href='?offset=9000'>451</a> &nbsp;<a href='?offset=9020'>452</a> &nbsp;<a href='?offset=9040'>453</a> &nbsp;<a href='?offset=9060'>454</a> &nbsp;<a href='?offset=9080'>455</a> &nbsp;<a href='?offset=9100'>456</a> &nbsp;<a href='?offset=9120'>457</a> &nbsp;<a href='?offset=9140'>458</a> &nbsp;<a href='?offset=9160'>459</a> &nbsp;<a href='?offset=9180'>460</a> &nbsp;<a href='?offset=9200'>461</a> &nbsp;<a href='?offset=9220'>462</a> &nbsp;<a href='?offset=9240'>463</a> &nbsp;<a href='?offset=9260'>464</a> &nbsp;<a href='?offset=9280'>465</a> &nbsp;<a href='?offset=9300'>466</a> &nbsp;<a href='?offset=9320'>467</a> &nbsp;<a href='?offset=9340'>468</a> &nbsp;<a href='?offset=9360'>469</a> &nbsp;<a href='?offset=9380'>470</a> &nbsp;<a href='?offset=9400'>471</a> &nbsp;<a href='?offset=9420'>472</a> &nbsp;<a href='?offset=9440'>473</a> &nbsp;<a href='?offset=9460'>474</a> &nbsp;<a href='?offset=9480'>475</a> &nbsp;<a href='?offset=9500'>476</a> &nbsp;<a href='?offset=9520'>477</a> &nbsp;<a href='?offset=9540'>478</a> &nbsp;<a href='?offset=9560'>479</a> &nbsp;<a href='?offset=9580'>480</a> &nbsp;<a href='?offset=9600'>481</a> &nbsp;<a href='?offset=9620'>482</a> &nbsp;<a href='?offset=9640'>483</a> &nbsp;<a href='?offset=9660'>484</a> &nbsp;<a href='?offset=9680'>485</a> &nbsp;<a href='?offset=9700'>486</a> &nbsp;<a href='?offset=9720'>487</a> &nbsp;<a href='?offset=9740'>488</a> &nbsp;<a href='?offset=9760'>489</a> &nbsp;<a href='?offset=9780'>490</a> &nbsp;<a href='?offset=9800'>491</a> &nbsp;<a href='?offset=9820'>492</a> &nbsp;<a href='?offset=9840'>493</a> &nbsp;<a href='?offset=9860'>494</a> &nbsp;<a href='?offset=9880'>495</a> &nbsp;<a href='?offset=9900'>496</a> &nbsp;<a href='?offset=9920'>497</a> &nbsp;<a href='?offset=9940'>498</a> &nbsp;<a href='?offset=9960'>499</a> &nbsp;<a href='?offset=9980'>500</a> &nbsp;<a href='?offset=10000'>501</a> &nbsp;<a href='?offset=10020'>502</a> &nbsp;<a href='?offset=10040'>503</a> &nbsp;<a href='?offset=10060'>504</a> &nbsp;<a href='?offset=10080'>505</a> &nbsp;<a href='?offset=10100'>506</a> &nbsp;<a href='?offset=10120'>507</a> &nbsp;<a href='?offset=10140'>508</a> &nbsp;<a href='?offset=10160'>509</a> &nbsp;<a href='?offset=10180'>510</a> &nbsp;<a href='?offset=10200'>511</a> &nbsp;<a href='?offset=10220'>512</a> &nbsp;<a href='?offset=10240'>513</a> &nbsp;<a href='?offset=10260'>514</a> &nbsp;<a href='?offset=10280'>515</a> &nbsp;<a href='?offset=10300'>516</a> &nbsp;<a href='?offset=10320'>517</a> &nbsp;<a href='?offset=10340'>518</a> &nbsp;<a href='?offset=10360'>519</a> &nbsp;<a href='?offset=10380'>520</a> &nbsp;<a href='?offset=10400'>521</a> &nbsp;<a href='?offset=10420'>522</a> &nbsp;<a href='?offset=10440'>523</a> &nbsp;<a href='?offset=10460'>524</a> &nbsp;<a href='?offset=10480'>525</a> &nbsp;<a href='?offset=10500'>526</a> &nbsp;<a href='?offset=10520'>527</a> &nbsp;<a href='?offset=10540'>528</a> &nbsp;<a href='?offset=10560'>529</a> &nbsp;<a href='?offset=10580'>530</a> &nbsp;<a href='?offset=10600'>531</a> &nbsp;<a href='?offset=10620'>532</a> &nbsp;<a href='?offset=10640'>533</a> &nbsp;<a href='?offset=10660'>534</a> &nbsp;<a href='?offset=10680'>535</a> &nbsp;<a href='?offset=10700'>536</a> &nbsp;<a href='?offset=10720'>537</a> &nbsp;<a href='?offset=10740'>538</a> &nbsp;<a href='?offset=10760'>539</a> &nbsp;<a href='?offset=10780'>540</a> &nbsp;<a href='?offset=10800'>541</a> &nbsp;<a href='?offset=10820'>542</a> &nbsp;<a href='?offset=10840'>543</a> &nbsp;<a href='?offset=10860'>544</a> &nbsp;<a href='?offset=10880'>545</a> &nbsp;<a href='?offset=10900'>546</a> &nbsp;<a href='?offset=10920'>547</a> &nbsp;<a href='?offset=10940'>548</a> &nbsp;<a href='?offset=10960'>549</a> &nbsp;<a href='?offset=10980'>550</a> &nbsp;<a href='?offset=11000'>551</a> &nbsp;<a href='?offset=11020'>552</a> &nbsp;<a href='?offset=11040'>553</a> &nbsp;<a href='?offset=11060'>554</a> &nbsp;<a href='?offset=11080'>555</a> &nbsp;<a href='?offset=11100'>556</a> &nbsp;<a href='?offset=11120'>557</a> &nbsp;<a href='?offset=11140'>558</a> &nbsp;<a href='?offset=11160'>559</a> &nbsp;<a href='?offset=11180'>560</a> &nbsp;<a href='?offset=11200'>561</a> &nbsp;<a href='?offset=11220'>562</a> &nbsp;<a href='?offset=11240'>563</a> &nbsp;<a href='?offset=11260'>564</a> &nbsp;<a href='?offset=11280'>565</a> &nbsp;<a href='?offset=11300'>566</a> &nbsp;<a href='?offset=11320'>567</a> &nbsp;<a href='?offset=11340'>568</a> &nbsp;<a href='?offset=11360'>569</a> &nbsp;<a href='?offset=11380'>570</a> &nbsp;<a href='?offset=11400'>571</a> &nbsp;<a href='?offset=11420'>572</a> &nbsp;<a href='?offset=11440'>573</a> &nbsp;<a href='?offset=11460'>574</a> &nbsp;<a href='?offset=11480'>575</a> &nbsp;<a href='?offset=11500'>576</a> &nbsp;<a href='?offset=11520'>577</a> &nbsp;<a href='?offset=11540'>578</a> &nbsp;<a href='?offset=11560'>579</a> &nbsp;<a href='?offset=11580'>580</a> &nbsp;<a href='?offset=11600'>581</a> &nbsp;<a href='?offset=11620'>582</a> &nbsp;<a href='?offset=11640'>583</a> &nbsp;<a href='?offset=11660'>584</a> &nbsp;<a href='?offset=11680'>585</a> &nbsp;<a href='?offset=11700'>586</a> &nbsp;<a href='?offset=11720'>587</a> &nbsp;<a href='?offset=11740'>588</a> &nbsp;<a href='?offset=11760'>589</a> &nbsp;<a href='?offset=11780'>590</a> &nbsp;<a href='?offset=11800'>591</a> &nbsp;<a href='?offset=11820'>592</a> &nbsp;<a href='?offset=11840'>593</a> &nbsp;<a href='?offset=11860'>594</a> &nbsp;<a href='?offset=11880'>595</a> &nbsp;<a href='?offset=11900'>596</a> &nbsp;<a href='?offset=11920'>597</a> &nbsp;<a href='?offset=11940'>598</a> &nbsp;<a href='?offset=11960'>599</a> &nbsp;<a href='?offset=11980'>600</a> &nbsp;<a href='?offset=12000'>601</a> &nbsp;<a href='?offset=12020'>602</a> &nbsp;<a href='?offset=12040'>603</a> &nbsp;<a href='?offset=12060'>604</a> &nbsp;<a href='?offset=12080'>605</a> &nbsp;<a href='?offset=12100'>606</a> &nbsp;<a href='?offset=12120'>607</a> &nbsp;<a href='?offset=12140'>608</a> &nbsp;<a href='?offset=12160'>609</a> &nbsp;<a href='?offset=12180'>610</a> &nbsp;<a href='?offset=12200'>611</a> &nbsp;<a href='?offset=12220'>612</a> &nbsp;<a href='?offset=12240'>613</a> &nbsp;<a href='?offset=12260'>614</a> &nbsp;<a href='?offset=12280'>615</a> &nbsp;<a href='?offset=12300'>616</a> &nbsp;<a href='?offset=12320'>617</a> &nbsp;<a href='?offset=12340'>618</a> &nbsp;<a href='?offset=12360'>619</a> &nbsp;<a href='?offset=12380'>620</a> &nbsp;<a href='?offset=12400'>621</a> &nbsp;<a href='?offset=12420'>622</a> &nbsp;<a href='?offset=12440'>623</a> &nbsp;<a href='?offset=12460'>624</a> &nbsp;<a href='?offset=12480'>625</a> &nbsp;<a href='?offset=12500'>626</a> &nbsp;<a href='?offset=12520'>627</a> &nbsp;<a href='?offset=12540'>628</a> &nbsp;<a href='?offset=12560'>629</a> &nbsp;<a href='?offset=12580'>630</a> &nbsp;<a href='?offset=12600'>631</a> &nbsp;<a href='?offset=12620'>632</a> &nbsp;<a href='?offset=12640'>633</a> &nbsp;<a href='?offset=12660'>634</a> &nbsp;<a href='?offset=12680'>635</a> &nbsp;<a href='?offset=12700'>636</a> &nbsp;<a href='?offset=12720'>637</a> &nbsp;<a href='?offset=12740'>638</a> &nbsp;<a href='?offset=12760'>639</a> &nbsp;<a href='?offset=12780'>640</a> &nbsp;<a href='?offset=12800'>641</a> &nbsp;<a href='?offset=12820'>642</a> &nbsp;<a href='?offset=12840'>643</a> &nbsp;<a href='?offset=12860'>644</a> &nbsp;<a href='?offset=12880'>645</a> &nbsp;<a href='?offset=12900'>646</a> &nbsp;<a href='?offset=12920'>647</a> &nbsp;<a href='?offset=12940'>648</a> &nbsp;<a href='?offset=12960'>649</a> &nbsp;<a href='?offset=12980'>650</a> &nbsp;<a href='?offset=13000'>651</a> &nbsp;<a href='?offset=13020'>652</a> &nbsp;<a href='?offset=13040'>653</a> &nbsp;<a href='?offset=13060'>654</a> &nbsp;<a href='?offset=13080'>655</a> &nbsp;<a href='?offset=13100'>656</a> &nbsp;<a href='?offset=13120'>657</a> &nbsp;<a href='?offset=13140'>658</a> &nbsp;<a href='?offset=13160'>659</a> &nbsp;<a href='?offset=13180'>660</a> &nbsp;<a href='?offset=13200'>661</a> &nbsp;<a href='?offset=13220'>662</a> &nbsp;<a href='?offset=13240'>663</a> &nbsp;<a href='?offset=13260'>664</a> &nbsp;<a href='?offset=13280'>665</a> &nbsp;<a href='?offset=13300'>666</a> &nbsp;<a href='?offset=13320'>667</a> &nbsp;<a href='?offset=13340'>668</a> &nbsp;<a href='?offset=13360'>669</a> &nbsp;<a href='?offset=13380'>670</a> &nbsp;<a href='?offset=13400'>671</a> &nbsp;<a href='?offset=13420'>672</a> &nbsp;<a href='?offset=13440'>673</a> &nbsp;<a href='?offset=13460'>674</a> &nbsp;<a href='?offset=13480'>675</a> &nbsp;<a href='?offset=13500'>676</a> &nbsp;<a href='?offset=13520'>677</a> &nbsp;<a href='?offset=13540'>678</a> &nbsp;<a href='?offset=13560'>679</a> &nbsp;<a href='?offset=13580'>680</a> &nbsp;<a href='?offset=13600'>681</a> &nbsp;<a href='?offset=13620'>682</a> &nbsp;<a href='?offset=13640'>683</a> &nbsp;<a href='?offset=13660'>684</a> &nbsp;<a href='?offset=13680'>685</a> &nbsp;<a href='?offset=13700'>686</a> &nbsp;<a href='?offset=13720'>687</a> &nbsp;<a href='?offset=13740'>688</a> &nbsp;<a href='?offset=13760'>689</a> &nbsp;<a href='?offset=13780'>690</a> &nbsp;<a href='?offset=13800'>691</a> &nbsp;<a href='?offset=13820'>692</a> &nbsp;<a href='?offset=13840'>693</a> &nbsp;<a href='?offset=13860'>694</a> &nbsp;<a href='?offset=13880'>695</a> &nbsp;<a href='?offset=13900'>696</a> &nbsp;<a href='?offset=13920'>697</a> &nbsp;<a href='?offset=13940'>698</a> &nbsp;<a href='?offset=13960'>699</a> &nbsp;<a href='?offset=13980'>700</a> &nbsp;<a href='?offset=14000'>701</a> &nbsp;<a href='?offset=14020'>702</a> &nbsp;<a href='?offset=14040'>703</a> &nbsp;<a href='?offset=14060'>704</a> &nbsp;<a href='?offset=14080'>705</a> &nbsp;<a href='?offset=14100'>706</a> &nbsp;<a href='?offset=14120'>707</a> &nbsp;<a href='?offset=14140'>708</a> &nbsp;<a href='?offset=14160'>709</a> &nbsp;<a href='?offset=14180'>710</a> &nbsp;<a href='?offset=14200'>711</a> &nbsp;<a href='?offset=14220'>712</a> &nbsp;<a href='?offset=14240'>713</a> &nbsp;<a href='?offset=14260'>714</a> &nbsp;<a href='?offset=14280'>715</a> &nbsp;<a href='?offset=14300'>716</a> &nbsp;<a href='?offset=14320'>717</a> &nbsp;<a href='?offset=14340'>718</a> &nbsp;<a href='?offset=14360'>719</a> &nbsp;<a href='?offset=14380'>720</a> &nbsp;<a href='?offset=14400'>721</a> &nbsp;<a href='?offset=14420'>722</a> &nbsp;<a href='?offset=14440'>723</a> &nbsp;<a href='?offset=14460'>724</a> &nbsp;<a href='?offset=14480'>725</a> &nbsp;<a href='?offset=14500'>726</a> &nbsp;<a href='?offset=14520'>727</a> &nbsp;<a href='?offset=14540'>728</a> &nbsp;<a href='?offset=14560'>729</a> &nbsp;<a href='?offset=14580'>730</a> &nbsp;<a href='?offset=14600'>731</a> &nbsp;<a href='?offset=14620'>732</a> &nbsp;<a href='?offset=14640'>733</a> &nbsp;<a href='?offset=14660'>734</a> &nbsp;<a href='?offset=14680'>735</a> &nbsp;<a href='?offset=14700'>736</a> &nbsp;<a href='?offset=14720'>737</a> &nbsp;<a href='?offset=14740'>738</a> &nbsp;<a href='?offset=14760'>739</a> &nbsp;<a href='?offset=14780'>740</a> &nbsp;<a href='?offset=14800'>741</a> &nbsp;<a href='?offset=14820'>742</a> &nbsp;<a href='?offset=14840'>743</a> &nbsp;<a href='?offset=14860'>744</a> &nbsp;<a href='?offset=14880'>745</a> &nbsp;<a href='?offset=14900'>746</a> &nbsp;<a href='?offset=14920'>747</a> &nbsp;<a href='?offset=14940'>748</a> &nbsp;<a href='?offset=14960'>749</a> &nbsp;<a href='?offset=14980'>750</a> &nbsp;<a href='?offset=15000'>751</a> &nbsp;<a href='?offset=15020'>752</a> &nbsp;<a href='?offset=15040'>753</a> &nbsp;<a href='?offset=15060'>754</a> &nbsp;<a href='?offset=15080'>755</a> &nbsp;<a href='?offset=15100'>756</a> &nbsp;<a href='?offset=15120'>757</a> &nbsp;<a href='?offset=15140'>758</a> &nbsp;<a href='?offset=15160'>759</a> &nbsp;<a href='?offset=15180'>760</a> &nbsp;<a href='?offset=15200'>761</a> &nbsp;<a href='?offset=15220'>762</a> &nbsp;<a href='?offset=15240'>763</a> &nbsp;<a href='?offset=15260'>764</a> &nbsp;<a href='?offset=15280'>765</a> &nbsp;<a href='?offset=15300'>766</a> &nbsp;<a href='?offset=15320'>767</a> &nbsp;<a href='?offset=15340'>768</a> &nbsp;<a href='?offset=15360'>769</a> &nbsp;<a href='?offset=15380'>770</a> &nbsp;<a href='?offset=15400'>771</a> &nbsp;<a href='?offset=15420'>772</a> &nbsp;<a href='?offset=15440'>773</a> &nbsp;<a href='?offset=15460'>774</a> &nbsp;<a href='?offset=15480'>775</a> &nbsp;<a href='?offset=15500'>776</a> &nbsp;<a href='?offset=15520'>777</a> &nbsp;<a href='?offset=15540'>778</a> &nbsp;<a href='?offset=15560'>779</a> &nbsp;<a href='?offset=15580'>780</a> &nbsp;<a href='?offset=15600'>781</a> &nbsp;<a href='?offset=15620'>782</a> &nbsp;<a href='?offset=15640'>783</a> &nbsp;<a href='?offset=15660'>784</a> &nbsp;<a href='?offset=15680'>785</a> &nbsp;<a href='?offset=15700'>786</a> &nbsp;<a href='?offset=15720'>787</a> &nbsp;<a href='?offset=15740'>788</a> &nbsp;<a href='?offset=15760'>789</a> &nbsp;<a href='?offset=15780'>790</a> &nbsp;<a href='?offset=15800'>791</a> &nbsp;<a href='?offset=15820'>792</a> &nbsp;<a href='?offset=15840'>793</a> &nbsp;<a href='?offset=15860'>794</a> &nbsp;<a href='?offset=15880'>795</a> &nbsp;<a href='?offset=15900'>796</a> &nbsp;<a href='?offset=15920'>797</a> &nbsp;<a href='?offset=15940'>798</a> &nbsp;<a href='?offset=15960'>799</a> &nbsp;<a href='?offset=15980'>800</a> &nbsp;<a href='?offset=16000'>801</a> &nbsp;<a href='?offset=16020'>802</a> &nbsp;<a href='?offset=16040'>803</a> &nbsp;<a href='?offset=16060'>804</a> &nbsp;<a href='?offset=16080'>805</a> &nbsp;<a href='?offset=16100'>806</a> &nbsp;<a href='?offset=16120'>807</a> &nbsp;<a href='?offset=16140'>808</a> &nbsp;<a href='?offset=16160'>809</a> &nbsp;<a href='?offset=16180'>810</a> &nbsp;<a href='?offset=16200'>811</a> &nbsp;<a href='?offset=16220'>812</a> &nbsp;<a href='?offset=16240'>813</a> &nbsp;<a href='?offset=16260'>814</a> &nbsp;<a href='?offset=16280'>815</a> &nbsp;<a href='?offset=16300'>816</a> &nbsp;<a href='?offset=16320'>817</a> &nbsp;<a href='?offset=16340'>818</a> &nbsp;<a href='?offset=16360'>819</a> &nbsp;<a href='?offset=16380'>820</a> &nbsp;<a href='?offset=16400'>821</a> &nbsp;<a href='?offset=16420'>822</a> &nbsp;<a href='?offset=16440'>823</a> &nbsp;<a href='?offset=16460'>824</a> &nbsp;<a href='?offset=16480'>825</a> &nbsp;<a href='?offset=16500'>826</a> &nbsp;<a href='?offset=16520'>827</a> &nbsp;<a href='?offset=16540'>828</a> &nbsp;<a href='?offset=16560'>829</a> &nbsp;<a href='?offset=16580'>830</a> &nbsp;<a href='?offset=16600'>831</a> &nbsp;<a href='?offset=16620'>832</a> &nbsp;<a href='?offset=16640'>833</a> &nbsp;<a href='?offset=16660'>834</a> &nbsp;<a href='?offset=16680'>835</a> &nbsp;<a href='?offset=16700'>836</a> &nbsp;<a href='?offset=16720'>837</a> &nbsp;<a href='?offset=16740'>838</a> &nbsp;<a href='?offset=16760'>839</a> &nbsp;<a href='?offset=16780'>840</a> &nbsp;<a href='?offset=16800'>841</a> &nbsp;<a href='?offset=16820'>842</a> &nbsp;<a href='?offset=16840'>843</a> &nbsp;<a href='?offset=16860'>844</a> &nbsp;<a href='?offset=16880'>845</a> &nbsp;<a href='?offset=16900'>846</a> &nbsp;<a href='?offset=16920'>847</a> &nbsp;<a href='?offset=16940'>848</a> &nbsp;<a href='?offset=16960'>849</a> &nbsp;<a href='?offset=16980'>850</a> &nbsp;<a href='?offset=17000'>851</a> &nbsp;<a href='?offset=17020'>852</a> &nbsp;<a href='?offset=17040'>853</a> &nbsp;<a href='?offset=17060'>854</a> &nbsp;<a href='?offset=17080'>855</a> &nbsp;<a href='?offset=17100'>856</a> &nbsp;<a href='?offset=17120'>857</a> &nbsp;<a href='?offset=17140'>858</a> &nbsp;<a href='?offset=17160'>859</a> &nbsp;<a href='?offset=17180'>860</a> &nbsp;<a href='?offset=17200'>861</a> &nbsp;<a href='?offset=17220'>862</a> &nbsp;<a href='?offset=17240'>863</a> &nbsp;<a href='?offset=17260'>864</a> &nbsp;<a href='?offset=17280'>865</a> &nbsp;<a href='?offset=17300'>866</a> &nbsp;<a href='?offset=17320'>867</a> &nbsp;<a href='?offset=17340'>868</a> &nbsp;<a href='?offset=17360'>869</a> &nbsp;<a href='?offset=17380'>870</a> &nbsp;<a href='?offset=17400'>871</a> &nbsp;<a href='?offset=17420'>872</a> &nbsp;<a href='?offset=17440'>873</a> &nbsp;<a href='?offset=17460'>874</a> &nbsp;<a href='?offset=17480'>875</a> &nbsp;<a href='?offset=17500'>876</a> &nbsp;<a href='?offset=17520'>877</a> &nbsp;<a href='?offset=17540'>878</a> &nbsp;<a href='?offset=17560'>879</a> &nbsp;<a href='?offset=17580'>880</a> &nbsp;<a href='?offset=17600'>881</a> &nbsp;<a href='?offset=17620'>882</a> &nbsp;<a href='?offset=17640'>883</a> &nbsp;<a href='?offset=17660'>884</a> &nbsp;<a href='?offset=17680'>885</a> &nbsp;<a href='?offset=17700'>886</a> &nbsp;<a href='?offset=17720'>887</a> &nbsp;<a href='?offset=17740'>888</a> &nbsp;<a href='?offset=17760'>889</a> &nbsp;<a href='?offset=17780'>890</a> &nbsp;<a href='?offset=17800'>891</a> &nbsp;<a href='?offset=17820'>892</a> &nbsp;<a href='?offset=17840'>893</a> &nbsp;<a href='?offset=17860'>894</a> &nbsp;<a href='?offset=17880'>895</a> &nbsp;<a href='?offset=17900'>896</a> &nbsp;<a href='?offset=17920'>897</a> &nbsp;<a href='?offset=17940'>898</a> &nbsp;<a href='?offset=17960'>899</a> &nbsp;<a href='?offset=17980'>900</a> &nbsp;<a href='?offset=18000'>901</a> &nbsp;<a href='?offset=18020'>902</a> &nbsp;<a href='?offset=18040'>903</a> &nbsp;<a href='?offset=18060'>904</a> &nbsp;<a href='?offset=18080'>905</a> &nbsp;<a href='?offset=18100'>906</a> &nbsp;<a href='?offset=18120'>907</a> &nbsp;<a href='?offset=18140'>908</a> &nbsp;<a href='?offset=18160'>909</a> &nbsp;<a href='?offset=18180'>910</a> &nbsp;<a href='?offset=18200'>911</a> &nbsp;<a href='?offset=18220'>912</a> &nbsp;<a href='?offset=18240'>913</a> &nbsp;<a href='?offset=18260'>914</a> &nbsp;<a href='?offset=18280'>915</a> &nbsp;<a href='?offset=18300'>916</a> &nbsp;<a href='?offset=18320'>917</a> &nbsp;<a href='?offset=18340'>918</a> &nbsp;<a href='?offset=18360'>919</a> &nbsp;<a href='?offset=18380'>920</a> &nbsp;<a href='?offset=18400'>921</a> &nbsp;<a href='?offset=18420'>922</a> &nbsp;<a href='?offset=18440'>923</a> &nbsp;<a href='?offset=18460'>924</a> &nbsp;<a href='?offset=18480'>925</a> &nbsp;<a href='?offset=18500'>926</a> &nbsp;<a href='?offset=18520'>927</a> &nbsp;<a href='?offset=18540'>928</a> &nbsp;<a href='?offset=18560'>929</a> &nbsp;<a href='?offset=18580'>930</a> &nbsp;<a href='?offset=18600'>931</a> &nbsp;<a href='?offset=18620'>932</a> &nbsp;<a href='?offset=18640'>933</a> &nbsp;<a href='?offset=18660'>934</a> &nbsp;<a href='?offset=18680'>935</a> &nbsp;<a href='?offset=18700'>936</a> &nbsp;<a href='?offset=18720'>937</a> &nbsp;<a href='?offset=18740'>938</a> &nbsp;<a href='?offset=18760'>939</a> &nbsp;<a href='?offset=18780'>940</a> &nbsp;<a href='?offset=18800'>941</a> &nbsp;<a href='?offset=18820'>942</a> &nbsp;<a href='?offset=18840'>943</a> &nbsp;<a href='?offset=18860'>944</a> &nbsp;<a href='?offset=18880'>945</a> &nbsp;<a href='?offset=18900'>946</a> &nbsp;<a href='?offset=18920'>947</a> &nbsp;<a href='?offset=18940'>948</a> &nbsp;<a href='?offset=18960'>949</a> &nbsp;<a href='?offset=18980'>950</a> &nbsp;<a href='?offset=19000'>951</a> &nbsp;<a href='?offset=19020'>952</a> &nbsp;<a href='?offset=19040'>953</a> &nbsp;<a href='?offset=19060'>954</a> &nbsp;<a href='?offset=19080'>955</a> &nbsp;<a href='?offset=19100'>956</a> &nbsp;<a href='?offset=19120'>957</a> &nbsp;<a href='?offset=19140'>958</a> &nbsp;<a href='?offset=19160'>959</a> &nbsp;<a href='?offset=19180'>960</a> &nbsp;<a href='?offset=19200'>961</a> &nbsp;<a href='?offset=19220'>962</a> &nbsp;<a href='?offset=19240'>963</a> &nbsp;<a href='?offset=19260'>964</a> &nbsp;<a href='?offset=19280'>965</a> &nbsp;<a href='?offset=19300'>966</a> &nbsp;<a href='?offset=19320'>967</a> &nbsp;<a href='?offset=19340'>968</a> &nbsp;<a href='?offset=19360'>969</a> &nbsp;<a href='?offset=19380'>970</a> &nbsp;<a href='?offset=19400'>971</a> &nbsp;<a href='?offset=19420'>972</a> &nbsp;<a href='?offset=19440'>973</a> &nbsp;<a href='?offset=19460'>974</a> &nbsp;<a href='?offset=19480'>975</a> &nbsp;<a href='?offset=19500'>976</a> &nbsp;<a href='?offset=19520'>977</a> &nbsp;<a href='?offset=19540'>978</a> &nbsp;<a href='?offset=19560'>979</a> &nbsp;<a href='?offset=19580'>980</a> &nbsp;<a href='?offset=19600'>981</a> &nbsp;<a href='?offset=19620'>982</a> &nbsp;<a href='?offset=19640'>983</a> &nbsp;<a href='?offset=19660'>984</a> &nbsp;<a href='?offset=19680'>985</a> &nbsp;<a href='?offset=19700'>986</a> &nbsp;<a href='?offset=19720'>987</a> &nbsp;<a href='?offset=19740'>988</a> &nbsp;<a href='?offset=19760'>989</a> &nbsp;<a href='?offset=19780'>990</a> &nbsp;<a href='?offset=19800'>991</a> &nbsp;<a href='?offset=19820'>992</a> &nbsp;<a href='?offset=19840'>993</a> &nbsp;<a href='?offset=19860'>994</a> &nbsp;<a href='?offset=19880'>995</a> &nbsp;<a href='?offset=19900'>996</a> &nbsp;<a href='?offset=19920'>997</a> &nbsp;<a href='?offset=19940'>998</a> &nbsp;<a href='?offset=19960'>999</a> &nbsp;<a href='?offset=19980'>1000</a> &nbsp;<a href='?offset=20000'>1001</a> &nbsp;<a href='?offset=20020'>1002</a> &nbsp;<a href='?offset=20040'>1003</a> &nbsp;<a href='?offset=20060'>1004</a> &nbsp;<a href='?offset=20080'>1005</a> &nbsp;<a href='?offset=20100'>1006</a> &nbsp;<a href='?offset=20120'>1007</a> &nbsp;<a href='?offset=20140'>1008</a> &nbsp;<a href='?offset=20160'>1009</a> &nbsp;<a href='?offset=20180'>1010</a> &nbsp;<a href='?offset=20200'>1011</a> &nbsp;<a href='?offset=20220'>1012</a> &nbsp;<a href='?offset=20240'>1013</a> &nbsp;<a href='?offset=20260'>1014</a> &nbsp;<a href='?offset=20280'>1015</a> &nbsp;<a href='?offset=20300'>1016</a> &nbsp;<a href='?offset=20320'>1017</a> &nbsp;<a href='?offset=20340'>1018</a> &nbsp;<a href='?offset=20360'>1019</a> &nbsp;<a href='?offset=20380'>1020</a> &nbsp;<a href='?offset=20400'>1021</a> &nbsp;<a href='?offset=20420'>1022</a> &nbsp;<a href='?offset=20440'>1023</a> &nbsp;<a href='?offset=20460'>1024</a> &nbsp;<a href='?offset=20480'>1025</a> &nbsp;<a href='?offset=20500'>1026</a> &nbsp;<a href='?offset=20520'>1027</a> &nbsp;<a href='?offset=20540'>1028</a> &nbsp;<a href='?offset=20560'>1029</a> &nbsp;<a href='?offset=20580'>1030</a> &nbsp;<a href='?offset=20600'>1031</a> &nbsp;<a href='?offset=20620'>1032</a> &nbsp;<a href='?offset=20640'>1033</a> &nbsp;<a href='?offset=20660'>1034</a> &nbsp;<a href='?offset=20680'>1035</a> &nbsp;<a href='?offset=20700'>1036</a> &nbsp;<a href='?offset=20720'>1037</a> &nbsp;<a href='?offset=20740'>1038</a> &nbsp;<a href='?offset=20760'>1039</a> &nbsp;<a href='?offset=20780'>1040</a> &nbsp;<a href='?offset=20800'>1041</a> &nbsp;<a href='?offset=20820'>1042</a> &nbsp;<a href='?offset=20840'>1043</a> &nbsp;<a href='?offset=20860'>1044</a> &nbsp;<a href='?offset=20880'>1045</a> &nbsp;<a href='?offset=20900'>1046</a> &nbsp;<a href='?offset=20920'>1047</a> &nbsp;<a href='?offset=20940'>1048</a> &nbsp;<a href='?offset=20960'>1049</a> &nbsp;<a href='?offset=20980'>1050</a> &nbsp;<a href='?offset=21000'>1051</a> &nbsp;<a href='?offset=21020'>1052</a> &nbsp;<a href='?offset=21040'>1053</a> &nbsp;<a href='?offset=21060'>1054</a> &nbsp;<a href='?offset=21080'>1055</a> &nbsp;<a href='?offset=21100'>1056</a> &nbsp;<a href='?offset=21120'>1057</a> &nbsp;<a href='?offset=21140'>1058</a> &nbsp;<a href='?offset=21160'>1059</a> &nbsp;<a href='?offset=21180'>1060</a> &nbsp;<a href='?offset=21200'>1061</a> &nbsp;<a href='?offset=21220'>1062</a> &nbsp;<a href='?offset=21240'>1063</a> &nbsp;<a href='?offset=21260'>1064</a> &nbsp;<a href='?offset=21280'>1065</a> &nbsp;<a href='?offset=21300'>1066</a> &nbsp;<a href='?offset=21320'>1067</a> &nbsp;<a href='?offset=21340'>1068</a> &nbsp;<a href='?offset=21360'>1069</a> &nbsp;<a href='?offset=21380'>1070</a> &nbsp;<a href='?offset=21400'>1071</a> &nbsp;<a href='?offset=21420'>1072</a> &nbsp;<a href='?offset=21440'>1073</a> &nbsp;<a href='?offset=21460'>1074</a> &nbsp;<a href='?offset=21480'>1075</a> &nbsp;<a href='?offset=21500'>1076</a> &nbsp;<a href='?offset=21520'>1077</a> &nbsp;<a href='?offset=21540'>1078</a> &nbsp;<a href='?offset=21560'>1079</a> &nbsp;<a href='?offset=21580'>1080</a> &nbsp;<a href='?offset=21600'>1081</a> &nbsp;<a href='?offset=21620'>1082</a> &nbsp;<a href='?offset=21640'>1083</a> &nbsp;<a href='?offset=21660'>1084</a> &nbsp;<a href='?offset=21680'>1085</a> &nbsp;<a href='?offset=21700'>1086</a> &nbsp;<a href='?offset=21720'>1087</a> &nbsp;<a href='?offset=21740'>1088</a> &nbsp;<a href='?offset=21760'>1089</a> &nbsp;<a href='?offset=21780'>1090</a> &nbsp;<a href='?offset=21800'>1091</a> &nbsp;<a href='?offset=21820'>1092</a> &nbsp;<a href='?offset=21840'>1093</a> &nbsp;<a href='?offset=21860'>1094</a> &nbsp;<a href='?offset=21880'>1095</a> &nbsp;<a href='?offset=21900'>1096</a> &nbsp;<a href='?offset=21920'>1097</a> &nbsp;<a href='?offset=21940'>1098</a> &nbsp;<a href='?offset=21960'>1099</a> &nbsp;<a href='?offset=21980'>1100</a> &nbsp;<a href='?offset=22000'>1101</a> &nbsp;<a href='?offset=22020'>1102</a> &nbsp;<a href='?offset=22040'>1103</a> &nbsp;<a href='?offset=22060'>1104</a> &nbsp;<a href='?offset=22080'>1105</a> &nbsp;<a href='?offset=22100'>1106</a> &nbsp;<a href='?offset=22120'>1107</a> &nbsp;<a href='?offset=22140'>1108</a> &nbsp;<a href='?offset=22160'>1109</a> &nbsp;<a href='?offset=22180'>1110</a> &nbsp;<a href='?offset=22200'>1111</a> &nbsp;<a href='?offset=22220'>1112</a> &nbsp;<a href='?offset=22240'>1113</a> &nbsp;<a href='?offset=22260'>1114</a> &nbsp;<a href='?offset=22280'>1115</a> &nbsp;<a href='?offset=22300'>1116</a> &nbsp;<a href='?offset=22320'>1117</a> &nbsp;<a href='?offset=22340'>1118</a> &nbsp;<a href='?offset=22360'>1119</a> &nbsp;<a href='?offset=22380'>1120</a> &nbsp;<a href='?offset=22400'>1121</a> &nbsp;<a href='?offset=22420'>1122</a> &nbsp;<a href='?offset=22440'>1123</a> &nbsp;<a href='?offset=22460'>1124</a> &nbsp;<a href='?offset=22480'>1125</a> &nbsp;<a href='?offset=22500'>1126</a> &nbsp;<a href='?offset=22520'>1127</a> &nbsp;<a href='?offset=22540'>1128</a> &nbsp;<a href='?offset=22560'>1129</a> &nbsp;<a href='?offset=22580'>1130</a> &nbsp;<a href='?offset=22600'>1131</a> &nbsp;<a href='?offset=22620'>1132</a> &nbsp;<a href='?offset=22640'>1133</a> &nbsp;<a href='?offset=22660'>1134</a> &nbsp;<a href='?offset=22680'>1135</a> &nbsp;<a href='?offset=22700'>1136</a> &nbsp;<a href='?offset=22720'>1137</a> &nbsp;<a href='?offset=22740'>1138</a> &nbsp;<a href='?offset=22760'>1139</a> &nbsp;<a href='?offset=22780'>1140</a> &nbsp;<a href='?offset=22800'>1141</a> &nbsp;<a href='?offset=22820'>1142</a> &nbsp;<a href='?offset=22840'>1143</a> &nbsp;<a href='?offset=22860'>1144</a> &nbsp;<a href='?offset=22880'>1145</a> &nbsp;<a href='?offset=22900'>1146</a> &nbsp;<a href='?offset=22920'>1147</a> &nbsp;<a href='?offset=22940'>1148</a> &nbsp;<a href='?offset=22960'>1149</a> &nbsp;<a href='?offset=22980'>1150</a> &nbsp;<a href='?offset=23000'>1151</a> &nbsp;<a href='?offset=23020'>1152</a> &nbsp;<a href='?offset=23040'>1153</a> &nbsp;<a href='?offset=23060'>1154</a> &nbsp;<a href='?offset=23080'>1155</a> &nbsp;<a href='?offset=23100'>1156</a> &nbsp;<a href='?offset=23120'>1157</a> &nbsp;<a href='?offset=23140'>1158</a> &nbsp;<a href='?offset=23160'>1159</a> &nbsp;<a href='?offset=23180'>1160</a> &nbsp;<a href='?offset=23200'>1161</a> &nbsp;<a href='?offset=23220'>1162</a> &nbsp;<a href='?offset=23240'>1163</a> &nbsp;<a href='?offset=23260'>1164</a> &nbsp;<a href='?offset=23280'>1165</a> &nbsp;<a href='?offset=23300'>1166</a> &nbsp;<a href='?offset=23320'>1167</a> &nbsp;
+    </span>
+	
+    <a href='?offset=40'>></a>
+    <a href='?offset=23320'>>></a>
+	</div>	
+</div>
+<br style="clear:both" />
+
+
+<div style="float:left;background-color:#FFF;border-top-left-radius:5px;border-top-right-radius:5px;margin-bottom:-10px;padding-bottom:10px;border:1px solid #d6dee5;padding-top:10px;margin-top:-15px;">
+
+
+
+
+
+
+
+
+<div id="footer" style="width:100%;background:#0096db;float:left;height:22px;	margin:0 auto 10px auto !important;">
+
+
+	<div id="footer_left"></div>
+    <div id="footer_right">
+<!--    	<a rel='nofollow' href="http://twitter.com/ru_mangachan" target="_blank" style="margin-right:5px;"><img src="/templates/mangachan/images/icon-twi.png" /></a> -->
+    </div>
+</div>
+
+<div id="bottom_ads">
+		
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+	</body>
+</html>
+<div style='font-size: 14px;'>92.30899810791</div>

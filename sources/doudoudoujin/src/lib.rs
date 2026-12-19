@@ -55,20 +55,6 @@ impl Doudoudoujin {
         serde_json::from_value(data).map_err(|error| SourceError::Other(error.to_string()))
     }
 
-    async fn search_series(&self, genre: Option<&str>) -> Result<Vec<SeriesDto>, SourceError> {
-        let mut series = Vec::new();
-        let mut cursor: Option<String> = None;
-        loop {
-            let url = series_url(genre, cursor.as_deref())?;
-            let page = self.fetch_data::<SeriesListDto>(url).await?.series;
-            series.extend(page.items);
-            cursor = page.next;
-            if cursor.is_none() {
-                return Ok(series);
-            }
-        }
-    }
-
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self
             .net
@@ -79,7 +65,7 @@ impl Doudoudoujin {
     }
 }
 
-fn series_url(genre: Option<&str>, cursor: Option<&str>) -> Result<String, SourceError> {
+fn series_url(page: i32, query: &str, genre: Option<&str>) -> Result<String, SourceError> {
     let mut url = Url::parse(BASE_URL).map_err(|error| SourceError::Other(error.to_string()))?;
     {
         let mut path = url
@@ -87,13 +73,16 @@ fn series_url(genre: Option<&str>, cursor: Option<&str>) -> Result<String, Sourc
             .map_err(|()| SourceError::Other("base url cannot be a base".to_owned()))?;
         path.push("series.data");
     }
-    let pairs: Vec<(&str, &str)> = genre
-        .map(|genre| ("genre", genre))
-        .into_iter()
-        .chain(cursor.map(|cursor| ("after", cursor)))
-        .collect();
-    if !pairs.is_empty() {
-        url.query_pairs_mut().extend_pairs(pairs);
+    {
+        let mut pairs = url.query_pairs_mut();
+        pairs.append_pair("page", &page.to_string());
+        let trimmed = query.trim();
+        if !trimmed.is_empty() {
+            pairs.append_pair("q", trimmed);
+        }
+        if let Some(genre) = genre {
+            pairs.append_pair("genre", genre);
+        }
     }
     Ok(url.into())
 }
@@ -131,12 +120,8 @@ impl Source for Doudoudoujin {
         Ok(Vec::new())
     }
 
-    async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        let series = self.search_series(None).await?;
-        Ok(MangasPage {
-            mangas: series.iter().map(SeriesDto::to_smanga).collect(),
-            has_next_page: false,
-        })
+    async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.search(page, "", &[]).await
     }
 
     async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
@@ -145,20 +130,15 @@ impl Source for Doudoudoujin {
 
     async fn search(
         &self,
-        _page: i32,
+        page: i32,
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         let genre = filters::genre_slug(filters);
-        let series = self.search_series(genre).await?;
-        let needle = query.trim();
+        let list: SeriesListDto = self.fetch_data(series_url(page, query, genre)?).await?;
         Ok(MangasPage {
-            mangas: series
-                .iter()
-                .filter(|series| series.matches(needle))
-                .map(SeriesDto::to_smanga)
-                .collect(),
-            has_next_page: false,
+            mangas: list.series.items.iter().map(SeriesDto::to_smanga).collect(),
+            has_next_page: list.page < list.total_pages,
         })
     }
 
@@ -173,7 +153,10 @@ impl Source for Doudoudoujin {
         let mut mangas = details.mangas;
         mangas.sort_by(|left, right| right.number().total_cmp(&left.number()));
         Ok(MangaUpdate {
-            manga: details.series.to_smanga(),
+            manga: SManga {
+                initialized: true,
+                ..details.series.to_smanga()
+            },
             chapters: mangas.iter().map(dto::MangaDto::to_schapter).collect(),
         })
     }

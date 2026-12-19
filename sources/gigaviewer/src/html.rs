@@ -12,7 +12,7 @@ pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
 
 pub fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
-    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+    raw.split_ascii_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {

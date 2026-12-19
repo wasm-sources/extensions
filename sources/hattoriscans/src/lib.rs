@@ -3,7 +3,7 @@ mod wasm;
 
 use std::cmp::Ordering;
 use std::collections::HashSet;
-use std::sync::{Arc, OnceLock};
+use std::sync::Arc;
 
 use async_trait::async_trait;
 use chrono::DateTime;
@@ -12,7 +12,6 @@ use ext_common::api::{
     SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
-use regex::Regex;
 use scraper::{Html, Selector};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -120,21 +119,9 @@ struct ChapterDto {
     release_date: Option<String>,
 }
 
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct ChapterPagesDto {
-    chapter_images: Vec<String>,
-}
-
 pub struct HattoriScans {
     info: SourceInfo,
     net: Net,
-}
-
-fn cover_url_regex() -> Option<&'static Regex> {
-    static RE: OnceLock<Option<Regex>> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r#"url\(["']?([^"')]+)"#).ok())
-        .as_ref()
 }
 
 fn parse_status(status: Option<&str>) -> i32 {
@@ -396,70 +383,123 @@ fn select_filter(name: &str, options: &[(&str, &str)]) -> Filter {
 
 fn parse_latest_html(body: &str) -> Vec<SManga> {
     let document = Html::parse_document(body);
-    let Ok(card_sel) = Selector::parse(".latest-poster") else {
+    let Ok(article_sel) = Selector::parse("article") else {
+        return Vec::new();
+    };
+    let Ok(manga_link_sel) = Selector::parse(r#"a[href^="/manga/"]"#) else {
+        return Vec::new();
+    };
+    let Ok(h3_link_sel) = Selector::parse("h3 > a") else {
         return Vec::new();
     };
     let Ok(h3_sel) = Selector::parse("h3") else {
         return Vec::new();
     };
-    let Ok(link_sel) = Selector::parse("a[style]") else {
+    let Ok(img_sel) = Selector::parse("img[src]") else {
         return Vec::new();
     };
     let Ok(base) = Url::parse(BASE_URL) else {
         return Vec::new();
     };
-
     let mut mangas = Vec::new();
-    for card in document.select(&card_sel) {
-        let Some(title_el) = card.select(&h3_sel).next() else {
+    for card in document.select(&article_sel) {
+        if card.select(&manga_link_sel).next().is_none() {
+            continue;
+        }
+        let Some(link) = card.select(&h3_link_sel).next() else {
             continue;
         };
-        let Some(anchor) = card.select(&link_sel).next() else {
-            continue;
-        };
-        let Some(href) = anchor.value().attr("href") else {
+        let Some(href) = link.value().attr("href") else {
             continue;
         };
         let Ok(resolved) = base.join(href) else {
             continue;
         };
-        let Some(slug) = resolved.path_segments().and_then(|mut segs| segs.nth(1)) else {
+        let Some(slug) = resolved
+            .path_segments()
+            .and_then(|mut segs| segs.nth(1).map(str::to_owned))
+        else {
             continue;
         };
-        let style = anchor.value().attr("style").unwrap_or_default();
-        let thumbnail_url = cover_url_regex()
-            .and_then(|re| re.captures(style))
-            .and_then(|caps| caps.get(1))
-            .map(|m| format!("{BASE_URL}{}", m.as_str()));
-        let title = title_el.text().collect::<String>().trim().to_owned();
+        let Some(title) = card.select(&h3_sel).next().map(|el| {
+            el.text()
+                .collect::<String>()
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+        }) else {
+            continue;
+        };
+        let thumbnail_url = card
+            .select(&img_sel)
+            .next()
+            .and_then(|img| img.value().attr("src"))
+            .and_then(|src| base.join(src).ok())
+            .map(String::from);
         mangas.push(SManga {
-            url: slug.to_owned(),
+            url: slug,
             title: Some(title),
             thumbnail_url,
-            memo: Map::new(),
             ..SManga::default()
         });
     }
     mangas
 }
 
-fn extract_chapter_images(html: &str) -> Result<Vec<String>, SourceError> {
-    let mut cursor = 0;
-    let needle = "\"chapterImages\"";
-    while let Some(pos) = html[cursor..].find(needle) {
-        let abs = cursor + pos;
-        if let Some(start) = html[..abs].rfind('{') {
-            let candidate = &html[start..];
-            let mut stream = serde_json::Deserializer::from_str(candidate).into_iter::<Value>();
-            if let Some(Ok(value)) = stream.next()
-                && let Ok(dto) = serde_json::from_value::<ChapterPagesDto>(value)
-            {
-                return Ok(dto.chapter_images);
-            }
-        }
-        cursor = abs + needle.len();
+fn decrypt_pages(cipher: &str, version: i32, chapter_id: &str) -> Result<Vec<String>, SourceError> {
+    use base64::Engine as _;
+    use sha2::{Digest as _, Sha256};
+
+    let key = Sha256::digest(
+        format!("hs_anti_scrape_v1_2026_salt_default:{version}:{chapter_id}").as_bytes(),
+    );
+    let data = base64::engine::general_purpose::URL_SAFE_NO_PAD
+        .decode(cipher.trim_end_matches('='))
+        .map_err(|err| SourceError::Other(format!("base64 decode: {err}")))?;
+    if data.len() < 16 {
+        return Err(SourceError::Other("encrypted payload too short".to_owned()));
     }
-    Err(SourceError::Other("Page list not found".to_owned()))
+    let salt = &data[..8];
+    let encrypted = &data[16..];
+    let mut block = Vec::with_capacity(key.len() + salt.len() + 4);
+    block.extend_from_slice(&key);
+    block.extend_from_slice(salt);
+    block.extend_from_slice(&[0u8; 4]);
+    let mut decrypted = vec![0u8; encrypted.len()];
+    let mut offset = 0usize;
+    while offset < encrypted.len() {
+        let counter = u32::try_from(offset / 32).unwrap_or(u32::MAX);
+        let len = block.len();
+        block[len - 4..].copy_from_slice(&counter.to_be_bytes());
+        let stream = Sha256::digest(&block);
+        let chunk = (encrypted.len() - offset).min(32);
+        for i in 0..chunk {
+            decrypted[offset + i] = encrypted[offset + i] ^ stream[i];
+        }
+        offset += 32;
+    }
+    let text = String::from_utf8(decrypted)
+        .map_err(|err| SourceError::Other(format!("decrypted utf8: {err}")))?;
+    serde_json::from_str(&text)
+        .map_err(|err| SourceError::Other(format!("decrypted pages json: {err}")))
+}
+
+fn extract_chapter_images(html: &str) -> Result<Vec<String>, SourceError> {
+    #[derive(serde::Deserialize)]
+    struct EncPagesDto {
+        #[serde(rename = "_id")]
+        id: String,
+        #[serde(rename = "_scPayload")]
+        payload: String,
+        #[serde(rename = "_scV")]
+        version: i32,
+    }
+    let dto: Option<EncPagesDto> =
+        ext_common::nextjs::extract_optional("text/html", html.as_bytes(), |v| {
+            v.as_object().is_some_and(|o| o.contains_key("_scPayload"))
+        })?;
+    let dto = dto.ok_or_else(|| SourceError::Other("pages data not found".to_owned()))?;
+    decrypt_pages(&dto.payload, dto.version, &dto.id)
 }
 
 impl HattoriScans {
@@ -577,7 +617,7 @@ impl Source for HattoriScans {
             Some(items.into_iter().map(|item| item.id).collect())
         };
 
-        let sort = select_value(filters, 0, SORT_OPTIONS, "newest");
+        let sort = select_value(filters, 0, SORT_OPTIONS, "rating");
         let manga_type = select_value(filters, 1, TYPE_OPTIONS, "");
         let status = select_value(filters, 2, STATUS_OPTIONS, "");
 

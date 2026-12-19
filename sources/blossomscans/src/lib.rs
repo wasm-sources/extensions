@@ -1,3 +1,4 @@
+pub mod sites;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -14,19 +15,23 @@ use ext_common::api::{
 };
 use ext_common::{Net, Request};
 use serde::Deserialize;
-use serde_json::Value;
+use serde_json::{Map, Value};
 use tokio::sync::OnceCell;
 use url::Url;
 
-type ProgressTx = tokio::sync::mpsc::Sender<i32>;
+use crate::sites::Site;
 
-const BASE_URL: &str = "https://blossom-scans.com";
-const SORT: &[(&str, &str)] = &[
-    ("Popularité", "popularity"),
-    ("Récents", "recents"),
-    ("Nouvelles séries", "new"),
-    ("A - Z", "alphabetical"),
-    ("🌸 Blossom", "blossom"),
+type ProgressTx = tokio::sync::mpsc::Sender<i32>;
+pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
+
+const SORT_VALUES: &[&str] = &[
+    "popularity",
+    "favorites",
+    "recent",
+    "new",
+    "alphabetical",
+    "blossom",
+    "premium",
 ];
 const STATUS: &[(&str, &str)] = &[
     ("Tous", ""),
@@ -49,33 +54,111 @@ struct Pagination {
 
 #[derive(Deserialize)]
 struct Series {
+    id: String,
     slug: String,
     title: String,
     cover: Option<String>,
 }
 
 impl Series {
-    fn into_manga(self) -> SManga {
+    fn into_manga(self, base_url: &str) -> SManga {
+        let mut memo = Map::new();
+        memo.insert("id".to_owned(), Value::String(self.id));
         SManga {
             url: self.slug,
-            title: Some(self.title),
-            thumbnail_url: self.cover.as_deref().map(image),
+            title: Some(self.title.trim().to_owned()),
+            thumbnail_url: self
+                .cover
+                .as_deref()
+                .map(|src| resolve_image(base_url, src)),
+            memo,
             ..SManga::default()
         }
     }
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct Details {
-    #[serde(flatten)]
-    series: Series,
+    id: String,
+    slug: String,
+    title: String,
+    cover: Option<String>,
     synopsis: Option<String>,
+    alt_title: Option<String>,
+    original_name: Option<String>,
     status: Option<String>,
     author: Option<String>,
     artist: Option<String>,
+    team: Option<Vec<String>>,
     #[serde(default)]
     genres: Vec<Genre>,
     chapters: Vec<Chapter>,
+}
+
+impl Details {
+    fn alt_titles(&self) -> Vec<String> {
+        let main = self.title.trim();
+        let mut out = Vec::new();
+        if let Some(orig) = &self.original_name {
+            let trimmed = orig.trim();
+            if !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case(main) {
+                out.push(trimmed.to_owned());
+            }
+        }
+        if let Some(alt) = &self.alt_title {
+            for part in alt.split([',', '•', '·']) {
+                let trimmed = part.trim();
+                if !trimmed.is_empty()
+                    && !trimmed.eq_ignore_ascii_case(main)
+                    && !out.iter().any(|existing| existing == trimmed)
+                {
+                    out.push(trimmed.to_owned());
+                }
+            }
+        }
+        out
+    }
+
+    fn build_description(&self) -> Option<String> {
+        let mut builder = ext_common::markdown::MarkdownDescription::default();
+        if let Some(synopsis) = &self.synopsis {
+            builder.description_text(synopsis);
+        }
+        let alts = self.alt_titles();
+        if !alts.is_empty() {
+            builder.alt_titles(&alts, "Titres alternatifs");
+        }
+        builder.build()
+    }
+
+    fn to_manga(&self, base_url: &str) -> SManga {
+        let mut memo = Map::new();
+        memo.insert("id".to_owned(), Value::String(self.id.clone()));
+        let genres: Vec<&str> = self.genres.iter().map(|g| g.name.as_str()).collect();
+        let status = match self.status.as_deref().map(str::to_lowercase).as_deref() {
+            Some("ongoing") => 1,
+            Some("completed") => 2,
+            Some("hiatus") => 6,
+            _ => 0,
+        };
+        SManga {
+            url: self.slug.clone(),
+            title: Some(self.title.trim().to_owned()),
+            thumbnail_url: self
+                .cover
+                .as_deref()
+                .map(|src| resolve_image(base_url, src)),
+            description: self.build_description(),
+            author: self.author.clone(),
+            artist: self.artist.clone(),
+            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            status,
+            initialized: true,
+            memo,
+            ..SManga::default()
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -98,184 +181,177 @@ struct Chapter {
 }
 
 impl Chapter {
-    fn is_locked(&self, now: i64) -> bool {
-        let until = self.free_at.as_deref().map_or(0, timestamp);
-        self.is_premium && (until <= 0 || now <= until)
+    fn is_locked(&self, now_ms: i64) -> bool {
+        if !self.is_premium {
+            return false;
+        }
+        let until = self
+            .free_at
+            .as_deref()
+            .and_then(parse_iso_ms)
+            .filter(|ts| *ts > 0);
+        match until {
+            Some(ts) => now_ms <= ts,
+            None => true,
+        }
     }
 
-    fn into_chapter(self, slug: &str, locked: bool) -> SChapter {
-        let number = self.number.to_string();
-        let prefix = if locked { "🔒 " } else { "" };
-        let mut name = format!("{prefix}Chapitre {number}");
-        if let Some(title) = self.title {
+    fn to_chapter(&self, slug: &str, scanlator: Option<String>, now_ms: i64) -> SChapter {
+        let locked = self.is_locked(now_ms);
+        let num_str = format_chapter_number(self.number);
+        let mut name = String::new();
+        if locked {
+            name.push_str("🔒 ");
+        }
+        name.push_str("Chapitre ");
+        name.push_str(&num_str);
+        if let Some(title) = &self.title {
             name.push_str(" - ");
-            name.push_str(&title);
+            name.push_str(title);
+        }
+        let mut memo = Map::new();
+        memo.insert("mangaSlug".to_owned(), Value::String(slug.to_owned()));
+        memo.insert("number".to_owned(), Value::String(num_str));
+        if locked {
+            memo.insert("locked".to_owned(), Value::Bool(true));
         }
         SChapter {
-            url: self.id,
+            url: self.id.clone(),
             name,
             chapter_number: self.number,
-            date_upload: self.published_at.as_deref().map_or(0, timestamp),
-            memo: [
-                ("mangaSlug".into(), Value::from(slug)),
-                ("number".into(), Value::from(number)),
-            ]
-            .into_iter()
-            .collect(),
-            ..SChapter::default()
+            scanlator,
+            date_upload: self
+                .published_at
+                .as_deref()
+                .and_then(parse_iso_ms)
+                .unwrap_or(0),
+            memo,
         }
     }
+
+    fn page_urls(&self, base_url: &str) -> Result<Vec<String>, SourceError> {
+        let raw: Vec<String> = serde_json::from_str(&self.pages)
+            .map_err(|err| SourceError::Other(format!("chapter pages json: {err}")))?;
+        Ok(raw
+            .into_iter()
+            .map(|src| resolve_image(base_url, &src))
+            .collect())
+    }
 }
 
-fn timestamp(value: &str) -> i64 {
-    DateTime::parse_from_rfc3339(value).map_or(0, |date| date.timestamp_millis())
+fn format_chapter_number(number: f32) -> String {
+    let raw = format!("{number}");
+    raw.strip_suffix(".0").unwrap_or(&raw).to_owned()
 }
 
-fn image(path: &str) -> String {
-    if path.starts_with("http") {
-        path.into()
+fn parse_iso_ms(raw: &str) -> Option<i64> {
+    DateTime::parse_from_rfc3339(raw)
+        .ok()
+        .map(|dt| dt.timestamp_millis())
+}
+
+fn resolve_image(base_url: &str, src: &str) -> String {
+    if src.starts_with("http") {
+        src.to_owned()
+    } else if src.starts_with('/') {
+        format!("{base_url}{src}")
     } else {
-        format!("{BASE_URL}/{}", path.strip_prefix('/').unwrap_or(path))
+        format!("{base_url}/{src}")
     }
-}
-
-fn select(name: &str, options: &[(&str, &str)]) -> Filter {
-    Filter::Select {
-        name: name.into(),
-        values: options.iter().map(|&(label, _)| label.into()).collect(),
-        default: 0,
-    }
-}
-
-fn selected<'a>(filters: &[FilterChange], position: i32, options: &'a [(&str, &str)]) -> &'a str {
-    filters
-        .iter()
-        .find(|change| change.position == position)
-        .and_then(|change| usize::try_from(change.select_state?).ok())
-        .and_then(|index| options.get(index))
-        .or_else(|| options.first())
-        .map_or("", |&(_, value)| value)
-}
-
-fn memo<'a>(chapter: &'a SChapter, key: &str) -> &'a str {
-    chapter
-        .memo
-        .get(key)
-        .and_then(Value::as_str)
-        .unwrap_or_default()
-}
-
-fn chapter_url(chapter: &SChapter) -> String {
-    format!(
-        "{BASE_URL}/serie/{}/chapitre/{}",
-        memo(chapter, "mangaSlug"),
-        memo(chapter, "number")
-    )
 }
 
 pub struct BlossomScans {
+    site: Site,
     info: SourceInfo,
     net: Net,
-    now: Arc<dyn Fn() -> i64 + Send + Sync>,
+    now: Clock,
     hide_premium: AtomicBool,
-    showed_filter_hint: AtomicBool,
     genres: OnceCell<Vec<String>>,
 }
 
 impl BlossomScans {
     #[must_use]
-    pub fn new(net: Net, now: Arc<dyn Fn() -> i64 + Send + Sync>) -> Self {
+    pub fn new(site: Site, net: Net, now: Clock) -> Self {
+        let info = SourceInfo {
+            id: site.id,
+            name: site.name.clone(),
+            lang: site.lang.clone(),
+            supports_latest: true,
+            is_configurable: true,
+            display_name: format!("{} ({})", site.name, site.lang.to_uppercase()),
+            base_url: Some(site.base_url.clone()),
+            home_url: Some(site.base_url.clone()),
+        };
         Self {
+            site,
+            info,
             net,
             now,
             hide_premium: AtomicBool::new(true),
-            showed_filter_hint: AtomicBool::new(false),
             genres: OnceCell::new(),
-            info: SourceInfo {
-                id: 5_819_845_963_401_393_451,
-                name: "Blossom Scans".into(),
-                lang: "fr".into(),
-                supports_latest: true,
-                is_configurable: true,
-                display_name: "Blossom Scans (FR)".into(),
-                base_url: Some(BASE_URL.into()),
-                home_url: Some(BASE_URL.into()),
-            },
         }
     }
 
-    async fn json<T: serde::de::DeserializeOwned>(&self, url: &str) -> Result<T, SourceError> {
-        let response = self
-            .net
-            .send(
-                Request::get(url)
-                    .header("Accept", "application/json")
-                    .header("Referer", format!("{BASE_URL}/")),
-            )
-            .await?
-            .success()?;
-        serde_json::from_slice(&response.body).map_err(|err| SourceError::Other(err.to_string()))
-    }
-
-    async fn genres(&self) -> Result<&[String], SourceError> {
-        self.genres
-            .get_or_try_init(|| async { self.json(&format!("{BASE_URL}/api/genres")).await })
-            .await
-            .map(Vec::as_slice)
-    }
-
-    async fn list(
+    async fn series_page(
         &self,
         page: i32,
+        query: &str,
         sort: &str,
-        search: &str,
         status: &str,
         genres: &str,
     ) -> Result<MangasPage, SourceError> {
-        let mut url = Url::parse(&format!("{BASE_URL}/api/series"))
-            .map_err(|err| SourceError::Other(err.to_string()))?;
+        let mut url = Url::parse(&format!("{}/api/series", self.site.base_url))
+            .map_err(|err| SourceError::Other(format!("invalid url: {err}")))?;
         {
-            let mut params = url.query_pairs_mut();
-            params
-                .append_pair("page", &page.to_string())
-                .append_pair("limit", "36")
-                .append_pair("sort", sort);
-            for (key, value) in [("search", search), ("status", status), ("genres", genres)] {
-                if !value.is_empty() {
-                    params.append_pair(key, value);
-                }
+            let mut pairs = url.query_pairs_mut();
+            pairs.append_pair("page", &page.to_string());
+            pairs.append_pair("limit", "36");
+            pairs.append_pair("sort", sort);
+            if !query.is_empty() {
+                pairs.append_pair("search", query);
+            }
+            if !status.is_empty() {
+                pairs.append_pair("status", status);
+            }
+            if !genres.is_empty() {
+                pairs.append_pair("genres", genres);
             }
         }
-        let listing: Listing = self.json(&url.as_str().replace('+', "%20")).await?;
+        let resp = self
+            .net
+            .send(Request::get(url.to_string()))
+            .await?
+            .success()?;
+        let listing: Listing = serde_json::from_str(&resp.text())
+            .map_err(|err| SourceError::Other(format!("series json: {err}")))?;
+        let mangas = listing
+            .data
+            .into_iter()
+            .map(|s| s.into_manga(&self.site.base_url))
+            .collect();
         Ok(MangasPage {
-            mangas: listing.data.into_iter().map(Series::into_manga).collect(),
+            mangas,
             has_next_page: listing.pagination.page < listing.pagination.total_pages,
         })
     }
 
-    async fn details(&self, slug: &str) -> Result<Details, SourceError> {
-        self.json(&format!("{BASE_URL}/api/series/{slug}")).await
+    async fn fetch_series(&self, slug: &str) -> Result<Details, SourceError> {
+        let url = format!("{}/api/series/{slug}", self.site.base_url);
+        let resp = self.net.send(Request::get(url)).await?.success()?;
+        serde_json::from_str(&resp.text())
+            .map_err(|err| SourceError::Other(format!("details json: {err}")))
     }
 
-    async fn selected_genres(&self, filters: &[FilterChange]) -> Result<String, SourceError> {
-        let mut indices: Vec<usize> = filters
-            .iter()
-            .filter(|change| change.position == 2)
-            .filter_map(|change| change.group_change.as_deref())
-            .filter(|change| change.check_box_state == Some(true))
-            .filter_map(|change| usize::try_from(change.position).ok())
-            .collect();
-        if indices.is_empty() {
-            return Ok(String::new());
-        }
-        indices.sort_unstable();
-        indices.dedup();
-        let genres = self.genres().await?;
-        Ok(indices
-            .into_iter()
-            .filter_map(|index| genres.get(index).map(String::as_str))
-            .collect::<Vec<_>>()
-            .join(","))
+    fn build_preferences(&self) -> Vec<Preference> {
+        vec![Preference::SwitchPreference {
+            key: Some("pref_hide_premium".to_owned()),
+            title: Some("Masquer les chapitres premium".to_owned()),
+            summary: Some("Masquer les chapitres verrouillés en accès anticipé payant".to_owned()),
+            visible: true,
+            enabled: true,
+            current_value: Some(self.hide_premium.load(Ordering::Relaxed)),
+            default: true,
+        }]
     }
 }
 
@@ -286,11 +362,11 @@ impl Source for BlossomScans {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(page, "popularity", "", "", "").await
+        self.series_page(page, "", "popularity", "", "").await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(page, "recents", "", "", "").await
+        self.series_page(page, "", "recent", "", "").await
     }
 
     async fn search(
@@ -299,75 +375,98 @@ impl Source for BlossomScans {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if let Ok(url) = Url::parse(query.trim())
-            && url.host_str() == Some("blossom-scans.com")
-            && let Some(mut parts) = url.path_segments()
-            && parts
-                .next()
-                .is_some_and(|part| part.eq_ignore_ascii_case("serie"))
-            && let Some(slug) = parts.next().filter(|slug| !slug.is_empty())
-        {
-            let mut manga = self
-                .details(slug)
-                .await?
-                .into_update((self.now)(), true)
-                .manga;
-            manga.url = slug.into();
-            return Ok(MangasPage {
-                mangas: vec![manga],
-                has_next_page: false,
-            });
+        let mut sort = "popularity";
+        let mut status = "";
+        let mut genre_names: Vec<String> = Vec::new();
+        let cached_genres = self.genres.get();
+        for change in filters {
+            match change.position {
+                0 => {
+                    if let Some(idx) = change.select_state.and_then(|v| usize::try_from(v).ok())
+                        && let Some(val) = SORT_VALUES.get(idx)
+                    {
+                        sort = val;
+                    }
+                }
+                1 => {
+                    if let Some(idx) = change.select_state.and_then(|v| usize::try_from(v).ok())
+                        && let Some((_, val)) = STATUS.get(idx)
+                    {
+                        status = val;
+                    }
+                }
+                2 => {
+                    if let Some(group) = &change.group_change
+                        && group.check_box_state == Some(true)
+                        && let Some(genres) = cached_genres
+                        && let Some(idx) = usize::try_from(group.position).ok()
+                        && let Some(name) = genres.get(idx)
+                    {
+                        genre_names.push(name.clone());
+                    }
+                }
+                _ => {}
+            }
         }
-        let genres = self.selected_genres(filters).await?;
-        self.list(
-            page,
-            selected(filters, 0, SORT),
-            query.trim(),
-            selected(filters, 1, STATUS),
-            &genres,
-        )
-        .await
+        let genres = genre_names.join(",");
+        self.series_page(page, query.trim(), sort, status, &genres)
+            .await
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        let mut filters = vec![select("Trier par", SORT), select("Statut", STATUS)];
-        if self.showed_filter_hint.swap(true, Ordering::Relaxed) {
-            let genres = self.genres().await?;
-            if !genres.is_empty() {
-                filters.push(Filter::Group {
-                    name: "Genres".into(),
-                    filters: genres
+        let genres = self.genres.get().map(Vec::as_slice);
+        let sort_labels = vec![
+            "Popularité".to_owned(),
+            "Favoris".to_owned(),
+            "Récents".to_owned(),
+            "Nouvelles séries".to_owned(),
+            "A - Z".to_owned(),
+            format!("🌸 {}", self.site.name),
+            "👑 VIP".to_owned(),
+        ];
+        let mut out = vec![
+            Filter::Select {
+                name: "Trier par".to_owned(),
+                values: sort_labels,
+                default: 0,
+            },
+            Filter::Select {
+                name: "Statut".to_owned(),
+                values: STATUS
+                    .iter()
+                    .map(|(label, _)| (*label).to_owned())
+                    .collect(),
+                default: 0,
+            },
+        ];
+        match genres {
+            Some(list) if !list.is_empty() => {
+                out.push(Filter::Group {
+                    name: "Genres".to_owned(),
+                    filters: list
                         .iter()
-                        .map(|name| Filter::CheckBox {
-                            name: name.clone(),
+                        .map(|g| Filter::CheckBox {
+                            name: g.clone(),
                             default: false,
                         })
                         .collect(),
                 });
             }
-        } else {
-            filters.extend([
-                Filter::Separator {
+            None => {
+                out.push(Filter::Separator {
                     name: String::new(),
-                },
-                Filter::Header {
-                    name: "Tap 'Reset' to load filters".into(),
-                },
-            ]);
+                });
+                out.push(Filter::Header {
+                    name: "Tap 'Reset' to load filters".to_owned(),
+                });
+            }
+            _ => {}
         }
-        Ok(filters)
+        Ok(out)
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        Ok(vec![Preference::SwitchPreference {
-            key: Some("pref_hide_premium".into()),
-            title: Some("Masquer les chapitres premium".into()),
-            summary: Some("Masquer les chapitres verrouillés en accès anticipé payant".into()),
-            visible: true,
-            enabled: true,
-            current_value: Some(self.hide_premium.load(Ordering::Relaxed)),
-            default: true,
-        }])
+        Ok(self.build_preferences())
     }
 
     async fn set_preference(
@@ -376,24 +475,38 @@ impl Source for BlossomScans {
         value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
         if position == 0
-            && let PrefValue::Bool(value) = value
+            && let PrefValue::Bool(flag) = value
         {
-            self.hide_premium.store(value, Ordering::Relaxed);
+            self.hide_premium.store(flag, Ordering::Relaxed);
         }
-        self.preferences().await
+        Ok(self.build_preferences())
     }
 
     async fn manga_update(
         &self,
         manga: SManga,
         _chapters: Vec<SChapter>,
-        _details: bool,
+        _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        Ok(self
-            .details(&manga.url)
-            .await?
-            .into_update((self.now)(), self.hide_premium.load(Ordering::Relaxed)))
+        let details = self.fetch_series(&manga.url).await?;
+        let now_ms = (self.now)();
+        let hide = self.hide_premium.load(Ordering::Relaxed);
+        let scanlator = details
+            .team
+            .as_ref()
+            .filter(|t| !t.is_empty())
+            .map(|t| t.join(", "));
+        let chapters = details
+            .chapters
+            .iter()
+            .filter(|ch| !(ch.is_locked(now_ms) && hide))
+            .map(|ch| ch.to_chapter(&details.slug, scanlator.clone(), now_ms))
+            .collect();
+        Ok(MangaUpdate {
+            manga: details.to_manga(&self.site.base_url),
+            chapters,
+        })
     }
 
     async fn urls(
@@ -401,33 +514,56 @@ impl Source for BlossomScans {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        Ok((
-            manga.map(|item| format!("{BASE_URL}/serie/{}", item.url)),
-            chapters
-                .iter()
-                .map(|chapter| Some(chapter_url(chapter)))
-                .collect(),
-        ))
+        let manga_url = manga.map(|m| format!("{}/serie/{}", self.site.base_url, m.url));
+        let chapter_urls = chapters
+            .iter()
+            .map(|ch| {
+                let slug = ch
+                    .memo
+                    .get("mangaSlug")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default();
+                let number = ch
+                    .memo
+                    .get("number")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default();
+                Some(format!(
+                    "{}/serie/{slug}/chapitre/{number}",
+                    self.site.base_url
+                ))
+            })
+            .collect();
+        Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let details = self.details(memo(chapter, "mangaSlug")).await?;
-        let Some(entry) = details
-            .chapters
-            .iter()
-            .find(|entry| entry.id == chapter.url)
-        else {
+        if chapter.memo.get("locked").and_then(Value::as_bool) == Some(true) {
+            return Ok(Vec::new());
+        }
+        let slug = chapter
+            .memo
+            .get("mangaSlug")
+            .and_then(Value::as_str)
+            .ok_or_else(|| SourceError::Other("missing mangaSlug".to_owned()))?;
+        let number = chapter
+            .memo
+            .get("number")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        let ch_url = format!("{}/serie/{slug}/chapitre/{number}", self.site.base_url);
+        let details = self.fetch_series(slug).await?;
+        let Some(entry) = details.chapters.iter().find(|ch| ch.id == chapter.url) else {
             return Ok(Vec::new());
         };
-        let urls: Vec<String> = serde_json::from_str(&entry.pages).unwrap_or_default();
-        let url = chapter_url(chapter);
+        let urls = entry.page_urls(&self.site.base_url)?;
         Ok(urls
-            .iter()
+            .into_iter()
             .enumerate()
-            .map(|(index, path)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: url.clone(),
-                image_url: Some(image(path)),
+            .map(|(idx, image_url)| Page {
+                index: i32::try_from(idx).unwrap_or(i32::MAX),
+                url: ch_url.clone(),
+                image_url: Some(image_url),
             })
             .collect())
     }
@@ -435,64 +571,29 @@ impl Source for BlossomScans {
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
         page.image_url
             .clone()
-            .ok_or_else(|| SourceError::Other("Missing image URL".into()))
+            .ok_or_else(|| SourceError::Other("missing image url".to_owned()))
     }
 
     async fn fetch_image(
         &self,
         page: &Page,
-        progress: Option<ProgressTx>,
+        _progress: Option<ProgressTx>,
     ) -> Result<Fetched, SourceError> {
-        let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
-        if let Some(sender) = progress {
-            let _ = sender.send(100).await;
-        }
-        Ok(fetched)
+        let url = self.image_url(page).await?;
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self
             .net
-            .send(Request::get(url).header("Referer", format!("{BASE_URL}/")))
+            .send(Request::get(url))
             .await?
             .success()?
             .into_fetched())
-    }
-}
-
-impl Details {
-    fn into_update(self, now: i64, hide_premium: bool) -> MangaUpdate {
-        let chapters = self
-            .chapters
-            .into_iter()
-            .filter_map(|chapter| {
-                let locked = chapter.is_locked(now);
-                (!locked || !hide_premium).then(|| chapter.into_chapter(&self.series.slug, locked))
-            })
-            .collect();
-        let mut manga = self.series.into_manga();
-        manga.initialized = true;
-        manga.description = self.synopsis;
-        manga.author = self.author;
-        manga.artist = self.artist;
-        let genre = self
-            .genres
-            .into_iter()
-            .map(|item| item.name)
-            .collect::<Vec<_>>()
-            .join(", ");
-        manga.genre = (!genre.trim().is_empty()).then_some(genre);
-        manga.status = match self
-            .status
-            .unwrap_or_default()
-            .to_ascii_lowercase()
-            .as_str()
-        {
-            "ongoing" => 1,
-            "completed" => 2,
-            "hiatus" => 6,
-            _ => 0,
-        };
-        MangaUpdate { manga, chapters }
     }
 }

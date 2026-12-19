@@ -45,7 +45,7 @@ impl NatsuId {
             name: config.name.clone(),
             lang: config.lang.clone(),
             supports_latest: true,
-            is_configurable: false,
+            is_configurable: config.custom_base_url,
             display_name: format!("{} ({})", config.name, config.lang.to_uppercase()),
             base_url: Some(config.base_url.clone()),
             home_url: Some(config.base_url.clone()),
@@ -225,8 +225,8 @@ impl NatsuId {
         {
             let mut pairs = url.query_pairs_mut();
             pairs.append_pair("manga_id", id);
-            pairs.append_pair("page", &self.chapter_page());
             pairs.append_pair("action", "chapter_list");
+            pairs.append_pair("page", &self.chapter_page());
         }
         let response = self
             .net
@@ -423,11 +423,30 @@ impl Source for NatsuId {
             .into_fetched())
     }
 
+    async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
+        if !self.config.custom_base_url {
+            return Ok(Vec::new());
+        }
+        let current = self.config.base_url.clone();
+        Ok(vec![Preference::EditTextPreference {
+            key: Some("overrideBaseUrl".to_owned()),
+            title: Some("Custom Base URL".to_owned()),
+            summary: Some(current.clone()),
+            visible: true,
+            enabled: true,
+            current_value: Some(current),
+            default: Some(self.config.base_url.clone()),
+            dialog_title: Some("Custom Base URL".to_owned()),
+            dialog_message: Some("Leave blank to use the default URL.".to_owned()),
+            text: None,
+        }])
+    }
+
     async fn set_preference(
         &self,
         _position: usize,
         _value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        self.preferences().await
     }
 }

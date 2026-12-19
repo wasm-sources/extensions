@@ -119,8 +119,8 @@ impl Manga {
             title: Some(title),
             description: non_empty(description.trim().to_owned()),
             thumbnail_url: self.thumbnail(),
-            author: non_empty(self.embedded.terms("series-author").join(", ")),
-            artist: non_empty(self.embedded.terms("artist").join(", ")),
+            author: Some(self.embedded.terms("series-author").join(", ")),
+            artist: Some(self.embedded.terms("artist").join(", ")),
             genre: non_empty(self.genres().join(", ")),
             status: self.status(),
             memo,
@@ -198,10 +198,16 @@ fn unescape(text: &str) -> String {
 }
 
 fn wholetext(html: &str) -> String {
-    Html::parse_fragment(html)
-        .root_element()
-        .text()
-        .collect::<String>()
+    let frag = Html::parse_fragment(html);
+    let mut out = String::new();
+    for node in frag.root_element().descendants() {
+        match node.value() {
+            scraper::Node::Text(t) => out.push_str(t),
+            scraper::Node::Element(el) if el.name().eq_ignore_ascii_case("br") => out.push('\n'),
+            _ => {}
+        }
+    }
+    out
 }
 
 pub fn memo_id(memo: &Map<String, Value>) -> Option<String> {

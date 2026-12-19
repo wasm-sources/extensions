@@ -22,6 +22,20 @@ pub struct FilterOption {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Magazine {
+    pub database_id: String,
+    pub title: String,
+}
+
+impl Magazine {
+    #[must_use]
+    pub fn url(&self) -> String {
+        format!("/magazine/{}", self.database_id)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Site {
     pub id: i64,
@@ -36,6 +50,8 @@ pub struct Site {
     pub series_list_ids: Vec<String>,
     #[serde(default)]
     pub filter_options: Vec<FilterOption>,
+    #[serde(default)]
+    pub magazines: Vec<Magazine>,
     #[serde(default)]
     pub quirks: Vec<Quirk>,
 }

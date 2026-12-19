@@ -190,10 +190,11 @@ pub struct TotalCount {
 #[derive(Deserialize)]
 pub struct ReadableProduct {
     #[serde(rename = "readable_product_id")]
-    id: String,
+    pub id: String,
     title: String,
     display_open_at: Option<String>,
     viewer_uri: String,
+    pub thumbnail_uri: Option<String>,
     pub purchase_info: PurchaseInfo,
     pub status: Option<Value>,
 }
@@ -205,6 +206,14 @@ impl ReadableProduct {
     }
 
     pub fn to_s_chapter(&self, is_unavailable: bool) -> Result<SChapter, SourceError> {
+        self.to_s_chapter_with_prefix(is_unavailable, None)
+    }
+
+    pub fn to_s_chapter_with_prefix(
+        &self,
+        is_unavailable: bool,
+        title_prefix: Option<&str>,
+    ) -> Result<SChapter, SourceError> {
         let kind = first_path_segment(&self.viewer_uri)?;
         let prefix = if is_unavailable {
             "🔒 "
@@ -214,11 +223,17 @@ impl ReadableProduct {
             ""
         };
         let volume_prefix = if kind == "volume" { "(Volume) " } else { "" };
+        let title = title_prefix.map_or(self.title.as_str(), |p| {
+            self.title
+                .strip_prefix(p)
+                .map_or(self.title.as_str(), str::trim)
+        });
+        let url = self.id.clone();
         let mut memo = Map::new();
         memo.insert("type".to_owned(), Value::String(kind));
         Ok(SChapter {
-            url: self.id.clone(),
-            name: format!("{prefix}{volume_prefix}{}", self.title),
+            url,
+            name: format!("{prefix}{volume_prefix}{title}"),
             date_upload: parse_iso_instant(self.display_open_at.as_deref()),
             memo,
             ..SChapter::default()

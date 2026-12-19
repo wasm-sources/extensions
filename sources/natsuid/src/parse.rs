@@ -17,7 +17,8 @@ pub fn search_slugs(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> 
         if let Some(slug) = url.ok().and_then(|url| {
             url.path_segments()
                 .and_then(|mut parts| parts.nth(1).map(str::to_owned))
-        }) {
+        }) && !slugs.contains(&slug)
+        {
             slugs.push(slug);
         }
     }

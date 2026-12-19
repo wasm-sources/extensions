@@ -21,7 +21,7 @@ use url::Url;
 
 use crate::date::parse_chapter_date;
 use crate::dto::{MangaEntry, MangaListDto};
-use crate::filters::{filters, selected_genres, selected_type};
+use crate::filters::{filters, selected_chapters, selected_genres, selected_type};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -249,17 +249,6 @@ fn chapter_path(base: &Url, href: &str) -> Option<String> {
     base.join(href).ok().map(|url| url.path().to_owned())
 }
 
-fn parse_status(text: &str) -> i32 {
-    let normalized = text.to_lowercase();
-    if normalized.contains("en curso") {
-        1
-    } else if normalized.contains("finalizado") || normalized.contains("completo") {
-        2
-    } else {
-        0
-    }
-}
-
 fn thumbnail_url(portada: Option<&str>) -> Option<String> {
     let portada = portada?;
     let relative = portada.strip_prefix('/').unwrap_or(portada);
@@ -276,13 +265,24 @@ fn thumbnail_url(portada: Option<&str>) -> Option<String> {
 }
 
 fn to_smanga(entry: &MangaEntry) -> Option<SManga> {
-    if entry.titulo.trim().is_empty() {
+    if entry.slug.trim().is_empty() {
         return None;
+    }
+    let mut genres = Vec::new();
+    if let Some(t) = &entry.tipo {
+        genres.push(t.clone());
+    }
+    if let Some(d) = &entry.demografia {
+        genres.push(d.clone());
+    }
+    if let Some(gs) = &entry.generos {
+        genres.extend(gs.iter().cloned());
     }
     Some(SManga {
         url: entry.slug.clone(),
         title: Some(entry.titulo.clone()),
         thumbnail_url: thumbnail_url(entry.portada.as_deref()),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         ..SManga::default()
     })
 }
@@ -291,13 +291,42 @@ fn to_mangas(entries: &[MangaEntry]) -> Vec<SManga> {
     entries.iter().filter_map(to_smanga).collect()
 }
 
+fn parse_status(text: &str) -> i32 {
+    let lower = text.to_lowercase();
+    if lower.contains("en curso") {
+        1
+    } else if lower.contains("finalizado") || lower.contains("completo") {
+        2
+    } else {
+        0
+    }
+}
+
+fn format_rating(score: f32) -> String {
+    let clamped = f64::from(score).clamp(0.0, 5.0);
+    let mut stars = String::new();
+    for i in 0..5u8 {
+        let rem = clamped - f64::from(i);
+        if rem >= 0.75 {
+            stars.push('★');
+        } else if rem >= 0.25 {
+            stars.push('✬');
+        } else {
+            stars.push('☆');
+        }
+    }
+    let num = format!("{score:.2}");
+    let num = num.trim_end_matches('0').trim_end_matches('.');
+    format!("{stars} {num}")
+}
+
 fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let slug = base
         .path_segments()
         .and_then(|mut segments| segments.nth(1))
         .unwrap_or_default()
         .to_owned();
-    let title = element_text(doc, ".manga-title, h1")?
+    let title = element_text(doc, "h1.manga-title, .manga-title, h1")?
         .unwrap_or_default()
         .trim()
         .to_owned();
@@ -306,38 +335,69 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             "Unable to parse manga details title".to_owned(),
         ));
     }
-    let thumbnail_url = {
-        let sel = selector("img.manga-cover")?;
-        doc.select(&sel).next().map(|el| abs_attr(base, el, "src"))
-    };
-    let description = element_text(doc, "#synopsis-text")?.map(|text| text.trim().to_owned());
-    let genre = parse_genres(doc)?;
-    let status =
-        element_text(doc, "#info-block .info-value")?.map_or(0, |text| parse_status(&text));
+    let cover_sel = selector("img.manga-cover")?;
+    let thumbnail_url = doc
+        .select(&cover_sel)
+        .next()
+        .and_then(|el| el.value().attr("src"))
+        .map(str::trim)
+        .filter(|u| !u.is_empty())
+        .and_then(|u| base.join(u).ok())
+        .map(String::from);
+    let rating = element_text(doc, "#rating-avg")?
+        .and_then(|t| t.trim().parse::<f32>().ok())
+        .filter(|v| *v > 0.0);
+    let mut md = ext_common::markdown::MarkdownDescription::default();
+    if let Some(score) = rating {
+        md.info(&format_rating(score));
+    }
+    if let Some(synopsis) = element_text(doc, "#synopsis-text")? {
+        let trimmed = synopsis.trim();
+        if !trimmed.is_empty() {
+            md.description_text(trimmed);
+        }
+    }
+    let alt_sel = selector(".alternate-titles li")?;
+    let alts: Vec<String> = doc
+        .select(&alt_sel)
+        .map(jsoup_text)
+        .filter(|t| !t.is_empty())
+        .collect();
+    if !alts.is_empty() {
+        md.alt_titles(&alts, "Títulos alternativos");
+    }
+    let mut genres = Vec::new();
+    let body_sel = selector("body")?;
+    if let Some(body) = doc.select(&body_sel).next() {
+        for attr_name in ["data-manga-tipo", "data-manga-demografia"] {
+            if let Some(val) = body
+                .value()
+                .attr(attr_name)
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+            {
+                genres.push(val.to_owned());
+            }
+        }
+    }
+    let genre_sel = selector("#info-generos .genero-item")?;
+    for el in doc.select(&genre_sel) {
+        let g = jsoup_text(el);
+        if !g.is_empty() {
+            genres.push(g);
+        }
+    }
+    let status = parse_status(&element_text(doc, "#info-block .status-text")?.unwrap_or_default());
     Ok(SManga {
         url: slug,
         title: Some(title),
         thumbnail_url,
-        description,
-        genre,
+        description: md.build(),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
         initialized: true,
         ..SManga::default()
     })
-}
-
-fn parse_genres(doc: &Html) -> Result<Option<String>, SourceError> {
-    let sel = selector(".info-generos .genero-item")?;
-    let genres: Vec<String> = doc
-        .select(&sel)
-        .map(jsoup_text)
-        .map(|text| text.trim().to_owned())
-        .filter(|text| !text.is_empty())
-        .collect();
-    if genres.is_empty() {
-        return Ok(None);
-    }
-    Ok(Some(genres.join(", ")))
 }
 
 fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
@@ -371,6 +431,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         chapters.push(SChapter {
             url: path,
             name,
+            chapter_number: number.parse::<f32>().unwrap_or(-1.0),
             date_upload: parse_chapter_date(&date),
             ..SChapter::default()
         });
@@ -393,9 +454,10 @@ fn search_api_url(
     query: Option<&str>,
     manga_type: Option<&str>,
     genres: &[&str],
+    min_chapters: Option<&str>,
 ) -> Result<String, SourceError> {
     let mut url = base_url()?;
-    url.set_path("/api/buscar_mangas");
+    url.set_path("/api/buscar_mangas/");
     let mut pairs: Vec<(&str, String)> = vec![
         ("page", page.to_string()),
         ("page_size", PAGE_SIZE.to_string()),
@@ -408,6 +470,9 @@ fn search_api_url(
     }
     if !genres.is_empty() {
         pairs.push(("generos", genres.join(",")));
+    }
+    if let Some(caps) = min_chapters.filter(|v| !v.is_empty()) {
+        pairs.push(("capitulos", caps.to_owned()));
     }
     let query_string = pairs
         .iter()
@@ -467,7 +532,7 @@ impl Source for LeerMangaEsp {
 
     async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
         let entries: Vec<MangaEntry> = self
-            .read(&format!("{BASE_URL}/api/latest_chapters_with_dates"))
+            .read(&format!("{BASE_URL}/api/latest_chapters_with_dates/"))
             .await?;
         Ok(MangasPage {
             mangas: to_mangas(&latest_manga(entries)),
@@ -497,6 +562,7 @@ impl Source for LeerMangaEsp {
             (!query.is_empty()).then_some(query),
             manga_type,
             &genres,
+            selected_chapters(filter_changes),
         )?;
         let dto: MangaListDto = self.read(&url).await?;
         Ok(MangasPage {
@@ -512,7 +578,9 @@ impl Source for LeerMangaEsp {
         _fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let first = self.chapter_page(&manga_url_from_slug(&manga.url)?).await?;
+        let first = self
+            .chapter_page(&format!("{BASE_URL}/info/{}/", manga.url))
+            .await?;
         if !fetch_chapters {
             return Ok(MangaUpdate {
                 manga: first.details,
@@ -635,15 +703,16 @@ mod tests {
 
     #[test]
     fn search_urls_encode_the_query_pairs_in_order() {
-        let url = search_api_url(3, Some("a b"), Some("Manga"), &["Ciencia Ficción"]).unwrap();
+        let url =
+            search_api_url(3, Some("a b"), Some("Manga"), &["Ciencia Ficción"], None).unwrap();
         assert_eq!(
             url,
-            "https://mangalect.org/api/buscar_mangas?page=3&page_size=20&query=a%20b&tipo=Manga&generos=Ciencia%20Ficci%C3%B3n"
+            "https://mangalect.org/api/buscar_mangas/?page=3&page_size=20&query=a%20b&tipo=Manga&generos=Ciencia%20Ficci%C3%B3n"
         );
-        let bare = search_api_url(1, None, Some(""), &[]).unwrap();
+        let bare = search_api_url(1, None, Some(""), &[], None).unwrap();
         assert_eq!(
             bare,
-            "https://mangalect.org/api/buscar_mangas?page=1&page_size=20"
+            "https://mangalect.org/api/buscar_mangas/?page=1&page_size=20"
         );
     }
 

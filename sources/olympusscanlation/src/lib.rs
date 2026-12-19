@@ -26,6 +26,16 @@ use crate::dto::{
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://olympusxyz.com";
+
+fn resolve_cover(cover: Option<&str>) -> Option<String> {
+    let raw = cover?;
+    if raw.starts_with('/') {
+        Some(format!("{BASE_URL}{raw}"))
+    } else {
+        Some(raw.to_owned())
+    }
+}
+
 const SOURCE_ID: i64 = 1_596_411_039_134_168_890;
 const OVERRIDE_BASE_URL_PREF: &str = "overrideBaseUrl";
 const FILTER_FETCH_HINT: &str = "Pulse 'Restablecer' para cargar los filtros";
@@ -229,7 +239,7 @@ fn to_manga(manga: &MangaData) -> SManga {
         description: None,
         genre: None,
         status: UNKNOWN,
-        thumbnail_url: manga.cover.clone(),
+        thumbnail_url: resolve_cover(manga.cover.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
@@ -245,7 +255,7 @@ fn to_latest_manga(manga: &crate::dto::LatestManga) -> SManga {
         description: None,
         genre: None,
         status: UNKNOWN,
-        thumbnail_url: manga.cover.clone(),
+        thumbnail_url: resolve_cover(manga.cover.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),

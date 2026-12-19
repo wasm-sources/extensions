@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use chrono::{Local, NaiveDateTime, TimeZone};
+use chrono::NaiveDateTime;
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
@@ -18,7 +18,6 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const API_HOST: &str = "https://manta.net";
 const PREF_SHOW_LOCKED: &str = "show_locked_chapters";
 const BLACK_IMAGE_MARKER: &str = "just-black.jpg";
-const PREVIEW_IMAGE_BASE: &str = "https://fakeimg.ryd.tools/1500x2126/f4f4f4/222222/";
 const CATEGORY_POSITION: i32 = 2;
 
 const SOURCES: &[(&str, i64)] = &[
@@ -84,38 +83,13 @@ struct Title {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Details {
+    #[serde(default)]
+    title: Option<Name>,
     tags: Vec<Tag>,
     #[serde(default)]
     is_completed: Option<bool>,
     description: Description,
     creators: Vec<Creator>,
-}
-
-impl Details {
-    fn artists(&self) -> Vec<&str> {
-        self.creators
-            .iter()
-            .filter(|creator| creator.role == "Illustration")
-            .map(|creator| creator.name.as_str())
-            .collect()
-    }
-
-    fn authors(&self) -> Vec<&str> {
-        let authors: Vec<&str> = self
-            .creators
-            .iter()
-            .filter(|creator| creator.role != "Illustration")
-            .map(|creator| creator.name.as_str())
-            .collect();
-        if authors.is_empty() {
-            self.creators
-                .iter()
-                .map(|creator| creator.name.as_str())
-                .collect()
-        } else {
-            authors
-        }
-    }
 }
 
 #[derive(Deserialize)]
@@ -357,7 +331,7 @@ impl Manta {
     }
 
     fn preview_end_url(&self) -> String {
-        let (heading, sub_heading) = if self.lang() == "es" {
+        let (heading, sub) = if self.lang() == "es" {
             (
                 "Fin de la vista previa del capítulo",
                 "Compra e inicia sesión con WebView y borra la caché del capítulo para leer completo",
@@ -369,8 +343,9 @@ impl Manta {
             )
         };
         format!(
-            "{PREVIEW_IMAGE_BASE}?text={}&font_size=58",
-            encode_component(&format!("{heading}\n\n{sub_heading}"))
+            "http://tachiyomi-lib-textinterceptor/{}/{}",
+            encode_component(heading),
+            encode_component(sub)
         )
     }
 
@@ -399,7 +374,12 @@ fn filter_list(lang: &str) -> Vec<Filter> {
     };
     vec![
         Filter::Header {
-            name: "Filters are ignored when searching".to_owned(),
+            name: if lang == "es" {
+                "Los filtros se ignoran al buscar"
+            } else {
+                "Filters are ignored when searching"
+            }
+            .to_owned(),
         },
         Filter::Separator {
             name: String::new(),
@@ -453,18 +433,36 @@ fn to_manga(series: &Series<Title>, lang: &str) -> SManga {
 
 fn to_details(series: &Series<Details>, lang: &str) -> SManga {
     let details = &series.data;
+    let mut artists = Vec::new();
+    let mut writers = Vec::new();
+    for creator in &details.creators {
+        if matches!(
+            creator.role.as_str(),
+            "Localization" | "Localización" | "Publisher"
+        ) {
+            continue;
+        }
+        if matches!(creator.role.as_str(), "Illustration" | "Ilustración") {
+            artists.push(creator.name.as_str());
+        } else {
+            writers.push(creator.name.as_str());
+        }
+    }
+    let genres: Vec<String> = details
+        .tags
+        .iter()
+        .map(|tag| tag.name.as_string(lang))
+        .filter(|name| !name.is_empty())
+        .collect();
+    let cover = series.image.url();
     SManga {
+        url: series.id.to_string(),
+        title: details.title.as_ref().map(|t| t.as_string(lang)),
+        thumbnail_url: (!cover.is_empty()).then_some(cover),
         description: Some(details.description.as_string()),
-        genre: Some(
-            details
-                .tags
-                .iter()
-                .map(|tag| tag.name.as_string(lang))
-                .collect::<Vec<_>>()
-                .join(", "),
-        ),
-        artist: Some(details.artists().join(", ")),
-        author: Some(details.authors().join(", ")),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        artist: (!artists.is_empty()).then(|| artists.join(", ")),
+        author: (!writers.is_empty()).then(|| writers.join(", ")),
         status: if details.is_completed == Some(true) {
             2
         } else {
@@ -487,13 +485,16 @@ fn timestamp(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
     };
-    let trimmed = value.split('.').next().unwrap_or(value);
-    let trimmed = trimmed.split('+').next().unwrap_or(trimmed);
-    let trimmed = trimmed.split('Z').next().unwrap_or(trimmed);
-    NaiveDateTime::parse_from_str(trimmed, "%Y-%m-%dT%H:%M:%S")
-        .ok()
-        .and_then(|naive| Local.from_local_datetime(&naive).earliest())
-        .map_or(0, |date| date.timestamp_millis())
+    chrono::DateTime::parse_from_rfc3339(value).map_or_else(
+        |_| {
+            let trimmed = value.split('.').next().unwrap_or(value);
+            let trimmed = trimmed.split('+').next().unwrap_or(trimmed);
+            let trimmed = trimmed.split('Z').next().unwrap_or(trimmed);
+            NaiveDateTime::parse_from_str(trimmed, "%Y-%m-%dT%H:%M:%S")
+                .map_or(0, |naive| naive.and_utc().timestamp_millis())
+        },
+        |dt| dt.timestamp_millis(),
+    )
 }
 
 fn encode_component(value: &str) -> String {
@@ -543,7 +544,7 @@ impl Source for Manta {
     async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
         let response: Response<Vec<Series<Title>>> = self
             .fetch_json(format!(
-                "{API_HOST}/manta/v1/search/series?cat=New&lang={}",
+                "{API_HOST}/manta/v1/search/series?lang={}&cat=New",
                 self.lang()
             ))
             .await?;
@@ -709,13 +710,11 @@ mod tests {
     }
 
     #[test]
-    fn timestamps_ignore_the_offset_suffixes() {
-        let expected = Local
-            .with_ymd_and_hms(2026, 12, 5, 5, 0, 0)
-            .earliest()
-            .map_or(0, |date| date.timestamp_millis());
-        assert_eq!(timestamp(Some("2026-12-05T05:00:00.000Z")), expected);
-        assert_eq!(timestamp(Some("2026-12-05T05:00:00+09:00")), expected);
+    fn timestamps_parse_rfc3339_utc() {
+        assert_eq!(
+            timestamp(Some("2026-12-05T05:00:00.000Z")),
+            1_796_446_800_000
+        );
         assert_eq!(timestamp(None), 0);
     }
 
@@ -769,7 +768,7 @@ mod tests {
         let source = Manta::new("es", Net::Tape("unused".into()), Arc::new(|| 0));
         assert_eq!(
             source.preview_end_url(),
-            "https://fakeimg.ryd.tools/1500x2126/f4f4f4/222222/?text=Fin%20de%20la%20vista%20previa%20del%20cap%C3%ADtulo%0A%0ACompra%20e%20inicia%20sesi%C3%B3n%20con%20WebView%20y%20borra%20la%20cach%C3%A9%20del%20cap%C3%ADtulo%20para%20leer%20completo&font_size=58"
+            "http://tachiyomi-lib-textinterceptor/Fin%20de%20la%20vista%20previa%20del%20cap%C3%ADtulo/Compra%20e%20inicia%20sesi%C3%B3n%20con%20WebView%20y%20borra%20la%20cach%C3%A9%20del%20cap%C3%ADtulo%20para%20leer%20completo"
         );
     }
 

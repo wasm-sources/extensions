@@ -16,6 +16,8 @@ pub struct Site {
     #[serde(default)]
     pub explicit_id: bool,
     #[serde(default)]
+    pub custom_base_url: bool,
+    #[serde(default)]
     pub quirks: Vec<Quirk>,
 }
 
@@ -91,7 +93,7 @@ mod tests {
     #[test]
     fn descriptors_carry_the_gradle_config() {
         let kiryuu = site("kiryuu").unwrap();
-        assert_eq!(kiryuu.base_url, "https://v7.kiryuu.to");
+        assert_eq!(kiryuu.base_url, "https://v8.kiryuu.to");
         assert!(kiryuu.explicit_id);
         assert_eq!(kiryuu.quirks, vec![Quirk::ChapterListFirstPage]);
     }

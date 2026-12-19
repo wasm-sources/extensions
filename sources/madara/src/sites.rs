@@ -218,6 +218,8 @@ pub enum Quirk {
     UnproxyThumbnail,
     VietnameseChapterTimezone,
     VipEarlyAccess,
+    ThaiRelativeDates,
+    TopComicPornoDetails,
     WorkCatalogueFilters,
     YearlessChapterDates,
     ParisChapterDates,
@@ -416,8 +418,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 208);
-        assert_eq!(sites, 216);
+        assert_eq!(files, 209);
+        assert_eq!(sites, 217);
     }
 
     #[test]

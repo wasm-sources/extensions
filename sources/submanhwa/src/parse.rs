@@ -112,11 +112,24 @@ pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
 
 pub fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
-    for element in select_all(doc.root_element(), "article.up-card")? {
+    for element in select_all(doc.root_element(), "a.up-card")? {
+        let href = abs_url(base, element, "href");
+        if href.trim().is_empty() {
+            continue;
+        }
+        let img = first(element, "img")?;
+        let thumbnail_url = img.and_then(|el| {
+            let src = el
+                .value()
+                .attr("data-src")
+                .filter(|v| !v.is_empty())
+                .or_else(|| el.value().attr("src").filter(|v| !v.is_empty()))?;
+            Some(base.join(src).map_or_else(|_| src.to_owned(), String::from))
+        });
         mangas.push(SManga {
-            title: Some(element_text(required(element, "a.up-title")?)),
-            url: strip_origin(&abs_url(base, required(element, "a")?, "href")),
-            thumbnail_url: Some(abs_url(base, required(element, "img")?, "src")),
+            title: Some(element_text(required(element, "div.up-title")?)),
+            url: strip_origin(&href),
+            thumbnail_url,
             ..SManga::default()
         });
     }
@@ -153,17 +166,32 @@ pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, Source
         Some(info) => first(info, ".sr-meta")?,
         None => None,
     };
-    let mut description = description_text(root, info)?;
+    let mut md = ext_common::markdown::MarkdownDescription::default();
+    if let Some(info) = info {
+        let stats = texts(info, ".sr-stats .sr-stat")?;
+        for stat in &stats {
+            md.info(stat);
+        }
+    }
+    if let Some(summary) = first(root, ".sr-summary > p")? {
+        let summary_text = element_text(summary);
+        if !summary_text.is_empty() {
+            md.description_text(&summary_text);
+        }
+    }
     if let Some(info) = info
         && let Some(alt) = first(info, ".sr-alt")?
     {
-        description.push_str("\n\nNombres alternativos:\n");
-        for name in split_alt_names(&element_text(alt)) {
-            description.push_str("- ");
-            description.push_str(name.trim());
-            description.push('\n');
+        let alts: Vec<String> = split_alt_names(&element_text(alt))
+            .into_iter()
+            .map(|n| n.trim().to_owned())
+            .filter(|n| !n.is_empty())
+            .collect();
+        if !alts.is_empty() {
+            md.alt_titles(&alts, "Nombres alternativos");
         }
     }
+    let description = md.build();
     let genres = match info {
         Some(info) => texts(info, ".sr-badge.type, .sr-cat, .sr-tag")?,
         None => Vec::new(),
@@ -173,7 +201,7 @@ pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, Source
         title: Some(title),
         author: credit(meta, "Autor(es)")?,
         artist: credit(meta, "Artist(s)")?,
-        description: Some(description),
+        description,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status: status_code(info)?,
         thumbnail_url,
@@ -181,18 +209,6 @@ pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, Source
         initialized: true,
         memo: Map::new(),
     })
-}
-
-fn description_text(
-    root: ElementRef<'_>,
-    info: Option<ElementRef<'_>>,
-) -> Result<String, SourceError> {
-    let stats = match info {
-        Some(info) => texts(info, ".sr-stats .sr-stat")?.join(" | "),
-        None => "null".to_owned(),
-    };
-    let summary = first(root, ".sr-summary > p")?.map_or_else(|| "null".to_owned(), element_text);
-    Ok(format!("{stats}\n\n{summary}"))
 }
 
 fn split_alt_names(raw: &str) -> Vec<String> {

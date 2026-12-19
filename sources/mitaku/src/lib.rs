@@ -257,9 +257,57 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .filter(|part| !part.is_empty())
         .collect::<Vec<_>>()
         .join(", ");
+    let og_sel = selector(r#"meta[property="og:image"]"#)?;
+    let thumbnail_url = doc
+        .select(&og_sel)
+        .next()
+        .and_then(|el| el.value().attr("content"))
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(str::to_owned);
+    let p_sel = selector(".entry-content > p")?;
+    let info_lines: Vec<Vec<String>> = article
+        .select(&p_sel)
+        .map(|p| {
+            jsoup_text(p)
+                .splitn(2, ':')
+                .map(|part| part.trim().to_owned())
+                .collect()
+        })
+        .collect();
+    let author = info_lines
+        .iter()
+        .find(|line| line.first().map(String::as_str) == Some("Cosplayer"))
+        .and_then(|line| line.get(1))
+        .cloned();
+    let mut sections: Vec<String> = Vec::new();
+    let mut section: Vec<String> = Vec::new();
+    for line in &info_lines {
+        if line.len() == 1 && line[0].is_empty() {
+            if !section.is_empty() {
+                sections.push(section.join("\n"));
+                section.clear();
+            }
+        } else if line.len() == 1 {
+            section.push(ext_common::markdown::escape_markdown(&line[0]));
+        } else if !matches!(line[0].as_str(), "Password Download" | "Ouo") && !line[1].is_empty() {
+            section.push(format!(
+                "**{}:** {}",
+                ext_common::markdown::escape_markdown(&line[0]),
+                ext_common::markdown::escape_markdown(&line[1])
+            ));
+        }
+    }
+    if !section.is_empty() {
+        sections.push(section.join("\n"));
+    }
+    let description = (!sections.is_empty()).then(|| sections.join("\n\n---\n\n"));
     Ok(SManga {
         url: strip_domain(base),
         title: Some(title),
+        thumbnail_url,
+        author,
+        description,
         genre: Some(genre),
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -379,9 +427,7 @@ impl Source for Mitaku {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self
-            .get_doc(&format!("{BASE_URL}/category/ero-cosplay/page/{page}"))
-            .await?;
+        let (doc, base) = self.get_doc(&format!("{BASE_URL}/page/{page}")).await?;
         parse_mangas_page(&doc, &base)
     }
 
@@ -468,9 +514,6 @@ impl Source for Mitaku {
                 })
             })
             .collect();
-        if pages.is_empty() {
-            return Err(SourceError::Other("Page list not found".to_owned()));
-        }
         Ok(pages)
     }
 

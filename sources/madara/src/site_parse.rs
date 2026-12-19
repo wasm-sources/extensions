@@ -197,6 +197,55 @@ fn rated_summary(doc: &Document, site: &Site) -> Option<String> {
     (!sections.is_empty()).then(|| sections.join("\n\n"))
 }
 
+fn apply_topcomicporno_details(manga: &mut SManga, doc: &Document, site: &Site) {
+    if let Some(status_el) = doc.first(&site.manga_details_selector_status) {
+        let st = text(status_el).to_lowercase();
+        if st.contains("en publicación") || st.contains("en publicacion") {
+            manga.status = 1;
+        } else if st.contains("en pausa") {
+            manga.status = 6;
+        }
+    }
+    if let Some(eyebrow) = doc.first("header.mq-series-heading p.mq-eyebrow") {
+        let mut existing: Vec<String> = manga
+            .genre
+            .take()
+            .map(|g| g.split(", ").map(str::to_owned).collect())
+            .unwrap_or_default();
+        for part in text(eyebrow)
+            .split(',')
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            if !existing.iter().any(|e| e.eq_ignore_ascii_case(part)) {
+                existing.push(part.to_owned());
+            }
+        }
+        manga.genre = (!existing.is_empty()).then(|| existing.join(", "));
+    }
+    if let Some(desc) = manga.description.take() {
+        let filtered: Vec<&str> = desc
+            .split(
+                "
+
+",
+            )
+            .filter(|para| {
+                let lower = para.to_lowercase();
+                !lower.contains("topcomicporno")
+                    && !lower.contains("manhwas.es")
+                    && !lower.contains("telegram")
+            })
+            .collect();
+        let joined = filtered.join(
+            "
+
+",
+        );
+        manga.description = (!joined.is_empty()).then_some(joined);
+    }
+}
+
 pub(crate) fn detail_metadata(manga: &mut SManga, doc: &Document, site: &Site) {
     if site.has(Quirk::PlainRatingPrefix) {
         let prefix = doc
@@ -244,6 +293,9 @@ pub(crate) fn detail_metadata(manga: &mut SManga, doc: &Document, site: &Site) {
                     .join(", ")
             })
             .filter(|genres| !genres.is_empty());
+    }
+    if site.has(Quirk::TopComicPornoDetails) {
+        apply_topcomicporno_details(manga, doc, site);
     }
     if site.has(Quirk::RecommendationArchive) {
         manga.status = doc
@@ -319,6 +371,22 @@ pub(crate) fn chapter_metadata(
 }
 
 pub(crate) fn chapter_date(label: &str, site: &Site, now: i64) -> i64 {
+    if site.has(Quirk::ThaiRelativeDates) {
+        let translated = label
+            .replace("วินาที", "second")
+            .replace("นาที", "minute")
+            .replace("ชั่วโมง", "hour")
+            .replace("วัน", "day")
+            .replace("สัปดาห์", "week")
+            .replace("เดือน", "month")
+            .replace("ปี", "year");
+        return date::parse(
+            &translated,
+            &site.chapter_date_format,
+            &site.chapter_date_locale,
+            now,
+        );
+    }
     if site.has(Quirk::ParisChapterDates) {
         return crate::toonfr_date::parse(
             label,

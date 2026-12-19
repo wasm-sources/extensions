@@ -33,15 +33,16 @@ const LANGUAGE_NAMES: &[(&str, &str)] = &[
 ];
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SeriesListDto {
     pub series: SeriesPageDto,
+    pub page: i32,
+    pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 pub struct SeriesPageDto {
     pub items: Vec<SeriesDto>,
-    #[serde(default)]
-    pub next: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -103,15 +104,6 @@ pub struct PageDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn matches(&self, query: &str) -> bool {
-        contains_ignore_case(&self.title, query)
-            || self
-                .author
-                .as_deref()
-                .is_some_and(|author| contains_ignore_case(author, query))
-    }
-
-    #[must_use]
     pub fn to_smanga(&self) -> SManga {
         let mut markdown = MarkdownDescription::default();
         if let Some(description) = &self.description {
@@ -159,10 +151,6 @@ impl MangaDto {
             memo: Map::new(),
         }
     }
-}
-
-fn contains_ignore_case(haystack: &str, needle: &str) -> bool {
-    haystack.to_lowercase().contains(&needle.to_lowercase())
 }
 
 fn status_code(status: Option<&str>) -> i32 {

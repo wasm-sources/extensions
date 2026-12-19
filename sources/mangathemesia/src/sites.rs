@@ -279,8 +279,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 109);
-        assert_eq!(sites, 110);
+        assert_eq!(files, 108);
+        assert_eq!(sites, 109);
     }
 
     #[test]

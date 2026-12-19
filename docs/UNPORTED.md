@@ -1,17 +1,17 @@
 # Unported upstream extensions
 
-**292 of 1,728 upstream extensions still need a Rust implementation.** The other 1,436 have a Rust port (83.1%). Three of those use a different package ID, so 295 upstream packages lack an exact ID match.
+**307 of 1,734 upstream extensions still need a Rust implementation.** The other 1,427 have a Rust port (82.3%). Three of those use a different package ID, so 310 upstream packages lack an exact ID match.
 
-Compared [upstream main at `b33ebd8cff`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d) with local `sources/` on 2026-12-15, after the sync from `755aba3059` (23 upstream commits).
+Compared [upstream main at `d39460e4fa`](https://github.com/keiyoushi/extensions-source/tree/d39460e4fa) with local `sources/` on 2026-12-19, after the sync from `b33ebd8cff` (77 upstream commits).
 
 | Implementation status | Extensions |
 |---|---:|
-| Standalone Rust port with matching package ID | 760 |
-| Shared Rust engine with matching package ID | 673 |
+| Standalone Rust port with matching package ID | 755 |
+| Shared Rust engine with matching package ID | 669 |
 | Shared Rust engine with a different package ID | 3 |
 | Missing standalone port | 215 |
 | Missing theme site | 77 |
-| **Total** | **1,728** |
+| **Total** | **1,734** |
 
 ## Port feasibility
 
@@ -32,6 +32,17 @@ These are estimates from the upstream Kotlin code and shared themes. “Doable�
 A login prompt for a paid chapter does not by itself block public chapters. Similarly, only sites that use a shared browser helper inherit that dependency. For example, `all/manhwadashraw` calls Madara’s `renderChapterDocument`. Other Madara sites do not automatically get the WebView label.
 
 ## Port log
+
+### 2026-12-19 sync (`b33ebd8cff`..`d39460e4fa`, 77 upstream commits, recorded with Byparr)
+
+- **Theme engines updated (7)**: `koi` (removed artificial JVM stack limit after upstream possessive regex fix; added `WpRestPages` quirk for `tusachxinhxinh`; re-recorded `soaicacomic`, `medamtruyen`, `tusachxinhxinh`), `gigaviewer` (`shonenjumpplus` magazine support + ASCII whitespace fix), `mangak` (`initialChapter.pages` fallback), `natsuid` (`kiryuu` v8 domain + `customBaseUrl` preference + `<br>` wholeText + empty author/artist parity), `madara` (`truyentranhdammy` domain, `gedecomix` redesign, `topcomicporno` `madara-quill` redesign, new `th/mangasuper` with `ThaiRelativeDates`), `mangathemesia` (removed `tr/gafeland`), `blossomscans` (converted to shared theme engine with `sites/blossomscans.json` on `.fr` and new `sites/noblescans.json`).
+- **Standalone crates updated (11)**: `olympusscanlation`, `banglamanga`, `submanhwa`, `mangahere`, `doudoudoujin`, `hattoriscans`, `mitaku`, `manwa`, `manta`, `manhwashot`, `leermangaesp`.
+- **New standalone crates (4)**: `tr/gafeland` (moved off `mangathemesia`), `vi/fapmanga`, `vi/dede`, `fr/nebulascans`.
+- **Deferred / failed original recording or replay under ADR-003**:
+  - `es/echomanga` (new): timed out in host after `manga-detail` (200 OK).
+  - `all/mangafire`: hung in host after homepage fetch (key-reading path).
+  - `fr/rimuscans`, `en/teamshadowi`, `fr/mangasoriginesfr` (Mangas Kaï), `zh/xipimanhua`, `id/mgkomik`, `id/bacami`: original recording/replay failed or timed out even with Byparr; existing ports kept on last passing recordings.
+  - **Tachiyomix 1.7 API** (`Fetch.MEDIA` / page music on `webtoons`, `navercomic`, `dongmanmanhua`, `shonensemanal`; `SManga` reading mode, banner, trackers, content rating): deferred until `koma-server/source-api` and the recording host expose 1.7 fields.
 
 Of the original 200 Doable extensions, 42 passed verification across 849 recorded cases. Four have deferred reader issues. For the other 154, recording returned no pages for 114, original replay failed for 38 and two failed to load. Mark a port Done after the original and Rust implementations pass the same cases, package tests, formatting, Clippy and a WASM build. Move completed ports out of the missing list and update the counts.
 

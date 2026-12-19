@@ -78,7 +78,15 @@ pub struct ChapterPageProps {
 
 #[derive(Deserialize)]
 pub struct InitialChapter {
+    #[serde(default)]
     pub images: Vec<String>,
+    #[serde(default)]
+    pub pages: Vec<ChapterPageItem>,
+}
+
+#[derive(Deserialize)]
+pub struct ChapterPageItem {
+    pub url: String,
 }
 
 #[derive(Deserialize)]

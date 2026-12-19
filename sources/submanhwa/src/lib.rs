@@ -39,6 +39,7 @@ const SORT_OPTIONS: &[(&str, &str)] = &[
 ];
 const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("Todos", ""),
+    ("+15", "2"),
     ("+18", "1"),
     ("BL", "6"),
     ("Shoujo", "11"),

@@ -74,8 +74,6 @@ const GENRES: &[(&str, i32)] = &[
     ("Webtoons", 37),
 ];
 
-const STATUS_LICENSED: i32 = 3;
-
 pub struct Mangahere {
     info: SourceInfo,
     net: Net,
@@ -246,6 +244,40 @@ impl Mangahere {
     }
 
     async fn page_list_pages(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        let stripped = chapter.url.strip_prefix("/manga/").unwrap_or(&chapter.url);
+        let dir = stripped
+            .rsplit_once('/')
+            .map_or(stripped, |(prefix, _)| prefix);
+        let mobile_url = format!("https://m.mangahere.cc/roll_manga/{dir}/");
+        let mobile_resp = self.net.send(Request::get(&mobile_url)).await?;
+        let is_roll = Url::parse(&mobile_resp.url)
+            .ok()
+            .and_then(|u| {
+                u.path_segments()
+                    .and_then(|mut s| s.next().map(str::to_owned))
+            })
+            .as_deref()
+            == Some("roll_manga");
+        if mobile_resp.code != 404 && is_roll {
+            let ok = mobile_resp.success()?;
+            let mbase = Url::parse(&ok.url).map_err(|err| SourceError::Other(err.to_string()))?;
+            let mdoc = Html::parse_document(&ok.text());
+            let imgs: Vec<Page> = mdoc
+                .select(&selector("img[data-original]")?)
+                .enumerate()
+                .map(|(i, img)| Page {
+                    index: i32::try_from(i).unwrap_or(i32::MAX),
+                    url: String::new(),
+                    image_url: Some(abs_url(&mbase, img, "data-original")),
+                })
+                .collect();
+            if imgs.is_empty() {
+                return Err(SourceError::Other(
+                    "No images found on the mobile reader page".to_owned(),
+                ));
+            }
+            return Ok(imgs);
+        }
         let url = chapter_url(chapter);
         let response = self.net.send(Request::get(url)).await?.success()?;
         let html = response.text();
@@ -521,40 +553,73 @@ fn chapter_url(chapter: &SChapter) -> String {
 }
 
 fn details_from_document(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
-    let author = doc
-        .select(&selector(".detail-info-right-say > a")?)
+    let info = doc
+        .select(&selector(".detail-info-right")?)
         .next()
-        .map(jsoup_text);
-    let genre = Some(
-        doc.select(&selector(".detail-info-right-tag-list > a")?)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
-    let description = doc
+        .ok_or_else(|| SourceError::Other("missing .detail-info-right".to_owned()))?;
+    let title = info
+        .select(&selector(".detail-info-right-title-font")?)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
+    let authors: Vec<String> = info
+        .select(&selector(".detail-info-right-say > a")?)
+        .map(jsoup_text)
+        .collect();
+    let author = (!authors.is_empty()).then(|| authors.join(", "));
+    let genres: Vec<String> = info
+        .select(&selector(".detail-info-right-tag-list > a")?)
+        .map(jsoup_text)
+        .collect();
+    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+    let score = info
+        .select(&selector(".item-score")?)
+        .next()
+        .and_then(|el| jsoup_text(el).parse::<f64>().ok())
+        .filter(|v| *v > 0.0);
+    let mut md = ext_common::markdown::MarkdownDescription::default();
+    if let Some(score) = score {
+        let clamped = score.clamp(0.0, 5.0);
+        let mut stars = String::new();
+        for i in 0..5u8 {
+            let rem = clamped - f64::from(i);
+            if rem >= 0.75 {
+                stars.push('★');
+            } else if rem >= 0.25 {
+                stars.push('✬');
+            } else {
+                stars.push('☆');
+            }
+        }
+        let num = format!("{score:.2}");
+        let num = num.trim_end_matches('0').trim_end_matches('.');
+        md.info(&format!("{stars} {num}"));
+    }
+    if let Some(body) = info
         .select(&selector(".fullcontent")?)
         .next()
-        .map(jsoup_text);
+        .map(jsoup_text)
+        .filter(|t| !t.is_empty())
+    {
+        md.description_text(&body);
+    }
+    let description = md.build();
     let thumbnail_url = doc
         .select(&selector("img.detail-info-cover-img")?)
         .next()
         .map(|image| abs_url(base, image, "src"))
         .filter(|url| !url.is_empty());
-    let status = doc
-        .select(&selector("span.detail-info-right-title-tip")?)
+    let status = info
+        .select(&selector(".detail-info-right-title-tip")?)
         .next()
         .map(jsoup_text)
-        .map_or(0, |text| {
-            let text = text.to_lowercase();
-            if text.contains("ongoing") {
-                1
-            } else if text.contains("completed") {
-                2
-            } else {
-                0
-            }
+        .map_or(0, |text| match text.to_lowercase().as_str() {
+            "ongoing" => 1,
+            "completed" => 2,
+            _ => 0,
         });
     Ok(SManga {
+        title: Some(title),
         author,
         genre,
         description,
@@ -691,17 +756,7 @@ impl Source for Mangahere {
             let chapters = chapters_from_document(&doc, &base, (self.now)())?;
             (updated, chapters)
         };
-        let Some(first) = chapters.first() else {
-            return Err(SourceError::Other("List is empty".to_owned()));
-        };
-        let (chapter_doc, _) = self.get_doc(chapter_url(first)).await?;
-        if chapter_doc
-            .select(&selector("p.detail-block-content")?)
-            .next()
-            .is_some_and(|element| !jsoup_text(element).is_empty())
-        {
-            updated.status = STATUS_LICENSED;
-        }
+        updated.url = manga.url;
         updated.initialized = true;
         Ok(MangaUpdate {
             manga: updated,

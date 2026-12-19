@@ -2,14 +2,6 @@ use ext_common::api::{PrefValue, Preference};
 
 pub const BASE: &str = "https://manwa.me";
 
-const MIRRORS: &[&str] = &[
-    BASE,
-    "https://manwass.cc",
-    "https://manwatg.cc",
-    "https://manwast.cc",
-    "https://manwasy.cc",
-];
-
 #[derive(Default)]
 pub struct Prefs {
     pub mirror: Option<String>,
@@ -49,33 +41,23 @@ impl Prefs {
     }
 
     pub fn screen(&self) -> Vec<Preference> {
-        let mirrors: Vec<String> = self.updated_mirrors.as_ref().map_or_else(
-            || MIRRORS.iter().map(|url| (*url).to_owned()).collect(),
-            |mirrors| {
-                std::iter::once(BASE.to_owned())
-                    .chain(mirrors.iter().cloned())
-                    .collect()
-            },
-        );
         let mut hosts = vec![("None".to_owned(), String::new())];
         hosts.extend(self.image_hosts.iter().cloned());
         let (host_names, host_values) = hosts.into_iter().unzip();
+        let current_base = self.base().to_owned();
         vec![
-            list(
-                "MIRROR",
-                "使用镜像网址",
-                None,
-                self.mirror.as_deref().unwrap_or(BASE),
-                BASE,
-                mirrors.clone(),
-                mirrors,
-            ),
-            edit(
-                "APP_CUSTOMIZATION_URL_KEY",
-                "自定义URL",
-                "指定访问的目标URL，优先级高于选择的镜像URL",
-                self.custom.clone(),
-            ),
+            Preference::EditTextPreference {
+                key: Some("overrideBaseUrl".to_owned()),
+                title: Some("自定义基础 URL".to_owned()),
+                summary: Some(current_base.clone()),
+                visible: true,
+                enabled: true,
+                current_value: Some(current_base),
+                default: Some(BASE.to_owned()),
+                dialog_title: Some("自定义基础 URL".to_owned()),
+                dialog_message: Some("留空则使用默认 URL".to_owned()),
+                text: None,
+            },
             list(
                 "IMG_HOST",
                 "图源",
@@ -86,12 +68,6 @@ impl Prefs {
                 "",
                 host_names,
                 host_values,
-            ),
-            edit(
-                "APP_REDIRECT_URL_KEY",
-                "重定向URL",
-                "该URL期望能够获取动态的目标URL列表",
-                self.redirect.clone(),
             ),
         ]
     }
@@ -116,20 +92,5 @@ fn list(
         default: Some(default.to_owned()),
         entries,
         entry_values,
-    }
-}
-
-fn edit(key: &str, title: &str, summary: &str, value: Option<String>) -> Preference {
-    Preference::EditTextPreference {
-        key: Some(key.to_owned()),
-        title: Some(title.to_owned()),
-        summary: Some(summary.to_owned()),
-        visible: true,
-        enabled: true,
-        current_value: value.clone(),
-        default: None,
-        dialog_title: None,
-        dialog_message: None,
-        text: value,
     }
 }

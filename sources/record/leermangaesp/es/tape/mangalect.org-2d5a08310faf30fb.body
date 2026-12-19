@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital de Manga en Español | MangaLect</title>
+    <meta name="description"
+        content="Encuentra mangas filtrando por géneros en nuestra biblioteca. Desde acción hasta romance, todo en español y con lector rápido.">
+    <meta name="author" content="MangaLect">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://MangaLect.org/biblioteca/">
+    <link rel="icon" href="/static/lect_assets/images/favicon.3c4a81cddcab.png" type="image/x-icon">
+
+    <!-- Open Graph para redes sociales -->
+    <meta property="og:title" content="Biblioteca de Manga - MangaLect">
+    <meta property="og:description"
+        content="Explora la biblioteca de mangas en MangaLect. Encuentra tus series favoritas organizadas por géneros y categorías.">
+    <meta property="og:url" content="https://mangalect.org/biblioteca/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Biblioteca de Manga - MangaLect">
+    <meta name="twitter:description" content="Explora la biblioteca de mangas en MangaLect.">
+
+    <!-- JSON-LD Estructurado -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Biblioteca de Manga en MangaLect",
+        "description": "Explora la biblioteca de mangas en español en MangaLect. Descubre series de acción, romance, drama y más.",
+        "url": "https://MangaLect.org/biblioteca",
+        "publisher": {
+            "@type": "Organization",
+            "name": "MangaLect",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "/static/lect_assets/images/favicon.3c4a81cddcab.png"
+            }
+        }
+    }
+    </script>
+
+    <!-- Enlaces a CSS -->
+    <link rel="stylesheet" href="/static/lect_assets/biblioteca.13eadd6d8792.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Menú de navegación -->
+    
+
+
+<!-- Script de prevención de destello (FOUC) -->
+<script>
+    (function () {
+        const activeTheme = localStorage.getItem('nx-theme-state');
+        if (activeTheme && activeTheme !== 'dark') {
+            document.documentElement.setAttribute('data-theme', activeTheme);
+        }
+    })();
+</script>
+
+<link rel="stylesheet" href="/static/lect_assets/header.15af97c52773.css">
+<header id="nx-header">
+    <nav class="nx-navigation" role="navigation" aria-label="Navegación Principal">
+        <div class="nx-nav-container">
+            <div class="nx-brand-wrapper">
+                <a href="/" class="nx-brand-link" aria-label="Ir a la portada">
+                    <img src="/static/lect_assets/images/mangalect-brand2.3c4a81cddcab.webp" alt="Logo de MangaLect"
+                        class="nx-brand-logo">
+                    <span class="nx-brand-text">MangaLect</span>
+                </a>
+            </div>
+
+            <ul class="nx-menu-list" id="nx-primary-menu">
+                <!-- BUSCADOR RÁPIDO (Aparece primero en móvil y escritorio) -->
+                <li class="nx-search-item">
+                    <div class="nx-search-wrapper" id="nx-search-wrapper"
+                        data-search-url="/api/api/busqueda-rapida/">
+                        <div class="nx-search-box">
+                            <svg class="nx-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="nx-search-input" class="nx-search-input"
+                                placeholder="Buscar manga..." autocomplete="off" aria-label="Buscar manga"
+                                aria-expanded="false" aria-controls="nx-search-results">
+                            <div id="nx-search-loading" class="nx-search-loading"></div>
+                        </div>
+                        <div id="nx-search-results" class="nx-search-results" role="listbox"></div>
+                    </div>
+                </li>
+
+                <li><a href="/listas/">Listas</a></li>
+                <li><a href="/biblioteca/">Biblioteca</a></li>
+                <li><a href="/comunidad/">Global</a></li>
+
+                <!-- SUBIR RECURSO -->
+                <li class="nx-action-item">
+                    <a href="/usuarios/login/"
+                        class="nx-icon-btn" aria-label="Subir publicación"
+                        title="Inicie sesión para continuar">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="nx-svg-icon">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </a>
+                </li>
+
+                <!-- PERFIL Y ACCESO -->
+                
+                <li><a href="/usuarios/login/">Acceder</a></li>
+                
+            </ul>
+
+            <button class="nx-hamburger-btn" aria-label="Desplegar menú" aria-expanded="false"
+                aria-controls="nx-primary-menu">
+                <div class="nx-bar-1"></div>
+                <div class="nx-bar-2"></div>
+                <div class="nx-bar-3"></div>
+            </button>
+        </div>
+    </nav>
+</header>
+<script src="/static/lect_assets/script.a19b4322292e.js"></script>
+
+    <div class="site-backdrop"></div>
+
+    <!-- Filtro / Buscador de cabecera -->
+    <div class="query-section-wrap">
+        <div class="query-section-inner">
+            <h1 class="query-title">Buscar</h1>
+            <p class="query-subtitle">Explora nuestra biblioteca por géneros y categorías</p>
+            <div class="query-input-bar">
+                <input type="text" id="queryField" class="query-field" placeholder="Buscar manga...">
+                <button id="querySubmitBtn" class="query-submit-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de filtros avanzados -->
+    <div class="panel-filters">
+        <div class="filter-section">
+            <h3>Géneros</h3>
+            <div class="genre-selectors collapsed-state">
+                <button data-genero="Acción">Acción</button>
+                <button data-genero="Animación">Animación</button>
+                <button data-genero="Apocalíptico">Apocalíptico</button>
+                <button data-genero="Artes marciales">Artes marciales</button>
+                <button data-genero="Automóviles">Automóviles</button>
+                <button data-genero="Aventura">Aventura</button>
+                <button data-genero="Boys Love">Boys Love</button>
+                <button data-genero="Ciberpunk">Ciberpunk</button>
+                <button data-genero="Ciencia Ficción">Ciencia Ficción</button>
+                <button data-genero="Comedia">Comedia</button>
+                <button data-genero="Crimen">Crimen</button>
+                <button data-genero="Demonios">Demonios</button>
+                <button data-genero="Deporte">Deporte</button>
+                <button data-genero="Deportes">Deportes</button>
+                <button data-genero="Doujinshi">Doujinshi</button>
+                <button data-genero="Drama">Drama</button>
+                <button data-genero="Ecchi">Ecchi</button>
+                <button data-genero="Espacio exterior">Espacio exterior</button>
+                <button data-genero="Extranjero">Extranjero</button>
+                <button data-genero="Familia">Familia</button>
+                <button data-genero="Fantasía">Fantasía</button>
+                <button data-genero="Género Bender">Género Bender</button>
+                <button data-genero="Girls Love">Girls Love</button>
+                <button data-genero="Gore">Gore</button>
+                <button data-genero="Guerra">Guerra</button>
+                <button data-genero="Harem">Harem</button>
+                <button data-genero="Historia">Historia</button>
+                <button data-genero="Histórico">Histórico</button>
+                <button data-genero="Horror">Horror</button>
+                <button data-genero="Isekai">Isekai</button>
+                <button data-genero="Josei">Josei</button>
+                <button data-genero="Juegos">Juegos</button>
+                <button data-genero="Locura">Locura</button>
+                <button data-genero="Magia">Magia</button>
+                <button data-genero="Mecha">Mecha</button>
+                <button data-genero="Militar">Militar</button>
+                <button data-genero="Misterio">Misterio</button>
+                <button data-genero="Música">Música</button>
+                <button data-genero="Niños">Niños</button>
+                <button data-genero="Oeste">Oeste</button>
+                <button data-genero="Parodia">Parodia</button>
+                <button data-genero="Policía">Policía</button>
+                <button data-genero="Policiaco">Policiaco</button>
+                <button data-genero="Psicológico">Psicológico</button>
+                <button data-genero="Realidad">Realidad</button>
+                <button data-genero="Realidad Virtual">Realidad Virtual</button>
+                <button data-genero="Recuentos de la vida">Recuentos de la vida</button>
+                <button data-genero="Reencarnación">Reencarnación</button>
+                <button data-genero="Romance">Romance</button>
+                <button data-genero="Samurai">Samurai</button>
+                <button data-genero="Seinen">Seinen</button>
+                <button data-genero="Shoujo">Shoujo</button>
+                <button data-genero="Shoujo Ai">Shoujo Ai</button>
+                <button data-genero="Shounen">Shounen</button>
+                <button data-genero="Sobrenatural">Sobrenatural</button>
+                <button data-genero="Superpoderes">Superpoderes</button>
+                <button data-genero="Supervivencia">Supervivencia</button>
+                <button data-genero="Suspenso">Suspenso</button>
+                <button data-genero="Telenovela">Telenovela</button>
+                <button data-genero="Terror">Terror</button>
+                <button data-genero="Thriller">Thriller</button>
+                <button data-genero="Tragedia">Tragedia</button>
+                <button data-genero="Traps">Traps</button>
+                <button data-genero="Vampiros">Vampiros</button>
+                <button data-genero="Vida escolar">Vida escolar</button>
+            </div>
+            <div class="expand-trigger-wrap">
+                <button id="toggleGenres" class="trigger-action-btn">Ver más</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h3>Tipo</h3>
+            <div class="type-selectors">
+                <button data-tipo="Manga">Manga</button>
+                <button data-tipo="Manhwa">Manhwa</button>
+                <button data-tipo="Manhua">Manhua</button>
+                <button data-tipo="Novela">Novela</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h3>Capítulos</h3>
+            <div class="chapter-selectors">
+                <button data-capitulos="10">10+ caps</button>
+                <button data-capitulos="30">30+ caps</button>
+                <button data-capitulos="50">50+ caps</button>
+                <button data-capitulos="100">100+ caps</button>
+            </div>
+        </div>
+
+        <div class="filter-section filter-submit-row">
+            <button id="applyFilters" class="trigger-action-btn">Aplicar filtros</button>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <h2 class="block-heading">Biblioteca</h2>
+    <div class="library-grid-wrap">
+        <div class="grid-catalog-layout"></div>
+        <div id="no-results-message" class="empty-state-notice" style="display: none;"></div>
+    </div>
+
+    <!-- Paginación -->
+    <div class="pagination-main-container"></div>
+
+    
+<link rel="stylesheet" href="/static/lect_assets/footer.e39c38319677.css">
+<footer id="nx-footer" class="nx-footer">
+    <div class="nx-footer-links">
+        <a href="/" aria-label="Ir al inicio">INICIO</a>
+        <span class="nx-divider">|</span>
+        <a href="#manga" aria-label="Volver a la sección de manga">VOLVER</a>
+        <span class="nx-divider">|</span>
+        <!-- Enlace DMCA actualizado -->
+        <a href="/dmca/" aria-label="Ir al formulario de DMCA">DMCA</a>
+    </div>
+    <div class="nx-footer-body">
+        <p>
+            <strong>MangaLect</strong> es una plataforma para la <strong>lectura de manga online en español</strong>.
+            Disfruta de una experiencia optimizada con un <strong>lector ligero y responsivo</strong>. Accede a miles
+            de capítulos de manga, manhwa y manhua con actualizaciones diarias.
+        </p>
+    </div>
+</footer>
+    <script src="/static/lect_assets/biblioteca.66620e9e2c08.js" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"115691783f124eb4a49202b7cc8a0c95","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

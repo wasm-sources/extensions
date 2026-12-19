@@ -14,7 +14,6 @@ use url::Url;
 use crate::html::{parse_selector, plain_image_url};
 
 const PBKDF2_ITERATIONS: u32 = 999;
-const JVM_REGEX_STACK_LIMIT: usize = 3000;
 
 static ENCRYPTED_CONTENT_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"var\s+htmlContent\s*=\s*("(?:[^"\\]|\\.)*")\s*;"#).ok());
@@ -61,14 +60,6 @@ pub fn extract_image_urls(
         .and_then(|re| re.captures(html))
         .and_then(|cap| cap.get(1))
         .map(|m| m.as_str());
-
-    if let Some(literal) = encrypted
-        && literal.len() >= JVM_REGEX_STACK_LIMIT
-    {
-        return Err(SourceError::Other(
-            "encrypted content exceeds JVM regex stack limit".to_owned(),
-        ));
-    }
 
     if let (Some(secrets), Some(encrypted)) = (secrets, encrypted)
         && let Ok(fragment_html) = decrypt(encrypted, &secrets.passphrase())

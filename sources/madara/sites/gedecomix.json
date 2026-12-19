@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.en.gedecomix",
     "name": "GEDE Comix",
     "lang": "en",
-    "versionCode": 106065,
+    "versionCode": 106066,
     "contentWarning": 2
   },
   "sites": [
@@ -13,8 +13,19 @@
       "lang": "en",
       "baseUrl": "https://gedecomix.com",
       "chapterMode": "mangaAjax",
-      "mangaDetailsSelectorThumbnail": "div.summary_image img:not([data-eio])",
       "mangaSubString": "porncomic",
+      "genreDirectory": "comics-genre",
+      "mangaDetailsSelectorTitle": ".mc-hero__title",
+      "mangaDetailsSelectorAuthor": ".mc-terms a[href*='/comics-author/']",
+      "mangaDetailsSelectorArtist": ".mc-terms a[href*='/comics-artist/']",
+      "mangaDetailsSelectorStatus": ".mc-hero__chips .mc-tag--status",
+      "mangaDetailsSelectorDescription": ".mc-summary__text",
+      "mangaDetailsSelectorThumbnail": ".mc-hero__cover img",
+      "mangaDetailsSelectorGenre": ".mc-terms a[href*='/comics-genre/']",
+      "mangaDetailsSelectorTag": ".mc-terms a[href*='/comics-tag/']",
+      "altNameSelector": ".mc-hero__alt",
+      "chapterDateSelector": "span.chapter-release-date .timediff",
+      "pageListParseSelector": ".mc-rpage",
       "quirks": [
         "archiveThumbnailWithoutEio"
       ]

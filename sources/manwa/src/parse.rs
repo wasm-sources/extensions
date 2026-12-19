@@ -40,7 +40,7 @@ pub fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
-        .split_whitespace()
+        .split_ascii_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
 }
@@ -189,8 +189,8 @@ pub fn update(doc: &Html, base: &Url, manga: SManga) -> Result<MangaUpdate, Sour
             url: manga.url,
             title: Some(text(title)),
             thumbnail_url,
-            author: author.clone(),
-            artist: author,
+            author,
+            artist: None,
             status,
             genre: Some(genre),
             description,

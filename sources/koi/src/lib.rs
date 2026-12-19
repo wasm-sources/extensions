@@ -320,6 +320,68 @@ impl Koi {
         }]
     }
 
+    async fn wp_rest_page_list(&self, chapter_url: &str) -> Result<Vec<Page>, SourceError> {
+        #[derive(serde::Deserialize)]
+        struct ChapterPost {
+            content: ChapterContent,
+        }
+        #[derive(serde::Deserialize)]
+        struct ChapterContent {
+            rendered: String,
+            protected: bool,
+        }
+        let parsed = Url::parse(chapter_url)
+            .map_err(|err| SourceError::Other(format!("invalid chapter url: {err}")))?;
+        let slug = parsed
+            .path_segments()
+            .and_then(|mut segs| segs.rfind(|s| !s.is_empty()))
+            .ok_or_else(|| SourceError::Other("missing chapter slug".to_owned()))?;
+        let base_url = self.current_base_url();
+        let mut api_url = Url::parse(&format!("{base_url}/wp-json/wp/v2/posts"))
+            .map_err(|err| SourceError::Other(format!("invalid rest url: {err}")))?;
+        api_url
+            .query_pairs_mut()
+            .append_pair("slug", slug)
+            .append_pair("_fields", "content");
+        let response = self
+            .send(Request::get(api_url.to_string()))
+            .await?
+            .success()?;
+        let posts: Vec<ChapterPost> = serde_json::from_str(&response.text())
+            .map_err(|err| SourceError::Other(format!("chapter post json: {err}")))?;
+        let post = posts
+            .into_iter()
+            .next()
+            .ok_or_else(|| SourceError::Other("Không tìm thấy chương".to_owned()))?;
+        if post.content.protected {
+            return Err(SourceError::Other("Chương này yêu cầu mật khẩu".to_owned()));
+        }
+        let base_http = Url::parse(&base_url)
+            .map_err(|err| SourceError::Other(format!("invalid base url: {err}")))?;
+        let doc = Html::parse_fragment(&post.content.rendered);
+        let img_sel = parse_selector("img")?;
+        let mut pages = Vec::new();
+        for img in doc.select(&img_sel) {
+            let Some(src) = img.value().attr("src") else {
+                continue;
+            };
+            let Ok(mut img_url) = parsed.join(src) else {
+                continue;
+            };
+            let _ = img_url.set_scheme(base_http.scheme());
+            if let Some(host) = base_http.host_str() {
+                let _ = img_url.set_host(Some(host));
+            }
+            let index = i32::try_from(pages.len()).unwrap_or(i32::MAX);
+            pages.push(Page {
+                index,
+                url: chapter_url.to_owned(),
+                image_url: Some(img_url.into()),
+            });
+        }
+        Ok(pages)
+    }
+
     async fn fetch_cover(&self, url: &str) -> Result<Fetched, SourceError> {
         let mut response = self.send(Request::get(url)).await?;
         if matches!(response.code, 401 | 404) {
@@ -486,6 +548,9 @@ impl Source for Koi {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let chapter_url = self.chapter_url(chapter);
+        if self.config.has_quirk(Quirk::WpRestPages) {
+            return self.wp_rest_page_list(&chapter_url).await;
+        }
         let response = self.send(Request::get(&chapter_url)).await?.success()?;
         let html = response.text();
         if html.contains(LOGIN_NOTICE) {

@@ -375,8 +375,6 @@ impl Source for Manwa {
             let prefs = self.prefs()?;
             (prefs.base().to_owned(), prefs.image_host.clone())
         };
-        self.get(&base, format!("{base}/static/images/pv.gif"), Fetch::Image)
-            .await?;
         let (doc, base) = self
             .document(&base, format!("{base}{}{image_host}", chapter.url))
             .await?;

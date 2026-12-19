@@ -246,6 +246,40 @@ impl GigaViewer {
         Ok(products)
     }
 
+    fn is_magazine_list(&self, ids: &[String]) -> bool {
+        !self.config.magazines.is_empty()
+            && !ids.is_empty()
+            && ids
+                .iter()
+                .all(|id| self.config.magazines.iter().any(|m| m.url() == *id))
+    }
+
+    async fn fetch_magazine_listings(&self) -> Result<Vec<SManga>, SourceError> {
+        let mut mangas = Vec::new();
+        for magazine in &self.config.magazines {
+            let newest = self
+                .fetch_readable_products(&magazine.database_id, "magazine", 1)
+                .await?
+                .into_iter()
+                .next();
+            if let Some(issue) = newest {
+                let mut memo = serde_json::Map::new();
+                memo.insert(
+                    "path".to_owned(),
+                    serde_json::Value::String(format!("/magazine/{}", issue.id)),
+                );
+                mangas.push(SManga {
+                    url: magazine.url(),
+                    title: Some(magazine.title.clone()),
+                    thumbnail_url: issue.thumbnail_uri,
+                    memo,
+                    ..SManga::default()
+                });
+            }
+        }
+        Ok(mangas)
+    }
+
     fn is_unavailable(&self, product: &ReadableProduct) -> bool {
         product.purchase_info.unavailable
             || (self.config.has_quirk(Quirk::NullStatusUnavailable) && product.status.is_none())
@@ -403,7 +437,11 @@ impl Source for GigaViewer {
             self.config.filter_options.get(state).ok_or_else(|| {
                 SourceError::Other("no collection filter option selected".to_owned())
             })?;
-        let mangas = self.fetch_collection(&option.ids).await?;
+        let mangas = if self.is_magazine_list(&option.ids) {
+            self.fetch_magazine_listings().await?
+        } else {
+            self.fetch_collection(&option.ids).await?
+        };
         Ok(MangasPage {
             mangas,
             has_next_page: false,

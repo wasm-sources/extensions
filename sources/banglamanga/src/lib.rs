@@ -95,7 +95,10 @@ fn query_value(value: &str) -> String {
 }
 
 fn to_smanga(manga: MangaDto) -> SManga {
-    let genre = manga.genres.map(|genres| genres.join(", "));
+    let genre = manga
+        .genres
+        .filter(|g| !g.is_empty())
+        .map(|genres| genres.join(", "));
     SManga {
         url: manga.slug,
         title: Some(manga.title_bn),
@@ -244,24 +247,64 @@ impl Source for BanglaManga {
         let manga_url = manga.map(|manga| format!("{BASE_URL}/manga/{}", manga.url));
         let chapter_urls = chapters
             .iter()
-            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
+            .map(|chapter| Some(format!("{BASE_URL}/read/{}", chapter.url)))
             .collect();
         Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let url = format!(
-            "{API_BASE_URL}/chapters?select=pages&id={}",
-            query_value(&format!("eq.{}", chapter.url))
-        );
-        let results: Vec<ChapterPagesDto> = self.get(&url).await?;
-        let pages = results.into_iter().next().and_then(|result| result.pages);
-        Ok(pages
+        #[derive(serde::Deserialize)]
+        struct ErrorDto {
+            error: Option<String>,
+        }
+        let body = serde_json::json!({ "chapterId": chapter.url }).to_string();
+        let make_req = || {
+            let mut req = Request::post(
+                format!("{BASE_URL}/api/chapter-pages"),
+                body.as_bytes().to_vec(),
+            );
+            req.headers
+                .push(("Content-Type".to_owned(), "application/json".to_owned()));
+            req.headers.push((
+                "Referer".to_owned(),
+                format!("{BASE_URL}/read/{}", chapter.url),
+            ));
+            req
+        };
+        let mut resp = self.net.send(make_req()).await?;
+        if resp.code == 403 {
+            let is_adult = serde_json::from_str::<ErrorDto>(&resp.text())
+                .ok()
+                .and_then(|dto| dto.error)
+                .as_deref()
+                == Some("adult");
+            if !is_adult {
+                return Err(SourceError::Http { code: 403 });
+            }
+            let mut consent = Request::post(
+                format!("{BASE_URL}/api/adult-consent"),
+                br#"{"adult":true}"#.to_vec(),
+            );
+            consent
+                .headers
+                .push(("Content-Type".to_owned(), "application/json".to_owned()));
+            consent.headers.push((
+                "Referer".to_owned(),
+                format!("{BASE_URL}/read/{}", chapter.url),
+            ));
+            let _ = self.net.send(consent).await?;
+            resp = self.net.send(make_req()).await?;
+        }
+        let resp = resp.success()?;
+        let result: ChapterPagesDto = serde_json::from_str(&resp.text())
+            .map_err(|err| SourceError::Other(format!("chapter pages json: {err}")))?;
+        Ok(result
+            .pages
             .unwrap_or_default()
             .into_iter()
             .enumerate()
-            .map(|(index, page)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
+            .map(|(idx, page)| Page {
+                index: i32::try_from(idx).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
             })

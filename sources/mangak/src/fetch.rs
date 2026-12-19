@@ -51,9 +51,18 @@ impl MangaK {
 
     pub async fn fetch_chapter_images(&self, url: &str) -> Result<Vec<String>, SourceError> {
         let page: Option<ChapterPage> = self.get_page(url).await?;
-        page.and_then(|page| page.page_props.initial_chapter)
-            .map(|chapter| chapter.images)
-            .ok_or_else(|| other("Could not find pages"))
+        let images = page
+            .and_then(|page| page.page_props.initial_chapter)
+            .and_then(|chapter| {
+                if !chapter.images.is_empty() {
+                    Some(chapter.images)
+                } else if !chapter.pages.is_empty() {
+                    Some(chapter.pages.into_iter().map(|item| item.url).collect())
+                } else {
+                    None
+                }
+            });
+        images.ok_or_else(|| other("Could not find pages"))
     }
 
     pub async fn fetch_chapters(

@@ -10,6 +10,7 @@ pub enum Quirk {
     ExcludeNovels,
     PanomicPasscode,
     MeDamTruyenLayout,
+    WpRestPages,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]

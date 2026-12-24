@@ -131,6 +131,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             image_url: Some(
                 resolve(base, element.attr("src")).map_or_else(String::new, Into::into),
             ),
+            music_key: None,
         })
         .collect())
 }

@@ -192,6 +192,7 @@ impl Killsixbilliondemons {
                         date_upload: 0,
                         scanlator: None,
                         memo: Map::new(),
+                        ..Default::default()
                     });
                 }
                 chapter_index += 1.0;
@@ -236,6 +237,7 @@ impl Killsixbilliondemons {
                     date_upload: 0,
                     scanlator: None,
                     memo: Map::new(),
+                    ..Default::default()
                 });
             }
             let next = parse_selector(".paginav-next a")?;
@@ -386,6 +388,7 @@ impl Source for Killsixbilliondemons {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -456,6 +459,7 @@ impl Source for Killsixbilliondemons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

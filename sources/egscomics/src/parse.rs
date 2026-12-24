@@ -52,6 +52,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             date_upload: parse_date(date),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -81,6 +82,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

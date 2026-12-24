@@ -48,6 +48,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: id_memo(&self.id),
+            ..Default::default()
         })
     }
 }
@@ -112,6 +113,7 @@ impl TitleDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: id_memo(&self.id),
+            ..Default::default()
         }
     }
 
@@ -230,6 +232,7 @@ impl ChapterDto {
             chapter_number: self.number.unwrap_or(-1.0),
             scanlator: self.group.as_ref().map(|group| group.name.clone()),
             memo: Map::new(),
+            ..Default::default()
         })
     }
 }

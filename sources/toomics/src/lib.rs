@@ -1,7 +1,11 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
+mod messages;
+use base64::{Engine, engine::general_purpose::STANDARD};
+use ext_common::api::{ChapterThumbnail, ContentAccess, ContentRating, ReadingMode};
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock};
 
 use async_trait::async_trait;
@@ -20,7 +24,7 @@ use url::Url;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://global.toomics.com";
-const SOURCE_NAME: &str = "Toomics (Only free chapters)";
+const SOURCE_NAME: &str = "Toomics";
 const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 static UNICODE_RE: LazyLock<Option<Regex>> =
@@ -54,6 +58,41 @@ struct SearchHtml {
     html: String,
 }
 
+#[derive(Deserialize)]
+struct SearchResponse {
+    #[serde(rename = "searchResult")]
+    result: SearchResult,
+}
+#[derive(Deserialize)]
+struct SearchResult {
+    hits: Hits,
+}
+#[derive(Deserialize)]
+struct Hits {
+    total: Total,
+    hits: Vec<Hit>,
+}
+#[derive(Deserialize)]
+struct Total {
+    value: i32,
+}
+#[derive(Deserialize)]
+struct Hit {
+    #[serde(rename = "_source")]
+    series: Series,
+}
+#[derive(Deserialize)]
+struct Series {
+    toon_idx: i64,
+    title: String,
+    image: Cover,
+}
+#[derive(Deserialize)]
+struct Cover {
+    adult_thumbnail: Option<String>,
+    general_thumbnail: Option<String>,
+}
+
 const SOURCE_IDS: &[(&str, i64)] = &[
     ("de", 4_230_797_637_510_582_729),
     ("en", 7_004_582_542_854_505_662),
@@ -64,11 +103,14 @@ const SOURCE_IDS: &[(&str, i64)] = &[
     ("pt-BR", 4_488_498_756_724_948_818),
     ("zh-Hans", 2_191_753_978_421_234_924),
     ("zh-Hant", 371_640_888_113_435_809),
+    ("ja", 7_668_741_560_632_802_530),
+    ("th", 3_677_217_552_690_782_373),
 ];
 
 pub struct ToomicsGlobal {
     info: SourceInfo,
     net: Net,
+    show_locked: AtomicBool,
 }
 
 impl ToomicsGlobal {
@@ -84,12 +126,13 @@ impl ToomicsGlobal {
                 name: SOURCE_NAME.to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
-                is_configurable: false,
+                is_configurable: true,
                 display_name: format!("{SOURCE_NAME} ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            show_locked: AtomicBool::new(false),
         }
     }
 
@@ -97,7 +140,7 @@ impl ToomicsGlobal {
         match self.info.lang.as_str() {
             "zh-Hans" => "sc",
             "zh-Hant" => "tc",
-            "es-419" => "mx",
+            "es" | "es-419" => "esp",
             "pt-BR" => "por",
             other => other,
         }
@@ -113,13 +156,33 @@ impl ToomicsGlobal {
         self.net.send(self.request(url)).await?.success()
     }
 
+    async fn document(&self, path: &str) -> Result<Response, SourceError> {
+        let response = self.get(&format!("{BASE_URL}{path}")).await?;
+        if !has_element(
+            &Html::parse_document(&response.text()),
+            r#"a[onclick*="setFamilyMode('N'"]"#,
+        ) {
+            return Ok(response);
+        }
+        let mut url = Url::parse(&format!(
+            "{BASE_URL}/{}/index/set_display/",
+            self.site_lang()
+        ))
+        .map_err(|e| SourceError::Other(e.to_string()))?;
+        url.query_pairs_mut()
+            .append_pair("display", "A")
+            .append_pair("return", path);
+        self.get(url.as_str()).await
+    }
+
     async fn manga_list(&self, path: &str) -> Result<MangasPage, SourceError> {
-        let url = format!("{BASE_URL}/{}/webtoon/{path}", self.site_lang());
-        let response = self.get(&url).await?;
+        let response = self
+            .document(&format!("/{}/webtoon/{path}", self.site_lang()))
+            .await?;
         let doc = Html::parse_document(&response.text());
         let base = page_base(&response)?;
         Ok(MangasPage {
-            mangas: parse_manga_list(&doc, &base)?,
+            mangas: parse_manga_list(&doc, &base, self.site_lang())?,
             has_next_page: false,
         })
     }
@@ -136,19 +199,35 @@ impl Source for ToomicsGlobal {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(Vec::new())
+        Ok(vec![Filter::Header {
+            name: messages::filter_hint(&self.info.lang).into(),
+        }])
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        let text = messages::localized(&self.info.lang);
+        Ok(vec![Preference::SwitchPreference {
+            key: Some("pref_show_locked".into()),
+            title: Some(text.title.into()),
+            summary: Some(text.summary.into()),
+            visible: true,
+            enabled: true,
+            current_value: Some(self.show_locked.load(Ordering::Relaxed)),
+            default: false,
+        }])
     }
 
     async fn set_preference(
         &self,
-        _position: usize,
-        _value: PrefValue,
+        position: usize,
+        value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        if position == 0
+            && let PrefValue::Bool(show) = value
+        {
+            self.show_locked.store(show, Ordering::Relaxed);
+        }
+        self.preferences().await
     }
 
     async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
@@ -161,20 +240,52 @@ impl Source for ToomicsGlobal {
 
     async fn search(
         &self,
-        _page: i32,
+        page: i32,
         query: &str,
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let url = format!("{BASE_URL}/{}/webtoon/ajax_search", self.site_lang());
-        let body = url::form_urlencoded::Serializer::new(String::new())
-            .append_pair("toonData", query)
-            .finish();
-        let request = Request::post(url, body.into_bytes())
-            .header("Content-Type", "application/x-www-form-urlencoded")
-            .header("X-Requested-With", "XMLHttpRequest")
-            .header("Referer", format!("{BASE_URL}/{}", self.site_lang()))
-            .header("User-Agent", USER_AGENT);
+        if query.is_empty() {
+            return self.popular(page).await;
+        }
+        let lang = self.site_lang();
+        let mut url = Url::parse(&format!("{BASE_URL}/{lang}/webtoon/get_search_data_v2"))
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        url.query_pairs_mut()
+            .append_pair("keyword", query)
+            .append_pair("page", &page.to_string());
+        let request = self
+            .request(url.as_str())
+            .header("X-Requested-With", "XMLHttpRequest");
         let response = self.net.send(request).await?.success()?;
+        if let Ok(dto) = serde_json::from_slice::<SearchResponse>(&response.body) {
+            let hits = dto.result.hits;
+            let mangas = hits
+                .hits
+                .into_iter()
+                .map(|hit| {
+                    let series = hit.series;
+                    let image = series.image;
+                    SManga {
+                        url: format!("/{lang}/webtoon/episode/toon/{}/search/Y", series.toon_idx),
+                        title: Some(series.title),
+                        thumbnail_url: image
+                            .adult_thumbnail
+                            .into_iter()
+                            .chain(image.general_thumbnail)
+                            .find(|url| {
+                                !std::path::Path::new(url)
+                                    .extension()
+                                    .is_some_and(|ext| ext.eq_ignore_ascii_case("webm"))
+                            }),
+                        ..SManga::default()
+                    }
+                })
+                .collect();
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: page.saturating_mul(20) < hits.total.value,
+            });
+        }
         let dto: SearchDto = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(error.to_string()))?;
         let html = clear_html(&dto.webtoon.html);
@@ -202,10 +313,21 @@ impl Source for ToomicsGlobal {
             .ok_or_else(|| SourceError::Other("Could not find manga title".to_owned()))?;
         manga.title = Some(title);
         let creators: Vec<String> = select_text(header, "a[href*='searchtype=author']");
-        if let (Some(artist), Some(author)) = (creators.first(), creators.last()) {
-            manga.artist = Some(artist.clone());
-            manga.author = Some(author.clone());
-        }
+        manga.author = creators.first().cloned();
+        manga.artist = creators.last().cloned();
+        manga.status = if has_element(&doc, "#all-step1 h1 span") {
+            1
+        } else {
+            2
+        };
+        manga.reading_mode = Some(ReadingMode::LongStrip);
+        manga.content_rating =
+            first_in(header, "a[data-toon-adult-yn=Y]").map(|_| ContentRating::Adults);
+        let base = page_base(&response)?;
+        manga.banner = header
+            .select(&selector("img.object-cover")?)
+            .last()
+            .map(|img| abs_url(&base, img, "src"));
         let genres: Vec<String> = first_in(header, "h2 + div li:nth-child(2)")
             .map(jsoup_text)
             .map_or_else(Vec::new, |text| {
@@ -213,14 +335,28 @@ impl Source for ToomicsGlobal {
             });
         let tags = attribute_values(header, "a[data-tag-name]", "data-tag-name");
         manga.genre = join_distinct(genres.into_iter().chain(tags));
-        manga.description = first_in(header, ".break-noraml.text-xs").map(jsoup_text);
+        manga.genres = manga.effective_genres();
+        manga.description = first_in(header, ".break-noraml.text-xs")
+            .map(jsoup_text)
+            .filter(|t| !t.is_empty())
+            .map(|t| ext_common::markdown::escape_markdown(&t));
         manga.thumbnail_url = first(&doc, "head meta[property='og:image']")
             .and_then(|meta| meta.attr("content"))
             .map(str::to_owned);
         manga.initialized = true;
-        let mut chapters = parse_chapter_list(&doc, &self.info.lang)?;
+        let mut chapters = parse_chapter_list(
+            &doc,
+            &self.info.lang,
+            self.site_lang(),
+            self.show_locked.load(Ordering::Relaxed),
+            &base,
+        )?;
         chapters.reverse();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -238,41 +374,66 @@ impl Source for ToomicsGlobal {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let url = format!("{BASE_URL}{}", chapter.url);
-        let mut response = self.get(&url).await?;
-        if has_element(
-            &Html::parse_document(&response.text()),
-            "div.section_age_verif",
-        ) {
-            let display = format!(
-                "{BASE_URL}/{}/index/set_display/?display=A&return=%2F{}",
-                self.site_lang(),
-                self.site_lang()
-            );
-            self.get(&display).await?;
-            response = self.get(&url).await?;
-            if has_element(
-                &Html::parse_document(&response.text()),
-                "div.section_age_verif",
-            ) {
-                return Err(SourceError::Other("Verify age via WebView".to_owned()));
+        let messages = messages::localized(&self.info.lang);
+        if chapter
+            .memo
+            .get("locked")
+            .and_then(serde_json::Value::as_bool)
+            == Some(true)
+        {
+            return Err(SourceError::Other(messages.locked.into()));
+        }
+        if chapter
+            .memo
+            .get("pass")
+            .and_then(serde_json::Value::as_bool)
+            == Some(true)
+        {
+            let id = chapter
+                .url
+                .rsplit('/')
+                .next()
+                .and_then(|v| v.parse::<i64>().ok())
+                .ok_or(SourceError::NotFound)?;
+            let response = self
+                .net
+                .send(
+                    self.request(&format!(
+                        "{BASE_URL}/{}/webtoon/episode/toon/{id}/search/Y",
+                        self.site_lang()
+                    ))
+                    .header("Cache-Control", "no-cache"),
+                )
+                .await?
+                .success()?;
+            let available = Html::parse_document(&response.text())
+                .select(&selector("a.js-episode-link")?)
+                .filter_map(|a| a.attr("onclick"))
+                .any(|s| s.contains("location.href=") && s.contains(&chapter.url));
+            if !available {
+                return Err(SourceError::Other(messages.locked.into()));
             }
         }
+        let response = self.document(&chapter.url).await?;
         let doc = Html::parse_document(&response.text());
-        let page_url = first(&doc, "head meta[property='og:url']")
-            .and_then(|meta| meta.attr("content"))
-            .unwrap_or_default()
-            .to_owned();
-        let sel = selector("div[id^=load_image_] img")?;
-        Ok(doc
-            .select(&sel)
+        if has_element(&doc, "div.section_age_verif") {
+            return Err(SourceError::Other(messages.age.into()));
+        }
+        let base = page_base(&response)?;
+        let pages: Vec<_> = doc
+            .select(&selector("div[id^=load_image_] img[data-src]")?)
             .enumerate()
-            .map(|(index, image)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: page_url.clone(),
-                image_url: image.attr("data-src").map(str::to_owned),
+            .map(|(i, img)| Page {
+                index: i32::try_from(i).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: Some(abs_url(&base, img, "data-src")),
+                music_key: None,
             })
-            .collect())
+            .collect();
+        if pages.is_empty() {
+            return Err(SourceError::Other(messages.locked.into()));
+        }
+        Ok(pages)
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
@@ -285,9 +446,7 @@ impl Source for ToomicsGlobal {
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = self.image_url(page).await?;
-        let request = Request::get(&url)
-            .header("Referer", page.url.clone())
-            .header("User-Agent", USER_AGENT);
+        let request = self.request(&url);
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
             let _ = sender.send(100).await;
@@ -365,10 +524,10 @@ fn page_base(response: &Response) -> Result<Url, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid url {}: {error}", response.url)))
 }
 
-fn parse_manga_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
-    let cards = selector("li div.visual a")?;
+fn parse_manga_list(doc: &Html, base: &Url, lang: &str) -> Result<Vec<SManga>, SourceError> {
+    let cards = selector("li > div.visual a[href]")?;
     let images = selector("img")?;
-    let titles = selector("h4[class$=title]")?;
+    let titles = selector("h4.title")?;
     let mut mangas = Vec::new();
     for card in doc.select(&cards) {
         if card.select(&images).next().is_none() {
@@ -377,18 +536,13 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> 
         let Some(title_element) = card.select(&titles).next() else {
             continue;
         };
-        let thumbnail = card.select(&images).next().and_then(|image| {
-            image
-                .attr("data-original")
-                .or_else(|| image.attr("src"))
-                .map(str::to_owned)
-        });
+        let thumbnail = card.select(&images).next().map(|img| image_url(base, img));
         let href = abs_url(base, card, "href");
-        let Some(path) = href.strip_prefix(BASE_URL) else {
+        let Some(id) = href.rsplit('/').next().and_then(|v| v.parse::<i64>().ok()) else {
             continue;
         };
         mangas.push(SManga {
-            url: format!("{path}/search/Y"),
+            url: format!("/{lang}/webtoon/episode/toon/{id}/search/Y"),
             title: Some(own_text(title_element)),
             thumbnail_url: thumbnail,
             ..SManga::default()
@@ -457,55 +611,127 @@ fn detail_header(doc: &Html) -> Result<ElementRef<'_>, SourceError> {
         .ok_or_else(|| SourceError::Other("Could not find manga details header".to_owned()))
 }
 
-fn parse_chapter_list(doc: &Html, lang: &str) -> Result<Vec<SChapter>, SourceError> {
-    let items = selector("li.normal_ep")?;
-    let free = selector(".coin-type1")?;
-    let reread = selector(".coin-type6")?;
-    let numbers = selector("div.cell-num")?;
-    let titles = selector("div.cell-title strong")?;
-    let links = selector("a")?;
-    let times = selector("div.cell-time time")?;
+fn image_url(base: &Url, img: ElementRef<'_>) -> String {
+    abs_url(
+        base,
+        img,
+        if img.attr("data-original").is_some() {
+            "data-original"
+        } else {
+            "src"
+        },
+    )
+}
+
+fn decoded(link: ElementRef<'_>, key: &str) -> Result<String, SourceError> {
+    link.attr(key)
+        .and_then(|v| STANDARD.decode(v).ok())
+        .and_then(|bytes| String::from_utf8(bytes).ok())
+        .ok_or_else(|| SourceError::Other(format!("Missing or invalid {key}")))
+}
+
+fn parse_chapter_list(
+    doc: &Html,
+    lang: &str,
+    site: &str,
+    show_locked: bool,
+    base: &Url,
+) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
-    for item in doc.select(&items) {
-        if item.select(&free).next().is_none() && item.select(&reread).next().is_none() {
+    for item in doc.select(&selector("li.normal_ep")?) {
+        let link = first_in(item, "a.js-episode-link").ok_or(SourceError::NotFound)?;
+        let locked = !link
+            .attr("onclick")
+            .is_some_and(|v| v.contains("location.href="));
+        if locked && !show_locked {
             continue;
         }
-        let number = item
-            .select(&numbers)
-            .next()
-            .map_or_else(String::new, jsoup_text);
-        let number_text = if number.is_empty() {
-            String::new()
-        } else {
-            format!("{number} - ")
-        };
-        let title = item
-            .select(&titles)
-            .next()
-            .map_or_else(String::new, own_text);
-        let Some(link) = item
-            .select(&links)
-            .next()
-            .and_then(|link| link.attr("onclick"))
-        else {
-            continue;
-        };
-        let url = link.split_once("href='").map_or(link, |(_, rest)| rest);
-        let url = url.split('\'').next().unwrap_or(url).to_owned();
-        let date_text = item
-            .select(&times)
-            .next()
-            .map_or_else(String::new, jsoup_text);
+        let label = first_in(item, "div.cell-num").map_or_else(String::new, jsoup_text);
+        let title = first_in(item, "div.cell-title strong").map_or_else(String::new, own_text);
+        let number = decoded(link, "data-v")?;
+        let code = decoded(link, "data-c")?;
+        let series = decoded(link, "data-e")?;
+        let date = first_in(item, "div.cell-time time").map_or_else(String::new, jsoup_text);
+        let mut memo = serde_json::Map::new();
+        memo.insert("locked".into(), locked.into());
+        memo.insert(
+            "pass".into(),
+            first_in(item, "[data-event-countdown-end-date]")
+                .is_some()
+                .into(),
+        );
         chapters.push(SChapter {
-            url,
-            name: format!("{number_text}{title}"),
-            chapter_number: number.parse::<f32>().unwrap_or(-1.0),
-            date_upload: parse_date(lang, &date_text),
-            scanlator: Some("Toomics".to_owned()),
+            url: format!("/{site}/webtoon/detail/code/{code}/ep/{number}/toon/{series}"),
+            name: if label.is_empty() {
+                title
+            } else {
+                format!("{label} - {title}")
+            },
+            chapter_number: number
+                .parse()
+                .map_err(|_| SourceError::Other("Invalid episode number".into()))?,
+            number: Some(number),
+            scanlator: Some("Toomics".into()),
+            scanlators: vec!["Toomics".into()],
+            date_upload: episode_date(lang, &date),
+            memo,
+            thumbnail: first_in(item, "div.thumb img").map(|i| ChapterThumbnail {
+                url: image_url(base, i),
+                aspect_ratio: 5.0 / 3.0,
+            }),
+            content_access: if locked {
+                ContentAccess::Locked
+            } else if first_in(item, ".coin-type1").is_some() {
+                ContentAccess::Open
+            } else {
+                ContentAccess::Unlocked
+            },
+            note: if locked {
+                item.select(&selector("div.cell-coin :not(em)")?)
+                    .last()
+                    .map(own_text)
+            } else {
+                None
+            },
             ..SChapter::default()
         });
     }
     Ok(chapters)
+}
+
+fn episode_date(lang: &str, text: &str) -> i64 {
+    let parts = match lang {
+        "de" => day_dot_month_year(
+            text,
+            &[
+                "jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez",
+            ],
+        ),
+        "fr" => day_month_dot_year(
+            text,
+            &[
+                "jan", "fév", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov",
+                "déc",
+            ],
+        ),
+        "pt-BR" => day_de_month_de_year(
+            text,
+            &[
+                "jan", "fev", "mar", "abr", "maio", "jun", "jul", "ago", "set", "out", "nov", "dez",
+            ],
+        ),
+        "es" | "es-419" => day_month_comma_year(
+            text,
+            &[
+                "en", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic",
+            ],
+        ),
+        "ja" | "th" => numeric_date(text),
+        _ => None,
+    };
+    parts
+        .and_then(|(y, m, d)| Local.with_ymd_and_hms(y, m, d, 0, 0, 0).earliest())
+        .map_or_else(|| parse_date(lang, text), |t| t.timestamp_millis())
 }
 
 fn has_element(doc: &Html, css: &str) -> bool {
@@ -559,8 +785,9 @@ fn percent_decode(value: &str) -> String {
     while index < bytes.len() {
         match bytes[index] {
             b'%' if index + 2 < bytes.len() => {
-                let hex = &value[index + 1..index + 3];
-                if let Ok(decoded) = u8::from_str_radix(hex, 16) {
+                if let Some(hex) = value.get(index + 1..index + 3)
+                    && let Ok(decoded) = u8::from_str_radix(hex, 16)
+                {
                     out.push(decoded);
                     index += 3;
                 } else {

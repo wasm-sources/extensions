@@ -112,6 +112,7 @@ impl EntryDto {
                 .and_then(|seconds| seconds.checked_mul(1000))
                 .unwrap_or(0),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -271,6 +272,7 @@ impl SunshineButterflyScans {
                         "https://lh3.googleusercontent.com/d/{}=w{}",
                         file.id, file.image_media_metadata.width
                     )),
+                    music_key: None,
                 })
                 .collect())
         } else {
@@ -284,6 +286,7 @@ impl SunshineButterflyScans {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(data.link.clone()),
+                    music_key: None,
                 })
                 .collect())
         }
@@ -446,6 +449,7 @@ impl Source for SunshineButterflyScans {
         Ok(MangaUpdate {
             manga: group[0].to_smanga(),
             chapters: group.iter().map(EntryDto::to_schapter).collect(),
+            related: None,
         })
     }
 

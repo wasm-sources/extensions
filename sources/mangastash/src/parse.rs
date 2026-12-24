@@ -68,6 +68,7 @@ fn card_to_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -130,6 +131,7 @@ pub fn series(doc: &Html, base: &Url, manga: &SManga) -> Result<SeriesDetails, S
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         },
         chapters,
     })
@@ -242,6 +244,7 @@ fn chapters(page: ElementRef<'_>, base: &Url) -> Result<Vec<SChapter>, SourceErr
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             }
         })
         .collect();
@@ -258,6 +261,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, image, "data-src")),
+            music_key: None,
         })
         .collect())
 }

@@ -53,6 +53,7 @@ fn smanga(url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -167,6 +168,7 @@ pub fn chapter(slug: &str, item: &ChapterItem, now: i64) -> SChapter {
         scanlator: None,
         date_upload: relative_date(item.published_at.as_deref(), now),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

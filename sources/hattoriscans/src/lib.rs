@@ -260,6 +260,7 @@ fn to_schapter(dto: &ChapterDto, manga_slug: &str) -> SChapter {
         scanlator: None,
         date_upload: parse_iso_ms(dto.release_date.as_deref()),
         memo,
+        ..Default::default()
     }
 }
 
@@ -676,6 +677,7 @@ impl Source for HattoriScans {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -707,6 +709,7 @@ impl Source for HattoriScans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(resolved.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

@@ -361,12 +361,14 @@ impl Source for GalleryEpic {
             scanlator: None,
             date_upload: parse_instant(gallery.created_at()),
             memo: Map::new(),
+            ..Default::default()
         };
         let mut manga = gallery.to_manga(manga, self.lang())?;
         manga.initialized = true;
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -393,6 +395,7 @@ impl Source for GalleryEpic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{IMAGE_CDN}/{uuid}")),
+                music_key: None,
             })
             .collect())
     }

@@ -1,8 +1,8 @@
 use chrono::DateTime;
 use ext_common::api::{Page, SChapter, SManga, UpdateStrategy};
+use ext_common::markdown::MarkdownDescription;
 use serde_json::{Map, Value};
 
-use crate::description::clean;
 use crate::dto::{BrowseComic, ChapterDto, ComicData, Label, PageListData};
 
 const STATUS_UNKNOWN: i32 = 0;
@@ -25,25 +25,29 @@ pub fn browse(comic: BrowseComic) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
-pub fn details(data: ComicData) -> SManga {
+pub fn details(data: ComicData, base_url: &str) -> SManga {
     let titles = titles(data.md_titles.as_ref());
     let genre = genres(&data);
-    let text = description(&data.desc, &titles);
+    let author = join_names(&data.authors);
+    let artist = join_names(&data.artists);
+    let text = build_description(&data, &titles, base_url);
     SManga {
         url: data.slug,
         title: Some(data.title),
-        thumbnail_url: Some(data.default_thumbnail),
-        author: Some(join_names(&data.authors)),
-        artist: Some(join_names(&data.artists)),
-        description: Some(text),
-        genre: Some(genre),
+        thumbnail_url: data.default_thumbnail,
+        author: (!author.is_empty()).then_some(author),
+        artist: (!artist.is_empty()).then_some(artist),
+        description: text,
+        genre: (!genre.is_empty()).then_some(genre),
         status: status(data.status, data.translation_completed),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -54,10 +58,11 @@ pub fn chapter(slug: &str, chapter: &ChapterDto) -> SChapter {
             chapter.hid, chapter.chap, chapter.lang
         ),
         name: chapter_name(chapter),
-        chapter_number: -1.0,
+        chapter_number: chapter.chap.parse::<f32>().unwrap_or(-1.0),
         scanlator: (!chapter.group_name.is_empty()).then(|| chapter.group_name.join(", ")),
         date_upload: parse_date(&chapter.created_at),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -70,6 +75,7 @@ pub fn pages(data: PageListData) -> Vec<Page> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image.url),
+            music_key: None,
         })
         .collect()
 }
@@ -95,16 +101,22 @@ fn status(status: i32, translation_completed: bool) -> i32 {
 
 fn genres(data: &ComicData) -> String {
     let mut genres: Vec<String> = Vec::new();
-    match data.country.as_str() {
-        "jp" => genres.push("Manga".to_owned()),
-        "cn" => genres.push("Manhua".to_owned()),
-        "ko" => genres.push("Manhwa".to_owned()),
+    match data.country.as_deref().map(str::to_lowercase).as_deref() {
+        Some("jp") => genres.push("Manga".to_owned()),
+        Some("cn") => genres.push("Manhua".to_owned()),
+        Some("kr") => genres.push("Manhwa".to_owned()),
         _ => {}
     }
-    match data.content_rating.as_str() {
-        "suggestive" => genres.push("Content Rating: Suggestive".to_owned()),
-        "erotica" => genres.push("Content Rating: Erotica".to_owned()),
+    match data.content_rating.as_deref() {
+        Some("suggestive") => genres.push("Content Rating: Suggestive".to_owned()),
+        Some("erotica") => genres.push("Content Rating: Erotica".to_owned()),
         _ => {}
+    }
+    if let Some(demo) = data.demographic.as_deref().filter(|d| !d.is_empty()) {
+        let mut chars = demo.chars();
+        if let Some(first) = chars.next() {
+            genres.push(format!("{}{}", first.to_uppercase(), chars.as_str()));
+        }
     }
     genres.extend(
         data.md_comic_md_genres
@@ -126,17 +138,113 @@ fn titles(value: Option<&Value>) -> Vec<String> {
         .collect()
 }
 
-fn description(desc: &str, titles: &[String]) -> String {
-    let mut text = clean(desc);
-    if !titles.is_empty() {
-        text.push_str("\n\n Alternative Titles: \n");
-        for title in titles {
-            text.push_str("- ");
-            text.push_str(title.trim());
-            text.push('\n');
-        }
+fn json_str(value: Option<&Value>, key: &str) -> Option<String> {
+    value?
+        .as_object()?
+        .get(key)?
+        .as_str()
+        .map(str::to_owned)
+        .filter(|s| !s.is_empty())
+}
+
+fn build_description(data: &ComicData, alt_titles: &[String], base_url: &str) -> Option<String> {
+    let mut md = MarkdownDescription::default();
+    let mut stats_parts = Vec::new();
+    if data.rating_count > 0
+        && let Some(score) = data.rating.as_deref().and_then(|r| r.parse::<f64>().ok())
+    {
+        let normalized = (score / 2.0).clamp(0.0, 5.0);
+        #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        let filled = normalized.round() as usize;
+        let empty = 5usize.saturating_sub(filled);
+        stats_parts.push(format!(
+            "{}{} {score} ({})",
+            "★".repeat(filled),
+            "☆".repeat(empty),
+            data.rating_count
+        ));
     }
-    text.trim().to_owned()
+    stats_parts.push(format!("🔖 {}", data.followers));
+    md.info(&stats_parts.join(" · "));
+
+    if let Some(html) = data.description_html.as_deref() {
+        md.description_html(html, base_url, false);
+    }
+    md.alt_titles(alt_titles, "Alternative Titles");
+
+    let mut has_extra = false;
+    let year_str = data.year.filter(|&y| y > 0).map(|y| y.to_string());
+    let publishers: Vec<String> = data
+        .manga_updates
+        .as_ref()
+        .map(|mu| {
+            mu.publishers
+                .iter()
+                .map(|p| p.publisher.title.clone())
+                .collect()
+        })
+        .unwrap_or_default();
+    let pub_str = (!publishers.is_empty()).then(|| publishers.join(", "));
+    let anime_start = json_str(data.anime.as_ref(), "start");
+    let anime_end = json_str(data.anime.as_ref(), "end");
+    if year_str.is_some() || pub_str.is_some() || anime_start.is_some() || anime_end.is_some() {
+        md.separator();
+        md.field("Published", year_str.as_deref());
+        md.field("Publishers", pub_str.as_deref());
+        md.field("Anime start", anime_start.as_deref());
+        md.field("Anime end", anime_end.as_deref());
+        has_extra = true;
+    }
+
+    let mu_id = json_str(data.links.as_ref(), "mu").filter(|id| id.len() == 7);
+    let ext_links: Vec<(String, String)> = [
+        ("Official English", json_str(data.links.as_ref(), "engtl")),
+        ("Raw", json_str(data.links.as_ref(), "raw")),
+        (
+            "AniList",
+            json_str(data.links.as_ref(), "al").map(|id| format!("https://anilist.co/manga/{id}")),
+        ),
+        (
+            "MyAnimeList",
+            json_str(data.links.as_ref(), "mal")
+                .map(|id| format!("https://myanimelist.net/manga/{id}")),
+        ),
+        (
+            "MangaUpdates",
+            mu_id.map(|id| format!("https://www.mangaupdates.com/series/{id}")),
+        ),
+        (
+            "Kitsu",
+            json_str(data.links.as_ref(), "kt").map(|id| format!("https://kitsu.app/manga/{id}")),
+        ),
+        (
+            "Anime-Planet",
+            json_str(data.links.as_ref(), "ap")
+                .map(|id| format!("https://www.anime-planet.com/manga/{id}")),
+        ),
+        (
+            "NovelUpdates",
+            json_str(data.links.as_ref(), "nu")
+                .map(|id| format!("https://www.novelupdates.com/series/{id}")),
+        ),
+        (
+            "BookWalker",
+            json_str(data.links.as_ref(), "bw").map(|id| format!("https://bookwalker.jp/{id}")),
+        ),
+        ("Amazon", json_str(data.links.as_ref(), "amz")),
+        ("CDJapan", json_str(data.links.as_ref(), "cdj")),
+        ("eBookJapan", json_str(data.links.as_ref(), "ebj")),
+    ]
+    .into_iter()
+    .filter_map(|(name, url)| url.map(|u| (name.to_owned(), u)))
+    .collect();
+    if !ext_links.is_empty() {
+        if !has_extra {
+            md.separator();
+        }
+        md.links(&ext_links, "Links");
+    }
+    md.build()
 }
 
 fn chapter_name(chapter: &ChapterDto) -> String {

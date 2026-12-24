@@ -288,6 +288,7 @@ impl Source for D9Comics {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters: vec![comic.to_schapter()],
+                related: None,
             });
         }
         let id = manga
@@ -315,6 +316,7 @@ impl Source for D9Comics {
                 .into_iter()
                 .map(crate::dto::ComicDto::to_schapter)
                 .collect(),
+            related: None,
         })
     }
 
@@ -354,6 +356,7 @@ impl Source for D9Comics {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 })
             })
             .collect()

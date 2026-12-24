@@ -289,6 +289,7 @@ impl Source for DropeScan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -323,6 +324,7 @@ impl Source for DropeScan {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url(&page.path())),
+                music_key: None,
             })
             .collect())
     }
@@ -499,6 +501,7 @@ impl ObraDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -631,6 +634,7 @@ impl ChapterDto {
                 .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

@@ -410,6 +410,7 @@ impl ChapterDto {
             scanlator: self.publisher_names.clone(),
             date_upload,
             memo,
+            ..Default::default()
         }
     }
 }

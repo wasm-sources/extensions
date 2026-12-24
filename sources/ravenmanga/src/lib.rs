@@ -256,6 +256,7 @@ fn collect_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> 
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, image, "src").trim().to_owned()),
+            music_key: None,
         })
         .collect())
 }
@@ -348,6 +349,7 @@ impl Source for RavenManga {
         Ok(MangaUpdate {
             manga: parse_details(&document)?,
             chapters: parse_chapters(&document, (self.now)())?,
+            related: None,
         })
     }
 

@@ -336,6 +336,7 @@ fn chapter_from_element(
         scanlator: None,
         date_upload: parse_date(spans.get(1).map(String::as_str), now_ms),
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -477,6 +478,7 @@ impl Source for Dokiraw {
         Ok(MangaUpdate {
             manga: manga_details(&doc, &base, &manga)?,
             chapters: chapters(&doc, &base, (self.now)())?,
+            related: None,
         })
     }
 
@@ -513,6 +515,7 @@ impl Source for Dokiraw {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(final_url),
+                    music_key: None,
                 }
             })
             .collect())

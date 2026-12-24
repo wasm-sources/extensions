@@ -140,6 +140,7 @@ fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, Sou
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -169,6 +170,7 @@ fn parse_manga_details(document: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -195,6 +197,7 @@ fn parse_chapters(document: &Html, manga_url: &str) -> Result<Vec<SChapter>, Sou
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect())
 }
@@ -313,6 +316,7 @@ impl Source for MissKon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -341,6 +345,7 @@ impl Source for MissKon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "data-src")),
+                music_key: None,
             })
             .collect())
     }

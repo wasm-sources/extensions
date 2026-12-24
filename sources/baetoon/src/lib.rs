@@ -464,6 +464,7 @@ impl Source for Baetoon {
         Ok(MangaUpdate {
             manga: detail.to_s_manga(),
             chapters,
+            related: None,
         })
     }
 
@@ -490,6 +491,7 @@ impl Source for Baetoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect())
     }

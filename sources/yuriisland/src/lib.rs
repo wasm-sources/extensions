@@ -175,7 +175,11 @@ impl Source for YuriIsland {
         chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
         let mut manga = work.manga();
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let pages = chapter
@@ -194,6 +198,7 @@ impl Source for YuriIsland {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(format!("{BASE_URL}/api/media/{id}")),
+                    music_key: None,
                 })
             })
             .collect()

@@ -1,5 +1,5 @@
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{ChapterThumbnail, SChapter, SManga, SourceError, UpdateStrategy};
 use ext_common::markdown::{MarkdownDescription, escape_markdown, html_to_markdown};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -89,6 +89,7 @@ pub struct ChapterDto {
     pub title: Option<String>,
     pub extended_title: Option<String>,
     pub volume: Option<NameDto>,
+    pub thumbnail_url: Option<String>,
     pub published_at: Option<String>,
 }
 
@@ -130,6 +131,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -208,6 +210,11 @@ impl ChapterDto {
                 .and_then(parse_millis)
                 .unwrap_or_default(),
             memo: Map::new(),
+            thumbnail: self
+                .thumbnail_url
+                .as_deref()
+                .and_then(|url| ChapterThumbnail::clamped(url, 1.0)),
+            ..Default::default()
         }
     }
 }

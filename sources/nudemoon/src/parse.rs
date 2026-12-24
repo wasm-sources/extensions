@@ -185,6 +185,7 @@ pub fn parse_chapter_rows(doc: &Html, base: &str) -> Result<Vec<SChapter>, Sourc
             scanlator,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -216,6 +217,7 @@ pub fn single_page_chapter(doc: &Html, manga_url: &str) -> Result<SChapter, Sour
         scanlator,
         date_upload,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 

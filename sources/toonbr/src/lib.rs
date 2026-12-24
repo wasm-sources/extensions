@@ -77,6 +77,7 @@ fn to_schapter(chapter: &Chapter) -> SChapter {
             .and_then(parse_iso)
             .unwrap_or(0),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -235,6 +236,7 @@ impl Source for Toonbr {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -267,6 +269,7 @@ impl Source for Toonbr {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(format!("{CDN_URL}{image}")),
+                    music_key: None,
                 })
             })
             .collect())

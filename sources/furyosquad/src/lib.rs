@@ -106,7 +106,11 @@ impl FuryoSquad {
         let (doc, base) = self.document(&site_url(&manga.url)).await?;
         update_details(&mut manga, &doc, &base)?;
         let chapters = parse_chapters(&doc, (self.now)())?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn image(&self, url: &str) -> Result<Fetched, SourceError> {
@@ -245,6 +249,7 @@ impl Source for FuryoSquad {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url(&base, image)),
+                music_key: None,
             })
             .collect())
     }

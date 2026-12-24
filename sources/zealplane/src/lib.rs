@@ -132,6 +132,7 @@ impl Source for ZealPlane {
         Ok(MangaUpdate {
             manga: series[0].manga(),
             chapters,
+            related: None,
         })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -153,6 +154,7 @@ impl Source for ZealPlane {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

@@ -114,6 +114,7 @@ impl KomikIndo {
         Ok(MangaUpdate {
             manga: details,
             chapters: next_chapters,
+            related: None,
         })
     }
 
@@ -353,7 +354,7 @@ mod tests {
 
     #[test]
     fn absolute_url_accepts_http_and_https_only() {
-        assert!(absolute_url("https://komikindo.ch/komik/a/").is_some());
+        assert!(absolute_url("https://komikindo.sh/komik/a/").is_some());
         assert!(absolute_url("http://komikindo.ch/komik/a/").is_some());
         assert!(absolute_url("ftp://komikindo.ch/komik/a/").is_none());
         assert!(absolute_url("solo leveling").is_none());
@@ -371,11 +372,11 @@ mod tests {
         let bacakomik = KomikIndo::new(sites::site("bacakomik").unwrap(), net, clock);
         assert_eq!(
             komikindo.list_url(1)?.as_str(),
-            "https://komikindo.ch/daftar-manga/"
+            "https://komikindo.sh/daftar-manga/"
         );
         assert_eq!(
             komikindo.list_url(2)?.as_str(),
-            "https://komikindo.ch/daftar-manga/page/2/"
+            "https://komikindo.sh/daftar-manga/page/2/"
         );
         assert_eq!(
             bacakomik.list_url(1)?.as_str(),

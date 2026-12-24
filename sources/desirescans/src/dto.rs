@@ -45,6 +45,7 @@ impl Series {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -128,6 +129,7 @@ impl SeriesDetails {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -204,6 +206,7 @@ impl Chapter {
                 .as_deref()
                 .map_or(0, crate::dates::parse_instant),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

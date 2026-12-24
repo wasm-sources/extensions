@@ -259,6 +259,7 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
                 .map(|img| abs_url(base, img, "src")),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
+            ..Default::default()
         });
     }
     Ok(MangasPage {
@@ -401,6 +402,7 @@ fn get_manga(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> 
         title: Some(title),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
+        ..Default::default()
     })
 }
 
@@ -442,6 +444,7 @@ fn chapter_from_row(
         date_upload: parse_instant(datetime.as_deref()),
         chapter_number,
         scanlator: None,
+        ..Default::default()
     });
     Ok(())
 }
@@ -562,6 +565,7 @@ impl Source for Keroscans {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -591,6 +595,7 @@ impl Source for Keroscans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -659,6 +664,7 @@ mod tests {
                 ("slug", "romeria".to_owned()),
                 ("number", "17.1".to_owned()),
             ]),
+            ..Default::default()
         };
         assert_eq!(
             Keroscans::chapter_url(&chapter).unwrap(),

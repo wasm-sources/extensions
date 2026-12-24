@@ -515,6 +515,7 @@ impl Source for TheDuckWebcomics {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -548,6 +549,7 @@ impl Source for TheDuckWebcomics {
                 index: 0,
                 url: String::new(),
                 image_url: Some(page_image(&document, &base)?),
+                music_key: None,
             }]);
         };
         let mut out = Vec::new();
@@ -557,12 +559,14 @@ impl Source for TheDuckWebcomics {
                     index: 0,
                     url: String::new(),
                     image_url: Some(page_image(&document, &base)?),
+                    music_key: None,
                 });
             } else {
                 out.push(Page {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: format!("{BASE_URL}/{comic}/{}/", page.id),
                     image_url: None,
+                    music_key: None,
                 });
             }
         }

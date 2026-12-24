@@ -95,6 +95,7 @@ impl Series {
         Ok(MangaUpdate {
             manga: self.manga.into_details(),
             chapters,
+            related: None,
         })
     }
 }
@@ -175,6 +176,7 @@ impl Manga {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -290,6 +292,7 @@ impl ChapterDto {
                 chapter_number,
                 scanlator: version.user.map(|user| user.username),
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect())
     }
@@ -343,6 +346,7 @@ impl Reader {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{CDN}/{path}")),
+                music_key: None,
             })
             .collect())
     }

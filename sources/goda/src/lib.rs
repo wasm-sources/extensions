@@ -349,6 +349,7 @@ impl Source for GoDa {
             return Ok(MangaUpdate {
                 manga: updated_manga,
                 chapters: updated_chapters,
+                related: None,
             });
         }
 
@@ -370,6 +371,7 @@ impl Source for GoDa {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

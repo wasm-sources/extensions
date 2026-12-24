@@ -132,6 +132,7 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let next_sel = parse_selector(".pageList li.next")?;
@@ -175,6 +176,7 @@ fn parse_details(doc: &Html, base: &Url, fallback: &SManga) -> Result<SManga, So
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -196,6 +198,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: parse_chapter_date(&date_text),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -284,6 +287,7 @@ impl Source for Comicgrast {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -321,6 +325,7 @@ impl Source for Comicgrast {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

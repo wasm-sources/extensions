@@ -150,6 +150,7 @@ impl Source for Yureiscan {
                 ..manga
             },
             chapters,
+            related: None,
         })
     }
 

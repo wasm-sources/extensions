@@ -133,7 +133,11 @@ impl Source for Webfandom {
                 })
                 .collect();
         }
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let data: Pages = self
@@ -149,6 +153,7 @@ impl Source for Webfandom {
                         resolve(&p.image)
                             .ok_or_else(|| SourceError::Other("Invalid page image".into()))?,
                     ),
+                    music_key: None,
                 })
             })
             .collect()

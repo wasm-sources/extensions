@@ -164,6 +164,7 @@ impl Junmeitu {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -413,6 +414,7 @@ fn news_pages(base: &Url, news_body: ElementRef<'_>) -> Result<Vec<Page>, Source
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_source(base, image)),
+            music_key: None,
         })
         .collect())
 }
@@ -485,12 +487,14 @@ fn ajax_pages(
             index: 0,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         });
     } else {
         pages.push(Page {
             index: 0,
             url: replace_last_segment(&ajax_url, &format!("{slug}-1.html"))?,
             image_url: None,
+            music_key: None,
         });
     }
     for index in 2..=num_pages {
@@ -498,6 +502,7 @@ fn ajax_pages(
             index: index - 1,
             url: replace_last_segment(&ajax_url, &format!("{slug}-{index}.html"))?,
             image_url: None,
+            music_key: None,
         });
     }
     Ok(pages)
@@ -515,6 +520,7 @@ fn sequential_pages(url: &Url, num_pages: i32, slug: &str) -> Result<Vec<Page>, 
             index: index - 1,
             url: replace_last_segment(url, &format!("{slug}{suffix}.html"))?,
             image_url: None,
+            music_key: None,
         });
     }
     Ok(pages)

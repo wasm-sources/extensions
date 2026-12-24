@@ -287,6 +287,7 @@ pub fn parse_page_list(doc: &Html) -> Result<Vec<ext_common::api::Page>, SourceE
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: image.attr("data-original").map(str::to_owned),
+            music_key: None,
         })
         .collect())
 }

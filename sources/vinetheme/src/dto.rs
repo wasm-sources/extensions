@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, SChapter, SManga};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 use url::Url;
@@ -91,6 +91,7 @@ pub struct ChapterDto {
     #[serde(default)]
     pub is_locked: bool,
     pub coin_price: Option<i64>,
+    pub cover_image: Option<String>,
 }
 
 #[derive(Clone, Deserialize)]
@@ -345,7 +346,7 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str, team: Option<&str>) -> SChapter {
+    pub fn to_schapter(&self, manga_slug: &str, team: Option<&str>, base_url: &str) -> SChapter {
         let number = self.number.to_string();
         let title = match self.title.as_deref() {
             Some(title) if !title.trim().is_empty() && title != number => title.to_owned(),
@@ -378,6 +379,22 @@ impl ChapterDto {
                 .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo,
+            thumbnail: self
+                .cover_image
+                .as_deref()
+                .filter(|u| !u.is_empty())
+                .and_then(|u| {
+                    let mut parsed = url::Url::parse(base_url).ok()?;
+                    parsed.set_path("/_next/image");
+                    parsed
+                        .query_pairs_mut()
+                        .clear()
+                        .append_pair("url", u)
+                        .append_pair("w", "256")
+                        .append_pair("q", "75");
+                    ChapterThumbnail::clamped(parsed.to_string(), 5.0 / 7.0)
+                }),
+            ..Default::default()
         }
     }
 }
@@ -405,8 +422,9 @@ mod tests {
             published_at: None,
             is_locked: true,
             coin_price: None,
+            cover_image: None,
         };
-        let converted = chapter.to_schapter("slug", None);
+        let converted = chapter.to_schapter("slug", None, "https://example.com");
         assert_eq!(converted.name, format!("{LOCKED_ICON} Chapter 15"));
         assert_eq!(converted.chapter_number, 15.0);
         assert_eq!(

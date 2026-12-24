@@ -268,10 +268,14 @@ impl LoneSeal {
             description: md.build(),
             genre,
             status: parse_status(detail.comic_status.as_deref()),
-            thumbnail_url: detail.poster_image_url.clone(),
+            thumbnail_url: detail
+                .poster_image_url
+                .as_deref()
+                .map(|u| to_image_url(u, &self.api_url)),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -298,6 +302,7 @@ impl LoneSeal {
             chapter_number: number,
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -363,7 +368,10 @@ impl Source for LoneSeal {
                 .map(|m| SManga {
                     url: format!("{}{}", self.config.manga_url_prefix, m.slug),
                     title: Some(m.title.trim().to_owned()),
-                    thumbnail_url: m.poster_image_url,
+                    thumbnail_url: m
+                        .poster_image_url
+                        .as_deref()
+                        .map(|u| to_image_url(u, &self.api_url)),
                     ..SManga::default()
                 })
                 .collect(),
@@ -385,7 +393,10 @@ impl Source for LoneSeal {
                 .map(|m| SManga {
                     url: format!("{}{}", self.config.manga_url_prefix, m.series_slug),
                     title: Some(m.series_title.trim().to_owned()),
-                    thumbnail_url: m.poster_image_url,
+                    thumbnail_url: m
+                        .poster_image_url
+                        .as_deref()
+                        .map(|u| to_image_url(u, &self.api_url)),
                     ..SManga::default()
                 })
                 .collect(),
@@ -428,7 +439,10 @@ impl Source for LoneSeal {
                 .map(|m| SManga {
                     url: format!("{}{}", self.config.manga_url_prefix, m.slug),
                     title: Some(m.title.trim().to_owned()),
-                    thumbnail_url: m.poster_image_url,
+                    thumbnail_url: m
+                        .poster_image_url
+                        .as_deref()
+                        .map(|u| to_image_url(u, &self.api_url)),
                     ..SManga::default()
                 })
                 .collect(),
@@ -512,6 +526,7 @@ impl Source for LoneSeal {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -548,7 +563,7 @@ impl Source for LoneSeal {
         let filter_ads = self.config.has_quirk(Quirk::FilterAinzAds);
         let mut pages = Vec::new();
         for (idx, p) in dto.chapter.pages.into_iter().enumerate() {
-            let full_url = to_full_resolution_image_url(&p.image_url);
+            let full_url = to_full_resolution_image_url(&to_image_url(&p.image_url, &self.api_url));
             let image_url = match p.scramble_data {
                 Some(data) => {
                     if let Ok(mut u) = Url::parse(&full_url) {
@@ -567,6 +582,7 @@ impl Source for LoneSeal {
                 index: i32::try_from(idx).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -799,6 +815,28 @@ fn parse_alt_titles(val: Option<&Value>) -> Vec<String> {
         Some(Value::String(s)) => serde_json::from_str::<Vec<String>>(s).unwrap_or_default(),
         _ => Vec::new(),
     }
+}
+
+fn to_image_url(raw: &str, api_url: &str) -> String {
+    let Ok(api) = Url::parse(api_url) else {
+        return raw.to_owned();
+    };
+    let Ok(mut url) = api.join(raw) else {
+        return raw.to_owned();
+    };
+    if url.path().ends_with("/agc-mirror/image-proxy") {
+        if let Some((_, target)) = url.query_pairs().find(|(k, _)| k == "url") {
+            return target.into_owned();
+        }
+        return raw.to_owned();
+    }
+    if !url.path().starts_with("/api/uploads/") {
+        return raw.to_owned();
+    }
+    let _ = url.set_scheme(api.scheme());
+    let _ = url.set_host(api.host_str());
+    let _ = url.set_port(api.port());
+    url.to_string()
 }
 
 fn to_full_resolution_image_url(url: &str) -> String {

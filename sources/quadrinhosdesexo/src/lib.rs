@@ -75,6 +75,7 @@ impl PostDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -232,7 +233,9 @@ impl Source for QuadrinhosDeSexo {
                 scanlator: None,
                 date_upload: published,
                 memo: Map::new(),
+                ..Default::default()
             }],
+            related: None,
         })
     }
 
@@ -261,6 +264,7 @@ impl Source for QuadrinhosDeSexo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(largest_image_url(image, &base)),
+                music_key: None,
             })
             .collect())
     }
@@ -406,6 +410,7 @@ fn parse_details(document: &Html, slug: &str) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 

@@ -58,6 +58,7 @@ impl ChapterDto {
                 .map_or(0, |date| date.timestamp_millis()),
             scanlator: None,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -281,6 +282,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                     .map_err(|error| SourceError::Other(error.to_string()))?,
                 url: String::new(),
                 image_url: Some(abs_url(base, image, "src")),
+                music_key: None,
             })
         })
         .collect()

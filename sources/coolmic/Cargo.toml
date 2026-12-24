@@ -12,7 +12,9 @@ aes = "0.8"
 async-trait = "0.1.92"
 base64 = "0.23"
 cbc = "0.1"
-ext-common = { path = "../ext-common" }
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+ext-common = { version = "0.1.0", path = "../ext-common", features = ["markdown"] }
 pbkdf2 = "0.13"
 scraper = "0.29.0"
 serde = { version = "1.0.229", features = ["derive"] }

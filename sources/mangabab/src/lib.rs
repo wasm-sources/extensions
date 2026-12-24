@@ -346,7 +346,11 @@ impl Source for MangaBab {
                 })
             })
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(&format!("{BASE}{}", c.url)).await?;
@@ -361,6 +365,7 @@ impl Source for MangaBab {
                         absolute(&base, e, "src")
                             .or_else(|| absolute(&base, e, "data-original"))?,
                     ),
+                    music_key: None,
                 })
             })
             .collect())

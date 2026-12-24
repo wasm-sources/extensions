@@ -544,7 +544,11 @@ impl Source for MangaRawJP {
         let (document, base) = self.get_document(&self.manga_url(&manga)).await?;
         apply_details(&mut manga, &document, &base)?;
         let chapters = parse_chapters(&document, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -570,6 +574,7 @@ impl Source for MangaRawJP {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "data-original")),
+                music_key: None,
             })
             .collect())
     }

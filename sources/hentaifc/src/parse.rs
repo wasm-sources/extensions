@@ -62,6 +62,7 @@ fn parse_entry(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceErro
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -196,6 +197,7 @@ pub fn parse_page_list(doc: &Html, chapter: &SChapter) -> Result<Vec<Page>, Sour
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         })
         .collect())
 }

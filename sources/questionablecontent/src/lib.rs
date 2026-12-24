@@ -312,6 +312,7 @@ impl Source for Questionablecontent {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 
@@ -346,6 +347,7 @@ impl Source for Questionablecontent {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect();
         let show_notes = self
@@ -364,6 +366,7 @@ impl Source for Questionablecontent {
                         &format!("Author's Notes from {AUTHOR}"),
                         &notes,
                     )),
+                    music_key: None,
                 });
             }
         }

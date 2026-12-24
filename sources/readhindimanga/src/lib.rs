@@ -133,6 +133,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -174,6 +175,7 @@ impl ApiChapterDto {
             scanlator: None,
             date_upload: self.updated_at.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -414,6 +416,7 @@ impl ReadHindiManga {
                 } else {
                     url.clone()
                 }),
+                music_key: None,
             })
             .collect())
     }
@@ -628,6 +631,7 @@ impl Source for ReadHindiManga {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 

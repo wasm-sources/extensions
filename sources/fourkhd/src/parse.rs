@@ -44,6 +44,7 @@ pub fn manga_from_post(post: &Post, base_url: &str) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo,
+        ..Default::default()
     }
 }
 
@@ -57,6 +58,7 @@ pub fn chapter_from_post(post: &Post) -> SChapter {
         scanlator: None,
         date_upload: parse_date(&post.date),
         memo,
+        ..Default::default()
     }
 }
 

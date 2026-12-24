@@ -110,6 +110,7 @@ impl CloneManga {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(mangas)
@@ -247,12 +248,14 @@ impl Source for CloneManga {
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect();
         chapter_list.reverse();
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -283,6 +286,7 @@ impl Source for CloneManga {
             index: 1,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         }])
     }
 

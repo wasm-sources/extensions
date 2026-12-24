@@ -13,7 +13,6 @@ use ext_common::api::{
     SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
-use percent_encoding::percent_decode_str;
 use scraper::Html;
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -54,17 +53,36 @@ impl MangaCatalog {
         }
     }
 
+    fn manga_slug(&self, raw: &str) -> String {
+        if self.quirks.contains(&Quirk::TowerOfGodLayout) {
+            return "tower-of-god".to_owned();
+        }
+        extract_slug(raw)
+    }
+
+    fn manga_url(&self, manga: &SManga) -> String {
+        let base_url = self.info.base_url.as_deref().unwrap_or_default();
+        if self.quirks.contains(&Quirk::TowerOfGodLayout) {
+            return base_url.to_owned();
+        }
+        format!("{base_url}/manga/{}/", self.manga_slug(&manga.url))
+    }
+
+    fn chapter_url(&self, chapter: &SChapter) -> String {
+        let base_url = self.info.base_url.as_deref().unwrap_or_default();
+        format!("{base_url}{}", chapter_path(&chapter.url))
+    }
+
     fn manga_by_url(&self, url: &Url) -> Option<SManga> {
         let base = self.info.base_url.as_deref().and_then(http_url)?;
         if url.host_str() != base.host_str() {
             return None;
         }
 
+        let slug = self.manga_slug(url.path());
         self.source_list
             .iter()
-            .find(|manga| {
-                http_url(&manga.url).is_some_and(|entry| trim_path(&entry) == trim_path(url))
-            })
+            .find(|manga| manga.url == slug)
             .cloned()
     }
 
@@ -122,18 +140,32 @@ impl Drop for UpdateGuard<'_> {
     }
 }
 
+fn extract_slug(raw: &str) -> String {
+    let trimmed = raw.trim_end_matches('/');
+    trimmed.rsplit('/').next().unwrap_or(trimmed).to_owned()
+}
+
+fn chapter_path(raw: &str) -> String {
+    if raw.starts_with("http")
+        && let Ok(parsed) = Url::parse(raw)
+    {
+        return parsed.path().to_owned();
+    }
+    raw.to_owned()
+}
+
 fn catalog(site: &Site) -> Vec<SManga> {
     let Some(entries) = &site.source_list else {
-        return vec![manga_entry(site.name.clone(), site.base_url.clone())];
+        let slug = if site.quirks.contains(&Quirk::TowerOfGodLayout) {
+            "tower-of-god".to_owned()
+        } else {
+            extract_slug(&site.base_url)
+        };
+        return vec![manga_entry(site.name.clone(), slug)];
     };
     let mut mangas: Vec<_> = entries
         .iter()
-        .map(|entry| {
-            manga_entry(
-                entry.title.clone(),
-                format!("{}{}", site.base_url, entry.path),
-            )
-        })
+        .map(|entry| manga_entry(entry.title.clone(), extract_slug(&entry.path)))
         .collect();
 
     if site.quirks.contains(&Quirk::OnePunchManLayout) {
@@ -165,19 +197,8 @@ fn http_url(raw: &str) -> Option<Url> {
         .filter(|url| matches!(url.scheme(), "http" | "https"))
 }
 
-fn trim_path(url: &Url) -> &str {
-    let path = url.path();
-    path.strip_suffix('/').unwrap_or(path)
-}
-
 fn slug_matches(manga: &SManga, query: &str) -> bool {
-    http_url(&manga.url)
-        .and_then(|url| {
-            url.path_segments()
-                .and_then(|mut segments| segments.nth(1))
-                .map(|slug| percent_decode_str(slug).decode_utf8_lossy().to_lowercase())
-        })
-        .is_some_and(|slug| slug.contains(query))
+    manga.url.to_lowercase().contains(query)
 }
 
 #[async_trait]
@@ -233,18 +254,15 @@ impl Source for MangaCatalog {
             ));
         }
         let _update = UpdateGuard::start(&self.updating, &manga.url)?;
-        let (doc, base) = self.get_doc(&manga.url).await?;
+        let target_url = self.manga_url(&manga);
+        let (doc, base) = self.get_doc(&target_url).await?;
         let mut details = parse_details(&doc, &base, &self.quirks)?;
-        details.url = if self.quirks.contains(&Quirk::TowerOfGodLayout) {
-            self.info.base_url.clone().unwrap_or_default()
-        } else {
-            manga.url.clone()
-        };
         details.initialized = true;
         let chapters = parse_chapters(&doc, &base, &self.quirks)?;
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -254,16 +272,17 @@ impl Source for MangaCatalog {
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
         Ok((
-            manga.map(|manga| manga.url.clone()),
+            manga.map(|manga| self.manga_url(manga)),
             chapters
                 .iter()
-                .map(|chapter| Some(chapter.url.clone()))
+                .map(|chapter| Some(self.chapter_url(chapter)))
                 .collect(),
         ))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, base) = self.get_doc(&chapter.url).await?;
+        let target_url = self.chapter_url(chapter);
+        let (doc, base) = self.get_doc(&target_url).await?;
         parse_pages(&doc, &base, &self.quirks)
     }
 

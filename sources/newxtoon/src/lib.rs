@@ -218,6 +218,7 @@ impl Source for Newxtoon {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

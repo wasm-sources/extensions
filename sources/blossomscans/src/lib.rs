@@ -10,8 +10,8 @@ use std::sync::{
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ContentRating, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use serde::Deserialize;
@@ -93,6 +93,8 @@ struct Details {
     team: Option<Vec<String>>,
     #[serde(default)]
     genres: Vec<Genre>,
+    #[serde(default)]
+    adult_content: bool,
     chapters: Vec<Chapter>,
 }
 
@@ -154,6 +156,7 @@ impl Details {
             artist: self.artist.clone(),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
             status,
+            content_rating: self.adult_content.then_some(ContentRating::Adults),
             initialized: true,
             memo,
             ..SManga::default()
@@ -226,6 +229,7 @@ impl Chapter {
                 .and_then(parse_iso_ms)
                 .unwrap_or(0),
             memo,
+            ..Default::default()
         }
     }
 
@@ -506,6 +510,7 @@ impl Source for BlossomScans {
         Ok(MangaUpdate {
             manga: details.to_manga(&self.site.base_url),
             chapters,
+            related: None,
         })
     }
 
@@ -564,6 +569,7 @@ impl Source for BlossomScans {
                 index: i32::try_from(idx).unwrap_or(i32::MAX),
                 url: ch_url.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

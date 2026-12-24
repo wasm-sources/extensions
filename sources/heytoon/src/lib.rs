@@ -372,6 +372,7 @@ impl Source for HeyToon {
         Ok(MangaUpdate {
             manga,
             chapters: parse_chapters(root, &base)?,
+            related: None,
         })
     }
 

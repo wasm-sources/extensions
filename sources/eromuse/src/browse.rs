@@ -360,6 +360,7 @@ impl EroMuse {
                     index: i32::try_from(last + offset).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image.clone()),
+                    music_key: None,
                 });
             }
             chain.push(doc.next.is_some());

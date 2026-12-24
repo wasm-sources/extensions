@@ -223,6 +223,7 @@ impl Liliana {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: true,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
 
@@ -263,6 +264,7 @@ impl Liliana {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 
@@ -285,6 +287,7 @@ impl Liliana {
                     chapter_number: -1.0,
                     scanlator: None,
                     memo: serde_json::Map::new(),
+                    ..Default::default()
                 });
             }
             return Ok(chapters);
@@ -311,6 +314,7 @@ impl Liliana {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -334,6 +338,7 @@ impl Liliana {
                         index: i32::try_from(i).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: Some(url),
+                        music_key: None,
                     }
                 })
                 .collect();
@@ -357,6 +362,7 @@ impl Liliana {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 })
                 .collect();
             Ok(pages)
@@ -378,6 +384,7 @@ impl Liliana {
                     index,
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 });
             }
             pages.sort_by_key(|p| p.index);
@@ -639,6 +646,7 @@ impl Source for Liliana {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

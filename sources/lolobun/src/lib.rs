@@ -93,6 +93,7 @@ impl SearchItemDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -192,6 +193,7 @@ impl Source for Lolobun {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(MangasPage {
@@ -269,6 +271,7 @@ impl Source for Lolobun {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&document, self.is_hidden())?,
+            related: None,
         })
     }
 
@@ -307,6 +310,7 @@ impl Source for Lolobun {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }
@@ -382,6 +386,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -432,6 +437,7 @@ fn parse_chapters(document: &Html, hide_locked: bool) -> Result<Vec<SChapter>, S
                 0
             },
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();

@@ -279,6 +279,7 @@ impl Source for FapManga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -305,6 +306,7 @@ impl Source for FapManga {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(src),
+                    music_key: None,
                 });
             }
         }

@@ -381,6 +381,7 @@ impl Source for Nemesisscans {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -418,6 +419,7 @@ impl Source for Nemesisscans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url),
+                music_key: None,
             })
             .collect())
     }

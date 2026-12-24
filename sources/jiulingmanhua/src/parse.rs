@@ -209,6 +209,7 @@ pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                     index: 0,
                     url: chapter_url.to_string(),
                     image_url: Some(page_image(document, base)?),
+                    music_key: None,
                 });
             }
             let mut page_url = chapter_url.clone();
@@ -221,6 +222,7 @@ pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(number - 1).unwrap_or(i32::MAX),
                 url: page_url.to_string(),
                 image_url: None,
+                music_key: None,
             })
         })
         .collect()

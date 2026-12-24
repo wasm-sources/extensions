@@ -317,6 +317,7 @@ impl Source for MangaK {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -344,6 +345,7 @@ impl Source for MangaK {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

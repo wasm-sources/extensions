@@ -43,19 +43,61 @@ pub fn extract_series_details(html: &str, slug: &str) -> Option<Value> {
     None
 }
 
-fn find_series(value: &Value, slug: &str) -> Option<Value> {
+fn find_series(value: &Value, key: &str) -> Option<Value> {
     match value {
         Value::Object(map) => {
-            if map.get("slug").and_then(Value::as_str) == Some(slug)
+            if let Some(info) = map.get("info").and_then(Value::as_object)
+                && info.get("slug").and_then(Value::as_str) == Some(key)
+                && let Some(packed) = map.get("packedChapters").and_then(Value::as_str)
+                && let Some(id) = info.get("id").and_then(json_scalar_string)
+                && let Some(chapters) = unpack_chapters(packed, &format!("{id}~{key}"))
+            {
+                let mut merged = info.clone();
+                if let Some(friendly) = info.get("friendly_slug").cloned() {
+                    merged.insert("slug".to_owned(), friendly);
+                }
+                merged.insert("capitulos".to_owned(), chapters);
+                return Some(Value::Object(merged));
+            }
+            if map.get("slug").and_then(Value::as_str) == Some(key)
                 && map.get("capitulos").is_some_and(Value::is_array)
             {
                 return Some(value.clone());
             }
-            map.values().find_map(|child| find_series(child, slug))
+            map.values().find_map(|child| find_series(child, key))
         }
-        Value::Array(items) => items.iter().find_map(|child| find_series(child, slug)),
+        Value::Array(items) => items.iter().find_map(|child| find_series(child, key)),
         _ => None,
     }
+}
+
+fn json_scalar_string(value: &Value) -> Option<String> {
+    match value {
+        Value::String(s) => Some(s.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    }
+}
+
+fn unpack_chapters(packed: &str, seed: &str) -> Option<Value> {
+    let mut bytes = STANDARD.decode(packed.trim()).ok()?;
+    let mut state: u32 = 0x811c_9dc5;
+    for ch in seed.chars() {
+        state = (state ^ u32::from(ch)).wrapping_mul(0x0100_0193);
+    }
+    if state == 0 {
+        state = 0x9e37_79b9;
+    }
+    for byte in &mut bytes {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        *byte ^= u8::try_from((state >> 8) & 0xff).unwrap_or(0);
+    }
+    let text = String::from_utf8(bytes).ok()?;
+    serde_json::from_str::<Value>(&text)
+        .ok()
+        .filter(Value::is_array)
 }
 
 fn extract_app_router_payloads(

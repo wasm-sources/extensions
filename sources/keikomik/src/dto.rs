@@ -33,6 +33,7 @@ impl ComicDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -127,6 +128,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -153,6 +155,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.create_at.unwrap_or(0),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

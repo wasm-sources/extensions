@@ -77,6 +77,7 @@ pub fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -118,6 +119,7 @@ pub fn parse_reader_pages(encoded: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(position).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(page.image_url(&base_uri_img)),
+            music_key: None,
         })
         .collect())
 }
@@ -180,6 +182,7 @@ fn to_manga(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> 
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 

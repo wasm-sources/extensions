@@ -315,6 +315,7 @@ impl Source for RawkumaMe {
         Ok(MangaUpdate {
             manga: series_details(&series),
             chapters: series_chapters(&series, &self.lang),
+            related: None,
         })
     }
 
@@ -365,6 +366,7 @@ impl Source for RawkumaMe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -538,6 +540,7 @@ fn series_details(series: &Series) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -578,6 +581,7 @@ fn series_chapters(series: &Series, lang: &str) -> Vec<SChapter> {
             scanlator: None,
             date_upload: chapter_date(chapter),
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
 }

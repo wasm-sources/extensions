@@ -320,6 +320,7 @@ impl Source for Khotruyen {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -482,6 +483,7 @@ impl StoryDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -531,6 +533,7 @@ impl ChapterDto {
                 .as_deref()
                 .map_or(0, |date| parse_chapter_date(date).unwrap_or(0)),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -547,6 +550,7 @@ impl ChapterDto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{asset_base}{}", page.url)),
+                music_key: None,
             })
             .collect()
     }

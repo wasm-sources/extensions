@@ -284,6 +284,7 @@ pub fn parse_chapters(doc: &Html, base: &str, now: i64) -> Result<Vec<SChapter>,
             scanlator: None,
             date_upload: parse_date(date.as_deref(), now),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -319,6 +320,7 @@ pub fn parse_page_list(body: &str, chapter_url: &str) -> Result<Vec<Page>, Sourc
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

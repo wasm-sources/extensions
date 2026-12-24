@@ -332,6 +332,7 @@ impl Source for SuicaoDex {
                 ..details
             },
             chapters: updated_chapters,
+            related: None,
         })
     }
 

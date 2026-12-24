@@ -247,6 +247,7 @@ impl Ortegascans {
         Ok(MangaUpdate {
             manga: details_to_smanga(&manga_dto),
             chapters,
+            related: None,
         })
     }
 
@@ -394,6 +395,7 @@ fn chapter_to_schapter(chapter: &ChapterDto, manga_slug: &str) -> SChapter {
             ("mangaSlug", manga_slug),
             ("number", chapter_number.as_str()),
         ]),
+        ..Default::default()
     }
 }
 
@@ -421,6 +423,7 @@ fn details_to_smanga(manga: &MangaDto) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: memo([("id", manga.id.as_str())]),
+        ..Default::default()
     }
 }
 
@@ -607,6 +610,7 @@ impl Source for Ortegascans {
                 } else {
                     format!("{BASE_URL}{}", image.url)
                 }),
+                music_key: None,
             })
             .collect())
     }

@@ -38,6 +38,7 @@ pub fn blank_manga(url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -142,6 +143,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -170,6 +172,7 @@ pub fn single_page_options(doc: &Html) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: attr_or_empty(option, "value"),
             image_url: None,
+            music_key: None,
         })
         .collect())
 }
@@ -214,6 +217,7 @@ pub fn image_page(index: usize, url: String) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(url),
+        music_key: None,
     }
 }
 

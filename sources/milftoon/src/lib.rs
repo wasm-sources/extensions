@@ -383,6 +383,7 @@ impl Source for Milftoon {
         Ok(MangaUpdate {
             manga: details_manga(&route.auxiliary, &manga.url, &base),
             chapters: chapter_list(&route.auxiliary, &route.data, &manga.url),
+            related: None,
         })
     }
 
@@ -414,6 +415,7 @@ impl Source for Milftoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.src.clone()),
+                music_key: None,
             })
             .collect())
     }

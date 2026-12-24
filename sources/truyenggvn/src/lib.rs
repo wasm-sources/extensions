@@ -582,7 +582,11 @@ impl Source for TruyenGGVN {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let base_url = self.settings.base_url();
         let page_url = join_base(&base_url, &manga.url);
@@ -594,7 +598,11 @@ impl Source for TruyenGGVN {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -627,6 +635,7 @@ impl Source for TruyenGGVN {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 })
             })
             .collect())

@@ -61,6 +61,7 @@ pub(crate) fn protected_pages(doc: &Document) -> Result<Vec<Page>, SourceError> 
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: doc.location.to_string(),
                         image_url: Some(image),
+                        music_key: None,
                     })
                     .collect()
             });
@@ -206,6 +207,7 @@ impl Madara {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: preview.to_string(),
                     image_url: Some(img.into()),
+                    music_key: None,
                 });
             }
         }

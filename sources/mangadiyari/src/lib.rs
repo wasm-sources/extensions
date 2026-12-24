@@ -222,6 +222,7 @@ impl Source for MangaDiyari {
                 .iter()
                 .map(|chapter| chapter.to_schapter(&slug))
                 .collect(),
+            related: None,
         })
     }
 
@@ -252,6 +253,7 @@ impl Source for MangaDiyari {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.clone(),
                 image_url: Some(resolve_image(BASE_URL, &page.display_image)),
+                music_key: None,
             })
             .collect())
     }

@@ -400,6 +400,7 @@ impl Source for MiMi {
                 manga
             },
             chapters: new_chapters,
+            related: None,
         })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -414,6 +415,7 @@ impl Source for MiMi {
                 index,
                 url: String::new(),
                 image_url: Some(string(v, "image_url")),
+                music_key: None,
             })
             .collect())
     }

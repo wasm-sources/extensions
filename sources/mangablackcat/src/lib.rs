@@ -1,25 +1,85 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use async_trait::async_trait;
+use std::sync::{Arc, LazyLock, Mutex};
 
+use async_trait::async_trait;
+use chrono::{DateTime, Months, TimeDelta};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
 };
-
+use ext_common::markdown::MarkdownDescription;
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Selector};
-use std::sync::Arc;
+use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
 const BASE: &str = "https://mangablackcat.com";
+const SOURCE_ID: i64 = 2_248_402_620_929_558_947;
+const TYPE_GENRES: &[&str] = &["manga", "manhwa", "manhua"];
+
+const SEARCH_TYPES: &[(&str, Option<&str>)] = &[
+    ("ทั้งหมด", None),
+    ("ชื่อเรื่อง", Some("title")),
+    ("ผู้แต่ง", Some("author")),
+    ("แท็ก", Some("tag")),
+];
+
+const SEARCH_SORTS: &[(&str, Option<&str>)] = &[
+    ("เกี่ยวข้อง", None),
+    ("ใหม่สุด", Some("newest")),
+    ("ยอดนิยม", Some("popular")),
+];
+
+const BROWSE_SORTS: &[(&str, &str)] = &[
+    ("ยอดนิยม", "popular"),
+    ("อัพเดทล่าสุด", "latest"),
+    ("คะแนนสูงสุด", "rating"),
+    ("A-Z", "a-z"),
+];
+
+const STATUS_OPTIONS: &[(&str, Option<&str>)] = &[
+    ("ทั้งหมด", None),
+    ("กำลังอัพเดท", Some("ongoing")),
+    ("จบแล้ว", Some("completed")),
+];
+
 type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
+
+#[derive(Deserialize)]
+struct ComicSeriesDto {
+    author: Option<AuthorDto>,
+}
+
+#[derive(Deserialize)]
+struct AuthorDto {
+    name: String,
+}
+
+#[derive(Deserialize)]
+struct RatingSnapshotDto {
+    data: RatingDataDto,
+}
+
+#[derive(Deserialize)]
+struct RatingDataDto {
+    average: f64,
+    count: i32,
+}
+
+#[derive(Clone, Deserialize)]
+struct GenreDto {
+    id: String,
+    name: String,
+}
+
 pub struct MangaBlackCat {
     info: SourceInfo,
     net: Net,
     now: Clock,
+    genres: Mutex<Option<Vec<GenreDto>>>,
 }
 
 fn css(s: &str) -> Result<Selector, SourceError> {
@@ -41,65 +101,6 @@ fn abs(base: &Url, el: ElementRef<'_>, key: &str) -> String {
         .map_or_default(Into::into)
 }
 
-impl MangaBlackCat {
-    #[must_use]
-    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
-        Self {
-            net,
-            now,
-            info: SourceInfo {
-                id: 2_248_402_620_929_558_947,
-                name: "MangaBlackCat".into(),
-                lang: lang.into(),
-                supports_latest: true,
-                is_configurable: false,
-                display_name: format!("MangaBlackCat ({})", lang.to_uppercase()),
-                base_url: Some(BASE.into()),
-                home_url: Some(BASE.into()),
-            },
-        }
-    }
-
-    async fn doc(&self, request: Request) -> Result<(Html, Url), SourceError> {
-        let r = self.net.send(request).await?.success()?;
-        Ok((
-            Html::parse_document(&r.text()),
-            Url::parse(&r.url).map_err(|e| SourceError::Other(e.to_string()))?,
-        ))
-    }
-    async fn list(&self, path: &str) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.doc(Request::get(format!("{BASE}{path}"))).await?;
-        let link = css("a[href*='/manga/']")?;
-        let img = css("img")?;
-        let heading = css("h3")?;
-        let mangas = doc
-            .select(&css("article.manga-card")?)
-            .filter_map(|row| {
-                let a = row.select(&link).next()?;
-                let cover = row.select(&img).next();
-                let title = cover
-                    .and_then(|el| el.attr("alt"))
-                    .filter(|alt| !alt.trim().is_empty())
-                    .map(str::to_owned)
-                    .or_else(|| row.select(&heading).next().map(text))
-                    .unwrap_or_else(|| a.attr("title").unwrap_or_default().to_owned());
-                Some(SManga {
-                    url: path_of(&base, a),
-                    title: Some(title.trim().into()),
-                    thumbnail_url: cover.map(|el| image(&base, el)),
-                    ..SManga::default()
-                })
-            })
-            .collect();
-        Ok(MangasPage {
-            mangas,
-            has_next_page: doc
-                .select(&css("a[rel=next], a[aria-label*='Next' i]")?)
-                .next()
-                .is_some(),
-        })
-    }
-}
 fn path_of(base: &Url, el: ElementRef<'_>) -> String {
     el.attr("href")
         .and_then(|s| base.join(s).ok())
@@ -117,197 +118,314 @@ fn path_of(base: &Url, el: ElementRef<'_>) -> String {
         })
 }
 
-use chrono::{DateTime, Months, NaiveDate, TimeDelta};
-use std::collections::HashSet;
-fn image(base: &Url, img: ElementRef<'_>) -> String {
-    ["data-lazy-src", "data-src", "data-cfsrc", "src"]
-        .into_iter()
-        .find(|k| img.attr(k).is_some())
-        .map_or_default(|k| abs(base, img, k))
+fn format_rating(score: f64, votes: i32) -> String {
+    let clamped = score.clamp(0.0, 5.0);
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    let filled = clamped.round() as usize;
+    let empty = 5usize.saturating_sub(filled);
+    let stars = format!("{}{}", "★".repeat(filled), "☆".repeat(empty));
+    let rounded = (clamped * 100.0).round() / 100.0;
+    let num = if (rounded - rounded.trunc()).abs() < 1e-9 {
+        format!("{rounded:.0}")
+    } else if ((rounded * 10.0) - (rounded * 10.0).trunc()).abs() < 1e-9 {
+        format!("{rounded:.1}")
+    } else {
+        format!("{rounded:.2}")
+    };
+    format!("{stars} {num} ({votes})")
 }
-fn date(raw: &str, now: i64) -> Option<i64> {
-    let s = raw.trim().to_lowercase();
-    if let Some(relative) = s.strip_suffix("ago") {
-        let value = relative
-            .trim_end()
-            .trim_start_matches(|c: char| !c.is_ascii_digit());
-        let (n, unit) = value.split_at(value.find(|c: char| !c.is_ascii_digit())?);
-        let n = n.parse::<i64>().ok()?;
-        let time = DateTime::from_timestamp_millis(now)?;
-        let delta = match unit.trim() {
-            "s" | "sec" | "secs" | "second" | "seconds" => TimeDelta::try_seconds(n),
-            "m" | "min" | "mins" | "minute" | "minutes" => TimeDelta::try_minutes(n),
-            "h" | "hr" | "hrs" | "hour" | "hours" => TimeDelta::try_hours(n),
-            "d" | "day" | "days" => TimeDelta::try_days(n),
-            "w" | "wk" | "wks" | "week" | "weeks" => TimeDelta::try_weeks(n),
-            unit => {
-                let months = match unit {
-                    "mo" | "mos" | "month" | "months" => n,
-                    "y" | "yr" | "yrs" | "year" | "years" => n.checked_mul(12)?,
-                    _ => return None,
-                };
-                return Some(
-                    time.checked_sub_months(Months::new(months.try_into().ok()?))?
-                        .timestamp_millis(),
-                );
-            }
-        }?;
-        return Some(time.checked_sub_signed(delta)?.timestamp_millis());
+
+fn aside_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
+    let dt_sel = css("aside dl dt")?;
+    for dt in doc.select(&dt_sel) {
+        if text(dt) == label {
+            let next = dt
+                .next_siblings()
+                .find_map(ElementRef::wrap)
+                .map(text)
+                .filter(|v| !v.is_empty());
+            return Ok(next);
+        }
     }
-    let (month, rest) = s.split_once(' ')?;
-    let (day, year) = rest.split_once(", ")?;
-    let m = [
-        "มกราคม",
-        "กุมภาพันธ์",
-        "มีนาคม",
-        "เมษายน",
-        "พฤษภาคม",
-        "มิถุนายน",
-        "กรกฎาคม",
-        "สิงหาคม",
-        "กันยายน",
-        "ตุลาคม",
-        "พฤศจิกายน",
-        "ธันวาคม",
-    ]
-    .iter()
-    .position(|&v| v == month)?
-        + 1;
-    Some(
-        NaiveDate::from_ymd_opt(year.parse().ok()?, m.try_into().ok()?, day.parse().ok()?)?
-            .and_hms_opt(0, 0, 0)?
-            .and_utc()
-            .checked_sub_signed(TimeDelta::hours(7))?
-            .timestamp_millis(),
-    )
+    Ok(None)
 }
-fn details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
-    manga.title = Some(
-        doc.select(&css("article h1, main h1")?)
-            .next()
-            .map_or_default(text),
-    );
+
+fn parse_relative_date(raw: &str, now: i64) -> i64 {
+    static RE: LazyLock<Option<regex::Regex>> =
+        LazyLock::new(|| regex::Regex::new(r"(\d+)\s*([a-z]+)\s+ago").ok());
+    let Some(caps) = RE.as_ref().and_then(|re| re.captures(raw)) else {
+        return 0;
+    };
+    let Ok(n) = caps[1].parse::<i64>() else {
+        return 0;
+    };
+    let Some(time) = DateTime::from_timestamp_millis(now) else {
+        return 0;
+    };
+    let shifted = match &caps[2] {
+        "s" => TimeDelta::try_seconds(n).map(|d| time - d),
+        "m" => TimeDelta::try_minutes(n).map(|d| time - d),
+        "h" => TimeDelta::try_hours(n).map(|d| time - d),
+        "d" => TimeDelta::try_days(n).map(|d| time - d),
+        "w" => TimeDelta::try_weeks(n).map(|d| time - d),
+        "mo" | "mos" => u32::try_from(n)
+            .ok()
+            .and_then(|m| time.checked_sub_months(Months::new(m))),
+        "yr" | "yrs" => u32::try_from(n)
+            .ok()
+            .and_then(|y| y.checked_mul(12))
+            .and_then(|m| time.checked_sub_months(Months::new(m))),
+        _ => None,
+    };
+    shifted.map_or(0, |dt| dt.timestamp_millis())
+}
+
+fn parse_manga_card(row: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, SourceError> {
+    let Some(image) = row.select(&css("img")?).next() else {
+        return Ok(None);
+    };
+    let Some(link) = row.select(&css("a[href]")?).next() else {
+        return Ok(None);
+    };
+    let title = image
+        .attr("alt")
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned);
+    let genre = row.select(&css("p")?).next().map(text).and_then(|t| {
+        let first = t.split('·').next()?.trim().to_owned();
+        (!first.is_empty()).then_some(first)
+    });
+    Ok(Some(SManga {
+        url: path_of(base, link),
+        title,
+        thumbnail_url: Some(abs(base, image, "src")),
+        genre,
+        ..SManga::default()
+    }))
+}
+
+fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
+    let json_ld = doc
+        .select(&css("script[type='application/ld+json']")?)
+        .map(|s| s.text().collect::<String>())
+        .find(|raw| raw.contains("\"ComicSeries\""))
+        .and_then(|raw| serde_json::from_str::<ComicSeriesDto>(&raw).ok());
+
+    let rating = doc
+        .select(&css("[wire\\:snapshot*='rating-stars']")?)
+        .next()
+        .and_then(|el| el.attr("wire:snapshot"))
+        .and_then(|raw| serde_json::from_str::<RatingSnapshotDto>(raw).ok())
+        .map(|snap| snap.data)
+        .filter(|data| data.count > 0);
+
+    if let Some(h1) = doc.select(&css("article h1")?).next() {
+        manga.title = Some(text(h1));
+    }
     manga.thumbnail_url = doc
-        .select(&css("article figure img, main figure img")?)
+        .select(&css("article figure img")?)
         .next()
-        .map(|img| image(base, img));
-    manga.author = doc
+        .map(|img| abs(base, img, "src"));
+    manga.author = json_ld
+        .and_then(|ld| ld.author)
+        .map(|a| a.name)
+        .filter(|name| name != "Unknown");
+    manga.status = match aside_value(doc, "สถานะ")?.as_deref() {
+        Some("กำลังอัพเดท") => 1,
+        Some("จบแล้ว") => 2,
+        _ => 0,
+    };
+
+    let mut md = MarkdownDescription::default();
+    if let Some(r) = rating {
+        md.info(&format_rating(r.average, r.count));
+    }
+    if let Some(desc_el) = doc
         .select(&css(
-            "article span span.text-base-content, main span span.text-base-content",
+            "article [x-data*='expanded'] > [class*='leading-relaxed']",
         )?)
         .next()
-        .map(text)
-        .filter(|s| !s.is_empty());
-    manga.status = doc
-        .select(&css("article span, main span")?)
-        .map(text)
-        .find_map(|s| {
-            if s.contains("กำลังอัพเดท") {
-                Some(1)
-            } else if s.contains("จบแล้ว") {
-                Some(2)
-            } else {
-                None
-            }
+    {
+        md.description_html(&desc_el.inner_html(), base.as_str(), false);
+    }
+    md.separator();
+    let views = aside_value(doc, "ยอดวิว")?;
+    md.field("ยอดวิว", views.as_deref());
+    manga.description = md.build();
+
+    let mut genre_els: Vec<(bool, String)> = doc
+        .select(&css("aside a[href*='/genre/']")?)
+        .map(|a| {
+            let href = abs(base, a, "href");
+            let is_type = Url::parse(&href)
+                .ok()
+                .and_then(|u| u.path_segments()?.next_back().map(str::to_owned))
+                .is_some_and(|seg| TYPE_GENRES.contains(&seg.as_str()));
+            (is_type, text(a))
         })
-        .unwrap_or_default();
-    manga.description = Some(
-        doc.select(&css(
-            "article [class*=leading-relaxed], main [class*=leading-relaxed]",
-        )?)
-        .map(text)
-        .find(|s| s.encode_utf16().count() > 80)
-        .unwrap_or_default(),
-    );
+        .collect();
+    genre_els.sort_by_key(|(is_type, _)| !*is_type);
+    let genres: Vec<String> = genre_els.into_iter().map(|(_, g)| g).collect();
+    manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
     manga.initialized = true;
     Ok(())
 }
-fn parse(doc: &Html, base: &Url, now: i64) -> Result<(Vec<SChapter>, Option<String>), SourceError> {
-    let heading = css("h4")?;
-    let p = css("p")?;
-    let mut chapters: Vec<_> = doc
-        .select(&css("a.chapter-card-link[data-chapter-number]")?)
-        .map(|a| {
-            let url = path_of(base, a);
-            let num = a
-                .attr("data-chapter-number")
-                .and_then(|v| v.parse::<f32>().ok());
-            let name = a
-                .select(&heading)
-                .next()
-                .map(text)
-                .filter(|s| !s.is_empty())
-                .unwrap_or_else(|| format!("ตอนที่ {}", num.map_or_default(|v| v.to_string())));
-            let chapter_number = num
-                .or_else(|| url.trim_end_matches('/').rsplit('/').next()?.parse().ok())
-                .unwrap_or(-1.);
-            SChapter {
-                url,
-                name,
-                chapter_number,
-                date_upload: a
-                    .select(&p)
-                    .next()
-                    .and_then(|el| date(&text(el), now))
-                    .unwrap_or_default(),
-                ..SChapter::default()
+
+fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, SourceError> {
+    let h4_sel = css("h4")?;
+    let p_sel = css("p")?;
+    let mut out = Vec::new();
+    for card in doc.select(&css("a.chapter-card-link[data-chapter-number]")?) {
+        let Some(h4) = card.select(&h4_sel).next() else {
+            continue;
+        };
+        let chapter_number = card
+            .attr("data-chapter-number")
+            .and_then(|s| s.parse::<f32>().ok())
+            .unwrap_or(-1.0);
+        let date_upload = card
+            .select(&p_sel)
+            .next()
+            .map_or(0, |p| parse_relative_date(&text(p), now));
+        out.push(SChapter {
+            url: path_of(base, card),
+            name: text(h4),
+            chapter_number,
+            date_upload,
+            ..SChapter::default()
+        });
+    }
+    Ok(out)
+}
+
+impl MangaBlackCat {
+    #[must_use]
+    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
+        Self {
+            net,
+            now,
+            genres: Mutex::new(None),
+            info: SourceInfo {
+                id: SOURCE_ID,
+                name: "MangaBlackCat".into(),
+                lang: lang.into(),
+                supports_latest: true,
+                is_configurable: false,
+                display_name: format!("MangaBlackCat ({})", lang.to_uppercase()),
+                base_url: Some(BASE.into()),
+                home_url: Some(BASE.into()),
+            },
+        }
+    }
+
+    async fn fetch_html(&self, request: Request) -> Result<(String, Url), SourceError> {
+        let r = self.net.send(request).await?.success()?;
+        let base = Url::parse(&r.url).map_err(|e| SourceError::Other(e.to_string()))?;
+        Ok((r.text(), base))
+    }
+
+    async fn parse_manga_list(&self, url: Url) -> Result<MangasPage, SourceError> {
+        let (html, base) = self.fetch_html(Request::get(url.as_str())).await?;
+        let doc = Html::parse_document(&html);
+        let mut mangas = Vec::new();
+        for row in doc.select(&css("article.manga-card")?) {
+            if let Some(m) = parse_manga_card(row, &base)? {
+                mangas.push(m);
             }
+        }
+        let has_next_page = doc.select(&css("a[rel=next]")?).next().is_some();
+        Ok(MangasPage {
+            mangas,
+            has_next_page,
         })
-        .collect();
-    let prefix = format!("{}/", base.path().trim_end_matches('/'));
-    if chapters.is_empty() && prefix.starts_with("/manga/") && prefix != "/manga/" {
-        chapters = doc
-            .select(&css("a[href*='/manga/']")?)
-            .filter_map(|a| {
-                let url = path_of(base, a);
-                let num = url
-                    .split('?')
-                    .next()?
-                    .strip_prefix(&prefix)?
-                    .trim_end_matches('/');
-                let chapter_number = num.parse::<f32>().ok()?;
-                let name = text(a);
-                if !chapter_number.is_finite()
-                    || chapter_number < 0.
-                    || (!name.contains("ตอน") && !name.contains(&chapter_number.to_string()))
-                {
-                    return None;
+    }
+
+    async fn fetch_remaining_chapters(
+        &self,
+        first_base: &Url,
+        last_page: i32,
+        now: i64,
+        mut all: Vec<SChapter>,
+    ) -> Result<Vec<SChapter>, SourceError> {
+        for page in 2..=last_page {
+            let mut next_url = first_base.clone();
+            next_url
+                .query_pairs_mut()
+                .append_pair("page", &page.to_string());
+            let (html, base) = self
+                .fetch_html(Request::get(next_url.as_str()).header("Referer", first_base.as_str()))
+                .await?;
+            let doc = Html::parse_document(&html);
+            all.extend(parse_chapters(&doc, &base, now)?);
+        }
+        all.reverse();
+        Ok(all)
+    }
+
+    fn build_search_url(
+        &self,
+        page: i32,
+        query: &str,
+        filters: &[FilterChange],
+    ) -> Result<Url, SourceError> {
+        let mut url = Url::parse(BASE).map_err(|e| SourceError::Other(e.to_string()))?;
+        let mut search_type: usize = 0;
+        let mut search_sort: usize = 0;
+        let mut browse_sort: usize = 0;
+        let mut status_idx: usize = 0;
+        let mut checked_genres: Vec<usize> = Vec::new();
+        for f in filters {
+            match (f.position, f.select_state) {
+                (1, Some(index)) => search_type = usize::try_from(index).unwrap_or(0),
+                (2, Some(index)) => search_sort = usize::try_from(index).unwrap_or(0),
+                (5, Some(index)) => browse_sort = usize::try_from(index).unwrap_or(0),
+                (6, Some(index)) => status_idx = usize::try_from(index).unwrap_or(0),
+                _ => {}
+            }
+            if f.position == 7
+                && let Some(ch) = f.group_change.as_deref()
+                && ch.check_box_state == Some(true)
+                && let Ok(idx) = usize::try_from(ch.position)
+            {
+                checked_genres.push(idx);
+            }
+        }
+        if query.trim().is_empty() {
+            url.set_path("/manga");
+            let mut qp = url.query_pairs_mut();
+            if let Some((_, Some(st))) = STATUS_OPTIONS.get(status_idx) {
+                qp.append_pair("status", st);
+            }
+            if let Ok(guard) = self.genres.lock()
+                && let Some(list) = guard.as_ref()
+            {
+                for idx in checked_genres {
+                    if let Some(g) = list.get(idx) {
+                        qp.append_pair("genres[]", &g.id);
+                    }
                 }
-                Some(SChapter {
-                    url,
-                    name,
-                    chapter_number,
-                    ..SChapter::default()
-                })
-            })
-            .collect();
+            }
+            if let Some((_, s)) = BROWSE_SORTS.get(browse_sort) {
+                qp.append_pair("sort", s);
+            }
+            qp.append_pair("page", &page.to_string());
+        } else {
+            url.set_path("/search");
+            let mut qp = url.query_pairs_mut();
+            qp.append_pair("q", query);
+            if let Some((_, Some(t))) = SEARCH_TYPES.get(search_type) {
+                qp.append_pair("type", t);
+            }
+            if let Some((_, Some(s))) = SEARCH_SORTS.get(search_sort) {
+                qp.append_pair("sort", s);
+            }
+            qp.append_pair("page", &page.to_string());
+        }
+        Ok(url)
     }
-    let next = doc
-        .select(&css("nav[aria-label='Pagination Navigation'] a[rel=next]")?)
-        .next()
-        .map(|a| abs(base, a, "href"))
-        .filter(|s| !s.is_empty());
-    Ok((chapters, next))
 }
-fn boot(raw: &str) -> Option<String> {
-    #[derive(serde::Deserialize)]
-    struct Boot {
-        image: String,
-    }
-    let raw = raw
-        .trim_start()
-        .strip_prefix("JSON.parse('")?
-        .split_once("')")?
-        .0;
-    let decoded = Html::parse_fragment(&format!("<textarea>{raw}</textarea>"))
-        .root_element()
-        .text()
-        .collect::<String>();
-    let escaped = decoded.replace("\\'", "'").replace('"', "\\\"");
-    let json = serde_json::from_str::<String>(&format!("\"{escaped}\"")).ok()?;
-    let img = serde_json::from_str::<Boot>(&json).ok()?.image;
-    (!img.trim().is_empty()).then_some(img)
-}
+
 #[async_trait]
 impl Source for MangaBlackCat {
     fn info(&self) -> &SourceInfo {
@@ -327,84 +445,154 @@ impl Source for MangaBlackCat {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(vec![])
+        let mut out = vec![
+            Filter::Header {
+                name: "ค้นหา".to_owned(),
+            },
+            Filter::Select {
+                name: "ค้นหาตาม".to_owned(),
+                values: SEARCH_TYPES.iter().map(|(n, _)| (*n).to_owned()).collect(),
+                default: 0,
+            },
+            Filter::Select {
+                name: "เรียงผลการค้นหา".to_owned(),
+                values: SEARCH_SORTS.iter().map(|(n, _)| (*n).to_owned()).collect(),
+                default: 0,
+            },
+            Filter::Separator {
+                name: String::new(),
+            },
+            Filter::Header {
+                name: "มังงะทั้งหมด".to_owned(),
+            },
+            Filter::Select {
+                name: "จัดเรียง".to_owned(),
+                values: BROWSE_SORTS.iter().map(|(n, _)| (*n).to_owned()).collect(),
+                default: 0,
+            },
+            Filter::Select {
+                name: "สถานะ".to_owned(),
+                values: STATUS_OPTIONS
+                    .iter()
+                    .map(|(n, _)| (*n).to_owned())
+                    .collect(),
+                default: 0,
+            },
+        ];
+        if let Ok(guard) = self.genres.lock()
+            && let Some(list) = guard.as_ref()
+        {
+            out.push(Filter::Group {
+                name: "หมวดหมู่".to_owned(),
+                filters: list
+                    .iter()
+                    .map(|g| Filter::CheckBox {
+                        name: g.name.clone(),
+                        default: false,
+                    })
+                    .collect(),
+            });
+        } else {
+            out.push(Filter::Separator {
+                name: String::new(),
+            });
+            out.push(Filter::Header {
+                name: "Tap 'Reset' to load filters".to_owned(),
+            });
+        }
+        Ok(out)
     }
+
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(&format!("/manga?sort=popular&page={page}")).await
+        let mut url =
+            Url::parse(&format!("{BASE}/manga")).map_err(|e| SourceError::Other(e.to_string()))?;
+        url.query_pairs_mut()
+            .append_pair("sort", "popular")
+            .append_pair("page", &page.to_string());
+        self.parse_manga_list(url).await
     }
+
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(&format!("/latest?page={page}")).await
+        let mut url =
+            Url::parse(&format!("{BASE}/latest")).map_err(|e| SourceError::Other(e.to_string()))?;
+        url.query_pairs_mut().append_pair("page", &page.to_string());
+        self.parse_manga_list(url).await
     }
+
     async fn search(
         &self,
         page: i32,
         query: &str,
-        _filters: &[FilterChange],
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let query = url::form_urlencoded::byte_serialize(query.trim().as_bytes())
-            .collect::<String>()
-            .replace('+', "%20");
-        self.list(&format!("/search?q={query}&page={page}")).await
+        let url = self.build_search_url(page, query, filters)?;
+        self.parse_manga_list(url).await
     }
+
     async fn manga_update(
         &self,
         mut manga: SManga,
-        mut chapters: Vec<SChapter>,
+        chapters: Vec<SChapter>,
         _fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let url = format!("{BASE}{}", manga.url);
-        let mut requested = HashSet::from([url.clone()]);
-        let mut request = Request::get(url);
-        let mut seen = HashSet::new();
-        loop {
-            let (doc, base) = self.doc(request).await?;
-            if requested.len() == 1 {
-                details(&doc, &base, &mut manga)?;
-                if !fetch_chapters {
-                    break;
-                }
-                chapters.clear();
-            }
-            let (batch, next) = parse(&doc, &base, (self.now)())?;
-            chapters.extend(batch.into_iter().filter(|c| seen.insert(c.url.clone())));
-            let Some(next) = next.filter(|u| requested.insert(u.clone())) else {
-                break;
-            };
-            request = Request::get(next).header("Referer", base.as_str());
-        }
-        if fetch_chapters {
-            chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
-        }
-        Ok(MangaUpdate { manga, chapters })
-    }
-    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, base) = self
-            .doc(Request::get(format!("{BASE}{}", chapter.url)))
+        let (html, base) = self
+            .fetch_html(Request::get(format!("{BASE}{}", manga.url)))
             .await?;
-        let mut images = doc
-            .html()
-            .split("boot:")
-            .skip(1)
-            .filter_map(boot)
-            .collect::<Vec<_>>();
-        if images.is_empty() {
-            images = doc
-                .select(&css("main img[src], .reader-protected img[src]")?)
-                .map(|img| image(&base, img))
-                .filter(|url| !url.is_empty() && !url.contains("/storage/chapter-thumbnails/"))
-                .collect();
-        }
-        let mut seen = HashSet::new();
-        Ok((0..)
-            .zip(images.into_iter().filter(|url| seen.insert(url.clone())))
-            .map(|(index, image_url)| Page {
-                index,
-                url: base.to_string(),
-                image_url: Some(image_url),
+        let first_batch = {
+            let doc = Html::parse_document(&html);
+            parse_details(&doc, &base, &mut manga)?;
+            if fetch_chapters {
+                let mut last_page: i32 = 1;
+                for a in doc.select(&css("a[href*='page=']")?) {
+                    let href = abs(&base, a, "href");
+                    if let Ok(u) = Url::parse(&href)
+                        && u.path() == base.path()
+                        && let Some(p) = u
+                            .query_pairs()
+                            .find(|(k, _)| k == "page")
+                            .and_then(|(_, v)| v.parse::<i32>().ok())
+                    {
+                        last_page = last_page.max(p);
+                    }
+                }
+                let now = (self.now)();
+                Some((last_page, now, parse_chapters(&doc, &base, now)?))
+            } else {
+                None
+            }
+        };
+        let chapters = if let Some((last_page, now, all)) = first_batch {
+            self.fetch_remaining_chapters(&base, last_page, now, all)
+                .await?
+        } else {
+            chapters
+        };
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
+    }
+
+    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        let (html, base) = self
+            .fetch_html(Request::get(format!("{BASE}{}", chapter.url)))
+            .await?;
+        let doc = Html::parse_document(&html);
+        let chapter_url = base.to_string();
+        Ok(doc
+            .select(&css(".reader-protected img[src]")?)
+            .enumerate()
+            .map(|(index, img)| Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: chapter_url.clone(),
+                image_url: Some(abs(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }
+
     async fn urls(
         &self,
         manga: Option<&SManga>,
@@ -448,20 +636,4 @@ impl Source for MangaBlackCat {
             .success()?
             .into_fetched())
     }
-}
-
-#[test]
-fn boot_images_decode_entities_and_script_escapes() {
-    assert_eq!(
-        boot(r" JSON.parse('{&quot;image&quot;:&quot;https:\/\/cdn\/a\u0026b.jpg&quot;}')")
-            .as_deref(),
-        Some("https://cdn/a&b.jpg")
-    );
-    assert_eq!(boot("JSON.parse('{}')"), None);
-}
-
-#[test]
-fn bangkok_midnight_and_calendar_months() {
-    assert_eq!(date("มกราคม 1, 1970", 0), Some(-25_200_000));
-    assert_eq!(date("1mo ago", 89 * 86_400_000), Some(58 * 86_400_000));
 }

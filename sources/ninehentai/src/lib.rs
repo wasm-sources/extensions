@@ -526,6 +526,7 @@ impl Source for NineHentai {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -559,6 +560,7 @@ impl Source for NineHentai {
                 index: page - 1,
                 url: String::new(),
                 image_url: Some(format!("{}{page}.jpg", manga.image_server)),
+                music_key: None,
             })
             .collect())
     }

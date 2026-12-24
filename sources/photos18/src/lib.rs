@@ -344,6 +344,7 @@ impl Source for Photos18 {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -375,6 +376,7 @@ impl Source for Photos18 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: image.attr("src").map(str::to_owned),
+                music_key: None,
             })
             .collect())
     }

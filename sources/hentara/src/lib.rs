@@ -172,6 +172,7 @@ fn episode_chapter(comic_slug: &str, episode: &HentaraEpisodeShortDto) -> SChapt
         scanlator: None,
         date_upload: parse_instant(episode.created_at.as_deref()),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -251,6 +252,7 @@ impl Source for Hentara {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -286,6 +288,7 @@ impl Source for Hentara {
                 index: page.page_number - 1,
                 url: String::new(),
                 image_url: Some(page.image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

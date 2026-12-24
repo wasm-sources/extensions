@@ -218,7 +218,11 @@ impl Source for ArabToons {
             let list: Items<Chapter> = self.get(&format!("{BASE}/api/manga/{id}/chapters")).await?;
             chapters = list.items.into_iter().map(|c| c.chapter(&slug)).collect();
         }
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -234,6 +238,7 @@ impl Source for ArabToons {
                         "storage/mangas",
                         &[&data.manga_dir, &data.chapter_dir, &image.name],
                     )?),
+                    music_key: None,
                 })
             })
             .collect()

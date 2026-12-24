@@ -239,6 +239,7 @@ fn individual(ch: &Chapter) -> Result<MangaUpdate> {
     Ok(MangaUpdate {
         manga,
         chapters: vec![chapter(ch, "Chapter".into())],
+        related: None,
     })
 }
 fn details(data: &Series, limit: usize) -> SManga {
@@ -324,6 +325,7 @@ impl DynastyScans {
         Ok(MangaUpdate {
             manga,
             chapters: existing,
+            related: None,
         })
     }
 }

@@ -375,7 +375,11 @@ impl Source for HQNow {
             .rev()
             .map(|chapter| to_chapter(comic, chapter))
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -412,6 +416,7 @@ impl Source for HQNow {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.picture_url.clone()),
+                music_key: None,
             })
             .collect())
     }

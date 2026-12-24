@@ -313,6 +313,7 @@ impl ManhwaIndo {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

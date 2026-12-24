@@ -356,6 +356,7 @@ impl Source for Futapo {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -381,6 +382,7 @@ impl Source for Futapo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(doc.abs(link, "href")),
+                music_key: None,
             })
             .collect())
     }

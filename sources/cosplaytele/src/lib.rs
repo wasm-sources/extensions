@@ -438,6 +438,7 @@ impl Source for CosplayTele {
                 date_upload: uploaded,
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 
@@ -453,6 +454,7 @@ impl Source for CosplayTele {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: absolute(&img, "src"),
+                music_key: None,
             })
             .collect())
     }

@@ -369,6 +369,7 @@ impl Source for YesPornPics {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -395,6 +396,7 @@ impl Source for YesPornPics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, link, "href")),
+                music_key: None,
             })
             .collect())
     }

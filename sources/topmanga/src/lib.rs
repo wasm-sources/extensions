@@ -252,6 +252,7 @@ impl Source for Topmanga {
                 .iter()
                 .map(|chapter| chapter.to_schapter(&manga.url))
                 .collect(),
+            related: None,
         })
     }
 

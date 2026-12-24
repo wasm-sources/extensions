@@ -187,6 +187,7 @@ impl Source for NNHanman {
         Ok(MangaUpdate {
             manga: manga_details(&doc, &base)?,
             chapters: chapter_list(&doc)?,
+            related: None,
         })
     }
 
@@ -219,6 +220,7 @@ impl Source for NNHanman {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "data-src")),
+                music_key: None,
             })
             .collect())
     }
@@ -485,6 +487,7 @@ fn chapter_list(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
         .collect())
 }

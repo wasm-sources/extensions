@@ -194,6 +194,7 @@ impl Source for BakkinReaderX {
         Ok(MangaUpdate {
             manga: series.to_s_manga(&base_url, true),
             chapters,
+            related: None,
         })
     }
 
@@ -224,6 +225,7 @@ impl Source for BakkinReaderX {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{base_url}{path}")),
+                music_key: None,
             })
             .collect())
     }

@@ -261,6 +261,7 @@ pub fn parse_chapters(doc: &Html, base: &str, now: i64) -> Result<Vec<SChapter>,
             scanlator,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)

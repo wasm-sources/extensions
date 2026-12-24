@@ -300,6 +300,7 @@ fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.sort_by(|left, right| {
@@ -434,6 +435,7 @@ impl Source for Twi4 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -462,6 +464,7 @@ impl Source for Twi4 {
             index: 0,
             url: String::new(),
             image_url: Some(abs_url(&base, img, "src")),
+            music_key: None,
         }])
     }
 

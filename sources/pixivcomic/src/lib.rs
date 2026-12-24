@@ -479,6 +479,7 @@ impl Source for Pixivcomic {
             return Ok(MangaUpdate {
                 manga: updated,
                 chapters,
+                related: None,
             });
         }
 
@@ -515,6 +516,7 @@ impl Source for Pixivcomic {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -587,6 +589,7 @@ impl Source for Pixivcomic {
                     }
                     _ => page.url.clone(),
                 }),
+                music_key: None,
             })
             .collect())
     }

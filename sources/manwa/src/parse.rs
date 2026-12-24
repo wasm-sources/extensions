@@ -198,6 +198,7 @@ pub fn update(doc: &Html, base: &Url, manga: SManga) -> Result<MangaUpdate, Sour
             ..SManga::default()
         },
         chapters,
+        related: None,
     })
 }
 
@@ -209,6 +210,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).map_err(other)?,
                 url: String::new(),
                 image_url: Some(image(base, img, "data-r-src")),
+                music_key: None,
             })
         })
         .collect()

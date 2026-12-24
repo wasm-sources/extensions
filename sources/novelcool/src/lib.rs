@@ -405,6 +405,7 @@ impl Source for Novelcool {
                 ..details
             },
             chapters,
+            related: None,
         })
     }
 

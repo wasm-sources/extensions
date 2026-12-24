@@ -282,6 +282,7 @@ impl Mangafive {
                 index: entry.index,
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -307,6 +308,7 @@ impl Mangafive {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(with_auth(join_segments(&base, &path), auth)),
+                music_key: None,
             })
             .collect())
     }
@@ -561,6 +563,7 @@ impl Source for Mangafive {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let hide_locked = self.is_hide_locked();
@@ -581,6 +584,7 @@ impl Source for Mangafive {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

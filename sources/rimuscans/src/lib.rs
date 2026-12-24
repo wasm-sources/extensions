@@ -261,6 +261,7 @@ impl Source for Rimuscans {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -304,6 +305,7 @@ impl Source for Rimuscans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_absolute_url(BASE_URL, &image.url)),
+                music_key: None,
             })
             .collect())
     }

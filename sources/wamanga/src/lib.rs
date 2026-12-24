@@ -150,6 +150,7 @@ impl WaManga {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

@@ -56,6 +56,7 @@ impl Series {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -85,6 +86,7 @@ impl Chapter {
             scanlator: None,
             date_upload: parse_date(self.published_date.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

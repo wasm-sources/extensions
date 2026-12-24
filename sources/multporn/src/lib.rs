@@ -214,6 +214,7 @@ fn manga_from_element(el: ElementRef<'_>, base: &Url) -> Result<SManga, SourceEr
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -334,6 +335,7 @@ fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -470,10 +472,12 @@ impl Source for Multporn {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         }];
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -507,6 +511,7 @@ impl Source for Multporn {
                         .unwrap_or("")
                         .to_owned(),
                 ),
+                music_key: None,
             })
             .collect())
     }

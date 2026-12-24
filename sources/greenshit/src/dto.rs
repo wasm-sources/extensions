@@ -101,6 +101,7 @@ impl ChapterSimpleDto {
             scanlator: None,
             date_upload: parse_iso_instant(self.created_at.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -216,6 +217,7 @@ impl ChapterDetailDto {
                     index: i32::try_from(idx).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect()

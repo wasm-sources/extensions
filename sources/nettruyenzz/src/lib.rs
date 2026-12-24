@@ -515,7 +515,11 @@ impl Source for NetTruyenZZ {
             let (document, base) = self.get_document(manga_url.clone()).await?;
             Self::parse_details(&mut manga, &document, &base)?;
             if !fetch_chapters {
-                return Ok(MangaUpdate { manga, chapters });
+                return Ok(MangaUpdate {
+                    manga,
+                    chapters,
+                    related: None,
+                });
             }
             Self::parse_chapter_rows(&document, &base, self.now_ms())?
         };
@@ -525,6 +529,7 @@ impl Source for NetTruyenZZ {
         Ok(MangaUpdate {
             manga,
             chapters: parsed,
+            related: None,
         })
     }
 
@@ -551,6 +556,7 @@ impl Source for NetTruyenZZ {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_source(&base, image)),
+                music_key: None,
             })
             .collect())
     }

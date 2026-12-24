@@ -308,6 +308,7 @@ impl MyNimeku {
                 scanlator: None,
                 date_upload: parse_date(date.as_deref()),
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -471,6 +472,7 @@ impl Source for MyNimeku {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -499,6 +501,7 @@ impl Source for MyNimeku {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

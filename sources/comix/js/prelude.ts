@@ -6,6 +6,16 @@ type Getters = Record<string, () => unknown>;
 const scope = globalThis as unknown as Record<string, unknown>;
 scope.navigator = { appCodeName: "Mozilla" };
 
+const keyHolders = new Set<unknown>();
+scope.__comixHolders = keyHolders;
+Object.defineProperty = new Proxy(Object.defineProperty, {
+  apply(define, self, args: Parameters<typeof Object.defineProperty>) {
+    const holder = Reflect.apply(define, self, args);
+    keyHolders.add(holder);
+    return holder;
+  },
+});
+
 scope.__t = (factory: Factory | null) => {
   let module: Module | undefined;
   let pending = factory;

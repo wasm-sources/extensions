@@ -234,6 +234,7 @@ fn parse_chapter_list(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>,
             scanlator: None,
             date_upload,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -406,6 +407,7 @@ impl Source for RawDEX {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -434,6 +436,7 @@ impl Source for RawDEX {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect();
         if pages.is_empty() {

@@ -377,6 +377,7 @@ impl Koi {
                 index,
                 url: chapter_url.to_owned(),
                 image_url: Some(img_url.into()),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -530,6 +531,7 @@ impl Source for Koi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -572,6 +574,7 @@ impl Source for Koi {
                 index,
                 url: chapter_url.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)

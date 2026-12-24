@@ -283,6 +283,7 @@ impl Source for UcraCizgiRoman {
         Ok(MangaUpdate {
             manga: post.manga(&manga.url)?,
             chapters: post.chapters(&manga.url)?,
+            related: None,
         })
     }
 

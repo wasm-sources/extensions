@@ -153,6 +153,7 @@ impl Source for Mangatown {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

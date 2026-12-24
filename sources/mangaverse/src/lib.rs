@@ -237,6 +237,7 @@ impl Source for Mangaverse {
             return Ok(MangaUpdate {
                 manga: series.manga,
                 chapters,
+                related: None,
             });
         }
         let mut list = series.chapters;
@@ -246,6 +247,7 @@ impl Source for Mangaverse {
         Ok(MangaUpdate {
             manga: series.manga,
             chapters: list,
+            related: None,
         })
     }
 

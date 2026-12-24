@@ -25,6 +25,16 @@ const keyOf = (value: unknown): string | null => {
 };
 
 const findKey = (): string | null => {
+  const holders = scope.__comixHolders as Set<unknown> | undefined;
+  if (holders) {
+    for (const holder of holders) {
+      if (!holder || typeof holder !== "object") continue;
+      for (const name of Object.getOwnPropertyNames(holder)) {
+        const found = keyOf(read(holder as Record<string, unknown>, name));
+        if (found) return found;
+      }
+    }
+  }
   for (const name of Object.getOwnPropertyNames(globalThis)) {
     const holder = read(scope, name);
     const direct = keyOf(holder);

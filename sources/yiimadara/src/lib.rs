@@ -274,6 +274,7 @@ impl YiiMadara {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -294,6 +295,7 @@ impl YiiMadara {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(out)
@@ -545,6 +547,7 @@ impl Source for YiiMadara {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -571,6 +574,7 @@ impl Source for YiiMadara {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(img_url(img, &base)),
+                music_key: None,
             })
             .collect();
         Ok(pages)

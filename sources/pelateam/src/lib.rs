@@ -203,6 +203,7 @@ impl Source for PelaTeam {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -284,6 +285,7 @@ mod tests {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 

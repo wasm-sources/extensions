@@ -728,6 +728,7 @@ impl Source for Aethonwebcomics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -774,6 +775,7 @@ impl Source for Aethonwebcomics {
                         .and_then(|src| base.join(src).ok())
                         .map_or_default(Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

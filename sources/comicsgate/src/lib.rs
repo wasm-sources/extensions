@@ -319,6 +319,7 @@ impl Source for ComicsGate {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -359,6 +360,7 @@ impl Source for ComicsGate {
                 index: index - 1,
                 url: String::new(),
                 image_url: Some(format!("{reader_url}m/{index}.jpg")),
+                music_key: None,
             })
             .collect())
     }

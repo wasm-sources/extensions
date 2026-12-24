@@ -88,6 +88,7 @@ impl ComicDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -132,6 +133,7 @@ impl ChapterDto {
             chapter_number: self.n.unwrap_or(0.0),
             scanlator: None,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -152,6 +154,7 @@ impl ChapterDetailDto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect()
     }

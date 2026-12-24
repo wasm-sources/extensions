@@ -333,6 +333,7 @@ impl Source for TorchComics {
         Ok(MangaUpdate {
             manga: parse_details(manga, &doc, &base)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -366,6 +367,7 @@ impl Source for TorchComics {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             });
         }
         Ok(pages)

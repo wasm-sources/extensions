@@ -157,6 +157,7 @@ impl Woaimanhua {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let next_selector = parse_selector("a.paginate-btn[title=下一页]")?;
@@ -183,6 +184,7 @@ impl Woaimanhua {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -268,6 +270,7 @@ fn details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -306,6 +309,7 @@ fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: if index == 0 { updated } else { 0 },
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(parsed)
@@ -437,6 +441,7 @@ impl Source for Woaimanhua {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -476,6 +481,7 @@ impl Source for Woaimanhua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect();
         Ok(pages)

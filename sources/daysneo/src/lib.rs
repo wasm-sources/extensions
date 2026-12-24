@@ -288,6 +288,7 @@ fn manga_details(document: &Html, manga: &SManga, base: &Url) -> Result<SManga, 
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -329,6 +330,7 @@ fn chapter_list(document: &Html) -> Result<Vec<SChapter>, SourceError> {
                 item.select(&date_sel).next().map(jsoup_text).as_deref(),
             ),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -505,6 +507,7 @@ impl Source for DaysNeo {
         Ok(MangaUpdate {
             manga: manga_details(&document, &manga, &base)?,
             chapters: chapter_list(&document)?,
+            related: None,
         })
     }
 
@@ -573,6 +576,7 @@ impl Source for DaysNeo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

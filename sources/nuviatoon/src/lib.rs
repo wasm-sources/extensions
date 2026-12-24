@@ -168,6 +168,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.published_at.as_deref().map_or(0, parse_instant),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -587,6 +588,7 @@ impl Source for Nuviatoon {
         Ok(MangaUpdate {
             chapters: detail.data.to_schapters(hide_locked),
             manga: detail.data.to_smanga(true),
+            related: None,
         })
     }
 
@@ -638,6 +640,7 @@ impl Source for Nuviatoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }

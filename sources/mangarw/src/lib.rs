@@ -307,6 +307,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             date_upload: 0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -450,6 +451,7 @@ impl Source for MangaRw {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -482,6 +484,7 @@ impl Source for MangaRw {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

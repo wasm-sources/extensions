@@ -330,6 +330,7 @@ impl Source for JabraScan {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

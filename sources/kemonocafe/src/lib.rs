@@ -457,6 +457,7 @@ fn to_pages(images: Vec<String>) -> Vec<Page> {
             index,
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         })
         .collect()
 }
@@ -519,6 +520,7 @@ impl Source for KemonoCafe {
         Ok(MangaUpdate {
             manga,
             chapters: chapters(&archive(&doc, &base)?, &comic)?,
+            related: None,
         })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {

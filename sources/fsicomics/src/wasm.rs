@@ -6,7 +6,7 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::FsiComics;
 
-const LANGS: &[&str] = &["de", "en", "es", "fr", "it"];
+const LANGS: &[&str] = &["de", "en", "es", "fr", "it", "pt-BR"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())

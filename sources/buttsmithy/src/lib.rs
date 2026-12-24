@@ -257,6 +257,7 @@ impl Buttsmithy {
                 index,
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }
@@ -325,7 +326,11 @@ impl Source for Buttsmithy {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         self.pages(&c.url).await

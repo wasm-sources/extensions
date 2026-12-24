@@ -283,6 +283,7 @@ impl Source for MangaD {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let category_id = category
@@ -293,6 +294,7 @@ impl Source for MangaD {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

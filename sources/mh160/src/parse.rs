@@ -22,6 +22,7 @@ fn manga(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -171,6 +172,7 @@ pub fn chapters(html: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)

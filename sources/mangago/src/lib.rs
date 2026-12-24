@@ -287,6 +287,7 @@ impl Mangago {
                 scanlator: Some(scanlator.unwrap_or_else(|| "Unknown".to_owned())),
                 date_upload: date,
                 memo,
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -319,6 +320,7 @@ fn empty_manga() -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -715,6 +717,7 @@ impl Source for Mangago {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

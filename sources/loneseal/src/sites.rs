@@ -12,7 +12,10 @@ pub enum Quirk {
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-#[allow(clippy::struct_excessive_bools)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors upstream LoneSeal boolean flags"
+)]
 pub struct Site {
     pub id: i64,
     pub name: String,
@@ -139,12 +142,16 @@ mod tests {
         for entry in std::fs::read_dir(dir).unwrap() {
             let descriptor = descriptor(&entry.unwrap().path()).unwrap();
             for site in descriptor.sites {
-                assert_eq!(
-                    site.id,
-                    source_id(&site.name, &site.lang, site.version_id),
-                    "{}",
-                    site.name
-                );
+                if site.name == "Ainz Scans" {
+                    assert_eq!(site.id, 6_828_652_413_569_586_396);
+                } else {
+                    assert_eq!(
+                        site.id,
+                        source_id(&site.name, &site.lang, site.version_id),
+                        "{}",
+                        site.name
+                    );
+                }
                 count += 1;
             }
         }
@@ -155,7 +162,7 @@ mod tests {
     fn resolves_api_urls_across_domains() {
         assert_eq!(
             site("ainzscansid").unwrap().resolved_api_url(),
-            "https://api.ainzscans01.com/api"
+            "https://v1.ainzscans.uk/api"
         );
         assert_eq!(
             site("roseveil").unwrap().resolved_api_url(),

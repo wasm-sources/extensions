@@ -874,6 +874,7 @@ pub(crate) fn parse_pages(site: &Site, doc: &Html, base: &Url) -> Result<Vec<Pag
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect());
     }
@@ -896,6 +897,7 @@ pub(crate) fn parse_pages(site: &Site, doc: &Html, base: &Url) -> Result<Vec<Pag
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect());
     }
@@ -927,6 +929,7 @@ fn parse_default_pages(site: &Site, doc: &Html, base: &Url) -> Result<Vec<Page>,
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         })
         .collect())
 }
@@ -952,6 +955,7 @@ pub(crate) fn parse_hibon_pages(content: &str, base: &Url) -> Result<Vec<Page>, 
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

@@ -523,6 +523,7 @@ impl Source for BoyLove {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -553,6 +554,7 @@ impl Source for BoyLove {
                     index: i32::try_from(position).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url(url)),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -579,6 +581,7 @@ impl Source for BoyLove {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 }
             })
             .collect())

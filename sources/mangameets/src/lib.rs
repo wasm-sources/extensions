@@ -394,6 +394,7 @@ impl Source for MangaMeets {
         Ok(MangaUpdate {
             manga: details_manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -431,6 +432,7 @@ impl Source for MangaMeets {
                 index: page.order_index,
                 url: String::new(),
                 image_url: Some(page.image.original_url),
+                music_key: None,
             })
             .collect())
     }

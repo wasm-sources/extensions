@@ -318,6 +318,7 @@ impl Source for KoronaxScan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -348,6 +349,7 @@ impl Source for KoronaxScan {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_image_url(&page.image_url)),
+                music_key: None,
             })
             .collect())
     }

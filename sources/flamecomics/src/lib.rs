@@ -171,6 +171,7 @@ fn to_schapter(chapter: &Chapter) -> SChapter {
         scanlator: None,
         date_upload: chapter.release_date.saturating_mul(1000),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -196,6 +197,7 @@ fn to_pages(chapter: &ChapterImages) -> Vec<Page> {
                 "{CDN_URL}/{}/{}/{}?{}",
                 chapter.series_id, chapter.token, name, chapter.release_date
             )),
+            music_key: None,
         })
         .collect()
 }
@@ -349,6 +351,7 @@ impl Source for FlameComics {
         Ok(MangaUpdate {
             manga: details,
             chapters: page.chapters.iter().map(to_schapter).collect(),
+            related: None,
         })
     }
 

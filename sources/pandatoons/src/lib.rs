@@ -276,6 +276,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 scanlator: None,
                 date_upload: parse_korea_date(when.as_deref()),
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect::<Result<Vec<_>, SourceError>>()?;
@@ -515,7 +516,11 @@ impl Source for PandaToons {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let page_url = Self::manga_url(&manga);
         let (doc, base) = self.get_doc(&page_url).await?;
@@ -534,7 +539,11 @@ impl Source for PandaToons {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -576,6 +585,7 @@ impl Source for PandaToons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

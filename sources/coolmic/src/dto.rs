@@ -60,7 +60,6 @@ pub struct ViewerResponse {
 
 #[derive(Deserialize)]
 pub struct ImageData {
-    pub num: i64,
     pub path: String,
 }
 

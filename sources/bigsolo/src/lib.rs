@@ -201,6 +201,7 @@ impl Source for BigSolo {
         Ok(MangaUpdate {
             manga,
             chapters: chapters(&v),
+            related: None,
         })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -213,6 +214,7 @@ impl Source for BigSolo {
                         index: i32::try_from(i).ok()?,
                         url: String::new(),
                         image_url: Some(v.as_str()?.into()),
+                        music_key: None,
                     })
                 })
                 .collect()

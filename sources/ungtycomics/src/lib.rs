@@ -418,6 +418,7 @@ fn chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: parse_date(&date_text),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -531,6 +532,7 @@ impl Source for UngTyComics {
         Ok(MangaUpdate {
             manga: manga_details(&doc, &base, &manga.url)?,
             chapters: chapter_list(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -563,6 +565,7 @@ impl Source for UngTyComics {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(source),
+                    music_key: None,
                 }
             })
             .collect())

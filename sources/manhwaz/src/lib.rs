@@ -393,6 +393,7 @@ impl Source for ManhwaZ {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -216,6 +216,7 @@ impl ChapterItem {
             date_upload: parse_instant(self.publish_at.as_deref()),
             scanlator: None,
             memo,
+            ..Default::default()
         }
     }
 }

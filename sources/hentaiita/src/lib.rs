@@ -542,6 +542,7 @@ impl Source for HentaiIta {
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -567,6 +568,7 @@ impl Source for HentaiIta {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

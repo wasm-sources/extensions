@@ -336,6 +336,7 @@ fn reader_images(doc: &Html, base_url: &Url) -> Result<Vec<Page>, SourceError> {
                     image.file_extension()
                 ),
             )),
+            music_key: None,
         })
         .collect())
 }
@@ -422,6 +423,7 @@ impl Source for AhriGallery {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

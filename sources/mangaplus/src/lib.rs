@@ -453,6 +453,7 @@ impl Source for Mangaplus {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -495,6 +496,7 @@ impl Source for Mangaplus {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: view_token.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)

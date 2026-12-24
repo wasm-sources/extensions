@@ -282,6 +282,7 @@ impl Source for HentaiComics {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -314,6 +315,7 @@ impl Source for HentaiComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: abs_url(&base, image, "src"),
+                music_key: None,
             })
             .collect())
     }

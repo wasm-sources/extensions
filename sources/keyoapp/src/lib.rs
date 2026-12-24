@@ -470,6 +470,7 @@ impl Keyoapp {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -630,6 +631,7 @@ impl Source for Keyoapp {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

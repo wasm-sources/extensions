@@ -741,6 +741,7 @@ impl Source for Mangamo {
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -799,6 +800,7 @@ impl Source for Mangamo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.uri.clone()),
+                music_key: None,
             })
             .collect())
     }

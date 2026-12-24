@@ -421,6 +421,7 @@ impl Source for Mangaboxme {
         Ok(MangaUpdate {
             manga: details_to_manga(&result),
             chapters,
+            related: None,
         })
     }
 
@@ -459,6 +460,7 @@ impl Source for Mangaboxme {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_page_url(image_url, images.mask)),
+                music_key: None,
             })
             .collect())
     }

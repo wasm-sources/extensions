@@ -28,6 +28,7 @@ fn make_manga(title: String, url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -81,6 +82,7 @@ pub fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -166,6 +168,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

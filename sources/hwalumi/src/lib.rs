@@ -86,6 +86,7 @@ impl Hwalumi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

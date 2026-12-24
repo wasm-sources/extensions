@@ -264,6 +264,7 @@ fn chapter_from_element(
         scanlator: None,
         date_upload: parse_local_date(&date),
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -578,6 +579,7 @@ impl Source for ToonLook {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -634,6 +636,7 @@ impl Source for ToonLook {
                         )
                     })
                 )),
+                music_key: None,
             })
             .collect())
     }

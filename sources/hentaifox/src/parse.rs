@@ -175,6 +175,7 @@ pub fn parse_manga_details(
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -196,6 +197,7 @@ pub fn parse_chapters(
         chapter_number: -1.0,
         scanlator,
         memo: Map::new(),
+        ..Default::default()
     }])
 }
 
@@ -234,6 +236,7 @@ pub fn parse_page_list_json(
             index: idx,
             url: format!("{page_url}/{idx}/"),
             image_url: Some(format!("{images_uri}/{key}.{image_ext}")),
+            music_key: None,
         });
     }
     pages.sort_by_key(|p| p.index);
@@ -292,6 +295,7 @@ pub fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
             index: i32::try_from(idx).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(thumbnail_to_full(url)),
+            music_key: None,
         })
         .collect()
 }
@@ -326,6 +330,7 @@ fn make_manga(title: String, raw_url: &str, thumbnail_url: Option<String>) -> SM
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

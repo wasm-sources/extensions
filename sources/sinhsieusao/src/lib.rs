@@ -173,6 +173,7 @@ impl SinhSieuSao {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.clone()),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -321,6 +322,7 @@ impl Source for SinhSieuSao {
                     ..manga
                 },
                 chapters,
+                related: None,
             });
         };
         let work = self.get_work(work_id).await?;
@@ -346,6 +348,7 @@ impl Source for SinhSieuSao {
         Ok(MangaUpdate {
             manga: details,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

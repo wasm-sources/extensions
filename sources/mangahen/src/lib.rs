@@ -522,12 +522,14 @@ impl Source for Mangahen {
                     chapter_number: 1.0,
                     ..SChapter::default()
                 }],
+                related: None,
             });
         }
         if !fetch_chapters {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let available = available.ok_or_else(|| missing("div.gap-1 > ul"))?;
@@ -539,6 +541,7 @@ impl Source for Mangahen {
         Ok(MangaUpdate {
             manga: details,
             chapters: all_chapters,
+            related: None,
         })
     }
 
@@ -577,6 +580,7 @@ impl Source for Mangahen {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image.replace("-t.", ".")),
+                    music_key: None,
                 }
             })
             .collect())

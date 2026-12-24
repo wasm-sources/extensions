@@ -403,6 +403,7 @@ impl Source for Mangakingdom {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -446,6 +447,7 @@ impl Source for Mangakingdom {
                     index: scene - 1,
                     url: String::new(),
                     image_url: Some(format!("{content_url}#{scene}")),
+                    music_key: None,
                 });
             }
         }

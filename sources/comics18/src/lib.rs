@@ -207,6 +207,7 @@ impl Source for Comics18 {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -233,6 +234,7 @@ impl Source for Comics18 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

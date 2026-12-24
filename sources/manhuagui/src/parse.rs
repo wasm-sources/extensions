@@ -102,6 +102,7 @@ fn base_manga(url: String, title: String, thumbnail_url: Option<String>) -> SMan
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -284,6 +285,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
                     scanlator: None,
                     date_upload,
                     memo: Map::new(),
+                    ..Default::default()
                 });
             }
         }
@@ -348,6 +350,7 @@ pub fn parse_pages(html: &str, image_server: &str) -> Result<Vec<Page>, SourceEr
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(format!("{image_server}{path}{file}?e={e}&m={m}")),
+            music_key: None,
         })
         .collect())
 }

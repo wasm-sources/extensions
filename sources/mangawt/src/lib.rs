@@ -231,6 +231,7 @@ fn to_schapter(dto: &ChapterDto, manga_id: &str, slug: &str) -> SChapter {
         scanlator: None,
         date_upload,
         memo,
+        ..Default::default()
     }
 }
 
@@ -414,7 +415,11 @@ impl Source for MangaWT {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let trimmed = manga.url.trim_matches('/');
         let slug = trimmed.rsplit('/').next().unwrap_or(trimmed);
@@ -430,6 +435,7 @@ impl Source for MangaWT {
         Ok(MangaUpdate {
             manga: to_smanga(&details, true),
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -474,6 +480,7 @@ impl Source for MangaWT {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.signed_url),
+                music_key: None,
             })
             .collect())
     }

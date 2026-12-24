@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.all.allporncomicsco",
     "name": "AllPornComics.co",
     "lang": "all",
-    "versionCode": 106065,
+    "versionCode": 106068,
     "contentWarning": 2
   },
   "sites": [
@@ -13,11 +13,14 @@
       "lang": "all",
       "baseUrl": "https://allporncomics.co",
       "archiveUrlSelector": "h3 > a:not([target=_self]):last-of-type",
-      "mangaSubString": "comic",
       "chapterDateFormat": "dd/MM/yyyy",
       "quirks": [
-        "htmlArchive"
-      ]
+        "htmlArchive",
+        "comicToMangaPath"
+      ],
+      "chapterMode": "mangaAjax",
+      "genreDirectory": "comic-genre",
+      "filterGenresSelector": "ul.second-menu"
     }
   ]
 }

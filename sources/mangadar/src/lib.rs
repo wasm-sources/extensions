@@ -274,6 +274,7 @@ impl Source for Mangadar {
                 ..details
             },
             chapters,
+            related: None,
         })
     }
 

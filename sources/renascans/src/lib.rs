@@ -361,6 +361,7 @@ impl Source for Renascans {
         Ok(MangaUpdate {
             manga: details.to_smanga(&base),
             chapters,
+            related: None,
         })
     }
 
@@ -407,6 +408,7 @@ impl Source for Renascans {
                     index: i32::try_from(index).unwrap_or(0),
                     url: chapter_url.clone(),
                     image_url: Some(image_url.into()),
+                    music_key: None,
                 })
             })
             .collect()

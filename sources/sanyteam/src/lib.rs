@@ -134,6 +134,7 @@ impl SanyTeam {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let has_next_page = doc
@@ -209,6 +210,7 @@ impl SanyTeam {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -247,6 +249,7 @@ impl SanyTeam {
                 scanlator: group.clone(),
                 date_upload,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -356,6 +359,7 @@ impl Source for SanyTeam {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -382,6 +386,7 @@ impl Source for SanyTeam {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -582,6 +582,7 @@ impl Source for Comicskingdom {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -610,6 +611,7 @@ impl Source for Comicskingdom {
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: Some(chapter.image_url()?),
+                        music_key: None,
                     })
                 })
                 .collect();
@@ -619,6 +621,7 @@ impl Source for Comicskingdom {
             index: 0,
             url: String::new(),
             image_url: Some(chapter.image_url()?),
+            music_key: None,
         }])
     }
 

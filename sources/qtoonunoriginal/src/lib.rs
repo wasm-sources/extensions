@@ -301,6 +301,7 @@ impl Source for QtoonUnoriginal {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -424,7 +424,11 @@ impl Source for OrckuMangas {
                 chapters.extend(self.chapters(&d, &b)?);
             }
         }
-        Ok(MangaUpdate { manga: m, chapters })
+        Ok(MangaUpdate {
+            manga: m,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(&format!("{BASE}{}", c.url)).await?;
@@ -435,6 +439,7 @@ impl Source for OrckuMangas {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(attr(&base, e, "src")),
+                music_key: None,
             })
             .collect())
     }

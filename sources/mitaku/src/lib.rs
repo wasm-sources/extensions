@@ -341,6 +341,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         date_upload: date,
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     }])
 }
 
@@ -475,6 +476,7 @@ impl Source for Mitaku {
         Ok(MangaUpdate {
             manga: parse_manga_details(&doc, &base)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -511,6 +513,7 @@ impl Source for Mitaku {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 })
             })
             .collect();

@@ -272,6 +272,7 @@ impl Source for PlatinumLilyScan {
         Ok(MangaUpdate {
             manga: series.to_smanga(BASE_URL),
             chapters,
+            related: None,
         })
     }
 
@@ -317,6 +318,7 @@ impl Source for PlatinumLilyScan {
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: Some(format!("{BASE_URL}{}", page.image_url)),
+                        music_key: None,
                     })
                     .collect()
             }))

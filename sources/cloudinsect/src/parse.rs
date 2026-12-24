@@ -47,6 +47,7 @@ pub fn parse_manga(body: &str, base_url: &str, attr: &str) -> Result<SManga, Sou
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -66,6 +67,7 @@ pub fn parse_chapters(body: &str, base: &Url, attr: &str) -> Result<Vec<SChapter
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -110,6 +112,7 @@ fn image_page(index: usize, url: String) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(url),
+        music_key: None,
     }
 }
 

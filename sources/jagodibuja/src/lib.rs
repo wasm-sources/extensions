@@ -360,6 +360,7 @@ impl Source for JagoDibuja {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 
@@ -403,6 +404,7 @@ impl Source for JagoDibuja {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(largest_image(&base, image)),
+                music_key: None,
             })
             .collect())
     }

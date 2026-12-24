@@ -1733,6 +1733,8 @@ dependencies = [
  "async-trait",
  "base64 0.23.1",
  "cbc 0.1.2",
+ "chrono",
+ "chrono-tz",
  "ext-common",
  "pbkdf2",
  "scraper",
@@ -1917,7 +1919,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 3.0.10",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2428,6 +2430,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -6596,6 +6599,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -6684,7 +6688,6 @@ dependencies = [
  "chrono",
  "ext-common",
  "md-5 0.10.6",
- "percent-encoding",
  "scraper",
  "serde",
  "serde_json",
@@ -11895,8 +11898,8 @@ dependencies = [
 
 [[package]]
 name = "suwayomi-source-api"
-version = "0.1.0"
-source = "git+https://github.com/koma-reader/koma-server?branch=main#390732b31c13c1bf0ec44fcc5ba89543c53974d5"
+version = "0.3.0"
+source = "git+https://github.com/koma-reader/koma-server?branch=main#d3ea01e58f567704d9ec9cc57e94c18811047e3d"
 dependencies = [
  "async-trait",
  "serde",
@@ -12437,6 +12440,7 @@ name = "toomics"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.23.1",
  "chrono",
  "ext-common",
  "regex",
@@ -13326,6 +13330,7 @@ name = "webtoons"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.23.1",
  "chrono",
  "ext-common",
  "regex",

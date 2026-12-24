@@ -41,6 +41,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -80,6 +81,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -120,6 +122,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: release_millis(self.release_at.as_deref(), self.release_date.as_deref()),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -140,6 +143,7 @@ impl PagesDto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.clone()),
+                music_key: None,
             })
             .collect()
     }

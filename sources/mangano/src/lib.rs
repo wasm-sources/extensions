@@ -172,6 +172,7 @@ impl ChapterNode {
             scanlator: None,
             date_upload: self.published_at.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -582,6 +583,7 @@ fn to_smanga(work: Work) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -807,6 +809,7 @@ impl Source for Mangano {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -851,6 +854,7 @@ impl Source for Mangano {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 })
             })
             .collect())

@@ -108,6 +108,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -132,6 +133,7 @@ impl SeriesDetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -194,6 +196,7 @@ impl ChapterDto {
             date_upload: DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

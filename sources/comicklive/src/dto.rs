@@ -46,16 +46,57 @@ pub struct GenreEntry {
 pub struct ComicData {
     pub title: String,
     pub slug: String,
-    pub default_thumbnail: String,
+    #[serde(default)]
+    pub default_thumbnail: Option<String>,
     pub status: i32,
     pub translation_completed: bool,
+    #[serde(default)]
     pub artists: Vec<Label>,
+    #[serde(default)]
     pub authors: Vec<Label>,
-    pub desc: String,
-    pub content_rating: String,
-    pub country: String,
+    #[serde(default, rename = "parsed")]
+    pub description_html: Option<String>,
+    #[serde(default)]
+    pub content_rating: Option<String>,
+    #[serde(default)]
+    pub country: Option<String>,
+    #[serde(default, rename = "demographic_name")]
+    pub demographic: Option<String>,
+    #[serde(default)]
+    pub year: Option<i32>,
+    #[serde(default, rename = "bayesian_rating")]
+    pub rating: Option<String>,
+    #[serde(default)]
+    pub rating_count: i32,
+    #[serde(default, rename = "user_follow_count")]
+    pub followers: i64,
+    #[serde(default)]
+    pub anime: Option<Value>,
+    #[serde(default)]
+    pub links: Option<Value>,
+    #[serde(default, rename = "mu_comics")]
+    pub manga_updates: Option<MangaUpdatesData>,
+    #[serde(default)]
     pub md_comic_md_genres: Vec<GenreEntry>,
+    #[serde(default)]
     pub md_titles: Option<Value>,
+}
+
+#[derive(Deserialize)]
+pub struct MangaUpdatesData {
+    #[serde(default, rename = "mu_comic_publishers")]
+    pub publishers: Vec<PublisherEntry>,
+}
+
+#[derive(Deserialize)]
+pub struct PublisherEntry {
+    #[serde(rename = "mu_publishers")]
+    pub publisher: PublisherTitle,
+}
+
+#[derive(Deserialize)]
+pub struct PublisherTitle {
+    pub title: String,
 }
 
 #[derive(Deserialize)]

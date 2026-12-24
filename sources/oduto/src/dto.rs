@@ -69,6 +69,7 @@ impl BloggerEntry {
                 .map_or(0, |date| date.timestamp_millis()),
             scanlator: self.author.first().map(|author| author.name.text.clone()),
             memo: Map::new(),
+            ..Default::default()
         })
     }
 }

@@ -260,6 +260,7 @@ impl Source for Kusowanka {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -300,6 +301,7 @@ impl Source for Kusowanka {
             index: 0,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         }])
     }
 

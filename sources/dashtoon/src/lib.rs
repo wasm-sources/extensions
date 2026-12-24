@@ -305,6 +305,7 @@ impl Dashtoon {
                 chapter_number: episode.sequence,
                 scanlator: None,
                 memo,
+                ..Default::default()
             });
         }
         chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
@@ -432,7 +433,11 @@ impl Source for Dashtoon {
             manga = details;
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -470,6 +475,7 @@ impl Source for Dashtoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(panel.image_url),
+                music_key: None,
             })
             .collect())
     }
@@ -558,6 +564,7 @@ fn blank_manga(url: String, title: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

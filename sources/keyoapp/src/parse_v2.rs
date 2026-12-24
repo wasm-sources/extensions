@@ -1,6 +1,6 @@
 use std::sync::LazyLock;
 
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ChapterThumbnail, MangasPage, Page, SChapter, SManga, SourceError};
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
@@ -224,10 +224,15 @@ pub fn parse_chapters_v2(
                 },
                 |s| s.saturating_mul(1000),
             );
+        let thumb_url = abs_url(base, row, "data-ch-cover");
+        let thumbnail = (!thumb_url.is_empty())
+            .then(|| ChapterThumbnail::clamped(thumb_url, 1.0))
+            .flatten();
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, row, "href")),
             name,
             date_upload,
+            thumbnail,
             ..SChapter::default()
         });
     }
@@ -243,6 +248,7 @@ pub fn parse_pages_v2(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> 
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, el, "src")),
+            music_key: None,
         })
         .collect())
 }

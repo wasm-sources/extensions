@@ -91,6 +91,7 @@ impl SandraAndWoo {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -147,6 +148,7 @@ fn parse_chapter(element: ElementRef<'_>, last_number: f32) -> (f32, SChapter) {
         date_upload: chapter_date(&path),
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     };
     (chapter_number, chapter)
 }
@@ -282,6 +284,7 @@ impl Source for SandraAndWoo {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -315,6 +318,7 @@ impl Source for SandraAndWoo {
             index: 0,
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         }])
     }
 

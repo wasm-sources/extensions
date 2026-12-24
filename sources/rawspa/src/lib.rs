@@ -276,6 +276,7 @@ impl Source for RawSpa {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

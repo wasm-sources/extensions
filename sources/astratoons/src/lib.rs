@@ -412,7 +412,11 @@ impl Source for Astratoons {
             page += 1;
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(format!("{BASE}{}", chapter.url)).await?;
@@ -422,6 +426,7 @@ impl Source for Astratoons {
                 index: i,
                 url: String::new(),
                 image_url: Some(absolute(&base, e, "src")),
+                music_key: None,
             })
             .collect())
     }

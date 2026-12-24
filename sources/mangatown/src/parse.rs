@@ -48,6 +48,7 @@ fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, Sou
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -93,6 +94,7 @@ pub fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -176,6 +178,7 @@ pub fn chapters(doc: &Html, base: &Url, now_millis: i64) -> Result<Vec<SChapter>
             scanlator: None,
             date_upload: parse_date(&date_text, now_millis),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -195,6 +198,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: abs_url(base, option, "value"),
                 image_url: None,
+                music_key: None,
             })
             .collect());
     }
@@ -206,6 +210,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

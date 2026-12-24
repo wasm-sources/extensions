@@ -647,6 +647,7 @@ impl Source for Roxinha {
         Ok(MangaUpdate {
             manga: details,
             chapters: dto.to_chapters(),
+            related: None,
         })
     }
 
@@ -683,6 +684,7 @@ impl Source for Roxinha {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: resolve_base_url(&page),
+                music_key: None,
             })
             .collect())
     }

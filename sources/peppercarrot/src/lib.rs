@@ -298,6 +298,7 @@ impl Peppercarrot {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -319,6 +320,7 @@ impl Peppercarrot {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -335,6 +337,7 @@ impl Peppercarrot {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -407,6 +410,7 @@ impl Peppercarrot {
                     scanlator: None,
                     date_upload,
                     memo: serde_json::Map::new(),
+                    ..Default::default()
                 })
             })
             .collect())
@@ -440,6 +444,7 @@ impl Peppercarrot {
                     scanlator: None,
                     date_upload: date,
                     memo: serde_json::Map::new(),
+                    ..Default::default()
                 })
             })
             .collect()
@@ -767,6 +772,7 @@ impl Source for Peppercarrot {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -790,6 +796,7 @@ impl Source for Peppercarrot {
                 index: 0,
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}{}", chapter.url)),
+                music_key: None,
             }]);
         }
         let response = self
@@ -823,6 +830,7 @@ impl Source for Peppercarrot {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

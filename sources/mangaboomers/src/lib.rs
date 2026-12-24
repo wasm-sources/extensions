@@ -188,6 +188,7 @@ impl Source for MangaBoomers {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -220,6 +221,7 @@ impl Source for MangaBoomers {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: resolve_url(BASE_URL, &page.image),
+                music_key: None,
             })
             .collect())
     }

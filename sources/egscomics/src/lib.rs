@@ -153,12 +153,17 @@ impl Source for ElGoonishShive {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (document, _) = self.get_document(Self::manga_url(&manga)).await?;
         Ok(MangaUpdate {
             manga,
             chapters: parse_chapters(&document)?,
+            related: None,
         })
     }
 

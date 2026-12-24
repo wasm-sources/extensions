@@ -205,6 +205,7 @@ fn reader_pages(pages: &[ReaderPageDto], hashes: &[String]) -> Result<Vec<Page>,
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/i/p/{hash}{suffix}")),
+                music_key: None,
             })
         })
         .collect()
@@ -289,6 +290,7 @@ impl Source for Yaoime {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let chapters = match list {
@@ -307,6 +309,7 @@ impl Source for Yaoime {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

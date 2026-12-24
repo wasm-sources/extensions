@@ -159,6 +159,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let next_sel = parse_selector("a[rel=next]")?;

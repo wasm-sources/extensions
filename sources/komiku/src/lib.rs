@@ -168,6 +168,7 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let has_next_page = doc
@@ -297,6 +298,7 @@ fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, 
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -356,6 +358,7 @@ impl Source for Komiku {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -393,6 +396,7 @@ impl Source for Komiku {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

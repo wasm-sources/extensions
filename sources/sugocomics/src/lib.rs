@@ -460,6 +460,7 @@ impl Source for Sugocomics {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let mut texts = vec![first_text];
@@ -487,6 +488,7 @@ impl Source for Sugocomics {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

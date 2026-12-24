@@ -101,6 +101,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -220,6 +221,7 @@ pub fn parse_pages(doc: &Html, base_url: &str) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(idx).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         });
     }
     Ok(pages)

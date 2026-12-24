@@ -334,6 +334,7 @@ impl PornPics {
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![chapter],
+            related: None,
         })
     }
 }
@@ -437,6 +438,7 @@ impl Source for PornPics {
                     index,
                     url: String::new(),
                     image_url: Some(abs(&url, element, "href")),
+                    music_key: None,
                 })
             })
             .collect()

@@ -37,6 +37,7 @@ pub fn paired_pages(
                     query_component(left),
                     query_component(right)
                 )),
+                music_key: None,
             })
         })
         .collect()

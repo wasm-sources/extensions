@@ -460,6 +460,7 @@ impl Source for KuraManga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -493,6 +494,7 @@ impl Source for KuraManga {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(src),
+                    music_key: None,
                 }
             })
             .collect())

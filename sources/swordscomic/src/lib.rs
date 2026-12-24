@@ -193,6 +193,7 @@ fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: 0,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         }]);
     };
     Ok(vec![
@@ -200,11 +201,13 @@ fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: 0,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         },
         Page {
             index: 1,
             url: String::new(),
             image_url: Some(text_page_url("", title)),
+            music_key: None,
         },
     ])
 }
@@ -271,7 +274,11 @@ impl Source for SwordsComic {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

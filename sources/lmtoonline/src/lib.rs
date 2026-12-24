@@ -12,16 +12,18 @@ use ext_common::api::{
     SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
+use scraper::{Html, Selector};
 use serde_json::Value;
+use std::collections::HashSet;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::dto::{ChapterList, ChapterPages, MangaDetails, MangaList};
+use crate::dto::{ChapterList, ChapterPages, MangaList};
 use crate::nextjs::NextJsDoc;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://lmtos.net";
+const BASE_URL: &str = "https://nanaseproject.com";
 const SOURCE_ID: i64 = 7_732_736_838_916_328_250;
 
 pub struct Lmtos {
@@ -35,11 +37,11 @@ impl Lmtos {
         Self {
             info: SourceInfo {
                 id: SOURCE_ID,
-                name: "Lmtos".to_owned(),
+                name: "Nanase Project".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
                 is_configurable: false,
-                display_name: format!("Lmtos ({})", lang.to_uppercase()),
+                display_name: format!("Nanase Project ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
@@ -52,12 +54,76 @@ impl Lmtos {
     }
 
     fn chapter_url(chapter: &SChapter) -> String {
-        format!("{BASE_URL}/manga/{}", chapter.url)
+        let mut url = format!("{BASE_URL}/manga/{}", chapter.url.trim_start_matches('/'));
+        if let Some(scan) = chapter.memo.get("scan").and_then(Value::as_str) {
+            url.push_str("?scan=");
+            url.push_str(
+                &url::form_urlencoded::byte_serialize(scan.as_bytes()).collect::<String>(),
+            );
+        }
+        url
     }
 
     async fn fetch_doc(&self, url: String) -> Result<NextJsDoc, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
+        let request = Request::get(url)
+            .header("RSC", "1")
+            .header("Accept", "text/x-component");
+        let response = self.net.send(request).await?.success()?;
         Ok(NextJsDoc::parse(&response.text()))
+    }
+
+    async fn listing(&self, page: i32, path: &str, sort: &str) -> Result<MangasPage, SourceError> {
+        if page > 1 {
+            return self.fetch_series(page - 1, "", &[], sort).await;
+        }
+        let response = self
+            .net
+            .send(Request::get(format!("{BASE_URL}/{path}")))
+            .await?
+            .success()?;
+        let doc = Html::parse_document(&response.text());
+        let selector =
+            |css: &str| Selector::parse(css).map_err(|e| SourceError::Other(e.to_string()));
+        let cards = selector("main a[href^='/manga/']")?;
+        let title = selector("h3")?;
+        let image = selector("img")?;
+        let base = Url::parse(BASE_URL).map_err(|e| SourceError::Other(e.to_string()))?;
+        let mut seen = HashSet::new();
+        let mut mangas = Vec::new();
+        for card in doc.select(&cards) {
+            let Some(slug) = card.attr("href").and_then(|h| h.split('/').nth(2)) else {
+                continue;
+            };
+            if !seen.insert(slug) {
+                continue;
+            }
+            let title = card
+                .select(&title)
+                .next()
+                .ok_or_else(|| SourceError::Other("Missing listing title".into()))?;
+            mangas.push(SManga {
+                url: slug.to_owned(),
+                title: Some(
+                    title
+                        .text()
+                        .collect::<String>()
+                        .split_whitespace()
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                ),
+                thumbnail_url: card
+                    .select(&image)
+                    .next()
+                    .and_then(|i| i.attr("src"))
+                    .and_then(|src| base.join(src).ok())
+                    .map(Into::into),
+                ..SManga::default()
+            });
+        }
+        Ok(MangasPage {
+            mangas,
+            has_next_page: true,
+        })
     }
 
     async fn fetch_series(
@@ -74,12 +140,9 @@ impl Lmtos {
         let Some(result) = doc.extract::<MangaList>(&|map| {
             map.contains_key("mangas") && map.contains_key("total") && map.contains_key("pageSize")
         }) else {
-            return Ok(MangasPage {
-                mangas: Vec::new(),
-                has_next_page: false,
-            });
+            return Err(SourceError::Other("Missing Nanase catalog".to_owned()));
         };
-        let has_next_page = page.saturating_mul(result.page_size) < result.total;
+        let has_next_page = result.page.saturating_mul(result.page_size) < result.total;
         Ok(MangasPage {
             mangas: result
                 .mangas
@@ -123,11 +186,11 @@ impl Source for Lmtos {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.fetch_series(page, "", &[], "rating").await
+        self.listing(page, "destacados", "rating").await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.fetch_series(page, "", &[], "recent").await
+        self.listing(page, "actualizaciones", "recent").await
     }
 
     async fn search(
@@ -147,30 +210,22 @@ impl Source for Lmtos {
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let doc = self.fetch_doc(Self::manga_url(&manga)).await?;
-        let details = doc
-            .extract::<MangaDetails>(&|map| {
-                map.get("manga")
-                    .and_then(Value::as_object)
-                    .is_some_and(|m| m.contains_key("slug") && m.contains_key("title"))
-            })
-            .ok_or_else(|| SourceError::Other("missing manga details".to_owned()))?
-            .manga
-            .into_smanga();
-        let chapters = doc
-            .extract::<ChapterList>(&|map| {
-                map.contains_key("chapters") && map.contains_key("manga")
-            })
-            .map_or_default(|result| {
-                let slug = result.manga.slug;
-                result
-                    .chapters
-                    .into_iter()
-                    .map(|chapter| chapter.into_schapter(&slug))
-                    .collect()
-            });
+        let result = doc
+            .extract::<ChapterList>(&|m| m.contains_key("chapters") && m.contains_key("manga"))
+            .ok_or_else(|| {
+                SourceError::Other("Serie no encontrada, búscala de nuevo en la fuente".into())
+            })?;
+        let chapters = result
+            .chapters
+            .into_iter()
+            .flat_map(|c| c.into_chapters(&manga.url))
+            .collect();
+        let mut details = result.manga.into_smanga();
+        details.initialized = true;
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -189,27 +244,20 @@ impl Source for Lmtos {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let doc = self.fetch_doc(Self::chapter_url(chapter)).await?;
-        let Some(result) = doc.extract::<ChapterPages>(&|map| {
-            map.get("chapter")
-                .and_then(Value::as_object)
-                .is_some_and(|c| {
-                    c.contains_key("slug")
-                        && c.contains_key("number")
-                        && c.contains_key("createdAt")
-                })
-        }) else {
-            return Ok(Vec::new());
-        };
+        let result = doc
+            .extract::<ChapterPages>(&|m| m.contains_key("pages"))
+            .ok_or_else(|| {
+                SourceError::Other("Capítulo no disponible, actualiza la lista de capítulos".into())
+            })?;
         Ok(result
-            .chapter
             .pages
-            .unwrap_or_default()
             .into_iter()
             .enumerate()
             .map(|(index, image_url)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

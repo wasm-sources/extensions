@@ -161,6 +161,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_local_datetime(self.created_at.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -336,6 +337,7 @@ impl Riztranslation {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }
@@ -505,6 +507,7 @@ impl Source for Riztranslation {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

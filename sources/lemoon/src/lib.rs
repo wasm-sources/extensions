@@ -138,6 +138,7 @@ impl Lemoon {
                     scanlator: None,
                     date_upload: episode.date_upload,
                     memo,
+                    ..Default::default()
                 }
             })
             .collect())
@@ -196,6 +197,7 @@ fn details_to_manga(dto: &ComicDetailsDto) -> SManga {
         },
         initialized: true,
         memo: serde_json::Map::new(),
+        ..Default::default()
     }
 }
 
@@ -395,6 +397,7 @@ impl Source for Lemoon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -436,6 +439,7 @@ impl Source for Lemoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(content.into_url()),
+                music_key: None,
             })
             .collect())
     }

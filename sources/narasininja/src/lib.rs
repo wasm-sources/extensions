@@ -562,6 +562,7 @@ impl NarasiNinja {
                 chapter_number: parse_chapter_number(&number_source),
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             };
             if !chapters.iter().any(|existing| existing.url == chapter.url) {
                 chapters.push(chapter);
@@ -724,6 +725,7 @@ impl Source for NarasiNinja {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -764,6 +766,7 @@ impl Source for NarasiNinja {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

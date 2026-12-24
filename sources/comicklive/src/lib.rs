@@ -1,4 +1,3 @@
-mod description;
 mod dto;
 mod filters;
 mod parse;
@@ -90,7 +89,7 @@ impl Comicklive {
                 is_configurable: true,
                 display_name: format!("{NAME} ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URLS[0].to_owned()),
-                home_url: Some(BASE_URLS[0].to_owned()),
+                home_url: Some(format!("{}/search", BASE_URLS[0])),
             },
             net,
             now,
@@ -161,7 +160,7 @@ impl Comicklive {
         let url = self.endpoint(&format!("/comic/{}", manga.url));
         let html = self.document(&url).await?;
         let data: ComicData = parse_json(&element_text(&html, "#comic-data")?)?;
-        Ok(parse::details(data))
+        Ok(parse::details(data, self.base()))
     }
 
     async fn chapter_list(&self, slug: &str) -> Result<Vec<SChapter>, SourceError> {
@@ -274,19 +273,13 @@ where
     Ok(parsed.into())
 }
 
-fn popular_window(page: i32) -> Result<(&'static str, &'static str), SourceError> {
-    let days = match page {
-        1 | 4 => "7",
-        2 | 5 => "30",
-        3 | 6 => "90",
-        _ => return Err(SourceError::Unsupported),
-    };
-    let kind = if page <= 3 {
-        "follow"
-    } else {
-        "most_follow_new"
-    };
-    Ok((days, kind))
+fn popular_window(page: i32) -> (&'static str, &'static str) {
+    match page {
+        1 => ("7", "follow"),
+        2 => ("30", "follow"),
+        3 => ("90", "follow"),
+        _ => ("7", "most_follow_new"),
+    }
 }
 
 #[async_trait]
@@ -328,7 +321,7 @@ impl Source for Comicklive {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let (days, kind) = popular_window(page)?;
+        let (days, kind) = popular_window(page);
         let url = with_query(
             &self.endpoint("/api/comics/top"),
             [("day", days), ("type", kind)],
@@ -336,7 +329,7 @@ impl Source for Comicklive {
         let data: Data<Vec<BrowseComic>> = self.json(&url).await?;
         Ok(MangasPage {
             mangas: data.data.into_iter().map(parse::browse).collect(),
-            has_next_page: page < 6,
+            has_next_page: page < 4,
         })
     }
 
@@ -391,6 +384,7 @@ impl Source for Comicklive {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

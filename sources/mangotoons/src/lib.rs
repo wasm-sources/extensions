@@ -193,6 +193,7 @@ impl ManifestDto {
                 } else {
                     page.url
                 }),
+                music_key: None,
             })
             .collect();
         pages.sort_by_key(|page| page.index);
@@ -257,6 +258,7 @@ impl Source for MangoToons {
         Ok(MangaUpdate {
             manga: updated,
             chapters: dto.chapter_list(),
+            related: None,
         })
     }
 

@@ -273,6 +273,7 @@ impl Webnex {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -366,6 +367,7 @@ impl Webnex {
                 .and_then(|time| time.attr("datetime"))
                 .map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         };
         let mut uploads = vec![Upload {
             chapter: picked,
@@ -397,6 +399,7 @@ impl Webnex {
                     scanlator: optional_text(&item, &item_name_selector),
                     date_upload,
                     memo: Map::new(),
+                    ..Default::default()
                 },
                 warning: item.select(&warning_selector).next().is_some(),
             });
@@ -519,6 +522,7 @@ fn card(base: &Url, element: ElementRef<'_>) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -721,6 +725,7 @@ impl Source for Webnex {
                 return Ok(MangaUpdate {
                     manga: details,
                     chapters,
+                    related: None,
                 });
             }
             let last_page = doc
@@ -744,6 +749,7 @@ impl Source for Webnex {
         Ok(MangaUpdate {
             manga: details,
             chapters: all_chapters,
+            related: None,
         })
     }
 
@@ -795,6 +801,7 @@ impl Source for Webnex {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.to_string()),
+                    music_key: None,
                 })
             })
             .collect())

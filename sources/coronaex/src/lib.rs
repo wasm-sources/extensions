@@ -487,6 +487,7 @@ impl Source for Coronaex {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -527,6 +528,7 @@ impl Source for Coronaex {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.page_image_url),
+                music_key: None,
             })
             .collect())
     }

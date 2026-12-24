@@ -173,6 +173,7 @@ fn to_pages(urls: Vec<String>) -> Vec<Page> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         })
         .collect()
 }
@@ -242,6 +243,7 @@ impl Source for Comicaso {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

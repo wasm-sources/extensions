@@ -323,6 +323,7 @@ impl Kanman {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         };
         let locked = parse_selector("#j_chapter_list > li.item")?;
         let links = parse_selector("a")?;
@@ -356,6 +357,7 @@ impl Kanman {
                 scanlator: None,
                 date_upload: 0,
                 memo,
+                ..Default::default()
             });
         }
         chapters.reverse();
@@ -365,6 +367,7 @@ impl Kanman {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -394,6 +397,7 @@ impl Kanman {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

@@ -148,6 +148,7 @@ fn manga_from_project_info(info: &RawProjectInfoData) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::default(),
+        ..Default::default()
     }
 }
 
@@ -169,6 +170,7 @@ fn chapter_list_parse(info: &RawProjectInfoData) -> Result<Vec<SChapter>, Source
                 date_upload: parse_instant(Some(&chapter.publish_date.value)),
                 scanlator: Some(chapter.provider_name.clone()),
                 memo: Map::default(),
+                ..Default::default()
             })
             .collect()
     }))
@@ -347,6 +349,7 @@ impl Source for Nekopost {
         Ok(MangaUpdate {
             manga: manga_from_project_info(&data),
             chapters: chapter_list_parse(&data)?,
+            related: None,
         })
     }
 
@@ -396,6 +399,7 @@ impl Source for Nekopost {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(item.page_name),
+                music_key: None,
             })
             .collect())
     }

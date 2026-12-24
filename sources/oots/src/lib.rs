@@ -112,6 +112,7 @@ impl OOTS {
                 scanlator: None,
                 date_upload,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
         chapters.reverse();
@@ -198,13 +199,21 @@ impl Source for OOTS {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, _) = self
             .get_document(format!("{BASE_URL}{}", manga.url))
             .await?;
         let chapters = self.chapters(&doc, (self.now)())?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -239,6 +248,7 @@ impl Source for OOTS {
             index: 0,
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         }])
     }
 

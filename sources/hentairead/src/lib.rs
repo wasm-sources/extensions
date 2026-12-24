@@ -152,6 +152,7 @@ impl Source for HentaiRead {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

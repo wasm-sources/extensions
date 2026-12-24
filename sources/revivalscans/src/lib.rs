@@ -313,6 +313,7 @@ impl Source for Revivalscans {
         Ok(MangaUpdate {
             manga: manhwa_to_manga(&dto.manhwa),
             chapters: to_chapters(&dto.manhwa, self.is_show_premium()),
+            related: None,
         })
     }
 
@@ -348,6 +349,7 @@ impl Source for Revivalscans {
                 } else {
                     format!("{BASE_URL}{}", page.url)
                 }),
+                music_key: None,
             })
             .collect())
     }

@@ -271,7 +271,11 @@ impl Source for MyMangaList {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

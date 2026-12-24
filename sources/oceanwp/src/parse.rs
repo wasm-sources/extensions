@@ -89,6 +89,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -103,6 +104,7 @@ pub fn parse_pages(doc: &Html, base: &Url, location: &str) -> Result<Vec<Page>, 
                 index,
                 url: location.to_owned(),
                 image_url: Some(abs_url(base, img, "src")),
+                music_key: None,
             })
         })
         .collect()

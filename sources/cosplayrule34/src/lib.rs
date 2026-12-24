@@ -200,6 +200,7 @@ fn parse_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(mangas)
@@ -295,6 +296,7 @@ fn to_smanga(
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -417,12 +419,14 @@ impl Source for CosplayRule34 {
             scanlator: None,
             date_upload: 0,
             memo,
+            ..Default::default()
         };
         let mut details = to_smanga(&doc, &manga.url, &constants)?;
         details.initialized = true;
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -483,6 +487,7 @@ impl Source for CosplayRule34 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

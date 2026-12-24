@@ -304,6 +304,7 @@ pub fn reader_pages(html: &str) -> Result<Vec<Page>, SourceError> {
             index,
             url: String::new(),
             image_url: Some(url),
+            music_key: None,
         })
         .collect())
 }

@@ -61,6 +61,7 @@ impl Oduto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -127,7 +128,11 @@ impl Source for Oduto {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let response = self
             .net
@@ -139,6 +144,7 @@ impl Source for Oduto {
         Ok(MangaUpdate {
             manga,
             chapters: feed.into_chapters()?,
+            related: None,
         })
     }
 
@@ -174,6 +180,7 @@ impl Source for Oduto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(resolve(&base, img.attr("src"))),
+                music_key: None,
             })
             .collect())
     }

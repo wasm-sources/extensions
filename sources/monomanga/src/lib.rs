@@ -334,6 +334,7 @@ impl Source for MonoManga {
         Ok(MangaUpdate {
             manga: details(&dto),
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -380,6 +381,7 @@ impl Source for MonoManga {
                 } else {
                     format!("{CDN_URL}/{image}")
                 }),
+                music_key: None,
             })
             .collect())
     }

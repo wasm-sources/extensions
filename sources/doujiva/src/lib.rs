@@ -194,6 +194,7 @@ fn to_schapter_list(dto: &MangaDto) -> Vec<SChapter> {
                 scanlator: None,
                 date_upload,
                 memo,
+                ..Default::default()
             }
         })
         .collect()
@@ -366,7 +367,11 @@ impl Source for Doujiva {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let slug = manga.url.clone();
         let dto = self
@@ -390,6 +395,7 @@ impl Source for Doujiva {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -427,6 +433,7 @@ impl Source for Doujiva {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

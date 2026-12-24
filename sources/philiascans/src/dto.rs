@@ -85,6 +85,7 @@ impl DetailsResponse {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -193,6 +194,7 @@ impl ChapterItem {
                 .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

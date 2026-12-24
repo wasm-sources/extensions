@@ -190,6 +190,7 @@ impl Reader {
                     index: i32::try_from(index).map_err(other)?,
                     url: String::new(),
                     image_url: Some(format!("{url}#{chapter_id}/{index}")),
+                    music_key: None,
                 })
             })
             .collect()

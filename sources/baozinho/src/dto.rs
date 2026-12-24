@@ -104,6 +104,7 @@ impl Chapter {
             scanlator: None,
             date_upload: parse_date(self.lancado_em.as_deref()),
             memo: id_memo(self.id),
+            ..Default::default()
         }
     }
 }
@@ -129,6 +130,7 @@ impl ChapterPages {
                 index,
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect()
     }

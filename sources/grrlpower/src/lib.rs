@@ -249,11 +249,16 @@ impl Source for Grrlpower {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         Ok(MangaUpdate {
             manga,
             chapters: self.fetch_chapters().await?,
+            related: None,
         })
     }
 
@@ -280,6 +285,7 @@ impl Source for Grrlpower {
                 index: 0,
                 url: base.as_str().to_owned(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             });
         }
         let entry_selector =
@@ -296,6 +302,7 @@ impl Source for Grrlpower {
                     &format!("Author's Notes from {COMIC_AUTHOR}"),
                     &entry,
                 )),
+                music_key: None,
             });
         }
         Ok(pages)

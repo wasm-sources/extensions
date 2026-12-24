@@ -205,6 +205,7 @@ impl Source for ManhuaPlusTop {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -298,6 +299,7 @@ mod tests {
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             }),
             "https://manhuaplus.top/manga/x/chapter-1"
         );

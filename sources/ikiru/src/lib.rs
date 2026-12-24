@@ -413,6 +413,7 @@ impl Source for Ikiru {
         Ok(MangaUpdate {
             manga: details(d),
             chapters,
+            related: None,
         })
     }
     #[expect(clippy::many_single_char_names)]
@@ -430,6 +431,7 @@ impl Source for Ikiru {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: string(p, "imageUrl"),
+                music_key: None,
             })
             .collect())
     }

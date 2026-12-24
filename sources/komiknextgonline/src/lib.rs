@@ -213,6 +213,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<(SManga, SChapter), SourceErr
         scanlator: None,
         date_upload,
         memo: serde_json::Map::new(),
+        ..Default::default()
     };
     Ok((manga, chapter))
 }
@@ -362,6 +363,7 @@ impl Source for KomikNextGOnline {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -388,6 +390,7 @@ impl Source for KomikNextGOnline {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }

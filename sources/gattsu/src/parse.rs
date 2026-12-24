@@ -116,6 +116,7 @@ pub fn parse_details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -152,6 +153,7 @@ fn parse_universo_details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -236,6 +238,7 @@ pub fn parse_pages(
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: response_url.to_owned(),
             image_url: Some(without_size(&img_attr(base, img))),
+            music_key: None,
         })
         .collect())
 }

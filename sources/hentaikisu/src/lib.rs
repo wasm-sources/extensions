@@ -221,6 +221,7 @@ impl Source for HentaiKisu {
                 date_upload: 0,
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 

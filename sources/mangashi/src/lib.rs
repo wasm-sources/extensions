@@ -283,6 +283,7 @@ impl Source for MangaShi {
             return Ok(MangaUpdate {
                 manga: page.details,
                 chapters,
+                related: None,
             });
         }
         let mut chapter_list = page.chapters;
@@ -297,6 +298,7 @@ impl Source for MangaShi {
         Ok(MangaUpdate {
             manga: page.details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -323,6 +325,7 @@ impl Source for MangaShi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(img_attr(&base, img)),
+                music_key: None,
             })
             .collect())
     }

@@ -524,6 +524,7 @@ impl Source for PornhwadbReader {
             return Ok(MangaUpdate {
                 manga,
                 chapters: old,
+                related: None,
             });
         }
         let mut editions = vec![self.edition(url).await?];
@@ -544,6 +545,7 @@ impl Source for PornhwadbReader {
         Ok(MangaUpdate {
             manga,
             chapters: all.into_iter().map(|v| v.1).collect(),
+            related: None,
         })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -564,6 +566,7 @@ impl Source for PornhwadbReader {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: v["url"].as_str().map(str::to_owned),
+                music_key: None,
             })
             .collect())
     }

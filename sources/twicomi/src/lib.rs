@@ -284,7 +284,11 @@ impl Source for Twicomi {
             }
             _ => return Err(SourceError::Other("invalid manga url".to_owned())),
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -316,6 +320,7 @@ impl Source for Twicomi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_owned()),
+                music_key: None,
             })
             .collect())
     }

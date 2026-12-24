@@ -387,6 +387,7 @@ impl Source for ZeurelScan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -418,6 +419,7 @@ impl Source for ZeurelScan {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }

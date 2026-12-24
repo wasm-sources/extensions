@@ -309,6 +309,7 @@ impl Xsnvshen {
             date_upload: date.unwrap_or(0),
             scanlator: None,
             memo,
+            ..Default::default()
         };
         Ok((manga, chapter))
     }
@@ -373,6 +374,7 @@ impl Xsnvshen {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 }
@@ -756,6 +758,7 @@ impl Source for Xsnvshen {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: page_url,
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

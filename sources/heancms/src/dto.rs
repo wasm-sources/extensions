@@ -3,7 +3,7 @@ use std::fmt::Write;
 use std::sync::LazyLock;
 
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, SChapter, SManga};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -236,11 +236,18 @@ pub struct ChapterDto {
     pub slug: String,
     pub created_at: Option<String>,
     pub price: Option<i32>,
+    pub thumbnail: Option<String>,
 }
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, series_slug: &str, manga_sub_directory: &str) -> SChapter {
+    pub fn to_schapter(
+        &self,
+        series_slug: &str,
+        manga_sub_directory: &str,
+        cdn_url: &str,
+        cover_path: &str,
+    ) -> SChapter {
         let mut name = self.name.trim().to_owned();
         if let Some(title) = &self.title {
             let _ = write!(name, " - {}", title.trim());
@@ -265,6 +272,14 @@ impl ChapterDto {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            thumbnail: self
+                .thumbnail
+                .as_deref()
+                .filter(|t| !t.is_empty())
+                .and_then(|t| {
+                    ChapterThumbnail::clamped(to_absolute_url(t, cdn_url, cover_path), 5.0 / 3.0)
+                }),
+            ..Default::default()
         }
     }
 }
@@ -434,8 +449,9 @@ mod tests {
             slug: "chapter-1".to_owned(),
             created_at: Some("2026-01-02T03:04:05.678Z".to_owned()),
             price: Some(10),
+            thumbnail: None,
         };
-        let chapter = dto.to_schapter("my-series", "series");
+        let chapter = dto.to_schapter("my-series", "series", "https://cdn.example", "covers");
         assert_eq!(chapter.name, "Chapter 1 - Pilot \u{1F512}");
         assert_eq!(chapter.url, "/series/my-series/chapter-1#42");
         assert_eq!(chapter.date_upload, 1_767_323_045_678);

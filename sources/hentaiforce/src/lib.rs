@@ -264,12 +264,14 @@ impl Source for HentaiForce {
             scanlator: None,
             date_upload: parse_posted(posted(&doc)?.as_deref(), (self.now)()),
             memo: Map::new(),
+            ..Default::default()
         };
         let mut details = parse_manga_details(&doc, &base)?;
         details.url = manga.url;
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

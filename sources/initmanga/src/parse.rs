@@ -384,6 +384,7 @@ pub fn elements_to_pages<'a>(
             index: i32::try_from(index).unwrap_or(0),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         })
         .collect())
 }

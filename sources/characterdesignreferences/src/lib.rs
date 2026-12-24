@@ -404,6 +404,7 @@ impl Source for CharacterDesignReferences {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -432,6 +433,7 @@ impl Source for CharacterDesignReferences {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

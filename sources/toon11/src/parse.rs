@@ -210,6 +210,7 @@ pub fn parse_manga_list(
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(MangasPage {

@@ -401,6 +401,7 @@ impl Source for Tulinhtruyen {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -448,6 +449,7 @@ impl Source for Tulinhtruyen {
                     "{base}/{quality}/{}/{}",
                     response.chapter.hash, file
                 )),
+                music_key: None,
             })
             .collect())
     }

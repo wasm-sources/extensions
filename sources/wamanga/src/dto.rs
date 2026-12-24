@@ -284,6 +284,7 @@ impl FileEntry {
             index,
             url: String::new(),
             image_url: Some(format!("{base_url}{}", self.disk_file)),
+            music_key: None,
         }
     }
 }

@@ -637,6 +637,7 @@ pub(crate) fn details(
         } else {
             UpdateStrategy::AlwaysUpdate
         },
+        ..Default::default()
     };
     crate::site_parse::detail_metadata(&mut manga, doc, site);
     Ok(manga)
@@ -767,6 +768,7 @@ pub(crate) fn pages(doc: &Document, site: &Site) -> Result<Vec<Page>, SourceErro
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(el.attr("src").unwrap_or_default().to_owned()),
+                    music_key: None,
                 }),
                 "script" => crate::image_tiles::sovle_page(&el.text().collect::<String>(), index),
                 _ => None,
@@ -787,6 +789,7 @@ pub(crate) fn pages(doc: &Document, site: &Site) -> Result<Vec<Page>, SourceErro
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: image_url(doc, el, site),
+                        music_key: None,
                     })
                 }
             })
@@ -831,6 +834,7 @@ fn page(index: usize, doc: &Document, image: String) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: doc.location.to_string(),
         image_url: Some(image),
+        music_key: None,
     }
 }
 

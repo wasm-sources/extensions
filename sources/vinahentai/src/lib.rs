@@ -648,6 +648,7 @@ impl Source for VinaHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -685,6 +686,7 @@ impl Source for VinaHentai {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 });
             }
         }

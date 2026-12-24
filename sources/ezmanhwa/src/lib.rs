@@ -337,6 +337,7 @@ impl Source for EzManhwa {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -375,6 +376,7 @@ impl Source for EzManhwa {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(img.url),
+                music_key: None,
             })
             .collect())
     }

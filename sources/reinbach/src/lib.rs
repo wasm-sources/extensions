@@ -124,6 +124,7 @@ impl Reinbach {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo,
+            ..Default::default()
         })
     }
 
@@ -263,6 +264,7 @@ impl Source for Reinbach {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

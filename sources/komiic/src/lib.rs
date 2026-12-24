@@ -386,7 +386,11 @@ impl Source for Komiic {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -422,6 +426,7 @@ impl Source for Komiic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: format!("{base}{}/page/{}", chapter.url, index + 1),
                 image_url: Some(format!("{base}/api/image/{}", image.kid)),
+                music_key: None,
             })
             .collect())
     }

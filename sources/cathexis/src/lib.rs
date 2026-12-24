@@ -441,7 +441,11 @@ impl Source for Cathexis {
             });
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -468,6 +472,7 @@ impl Source for Cathexis {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(media_url(&abs_url(&base, image, "src"))),
+                music_key: None,
             })
             .collect())
     }

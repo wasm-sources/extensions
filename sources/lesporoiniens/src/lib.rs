@@ -199,6 +199,7 @@ fn build_chapters(series: &SeriesData) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: data.last_updated.saturating_mul(1000),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     list.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
@@ -274,6 +275,7 @@ impl Source for LesPoroiniens {
         Ok(MangaUpdate {
             chapters: build_chapters(&series)?,
             manga: details,
+            related: None,
         })
     }
 
@@ -345,6 +347,7 @@ impl Source for LesPoroiniens {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

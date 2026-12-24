@@ -1,9 +1,9 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 use chrono::{Datelike, Months, TimeZone, Utc};
-use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::api::{ContentRating, MangaTracker, SChapter, SManga, UpdateStrategy};
 use regex::Regex;
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -140,9 +140,12 @@ impl Manga {
             genre: Some(self.genres_string()),
             status: self.parse_status(),
             thumbnail_url: self.poster.as_ref().and_then(|p| p.resolve(base_url)),
+            content_rating: self.parse_content_rating(),
+            trackers: self.parse_trackers(),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -159,6 +162,7 @@ impl Manga {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -170,6 +174,43 @@ impl Manga {
             "on_hiatus" => 6,
             _ => 0,
         }
+    }
+
+    fn parse_content_rating(&self) -> Option<ContentRating> {
+        match self.content_rating.as_str() {
+            "safe" => Some(ContentRating::Everyone),
+            "suggestive" => Some(ContentRating::Teen),
+            "erotica" => Some(ContentRating::Mature),
+            "pornographic" => Some(ContentRating::Adults),
+            _ => None,
+        }
+    }
+
+    fn tracker_id(&self, site: &str) -> Option<String> {
+        let raw = self.links.as_ref()?.get(site)?.as_deref()?;
+        let url = Url::parse(raw).ok()?;
+        url.path_segments()?.next_back().map(str::to_owned)
+    }
+
+    fn parse_trackers(&self) -> BTreeMap<MangaTracker, String> {
+        let mut out = BTreeMap::new();
+        if let Some(id) = self.tracker_id("al") {
+            out.insert(MangaTracker::AniList, id);
+        }
+        if let Some(id) = self.tracker_id("mb") {
+            out.insert(MangaTracker::MangaBaka, id);
+        }
+        if let Some(id) = self
+            .tracker_id("mu")
+            .and_then(|raw| i64::from_str_radix(&raw, 36).ok())
+            .map(|num| num.to_string())
+        {
+            out.insert(MangaTracker::MangaUpdates, id);
+        }
+        if let Some(id) = self.tracker_id("mal") {
+            out.insert(MangaTracker::MyAnimeList, id);
+        }
+        out
     }
 
     fn tracker_links(&self) -> Vec<(String, Option<String>)> {
@@ -372,6 +413,7 @@ impl Chapter {
             chapter_number: self.number as f32,
             scanlator: Some(scanlator),
             memo,
+            ..Default::default()
         }
     }
 }

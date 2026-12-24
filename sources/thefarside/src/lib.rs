@@ -136,7 +136,11 @@ impl TheFarSide {
         };
         let chapters = self.daily_doses(name, previous).await?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn update_new_stuff(&self, mut manga: SManga) -> Result<MangaUpdate, SourceError> {
@@ -149,7 +153,11 @@ impl TheFarSide {
         };
         let chapters = self.new_stuff(lab).await?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     fn sketchbook_chapters(document: &Html, manga: &SManga) -> Result<Vec<SChapter>, SourceError> {
@@ -592,7 +600,11 @@ impl Source for TheFarSide {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -643,6 +655,7 @@ impl Source for TheFarSide {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())

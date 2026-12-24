@@ -366,7 +366,11 @@ impl Source for BullyManga {
                 })
             })
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, _) = self.doc(&chapter.url).await?;
@@ -376,6 +380,7 @@ impl Source for BullyManga {
                 index,
                 url: String::new(),
                 image_url: Some(format!("{BASE}{path}")),
+                music_key: None,
             })
             .collect())
     }

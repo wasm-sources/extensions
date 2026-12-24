@@ -366,6 +366,7 @@ impl Source for TheLibraryOfOhara {
                 ..details
             },
             chapters,
+            related: None,
         })
     }
 
@@ -397,6 +398,7 @@ impl Source for TheLibraryOfOhara {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.attr("data-orig-file").unwrap_or("").to_owned()),
+                music_key: None,
             })
             .collect())
     }

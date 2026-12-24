@@ -305,6 +305,7 @@ impl Source for Senkuro {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -343,6 +344,7 @@ impl Source for Senkuro {
                 index: i32::try_from(index).unwrap_or(0),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }

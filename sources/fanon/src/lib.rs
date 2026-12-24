@@ -603,6 +603,7 @@ impl Source for Fanon {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -654,6 +655,7 @@ impl Source for Fanon {
                     episode.number,
                     number = index + 1
                 )),
+                music_key: None,
             });
         }
         Ok(pages)

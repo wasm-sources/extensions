@@ -436,6 +436,7 @@ impl Source for Drecomics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -486,6 +487,7 @@ impl Source for Drecomics {
                     "{}#{}:{}",
                     page.image_url, viewer.session_key, page.iv
                 )),
+                music_key: None,
             })
             .collect())
     }

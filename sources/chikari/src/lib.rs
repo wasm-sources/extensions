@@ -877,6 +877,7 @@ impl Source for Chikari {
         Ok(MangaUpdate {
             manga: details.unwrap_or(manga),
             chapters,
+            related: None,
         })
     }
 
@@ -928,6 +929,7 @@ impl Source for Chikari {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

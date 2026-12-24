@@ -274,6 +274,7 @@ impl Source for MangaDraft {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -320,6 +321,7 @@ impl Source for MangaDraft {
                     index: page.number,
                     url: url.clone(),
                     image_url: Some(url),
+                    music_key: None,
                 }
             })
             .collect())
@@ -506,6 +508,7 @@ fn chapter_from_element(
         scanlator: None,
         date_upload,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 

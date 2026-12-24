@@ -211,6 +211,7 @@ impl Source for FaichiSubs {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters: Vec::new(),
+                related: None,
             });
         };
         let data = self.fetch_chapter_data(&key, &number).await?;
@@ -219,6 +220,7 @@ impl Source for FaichiSubs {
         Ok(MangaUpdate {
             manga: details,
             chapters: data.series.to_s_chapters(),
+            related: None,
         })
     }
 
@@ -253,6 +255,7 @@ impl Source for FaichiSubs {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

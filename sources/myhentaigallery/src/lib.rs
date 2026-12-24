@@ -317,6 +317,7 @@ impl Source for MyHentaiGallery {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

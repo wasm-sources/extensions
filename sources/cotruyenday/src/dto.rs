@@ -90,6 +90,7 @@ impl ComicDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: memo_with_slug(&format!("{}-{}", to_slug(&self.manga_name), self.manga_id)),
+            ..Default::default()
         }
     }
 }
@@ -151,6 +152,7 @@ impl DetailDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: memo_with_slug(&format!("{}-{}", to_slug(&self.manga_name), self.manga_id)),
+            ..Default::default()
         }
     }
 }
@@ -205,6 +207,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_instant(self.published_date.as_deref()),
             memo,
+            ..Default::default()
         }
     }
 }

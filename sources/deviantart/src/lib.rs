@@ -407,6 +407,7 @@ impl Deviantart {
                 index,
                 url: String::new(),
                 image_url: None,
+                music_key: None,
             };
         };
         let image_url = Url::parse(&reading_url).ok().map(|mut url| {
@@ -422,6 +423,7 @@ impl Deviantart {
             index,
             url: reading_url,
             image_url,
+            music_key: None,
         }
     }
 
@@ -698,6 +700,7 @@ impl Source for Deviantart {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let mut updated_manga = manga.clone();
@@ -714,6 +717,7 @@ impl Source for Deviantart {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

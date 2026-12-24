@@ -147,6 +147,7 @@ fn page_list_from_html(html: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(dto::replace_b2_uri(found.as_str())),
+            music_key: None,
         })
         .collect();
     if pages.is_empty() {
@@ -249,6 +250,7 @@ impl Source for Yomumangas {
                 ..details
             },
             chapters,
+            related: None,
         })
     }
 

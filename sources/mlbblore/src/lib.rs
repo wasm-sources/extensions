@@ -242,6 +242,7 @@ impl Source for MLBBLore {
             return Ok(MangaUpdate {
                 manga: unchanged,
                 chapters: Vec::new(),
+                related: None,
             });
         };
         let mut updated = detail.to_smanga();
@@ -249,6 +250,7 @@ impl Source for MLBBLore {
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![detail.to_schapter()],
+            related: None,
         })
     }
 
@@ -277,6 +279,7 @@ impl Source for MLBBLore {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_absolute_url(raw)),
+                music_key: None,
             })
             .collect())
     }

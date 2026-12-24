@@ -433,6 +433,7 @@ impl Source for Zenko {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -466,6 +467,7 @@ impl Source for Zenko {
                 index: page.order,
                 url: String::new(),
                 image_url: Some(format!("{IMAGE_URL}/{}", page.content)),
+                music_key: None,
             })
             .collect())
     }

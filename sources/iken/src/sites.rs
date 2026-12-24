@@ -12,6 +12,10 @@ pub enum Quirk {
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "mirrors independent upstream Iken boolean configuration flags"
+)]
 pub struct Site {
     pub id: i64,
     pub name: String,
@@ -29,6 +33,8 @@ pub struct Site {
     pub sort_pages_by_filename: bool,
     #[serde(default)]
     pub hide_novels_listed_as_comics: bool,
+    #[serde(default)]
+    pub chapter_pages_from_html: bool,
     #[serde(default)]
     pub quirks: Vec<Quirk>,
 }
@@ -111,7 +117,7 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 7);
+        assert_eq!(count, 6);
     }
 
     #[test]
@@ -121,12 +127,14 @@ mod tests {
         assert_eq!(azora.per_page, 18);
         assert!(!azora.sort_pages_by_filename);
         assert!(!azora.hide_novels_listed_as_comics);
+        assert!(azora.chapter_pages_from_html);
 
         let hive = site("hivescans").unwrap();
         assert!(hive.has_quirk(Quirk::ImageNoCache));
 
         let nyx = site("nyxscans").unwrap();
         assert!(nyx.hide_novels_listed_as_comics);
+        assert!(nyx.chapter_pages_from_html);
 
         let sana = site("sanascans").unwrap();
         assert_eq!(sana.per_page, 30);
@@ -134,5 +142,6 @@ mod tests {
 
         let vortex = site("vortexscans").unwrap();
         assert!(vortex.hide_novels_listed_as_comics);
+        assert!(vortex.chapter_pages_from_html);
     }
 }

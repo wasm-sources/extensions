@@ -236,6 +236,7 @@ fn character_summary_pages(document: &Html, base: &Url) -> Result<Vec<Page>, Sou
                 index,
                 url: String::new(),
                 image_url: Some(text_page_url(title.trim(), text.trim())),
+                music_key: None,
             });
             index += 1;
         }
@@ -244,6 +245,7 @@ fn character_summary_pages(document: &Html, base: &Url) -> Result<Vec<Page>, Sou
                 index,
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             });
         }
     }
@@ -318,6 +320,7 @@ impl Source for BroccoliSoup {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -355,6 +358,7 @@ impl Source for BroccoliSoup {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

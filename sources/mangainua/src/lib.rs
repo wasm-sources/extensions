@@ -194,6 +194,7 @@ impl Mangainua {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo,
+            ..Default::default()
         })
     }
 
@@ -298,7 +299,11 @@ impl Source for Mangainua {
         };
         let mut manga = details.unwrap_or(manga);
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
@@ -353,6 +358,7 @@ impl Source for Mangainua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(img_attr(&base, img)),
+                music_key: None,
             })
             .collect())
     }
@@ -404,6 +410,7 @@ impl Chapter {
             scanlator,
             date_upload: self.date.saturating_mul(1000),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -428,6 +435,7 @@ fn to_manga(item: SearchManga, base: &Url) -> Option<SManga> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo,
+        ..Default::default()
     })
 }
 

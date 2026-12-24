@@ -472,6 +472,7 @@ impl Source for MegaBanana {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -508,6 +509,7 @@ impl Source for MegaBanana {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

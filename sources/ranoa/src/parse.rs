@@ -68,6 +68,7 @@ pub fn parse_reader_pages(payloads: &Payloads) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(item.image_url.clone()),
+            music_key: None,
         })
         .collect())
 }
@@ -95,6 +96,7 @@ pub fn work_to_manga(work: &WorkDto) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -158,6 +160,7 @@ fn chapter_to_schapter(chapter: &ChapterDto, volume_path: &str) -> SChapter {
             .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
             .map_or(0, |date| date.timestamp_millis()),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

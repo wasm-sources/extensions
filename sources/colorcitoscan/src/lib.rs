@@ -89,6 +89,7 @@ fn to_manga(comic: &ComicData) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -132,6 +133,7 @@ fn project_manga(project: &ProjectDetails) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -149,6 +151,7 @@ fn project_chapters(project: &ProjectDetails) -> Vec<SChapter> {
             chapter_number: -1.0,
             scanlator: chapter.name.clone().filter(|name| !name.trim().is_empty()),
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
 }
@@ -323,6 +326,7 @@ impl Source for ColorcitoScan {
         Ok(MangaUpdate {
             manga: project_manga(&project),
             chapters: project_chapters(&project),
+            related: None,
         })
     }
 
@@ -359,6 +363,7 @@ impl Source for ColorcitoScan {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

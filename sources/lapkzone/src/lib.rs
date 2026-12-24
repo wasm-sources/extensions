@@ -505,6 +505,7 @@ impl Source for Lapkzone {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -540,6 +541,7 @@ impl Source for Lapkzone {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(largest_image_url(*image, &base)),
+                music_key: None,
             })
             .collect())
     }

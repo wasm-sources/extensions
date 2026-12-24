@@ -318,6 +318,7 @@ impl Source for MmLook {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

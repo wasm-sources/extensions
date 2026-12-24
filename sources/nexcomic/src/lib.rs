@@ -312,6 +312,7 @@ impl Source for NexComic {
         Ok(MangaUpdate {
             manga: series.to_smanga(BASE_URL, true),
             chapters,
+            related: None,
         })
     }
 
@@ -352,6 +353,7 @@ impl Source for NexComic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}{}", page.url)),
+                music_key: None,
             })
             .collect())
     }

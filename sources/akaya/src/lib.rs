@@ -391,6 +391,7 @@ impl Source for Akaya {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

@@ -355,6 +355,7 @@ impl Source for MangaPlusCreators {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -385,6 +386,7 @@ impl Source for MangaPlusCreators {
                 index: page.page_no,
                 url: referer.clone(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }
@@ -520,6 +522,7 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -549,6 +552,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: parse_date_only(&date),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)

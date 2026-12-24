@@ -329,6 +329,7 @@ impl Source for TheHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -357,6 +358,7 @@ impl Source for TheHentai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: abs_url(&base, link, "href").unwrap_or_default(),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }

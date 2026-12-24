@@ -360,7 +360,11 @@ impl Source for Faust {
         let manga = data.to_smanga();
         let mut chapters = data.make_schapters(&manga.url);
         chapters.reverse();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -420,6 +424,7 @@ impl Source for Faust {
                 index: page.page_number,
                 url: String::new(),
                 image_url: Some(page.blob_name.clone()),
+                music_key: None,
             })
             .collect())
     }

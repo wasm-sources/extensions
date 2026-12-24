@@ -235,6 +235,7 @@ impl Baozimanhua {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 
@@ -632,6 +633,7 @@ impl Source for Baozimanhua {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -662,6 +664,7 @@ impl Source for Baozimanhua {
                     base.join(img.attr("data-src").unwrap_or(""))
                         .map_or_default(Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

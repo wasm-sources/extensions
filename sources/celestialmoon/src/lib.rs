@@ -145,6 +145,7 @@ impl ImportedChapter {
             date_upload: parse_local_date(&self.date).unwrap_or(0),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -174,6 +175,7 @@ impl Upload {
             date_upload: self.date.as_deref().and_then(parse_instant).unwrap_or(0),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -221,6 +223,7 @@ impl Book {
             initialized: true,
             thumbnail_url,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -419,6 +422,7 @@ impl CelestialMoon {
         Ok(MangaUpdate {
             manga: details,
             chapters: state.chapters_of(book),
+            related: None,
         })
     }
 }
@@ -664,6 +668,7 @@ impl Source for CelestialMoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.src.clone()),
+                music_key: None,
             })
             .collect())
     }

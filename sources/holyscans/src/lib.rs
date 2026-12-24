@@ -604,6 +604,7 @@ impl Source for Holyscans {
             } else {
                 chapters
             },
+            related: None,
         })
     }
 
@@ -652,6 +653,7 @@ impl Source for Holyscans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter.url.clone(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

@@ -446,6 +446,7 @@ impl Source for HentaiFox {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

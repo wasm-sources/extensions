@@ -68,6 +68,7 @@ pub(crate) fn chapter(entry: &ChapterDto) -> Result<SChapter, SourceError> {
         ),
         date_upload: date(entry.published_on.as_str()),
         memo: Map::new(),
+        ..Default::default()
     })
 }
 

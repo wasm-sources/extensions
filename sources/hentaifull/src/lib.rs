@@ -184,6 +184,7 @@ impl Source for Hentaifull {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

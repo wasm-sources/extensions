@@ -157,6 +157,7 @@ impl Post {
                 image_url: Some(
                     resolve_attr(&self.base, image, "src").map_or_else(String::new, Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

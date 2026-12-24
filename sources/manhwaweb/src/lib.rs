@@ -614,6 +614,7 @@ impl Source for ManhwaWeb {
         Ok(MangaUpdate {
             manga: dto.to_smanga(),
             chapters: dto.chapters(),
+            related: None,
         })
     }
 
@@ -650,6 +651,7 @@ impl Source for ManhwaWeb {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

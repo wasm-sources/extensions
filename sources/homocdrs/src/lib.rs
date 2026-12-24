@@ -430,6 +430,7 @@ impl Source for Homocdrs {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -466,6 +467,7 @@ impl Source for Homocdrs {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_media_url(&page.image_url, IMAGE_ORIGIN)),
+                music_key: None,
             })
             .collect())
     }

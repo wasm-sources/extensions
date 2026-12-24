@@ -374,6 +374,7 @@ impl Source for Ikuhentai {
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -402,6 +403,7 @@ impl Source for Ikuhentai {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 })
             })
             .collect())

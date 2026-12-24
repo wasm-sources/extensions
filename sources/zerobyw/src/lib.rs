@@ -276,6 +276,7 @@ impl Source for Zerobyw {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &page_base)?,
             chapters: parse_chapters(&doc, &page_base)?,
+            related: None,
         })
     }
 
@@ -311,6 +312,7 @@ impl Source for Zerobyw {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&page_base, image, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -535,6 +537,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
         .collect();
     chapters.reverse();

@@ -200,6 +200,7 @@ impl Source for MultiChan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

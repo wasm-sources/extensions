@@ -375,6 +375,7 @@ impl Source for AeroToon {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -420,6 +421,7 @@ impl Source for AeroToon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.display_image),
+                music_key: None,
             })
             .collect())
     }

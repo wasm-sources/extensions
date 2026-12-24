@@ -336,6 +336,7 @@ fn page_for(index: usize, image: &str, chapter_url: &str) -> Result<Page, Source
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(url.to_string()),
+        music_key: None,
     })
 }
 
@@ -410,7 +411,11 @@ impl Source for Hayalistic {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

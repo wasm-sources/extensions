@@ -149,6 +149,7 @@ impl ChapterDto {
                 parse_date(period.split('〜').next().unwrap_or(period))
             }),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

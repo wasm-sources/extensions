@@ -232,6 +232,7 @@ impl Source for MangaDE {
         Ok(MangaUpdate {
             manga: details,
             chapters: payload.data.to_schapter_list(),
+            related: None,
         })
     }
 

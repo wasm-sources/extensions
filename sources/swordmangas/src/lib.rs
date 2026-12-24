@@ -234,6 +234,7 @@ fn parse_library(body: &str, base: &Url, page: i32) -> Result<MangasPage, Source
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(MangasPage {
@@ -361,6 +362,7 @@ impl Source for SwordMangas {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -401,6 +403,7 @@ impl Source for SwordMangas {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

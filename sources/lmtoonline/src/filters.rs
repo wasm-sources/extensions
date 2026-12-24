@@ -65,13 +65,22 @@ const NSFW_OPTIONS: &[(&str, &str)] =
     &[("Todos", "all"), ("Sin +18", "safe"), ("Solo +18", "adult")];
 
 const ORDERS: &[(&str, &str)] = &[
-    ("A-Z", "title"),
-    ("Más recientes", "recent"),
-    ("Mejor valorados", "rating"),
+    ("Título", "title"),
+    ("Recientes", "recent"),
+    ("Valoración", "rating"),
 ];
 
 pub fn build_filters() -> Vec<Filter> {
     vec![
+        select_filter("Ordenar por", ORDERS),
+        Filter::CheckBox {
+            name: "Invertir orden".to_owned(),
+            default: false,
+        },
+        select_filter("Estado", STATUSES),
+        select_filter("Demografía", DEMOGRAPHICS),
+        select_filter("Tipo", TYPES),
+        select_filter("+18", NSFW_OPTIONS),
         Filter::Group {
             name: "Géneros".to_owned(),
             filters: GENRES
@@ -82,11 +91,6 @@ pub fn build_filters() -> Vec<Filter> {
                 })
                 .collect(),
         },
-        select_filter("Estado", STATUSES),
-        select_filter("Demografía", DEMOGRAPHICS),
-        select_filter("Tipo", TYPES),
-        select_filter("+18", NSFW_OPTIONS),
-        select_filter("Orden", ORDERS),
     ]
 }
 
@@ -122,15 +126,12 @@ pub fn apply_query_params(
     default_sort: &str,
 ) {
     let mut pairs = url.query_pairs_mut();
-    pairs.append_pair("page", &page.to_string());
-    let sort = selected_value(filters, 5, ORDERS).unwrap_or(default_sort);
-    pairs.append_pair("sort", sort);
     if !query.trim().is_empty() {
         pairs.append_pair("q", query);
     }
-    let mut selected_genres = [false; 35];
+    let mut selected_genres = [false; GENRES.len()];
     for change in filters {
-        if change.position == 0
+        if change.position == 6
             && let Some(inner) = change.group_change.as_deref()
             && let Ok(idx) = usize::try_from(inner.position)
             && let Some(slot) = selected_genres.get_mut(idx)
@@ -144,16 +145,29 @@ pub fn apply_query_params(
             pairs.append_pair("genre", genre);
         }
     }
+    pairs.append_pair(
+        "sort",
+        selected_value(filters, 0, ORDERS).unwrap_or(default_sort),
+    );
     for (pos, param, options) in [
-        (1, "status", STATUSES),
-        (2, "demographic", DEMOGRAPHICS),
-        (3, "type", TYPES),
-        (4, "adult", NSFW_OPTIONS),
+        (2, "status", STATUSES),
+        (3, "demographic", DEMOGRAPHICS),
+        (4, "type", TYPES),
+        (5, "adult", NSFW_OPTIONS),
     ] {
         if let Some(value) = selected_value(filters, pos, options)
             && value != "all"
         {
             pairs.append_pair(param, value);
         }
+    }
+    if filters
+        .iter()
+        .any(|c| c.position == 1 && c.check_box_state == Some(true))
+    {
+        pairs.append_pair("reverse", "1");
+    }
+    if page > 1 {
+        pairs.append_pair("page", &page.to_string());
     }
 }

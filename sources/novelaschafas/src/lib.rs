@@ -343,6 +343,7 @@ fn parse_pages(content: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(original_size(&abs_url(base, image, "src"))),
+            music_key: None,
         })
         .collect())
 }
@@ -414,6 +415,7 @@ impl Source for NovelasChafas {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &manga, &base)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 

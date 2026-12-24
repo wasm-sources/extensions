@@ -180,6 +180,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -216,6 +217,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_instant(&self.created_at),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -374,6 +376,7 @@ impl Source for AriaToon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -414,6 +417,7 @@ impl Source for AriaToon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{CDN_URL}/{image}")),
+                music_key: None,
             })
             .collect())
     }

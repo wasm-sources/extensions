@@ -206,6 +206,7 @@ impl TimelineComics {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 }
@@ -385,6 +386,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 date_upload: 0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect();

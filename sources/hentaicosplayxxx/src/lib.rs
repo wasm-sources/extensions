@@ -269,6 +269,7 @@ impl Source for HentaiCosplayXxx {
         Ok(MangaUpdate {
             manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

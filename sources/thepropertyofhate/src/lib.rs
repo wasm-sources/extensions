@@ -199,7 +199,11 @@ impl Source for ThePropertyOfHate {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -229,6 +233,7 @@ impl Source for ThePropertyOfHate {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: abs_url(option, "value"),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }

@@ -353,6 +353,7 @@ impl SpnManga {
                 date_upload: date,
                 scanlator: None,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -380,6 +381,7 @@ impl SpnManga {
         Ok(MangaUpdate {
             manga: Self::parse_details(&doc, &base)?,
             chapters: Self::parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 }
@@ -738,6 +740,7 @@ impl Source for SpnManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

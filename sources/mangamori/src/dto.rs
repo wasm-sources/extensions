@@ -78,6 +78,7 @@ impl ChapterDto {
             scanlator: Some(language.to_owned()),
             date_upload: self.created_at.as_deref().map_or(0, super::parse_instant),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

@@ -208,6 +208,7 @@ fn parse_details(doc: &Html, url: &str) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -346,6 +347,7 @@ impl Source for HqDeSexo {
                 scanlator: None,
                 date_upload,
                 memo: Map::new(),
+                ..Default::default()
             }]
         } else {
             Vec::new()
@@ -355,6 +357,7 @@ impl Source for HqDeSexo {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -381,6 +384,7 @@ impl Source for HqDeSexo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

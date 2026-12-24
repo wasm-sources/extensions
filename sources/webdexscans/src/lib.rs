@@ -318,6 +318,7 @@ impl ChapterInfo {
             date_upload: parse_instant(self.created_at.as_deref()),
             scanlator: None,
             memo: chapter_memo,
+            ..Default::default()
         }
     }
 }
@@ -677,6 +678,7 @@ impl Source for Webdexscans {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -728,6 +730,7 @@ impl Source for Webdexscans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(absolute_url(BASE_URL, &page.image_url)),
+                music_key: None,
             })
             .collect())
     }

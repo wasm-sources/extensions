@@ -66,6 +66,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -87,6 +88,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: 0,
             memo,
+            ..Default::default()
         }
     }
 }

@@ -347,6 +347,7 @@ impl Source for TeamX {
         Ok(MangaUpdate {
             manga: details,
             chapters: if fetch_chapters { all } else { chapters },
+            related: None,
         })
     }
 
@@ -380,6 +381,7 @@ impl Source for TeamX {
                 } else {
                     abs_attr(&base, element, "data-src")
                 }),
+                music_key: None,
             })
             .collect())
     }

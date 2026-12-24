@@ -174,6 +174,7 @@ impl Chapter {
             scanlator: None,
             date_upload: parse_instant(self.created_at.as_ref()),
             memo,
+            ..Default::default()
         }
     }
 }

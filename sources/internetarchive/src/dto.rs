@@ -116,6 +116,7 @@ impl ItemDto {
                     scanlator: scanlator_of(&entry.path),
                     date_upload: entry.date,
                     memo: Map::new(),
+                    ..Default::default()
                 }
             })
             .collect())

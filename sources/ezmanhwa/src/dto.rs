@@ -1,7 +1,7 @@
 use std::sync::LazyLock;
 
 use chrono::NaiveDateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, SChapter, SManga};
 use regex::Regex;
 use serde::Deserialize;
 
@@ -63,6 +63,7 @@ pub struct ChapterDto {
     pub requires_purchase: Option<bool>,
     pub created_at: Option<String>,
     pub became_free_at: Option<String>,
+    pub cover: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -195,6 +196,10 @@ impl ChapterDto {
             name: format_chapter_name(self.number, self.title.as_deref(), self.requires_purchase),
             chapter_number,
             date_upload: parse_iso_date(date_str),
+            thumbnail: self
+                .cover
+                .as_deref()
+                .and_then(|url| ChapterThumbnail::clamped(url, 1.0)),
             ..SChapter::default()
         }
     }

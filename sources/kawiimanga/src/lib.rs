@@ -219,6 +219,7 @@ impl Source for KawiiManga {
         Ok(MangaUpdate {
             manga: entry.to_smanga(),
             chapters: entry.to_schapters(),
+            related: None,
         })
     }
 
@@ -255,6 +256,7 @@ impl Source for KawiiManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

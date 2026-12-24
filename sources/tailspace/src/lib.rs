@@ -577,12 +577,14 @@ impl Source for Tailspace {
                 date_upload: comic.published.unwrap_or(0),
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect();
         chapters.reverse();
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -619,6 +621,7 @@ impl Source for Tailspace {
                     page.token,
                     page.file_type.as_deref().unwrap_or("jpg")
                 )),
+                music_key: None,
             })
             .collect())
     }

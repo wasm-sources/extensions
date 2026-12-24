@@ -277,12 +277,17 @@ impl Source for CommitStrip {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let fetched = self.fetch_chapters(&manga).await?;
         Ok(MangaUpdate {
             manga,
             chapters: fetched,
+            related: None,
         })
     }
 
@@ -312,6 +317,7 @@ impl Source for CommitStrip {
             index: 0,
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         }])
     }
 

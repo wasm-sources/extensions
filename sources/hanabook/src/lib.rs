@@ -462,6 +462,7 @@ fn empty_manga() -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -529,6 +530,7 @@ fn build_chapter(reference: i32, titre: &str, number: i32, nb_pages: i32) -> SCh
         scanlator: None,
         date_upload: 0,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -837,6 +839,7 @@ impl Source for Hanabook {
             return Ok(MangaUpdate {
                 manga,
                 chapters: Vec::new(),
+                related: None,
             });
         };
         let details = if fetch_details {
@@ -858,6 +861,7 @@ impl Source for Hanabook {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -918,6 +922,7 @@ impl Source for Hanabook {
                     image.param,
                     IDENTITY_KEY.as_str()
                 )),
+                music_key: None,
             })
             .collect())
     }

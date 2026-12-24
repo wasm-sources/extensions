@@ -397,6 +397,7 @@ impl Source for Zaimanhua {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -444,6 +445,7 @@ impl Source for Zaimanhua {
                     "{image}#{{\"url\":\"{}\",\"index\":{index}}}",
                     chapter.url
                 )),
+                music_key: None,
             })
             .collect();
         if self.comments_enabled() {
@@ -459,6 +461,7 @@ impl Source for Zaimanhua {
                 image_url: Some(format!(
                     "{API_URL}/viewpoint/list?comicId={manga_id}&chapterId={chapter_id}"
                 )),
+                music_key: None,
             });
         }
         Ok(pages)

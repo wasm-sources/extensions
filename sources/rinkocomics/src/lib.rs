@@ -222,6 +222,7 @@ impl Rinkocomics {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -608,6 +609,7 @@ fn parse_chapter_elements(
             scanlator: None,
             date_upload: date,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -745,6 +747,7 @@ impl Source for Rinkocomics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

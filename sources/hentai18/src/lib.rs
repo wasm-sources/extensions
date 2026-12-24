@@ -233,6 +233,7 @@ impl Source for Hentai18 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

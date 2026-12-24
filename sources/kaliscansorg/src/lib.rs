@@ -217,6 +217,7 @@ impl KaliScansOrg {
         Ok(MangaUpdate {
             manga: manga_details(&doc, &base, manga)?,
             chapters: list,
+            related: None,
         })
     }
 }
@@ -700,6 +701,7 @@ impl Source for KaliScansOrg {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

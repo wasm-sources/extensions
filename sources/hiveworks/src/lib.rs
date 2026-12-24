@@ -278,6 +278,7 @@ impl Source for Hiveworks {
                 ..updated
             },
             chapters,
+            related: None,
         })
     }
 

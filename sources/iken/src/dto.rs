@@ -2,7 +2,7 @@ use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use chrono::DateTime;
-use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::api::{ChapterThumbnail, Page, SChapter, SManga, SourceError};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node};
 use serde::{Deserialize, Serialize};
@@ -194,6 +194,8 @@ pub struct Chapter {
     pub price: Option<i32>,
     #[serde(rename = "chapterPurchased", default = "some_false")]
     pub purchased: Option<bool>,
+    #[serde(default)]
+    pub featured_image: Option<String>,
 }
 
 #[expect(
@@ -244,6 +246,14 @@ impl Chapter {
             url: format!("/series/{series_slug}/{}#{}", self.slug, self.id),
             name: format!("{prefix}Chapter {}{suffix}", self.number),
             date_upload,
+            thumbnail: self
+                .featured_image
+                .as_deref()
+                .filter(|url| !url.is_empty())
+                .map(|url| ChapterThumbnail {
+                    url: url.to_owned(),
+                    aspect_ratio: 1.0,
+                }),
             memo,
             ..SChapter::default()
         })
@@ -296,6 +306,7 @@ pub fn sort_pages(mut images: Vec<PageParseDto>, sort_by_filename: bool) -> Vec<
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(page.url.replace(' ', "%20")),
+            music_key: None,
         })
         .collect()
 }

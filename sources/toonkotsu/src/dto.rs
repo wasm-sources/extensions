@@ -1,25 +1,24 @@
 use std::collections::HashMap;
 
-use chrono::DateTime;
+use chrono::{DateTime, Local, NaiveDate, TimeZone};
 use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-#[derive(Deserialize)]
-pub struct BrowseDto {
-    pub result: Option<BrowseResultDto>,
-}
+const MAX_PAGES: i32 = 250;
 
 #[derive(Deserialize)]
-pub struct BrowseResultDto {
+pub struct MangaListDto {
     pub items: Vec<MangaDto>,
+    #[serde(default)]
     page: i32,
-    pages: i32,
+    #[serde(default)]
+    pub pages: i32,
 }
 
-impl BrowseResultDto {
+impl MangaListDto {
     pub fn has_next_page(&self) -> bool {
-        self.page + 1 < self.pages
+        self.page + 1 < self.pages.min(MAX_PAGES)
     }
 }
 
@@ -49,7 +48,7 @@ pub struct MangaDto {
     #[serde(default)]
     tag_names: Vec<String>,
     #[serde(default)]
-    editions: Option<Value>,
+    editions: Option<EditionsDto>,
 }
 
 impl MangaDto {
@@ -62,11 +61,15 @@ impl MangaDto {
         out
     }
 
-    fn cover_file(&self, english: bool, editions: Option<&EditionsDto>) -> Option<String> {
-        let english_edition = editions
+    fn cover_file(&self, english: bool) -> Option<String> {
+        let english_edition = self
+            .editions
+            .as_ref()
             .and_then(|ed| ed.e.as_deref())
             .map(|id| format!("ed-e-{id}.webp"));
-        let original_edition = editions
+        let original_edition = self
+            .editions
+            .as_ref()
             .and_then(|ed| ed.o.as_deref())
             .map(|id| format!("ed-o-{id}.webp"));
         let preferred = if english {
@@ -77,27 +80,16 @@ impl MangaDto {
         preferred.or_else(|| self.cover.clone())
     }
 
-    pub fn to_smanga(
-        &self,
-        base_url: &str,
-        english_covers: bool,
-        editions_override: Option<&EditionsDto>,
-    ) -> SManga {
-        let inline_editions: Option<EditionsDto> = self
-            .editions
-            .as_ref()
-            .filter(|value| value.is_object())
-            .and_then(|value| serde_json::from_value(value.clone()).ok());
-        let editions = editions_override.or(inline_editions.as_ref());
+    pub fn to_smanga(&self, image_url: &str, english_covers: bool) -> SManga {
         let thumbnail_url = self
-            .cover_file(english_covers, editions)
-            .map(|file| format!("{base_url}/api/cover/{}/{file}", self.id));
+            .cover_file(english_covers)
+            .map(|file| format!("{image_url}/api/cover/{}/{file}", self.id));
         let genres = self.genres();
-        let status = match self.status.as_deref() {
+        let status = match self.status.as_deref().map(str::to_lowercase).as_deref() {
             Some("ongoing") => 1,
             Some("completed") => 2,
-            Some("cancelled") => 5,
             Some("hiatus") => 6,
+            Some("cancelled") => 5,
             _ => 0,
         };
         SManga {
@@ -130,17 +122,6 @@ pub struct EditionsDto {
 }
 
 #[derive(Deserialize)]
-pub struct CoverDto {
-    #[serde(default)]
-    pub editions: Option<EditionsDto>,
-}
-
-#[derive(Deserialize)]
-pub struct MangaPageDto {
-    pub manga: MangaDto,
-}
-
-#[derive(Deserialize)]
 pub struct DescriptionDto {
     pub text: String,
 }
@@ -154,18 +135,6 @@ pub struct TagListDto {
 pub struct TagDto {
     pub name: String,
     pub spoiler: bool,
-}
-
-#[derive(Deserialize)]
-pub struct LdScriptDto {
-    #[serde(rename = "dangerouslySetInnerHTML")]
-    pub content: LdContentDto,
-}
-
-#[derive(Deserialize)]
-pub struct LdContentDto {
-    #[serde(rename = "__html")]
-    pub json: String,
 }
 
 #[derive(Deserialize)]
@@ -198,13 +167,13 @@ pub struct ChapterDto {
     pub number: Option<String>,
     #[serde(default)]
     title: Option<String>,
-    pages: i32,
+    pub pages: i32,
     #[serde(default)]
     date: Option<String>,
     #[serde(default)]
     groups: Vec<String>,
     #[serde(default)]
-    also: Vec<String>,
+    pub alt: bool,
 }
 
 impl ChapterDto {
@@ -262,10 +231,17 @@ impl ChapterDto {
     }
 
     fn date_upload(&self) -> i64 {
-        self.date
-            .as_deref()
-            .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
-            .map_or(0, |dt| dt.timestamp_millis())
+        let Some(raw) = self.date.as_deref() else {
+            return 0;
+        };
+        if raw.len() == 10 {
+            return NaiveDate::parse_from_str(raw, "%Y-%m-%d")
+                .ok()
+                .and_then(|d| d.and_hms_opt(0, 0, 0))
+                .and_then(|dt| Local.from_local_datetime(&dt).earliest())
+                .map_or(0, |dt| dt.timestamp_millis());
+        }
+        DateTime::parse_from_rfc3339(raw).map_or(0, |dt| dt.timestamp_millis())
     }
 
     pub fn to_schapter(&self) -> SChapter {
@@ -278,29 +254,9 @@ impl ChapterDto {
             scanlator: (!self.groups.is_empty()).then(|| self.groups.join(" · ")),
             date_upload: self.date_upload(),
             memo,
+            ..Default::default()
         }
     }
-
-    pub fn other_uploads(&self) -> Vec<SChapter> {
-        let name = self.name();
-        let chapter_number = self.chapter_number();
-        self.also
-            .iter()
-            .map(|id| SChapter {
-                url: id.clone(),
-                name: name.clone(),
-                chapter_number,
-                scanlator: Some("Another upload".to_owned()),
-                date_upload: 0,
-                memo: Map::new(),
-            })
-            .collect()
-    }
-}
-
-#[derive(Deserialize)]
-pub struct ReaderChapterDto {
-    pub pages: i32,
 }
 
 #[derive(Deserialize)]

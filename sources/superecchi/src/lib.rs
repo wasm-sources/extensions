@@ -294,6 +294,7 @@ fn chapters(doc: &Html) -> Vec<SChapter> {
                 scanlator: None,
                 date_upload: date,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect();
@@ -443,7 +444,11 @@ impl Source for SuperEcchi {
         let doc = self.get_doc(Self::manga_url(&manga)).await?;
         set_details(&doc, &mut manga)?;
         let chapters = chapters(&doc);
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -474,6 +479,7 @@ impl Source for SuperEcchi {
                         .filter(|src| !src.is_empty())
                         .map_or_else(String::new, |src| resolve_url(BASE_URL, src)),
                 ),
+                music_key: None,
             })
             .collect())
     }

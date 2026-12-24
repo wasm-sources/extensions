@@ -138,7 +138,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangablackcat": {
-        "jar": "tachiyomi-th.onemanga-v1.6.1.jar",
+        "jar": "tachiyomi-th.onemanga-v1.6.2.jar",
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -228,7 +228,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "/gallery/999999999/", "title": "missing"},
     },
     "comix": {
-        "jar": "tachiyomi-en.comix-v1.6.68.jar",
+        "jar": "tachiyomi-en.comix-v1.6.71.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "/title/zzzzz-missing", "title": "missing"},
@@ -246,7 +246,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "/2099/01/zzzz-missing.html", "title": "missing"},
     },
     "readichithewitchmangaonline": {
-        "jar": "tachiyomi-en.readichithewitchmangaonline-v1.6.2.jar",
+        "jar": "tachiyomi-en.readichithewitchmangaonline-v1.6.3.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {
@@ -255,7 +255,7 @@ EXTS: dict[str, ExtConf] = {
         },
     },
     "readberserkmanga": {
-        "jar": "tachiyomi-en.readberserkmanga-v1.6.2.jar",
+        "jar": "tachiyomi-en.readberserkmanga-v1.6.3.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {
@@ -324,7 +324,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "azora": {
-        "jar": "tachiyomi-ar.azora-v1.6.75.jar",
+        "jar": "tachiyomi-ar.azora-v1.6.78.jar",
         "langs": ["ar"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -582,7 +582,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "soulscans": {
-        "jar": "tachiyomi-id.soulscans-v1.6.10.jar",
+        "jar": "tachiyomi-id.soulscans-v1.6.11.jar",
         "langs": ["id"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -680,12 +680,6 @@ EXTS: dict[str, ExtConf] = {
     "zazamanga": {
         "jar": "tachiyomi-en.zazamanga-v1.6.66.jar",
         "langs": ["en"],
-        "query": "love",
-        "missing": {"url": "AUTO", "title": "missing"},
-    },
-    "montetai": {
-        "jar": "tachiyomi-pt.montetai-v1.6.67.jar",
-        "langs": ["pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -2078,7 +2072,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "komikindoid": {
-        "jar": "tachiyomi-id.komikindoid-v1.6.4.jar",
+        "jar": "tachiyomi-id.komikindoid-v1.6.5.jar",
         "langs": ["id"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -2282,7 +2276,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "yiqiqimanhua": {
-        "jar": "tachiyomi-zh.yiqiqimanhua-v1.6.1.jar",
+        "jar": "tachiyomi-zh.yiqiqimanhua-v1.6.2.jar",
         "langs": ["zh"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3094,7 +3088,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "lectormonline": {
-        "jar": "tachiyomi-es.lectormonline-v1.6.6.jar",
+        "jar": "tachiyomi-es.lectormonline-v1.6.7.jar",
         "langs": ["es"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4644,7 +4638,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "kodokustudio": {
-        "jar": "tachiyomi-all.kodokustudio-v1.6.58.jar",
+        "jar": "tachiyomi-all.kodokustudio-v1.6.59.jar",
         "langs": ["all"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5155,7 +5149,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "comicklive": {
-        "jar": "tachiyomi-all.comicklive-v1.6.9.jar",
+        "jar": "tachiyomi-all.comicklive-v1.6.10.jar",
         "langs": ["all"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -6554,7 +6548,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "toonkotsu": {
-        "jar": "tachiyomi-en.toonkotsu-v1.6.8.jar",
+        "jar": "tachiyomi-en.toonkotsu-v1.6.10.jar",
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -6727,7 +6721,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "yellownote": {
-        "jar": "tachiyomi-all.yellownote-v1.6.2.jar",
+        "jar": "tachiyomi-all.yellownote-v1.6.3.jar",
         "langs": ["en", "es", "ko", "zh-Hans", "zh-Hant"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -7400,7 +7394,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "manhwadashraw": {
-        "jar": "tachiyomi-all.manhwadashraw-v1.6.69.jar",
+        "jar": "tachiyomi-all.manhwadashraw-v1.6.71.jar",
         "langs": ["all"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -7948,6 +7942,10 @@ EXTS: dict[str, ExtConf] = {
 }
 
 
+LOCAL_REPLAY = HERE / ".local-replay"
+COSMIC_JAR = "tachiyomi-id.cosmicscansid-v1.6.5.jar"
+
+
 class Host:
     def __init__(self, tape: Path, mode: str, data_root: Path, log: TextIO) -> None:
         env = dict(os.environ, HOST_HTTP_TAPE=str(tape), HOST_HTTP_TAPE_MODE=mode)
@@ -7960,13 +7958,20 @@ class Host:
                     f"-Dsuwayomi.tachidesk.config.server.flareSolverrUrl={flare_url}",
                 ]
             )
+        entry = "suwayomi.tachidesk.host.MainKt"
+        if (
+            tape.is_relative_to(LOCAL_REPLAY)
+            and tape.parent.parent.name == "cosmicscansid"
+        ):
+            tape.mkdir(exist_ok=True)
+            entry = str(HERE / "CosmicReplay.java")
         self.proc = subprocess.Popen(
             [
                 "java",
                 *jvm_props,
                 "-cp",
                 f"{SERVER_JAR}{SEP}{HOST_JAR}",
-                "suwayomi.tachidesk.host.MainKt",
+                entry,
                 str(data_root),
             ],
             stdin=subprocess.PIPE,
@@ -8288,6 +8293,16 @@ def main() -> None:
     for name in names:
         conf = EXTS[name]
         base = HERE / name
+        if name == "cosmicscansid" and (
+            mode == "record" or (LOCAL_REPLAY / name).is_dir()
+        ):
+            LOCAL_REPLAY.mkdir(mode=0o700, exist_ok=True)
+            if LOCAL_REPLAY.is_symlink() or LOCAL_REPLAY.stat().st_mode & 0o077:
+                raise PermissionError("Local replay directory must be private")
+            base = LOCAL_REPLAY / name
+            conf = conf.copy()
+            conf.update(jar=COSMIC_JAR, manga_index=1, chapter_index=-1)
+            print(f"Using private local replay for {name}", flush=True)
         if not (HERE / "ext" / conf["jar"]).is_file():
             raise FileNotFoundError(conf["jar"])
         if mode == "record" and base.exists():

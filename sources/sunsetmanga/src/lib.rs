@@ -196,6 +196,7 @@ fn parse_card(card: scraper::ElementRef<'_>, base: &Url) -> Option<SManga> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -280,6 +281,7 @@ fn details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -313,6 +315,7 @@ fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: date,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -389,6 +392,7 @@ impl Source for SunsetManga {
                     update_strategy: UpdateStrategy::AlwaysUpdate,
                     initialized: false,
                     memo: Map::new(),
+                    ..Default::default()
                 }
             })
             .collect();
@@ -417,6 +421,7 @@ impl Source for SunsetManga {
         Ok(MangaUpdate {
             manga: details(&doc, &manga)?,
             chapters: chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -452,6 +457,7 @@ impl Source for SunsetManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: element.attr("data-token").map(str::to_owned),
+                music_key: None,
             })
             .collect();
         if pages.is_empty() && contains_own(&doc, "Erken Erişim") {

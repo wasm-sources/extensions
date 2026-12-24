@@ -297,6 +297,7 @@ fn chapter_to_schapter(item: &TaoSectChapterDto, project_slug: &str) -> SChapter
         scanlator: Some(SOURCE_NAME.to_owned()),
         date_upload: parse_date(&item.date),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -607,6 +608,7 @@ impl Source for TaoSect {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -661,6 +663,7 @@ impl Source for TaoSect {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.clone(),
                 image_url: Some(page_url.clone()),
+                music_key: None,
             })
             .collect();
         self.count_project_view(

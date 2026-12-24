@@ -210,6 +210,7 @@ fn to_page(index: usize, raw: &str) -> Result<Page, SourceError> {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(url.to_string()),
+        music_key: None,
     })
 }
 
@@ -368,6 +369,7 @@ impl Source for KissLove {
                     ..SChapter::default()
                 })
                 .collect(),
+            related: None,
         })
     }
 

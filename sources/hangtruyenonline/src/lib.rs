@@ -311,6 +311,7 @@ fn parse_chapter_list(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapte
             scanlator: None,
             date_upload: parse_relative_date(updated.as_deref(), now_ms),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -612,7 +613,11 @@ impl Source for HangTruyenOnline {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let page_url = Self::manga_url(&manga);
         let (doc, base) = self.get_doc(&page_url).await?;
@@ -626,7 +631,11 @@ impl Source for HangTruyenOnline {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -658,6 +667,7 @@ impl Source for HangTruyenOnline {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(page.url),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -671,6 +681,7 @@ impl Source for HangTruyenOnline {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

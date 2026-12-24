@@ -261,6 +261,7 @@ impl Source for Pornhwa18 {
         Ok(MangaUpdate {
             manga: manga(&data, true),
             chapters: chapters(&data),
+            related: None,
         })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -284,6 +285,7 @@ impl Source for Pornhwa18 {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(string(v, "src")),
+                music_key: None,
             })
             .collect())
     }

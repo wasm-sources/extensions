@@ -257,6 +257,7 @@ impl Source for ManhwaX {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -302,6 +303,7 @@ impl Source for ManhwaX {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.into()),
+                music_key: None,
             });
         }
         Ok(pages)

@@ -36,6 +36,7 @@ fn make_manga(title: String, raw_url: &str, thumbnail_url: Option<String>) -> SM
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: serde_json::Map::new(),
+        ..Default::default()
     }
 }
 
@@ -198,6 +199,7 @@ pub fn parse_manga_details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: serde_json::Map::new(),
+        ..Default::default()
     })
 }
 
@@ -244,6 +246,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: parse_date(date.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -298,6 +301,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect());
     }
@@ -332,6 +336,7 @@ fn images_from_script(script: &str) -> Vec<Page> {
                 "https://api.akayamedia.com/chapters/{}",
                 image.image
             )),
+            music_key: None,
         })
         .collect()
 }

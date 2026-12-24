@@ -422,6 +422,7 @@ impl Source for EgoToons {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 
@@ -470,6 +471,7 @@ impl Source for EgoToons {
                     index: page.index,
                     url: reader_url.clone(),
                     image_url: cdn.join(&page.url).ok().map(|url| url.to_string()),
+                    music_key: None,
                 });
             }
             match manifest.next_offset {

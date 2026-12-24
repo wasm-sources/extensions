@@ -310,6 +310,7 @@ impl Guazimanhua {
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect())
     }
@@ -449,7 +450,11 @@ impl Source for Guazimanhua {
         };
         manga.initialized = true;
         let chapters = Self::chapters(&doc, &page_url)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -479,6 +484,7 @@ impl Source for Guazimanhua {
                     img.attr("src")
                         .map_or_else(String::new, |src| resolve_url(BASE_URL, src)),
                 ),
+                music_key: None,
             })
             .collect())
     }

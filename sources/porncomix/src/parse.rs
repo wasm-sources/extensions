@@ -46,6 +46,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let next_sel = parse_selector("a.nextp")?;
@@ -95,6 +96,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(base, element, "data-pswp-src")),
+                music_key: None,
             })
             .collect());
     }
@@ -106,6 +108,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(lazy_src(base, img)),
+            music_key: None,
         })
         .collect())
 }

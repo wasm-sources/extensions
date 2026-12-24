@@ -391,6 +391,7 @@ fn chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -528,6 +529,7 @@ impl Source for WebtoonOku {
         Ok(MangaUpdate {
             manga: manga_details(&doc, &base)?,
             chapters: chapter_list(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -555,6 +557,7 @@ impl Source for WebtoonOku {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "data-src")),
+                music_key: None,
             })
             .collect())
     }

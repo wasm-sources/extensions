@@ -250,6 +250,7 @@ fn parse_list(base: &Url, doc: &Html) -> Result<Vec<SManga>, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(mangas)
@@ -295,6 +296,7 @@ fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -358,6 +360,7 @@ fn chapters_from(dto: &ChapterListDto) -> Vec<SChapter> {
             scanlator: None,
             date_upload: parse_chapter_date(chapter.stime.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
 }
@@ -544,6 +547,7 @@ impl Source for Ikmmh {
         Ok(MangaUpdate {
             manga: details,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -583,6 +587,7 @@ impl Source for Ikmmh {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(pic.pic.clone()),
+                    music_key: None,
                 });
             }
             offset += i64::try_from(batch.len()).unwrap_or(i64::MAX);

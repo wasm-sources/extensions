@@ -170,6 +170,7 @@ impl Source for HentaiReadio {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base)?,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -199,6 +200,7 @@ impl Source for HentaiReadio {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.map_or_else(String::new, Into::into)),
+                    music_key: None,
                 }
             })
             .collect())
@@ -360,6 +362,7 @@ fn manga_with_title(title: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -427,6 +430,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
                     .and_then(|el| parse_date(&text(el)))
                     .unwrap_or_default(),
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()

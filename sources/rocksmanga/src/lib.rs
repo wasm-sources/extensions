@@ -152,6 +152,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -207,6 +208,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -563,6 +565,7 @@ impl Source for RocksManga {
                 .iter()
                 .map(|chapter| chapter.to_schapter(&list.manga_slug))
                 .collect(),
+            related: None,
         })
     }
 
@@ -598,6 +601,7 @@ impl Source for RocksManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{API_URL}{path}")),
+                music_key: None,
             })
             .collect())
     }

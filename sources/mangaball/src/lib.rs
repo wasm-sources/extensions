@@ -403,6 +403,7 @@ impl Source for Mangaball {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let source = title_id.as_deref().unwrap_or(&manga.url).to_owned();
@@ -421,6 +422,7 @@ impl Source for Mangaball {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -458,6 +460,7 @@ impl Source for Mangaball {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect())
     }

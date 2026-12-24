@@ -350,6 +350,7 @@ impl Source for Mangastop {
         Ok(MangaUpdate {
             manga: obra.to_smanga(),
             chapters: obra.to_chapters(),
+            related: None,
         })
     }
 
@@ -380,6 +381,7 @@ impl Source for Mangastop {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url),
+                music_key: None,
             })
             .collect())
     }

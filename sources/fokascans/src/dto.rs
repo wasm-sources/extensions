@@ -78,6 +78,7 @@ impl EntryDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -98,6 +99,7 @@ impl EntryDto {
                     scanlator: None,
                     date_upload: release_millis(chapter.released_at.as_deref()),
                     memo: Map::new(),
+                    ..Default::default()
                 })
             })
             .collect()

@@ -297,12 +297,14 @@ impl Source for ComicHubFree {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         self.collect_chapters(&mut chapter_list, next).await?;
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -337,6 +339,7 @@ impl Source for ComicHubFree {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)

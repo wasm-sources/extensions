@@ -59,6 +59,7 @@ impl PatchFriday {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -99,6 +100,7 @@ impl PatchFriday {
             scanlator: None,
             date_upload: (self.now)(),
             memo: Map::new(),
+            ..Default::default()
         });
         Ok(chapters)
     }
@@ -181,6 +183,7 @@ impl Source for PatchFriday {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -205,6 +208,7 @@ impl Source for PatchFriday {
             index: 0,
             url: absolute(&chapter.url),
             image_url: None,
+            music_key: None,
         }])
     }
 
@@ -273,6 +277,7 @@ fn page_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sour
                 scanlator: None,
                 date_upload: now,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()

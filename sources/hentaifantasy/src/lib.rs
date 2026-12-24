@@ -234,6 +234,7 @@ impl Source for HentaiFantasy {
         Ok(MangaUpdate {
             manga: parse_manga_details(&doc, &base, &manga)?,
             chapters: parse_chapter_list(&doc, &base, (self.now)())?,
+            related: None,
         })
     }
 
@@ -434,6 +435,7 @@ fn parse_chapter_list(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapte
             scanlator: None,
             date_upload: date,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -482,6 +484,7 @@ fn page_urls(body: &str) -> Vec<Page> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
         })
         .collect()

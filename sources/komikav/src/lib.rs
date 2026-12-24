@@ -135,6 +135,7 @@ impl KomikAV {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let has_next_page = mangas.len() >= usize::try_from(site_page).unwrap_or(0) * PAGE_SIZE;
@@ -180,6 +181,7 @@ impl KomikAV {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -269,6 +271,7 @@ impl KomikAV {
                 scanlator: None,
                 date_upload,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -479,6 +482,7 @@ impl Source for KomikAV {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -505,6 +509,7 @@ impl Source for KomikAV {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -226,6 +226,7 @@ impl ChapterDto {
             date_upload: DateTime::parse_from_rfc3339(&self.published)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -256,6 +257,7 @@ impl PagesDto {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.to_owned()),
+                    music_key: None,
                 })
             })
             .collect()
@@ -410,6 +412,7 @@ impl Source for TidalScans {
         Ok(MangaUpdate {
             manga: series.to_smanga(),
             chapters: series.to_schapter_list(),
+            related: None,
         })
     }
 

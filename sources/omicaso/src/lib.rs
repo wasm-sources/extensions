@@ -268,6 +268,7 @@ impl Source for Omicaso {
         Ok(MangaUpdate {
             manga: parse::parse_details(&doc, &base, slug)?,
             chapters: parse::parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 

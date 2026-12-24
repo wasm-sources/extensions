@@ -104,6 +104,7 @@ impl EroMuse {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -311,6 +311,7 @@ impl Source for DigimonWeb {
         Ok(MangaUpdate {
             manga: details,
             chapters: work.chapters,
+            related: None,
         })
     }
 

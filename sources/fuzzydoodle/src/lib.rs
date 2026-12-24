@@ -239,6 +239,7 @@ impl Source for FuzzyDoodle {
         Ok(MangaUpdate {
             manga: page.details,
             chapters,
+            related: None,
         })
     }
 

@@ -192,6 +192,7 @@ impl Source for Keikomik {
         Ok(MangaUpdate {
             manga: page.into_manga(),
             chapters,
+            related: None,
         })
     }
 
@@ -223,6 +224,7 @@ impl Source for Keikomik {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect())
     }

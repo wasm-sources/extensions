@@ -194,6 +194,7 @@ impl Source for Mh160 {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse::chapters(&html, &base)?,
+            related: None,
         })
     }
 

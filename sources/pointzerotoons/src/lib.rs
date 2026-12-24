@@ -455,6 +455,7 @@ fn chapters(doc: &scraper::Html, base: &Url) -> Result<Vec<SChapter>, SourceErro
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -567,6 +568,7 @@ impl Source for PointZeroToons {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -593,6 +595,7 @@ impl Source for PointZeroToons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -279,6 +279,7 @@ impl Source for Manhastro {
                 ..details
             },
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -316,6 +317,7 @@ impl Source for Manhastro {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{}/{}/{}", data.base_url, data.hash, filename)),
+                music_key: None,
             })
             .collect())
     }

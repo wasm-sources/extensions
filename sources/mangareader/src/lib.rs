@@ -194,6 +194,7 @@ impl MangaReader {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -320,7 +321,11 @@ impl Source for MangaReader {
         let (doc, base) = self.get_doc(url).await?;
         self.parse_manga_details(&doc, &base, &mut manga)?;
         let chapters = self.parse_chapters(&doc)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -396,6 +401,7 @@ impl Source for MangaReader {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(img_url),
+                music_key: None,
             });
         }
         Ok(pages)

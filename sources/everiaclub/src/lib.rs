@@ -260,6 +260,7 @@ fn make_manga(title: String, url: &str, thumbnail_url: Option<String>) -> SManga
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -395,10 +396,12 @@ impl Source for EveriaClub {
             scanlator: None,
             date_upload: date_from_url(&canonical),
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -444,6 +447,7 @@ impl Source for EveriaClub {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             });
         }
         Ok(pages)

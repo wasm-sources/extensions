@@ -400,7 +400,11 @@ impl Source for ChaosTrad {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -434,6 +438,7 @@ impl Source for ChaosTrad {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_src(&base, image)),
+                music_key: None,
             })
             .collect())
     }

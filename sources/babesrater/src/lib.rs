@@ -493,7 +493,11 @@ impl Source for BabesRater {
             first(root, "meta[property='og:image']").map(|img| absolute(img, "content", &base));
         manga.description = description(root);
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {

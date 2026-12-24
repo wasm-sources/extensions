@@ -435,6 +435,7 @@ fn image_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: img_attr(base, image),
+            music_key: None,
         })
         .collect())
 }
@@ -505,6 +506,7 @@ impl Source for HentaiLoop {
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

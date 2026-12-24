@@ -387,6 +387,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             scanlator: Some(if official { "Official" } else { "Unknown" }.to_owned()),
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     if SEASON_RE
@@ -715,6 +716,7 @@ impl Source for Weebcentral {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -752,6 +754,7 @@ impl Source for Weebcentral {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }

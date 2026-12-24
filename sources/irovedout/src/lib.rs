@@ -252,6 +252,7 @@ impl Source for IRovedOut {
             return Ok(MangaUpdate {
                 manga: updated_manga,
                 chapters,
+                related: None,
             });
         }
 
@@ -278,6 +279,7 @@ impl Source for IRovedOut {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: all_chapters,
+            related: None,
         })
     }
 
@@ -326,6 +328,7 @@ impl Source for IRovedOut {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: link.attr("href").unwrap_or_default().to_owned(),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }

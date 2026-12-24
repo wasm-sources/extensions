@@ -530,6 +530,7 @@ impl Source for Cuutruyenmoe {
         Ok(MangaUpdate {
             manga: updated,
             chapters: parse_chapters(&document)?,
+            related: None,
         })
     }
 
@@ -556,6 +557,7 @@ impl Source for Cuutruyenmoe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_attr(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -343,6 +343,7 @@ impl Source for Plumics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -376,6 +377,7 @@ impl Source for Plumics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{}/page/{}", Self::api_url(), entry.id)),
+                music_key: None,
             })
             .collect())
     }

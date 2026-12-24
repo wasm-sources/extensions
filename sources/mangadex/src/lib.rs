@@ -321,6 +321,7 @@ impl MangaDex {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -768,6 +769,7 @@ impl MangaDex {
             scanlator: Some(format!("{language_prefix}{unavailable_prefix}{credits}")),
             date_upload,
             memo,
+            ..Default::default()
         }
     }
 
@@ -945,6 +947,7 @@ impl Source for MangaDex {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -999,6 +1002,7 @@ impl Source for MangaDex {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: page_url.clone(),
                 image_url: Some(format!("/{mode}/{hash}/{file}")),
+                music_key: None,
             })
             .collect())
     }

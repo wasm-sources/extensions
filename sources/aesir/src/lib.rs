@@ -187,6 +187,7 @@ impl Aesir {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -509,6 +510,7 @@ impl Source for Aesir {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.into()),
+                music_key: None,
             });
         }
         Ok(result)

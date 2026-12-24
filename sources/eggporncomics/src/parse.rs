@@ -65,6 +65,7 @@ pub fn parse_manga_update(
         scanlator: None,
         date_upload: uploaded_at(document, now_ms)?,
         memo: Map::new(),
+        ..Default::default()
     };
     Ok((manga, chapter))
 }
@@ -78,6 +79,7 @@ pub fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(full_size_image(base, element)),
+            music_key: None,
         })
         .collect())
 }

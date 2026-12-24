@@ -502,6 +502,7 @@ impl Source for Tinyview {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -535,6 +536,7 @@ impl Source for Tinyview {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(panel_image_url(&chapter.url, image)?),
+                music_key: None,
             });
         }
         Ok(pages)

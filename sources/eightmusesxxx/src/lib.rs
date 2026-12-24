@@ -206,6 +206,7 @@ impl Source for EightMusesXxx {
         Ok(MangaUpdate {
             manga: details,
             chapters: comic.to_chapters(),
+            related: None,
         })
     }
 
@@ -233,6 +234,7 @@ impl Source for EightMusesXxx {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

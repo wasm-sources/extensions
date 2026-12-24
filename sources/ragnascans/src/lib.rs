@@ -159,6 +159,7 @@ impl RagnaScans {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo,
+            ..Default::default()
         })
     }
 
@@ -183,6 +184,7 @@ impl RagnaScans {
                 date_upload: parse_date(date.as_deref()),
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -307,6 +309,7 @@ impl Source for RagnaScans {
         Ok(MangaUpdate {
             manga: details,
             chapters: Self::parse_chapters(&document, &base)?,
+            related: None,
         })
     }
 
@@ -340,6 +343,7 @@ impl Source for RagnaScans {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 });
             }
         }

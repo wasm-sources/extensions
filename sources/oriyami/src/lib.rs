@@ -242,6 +242,7 @@ fn details_manga(details: &MangaDetails) -> SManga {
         initialized: false,
         memo: memo([("type", details.manga_type.as_str())]),
         artist: None,
+        ..Default::default()
     }
 }
 
@@ -305,6 +306,7 @@ fn scan_chapter(scan: &Scan, slug: &str, manga_type: &str) -> SChapter {
             ("slug", slug),
             ("number", scan.number.as_str()),
         ]),
+        ..Default::default()
     }
 }
 
@@ -556,6 +558,7 @@ impl Source for OriYami {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -604,6 +607,7 @@ impl Source for OriYami {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

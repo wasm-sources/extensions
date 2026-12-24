@@ -312,11 +312,13 @@ impl Source for Kirakira {
                     .as_deref()
                     .map_or(0, |at| parse_instant(Some(at))),
                 memo: Map::default(),
+                ..Default::default()
             });
         }
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -378,6 +380,7 @@ impl Source for Kirakira {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

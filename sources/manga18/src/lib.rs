@@ -301,6 +301,7 @@ impl Source for Manga18 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

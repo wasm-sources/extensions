@@ -393,6 +393,7 @@ fn to_page(frame: &Frame) -> Page {
         index: frame.frame_index,
         url: String::new(),
         image_url: Some(format!("{IMAGE_URL}{path}")),
+        music_key: None,
     }
 }
 
@@ -500,6 +501,7 @@ impl Source for Honeymanga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

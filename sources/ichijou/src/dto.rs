@@ -345,6 +345,7 @@ impl Chapter {
             chapter_number: self.display_number.parse::<f32>().unwrap_or(-1.0),
             scanlator: scanlator.map(str::to_owned),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -398,6 +399,7 @@ fn base_manga(
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo,
+        ..Default::default()
     }
 }
 

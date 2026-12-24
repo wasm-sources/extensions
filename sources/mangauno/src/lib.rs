@@ -781,6 +781,7 @@ impl Source for Mangauno {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -811,6 +812,7 @@ impl Source for Mangauno {
                     API_URL,
                     index + 1
                 )),
+                music_key: None,
             })
             .collect())
     }

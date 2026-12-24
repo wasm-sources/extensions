@@ -115,6 +115,7 @@ fn title_to_manga(title: &ApiTitle) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -198,8 +199,10 @@ impl Source for ZerosumOnline {
                     scanlator: None,
                     date_upload: chapter.published_at.saturating_mul(1000),
                     memo: Map::new(),
+                    ..Default::default()
                 })
                 .collect(),
+            related: None,
         })
     }
 
@@ -239,6 +242,7 @@ impl Source for ZerosumOnline {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

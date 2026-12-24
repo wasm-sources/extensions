@@ -615,6 +615,7 @@ impl Source for Luvaholic {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -662,6 +663,7 @@ impl Source for Luvaholic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(src),
+                music_key: None,
             });
         }
         Ok(pages)

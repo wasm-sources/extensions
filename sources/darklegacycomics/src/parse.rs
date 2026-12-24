@@ -57,6 +57,7 @@ pub fn parse_specials() -> Vec<SChapter> {
             date_upload: SPECIALS_DATE,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
 }
@@ -101,6 +102,7 @@ pub fn parse_archive(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             date_upload: parse_archive_date(&date),
             scanlator: Some(characters.join(" ").replace(' ', ", ")),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let mut seen = std::collections::HashSet::new();

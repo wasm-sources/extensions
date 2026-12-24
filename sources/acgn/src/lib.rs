@@ -528,6 +528,7 @@ impl Acgn {
                 scanlator: None,
                 date_upload,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         chapters.sort_by_key(|chapter| Reverse(chapter.url.parse::<i64>().unwrap_or(0)));
@@ -729,6 +730,7 @@ impl Source for Acgn {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -755,6 +757,7 @@ impl Source for Acgn {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "_src")),
+                music_key: None,
             })
             .collect())
     }

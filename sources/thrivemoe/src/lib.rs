@@ -155,6 +155,7 @@ impl Source for ThriveMoe {
         Ok(MangaUpdate {
             manga: details(&data)?,
             chapters,
+            related: None,
         })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -184,6 +185,7 @@ impl Source for ThriveMoe {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.into()),
+                    music_key: None,
                 })
             })
             .collect()

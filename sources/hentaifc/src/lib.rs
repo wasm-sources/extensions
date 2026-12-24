@@ -142,6 +142,7 @@ impl Source for HentaiFC {
                 ..details
             },
             chapters,
+            related: None,
         })
     }
 

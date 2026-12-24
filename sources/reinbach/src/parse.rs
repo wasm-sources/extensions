@@ -94,6 +94,7 @@ pub fn to_smanga(category: &WpCategory, cover: Option<String>) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo,
+        ..Default::default()
     }
 }
 
@@ -131,6 +132,7 @@ pub fn chapters(markers: Vec<WpPostMarker>, category_id: i32) -> Vec<SChapter> {
                 scanlator: None,
                 date_upload: parse_wp_date(&marker.date),
                 memo,
+                ..Default::default()
             }
         })
         .collect();
@@ -159,6 +161,7 @@ pub fn to_pages(urls: &[String]) -> Vec<Page> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(url.clone()),
+            music_key: None,
         })
         .collect()
 }

@@ -160,6 +160,7 @@ impl Source for Ranoa {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -98,6 +98,7 @@ pub fn parse_pages_api(body: &str) -> Result<Vec<Page>, SourceError> {
             index: img.order,
             url: String::new(),
             image_url: Some(format!("{IMAGE_CDN}{}", img.url)),
+            music_key: None,
         })
         .collect())
 }

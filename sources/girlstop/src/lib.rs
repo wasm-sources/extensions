@@ -448,6 +448,7 @@ impl Source for GirlsTop {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters: vec![gallery],
+                related: None,
             });
         }
         let (details, text, base) = {
@@ -473,6 +474,7 @@ impl Source for GirlsTop {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -498,6 +500,7 @@ impl Source for GirlsTop {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, link, "href")),
+                music_key: None,
             })
             .collect())
     }

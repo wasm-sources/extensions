@@ -278,6 +278,7 @@ impl Manhwa18Dash {
                 date_upload,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -422,6 +423,7 @@ impl Source for Manhwa18Dash {
         Ok(MangaUpdate {
             manga: Self::parse_details(&document, &base, &manga.url)?,
             chapters: Self::parse_chapters(&document, &manga.url)?,
+            related: None,
         })
     }
 
@@ -455,6 +457,7 @@ impl Source for Manhwa18Dash {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

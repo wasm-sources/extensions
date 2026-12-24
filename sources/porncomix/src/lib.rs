@@ -159,6 +159,7 @@ impl Source for PornComix {
                 ..updated
             },
             chapters,
+            related: None,
         })
     }
 

@@ -60,6 +60,7 @@ impl VixenLogic {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -136,11 +137,19 @@ impl Source for VixenLogic {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, base) = self.get_doc(&format!("{BASE_URL}/archives/")).await?;
         let chapters = parse_chapters(&doc, &base, (self.now)())?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -173,6 +182,7 @@ impl Source for VixenLogic {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())
@@ -231,6 +241,7 @@ fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, 
                 scanlator: None,
                 date_upload: parse_date(&date_text, now_ms),
                 memo: Map::new(),
+                ..Default::default()
             }
         })
         .collect())

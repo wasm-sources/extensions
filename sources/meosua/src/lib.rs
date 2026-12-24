@@ -234,6 +234,7 @@ impl MeoSua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }
@@ -427,6 +428,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -573,6 +575,7 @@ impl Source for MeoSua {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

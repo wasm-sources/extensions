@@ -190,6 +190,7 @@ impl Source for Yurivan {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list.to_schapters(),
+            related: None,
         })
     }
 

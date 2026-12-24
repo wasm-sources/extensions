@@ -200,6 +200,7 @@ fn page_at(index: usize, image_url: Option<String>) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url,
+        music_key: None,
     }
 }
 
@@ -451,7 +452,11 @@ impl Source for InternetArchive {
         manga = item.to_manga(manga, BASE_URL);
         manga.initialized = true;
         let chapters = item.to_chapters()?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

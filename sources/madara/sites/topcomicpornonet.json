@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.es.topcomicpornonet",
     "name": "TopComicPorno.net",
     "lang": "es",
-    "versionCode": 106065,
+    "versionCode": 106068,
     "contentWarning": 2
   },
   "sites": [
@@ -14,7 +14,22 @@
       "baseUrl": "https://topcomicporno.net",
       "chapterMode": "mangaAjax",
       "chapterDateFormat": "MMM dd, yy",
-      "chapterDateLocale": "es"
+      "chapterDateLocale": "es",
+      "supportsPostId": false,
+      "nextPageSelector": "a.next.page-numbers",
+      "archiveTitleSelector": "h3",
+      "mangaDetailsSelectorTitle": "header.mq-series-heading h1",
+      "mangaDetailsSelectorThumbnail": "a.mq-series-cover img",
+      "mangaDetailsSelectorDescription": "#mq-synopsis",
+      "mangaDetailsSelectorStatus": "span.mq-series-status",
+      "pageListParseSelector": "img.wp-manga-chapter-img",
+      "searchCardSelector": "article.mq-card",
+      "archiveSelector": "div.page-item-detail:not(:has(a[href*='bilibilicomics.com'])), article.mq-card",
+      "archiveUrlSelector": ".post-title a, a.mq-card-story",
+      "quirks": [
+        "htmlArchive",
+        "topComicPornoDetails"
+      ]
     }
   ]
 }

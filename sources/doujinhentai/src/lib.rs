@@ -356,6 +356,7 @@ impl Source for DoujinHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

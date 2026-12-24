@@ -185,7 +185,7 @@ impl VineTheme {
         let mut chapters: Vec<SChapter> = raw
             .iter()
             .filter(|chapter| !(chapter.is_locked && hide))
-            .map(|chapter| chapter.to_schapter(slug, team))
+            .map(|chapter| chapter.to_schapter(slug, team, &self.site.base_url))
             .collect();
         if partial {
             let newest = details
@@ -315,6 +315,7 @@ impl Source for VineTheme {
                 ..updated
             },
             chapters,
+            related: None,
         })
     }
 
@@ -357,6 +358,7 @@ impl Source for VineTheme {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             });
         }
         Ok(out)

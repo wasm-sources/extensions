@@ -451,6 +451,7 @@ fn page_list_from(pages: &Value) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         })
         .collect())
 }
@@ -559,6 +560,7 @@ impl Source for SpicyScan {
         Ok(MangaUpdate {
             manga: response.serie.to_smanga_details(),
             chapters: response.serie.to_chapter_list(),
+            related: None,
         })
     }
 

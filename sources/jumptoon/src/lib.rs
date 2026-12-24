@@ -73,6 +73,7 @@ impl Series {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -271,6 +272,7 @@ impl Episode {
                 .and_then(|date| date.parse::<i64>().ok())
                 .unwrap_or(0),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -323,6 +325,7 @@ impl Volume {
                 .and_then(|date| date.parse::<i64>().ok())
                 .unwrap_or(0),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -372,6 +375,7 @@ impl SeriesDetails {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -634,6 +638,7 @@ impl Source for Jumptoon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -666,6 +671,7 @@ impl Source for Jumptoon {
                     "{}#{algorithm}:{seed}:{}",
                     page.image_url, page.width
                 )),
+                music_key: None,
             })
             .collect())
     }

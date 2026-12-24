@@ -13,7 +13,7 @@ fn extension_json_lists_the_built_sources() {
         .iter()
         .map(|source| source["id"].as_i64().unwrap())
         .collect();
-    let built: Vec<i64> = ["de", "en", "es", "fr", "it"]
+    let built: Vec<i64> = ["de", "en", "es", "fr", "it", "pt-BR"]
         .iter()
         .map(|lang| {
             FsiComics::new(lang, Net::Tape("unused".into()), Arc::new(|| 0))

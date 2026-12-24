@@ -228,7 +228,11 @@ impl Source for MangaDenizi {
             .collect();
         let mut manga = details.into_smanga();
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -380,6 +384,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -424,6 +429,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_date(self.published_at.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -467,6 +473,7 @@ impl ReaderPageDto {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         })
     }
 }

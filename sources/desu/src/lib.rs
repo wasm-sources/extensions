@@ -378,6 +378,7 @@ impl Desu {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -460,6 +461,7 @@ fn empty_manga() -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -651,6 +653,7 @@ impl Source for Desu {
                             scanlator: None,
                             date_upload: chapter.publish_date.saturating_mul(1000),
                             memo,
+                            ..Default::default()
                         }
                     })
                     .collect(),
@@ -669,6 +672,7 @@ impl Source for Desu {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: new_chapters.unwrap_or(chapters),
+            related: None,
         })
     }
 
@@ -711,6 +715,7 @@ impl Source for Desu {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url.clone()),
+                music_key: None,
             })
             .collect())
     }

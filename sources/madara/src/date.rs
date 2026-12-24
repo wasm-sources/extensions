@@ -15,11 +15,29 @@ const DUALS: [(&str, &str); 7] = [
 ];
 
 const UNITS: [&[&str]; 7] = [
-    &["year", "año", "ano", "năm", "yıl", "سنة", "سنوات"],
-    &["month", "mes", "tháng", "ay", "شهر", "أشهر", "شهور"],
-    &["week", "semana", "tuần", "hafta", "أسبوع", "أسابيع"],
+    &["year", "año", "ano", "năm", "yıl", "سنة", "سنوات", "ปี"],
+    &["month", "mes", "tháng", "ay", "شهر", "أشهر", "شهور", "เดือน"],
     &[
-        "day", "día", "dia", "jour", "hari", "gün", "ngày", "giorni", "أيام", "天",
+        "week",
+        "semana",
+        "tuần",
+        "hafta",
+        "أسبوع",
+        "أسابيع",
+        "สัปดาห์",
+    ],
+    &[
+        "day",
+        "día",
+        "dia",
+        "jour",
+        "hari",
+        "gün",
+        "ngày",
+        "giorni",
+        "أيام",
+        "天",
+        "วัน",
     ],
     &[
         "hour",
@@ -32,6 +50,7 @@ const UNITS: [&[&str]; 7] = [
         "ساعة",
         "ساعات",
         "小时",
+        "ชั่วโมง",
     ],
     &[
         "minute",
@@ -42,6 +61,7 @@ const UNITS: [&[&str]; 7] = [
         "phút",
         "دقيقة",
         "دقائق",
+        "นาที",
     ],
     &[
         "second",
@@ -52,8 +72,20 @@ const UNITS: [&[&str]; 7] = [
         "giây",
         "ثانية",
         "ثوان",
+        "วินาที",
     ],
 ];
+
+fn is_letter_or_mark(c: char) -> bool {
+    c.is_alphabetic()
+        || matches!(
+            c,
+            '\u{0300}'..='\u{036F}'
+                | '\u{0E31}'
+                | '\u{0E34}'..='\u{0E3A}'
+                | '\u{0E47}'..='\u{0E4E}'
+        )
+}
 
 fn starts_with_any(value: &str, options: &[&str]) -> bool {
     options.iter().any(|option| value.starts_with(option))
@@ -87,7 +119,7 @@ fn relative(value: &str, clock: i64) -> Option<i64> {
                 !normalized[..i]
                     .chars()
                     .next_back()
-                    .is_some_and(char::is_alphabetic)
+                    .is_some_and(is_letter_or_mark)
             })
         })
     })?;

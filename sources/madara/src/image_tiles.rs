@@ -51,6 +51,7 @@ pub(crate) fn tile_page(code: &str, index: usize) -> Result<Page, SourceError> {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(format!("{image}#{data}")),
+        music_key: None,
     })
 }
 
@@ -153,6 +154,7 @@ pub(crate) fn sovle_page(code: &str, index: usize) -> Option<Page> {
             "{src}?sovleImage={}&segmentWidth={width}&segmentHeight={height}",
             segments.join("::")
         )),
+        music_key: None,
     })
 }
 

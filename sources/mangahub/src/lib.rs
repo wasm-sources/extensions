@@ -522,6 +522,7 @@ fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             }
         })
         .collect())
@@ -658,6 +659,7 @@ impl Source for Mangahub {
         Ok(MangaUpdate {
             manga: details.unwrap_or(manga),
             chapters: fetched.unwrap_or(chapters),
+            related: None,
         })
     }
 

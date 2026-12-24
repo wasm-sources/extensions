@@ -326,6 +326,7 @@ impl Source for OceanWp {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

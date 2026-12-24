@@ -300,6 +300,7 @@ impl Source for MangaTime {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -345,6 +346,7 @@ impl Source for MangaTime {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(Self::to_image(image)),
+                music_key: None,
             })
             .collect())
     }

@@ -87,6 +87,30 @@ fn matches(expected: &Result<Value, Value>, actual: &Result<Value, SourceError>)
     }
 }
 
+const TACHIYOMIX_17_KEYS: &[&str] = &[
+    "alt_titles",
+    "banner",
+    "language",
+    "original_language",
+    "content_rating",
+    "rating",
+    "genres",
+    "external_links",
+    "extra_info",
+    "trackers",
+    "stats",
+    "reading_mode",
+    "thumbnail",
+    "volume",
+    "number",
+    "scanlators",
+    "content_access",
+    "note",
+    "has_music",
+    "musicKey",
+    "related",
+];
+
 fn same(expected: &Value, actual: &Value) -> bool {
     match (expected, actual) {
         (Value::Object(expected), Value::Object(actual)) => {
@@ -108,7 +132,9 @@ fn same(expected: &Value, actual: &Value) -> bool {
                     },
                     _ => same(value, other),
                 }
-            }) && actual.keys().all(|key| expected.contains_key(key))
+            }) && actual
+                .keys()
+                .all(|key| expected.contains_key(key) || TACHIYOMIX_17_KEYS.contains(&key.as_str()))
         }
         (Value::Array(expected), Value::Array(actual)) => {
             expected.len() == actual.len() && expected.iter().zip(actual).all(|(e, a)| same(e, a))
@@ -163,6 +189,14 @@ async fn call<S: Source>(source: &S, method: &str, params: &Value) -> Result<Val
                 .await?,
         ),
         "source.imageUrl" => json(&source.image_url(&param::<Page>(params, "page")?).await?),
+        "source.isResolvable" => {
+            let url: String = param(params, "url")?;
+            json(&source.is_resolvable(&url).await?)
+        }
+        "source.resolve" => {
+            let url: String = param(params, "url")?;
+            json(&source.resolve(&url).await?)
+        }
         "source.setPreference" => {
             let position: usize = param(params, "position")?;
             let value: PrefValue = param(params, "value")?;

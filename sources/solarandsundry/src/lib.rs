@@ -160,6 +160,7 @@ impl Source for SolarAndSundry {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let pages = self.pages(format!("{BASE_URL}{}", details.url)).await?;
@@ -172,12 +173,14 @@ impl Source for SolarAndSundry {
                 scanlator: None,
                 date_upload: parse_instant(&page.published_at),
                 memo: serde_json::Map::new(),
+                ..Default::default()
             })
             .collect();
         chapters.reverse();
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -208,6 +211,7 @@ impl Source for SolarAndSundry {
             index: 0,
             url: String::new(),
             image_url: Some(page.image_url),
+            music_key: None,
         }])
     }
 

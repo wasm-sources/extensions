@@ -320,6 +320,7 @@ fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let pagination_sel = parse_selector(".pagination a.page-link")?;
@@ -375,6 +376,7 @@ fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -404,6 +406,7 @@ fn parse_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceError>
             scanlator: None,
             date_upload: parse_relative_date(&date, now_ms),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -508,6 +511,7 @@ impl Source for MGKomik {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -534,6 +538,7 @@ impl Source for MGKomik {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

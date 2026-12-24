@@ -346,6 +346,7 @@ impl Source for TerraHistoricus {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -383,6 +384,7 @@ impl Source for TerraHistoricus {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: format!("{BASE_URL}{}/page?pageNum={}", chapter.url, index + 1),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }

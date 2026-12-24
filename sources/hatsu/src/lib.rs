@@ -258,6 +258,7 @@ fn detail_manga(detail: &MangaDetailDto) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -281,6 +282,7 @@ fn chapter_entry(detail: &ChapterDto, manga_slug: &str) -> SChapter {
             .and_then(|value| DateTime::parse_from_rfc3339(value).ok())
             .map_or(0, |date| date.timestamp_millis()),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -494,6 +496,7 @@ impl Source for Hatsu {
                 .map(|chapter| chapter_entry(chapter, &manga.url))
                 .collect(),
             manga: details,
+            related: None,
         })
     }
 
@@ -535,6 +538,7 @@ impl Source for Hatsu {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(media.file_path),
+                music_key: None,
             })
             .collect())
     }

@@ -269,6 +269,7 @@ fn parse_chapters(doc: &Html, base: &Url, split_pages: bool) -> Result<Vec<SChap
             date_upload,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }]);
     }
     let last = last_page(doc, base)?;
@@ -281,6 +282,7 @@ fn parse_chapters(doc: &Html, base: &Url, split_pages: bool) -> Result<Vec<SChap
             date_upload,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect())
 }
@@ -455,6 +457,7 @@ impl Source for Buondua {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base, self.split_pages())?,
+            related: None,
         })
     }
 
@@ -491,6 +494,7 @@ impl Source for Buondua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

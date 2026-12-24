@@ -184,6 +184,7 @@ pub fn parse_pages(doc: &Html, base: &Url, selector: &str) -> Result<Vec<Page>, 
             index: i32::try_from(idx).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(img_attr(base, el)),
+            music_key: None,
         });
     }
     Ok(pages)

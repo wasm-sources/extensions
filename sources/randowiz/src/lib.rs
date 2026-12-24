@@ -279,10 +279,18 @@ impl Source for Randowiz {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let chapters = self.fetch_chapters(&manga).await?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -310,6 +318,7 @@ impl Source for Randowiz {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

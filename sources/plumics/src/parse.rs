@@ -70,6 +70,7 @@ pub fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -81,6 +82,7 @@ pub fn single_chapter(project: &ProjectDetails) -> SChapter {
         scanlator: None,
         date_upload: parse_instant(project.created_at.as_deref()),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -104,6 +106,7 @@ pub fn chapter_to_schapter(chapter: &Chapter) -> SChapter {
         scanlator: None,
         date_upload: parse_instant(chapter.published_at.as_deref()),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -120,6 +123,7 @@ fn empty_manga() -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

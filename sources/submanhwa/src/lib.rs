@@ -265,6 +265,7 @@ impl Source for Submanhwa {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let id = id
@@ -292,6 +293,7 @@ impl Source for Submanhwa {
         Ok(MangaUpdate {
             manga: details,
             chapters: all,
+            related: None,
         })
     }
 

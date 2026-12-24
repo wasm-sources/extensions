@@ -13,7 +13,7 @@ use tokio::sync::mpsc::Sender;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://kodokueasyaccess.com";
+const BASE_URL: &str = "https://kodokustudio.com";
 const SLUG: &str = "reverend-insanity";
 const SOURCE_ID: i64 = 4_730_948_540_511_990_292;
 const PREF_SHOW_LOCKED: &str = "pref_show_locked";
@@ -150,7 +150,7 @@ impl SeriesDto {
             title: Some(format!("{} [{}]", self.title, language.to_uppercase())),
             thumbnail_url: self.cover_url.clone(),
             description: self.description.clone(),
-            status: 1,
+            status: 0,
             ..SManga::default()
         }
     }
@@ -162,7 +162,7 @@ impl ChapterEntryDto {
         SChapter {
             url: format!("{}/{}", self.chapter_number, self.language_code),
             name: format!("{prefix}Chapter {}", self.chapter_number),
-            chapter_number: self.chapter_number.parse::<f32>().unwrap_or(0.0),
+            chapter_number: self.chapter_number.parse::<f32>().unwrap_or(-1.0),
             date_upload: parse_instant(
                 self.available_at
                     .as_deref()
@@ -184,6 +184,7 @@ impl ChapterDetailDto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url),
+                music_key: None,
             })
             .collect()
     }
@@ -322,6 +323,7 @@ impl Source for Kodokustudio {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 

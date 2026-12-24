@@ -49,6 +49,7 @@ pub fn blank_manga(url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -196,6 +197,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -230,6 +232,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             }
         })
         .collect())

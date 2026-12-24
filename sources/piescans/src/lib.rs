@@ -155,6 +155,7 @@ fn manga_with_url(url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -291,6 +292,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: date,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -412,6 +414,7 @@ impl Source for Piescans {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base, &manga.url)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -450,6 +453,7 @@ impl Source for Piescans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)

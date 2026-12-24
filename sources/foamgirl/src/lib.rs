@@ -250,6 +250,7 @@ impl Source for FoamGirl {
                     ..manga
                 },
                 chapters,
+                related: None,
             });
         }
         let (document, _) = self.get_doc(&Self::manga_url(&manga)).await?;
@@ -273,6 +274,7 @@ impl Source for FoamGirl {
                 ..manga
             },
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -300,6 +302,7 @@ impl Source for FoamGirl {
                     index: page_index,
                     url: String::new(),
                     image_url: Some(abs_url(&base, link, "href")),
+                    music_key: None,
                 });
                 page_index = page_index.saturating_add(1);
             }

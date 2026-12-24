@@ -150,6 +150,7 @@ impl ChapterDto {
                 .map_or(0, |date| date.timestamp_millis()),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

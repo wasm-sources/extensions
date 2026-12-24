@@ -222,6 +222,7 @@ impl Docomo {
                 index: entry.index,
                 url: String::new(),
                 image_url: Some(format!("{image_url}#{fragment}")),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -575,6 +576,7 @@ impl Source for Docomo {
                 return Ok(MangaUpdate {
                     manga: details,
                     chapters,
+                    related: None,
                 });
             }
             let series_sel = selector("input#series_id")?;
@@ -590,6 +592,7 @@ impl Source for Docomo {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 

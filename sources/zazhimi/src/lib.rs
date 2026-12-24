@@ -337,10 +337,12 @@ impl Source for Zazhimi {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -366,6 +368,7 @@ impl Source for Zazhimi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(item.thumbnail()),
+                music_key: None,
             })
             .collect())
     }

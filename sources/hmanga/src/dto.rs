@@ -96,6 +96,7 @@ impl Post {
             scanlator: None,
             date_upload: self.date_gmt.as_deref().map_or(0, parse_gmt),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

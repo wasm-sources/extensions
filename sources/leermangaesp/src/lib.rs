@@ -585,6 +585,7 @@ impl Source for LeerMangaEsp {
             return Ok(MangaUpdate {
                 manga: first.details,
                 chapters,
+                related: None,
             });
         }
         let mut seen = std::collections::HashSet::new();
@@ -599,6 +600,7 @@ impl Source for LeerMangaEsp {
         Ok(MangaUpdate {
             manga: first.details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -628,6 +630,7 @@ impl Source for LeerMangaEsp {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_attr(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

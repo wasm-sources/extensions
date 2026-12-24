@@ -132,5 +132,6 @@ fn chapter(
         chapter_number: number,
         scanlator: scanlators.get(&variant.s.to_string()).cloned(),
         memo,
+        ..Default::default()
     }
 }

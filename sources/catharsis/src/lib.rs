@@ -170,12 +170,16 @@ impl Catharsis {
     }
 
     fn manga_url(&self, manga: &SManga) -> String {
-        format!(
-            "{}/{}/{}",
-            self.base_url(),
-            self.config.manga_path,
-            manga.url
-        )
+        let key = if self.has_quirk(Quirk::NextJsSeriesDetails) {
+            manga
+                .memo
+                .get("uuid")
+                .and_then(Value::as_str)
+                .unwrap_or(&manga.url)
+        } else {
+            &manga.url
+        };
+        format!("{}/{}/{key}", self.base_url(), self.config.manga_path)
     }
 
     fn chapter_url(&self, chapter: &SChapter) -> String {
@@ -188,6 +192,21 @@ impl Catharsis {
                 self.base_url(),
                 self.config.manga_path
             )
+        } else if self.has_quirk(Quirk::NextJsSeriesDetails) {
+            let (fallback_series, number) = chapter
+                .url
+                .rsplit_once('/')
+                .unwrap_or((chapter.url.as_str(), ""));
+            let series = chapter
+                .memo
+                .get("uuid")
+                .and_then(Value::as_str)
+                .unwrap_or(fallback_series);
+            format!(
+                "{}/{}/{series}/{number}",
+                self.base_url(),
+                self.config.manga_path
+            )
         } else {
             format!(
                 "{}/{}/{}",
@@ -196,6 +215,33 @@ impl Catharsis {
                 chapter.url
             )
         }
+    }
+
+    async fn series_uuid(&self, key: &str) -> Result<String, SourceError> {
+        #[derive(serde::Deserialize)]
+        struct SeriesList {
+            data: Vec<SeriesIds>,
+        }
+        #[derive(serde::Deserialize)]
+        struct SeriesIds {
+            slug: String,
+            uuid: String,
+        }
+        let mut url = Url::parse(&format!("{}/mangas", self.api_url()))
+            .map_err(|error| SourceError::Other(format!("invalid api url: {error}")))?;
+        url.query_pairs_mut().append_pair("name", key);
+        let response = self
+            .net
+            .send(self.api_get(url.to_string()))
+            .await?
+            .success()?;
+        let list: SeriesList = serde_json::from_slice(&response.body)
+            .map_err(|error| SourceError::Other(format!("parse series uuid list: {error}")))?;
+        Ok(list
+            .data
+            .into_iter()
+            .find(|item| item.slug == key)
+            .map_or_else(|| key.to_owned(), |item| item.uuid))
     }
 
     fn chapter_date(&self, chapter: &ChapterDto) -> i64 {
@@ -685,7 +731,17 @@ impl Source for Catharsis {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let details = self.series_details(&manga.url).await?;
+        let aedex_uuid = if self.has_quirk(Quirk::NextJsSeriesDetails) {
+            if let Some(uuid) = manga.memo.get("uuid").and_then(Value::as_str) {
+                Some(uuid.to_owned())
+            } else {
+                Some(self.series_uuid(&manga.url).await?)
+            }
+        } else {
+            None
+        };
+        let lookup_key = aedex_uuid.as_deref().unwrap_or(&manga.url);
+        let details = self.series_details(lookup_key).await?;
         let dto: MangaDto = serde_json::from_value(details.clone())
             .map_err(|error| SourceError::Other(format!("parse manga details: {error}")))?;
         let chapters_dto: MangaChaptersDto = serde_json::from_value(details)
@@ -706,13 +762,30 @@ impl Source for Catharsis {
                 .cmp(&a.temporada)
                 .then_with(|| b.numero.total_cmp(&a.numero))
         });
-        let chapters = published
+        let mut chapters: Vec<SChapter> = published
             .iter()
             .map(|ch| ch.to_schapter(&key, scanlator.clone(), self.chapter_date(ch)))
             .collect();
+        if let Some(uuid) = aedex_uuid {
+            smanga.url.clone_from(&manga.url);
+            smanga
+                .memo
+                .insert("uuid".to_owned(), Value::String(uuid.clone()));
+            for chapter in &mut chapters {
+                let number = chapter
+                    .url
+                    .rsplit_once('/')
+                    .map_or(chapter.url.as_str(), |(_, n)| n);
+                chapter.url = format!("{}/{number}", manga.url);
+                chapter
+                    .memo
+                    .insert("uuid".to_owned(), Value::String(uuid.clone()));
+            }
+        }
         Ok(MangaUpdate {
             manga: smanga,
             chapters,
+            related: None,
         })
     }
 

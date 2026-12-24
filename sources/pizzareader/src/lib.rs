@@ -202,6 +202,7 @@ impl Source for PizzaReader {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -234,6 +235,7 @@ impl Source for PizzaReader {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.clone()),
+                music_key: None,
             })
             .collect())
     }

@@ -136,6 +136,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -300,6 +301,7 @@ impl Source for ComicLand {
         Ok(MangaUpdate {
             manga: data.into_smanga(),
             chapters,
+            related: None,
         })
     }
 
@@ -331,6 +333,7 @@ impl Source for ComicLand {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

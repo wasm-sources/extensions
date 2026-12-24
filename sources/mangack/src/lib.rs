@@ -235,6 +235,7 @@ impl Source for Mangack {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -284,6 +285,7 @@ impl Source for Mangack {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(src.to_owned()),
+                music_key: None,
             })
             .collect())
     }
@@ -386,6 +388,7 @@ fn make_manga(title: String, url: String, thumbnail_url: Option<String>) -> SMan
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -442,6 +445,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -533,6 +537,7 @@ fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Vec<SChapter> {
                 scanlator: None,
                 date_upload: parse_chapter_date(date.as_deref(), now_ms),
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()

@@ -258,6 +258,7 @@ impl InitManga {
                 index: i32::try_from(index).unwrap_or(0),
                 url: String::new(),
                 image_url: Some(parsed.into()),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -700,6 +701,7 @@ impl Source for InitManga {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

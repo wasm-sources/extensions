@@ -325,7 +325,11 @@ impl Source for MangaBolt {
             .collect();
         let mut manga = details(m, &doc, &base)?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(format!("{BASE}{}", c.url)).await?;
@@ -336,6 +340,7 @@ impl Source for MangaBolt {
                 index,
                 url: String::new(),
                 image_url: Some(absolute(&base, e, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -301,6 +301,7 @@ impl Source for SinergiaSinControl {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let first = self.feed(1).await?;
@@ -331,6 +332,7 @@ impl Source for SinergiaSinControl {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -367,6 +369,7 @@ impl Source for SinergiaSinControl {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(original_size(url.as_str())),
+                music_key: None,
             });
         }
         Ok(pages)

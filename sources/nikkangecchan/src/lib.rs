@@ -131,6 +131,7 @@ impl Source for Nikkangecchan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -152,6 +153,7 @@ impl Source for Nikkangecchan {
             index: 0,
             url: chapter.url.clone(),
             image_url: Some(format!("{BASE_URL}{}/image", chapter.url)),
+            music_key: None,
         }])
     }
 
@@ -222,6 +224,7 @@ fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect();
@@ -258,6 +261,7 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -295,6 +299,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 scanlator: Some(SCANLATOR.to_owned()),
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect();

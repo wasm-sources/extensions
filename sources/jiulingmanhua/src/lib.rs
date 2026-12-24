@@ -163,6 +163,7 @@ impl Source for JiulingManhua {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

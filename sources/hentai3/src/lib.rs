@@ -986,6 +986,7 @@ impl Source for Hentai3 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -1013,6 +1014,7 @@ impl Source for Hentai3 {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url(image, &response.url)),
+                music_key: None,
             });
         }
         Ok(pages)

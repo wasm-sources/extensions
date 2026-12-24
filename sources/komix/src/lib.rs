@@ -376,6 +376,7 @@ impl Source for Komix {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -419,6 +420,7 @@ impl Source for Komix {
                     "{BASE_URL}/api/images?t={}",
                     encode_component(encoded)
                 )),
+                music_key: None,
             });
         }
         Ok(result)

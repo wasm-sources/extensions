@@ -375,7 +375,11 @@ impl Source for NexusMangas {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

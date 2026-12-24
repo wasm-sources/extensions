@@ -471,10 +471,15 @@ impl Source for MangaOmega {
                     .iter()
                     .map(|post| post.to_s_chapter(chapter_label, part_label))
                     .collect(),
+                related: None,
             })
         } else {
             manga.initialized = true;
-            Ok(MangaUpdate { manga, chapters })
+            Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            })
         }
     }
 
@@ -524,6 +529,7 @@ impl Source for MangaOmega {
                         .and_then(|value| base.join(value.trim()).ok())
                         .map_or_else(String::new, Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

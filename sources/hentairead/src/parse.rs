@@ -316,6 +316,7 @@ pub fn pages(root: ElementRef<'_>) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(format!("{base}/{}", image.src)),
+            music_key: None,
         })
         .collect())
 }

@@ -101,6 +101,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload,
             memo,
+            ..Default::default()
         }
     }
 
@@ -146,6 +147,7 @@ impl PageDto {
             index: self.page_order,
             url: String::new(),
             image_url: Some(self.avif_url.unwrap_or(self.webp_url)),
+            music_key: None,
         }
     }
 }

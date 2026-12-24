@@ -281,6 +281,7 @@ impl Book {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -307,6 +308,7 @@ impl ChapterRow {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -653,6 +655,7 @@ impl Source for ReadRealm {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -684,6 +687,7 @@ impl Source for ReadRealm {
                 index: i32::try_from(index).unwrap_or(0),
                 url: String::new(),
                 image_url: Some(format!("{IMAGE_URL}/{}", file.file_name)),
+                music_key: None,
             })
             .collect())
     }

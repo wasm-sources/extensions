@@ -85,7 +85,7 @@ mod tests {
     fn descriptors_carry_the_gradle_config() {
         let komikindo = site("komikindoid").unwrap();
         assert_eq!(komikindo.id, 5_384_836_574_731_339_537);
-        assert_eq!(komikindo.base_url, "https://komikindo.ch");
+        assert_eq!(komikindo.base_url, "https://komikindo.sh");
         assert_eq!(komikindo.manga_list_path, "daftar-manga");
         let bacakomik = site("bacakomik").unwrap();
         assert_eq!(bacakomik.id, 4_383_360_263_234_319_058);

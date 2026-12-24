@@ -562,6 +562,7 @@ fn base_manga(url: &str, slug: Option<&str>, title: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: slug_memo(slug),
+        ..Default::default()
     }
 }
 
@@ -769,6 +770,7 @@ fn book_to_chapter(
                 .or(book.release_date.as_deref()),
         ),
         memo: slug_memo(book.slug.as_deref()),
+        ..Default::default()
     }
 }
 
@@ -939,6 +941,7 @@ impl Source for DCUniverseInfinite {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -1028,6 +1031,7 @@ impl Source for DCUniverseInfinite {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

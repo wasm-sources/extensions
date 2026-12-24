@@ -351,6 +351,7 @@ impl Source for MangaCherri {
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -376,6 +377,7 @@ impl Source for MangaCherri {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -56,6 +56,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -138,6 +139,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.updatetime.map_or(0, |time| time.saturating_mul(1000)),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -215,6 +217,7 @@ impl PageItemDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

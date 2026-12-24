@@ -278,6 +278,7 @@ impl CardDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -317,6 +318,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_instant(self.date.as_deref()),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -463,6 +465,7 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -552,6 +555,7 @@ impl Source for ManhuaTop {
         Ok(MangaUpdate {
             manga: details,
             chapters: updated,
+            related: None,
         })
     }
 
@@ -582,6 +586,7 @@ impl Source for ManhuaTop {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url.clone()),
+                music_key: None,
             })
             .collect())
     }
@@ -681,6 +686,7 @@ mod tests {
             scanlator: None,
             date_upload: 0,
             memo,
+            ..Default::default()
         };
         assert_eq!(
             ManhuaTop::chapter_url(&chapter).unwrap(),

@@ -297,7 +297,11 @@ impl Source for LectorTmoOnlineUnoriginal {
         let chapters = data["chapters"]
             .as_array()
             .map_or_else(Vec::new, |a| a.iter().map(chapter).collect());
-        Ok(MangaUpdate { manga: m, chapters })
+        Ok(MangaUpdate {
+            manga: m,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let v = self.json(&format!("chapters/{}", c.url)).await?;
@@ -308,6 +312,7 @@ impl Source for LectorTmoOnlineUnoriginal {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: v.as_str().map(str::to_owned),
+                    music_key: None,
                 })
                 .collect()
         }))

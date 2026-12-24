@@ -191,6 +191,7 @@ fn to_manga(title: &TitleData) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -219,6 +220,7 @@ fn to_chapter(chapter: &ChapterData, hide_paid: bool, now_ms: i64) -> Option<SCh
         chapter_number: to_f32(chapter.chapter_number),
         scanlator: locked.then(|| LOCKED_SCANLATOR.to_owned()),
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -349,6 +351,7 @@ impl Source for Tomilolib {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -388,6 +391,7 @@ impl Source for Tomilolib {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(resolve_image_url(Some(page))),
+                music_key: None,
             })
             .collect())
     }

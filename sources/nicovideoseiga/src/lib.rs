@@ -403,7 +403,11 @@ impl Source for NicovideoSeiga {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -453,6 +457,7 @@ impl Source for NicovideoSeiga {
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: Some(frame.meta.source_url.clone()),
+                        music_key: None,
                     })
                     .collect())
             }

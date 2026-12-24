@@ -1,7 +1,8 @@
 use std::collections::HashSet;
 
-use chrono::{Local, NaiveDate, TimeZone};
+use chrono::{DateTime, Local, NaiveDate, TimeZone};
 use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::markdown::MarkdownDescription;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
@@ -34,17 +35,52 @@ pub fn parse_details(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<SManga,
         });
     }
 
+    if let Some(series) = doc.select(&selector("section.series-overview")?).next() {
+        let title = series
+            .select(&selector("h1")?)
+            .next()
+            .map(text)
+            .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+        let mut md = MarkdownDescription::default();
+        if let Some(desc_el) = series.select(&selector(".series-description")?).next() {
+            md.description_html(&desc_el.inner_html(), base.as_str(), false);
+        }
+        let thumbnail_url = series
+            .select(&selector(".series-cover img")?)
+            .next()
+            .map(|cover| abs_url(base, cover, "src"))
+            .filter(|url| !url.is_empty());
+        let genres: Vec<String> = series
+            .select(&selector(".genre-list a")?)
+            .map(text)
+            .filter(|g| !g.is_empty())
+            .collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+        let status = parse_series_status(series)?;
+        return Ok(SManga {
+            title: Some(title),
+            description: md.build(),
+            thumbnail_url,
+            genre,
+            status,
+            ..SManga::default()
+        });
+    }
+
     let title = doc
         .select(&selector("div.container > h1")?)
         .next()
         .map(text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
-    let description = doc
+    let mut md = MarkdownDescription::default();
+    if let Some(info) = doc
         .select(&selector("div.bg-bg-secondary > div.px-6 > div.flex-col")?)
         .next()
         .map(text)
         .filter(|info| !info.is_empty())
-        .map(|info| substring_after(&info, "Description").trim().to_owned());
+    {
+        md.description_text(substring_after(&info, "Description"));
+    }
     let thumbnail_url = doc
         .select(&selector("div.flex > img")?)
         .next()
@@ -52,10 +88,49 @@ pub fn parse_details(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<SManga,
         .filter(|url| !url.is_empty());
     Ok(SManga {
         title: Some(title),
-        description,
+        description: md.build(),
         thumbnail_url,
         ..SManga::default()
     })
+}
+
+fn parse_series_status(series: ElementRef<'_>) -> Result<i32, SourceError> {
+    let facts_sel = selector(".series-facts dt")?;
+    for dt in series.select(&facts_sel) {
+        if text(dt) == "Status" {
+            let mut next = dt.next_sibling();
+            while let Some(node) = next {
+                if let Some(el) = ElementRef::wrap(node) {
+                    if el.value().name() == "dd" {
+                        return Ok(match text(el).as_str() {
+                            "publishing" => 1,
+                            "finished" => 2,
+                            _ => 0,
+                        });
+                    }
+                    break;
+                }
+                next = node.next_sibling();
+            }
+        }
+    }
+    Ok(0)
+}
+
+fn url_without_domain(raw: &str) -> String {
+    let Ok(parsed) = Url::parse(raw) else {
+        return raw.to_owned();
+    };
+    let mut out = parsed.path().to_owned();
+    if let Some(query) = parsed.query() {
+        out.push('?');
+        out.push_str(query);
+    }
+    if let Some(fragment) = parsed.fragment() {
+        out.push('#');
+        out.push_str(fragment);
+    }
+    out
 }
 
 fn meta_content(doc: &Html, css: &str) -> Result<Option<String>, SourceError> {
@@ -101,7 +176,7 @@ pub fn parse_chapters(
             .select(&selector("tbody > tr")?)
             .map(|row| SChapter {
                 name: elements_text(row.select(&names)),
-                url: first_abs_url(base, row.select(&links), "href"),
+                url: url_without_domain(&first_abs_url(base, row.select(&links), "href")),
                 date_upload: chapter_date(&elements_text(row.select(&dates))),
                 ..SChapter::default()
             })
@@ -112,15 +187,17 @@ pub fn parse_chapters(
         ("div.w-full div.grid div.col-span-4", "a", "div.text-xs")
     } else {
         (
-            "div.w-full > div.bg-bg-secondary > div.grid",
+            "div.w-full > div.bg-bg-secondary > div.grid, #chapter-entries li[data-chapter-entry] > a",
             ".col-span-4 > a",
             ".text-xs:not(a)",
         )
     };
     let links = selector(links)?;
     let subtitles = selector(subtitles)?;
+    let row_copy = selector(".chapter-row-copy")?;
+    let time_sel = selector("time")?;
     doc.select(&selector(rows)?)
-        .map(|row| grid_chapter(row, base, &links, &subtitles))
+        .map(|row| grid_chapter(row, base, &links, &subtitles, &row_copy, &time_sel))
         .collect()
 }
 
@@ -129,7 +206,28 @@ fn grid_chapter(
     base: &Url,
     links: &Selector,
     subtitles: &Selector,
+    row_copy: &Selector,
+    time_sel: &Selector,
 ) -> Result<SChapter, SourceError> {
+    if row.value().attr("href").is_some() {
+        let name = row
+            .select(row_copy)
+            .next()
+            .map(text)
+            .ok_or_else(|| SourceError::Other("missing chapter name".to_owned()))?;
+        let date_upload = row
+            .select(time_sel)
+            .next()
+            .and_then(|el| el.value().attr("datetime"))
+            .and_then(|dt| DateTime::parse_from_rfc3339(dt).ok())
+            .map_or(0, |dt| dt.timestamp_millis());
+        return Ok(SChapter {
+            name,
+            url: url_without_domain(&abs_url(base, row, "href")),
+            date_upload,
+            ..SChapter::default()
+        });
+    }
     let link = row
         .select(links)
         .next()
@@ -146,7 +244,7 @@ fn grid_chapter(
     }
     Ok(SChapter {
         name,
-        url: abs_url(base, link, "href"),
+        url: url_without_domain(&abs_url(base, link, "href")),
         ..SChapter::default()
     })
 }
@@ -204,7 +302,7 @@ pub fn parse_pages(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<Vec<Page>
     } else if berserk {
         "div.pages img.pages__img"
     } else {
-        "img.js-page:not(noscript img), img.pages__img"
+        "img.js-page:not(noscript img), img.pages__img, figure.page-slot > img"
     };
 
     let mut seen = HashSet::new();
@@ -227,6 +325,7 @@ pub fn parse_pages(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<Vec<Page>
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(url),
+            music_key: None,
         })
         .collect())
 }
@@ -261,7 +360,7 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, &base, &[Quirk::AttackOnTitanChapters]).unwrap();
         assert_eq!(chapters[0].name, "Chapter 1 - Subtitle");
-        assert_eq!(chapters[0].url, "https://example.com/chapter/1/");
+        assert_eq!(chapters[0].url, "/chapter/1/");
     }
 
     #[test]
@@ -277,7 +376,7 @@ mod tests {
         let details = parse_details(&doc, &base, quirks).unwrap();
         assert_eq!(details.title.as_deref(), Some("Title"));
         let chapters = parse_chapters(&doc, &base, quirks).unwrap();
-        assert_eq!(chapters[0].url, "https://example.com/first/");
+        assert_eq!(chapters[0].url, "/first/");
         assert_eq!(chapters[0].name, "Chapter 1");
         assert_ne!(chapters[0].date_upload, 0);
     }

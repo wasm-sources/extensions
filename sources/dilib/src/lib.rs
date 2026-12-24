@@ -306,6 +306,7 @@ fn parse_browse(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(MangasPage {
@@ -378,6 +379,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -413,6 +415,7 @@ fn parse_chapter_options(
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -544,6 +547,7 @@ impl Source for Dilib {
         Ok(MangaUpdate {
             manga: details,
             chapters: updated,
+            related: None,
         })
     }
 
@@ -589,6 +593,7 @@ impl Source for Dilib {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             });
         }
         Ok(pages)

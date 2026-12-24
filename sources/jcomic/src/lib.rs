@@ -395,6 +395,7 @@ impl Source for JComic {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -433,6 +434,7 @@ impl Source for JComic {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 }
             })
             .collect())

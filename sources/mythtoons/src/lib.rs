@@ -263,6 +263,7 @@ impl Source for MythToons {
         Ok(MangaUpdate {
             manga: details.to_smanga(&base),
             chapters: details.to_schapters(),
+            related: None,
         })
     }
 
@@ -297,6 +298,7 @@ impl Source for MythToons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

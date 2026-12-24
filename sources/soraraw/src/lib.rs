@@ -313,6 +313,7 @@ impl Source for SoraRaw {
         Ok(MangaUpdate {
             manga: page.manga.to_smanga(),
             chapters: page.manga.to_schapter_list(),
+            related: None,
         })
     }
 
@@ -412,6 +413,7 @@ impl Source for SoraRaw {
                     index: i32::try_from(idx).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.to_string()),
+                    music_key: None,
                 })
             })
             .collect()

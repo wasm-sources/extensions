@@ -234,6 +234,7 @@ impl ChapterDetail {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: page.url.clone().or_else(|| page.replica_url.clone()),
+                music_key: None,
             })
             .collect()
     }

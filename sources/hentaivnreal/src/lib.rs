@@ -408,7 +408,11 @@ impl Source for HentaiVNReal {
         let (document, base) = self.get_document(self.manga_url(&manga)).await?;
         Self::parse_details(&mut manga, &document, &base)?;
         let chapters = Self::parse_chapters(&document, &base, &self.base_url())?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -434,6 +438,7 @@ impl Source for HentaiVNReal {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_element(&base, image)),
+                music_key: None,
             })
             .collect())
     }

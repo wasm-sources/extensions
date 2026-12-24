@@ -204,6 +204,7 @@ impl Source for Sssscanlator {
         Ok(MangaUpdate {
             manga: details.to_smanga(),
             chapters: details.chapter_list(),
+            related: None,
         })
     }
 

@@ -234,6 +234,7 @@ pub enum Quirk {
     ReversedObfuscatedImage,
     SovleImageTiles,
     DataSrcsetImage,
+    ComicToMangaPath,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -418,8 +419,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 209);
-        assert_eq!(sites, 217);
+        assert_eq!(files, 207);
+        assert_eq!(sites, 215);
     }
 
     #[test]

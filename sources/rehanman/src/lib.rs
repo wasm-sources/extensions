@@ -235,6 +235,7 @@ impl Source for Rehanman {
         Ok(MangaUpdate {
             manga: updated,
             chapters: entry.to_schapter_list(),
+            related: None,
         })
     }
 
@@ -262,6 +263,7 @@ impl Source for Rehanman {
                 index: i32::try_from(position).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{CDN_URL}/{path}")),
+                music_key: None,
             })
             .collect())
     }

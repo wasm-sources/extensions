@@ -478,6 +478,7 @@ impl Source for Jnovel {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

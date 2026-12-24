@@ -141,6 +141,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -165,6 +166,7 @@ impl ChapterDto {
                 .or(self.created_at.as_deref())
                 .map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

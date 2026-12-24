@@ -269,6 +269,7 @@ impl Mangahere {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(abs_url(&mbase, img, "data-original")),
+                    music_key: None,
                 })
                 .collect();
             if imgs.is_empty() {
@@ -314,6 +315,7 @@ impl Mangahere {
                         index: page - 1,
                         url: page_url.to_string(),
                         image_url: None,
+                        music_key: None,
                     });
                 }
                 pages
@@ -520,6 +522,7 @@ fn webtoon_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(format!("https:{url}")),
+            music_key: None,
         })
         .collect())
 }
@@ -761,6 +764,7 @@ impl Source for Mangahere {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

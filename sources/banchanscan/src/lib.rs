@@ -192,6 +192,7 @@ impl Chapter {
             memo: [("mangaSlug".into(), Value::from(manga_slug))]
                 .into_iter()
                 .collect(),
+            ..Default::default()
         }
     }
 }
@@ -476,7 +477,11 @@ impl Source for BanchanScan {
                 .into_manga();
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

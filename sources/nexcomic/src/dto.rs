@@ -103,6 +103,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -176,6 +177,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.published_at.unwrap_or(0),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

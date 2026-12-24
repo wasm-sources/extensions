@@ -198,6 +198,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(index).unwrap_or(0),
             url: String::new(),
             image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
         });
     }
     Ok(pages)

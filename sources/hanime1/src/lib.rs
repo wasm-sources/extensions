@@ -211,6 +211,7 @@ fn parse_chapters(doc: &Html, base: &Url, request_url: &str) -> Result<Vec<SChap
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     if chapters.is_empty() {
@@ -221,6 +222,7 @@ fn parse_chapters(doc: &Html, base: &Url, request_url: &str) -> Result<Vec<SChap
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -395,6 +397,7 @@ impl Source for Hanime1 {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -450,6 +453,7 @@ impl Source for Hanime1 {
                     index,
                     url: String::new(),
                     image_url: Some(format!("{data_prefix}{number}.{ext}")),
+                    music_key: None,
                 }
             })
             .collect())

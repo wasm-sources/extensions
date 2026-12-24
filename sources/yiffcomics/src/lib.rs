@@ -339,6 +339,7 @@ impl Source for YiffComics {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -367,6 +368,7 @@ impl Source for YiffComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{}{file}", reader.prefix)),
+                music_key: None,
             })
             .collect())
     }

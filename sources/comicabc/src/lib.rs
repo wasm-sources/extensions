@@ -108,6 +108,7 @@ impl Comicabc {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let next_selector = parse_selector("div.pager a span.mdi-skip-next")?;
@@ -172,6 +173,7 @@ fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -204,6 +206,7 @@ fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect();
     chapters.reverse();
@@ -312,6 +315,7 @@ impl Source for Comicabc {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -340,6 +344,7 @@ impl Source for Comicabc {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

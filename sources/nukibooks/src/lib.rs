@@ -129,6 +129,7 @@ impl NukiBooks {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         };
         let chapter = SChapter {
             url: manga.url,
@@ -138,6 +139,7 @@ impl NukiBooks {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -376,6 +378,7 @@ impl Source for NukiBooks {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

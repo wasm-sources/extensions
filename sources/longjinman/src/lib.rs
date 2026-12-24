@@ -319,6 +319,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
         .collect();
     Ok(chapters)
@@ -440,7 +441,11 @@ impl Source for Longjinman {
         manga.status = details.status;
         manga.update_strategy = details.update_strategy;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -469,6 +474,7 @@ impl Source for Longjinman {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "data-src")),
+                music_key: None,
             })
             .collect())
     }

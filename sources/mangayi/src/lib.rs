@@ -297,6 +297,7 @@ impl Source for MangaYi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -329,6 +330,7 @@ impl Source for MangaYi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_attr(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

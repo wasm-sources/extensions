@@ -921,6 +921,7 @@ impl Source for Kemono {
             return Ok(MangaUpdate {
                 manga: updated_manga,
                 chapters: updated_chapters,
+                related: None,
             });
         }
 
@@ -951,6 +952,7 @@ impl Source for Kemono {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -980,6 +982,7 @@ impl Source for Kemono {
                     index: i32::try_from(i).unwrap_or(0),
                     url: String::new(),
                     image_url: Some(card.thumbnail_url(&img_url)),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -999,6 +1002,7 @@ impl Source for Kemono {
                 index: i32::try_from(i).unwrap_or(0),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect();
         Ok(pages)

@@ -110,6 +110,7 @@ impl SMangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             memo: Map::new(),
             initialized: true,
+            ..Default::default()
         }
     }
 
@@ -186,6 +187,7 @@ impl ChaptersListDto {
             date_upload: chrono::DateTime::parse_from_rfc3339(time)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: memo([("age", json!(age))]),
+            ..Default::default()
         }
     }
 }

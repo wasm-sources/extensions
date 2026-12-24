@@ -178,6 +178,7 @@ impl InfoDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -258,6 +259,7 @@ impl ChapterDto {
             scanlator: self.scan_group.as_ref().map(|group| group.name.clone()),
             date_upload: self.release_date.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -602,6 +604,7 @@ impl Source for Inkora {
         Ok(MangaUpdate {
             manga: info.to_smanga(),
             chapters: info.to_schapters(),
+            related: None,
         })
     }
 
@@ -636,6 +639,7 @@ impl Source for Inkora {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.img),
+                music_key: None,
             })
             .collect())
     }

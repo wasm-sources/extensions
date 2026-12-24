@@ -136,6 +136,7 @@ impl MangaTik {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let has_next_page = doc.select(&button_sel).any(|button| {
@@ -169,6 +170,7 @@ impl MangaTik {
                 scanlator: None,
                 date_upload: spans.last().map_or(0, |date| parse_date(date)),
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -262,6 +264,7 @@ impl Source for MangaTik {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -288,6 +291,7 @@ impl Source for MangaTik {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -352,6 +356,7 @@ impl MangaTik {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 

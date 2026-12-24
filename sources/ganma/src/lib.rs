@@ -435,6 +435,7 @@ impl Source for Ganma {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -494,6 +495,7 @@ impl Source for Ganma {
                 index: index - 1,
                 url: String::new(),
                 image_url: Some(signed_page_url(&images.base_url, index, &images.sign)),
+                music_key: None,
             })
             .collect();
         if let Some(image) = contents.afterword.and_then(|afterword| afterword.image_url) {
@@ -502,6 +504,7 @@ impl Source for Ganma {
                 index,
                 url: String::new(),
                 image_url: Some(with_width(&image, None)),
+                music_key: None,
             });
         }
         Ok(pages)

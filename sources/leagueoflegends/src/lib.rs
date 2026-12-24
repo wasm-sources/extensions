@@ -292,7 +292,11 @@ impl Source for LOLUniverse {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         if !manga.url.contains('/') {
             let issues = self.issues(&manga.url).await?;
@@ -314,6 +318,7 @@ impl Source for LOLUniverse {
             return Ok(MangaUpdate {
                 manga,
                 chapters: updated,
+                related: None,
             });
         }
         let date_upload = self.fetch_date(&manga.url).await?;
@@ -326,6 +331,7 @@ impl Source for LOLUniverse {
         Ok(MangaUpdate {
             manga,
             chapters: vec![one_shot],
+            related: None,
         })
     }
 
@@ -354,6 +360,7 @@ impl Source for LOLUniverse {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.uri.clone()),
+                music_key: None,
             })
             .collect())
     }

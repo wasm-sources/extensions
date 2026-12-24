@@ -153,6 +153,7 @@ impl Source for ColorizedMangas {
         Ok(MangaUpdate {
             manga: updated,
             chapters: parse_chapter_list(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -180,6 +181,7 @@ impl Source for ColorizedMangas {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

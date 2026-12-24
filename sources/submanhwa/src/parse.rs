@@ -1,7 +1,9 @@
 use std::sync::LazyLock;
 
 use chrono::{FixedOffset, NaiveDate, TimeZone};
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{
+    ContentRating, MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy,
+};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use serde::Deserialize;
@@ -196,6 +198,19 @@ pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, Source
         Some(info) => texts(info, ".sr-badge.type, .sr-cat, .sr-tag")?,
         None => Vec::new(),
     };
+    let content_rating = match info {
+        Some(info) => first(info, ".sr-badge.type")?.and_then(|el| {
+            let text = element_text(el);
+            if text.contains('🔞') {
+                Some(ContentRating::Adults)
+            } else if text.contains("+15") {
+                Some(ContentRating::Teen)
+            } else {
+                None
+            }
+        }),
+        None => None,
+    };
     Ok(SManga {
         url: url.to_owned(),
         title: Some(title),
@@ -204,10 +219,12 @@ pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, Source
         description,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status: status_code(info)?,
+        content_rating,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -294,6 +311,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, image, attr)),
+            music_key: None,
         });
     }
     Ok(pages)

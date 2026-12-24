@@ -48,6 +48,7 @@ impl Serie {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -100,6 +101,7 @@ impl Serie {
             scanlator: Some(scanlator),
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 

@@ -1,4 +1,6 @@
-use ext_common::api::{MangasPage, Page, SChapter, SManga};
+use std::collections::BTreeMap;
+
+use ext_common::api::{ContentRating, MangaTracker, MangasPage, Page, SChapter, SManga};
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -93,6 +95,7 @@ pub(crate) struct Details {
     #[serde(rename = "type")]
     kind: Option<String>,
     status: Option<String>,
+    content_rating: Option<String>,
     synopsis_html: Option<String>,
     authors: Option<Vec<Entity>>,
     artists: Option<Vec<Entity>>,
@@ -125,6 +128,7 @@ fn capitalized(value: &str) -> String {
 impl Details {
     pub(crate) fn into_manga(self) -> SManga {
         let description = self.description();
+        let trackers = self.tracker_ids();
         let mut manga = self.manga.into_manga();
         manga.artist = self
             .artists
@@ -151,8 +155,56 @@ impl Details {
             Some("discontinued") => 5,
             _ => 0,
         };
+        manga.content_rating = match self.content_rating.as_deref() {
+            Some("safe") => Some(ContentRating::Everyone),
+            Some("suggestive") => Some(ContentRating::Teen),
+            Some("erotica") => Some(ContentRating::Mature),
+            Some("pornographic") => Some(ContentRating::Adults),
+            _ => None,
+        };
+        manga.trackers = trackers;
         manga.initialized = true;
         manga
+    }
+
+    fn tracker_ids(&self) -> BTreeMap<MangaTracker, String> {
+        let mut out = BTreeMap::new();
+        let Some(links) = self.links.as_ref().and_then(Value::as_object) else {
+            return out;
+        };
+        let extract = |key: &str| -> Option<String> {
+            let raw = match links.get(key)? {
+                Value::String(v) if !v.trim().is_empty() => v.clone(),
+                Value::Number(n) => n.to_string(),
+                _ => return None,
+            };
+            if let Ok(parsed) = url::Url::parse(&raw) {
+                parsed
+                    .path_segments()
+                    .and_then(|mut s| s.rfind(|seg| !seg.is_empty()))
+                    .map(str::to_owned)
+            } else {
+                Some(raw)
+            }
+        };
+        if let Some(id) = extract("al") {
+            out.insert(MangaTracker::AniList, id);
+        }
+        if let Some(id) = extract("mb") {
+            out.insert(MangaTracker::MangaBaka, id);
+        }
+        if let Some(id) = extract("mu").and_then(|s| {
+            u64::from_str_radix(&s, 36)
+                .ok()
+                .map(|n| n.to_string())
+                .or(Some(s))
+        }) {
+            out.insert(MangaTracker::MangaUpdates, id);
+        }
+        if let Some(id) = extract("mal") {
+            out.insert(MangaTracker::MyAnimeList, id);
+        }
+        out
     }
 
     fn description(&self) -> Option<String> {
@@ -281,6 +333,7 @@ impl Pages {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url),
+                music_key: None,
             })
             .collect()
     }

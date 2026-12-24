@@ -126,6 +126,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             date_upload: parse_start_of_day(date, DATE_FORMAT),
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -187,6 +188,7 @@ impl Source for SaturdayMorningBreakfastComics {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let response = self.get_page(Self::manga_url(&manga)).await?;
@@ -194,6 +196,7 @@ impl Source for SaturdayMorningBreakfastComics {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -220,12 +223,14 @@ impl Source for SaturdayMorningBreakfastComics {
             index: 0,
             url: String::new(),
             image_url: Some(image.map_or_else(String::new, |image| abs_url(&base, image, "src"))),
+            music_key: None,
         }];
         if let Some(title) = image.and_then(|image| image.attr("title")) {
             pages.push(Page {
                 index: 1,
                 url: String::new(),
                 image_url: Some(text::create_url("", title)),
+                music_key: None,
             });
         }
         let after = doc
@@ -236,6 +241,7 @@ impl Source for SaturdayMorningBreakfastComics {
             index: 2,
             url: String::new(),
             image_url: Some(after),
+            music_key: None,
         });
         Ok(pages)
     }

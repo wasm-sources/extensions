@@ -293,6 +293,7 @@ fn chapter_to_schapter(chapter: &ChapterDto, slug: &str) -> SChapter {
             .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
             .map_or(0, |date| date.timestamp_millis()),
         memo,
+        ..Default::default()
     }
 }
 
@@ -515,7 +516,11 @@ impl Source for Paradisescans {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -548,6 +553,7 @@ impl Source for Paradisescans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(absolute_url(page.image_url)),
+                music_key: None,
             })
             .collect())
     }

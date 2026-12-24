@@ -362,6 +362,7 @@ impl Source for Mangaportali {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -395,6 +396,7 @@ impl Source for Mangaportali {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: reader.clone(),
                 image_url: Some(image.into()),
+                music_key: None,
             });
         }
         Ok(out)
@@ -474,6 +476,7 @@ mod tests {
             chapter_number: 1.0,
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         };
         chapter.memo.insert("series".to_owned(), "one-piece".into());
         chapter.memo.insert("slug".to_owned(), "1".into());

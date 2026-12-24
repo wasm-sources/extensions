@@ -417,6 +417,7 @@ impl Source for HentaiHere {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

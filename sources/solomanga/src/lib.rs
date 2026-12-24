@@ -187,7 +187,11 @@ impl Source for SoloManga {
         let (doc, base) = self.get_document(self.base()?).await?;
         let manga = parse_details(&doc, &self.site, self.single_manga())?;
         let chapters = parse_chapters(&doc, &base, &self.site)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

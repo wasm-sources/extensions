@@ -139,6 +139,7 @@ impl ComicDetails {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: slug_memo(&self.slug),
+            ..Default::default()
         }
     }
 }
@@ -181,6 +182,7 @@ impl Chapter {
                 ("comicId", json!(self.comic_id)),
                 ("slug", json!(comic_slug)),
             ]),
+            ..Default::default()
         }
     }
 }
@@ -241,6 +243,7 @@ impl Volume {
                 ("slug", json!(slug)),
                 ("volumeNumber", json!(self.number)),
             ]),
+            ..Default::default()
         }
     }
 }

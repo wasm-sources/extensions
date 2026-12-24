@@ -312,6 +312,7 @@ impl Source for MangaMoins {
                 .into_iter()
                 .map(Chapter::into_chapter)
                 .collect(),
+            related: None,
         })
     }
 

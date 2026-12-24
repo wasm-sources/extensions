@@ -82,6 +82,7 @@ fn manga() -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -107,6 +108,7 @@ fn archive_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
     }
@@ -168,12 +170,17 @@ impl Source for Visionhaze {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, base) = self.archive().await?;
         Ok(MangaUpdate {
             manga,
             chapters: archive_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -199,6 +206,7 @@ impl Source for Visionhaze {
             index: 0,
             url: String::new(),
             image_url: Some(format!("{BASE_URL}/comic/p{formatted}.png")),
+            music_key: None,
         }])
     }
 

@@ -516,6 +516,7 @@ impl Source for AComics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -543,6 +544,7 @@ impl Source for AComics {
             index: 0,
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         }])
     }
 

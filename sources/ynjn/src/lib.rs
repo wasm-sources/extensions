@@ -360,7 +360,11 @@ impl Source for Ynjn {
             self.details(manga, fetch_details),
             self.chapters(&id, chapters, fetch_chapters),
         )?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

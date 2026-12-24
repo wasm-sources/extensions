@@ -539,6 +539,7 @@ impl Source for Otakusic {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -592,6 +593,7 @@ impl Source for Otakusic {
                         page_data.data.item.chapter_path,
                         image.image_file
                     )),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -606,6 +608,7 @@ impl Source for Otakusic {
                     "{}/manga/uploads/chapter/{manga_slug}/{original_slug}/{name}",
                     self.image_base_url()
                 )),
+                music_key: None,
             })
             .collect())
     }

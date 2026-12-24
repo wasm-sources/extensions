@@ -158,6 +158,7 @@ impl Source for Doudoudoujin {
                 ..details.series.to_smanga()
             },
             chapters: mangas.iter().map(dto::MangaDto::to_schapter).collect(),
+            related: None,
         })
     }
 
@@ -180,6 +181,7 @@ impl Source for Doudoudoujin {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

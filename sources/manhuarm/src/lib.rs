@@ -156,6 +156,7 @@ impl Manhuarm {
         Ok(MangaUpdate {
             manga: details,
             chapters: self.visible_chapters(chapters),
+            related: None,
         })
     }
 

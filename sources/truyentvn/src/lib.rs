@@ -276,6 +276,7 @@ impl TruyenTVN {
                     scanlator: None,
                     date_upload: parse_chapter_date(date_text.as_deref(), now),
                     memo: Map::new(),
+                    ..Default::default()
                 });
             }
         }
@@ -606,6 +607,7 @@ impl Source for TruyenTVN {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -650,6 +652,7 @@ impl Source for TruyenTVN {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 })
             })
             .collect())

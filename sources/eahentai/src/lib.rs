@@ -201,10 +201,12 @@ impl Source for EAHentai {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: album.into_details(),
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -234,6 +236,7 @@ impl Source for EAHentai {
                         .map_err(|error| SourceError::Other(error.to_string()))?,
                     url: String::new(),
                     image_url: Some(image_url(&image.image_uri)),
+                    music_key: None,
                 })
             })
             .collect()

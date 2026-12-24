@@ -178,6 +178,7 @@ impl Source for Mangalay {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(MangasPage {
@@ -208,7 +209,11 @@ impl Source for Mangalay {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, base) = self.fetch_document(&Self::manga_url(&manga)).await?;
         let link_sel = selector(".post-body span > a")?;
@@ -222,11 +227,13 @@ impl Source for Mangalay {
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect();
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -254,6 +261,7 @@ impl Source for Mangalay {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

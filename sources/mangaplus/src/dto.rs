@@ -1,4 +1,4 @@
-use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::api::{ChapterThumbnail, SChapter, SManga, UpdateStrategy};
 
 use crate::proto::Message;
 
@@ -147,6 +147,7 @@ pub struct Chapter {
     pub id: i32,
     pub name: String,
     pub sub_title: Option<String>,
+    pub thumbnail_url: Option<String>,
     pub start_timestamp: u64,
 }
 
@@ -361,6 +362,7 @@ fn decode_chapter(message: &Message<'_>) -> Chapter {
         id: message.varint(2).and_then(int32).unwrap_or_default(),
         name: text_or_empty(message, 3),
         sub_title: message.text(4),
+        thumbnail_url: message.text(5),
         start_timestamp: message.varint(6).unwrap_or_default(),
     }
 }
@@ -503,6 +505,10 @@ impl Chapter {
             chapter_number: chapter_number(&self.name),
             date_upload: timestamp_millis(self.start_timestamp),
             scanlator: Some("MANGA Plus".to_owned()),
+            thumbnail: self
+                .thumbnail_url
+                .as_deref()
+                .and_then(|url| ChapterThumbnail::clamped(url, 450.0 / 250.0)),
             ..SChapter::default()
         }
     }
@@ -545,6 +551,7 @@ mod tests {
             id: 7,
             name: "#3".to_owned(),
             sub_title: Some("Chapter 3".to_owned()),
+            thumbnail_url: None,
             start_timestamp: 1_600_000_000,
         };
         let free = chapter.to_schapter(false);

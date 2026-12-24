@@ -160,6 +160,7 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> 
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     mangas.retain(|manga| {
@@ -283,6 +284,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: serde_json::Map::new(),
+        ..Default::default()
     })
 }
 
@@ -319,6 +321,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: parse_arabic_date(date.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     let mut seen: Vec<String> = Vec::new();
@@ -399,6 +402,7 @@ impl Source for HentaiLek {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base, &manga.url)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -428,6 +432,7 @@ impl Source for HentaiLek {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(src),
+                    music_key: None,
                 })
             })
             .collect())

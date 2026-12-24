@@ -232,7 +232,14 @@ impl HeanCms {
         Ok(raw_chapters
             .into_iter()
             .filter(|ch| ch.price == Some(0) || show_paid)
-            .map(|ch| ch.to_schapter(series_slug, &self.config.manga_sub_directory))
+            .map(|ch| {
+                ch.to_schapter(
+                    series_slug,
+                    &self.config.manga_sub_directory,
+                    &self.cdn_url,
+                    &self.config.cover_path,
+                )
+            })
             .filter(|ch| ch.date_upload <= current_timestamp)
             .collect())
     }
@@ -584,6 +591,7 @@ impl Source for HeanCms {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -634,6 +642,7 @@ impl Source for HeanCms {
                     &self.cdn_url,
                     &self.config.cover_path,
                 )),
+                music_key: None,
             })
             .collect())
     }

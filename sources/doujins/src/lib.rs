@@ -424,7 +424,9 @@ impl Source for Doujins {
                 scanlator: Some(scanlator),
                 date_upload: date,
                 memo: Map::new(),
+                ..Default::default()
             }],
+            related: None,
         })
     }
 
@@ -455,6 +457,7 @@ impl Source for Doujins {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: format!("{page_url}{link}"),
                     image_url: Some(file.replace("amp;", "")),
+                    music_key: None,
                 }
             })
             .collect())

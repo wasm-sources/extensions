@@ -384,6 +384,7 @@ impl Source for Vomic {
         Ok(MangaUpdate {
             manga: details.to_smanga(),
             chapters: details.chapters(),
+            related: None,
         })
     }
 
@@ -429,6 +430,7 @@ impl Source for Vomic {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.clone()),
+                    music_key: None,
                 })
             })
             .collect())

@@ -234,6 +234,7 @@ impl Source for StoryAboutUs {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

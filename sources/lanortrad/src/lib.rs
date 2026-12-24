@@ -197,6 +197,7 @@ impl Source for LanorTrad {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

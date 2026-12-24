@@ -160,6 +160,7 @@ fn chapter_pages(root: &ChapterRoot) -> Result<Vec<Page>, SourceError> {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(format!("{}/{file}", root.url)),
+                    music_key: None,
                 })
                 .collect()
         }
@@ -171,6 +172,7 @@ fn chapter_pages(root: &ChapterRoot) -> Result<Vec<Page>, SourceError> {
                     index: i32::try_from(number - 1).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(format!("{}/{number:02}.webp", root.url)),
+                    music_key: None,
                 })
                 .collect()
         }
@@ -260,6 +262,7 @@ impl Source for LeslieAndVictims {
         Ok(MangaUpdate {
             manga: entry.to_smanga(),
             chapters: entry.chapters(),
+            related: None,
         })
     }
 
@@ -306,6 +309,7 @@ impl Source for LeslieAndVictims {
                     index: i32::try_from(page_number - 1).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 });
                 page_number += 1;
             } else {

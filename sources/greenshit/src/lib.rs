@@ -571,6 +571,7 @@ impl Source for GreenShit {
         Ok(MangaUpdate {
             manga: dto.to_s_manga(&self.config.cdn_api_url, true),
             chapters,
+            related: None,
         })
     }
 

@@ -296,6 +296,7 @@ impl Source for Mangastash {
         Ok(MangaUpdate {
             manga: series.manga,
             chapters: series.chapters,
+            related: None,
         })
     }
 

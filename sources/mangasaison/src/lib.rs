@@ -307,6 +307,7 @@ impl Mangasaison {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{}#{data}", access.url)),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -428,6 +429,7 @@ impl Source for Mangasaison {
         Ok(MangaUpdate {
             manga: title_to_manga(&response.title),
             chapters,
+            related: None,
         })
     }
 
@@ -537,6 +539,7 @@ mod tests {
                 );
                 memo
             },
+            ..SChapter::default()
         };
         assert_eq!(
             Mangasaison::chapter_url(&chapter),

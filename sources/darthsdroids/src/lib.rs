@@ -339,7 +339,11 @@ impl Source for DarthsDroids {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -365,6 +369,7 @@ impl Source for DarthsDroids {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(attr_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

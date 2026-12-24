@@ -297,6 +297,7 @@ fn chapters(document: &Html, path: &str) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
         .collect())
 }
@@ -364,7 +365,12 @@ impl Source for Yellownote {
         }
         let category = category_of(filters)?;
         let sort = sort_of(filters)?;
-        let url = self.list_url(&category, page, &sort)?;
+        let sort = if sort == "hot" && category == "amateurs" {
+            "featured"
+        } else {
+            &sort
+        };
+        let url = self.list_url(&category, page, sort)?;
         self.parse_manga_list(&url).await
     }
 
@@ -383,6 +389,7 @@ impl Source for Yellownote {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -440,6 +447,7 @@ impl Source for Yellownote {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(final_url),
+                    music_key: None,
                 }
             })
             .collect())

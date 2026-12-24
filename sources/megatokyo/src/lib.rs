@@ -233,6 +233,7 @@ impl Source for Megatokyo {
             return Ok(MangaUpdate {
                 manga: updated_manga,
                 chapters,
+                related: None,
             });
         }
         let (doc, _) = self
@@ -241,6 +242,7 @@ impl Source for Megatokyo {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -270,6 +272,7 @@ impl Source for Megatokyo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -390,6 +390,7 @@ impl Source for Rokuhentai {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -431,6 +432,7 @@ impl Source for Rokuhentai {
                     "{BASE_URL}/_images/{path}/{}/{index}.jpg",
                     chapter.url
                 )),
+                music_key: None,
             })
             .collect())
     }

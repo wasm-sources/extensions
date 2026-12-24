@@ -105,19 +105,6 @@ fn parse_instant(date: &str) -> i64 {
     chrono::DateTime::parse_from_rfc3339(date).map_or(0, |parsed| parsed.timestamp_millis())
 }
 
-fn description_markers(lang: &str) -> Vec<&'static str> {
-    match lang {
-        "es" => vec!["es el editor de este episodio"],
-        "fr" => vec!["est l’auteur de cet épisode", "publie cet épisode"],
-        "de" => vec!["ist der Herausgeber dieser", "ist die Herausgeberin dieser"],
-        "it" => vec!["è l’editore di questo episodio"],
-        _ => vec![
-            "Publisher of This Comic Book Episode",
-            "Watch comics feature genres",
-        ],
-    }
-}
-
 fn excluded_categories(lang: &str) -> HashSet<i32> {
     if lang == "en" {
         HashSet::from([320])
@@ -174,7 +161,7 @@ impl FsiComics {
                 id: source_id(lang),
                 name: SOURCE_NAME.to_owned(),
                 lang: lang.to_owned(),
-                supports_latest: true,
+                supports_latest: false,
                 is_configurable: false,
                 display_name: format!("{SOURCE_NAME} ({})", lang.to_uppercase()),
                 base_url: Some(base_url(lang).to_owned()),
@@ -255,52 +242,44 @@ impl FsiComics {
             .next()
             .ok_or_else(|| SourceError::Other("Title is mandatory".to_owned()))
             .map(jsoup_text)?;
-        let paragraph_sel = selector("div.entry-content > p.wp-block-paragraph")?;
-        let markers = description_markers(&self.info.lang);
-        let lowered: Vec<String> = markers.iter().map(|marker| marker.to_lowercase()).collect();
-        let paragraphs: Vec<String> = document
-            .select(&paragraph_sel)
-            .map(jsoup_text)
-            .take_while(|text| {
-                let text = text.to_lowercase();
-                !lowered.iter().any(|marker| text.contains(marker))
-            })
-            .collect();
-        let description = paragraphs.join("\n\n");
-        let description = (!description.trim().is_empty()).then_some(description);
+        let summary_sel = selector("div.fsi-cc-summary")?;
+        let description = document.select(&summary_sel).next().and_then(|summary| {
+            let mut builder = ext_common::markdown::MarkdownDescription::default();
+            builder.description_html(&summary.inner_html(), self.base(), false);
+            builder.build()
+        });
         let tag_sel = selector("a[rel=tag]")?;
-        let genre = document
+        let genres = document
             .select(&tag_sel)
             .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let time_sel = selector("time.published")?;
         let date = document
             .select(&time_sel)
             .next()
             .and_then(|time| time.attr("datetime"))
             .map_or(0, parse_instant);
-        let mut updated = SManga {
+        let updated = SManga {
             url: manga.url.clone(),
             title: Some(title),
             description,
-            genre: Some(genre),
+            genre: Some(genres.join(", ")),
+            genres,
             status: STATUS_COMPLETED,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             ..SManga::default()
         };
-        updated.initialized = true;
         let chapter = SChapter {
             url: manga.url,
             name: "Chapter".to_owned(),
             date_upload: date,
             ..SChapter::default()
         };
-        updated.initialized = true;
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![chapter],
+            related: None,
         })
     }
 }
@@ -311,6 +290,7 @@ fn base_url(lang: &str) -> &'static str {
         "es" => "https://es.fsicomics.com",
         "fr" => "https://fr.fsicomics.com",
         "it" => "https://it.fsicomics.com",
+        "pt-BR" => "https://pt.fsicomics.com",
         _ => "https://fsicomics.com",
     }
 }
@@ -321,6 +301,7 @@ fn source_id(lang: &str) -> i64 {
         "es" => 602_403_175_358_649_566,
         "fr" => 3_957_062_723_829_771_136,
         "it" => 439_087_378_480_236_546,
+        "pt-BR" => 6_798_983_185_357_404_798,
         _ => 6_559_215_119_939_537_337,
     }
 }
@@ -336,6 +317,7 @@ fn filter_hint(lang: &str) -> &'static str {
     match lang {
         "de" => FILTER_HINT_DE,
         "es" => FILTER_HINT_ES,
+        "pt-BR" => "Toque em 'Redefinir' para carregar os filtros",
         _ => FILTER_HINT_EN,
     }
 }
@@ -393,39 +375,7 @@ impl Source for FsiComics {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let mut url = base(
-            self.base(),
-            "/wp-json/wordpress-popular-posts/v1/popular-posts",
-        )?;
-        url.query_pairs_mut()
-            .append_pair("limit", &API_LIMIT.to_string())
-            .append_pair("offset", &((page - 1) * API_LIMIT).to_string())
-            .append_pair("range", "last30days")
-            .append_pair("order_by", "views")
-            .append_pair("embed", "true")
-            .append_pair("_embed", "wp:featuredmedia")
-            .append_pair(
-                "_fields",
-                "title,link,categories,_embedded,_links.wp:featuredmedia",
-            );
-        let response = self.get(url.as_str()).await?;
-        let posts: Vec<WPPostDto> = serde_json::from_slice(&response.body)
-            .map_err(|error| SourceError::Other(error.to_string()))?;
-        let excluded = excluded_categories(&self.info.lang);
-        let has_next_page = i32::try_from(posts.len()).unwrap_or(0) >= API_LIMIT;
-        Ok(MangasPage {
-            mangas: posts
-                .iter()
-                .filter(|post| {
-                    !post
-                        .categories
-                        .iter()
-                        .any(|category| excluded.contains(category))
-                })
-                .map(WPPostDto::to_s_manga)
-                .collect(),
-            has_next_page,
-        })
+        self.latest(page).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -531,8 +481,14 @@ impl Source for FsiComics {
         let mut seen = HashSet::new();
         let urls: Vec<String> = document
             .select(&image_sel)
-            .filter_map(|image| image.attr("src"))
-            .filter_map(|src| base.join(src.trim()).ok())
+            .filter_map(|image| {
+                ["data-src", "src"]
+                    .into_iter()
+                    .filter_map(|attr| image.attr(attr))
+                    .map(str::trim)
+                    .filter(|v| !v.is_empty())
+                    .find_map(|v| base.join(v).ok())
+            })
             .map(Into::into)
             .filter(|url: &String| !url.is_empty() && !url.starts_with("data:image"))
             .map(|url| scaled.replace(&url, "$1").into_owned())
@@ -545,6 +501,7 @@ impl Source for FsiComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

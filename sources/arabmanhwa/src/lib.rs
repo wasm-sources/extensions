@@ -221,6 +221,7 @@ fn parse_chapters(
             scanlator: None,
             date_upload: parse_relative_date(&date_text, known.get(&url).copied(), now_ms),
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -292,6 +293,7 @@ impl Source for ArabManhwa {
         Ok(MangaUpdate {
             manga: updated,
             chapters: parse_chapters(&doc, &base, &known, (self.now)())?,
+            related: None,
         })
     }
 
@@ -317,6 +319,7 @@ impl Source for ArabManhwa {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "data-src")),
+                music_key: None,
             })
             .collect())
     }

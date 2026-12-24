@@ -296,7 +296,11 @@ impl Source for Manben {
         parse_details(&doc, &base, &mut manga)?;
         manga.initialized = true;
         let chapters = parse_chapters(&doc, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -340,6 +344,7 @@ impl Source for Manben {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: response.url.clone(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

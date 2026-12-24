@@ -479,6 +479,7 @@ impl Source for Gafeland {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -513,6 +514,7 @@ impl Source for Gafeland {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())

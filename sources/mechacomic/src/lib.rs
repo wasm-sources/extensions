@@ -790,6 +790,7 @@ impl Source for Mechacomic {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -875,6 +876,7 @@ impl Source for Mechacomic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{directory}{path}#key={}", crypto_key.cryptokey)),
+                music_key: None,
             })
             .collect())
     }

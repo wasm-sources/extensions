@@ -6,10 +6,11 @@ use std::fmt::Write as _;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use async_trait::async_trait;
+use base64::Engine as _;
 use chrono::{Datelike, Local, TimeZone, Weekday};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterThumbnail, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request};
 use regex::Regex;
@@ -22,6 +23,8 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://www.webtoons.com";
 const MOBILE_URL: &str = "https://m.webtoons.com";
+const THUMBNAIL_HOST: &str = "https://webtoon-phinf.pstatic.net";
+const AUDIO_TOKEN_BASE: &str = "https://apis.naver.com/audiocweb/audiocplayogwweb/play/audio";
 const TEXT_INTERCEPTOR_HOST: &str = "tachiyomi-lib-textinterceptor";
 
 const PREF_AUTHORS_NOTES: &str = "showAuthorsNotes";
@@ -45,13 +48,47 @@ struct Prefs {
     sequential: bool,
 }
 
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct EpisodeBgm {
+    audio_id: String,
+    play_image_url: String,
+    stop_image_url: String,
+}
+
+#[derive(Deserialize)]
+struct ResultDto<T> {
+    result: T,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AudioToken {
+    play_token: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PlayToken {
+    audio_info: AudioInfo,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AudioInfo {
+    url: String,
+    expire_time: i64,
+}
+
 pub struct Webtoons {
     info: SourceInfo,
     lang: String,
     net: Net,
     now: Clock,
     prefs: Mutex<Prefs>,
+    audio_urls: Mutex<HashMap<String, AudioInfo>>,
     episode_regex: Regex,
+    bgm_list_regex: Regex,
 }
 
 #[derive(Deserialize)]
@@ -72,6 +109,7 @@ struct Episode {
     title: String,
     viewer_link: String,
     exposure_date_millis: i64,
+    thumbnail: Option<String>,
     #[serde(default)]
     has_bgm: bool,
     #[serde(skip)]
@@ -112,10 +150,13 @@ impl Webtoons {
             net,
             now,
             prefs: Mutex::new(Prefs::default()),
+            audio_urls: Mutex::new(HashMap::new()),
             episode_regex: Regex::new(
                 r"(?i)(?:(s(eason)?|saison|part|vol(ume)?)\s*\.?\s*(\d+).*?)?(.*?(mini|bonus|special).*?)?(e(p(isode)?)?|ch(apter)?)\s*\.?\s*(\d+(\.\d+)?)",
             )
             .unwrap_or_else(|_| unreachable!("static episode regex")),
+            bgm_list_regex: Regex::new(r"episodeBgmList:\s*(\[(?:\{.*?\})?\])")
+                .unwrap_or_else(|_| unreachable!("static bgm list regex")),
         }
     }
 
@@ -304,6 +345,7 @@ impl Webtoons {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 
@@ -335,15 +377,22 @@ impl Webtoons {
             .map(|episode| SChapter {
                 url: episode.viewer_link,
                 name: format!(
-                    "{} (ch. {}){}",
+                    "{} (ch. {})",
                     unescape_html_entities(&episode.title),
                     format_number(episode.chapter_number),
-                    if episode.has_bgm { " ♫" } else { "" }
                 ),
                 chapter_number: episode.chapter_number,
                 scanlator: None,
                 date_upload: episode.exposure_date_millis,
                 memo: serde_json::Map::new(),
+                thumbnail: episode.thumbnail.as_deref().and_then(|path| {
+                    ChapterThumbnail::clamped(
+                        format!("{THUMBNAIL_HOST}{path}?type=f160_151"),
+                        160.0 / 151.0,
+                    )
+                }),
+                has_music: episode.has_bgm,
+                ..Default::default()
             })
             .collect();
         result.reverse();
@@ -472,12 +521,13 @@ impl Webtoons {
         let (images, text, note, creator, base) =
             self.read_page(format!("{BASE_URL}{}", chapter.url)).await?;
         let mut pages: Vec<Page> = images
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(index, image_url)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(image_url),
+                image_url: Some(image_url.clone()),
+                music_key: None,
             })
             .collect();
 
@@ -493,9 +543,59 @@ impl Webtoons {
                     &format!("Author's Notes from {creator}"),
                     &note,
                 )),
+                music_key: None,
             });
         }
+
+        if let Some(bgms) = extract_bgm_list(&text, &self.bgm_list_regex) {
+            let tracks = track_per_page(&bgms, &images, pages.len());
+            for (page, track) in pages.iter_mut().zip(tracks) {
+                page.music_key = track;
+            }
+        }
         Ok(pages)
+    }
+
+    async fn resolve_audio_url(&self, audio_id: &str) -> Result<String, SourceError> {
+        let now_secs = (self.now)() / 1000;
+        if let Ok(cache) = self.audio_urls.lock()
+            && let Some(info) = cache.get(audio_id)
+            && info.expire_time - now_secs > 300
+        {
+            return Ok(info.url.clone());
+        }
+        let mut token_url =
+            Url::parse(AUDIO_TOKEN_BASE).map_err(|error| SourceError::Other(error.to_string()))?;
+        token_url
+            .path_segments_mut()
+            .map_err(|()| SourceError::Other("invalid audio token url".to_owned()))?
+            .push(audio_id)
+            .push("audio")
+            .push("token");
+        token_url
+            .query_pairs_mut()
+            .append_pair("quality", "MIDDLE")
+            .append_pair("acceptCodecs", "AAC,MP3");
+        let response = self
+            .net
+            .send(self.mobile_request(token_url.as_str()))
+            .await?
+            .success()?;
+        let token: ResultDto<AudioToken> = serde_json::from_slice(&response.body)
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let decoded = base64::engine::general_purpose::URL_SAFE_NO_PAD
+            .decode(token.result.play_token.trim_end_matches('='))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let play_token: PlayToken = serde_json::from_slice(&decoded)
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let audio = play_token.audio_info;
+        if let Ok(mut cache) = self.audio_urls.lock() {
+            if cache.len() >= 10 {
+                cache.clear();
+            }
+            cache.insert(audio_id.to_owned(), audio.clone());
+        }
+        Ok(audio.url)
     }
 
     async fn motion_toon_pages(&self, text: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
@@ -529,6 +629,7 @@ impl Webtoons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{path}{value}")),
+                music_key: None,
             })
             .collect())
     }
@@ -560,6 +661,7 @@ fn parse_mangas(document: &Html, base: &Url, css: &str) -> Result<Vec<SManga>, S
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -591,6 +693,60 @@ fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     }
     base.join(value)
         .map_or_else(|_| value.to_owned(), Into::into)
+}
+
+fn extract_bgm_list(html: &str, regex: &Regex) -> Option<Vec<EpisodeBgm>> {
+    let document = Html::parse_document(html);
+    let script = document
+        .select(&selector("script"))
+        .map(|el| el.text().collect::<String>())
+        .find(|data| data.contains("__audioProperties__"))?;
+    let json_array = regex.captures(&script)?.get(1)?.as_str();
+    serde_json::from_str::<Vec<EpisodeBgm>>(json_array).ok()
+}
+
+fn track_per_page(
+    bgms: &[EpisodeBgm],
+    image_urls: &[String],
+    page_count: usize,
+) -> Vec<Option<String>> {
+    let anchor = |image: &str| -> Option<usize> {
+        if image.is_empty() {
+            return None;
+        }
+        image_urls.iter().position(|url| url.contains(image))
+    };
+    if let Some(first) = bgms.first()
+        && anchor(&first.play_image_url).is_none()
+        && anchor(&first.stop_image_url).is_none()
+    {
+        return vec![Some(first.audio_id.clone()); page_count];
+    }
+    let tracks: Vec<(&str, usize, Option<usize>)> = bgms
+        .iter()
+        .map(|bgm| {
+            (
+                bgm.audio_id.as_str(),
+                anchor(&bgm.play_image_url).unwrap_or(0),
+                anchor(&bgm.stop_image_url),
+            )
+        })
+        .collect();
+    let mut playing: Option<&str> = None;
+    (0..page_count)
+        .map(|page| {
+            for &(audio_id, play, stop) in &tracks {
+                if play == page && playing != Some(audio_id) {
+                    playing = Some(audio_id);
+                    break;
+                }
+                if stop == Some(page) && playing == Some(audio_id) {
+                    playing = None;
+                }
+            }
+            playing.map(str::to_owned)
+        })
+        .collect()
 }
 
 fn strip_domain(raw_url: &str) -> String {
@@ -1094,6 +1250,7 @@ impl Source for Webtoons {
         Ok(MangaUpdate {
             manga: updated_manga?,
             chapters: updated_chapters?,
+            related: None,
         })
     }
 
@@ -1152,6 +1309,17 @@ impl Source for Webtoons {
             .success()?
             .into_fetched())
     }
+
+    async fn fetch_music(&self, page: &Page) -> Result<Fetched, SourceError> {
+        let audio_id = page
+            .music_key
+            .as_deref()
+            .filter(|k| !k.is_empty())
+            .ok_or(SourceError::NotFound)?;
+        let url = self.resolve_audio_url(audio_id).await?;
+        let req = Request::get(url).header("Referer", format!("{MOBILE_URL}/"));
+        Ok(self.net.send(req).await?.success()?.into_fetched())
+    }
 }
 
 #[cfg(test)]
@@ -1208,5 +1376,38 @@ mod tests {
         let html = Html::parse_fragment("<h1>A<br>B <b>C</b></h1>");
         let element = html.select(&selector("h1")).next().unwrap();
         assert_eq!(jsoup_text(element), "A B C");
+    }
+
+    #[test]
+    fn maps_episode_bgm_tracks_per_page() {
+        let images = vec![
+            "https://cdn.example/img0.jpg".to_owned(),
+            "https://cdn.example/img1.jpg".to_owned(),
+            "https://cdn.example/img2.jpg".to_owned(),
+            "https://cdn.example/img3.jpg".to_owned(),
+        ];
+        let full_episode = vec![EpisodeBgm {
+            audio_id: "track-a".to_owned(),
+            play_image_url: String::new(),
+            stop_image_url: String::new(),
+        }];
+        assert_eq!(
+            track_per_page(&full_episode, &images, 4),
+            vec![Some("track-a".to_owned()); 4]
+        );
+        let anchored = vec![EpisodeBgm {
+            audio_id: "track-1".to_owned(),
+            play_image_url: "img1.jpg".to_owned(),
+            stop_image_url: "img3.jpg".to_owned(),
+        }];
+        assert_eq!(
+            track_per_page(&anchored, &images, 4),
+            vec![
+                None,
+                Some("track-1".to_owned()),
+                Some("track-1".to_owned()),
+                None,
+            ]
+        );
     }
 }

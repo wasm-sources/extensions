@@ -141,6 +141,7 @@ fn entry_manga(
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -206,6 +207,7 @@ pub fn details(
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     };
     let chapter = SChapter {
         url: album_id.to_owned(),
@@ -214,6 +216,7 @@ pub fn details(
         scanlator: None,
         date_upload: upload_date(document),
         memo: Map::new(),
+        ..Default::default()
     };
     Ok((manga, chapter))
 }
@@ -235,6 +238,7 @@ pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(url),
+            music_key: None,
         })
         .collect())
 }

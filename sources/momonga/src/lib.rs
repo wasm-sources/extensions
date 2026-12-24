@@ -180,6 +180,7 @@ impl Source for MomonGA {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

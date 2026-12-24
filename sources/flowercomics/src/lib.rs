@@ -293,6 +293,7 @@ impl EpisodeEntry {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -590,6 +591,7 @@ impl Source for Flowercomics {
                 ..SManga::default()
             },
             chapters,
+            related: None,
         })
     }
 
@@ -632,6 +634,7 @@ impl Source for Flowercomics {
                 index,
                 url: String::new(),
                 image_url: Some(url.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

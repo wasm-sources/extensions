@@ -292,6 +292,7 @@ impl Source for WebtoonHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -333,6 +334,7 @@ impl Source for WebtoonHentai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(proxy_url("/api-proxy/v1/imgproxy", &image)),
+                music_key: None,
             })
             .collect())
     }

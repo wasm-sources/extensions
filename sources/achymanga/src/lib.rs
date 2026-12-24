@@ -256,6 +256,7 @@ impl Source for Achymanga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

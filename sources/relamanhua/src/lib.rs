@@ -293,6 +293,7 @@ impl Source for Relamanhua {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 
@@ -332,6 +333,7 @@ impl Source for Relamanhua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.url.clone()),
+                music_key: None,
             })
             .collect())
     }

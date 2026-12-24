@@ -378,6 +378,7 @@ impl Source for Komiko {
         Ok(MangaUpdate {
             manga: product.to_smanga(),
             chapters: product.to_chapters(),
+            related: None,
         })
     }
 
@@ -413,6 +414,7 @@ impl Source for Komiko {
                     index,
                     url: String::new(),
                     image_url: Some(image_url.to_owned()),
+                    music_key: None,
                 })
             })
             .collect()

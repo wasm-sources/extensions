@@ -433,6 +433,7 @@ impl Source for MangaMori {
             return Ok(MangaUpdate {
                 manga: unchanged,
                 chapters,
+                related: None,
             });
         };
         details.initialized = true;
@@ -440,6 +441,7 @@ impl Source for MangaMori {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -499,6 +501,7 @@ impl Source for MangaMori {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())

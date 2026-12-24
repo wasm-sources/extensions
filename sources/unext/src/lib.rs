@@ -278,6 +278,7 @@ impl BookSakuhin {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -313,6 +314,7 @@ impl Book {
             scanlator: None,
             date_upload: self.public_start.as_deref().map_or(0, parse_instant),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -576,6 +578,7 @@ impl Source for Unext {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -687,6 +690,7 @@ mod tests {
             scanlator: None,
             date_upload: 0,
             memo,
+            ..Default::default()
         };
         assert_eq!(
             Unext::chapter_url(&chapter),

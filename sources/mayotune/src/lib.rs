@@ -310,6 +310,7 @@ impl Source for MayoTune {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -342,6 +343,7 @@ impl Source for MayoTune {
                 index,
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/api/manga/{}/{}", chapter.id, index + 1)),
+                music_key: None,
             })
             .collect())
     }

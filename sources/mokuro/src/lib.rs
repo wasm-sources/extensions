@@ -170,6 +170,7 @@ impl Mokuro {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{cbz_url}#{data}")),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -459,6 +460,7 @@ fn volume_to_chapter(volume: &VolumeDto, series_title: &str) -> SChapter {
         scanlator: None,
         date_upload: volume.mokuro_modified.map_or(0, |value| value * 1_000),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -663,6 +665,7 @@ impl Source for Mokuro {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

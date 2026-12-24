@@ -224,6 +224,7 @@ impl Source for ComicsTracker {
         Ok(MangaUpdate {
             manga: edition.into_manga(BASE_URL, manga.url),
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -266,6 +267,7 @@ impl Source for ComicsTracker {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{IMAGES_URL}/{}?{signature}", encode_path(&key))),
+                music_key: None,
             })
             .collect())
     }

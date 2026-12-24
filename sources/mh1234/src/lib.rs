@@ -322,6 +322,7 @@ impl Source for MH1234 {
         Ok(MangaUpdate {
             manga: Self::manga_details(&doc, &base)?,
             chapters: Self::chapter_list(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -358,6 +359,7 @@ impl Source for MH1234 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "data-src")),
+                music_key: None,
             })
             .collect())
     }

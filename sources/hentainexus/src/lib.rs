@@ -364,6 +364,7 @@ fn parse_manga(doc: &Html, _base: &Url, response_url: &str) -> Result<MangaUpdat
     Ok(MangaUpdate {
         manga,
         chapters: vec![chapter],
+        related: None,
     })
 }
 
@@ -537,6 +538,7 @@ impl Source for Hentainexus {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.to_owned()),
+                    music_key: None,
                 })
             })
             .collect()

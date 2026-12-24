@@ -144,6 +144,7 @@ impl Entry {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 
@@ -210,6 +211,7 @@ impl Entry {
             scanlator: None,
             date_upload: parse_published(&self.published.t),
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 }

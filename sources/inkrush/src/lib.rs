@@ -442,6 +442,7 @@ impl Source for Inkwell {
         Ok(MangaUpdate {
             manga: details(&doc, &base, manga.url)?,
             chapters,
+            related: None,
         })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -453,6 +454,7 @@ impl Source for Inkwell {
                     index,
                     url: String::new(),
                     image_url: Some(base.join(&path).map_err(|_| missing())?.into()),
+                    music_key: None,
                 })
             })
             .collect()

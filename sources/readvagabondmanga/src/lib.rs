@@ -77,6 +77,7 @@ impl ChapterDto {
             date_upload: parse_instant(&self.release_date),
             scanlator: Some(SCANLATOR.to_owned()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -243,6 +244,7 @@ impl Source for ReadVagabondManga {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -276,6 +278,7 @@ impl Source for ReadVagabondManga {
                 index: page - 1,
                 url: String::new(),
                 image_url: Some(dto.page_url(page)),
+                music_key: None,
             })
             .collect())
     }

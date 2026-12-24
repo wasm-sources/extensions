@@ -137,6 +137,7 @@ impl EpisodeDto {
                 .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

@@ -233,6 +233,7 @@ fn comic_details(doc: &Html, base: &Url, manga: &SManga) -> Result<MangaUpdate, 
     Ok(MangaUpdate {
         manga: comic,
         chapters: vec![chapter],
+        related: None,
     })
 }
 
@@ -317,6 +318,7 @@ impl Source for Gcomics {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         comic_details(&doc, &base, &manga)
@@ -350,6 +352,7 @@ impl Source for Gcomics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(https(&abs_url(&base, img, "src"))),
+                music_key: None,
             })
             .collect())
     }

@@ -16,6 +16,18 @@
     return material && material.length === 1088 ? `${value.kid},${Array.from(material).join(",")}` : null;
   };
   var findKey = () => {
+    const holders = scope.__comixHolders;
+    if (holders) {
+      for (const holder of holders) {
+        if (!holder || typeof holder !== "object")
+          continue;
+        for (const name of Object.getOwnPropertyNames(holder)) {
+          const found = keyOf(read(holder, name));
+          if (found)
+            return found;
+        }
+      }
+    }
     for (const name of Object.getOwnPropertyNames(globalThis)) {
       const holder = read(scope, name);
       const direct = keyOf(holder);

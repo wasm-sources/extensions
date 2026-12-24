@@ -221,6 +221,7 @@ impl Episode {
                 .unwrap_or(0),
             scanlator: None,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -480,6 +481,7 @@ impl Source for Kadocomi {
         Ok(MangaUpdate {
             manga: details.work.to_smanga(),
             chapters,
+            related: None,
         })
     }
 
@@ -518,6 +520,7 @@ impl Source for Kadocomi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{}#{}", page.drm_image_url, page.drm_hash)),
+                music_key: None,
             })
             .collect())
     }

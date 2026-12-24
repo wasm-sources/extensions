@@ -321,6 +321,7 @@ impl Source for Mangaruu {
         Ok(MangaUpdate {
             manga: dto.manga.to_smanga(),
             chapters: dto.manga.to_schapter_list(),
+            related: None,
         })
     }
 
@@ -420,6 +421,7 @@ impl Source for Mangaruu {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

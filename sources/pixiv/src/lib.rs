@@ -1012,6 +1012,7 @@ impl Source for Pixiv {
             return Ok(MangaUpdate {
                 manga,
                 chapters: if fetch_chapters { Vec::new() } else { chapters },
+                related: None,
             });
         };
         let updated_manga = if fetch_details {
@@ -1027,6 +1028,7 @@ impl Source for Pixiv {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -1059,6 +1061,7 @@ impl Source for Pixiv {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter.url.clone(),
                 image_url: Some(self.image_url_for(urls)?),
+                music_key: None,
             });
         }
         Ok(out)

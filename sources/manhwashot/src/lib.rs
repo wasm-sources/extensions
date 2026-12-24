@@ -225,6 +225,7 @@ impl ReaderDto {
                     index: i32::try_from(idx).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect()
@@ -509,6 +510,7 @@ impl Source for Manhwashot {
         Ok(MangaUpdate {
             manga: dto.to_manga(),
             chapters: updated_chapters,
+            related: None,
         })
     }
 

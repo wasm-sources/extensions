@@ -583,6 +583,7 @@ fn image_pages(doc: &Html, page_url: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
             url: page_url.to_owned(),
             image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+            music_key: None,
         });
     }
     Ok(pages)
@@ -600,6 +601,7 @@ fn author_note_pages(doc: &Html, page_url: &str) -> Result<Vec<Page>, SourceErro
             index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
             url: page_url.to_owned(),
             image_url: Some(text_interceptor_url(&author, &content)),
+            music_key: None,
         });
     }
     Ok(pages)
@@ -972,7 +974,11 @@ impl Source for Comicfury {
             manga = self.get_manga_details(manga, &details_url).await?;
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -1004,6 +1010,7 @@ impl Source for Comicfury {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: response.url.clone(),
                     image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+                    music_key: None,
                 })
                 .collect());
         }

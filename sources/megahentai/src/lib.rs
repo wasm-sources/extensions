@@ -195,6 +195,7 @@ impl Source for MegaHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -223,6 +224,7 @@ impl Source for MegaHentai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -502,6 +504,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: if index == 0 { date_upload } else { 0 },
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
         .collect())
 }

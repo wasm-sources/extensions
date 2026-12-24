@@ -323,6 +323,7 @@ impl Source for Asuratoons {
                 .iter()
                 .map(crate::dto::ChapterDto::to_schapter)
                 .collect(),
+            related: None,
         })
     }
 
@@ -351,6 +352,7 @@ impl Source for Asuratoons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.clone()),
+                music_key: None,
             })
             .collect())
     }

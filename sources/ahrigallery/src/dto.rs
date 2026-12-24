@@ -139,6 +139,7 @@ impl ComicData {
             date_upload: self.post_date.as_deref().map_or(0, parse_post_date),
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

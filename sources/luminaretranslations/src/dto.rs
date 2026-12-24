@@ -47,6 +47,7 @@ impl SeriesCard {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -218,6 +219,7 @@ pub fn details(slug: &str, document: &Html, base: &Url) -> Result<SManga, Source
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -344,6 +346,7 @@ pub fn chapters(slug: &str, rows: Vec<ChapterRow>, dates: &HashMap<String, i64>)
                 chapter_number: row.chapter_number,
                 scanlator: None,
                 memo,
+                ..Default::default()
             }
         })
         .collect();

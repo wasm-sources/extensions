@@ -289,6 +289,7 @@ impl Source for Guya {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

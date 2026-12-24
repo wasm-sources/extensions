@@ -159,6 +159,7 @@ impl Source for SuperHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter_of(&manga, date)],
+            related: None,
         })
     }
 

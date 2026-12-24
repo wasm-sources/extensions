@@ -495,6 +495,7 @@ impl Source for UniComics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -522,6 +523,7 @@ impl Source for UniComics {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: abs_url(&base, option, "value"),
                     image_url: None,
+                    music_key: None,
                 })
                 .collect());
         }
@@ -541,6 +543,7 @@ impl Source for UniComics {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: format!("{BASE_URL}{base_path}{page}"),
                     image_url: None,
+                    music_key: None,
                 })
                 .collect());
         }
@@ -548,6 +551,7 @@ impl Source for UniComics {
             index: 0,
             url: base.to_string(),
             image_url: None,
+            music_key: None,
         }])
     }
 

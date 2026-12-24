@@ -120,6 +120,7 @@ impl ComicBoost {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{image_url}#{json}")),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -443,6 +444,7 @@ impl Source for ComicBoost {
                 return Ok(MangaUpdate {
                     manga: details,
                     chapters,
+                    related: None,
                 });
             }
             (
@@ -460,6 +462,7 @@ impl Source for ComicBoost {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

@@ -101,6 +101,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -117,6 +118,7 @@ impl ChapterDto {
             chapter_number: self.number,
             scanlator: None,
             memo,
+            ..Default::default()
         }
     }
 }

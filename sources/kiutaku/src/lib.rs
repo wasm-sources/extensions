@@ -130,6 +130,7 @@ impl Source for Kiutaku {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -156,6 +157,7 @@ impl Source for Kiutaku {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -276,6 +278,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 scanlator: None,
                 date_upload: 0,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
         break;

@@ -362,6 +362,7 @@ impl Source for Manga1000 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -391,6 +392,7 @@ impl Source for Manga1000 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             });
         }
         Ok(pages)

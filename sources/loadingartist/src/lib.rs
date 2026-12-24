@@ -70,6 +70,7 @@ impl LoadingArtist {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -145,7 +146,11 @@ impl Source for LoadingArtist {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let response = self
             .net
@@ -164,9 +169,14 @@ impl Source for LoadingArtist {
                 scanlator: None,
                 date_upload: parse_date(&comic.date),
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -194,6 +204,7 @@ impl Source for LoadingArtist {
             index: 0,
             url,
             image_url: Some(abs_url(&base, image, "src")),
+            music_key: None,
         }])
     }
 

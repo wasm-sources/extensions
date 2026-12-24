@@ -45,6 +45,7 @@ pub fn parse_manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let next_selector = parse_selector(NEXT_PAGE_SELECTOR)?;
@@ -86,6 +87,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -112,6 +114,7 @@ pub fn parse_chapter(
         scanlator: None,
         date_upload: parse_relative_date(&date, now_ms),
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -126,6 +129,7 @@ pub fn parse_page_list(html: &str, base: &Url) -> Result<Vec<Page>, SourceError>
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(url),
+            music_key: None,
         })
         .collect())
 }

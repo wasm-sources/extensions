@@ -446,6 +446,7 @@ impl Source for Manhwa210 {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -475,6 +476,7 @@ impl Source for Manhwa210 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

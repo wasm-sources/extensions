@@ -7,8 +7,8 @@ use std::sync::{Arc, LazyLock};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ResolvedResource, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use regex::Regex;
@@ -34,6 +34,61 @@ const EXTERNAL_CHAPTER: &str =
 
 static CATALOG_MARKER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"mangaDataJson\s*=\s*""#).ok());
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ReaderChapterDto {
+    #[serde(default)]
+    osts: Vec<OstDto>,
+    #[serde(default)]
+    ost_transitions: Vec<OstTransitionDto>,
+}
+
+#[derive(Deserialize)]
+struct OstDto {
+    id: i32,
+    src: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct OstTransitionDto {
+    page: i32,
+    progress: f64,
+    page_end: Option<i32>,
+    progress_end: Option<f64>,
+    to: i32,
+}
+
+impl ReaderChapterDto {
+    fn track_per_page(&self, page_count: usize) -> Vec<Option<String>> {
+        let sources: HashMap<i32, &str> = self
+            .osts
+            .iter()
+            .map(|ost| (ost.id, ost.src.as_str()))
+            .collect();
+        (1..=page_count)
+            .map(|page| {
+                #[expect(
+                    clippy::cast_precision_loss,
+                    reason = "chapter page counts fit exactly in f64"
+                )]
+                let pos = page as f64;
+                self.ost_transitions
+                    .iter()
+                    .find(|tr| {
+                        let start = f64::from(tr.page) + tr.progress;
+                        let within_end = tr.page_end.is_none_or(|end| {
+                            pos < f64::from(end) + tr.progress_end.unwrap_or(0.0)
+                        });
+                        pos >= start && within_end
+                    })
+                    .and_then(|tr| sources.get(&tr.to).copied())
+                    .map(str::to_owned)
+            })
+            .collect()
+    }
+}
 
 #[derive(Clone, Deserialize)]
 struct MangaDto {
@@ -217,6 +272,7 @@ impl ShonenSemanal {
                     scanlator: None,
                     date_upload: 0,
                     memo: Map::new(),
+                    ..Default::default()
                 }
             })
             .collect();
@@ -358,7 +414,11 @@ impl Source for ShonenSemanal {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -405,16 +465,28 @@ impl Source for ShonenSemanal {
         };
         let doc = Html::parse_document(&response.text());
         let img_sel = selector("img.page-img")?;
-        Ok(doc
+        let images: Vec<String> = doc
             .select(&img_sel)
+            .map(|img| resolve_url(&page_base, img.attr("data-src").unwrap_or_default()))
+            .collect();
+        let reader_sel = selector("#chapter-reader[data-chapter]")?;
+        let music = doc
+            .select(&reader_sel)
+            .next()
+            .and_then(|el| el.attr("data-chapter"))
+            .and_then(|raw| serde_json::from_str::<ReaderChapterDto>(raw).ok())
+            .map(|dto| dto.track_per_page(images.len()));
+        Ok(images
+            .into_iter()
             .enumerate()
-            .map(|(index, img)| Page {
+            .map(|(index, image_url)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(resolve_url(
-                    &page_base,
-                    img.attr("data-src").unwrap_or_default(),
-                )),
+                image_url: Some(image_url),
+                music_key: music
+                    .as_ref()
+                    .and_then(|tracks| tracks.get(index).cloned())
+                    .flatten(),
             })
             .collect())
     }
@@ -441,5 +513,97 @@ impl Source for ShonenSemanal {
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
+    }
+
+    async fn fetch_music(&self, page: &Page) -> Result<Fetched, SourceError> {
+        let url = page
+            .music_key
+            .as_deref()
+            .filter(|u| !u.is_empty())
+            .ok_or(SourceError::NotFound)?;
+        self.fetch_to_file(url).await
+    }
+
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        Ok(parse_shonen_slug(url).is_some())
+    }
+
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let slug = parse_shonen_slug(url).ok_or(SourceError::NotFound)?;
+        let manga = self
+            .catalog()
+            .await?
+            .into_iter()
+            .find(|entry| entry.slug == slug)
+            .map(MangaDto::into_manga)
+            .ok_or_else(|| SourceError::Other(MISSING_MANGA.to_owned()))?;
+        Ok(ResolvedResource::Manga {
+            manga,
+            chapter: None,
+        })
+    }
+}
+
+fn parse_shonen_slug(raw: &str) -> Option<String> {
+    let parsed = Url::parse(raw).ok()?;
+    if parsed.host_str() != Some(SITE_HOST) {
+        return None;
+    }
+    let mut segments = parsed.path_segments()?;
+    if segments.next() != Some("manga") {
+        return None;
+    }
+    let slug = segments.next()?;
+    (!slug.is_empty()).then(|| slug.to_owned())
+}
+
+#[cfg(test)]
+mod tachiyomix_17_tests {
+    use super::*;
+
+    #[test]
+    fn maps_shonensemanal_ost_transitions_per_page() {
+        let dto = ReaderChapterDto {
+            osts: vec![
+                OstDto {
+                    id: 1,
+                    src: "https://cdn.example/track1.mp3".to_owned(),
+                },
+                OstDto {
+                    id: 2,
+                    src: "https://cdn.example/track2.mp3".to_owned(),
+                },
+            ],
+            ost_transitions: vec![
+                OstTransitionDto {
+                    page: 1,
+                    progress: 0.0,
+                    page_end: Some(3),
+                    progress_end: Some(0.0),
+                    to: 1,
+                },
+                OstTransitionDto {
+                    page: 3,
+                    progress: 0.0,
+                    page_end: None,
+                    progress_end: None,
+                    to: 2,
+                },
+            ],
+        };
+        assert_eq!(
+            dto.track_per_page(4),
+            vec![
+                Some("https://cdn.example/track1.mp3".to_owned()),
+                Some("https://cdn.example/track1.mp3".to_owned()),
+                Some("https://cdn.example/track2.mp3".to_owned()),
+                Some("https://cdn.example/track2.mp3".to_owned()),
+            ]
+        );
+        assert_eq!(
+            parse_shonen_slug("https://mangas.shonensemanal.cc/manga/demo-slug"),
+            Some("demo-slug".to_owned())
+        );
+        assert_eq!(parse_shonen_slug("https://example.com/manga/demo"), None);
     }
 }

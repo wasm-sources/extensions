@@ -405,6 +405,7 @@ impl Source for InManga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -451,6 +452,7 @@ impl Source for InManga {
                     &chapter_id,
                     image.attr("id").unwrap_or_default(),
                 )),
+                music_key: None,
             })
             .collect())
     }

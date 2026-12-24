@@ -302,6 +302,7 @@ impl Source for Rule34 {
                 chapter_number: -1.0,
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 
@@ -338,6 +339,7 @@ impl Source for Rule34 {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: abs_url(&base, link, "href"),
                     image_url: None,
+                    music_key: None,
                 });
             }
             return Ok(pages);
@@ -346,6 +348,7 @@ impl Source for Rule34 {
             index: 0,
             url: String::new(),
             image_url: Some(original_image(&doc, &base)?),
+            music_key: None,
         }])
     }
 

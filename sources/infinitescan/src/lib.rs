@@ -290,6 +290,7 @@ impl Source for InfiniteScan {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -330,6 +331,7 @@ impl Source for InfiniteScan {
                 index: page - 1,
                 url: String::new(),
                 image_url: Some(format!("{folder}/{page:02}.webp")),
+                music_key: None,
             })
             .collect())
     }

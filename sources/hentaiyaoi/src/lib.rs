@@ -489,11 +489,13 @@ impl Source for HentaiYaoi {
                 scanlator: None,
                 date_upload: chapter_date(&doc)?,
                 memo: Map::new(),
+                ..Default::default()
             }]
         };
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -519,6 +521,7 @@ impl Source for HentaiYaoi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

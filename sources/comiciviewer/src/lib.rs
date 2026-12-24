@@ -368,6 +368,7 @@ impl Source for ComiciViewer {
         Ok(MangaUpdate {
             manga: series.summary.into_smanga()?,
             chapters,
+            related: None,
         })
     }
 
@@ -406,6 +407,7 @@ impl Source for ComiciViewer {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 })
                 .collect();
             if pages.is_empty() {
@@ -445,6 +447,7 @@ impl Source for ComiciViewer {
                 index: item.sort,
                 url: String::new(),
                 image_url: Some(format!("{}#scramble={}", item.image_url, item.scramble)),
+                music_key: None,
             })
             .collect();
         Ok(pages)

@@ -222,6 +222,7 @@ impl WorkDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: work_memo(&self.id),
+            ..Default::default()
         }
     }
 }
@@ -266,6 +267,7 @@ impl ChapterDto {
                 .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo: chapter_memo(&self.id),
+            ..Default::default()
         }
     }
 }
@@ -347,7 +349,11 @@ impl Source for DespairManga {
         };
         let mut manga = work.as_ref().map_or(manga, WorkDto::to_manga);
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -389,6 +395,7 @@ impl Source for DespairManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

@@ -206,6 +206,7 @@ impl SvelteData {
                     index: page_index,
                     url: String::new(),
                     image_url: Some(resolve_image_url(&image_path, base_url, cdn_url)),
+                    music_key: None,
                 })
             })
             .collect()

@@ -152,6 +152,7 @@ pub fn blank_manga(url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -209,6 +210,7 @@ impl ChapterDto {
             chapter_number: self.number.parse::<f32>().unwrap_or(0.0),
             scanlator: join_names(&owners),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

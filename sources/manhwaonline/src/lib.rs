@@ -157,7 +157,11 @@ impl Source for Manhwaonline {
     ) -> Result<MangaUpdate, SourceError> {
         let (mut manga, chapters) = self.details(manga).await?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

@@ -224,6 +224,7 @@ impl Source for ColorlibAnime {
         Ok(MangaUpdate {
             manga: parse::details(&doc, &base)?.unwrap_or(manga),
             chapters: parse::chapters(&doc, &base)?,
+            related: None,
         })
     }
 

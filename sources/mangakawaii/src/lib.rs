@@ -301,6 +301,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -441,6 +442,7 @@ fn page_images(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect());
     }
@@ -453,6 +455,7 @@ fn page_images(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
         })
         .collect())
@@ -557,6 +560,7 @@ impl Source for MangaKawaii {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

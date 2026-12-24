@@ -346,7 +346,11 @@ impl Source for Manhuagui {
             .await?;
         parse::apply_details(&doc, &base, &mut manga)?;
         let chapters = parse::parse_chapters(&doc)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

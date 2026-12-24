@@ -250,6 +250,7 @@ impl Source for MoonlightTl {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -475,6 +475,7 @@ impl Source for AnimeGDRClub {
         Ok(MangaUpdate {
             manga: parse_details(&manga, &doc)?,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -515,6 +516,7 @@ impl Source for AnimeGDRClub {
                     index: page - 1,
                     url: String::new(),
                     image_url: Some(format!("{BASE_URL}/{nomemanga}/cap.{numcap}/{page}.jpg")),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -525,6 +527,7 @@ impl Source for AnimeGDRClub {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, element, "src")),
+                music_key: None,
             })
             .collect())
     }

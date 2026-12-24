@@ -164,6 +164,7 @@ impl Source for Explosm {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let archive = self.get_archive().await?;
@@ -191,6 +192,7 @@ impl Source for Explosm {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 
@@ -212,6 +214,7 @@ impl Source for Explosm {
             index: 0,
             url: String::new(),
             image_url: Some(chapter_image_url(&chapter.url)),
+            music_key: None,
         }])
     }
 

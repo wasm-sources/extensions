@@ -112,6 +112,7 @@ fn plain_manga(
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo,
+        ..Default::default()
     }
 }
 
@@ -271,6 +272,7 @@ pub fn details(doc: &Html) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -321,6 +323,7 @@ pub fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
                 chapter_number: -1.0,
                 scanlator,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
     }
@@ -337,6 +340,7 @@ pub fn pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_attr(img, "src").unwrap_or_default()),
+            music_key: None,
         })
         .collect())
 }

@@ -316,6 +316,7 @@ impl Source for TaimuMangas {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -352,6 +353,7 @@ impl Source for TaimuMangas {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }
@@ -529,6 +531,7 @@ impl SeriesDetail {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -597,6 +600,7 @@ impl ChapterSummary {
             scanlator: None,
             date_upload: parse_date(self.published_at.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -627,6 +631,7 @@ fn make_manga(identifier: String, title: String, cover: Option<String>) -> SMang
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

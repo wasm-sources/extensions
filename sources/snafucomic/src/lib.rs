@@ -174,6 +174,7 @@ fn parse_chapters(doc: &Html, slug: &str) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     if !chapters.is_empty() {
@@ -198,6 +199,7 @@ fn parse_chapters(doc: &Html, slug: &str) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -434,6 +436,7 @@ impl Source for SnafuComic {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -464,6 +467,7 @@ impl Source for SnafuComic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(img, "src")),
+                music_key: None,
             })
             .collect())
     }

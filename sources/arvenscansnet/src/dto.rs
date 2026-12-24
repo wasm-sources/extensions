@@ -119,6 +119,7 @@ impl WorkDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -154,6 +155,7 @@ impl ChapterDto {
                 .map_or(0, |date| date.timestamp_millis()),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

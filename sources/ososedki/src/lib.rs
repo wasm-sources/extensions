@@ -121,6 +121,7 @@ impl Ososedki {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

@@ -61,6 +61,7 @@ impl Manga {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -112,6 +113,7 @@ impl Chapter {
             scanlator: None,
             date_upload: crate::dates::parse_datetime(self.published_date.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -123,6 +125,7 @@ impl Chapter {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.image.clone()),
+                music_key: None,
             })
             .collect()
     }

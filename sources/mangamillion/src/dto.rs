@@ -43,6 +43,7 @@ impl SeriesEntry {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -124,6 +125,7 @@ pub fn details(root: &Message<'_>) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -148,6 +150,7 @@ pub fn chapters(root: &Message<'_>, title_id: &str) -> Result<Vec<SChapter>, Sou
                     scanlator: None,
                     date_upload: 0,
                     memo,
+                    ..Default::default()
                 });
             }
         }
@@ -208,6 +211,7 @@ pub fn pages(root: &Message<'_>) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{image}#{key}:{iv}")),
+                music_key: None,
             })
         })
         .collect()
@@ -244,6 +248,7 @@ mod tests {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 

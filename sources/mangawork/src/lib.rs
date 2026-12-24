@@ -244,7 +244,11 @@ impl Source for MangaWork {
         };
         let mut manga = details.manga;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

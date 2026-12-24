@@ -544,6 +544,7 @@ impl Source for Lezhin {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -571,6 +572,7 @@ impl Source for Lezhin {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

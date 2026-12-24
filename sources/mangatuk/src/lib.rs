@@ -368,6 +368,7 @@ impl Source for MangaTuk {
         Ok(MangaUpdate {
             manga: to_smanga_details(&series),
             chapters,
+            related: None,
         })
     }
 
@@ -404,6 +405,7 @@ impl Source for MangaTuk {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

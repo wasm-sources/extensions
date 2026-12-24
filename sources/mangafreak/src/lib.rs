@@ -484,6 +484,7 @@ impl Source for Mangafreak {
         Ok(MangaUpdate {
             manga: parse_details(&document, &base)?,
             chapters: parse_chapters(&document, &base)?,
+            related: None,
         })
     }
 
@@ -509,6 +510,7 @@ impl Source for Mangafreak {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

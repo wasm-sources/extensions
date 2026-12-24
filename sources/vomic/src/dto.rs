@@ -117,6 +117,7 @@ impl Manga {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::default(),
+            ..Default::default()
         }
     }
 
@@ -171,6 +172,7 @@ impl Chapter {
             scanlator: self.group_name.clone(),
             date_upload: parse_date_time(self.created_at.as_deref().or(self.updated_at.as_deref())),
             memo: Map::default(),
+            ..Default::default()
         }
     }
 }

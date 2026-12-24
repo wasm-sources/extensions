@@ -286,6 +286,7 @@ pub fn page_list(
             index: i32::try_from(position).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(build_image_url(series_id, &folder, file)),
+            music_key: None,
         })
         .collect()
 }

@@ -22,6 +22,7 @@ fn base_manga(url: String, title: String, thumbnail_url: Option<String>) -> SMan
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -162,6 +163,7 @@ impl ChapterDto {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

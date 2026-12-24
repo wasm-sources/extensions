@@ -74,6 +74,7 @@ impl Comic {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -212,6 +213,7 @@ impl Chapter {
             scanlator: None,
             date_upload: crate::dates::parse_date(self.datetime_created.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

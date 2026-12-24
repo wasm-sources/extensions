@@ -455,6 +455,7 @@ impl Source for Cycomi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -510,6 +511,7 @@ impl Source for Cycomi {
                 index: page.page_number,
                 url: String::new(),
                 image_url: Some(format!("{}#decrypt", page.image)),
+                music_key: None,
             })
             .collect())
     }

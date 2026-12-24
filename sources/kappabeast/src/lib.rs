@@ -203,6 +203,7 @@ impl ChapterData {
                 .unwrap_or(0),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -447,6 +448,7 @@ impl Source for KappaBeast {
         Ok(MangaUpdate {
             chapters: data.to_chapters(),
             manga,
+            related: None,
         })
     }
 
@@ -511,6 +513,7 @@ impl Source for KappaBeast {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.into()),
+                music_key: None,
             });
         }
         Ok(pages)

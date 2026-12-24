@@ -529,6 +529,7 @@ impl Source for Emaqi {
         Ok(MangaUpdate {
             manga: comic.to_smanga(),
             chapters,
+            related: None,
         })
     }
 

@@ -351,6 +351,7 @@ impl Source for ScantradUnion {
         Ok(MangaUpdate {
             manga: details,
             chapters: to_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -388,6 +389,7 @@ impl Source for ScantradUnion {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.to_owned()),
+                music_key: None,
             })
             .collect())
     }

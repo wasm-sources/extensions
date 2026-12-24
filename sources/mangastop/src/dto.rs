@@ -123,6 +123,7 @@ impl ObraDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo,
+            ..Default::default()
         }
     }
 
@@ -186,6 +187,7 @@ impl CapituloDto {
             scanlator: None,
             date_upload: parse_date(self.data_publicacao.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

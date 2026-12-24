@@ -54,6 +54,7 @@ pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let next_selector = parse_selector("li.next")?;
@@ -126,6 +127,7 @@ pub fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceE
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -155,6 +157,7 @@ pub fn chapter(document_url: &str) -> SChapter {
         scanlator: None,
         date_upload: 0,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -169,6 +172,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             image_url: Some(encode_spaces(
                 &abs_url(base, img, "src").replace("/thumbnail/", "/original/"),
             )),
+            music_key: None,
         })
         .collect())
 }

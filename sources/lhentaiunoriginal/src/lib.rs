@@ -334,6 +334,7 @@ impl Source for LHentaiUnoriginal {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -367,6 +368,7 @@ impl Source for LHentaiUnoriginal {
                 index: i32::try_from(number - 1).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/api/media/{source}/{number}.jpg")),
+                music_key: None,
             })
             .collect())
     }

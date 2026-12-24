@@ -184,7 +184,11 @@ impl Source for Manhuashe {
         let mut manga = parse_details(manga, &doc, &base)?;
         manga.initialized = true;
         let chapters = parse_chapters(&doc, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -213,6 +217,7 @@ impl Source for Manhuashe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+                music_key: None,
             })
             .collect())
     }
@@ -278,6 +283,7 @@ fn parse_manga(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect::<Result<_, SourceError>>()?;
@@ -348,6 +354,7 @@ fn parse_details(manga: SManga, doc: &Html, base: &Url) -> Result<SManga, Source
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -362,6 +369,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect();
     chapters.reverse();

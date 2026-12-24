@@ -144,6 +144,7 @@ impl Source for Vgperson {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

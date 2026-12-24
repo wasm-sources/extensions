@@ -178,6 +178,7 @@ impl Source for Eggporncomics {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

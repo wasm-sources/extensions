@@ -310,6 +310,7 @@ fn manga_details(manga: &NManga) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -342,6 +343,7 @@ fn chapter_from(scan: &NChapter) -> SChapter {
             .updated_at
             .map_or(0, |updated| updated.saturating_mul(1000)),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -530,6 +532,7 @@ impl Source for Nicomanga {
                 .iter()
                 .map(chapter_from)
                 .collect(),
+            related: None,
         })
     }
 
@@ -560,6 +563,7 @@ impl Source for Nicomanga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect())
     }

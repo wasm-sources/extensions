@@ -209,6 +209,7 @@ impl Source for DesireScans {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let mut all = first.chapters;
@@ -225,6 +226,7 @@ impl Source for DesireScans {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 
@@ -260,6 +262,7 @@ impl Source for DesireScans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.to_owned()),
+                music_key: None,
             })
             .collect())
     }

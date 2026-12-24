@@ -585,6 +585,7 @@ impl Source for Xipimanhua {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 
@@ -634,6 +635,7 @@ impl Source for Xipimanhua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: base.join(path).ok().map(|url| url.to_string()),
+                music_key: None,
             })
             .collect())
     }

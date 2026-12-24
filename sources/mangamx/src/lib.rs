@@ -278,6 +278,7 @@ fn pages(encoded: &str) -> Result<Vec<Page>, SourceError> {
                 index,
                 url: String::new(),
                 image_url: Some(format!("{path}{file}")),
+                music_key: None,
             }
         })
         .collect())
@@ -444,7 +445,11 @@ impl Source for MangaMx {
                 }
             })
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {

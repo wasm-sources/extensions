@@ -407,6 +407,7 @@ impl Source for ReadComicsOnlineLol {
                 .iter()
                 .map(|issue| issue.to_s_chapter(&manga.url))
                 .collect(),
+            related: None,
         })
     }
 

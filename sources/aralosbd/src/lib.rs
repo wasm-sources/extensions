@@ -242,6 +242,7 @@ impl Source for AralosBD {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -272,6 +273,7 @@ impl Source for AralosBD {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/{link}")),
+                music_key: None,
             })
             .collect())
     }

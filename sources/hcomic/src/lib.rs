@@ -215,6 +215,7 @@ impl Source for HComic {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -247,6 +248,7 @@ impl Source for HComic {
                 index: i32::try_from(page).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{IMG_URL}/{media_id}/pages/{}", page + 1)),
+                music_key: None,
             })
             .collect())
     }
@@ -306,6 +308,7 @@ fn chapter_from(details: &SManga) -> Result<SChapter, SourceError> {
         scanlator: Some(category.to_owned()),
         date_upload: timestamp,
         memo: details.memo.clone(),
+        ..Default::default()
     })
 }
 

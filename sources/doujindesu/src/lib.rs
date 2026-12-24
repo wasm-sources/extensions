@@ -524,7 +524,11 @@ impl Source for Doujindesu {
             .collect();
         let mut manga = item.to_smanga(&self.base_url());
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -553,6 +557,7 @@ impl Source for Doujindesu {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url.into()),
+                    music_key: None,
                 }
             })
             .collect())

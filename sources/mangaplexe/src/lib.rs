@@ -188,6 +188,7 @@ fn entry_to_manga(figure: ElementRef<'_>, base: &Url) -> Result<SManga, SourceEr
         update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: serde_json::Map::new(),
+        ..Default::default()
     })
 }
 
@@ -281,6 +282,7 @@ impl Source for Mangaplexe {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let posts = self.get_posts(category.id).await?;
@@ -298,10 +300,12 @@ impl Source for Mangaplexe {
             scanlator: None,
             date_upload: dates::parse_datetime(&last.date_gmt),
             memo,
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -344,6 +348,7 @@ impl Source for Mangaplexe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(media.source_url.clone()),
+                music_key: None,
             })
             .collect())
     }

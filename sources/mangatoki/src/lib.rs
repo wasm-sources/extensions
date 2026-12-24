@@ -362,6 +362,7 @@ impl MangaDto {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(resolve(image_url, path)?),
+                    music_key: None,
                 })
             })
             .collect()
@@ -472,6 +473,7 @@ impl Source for Mangatoki {
         Ok(MangaUpdate {
             manga: dto.to_details(&image_url)?,
             chapters: vec![dto.to_chapter()],
+            related: None,
         })
     }
 

@@ -244,7 +244,11 @@ impl Source for MonochromeCms {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let api_url = self.current_api_url();
         let raw_chapters: Vec<Chapter> = self
@@ -257,6 +261,7 @@ impl Source for MonochromeCms {
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -294,6 +299,7 @@ impl Source for MonochromeCms {
                 image_url: Some(format!(
                     "{api_url}/media/{uuid}/{index}.jpg?version={version}"
                 )),
+                music_key: None,
             })
             .collect())
     }

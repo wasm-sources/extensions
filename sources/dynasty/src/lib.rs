@@ -249,6 +249,7 @@ impl Source for Dynasty {
                 ..details
             },
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -283,6 +284,7 @@ impl Source for Dynasty {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

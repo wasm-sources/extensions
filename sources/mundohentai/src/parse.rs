@@ -268,6 +268,7 @@ pub fn parse_pages(
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: response_url.to_owned(),
             image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+            music_key: None,
         })
         .collect())
 }

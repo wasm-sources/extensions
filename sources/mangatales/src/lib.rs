@@ -495,6 +495,7 @@ fn release_to_chapter(release: &ChapterRelease) -> SChapter {
         scanlator: Some(release.team_name.clone()),
         date_upload: parse_instant(&release.created_at).unwrap_or(0),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -650,6 +651,7 @@ impl Source for MangaTales {
         Ok(MangaUpdate {
             manga: details_to_smanga(&data.manga_data),
             chapters: sort_chapters(chapters),
+            related: None,
         })
     }
 
@@ -680,6 +682,7 @@ impl Source for MangaTales {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{CDN_URL}/uploads/releases/{path}")),
+                music_key: None,
             })
             .collect())
     }

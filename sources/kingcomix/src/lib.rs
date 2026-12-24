@@ -323,6 +323,7 @@ impl Source for KingComiX {
         Ok(MangaUpdate {
             manga: details,
             chapters: Self::parse_chapters(&doc, &url),
+            related: None,
         })
     }
 
@@ -356,6 +357,7 @@ impl Source for KingComiX {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 }
             })
             .collect())

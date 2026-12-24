@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::sync::LazyLock;
 
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ChapterThumbnail, MangasPage, Page, SChapter, SManga, SourceError};
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde::Deserialize;
@@ -434,10 +434,22 @@ pub fn parse_chapters(
             .select(&date_sel)
             .next()
             .map_or(0, |el| parse_date(&jsoup_text(el), now_ms));
+        let thumbnail = if is_livewire {
+            let livewire_thumb_sel = parse_selector("img[class*=aspect-]")?;
+            row.select(&livewire_thumb_sel)
+                .next()
+                .map(|el| abs_url(base, el, "src"))
+                .filter(|u| !u.is_empty())
+                .and_then(|u| ChapterThumbnail::clamped(u, 4.0 / 3.0))
+        } else {
+            element_image_url(row, base, "*[style*=background-image]", false)?
+                .and_then(|u| ChapterThumbnail::clamped(u, 1.0))
+        };
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
             date_upload,
+            thumbnail,
             ..SChapter::default()
         });
     }
@@ -474,6 +486,7 @@ pub fn parse_pages_v1(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> 
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: base.as_str().to_owned(),
                 image_url: Some(format!("{cdn}/{uid}")),
+                music_key: None,
             })
             .collect());
     }
@@ -486,6 +499,7 @@ pub fn parse_pages_v1(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> 
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: base.as_str().to_owned(),
             image_url: Some(img),
+            music_key: None,
         })
         .collect();
     Ok(pages)
@@ -536,6 +550,7 @@ pub fn parse_pages_livewire(doc: &Html) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(dto.path),
+            music_key: None,
         })
         .collect())
 }

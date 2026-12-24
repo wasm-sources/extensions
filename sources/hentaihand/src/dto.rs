@@ -45,6 +45,7 @@ impl PageListResponseDto {
                 index: p.page,
                 url: String::new(),
                 image_url: Some(p.source_url),
+                music_key: None,
             })
             .collect()
     }
@@ -67,6 +68,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_date(self.added_at.as_deref(), now_ms),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -78,6 +80,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_date(self.updated_at.as_deref(), now_ms),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -141,6 +144,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 

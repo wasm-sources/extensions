@@ -244,6 +244,7 @@ fn parse_chapters(doc: &Html, location: &Url) -> Result<Vec<SChapter>, SourceErr
         scanlator: None,
         date_upload,
         memo: serde_json::Map::new(),
+        ..Default::default()
     }])
 }
 
@@ -360,6 +361,7 @@ impl Source for HentaiFusion {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -398,6 +400,7 @@ impl Source for HentaiFusion {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

@@ -517,7 +517,11 @@ impl Source for PandaChaika {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let response = self
             .get(&format!("{BASE_URL}/api?archive={}", manga.url))
@@ -537,10 +541,12 @@ impl Source for PandaChaika {
             scanlator: None,
             date_upload: archive.posted.saturating_mul(1000),
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -580,6 +586,7 @@ impl Source for PandaChaika {
                         "https://127.0.0.1/#{}",
                         request.to_json().unwrap_or_default()
                     )),
+                    music_key: None,
                 }
             })
             .collect())

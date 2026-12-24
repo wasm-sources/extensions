@@ -226,6 +226,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_instant(self.created_at.as_ref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -547,6 +548,7 @@ impl Source for Kairatoon {
         Ok(MangaUpdate {
             manga: details,
             chapters: list,
+            related: None,
         })
     }
 
@@ -603,6 +605,7 @@ impl Source for Kairatoon {
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: base.join(path).ok().map(Into::into),
+                        music_key: None,
                     })
                     .collect())
             }

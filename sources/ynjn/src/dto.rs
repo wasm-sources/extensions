@@ -70,6 +70,7 @@ fn manga(id: i32, name: String, thumbnail_url: Option<String>) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -151,6 +152,7 @@ impl Episode {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::from_iter([("titleId".to_owned(), Value::String(title_id.to_owned()))]),
+            ..Default::default()
         }
     }
 }
@@ -169,6 +171,7 @@ impl ViewerData {
                 index: page.number,
                 url: String::new(),
                 image_url: Some(format!("{}#scramble", page.image_url)),
+                music_key: None,
             })
             .collect()
     }

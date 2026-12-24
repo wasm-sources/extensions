@@ -211,6 +211,7 @@ impl ChapterDto {
                     .or(self.created_at.as_deref()),
             ),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -413,6 +414,7 @@ impl KariKari {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.imagem_path),
+                music_key: None,
             })
             .collect())
     }
@@ -584,6 +586,7 @@ impl Source for KariKari {
         Ok(MangaUpdate {
             manga: work.obra.to_smanga(),
             chapters,
+            related: None,
         })
     }
 

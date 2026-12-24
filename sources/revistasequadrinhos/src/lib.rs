@@ -190,6 +190,7 @@ fn parse_manga_update(
     Ok(MangaUpdate {
         manga: details,
         chapters: vec![chapter],
+        related: None,
     })
 }
 
@@ -201,6 +202,7 @@ fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_url(base, anchor, "href")),
+            music_key: None,
         });
     }
     if !pages.is_empty() {
@@ -218,6 +220,7 @@ fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         });
     }
     Ok(pages)

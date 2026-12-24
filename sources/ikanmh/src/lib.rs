@@ -196,6 +196,7 @@ impl Source for Ikanmh {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

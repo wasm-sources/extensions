@@ -255,6 +255,7 @@ impl Source for MangaMAC {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -446,6 +446,7 @@ fn manga(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: serde_json::Map::new(),
+        ..Default::default()
     }
 }
 
@@ -515,7 +516,9 @@ fn parse_update(doc: &Html, base: &Url, path: &str) -> Result<MangaUpdate, Sourc
             date_upload: 0,
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }],
+        related: None,
     })
 }
 

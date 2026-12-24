@@ -3,8 +3,8 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use chrono::NaiveDateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ReadingMode, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use serde::Deserialize;
@@ -468,6 +468,7 @@ fn to_details(series: &Series<Details>, lang: &str) -> SManga {
         } else {
             1
         },
+        reading_mode: Some(ReadingMode::LongStrip),
         initialized: true,
         ..SManga::default()
     }
@@ -610,6 +611,7 @@ impl Source for Manta {
         Ok(MangaUpdate {
             manga: to_details(&series, self.lang()),
             chapters,
+            related: None,
         })
     }
 
@@ -654,6 +656,7 @@ impl Source for Manta {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect::<Vec<_>>();
         if previews.len() < images.len() {
@@ -661,6 +664,7 @@ impl Source for Manta {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(self.preview_end_url()),
+                music_key: None,
             });
         }
         Ok(pages)

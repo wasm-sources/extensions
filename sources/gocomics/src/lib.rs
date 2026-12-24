@@ -426,7 +426,11 @@ impl Source for GoComics {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -465,6 +469,7 @@ impl Source for GoComics {
             index: 0,
             url: String::new(),
             image_url: Some(meta.attr("content").unwrap_or_default().to_owned()),
+            music_key: None,
         }])
     }
 

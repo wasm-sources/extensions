@@ -123,6 +123,7 @@ pub fn details(doc: &Document) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -159,6 +160,7 @@ pub fn listing(doc: &Document) -> Result<Vec<SManga>, SourceError> {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -224,6 +226,7 @@ pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
                 chapter_number,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -246,6 +249,7 @@ pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             }
         })
         .collect())

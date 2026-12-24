@@ -695,7 +695,11 @@ impl Source for LectorTmoUnoriginal {
         }
         let mut manga = details(&doc, &base, manga)?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -730,6 +734,7 @@ impl Source for LectorTmoUnoriginal {
                     } else {
                         source
                     }),
+                    music_key: None,
                 }
             })
             .collect())

@@ -379,6 +379,7 @@ impl Vihentai {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             };
             if !chapters.iter().any(|existing| existing.url == chapter.url) {
                 chapters.push(chapter);
@@ -597,6 +598,7 @@ impl Source for Vihentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -633,6 +635,7 @@ impl Source for Vihentai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

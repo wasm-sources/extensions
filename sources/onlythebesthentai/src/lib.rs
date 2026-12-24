@@ -351,6 +351,7 @@ impl Source for OnlyTheBestHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -379,6 +380,7 @@ impl Source for OnlyTheBestHentai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(best_image_url(&base, image)),
+                music_key: None,
             })
             .collect())
     }

@@ -219,6 +219,7 @@ impl Source for Komikucom {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

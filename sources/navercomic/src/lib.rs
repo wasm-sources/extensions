@@ -6,8 +6,8 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use chrono::{FixedOffset, NaiveDate, TimeZone};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ResolvedResource, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Selector};
@@ -83,6 +83,8 @@ struct MangaChapter {
     service_date_description: String,
     subtitle: String,
     no: i64,
+    #[serde(default)]
+    bgm: bool,
 }
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
@@ -188,12 +190,35 @@ impl MangaChapter {
         let chapter_number = self.no as f32;
         SChapter {
             url: format!("/{subtype}/detail?titleId={title_id}&no={}", self.no),
-            name: self.subtitle.clone(),
+            name: if self.bgm {
+                format!("{} ♫", self.subtitle)
+            } else {
+                self.subtitle.clone()
+            },
             chapter_number,
             date_upload: parse_chapter_date(&self.service_date_description, now_ms),
+            has_music: self.bgm,
             ..SChapter::default()
         }
     }
+}
+
+fn parse_naver_title_id(raw: &str) -> Option<String> {
+    let parsed = Url::parse(raw).ok()?;
+    let host = parsed.host_str()?;
+    let base_host = Url::parse(BASE_URL).ok()?.host_str()?.to_owned();
+    if host.strip_prefix("m.").unwrap_or(host) != base_host {
+        return None;
+    }
+    if parsed.path_segments()?.next() != Some(SUBTYPE) {
+        return None;
+    }
+    let tid = parsed
+        .query_pairs()
+        .find(|(k, _)| k == "titleId")
+        .map(|(_, v)| v.into_owned())?;
+    tid.parse::<i64>().ok()?;
+    Some(tid)
 }
 
 fn title_id(url: &str) -> String {
@@ -376,6 +401,7 @@ impl Source for NaverComic {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -424,6 +450,11 @@ impl Source for NaverComic {
                 })
                 .collect();
         }
+        let music = doc
+            .select(&selector("audio#bgmPlayer source[src]")?)
+            .next()
+            .map(|el| abs_url(&base, el, "src"))
+            .filter(|url| !url.is_empty());
         Ok(urls
             .into_iter()
             .enumerate()
@@ -431,6 +462,7 @@ impl Source for NaverComic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: music.clone(),
             })
             .collect())
     }
@@ -469,6 +501,35 @@ impl Source for NaverComic {
             .await?
             .success()?
             .into_fetched())
+    }
+    async fn fetch_music(&self, page: &Page) -> Result<Fetched, SourceError> {
+        let url = page
+            .music_key
+            .as_deref()
+            .filter(|u| !u.is_empty())
+            .ok_or(SourceError::NotFound)?;
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
+    }
+
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        Ok(parse_naver_title_id(url).is_some())
+    }
+
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let title_id = parse_naver_title_id(url).ok_or(SourceError::NotFound)?;
+        let api_url = format!("{BASE_URL}/api/article/list/info?titleId={title_id}");
+        let parsed: Manga = self.read(&api_url).await?;
+        let mut manga = parsed.to_manga(SUBTYPE);
+        manga.initialized = true;
+        Ok(ResolvedResource::Manga {
+            manga,
+            chapter: None,
+        })
     }
 }
 

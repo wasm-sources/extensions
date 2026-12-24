@@ -16,48 +16,6 @@ fn parse_selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css:?}: {error:?}")))
 }
 
-pub struct RscDocument {
-    resolved: Vec<Value>,
-}
-
-impl RscDocument {
-    pub fn parse(body: &str) -> Self {
-        let mut chunk_cache = HashMap::new();
-        let mut model_cache = HashMap::new();
-        let payloads = extract_rsc_payloads(body, &mut chunk_cache, &mut model_cache);
-        let resolved = payloads
-            .into_iter()
-            .map(|payload| resolve_refs(&payload, &chunk_cache, &model_cache, &HashSet::new()))
-            .collect();
-        Self { resolved }
-    }
-
-    pub fn find(&self, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
-        for payload in &self.resolved {
-            if let Some(found) = find_value(payload, predicate) {
-                return Some(found);
-            }
-        }
-        None
-    }
-}
-
-pub fn extract_nextjs_response(
-    content_type: &str,
-    body: &str,
-    predicate: &dyn Fn(&Value) -> bool,
-) -> Result<Option<Value>, SourceError> {
-    if content_type.contains("text/x-component") {
-        Ok(RscDocument::parse(body).find(predicate))
-    } else if content_type.contains("text/html") {
-        extract_nextjs_html(body, predicate)
-    } else {
-        Err(SourceError::Other(format!(
-            "Unsupported Content-Type for Next.js extraction: {content_type}"
-        )))
-    }
-}
-
 pub fn extract_nextjs_html(
     html: &str,
     predicate: &dyn Fn(&Value) -> bool,

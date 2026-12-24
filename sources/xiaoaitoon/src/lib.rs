@@ -109,6 +109,7 @@ impl Xiaoaitoon {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(MangasPage {
@@ -140,6 +141,7 @@ impl Xiaoaitoon {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -175,6 +177,7 @@ impl Xiaoaitoon {
                 scanlator: None,
                 date_upload: parse_instant(date),
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -376,6 +379,7 @@ impl Source for Xiaoaitoon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -403,6 +407,7 @@ impl Source for Xiaoaitoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

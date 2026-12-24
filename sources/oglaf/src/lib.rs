@@ -65,6 +65,7 @@ impl Oglaf {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -138,11 +139,19 @@ impl Source for Oglaf {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, _) = self.get_doc(&absolute(&manga.url)).await?;
         let chapters = parse_chapters(&doc)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -184,6 +193,7 @@ impl Source for Oglaf {
                 index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             });
             match next {
                 Some(href) if is_next_url(&href) => url = absolute(&href),
@@ -243,6 +253,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect())
 }

@@ -29,6 +29,7 @@ impl Card {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -66,6 +67,7 @@ impl Chapter {
             scanlator: None,
             date_upload: self.published_at,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -154,6 +156,7 @@ impl Series {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 
@@ -193,6 +196,7 @@ impl Pages {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect()
     }

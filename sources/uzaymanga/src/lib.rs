@@ -160,15 +160,27 @@ impl UzayManga {
         let url = self.data_url(&manga.url)?;
         let Some(svelte) = self.get_svelte(&url).await? else {
             manga.initialized = true;
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         };
         let Some(root) = svelte.get_object(0) else {
             manga.initialized = true;
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         };
         let Some(series_obj) = svelte.resolve_object(root, "series") else {
             manga.initialized = true;
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         };
 
         let mut updated_manga = svelte
@@ -187,6 +199,7 @@ impl UzayManga {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

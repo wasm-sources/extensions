@@ -190,6 +190,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -321,6 +322,7 @@ pub fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, S
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(base, img, "data-src")),
+                music_key: None,
             })
             .collect());
     }
@@ -339,6 +341,7 @@ pub fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, S
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(abs_url(base, el, attr)),
+                    music_key: None,
                 }
             })
             .collect());
@@ -360,6 +363,7 @@ pub fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, S
             index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(resolved),
+            music_key: None,
         });
     }
     Ok(pages)

@@ -115,6 +115,7 @@ impl SeriesDto {
             update_strategy,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -166,6 +167,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.date(),
             memo,
+            ..Default::default()
         }
     }
 }

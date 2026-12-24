@@ -360,7 +360,11 @@ impl Source for FoolSlide {
             manga.thumbnail_url = self.resolve_cover(&base, cover).await?;
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

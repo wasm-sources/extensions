@@ -6,8 +6,8 @@ use std::sync::{Arc, LazyLock};
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterThumbnail, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use regex::Regex;
@@ -221,6 +221,7 @@ struct ChapterDto {
     id: String,
     titre: Option<String>,
     numero: f32,
+    thumb_url: Option<String>,
     created_at: Option<String>,
 }
 
@@ -251,6 +252,10 @@ impl ChapterDto {
             name,
             chapter_number: self.numero,
             date_upload,
+            thumbnail: self
+                .thumb_url
+                .as_deref()
+                .and_then(|u| ChapterThumbnail::clamped(u, 1.6)),
             ..SChapter::default()
         }
     }
@@ -544,6 +549,7 @@ impl Source for NebulaScans {
             return Ok(MangaUpdate {
                 manga: missing,
                 chapters: Vec::new(),
+                related: None,
             });
         };
         let updated_manga = if fetch_details {
@@ -564,6 +570,7 @@ impl Source for NebulaScans {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -613,6 +620,7 @@ impl Source for NebulaScans {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

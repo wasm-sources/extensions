@@ -123,6 +123,7 @@ fn manga_from_card(card: ElementRef<'_>, base: &Url) -> Option<SManga> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -175,6 +176,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -201,6 +203,7 @@ fn chapters_from_doc(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErro
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -281,6 +284,7 @@ impl Source for Tmohentaiunoriginal {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base)?,
             chapters: chapters_from_doc(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -304,6 +308,7 @@ impl Source for Tmohentaiunoriginal {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

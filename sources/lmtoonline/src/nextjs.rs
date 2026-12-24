@@ -33,13 +33,19 @@ pub struct NextJsDoc {
 impl NextJsDoc {
     #[must_use]
     pub fn parse(html: &str) -> Self {
-        let doc = Html::parse_document(html);
         let mut chunk_cache = HashMap::new();
         let mut model_cache = HashMap::new();
-        let mut payloads = extract_app_router_payloads(&doc, &mut chunk_cache, &mut model_cache);
-        if payloads.is_empty() {
-            payloads = extract_pages_router_payloads(&doc);
-        }
+        let payloads = if html.trim_start().starts_with('<') {
+            let doc = Html::parse_document(html);
+            let app = extract_app_router_payloads(&doc, &mut chunk_cache, &mut model_cache);
+            if app.is_empty() {
+                extract_pages_router_payloads(&doc)
+            } else {
+                app
+            }
+        } else {
+            extract_rsc_payloads(html, &mut chunk_cache, &mut model_cache)
+        };
         let resolved = payloads
             .iter()
             .map(|payload| resolve_refs(payload, &chunk_cache, &model_cache, &HashSet::new()))

@@ -410,6 +410,7 @@ impl Source for Thedrawplay {
             return Ok(MangaUpdate {
                 manga: comic,
                 chapters,
+                related: None,
             });
         }
         let (doc, base) = self.get_doc(Self::manga_url(&manga)).await?;
@@ -419,6 +420,7 @@ impl Source for Thedrawplay {
         Ok(MangaUpdate {
             manga: comic,
             chapters,
+            related: None,
         })
     }
 
@@ -486,6 +488,7 @@ impl Source for Thedrawplay {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

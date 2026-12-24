@@ -229,6 +229,7 @@ impl Source for HentaiSlayer {
         Ok(MangaUpdate {
             manga: series.manga,
             chapters,
+            related: None,
         })
     }
 

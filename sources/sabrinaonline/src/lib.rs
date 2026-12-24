@@ -62,6 +62,7 @@ impl SabrinaOnline {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -132,11 +133,19 @@ impl Source for SabrinaOnline {
         let mut manga = Self::manga();
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, base) = self.get_doc(format!("{BASE_URL}{ARCHIVE_URL}")).await?;
         let chapters = parse_chapters(&doc, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

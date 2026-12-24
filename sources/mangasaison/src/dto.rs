@@ -200,6 +200,7 @@ pub fn ranking_to_manga(ranking: &Ranking) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -216,6 +217,7 @@ pub fn hit_to_manga(hit: &Hit) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -272,6 +274,7 @@ pub fn title_to_manga(title: &BookTitle) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -309,6 +312,7 @@ pub fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
         scanlator: None,
         date_upload,
         memo,
+        ..Default::default()
     }
 }
 

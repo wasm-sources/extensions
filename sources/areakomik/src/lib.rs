@@ -98,6 +98,7 @@ impl AreaKomik {
                 update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let has_next_page = select_first(&document, "a.next.page-numbers")?.is_some();
@@ -258,6 +259,7 @@ impl Source for AreaKomik {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&document, &base)?,
+            related: None,
         })
     }
 
@@ -287,6 +289,7 @@ impl Source for AreaKomik {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }
@@ -372,6 +375,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -451,6 +455,7 @@ fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceEr
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)

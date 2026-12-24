@@ -295,6 +295,7 @@ impl Source for MangaXiaoSi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

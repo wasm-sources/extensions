@@ -148,7 +148,11 @@ impl Source for VinnieVeritas {
         if fetch_details {
             manga.initialized = true;
         }
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(&chapter.url).await?;
@@ -163,6 +167,7 @@ impl Source for VinnieVeritas {
                         .and_then(|s| base.join(s).ok())
                         .map_or_default(Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

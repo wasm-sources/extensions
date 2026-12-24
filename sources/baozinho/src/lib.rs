@@ -274,7 +274,11 @@ impl Source for Baozinho {
             manga = work.into_manga();
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

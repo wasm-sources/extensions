@@ -86,6 +86,7 @@ impl DennoMavo {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(mangas)
@@ -126,6 +127,7 @@ impl DennoMavo {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -159,6 +161,7 @@ impl DennoMavo {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -223,6 +226,7 @@ impl DennoMavo {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())
@@ -338,6 +342,7 @@ impl Source for DennoMavo {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

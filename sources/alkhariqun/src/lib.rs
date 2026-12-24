@@ -180,6 +180,7 @@ impl Source for Alkhariqun {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -206,6 +207,7 @@ impl Source for Alkhariqun {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/storage/{path}")),
+                music_key: None,
             })
             .collect())
     }

@@ -807,7 +807,11 @@ impl Source for MangaHome {
         let mut manga = details(&doc, &base, manga)?;
         manga.initialized = true;
         let chapters = Self::chapter_list(&doc, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -863,6 +867,7 @@ impl Source for MangaHome {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: url.to_string(),
                 image_url: None,
+                music_key: None,
             });
         }
         Ok(pages)

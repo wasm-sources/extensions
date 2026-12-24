@@ -171,6 +171,7 @@ fn manga_from_card(el: ElementRef<'_>, base: &str) -> Option<SManga> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -279,6 +280,7 @@ fn chapter_from_row(row: ElementRef<'_>, page_url: &str, now_ms: i64) -> Option<
         chapter_number: -1.0,
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -299,6 +301,7 @@ fn oneshot_chapter(manga: &SManga, doc: &Html, now_ms: i64) -> Option<SChapter> 
         chapter_number: -1.0,
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -389,6 +392,7 @@ impl Source for NekoHentai {
                     update_strategy: UpdateStrategy::AlwaysUpdate,
                     initialized: false,
                     memo: Map::new(),
+                    ..Default::default()
                 })
             })
             .collect();
@@ -481,6 +485,7 @@ impl Source for NekoHentai {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters: all_chapters,
+                related: None,
             });
         }
         for p in 2..=last_page {
@@ -499,6 +504,7 @@ impl Source for NekoHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters: all_chapters,
+            related: None,
         })
     }
 
@@ -532,6 +538,7 @@ impl Source for NekoHentai {
                     index: i32::try_from(index).unwrap_or(0),
                     url: String::new(),
                     image_url,
+                    music_key: None,
                 }
             })
             .collect();

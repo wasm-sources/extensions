@@ -239,6 +239,7 @@ impl Zing {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -269,6 +270,7 @@ impl Zing {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(out)
@@ -410,6 +412,7 @@ impl Source for Zing {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -496,6 +499,7 @@ impl Source for Zing {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

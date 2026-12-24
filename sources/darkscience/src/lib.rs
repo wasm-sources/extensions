@@ -208,7 +208,11 @@ impl Source for DarkScience {
     ) -> Result<MangaUpdate, SourceError> {
         self.init_manga(&mut manga);
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let mut ch_last = 0.0_f32;
         let (mut chapter_list, mut next) = {
@@ -228,6 +232,7 @@ impl Source for DarkScience {
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -259,6 +264,7 @@ impl Source for DarkScience {
             index: 0,
             url: String::new(),
             image_url: Some(image_url.to_owned()),
+            music_key: None,
         }])
     }
 

@@ -478,6 +478,7 @@ impl MangaThemesia {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

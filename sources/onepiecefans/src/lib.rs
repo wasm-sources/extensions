@@ -180,7 +180,11 @@ impl Source for Onepiecefans {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let numbers: Vec<String> = self
             .get_json(&format!(
@@ -196,7 +200,11 @@ impl Source for Onepiecefans {
                 ..SChapter::default()
             })
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -232,6 +240,7 @@ impl Source for Onepiecefans {
                     number,
                     &file,
                 )),
+                music_key: None,
             })
             .collect())
     }

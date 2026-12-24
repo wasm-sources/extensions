@@ -303,6 +303,7 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -492,6 +493,7 @@ impl Source for Hachiraw {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -520,6 +522,7 @@ impl Source for Hachiraw {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: abs_url(&final_url, img, "src"),
+                music_key: None,
             })
             .collect();
         Ok(pages)

@@ -208,7 +208,11 @@ impl Source for PunkRecords {
                 })
                 .collect()
         });
-        Ok(MangaUpdate { manga: m, chapters })
+        Ok(MangaUpdate {
+            manga: m,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (m, ch) = c
@@ -226,6 +230,7 @@ impl Source for PunkRecords {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: string(p, "coloredUrl").or_else(|| string(p, "url")),
+                    music_key: None,
                 })
                 .collect()
         }))

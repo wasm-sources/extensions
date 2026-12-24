@@ -430,6 +430,7 @@ impl Source for XManga {
                 .into_iter()
                 .map(Chapter::into_chapter)
                 .collect(),
+            related: None,
         })
     }
 

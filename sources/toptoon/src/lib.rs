@@ -470,7 +470,11 @@ impl Source for Toptoon {
         let (document, base) = self.get_document(&Self::manga_url(&manga)).await?;
         apply_details(&mut manga, &document, &base)?;
         let chapters = parse_chapters(&document, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -496,6 +500,7 @@ impl Source for Toptoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "data-src")),
+                music_key: None,
             })
             .collect())
     }

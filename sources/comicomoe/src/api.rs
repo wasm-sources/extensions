@@ -315,6 +315,7 @@ impl Comicomoe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page_image_url(&session, chapter_id, index)?.to_string()),
+                music_key: None,
             });
         }
         self.cache_session(chapter_id, session);

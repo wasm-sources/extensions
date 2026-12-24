@@ -576,6 +576,7 @@ impl Source for Ninkocomics {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -617,6 +618,7 @@ impl Source for Ninkocomics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_string()),
+                music_key: None,
             });
         }
         Ok(out)

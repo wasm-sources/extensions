@@ -117,6 +117,7 @@ impl ComicNettai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{image_url}#{json}")),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -462,6 +463,7 @@ impl Source for ComicNettai {
                 return Ok(MangaUpdate {
                     manga: details,
                     chapters,
+                    related: None,
                 });
             }
             (
@@ -478,6 +480,7 @@ impl Source for ComicNettai {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 

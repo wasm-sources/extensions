@@ -150,6 +150,7 @@ impl Source for HentaiKun {
         Ok(MangaUpdate {
             manga: parse_details(&document, &base)?,
             chapters: parse_chapters(&document, &base)?,
+            related: None,
         })
     }
 
@@ -194,6 +195,7 @@ impl Source for HentaiKun {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }
@@ -302,6 +304,7 @@ fn listing_manga(base: &Url, anchor: ElementRef<'_>, thumbnail_url: Option<Strin
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -341,6 +344,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -400,6 +404,7 @@ fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceEr
             scanlator: None,
             date_upload: date_text.as_deref().map_or(0, parse_date),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)

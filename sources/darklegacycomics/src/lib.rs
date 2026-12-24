@@ -67,6 +67,7 @@ impl DarkLegacyComics {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
     }
@@ -133,7 +134,11 @@ impl Source for DarkLegacyComics {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let updated = if manga.url == ARCHIVE_URL {
             let (doc, _) = self.get_doc(format!("{BASE_URL}{ARCHIVE_URL}")).await?;
@@ -144,6 +149,7 @@ impl Source for DarkLegacyComics {
         Ok(MangaUpdate {
             manga,
             chapters: updated,
+            related: None,
         })
     }
 
@@ -170,6 +176,7 @@ impl Source for DarkLegacyComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

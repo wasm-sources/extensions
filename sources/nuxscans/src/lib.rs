@@ -230,6 +230,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 scanlator: None,
                 date_upload: 0,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             }
         })
         .collect();
@@ -356,7 +357,11 @@ impl Source for NuxScans {
         parse_details(&doc, &base, &mut manga)?;
         manga.initialized = true;
         let chapters = parse_chapters(&doc, &base)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -389,6 +394,7 @@ impl Source for NuxScans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "src")),
+                music_key: None,
             })
             .collect();
         Ok(pages)

@@ -199,6 +199,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -354,7 +355,11 @@ impl Source for TheGioiTruyen {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let page_url = Self::manga_url(&manga);
         let (doc, base) = self.get_doc(&page_url).await?;
@@ -368,7 +373,11 @@ impl Source for TheGioiTruyen {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -395,6 +404,7 @@ impl Source for TheGioiTruyen {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: abs_url(&base, img, "src"),
+                music_key: None,
             })
             .collect())
     }

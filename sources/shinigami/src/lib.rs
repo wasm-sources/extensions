@@ -269,6 +269,7 @@ fn to_chapter(item: &ShinigamiChapterListDataDto) -> SChapter {
         scanlator: None,
         date_upload: parse_instant(&item.date),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -545,6 +546,7 @@ impl Source for Shinigami {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -582,6 +584,7 @@ impl Source for Shinigami {
                     "{}{}{image}",
                     pages.base_url, pages.chapter_page.path
                 )),
+                music_key: None,
             })
             .collect())
     }

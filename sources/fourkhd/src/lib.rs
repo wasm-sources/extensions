@@ -329,6 +329,7 @@ impl Source for FourKHD {
         Ok(MangaUpdate {
             manga: manga_from_post(post, BASE_URL),
             chapters: vec![chapter_from_post(post)],
+            related: None,
         })
     }
 
@@ -359,6 +360,7 @@ impl Source for FourKHD {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }

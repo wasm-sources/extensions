@@ -438,6 +438,7 @@ impl Source for BDplus {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -469,6 +470,7 @@ impl Source for BDplus {
                 } else {
                     format!("{tome_url}/{}", page.url)
                 }),
+                music_key: None,
             })
             .collect())
     }

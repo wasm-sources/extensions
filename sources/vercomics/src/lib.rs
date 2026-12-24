@@ -248,6 +248,7 @@ impl Source for VerComics {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

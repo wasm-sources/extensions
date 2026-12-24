@@ -177,6 +177,7 @@ impl OlympusScanlation {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect())
     }
@@ -243,6 +244,7 @@ fn to_manga(manga: &MangaData) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -259,6 +261,7 @@ fn to_latest_manga(manga: &crate::dto::LatestManga) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -416,6 +419,7 @@ impl Source for OlympusScanlation {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -453,6 +457,7 @@ impl Source for OlympusScanlation {
                     base.join(img.attr("src").unwrap_or_default())
                         .map_or_default(Into::into),
                 ),
+                music_key: None,
             })
             .collect())
     }

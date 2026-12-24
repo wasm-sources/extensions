@@ -198,6 +198,7 @@ impl Source for Okutoon {
         Ok(MangaUpdate {
             manga: details,
             chapters: series.to_chapters(),
+            related: None,
         })
     }
 
@@ -234,6 +235,7 @@ impl Source for Okutoon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

@@ -477,6 +477,7 @@ pub fn parse_pages(
                     index,
                     url: String::new(),
                     image_url: Some(abs_url(base, img, "src")),
+                    music_key: None,
                 });
             }
         }
@@ -495,6 +496,7 @@ pub fn parse_pages(
             index,
             url: page_url.to_owned(),
             image_url,
+            music_key: None,
         });
     }
     Ok(pages)

@@ -338,6 +338,7 @@ impl Source for FMReader {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

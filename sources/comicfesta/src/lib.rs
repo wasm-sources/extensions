@@ -273,6 +273,7 @@ impl Source for Comicfesta {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

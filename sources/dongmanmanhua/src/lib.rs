@@ -7,10 +7,11 @@ use std::sync::{Arc, LazyLock};
 use async_trait::async_trait;
 use chrono::{Datelike, Local, NaiveDate, TimeZone, Weekday};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ResolvedResource, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
+use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -63,6 +64,12 @@ static CHAPTER_SUBJECT: LazyLock<Option<Selector>> =
 static LINK: LazyLock<Option<Selector>> = LazyLock::new(|| Selector::parse("a").ok());
 static CHAPTER_DATE: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("span.date").ok());
+static CHAPTER_BGM: LazyLock<Option<Selector>> =
+    LazyLock::new(|| Selector::parse("em.ico_bgm").ok());
+static AUDIO_SCRIPT: LazyLock<Option<Selector>> =
+    LazyLock::new(|| Selector::parse("div#naverAudioPlayer script").ok());
+static BGM_REGEX: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r#"\bsource\s*:\s*["']([^"']+)["']"#).ok());
 static PAGE_IMAGE: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("div#_imageList > img").ok());
 
@@ -380,10 +387,13 @@ fn chapter_from_element(element: ElementRef<'_>, base: &Url) -> Result<SChapter,
         .next()
         .ok_or_else(|| SourceError::Other("missing chapter link".to_owned()))?;
     let date = element.select(date_selector).next().map(jsoup_text);
+    let bgm_selector = selector(&CHAPTER_BGM, "em.ico_bgm")?;
+    let has_music = element.select(bgm_selector).next().is_some();
     Ok(SChapter {
         name,
         url: strip_domain(&abs_url(base, link, "href")),
         date_upload: parse_date(date.as_deref()),
+        has_music,
         ..SChapter::default()
     })
 }
@@ -430,6 +440,47 @@ fn status(aside: Option<ElementRef<'_>>) -> Result<i32, SourceError> {
     } else {
         0
     })
+}
+
+fn extract_bgm_url(document: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+    let script_sel = selector(&AUDIO_SCRIPT, "div#naverAudioPlayer script")?;
+    let Some(regex) = BGM_REGEX.as_ref() else {
+        return Ok(None);
+    };
+    for script in document.select(script_sel) {
+        let data: String = script.text().collect();
+        if !data.contains("prismplayer") {
+            continue;
+        }
+        if let Some(raw) = regex
+            .captures(&data)
+            .and_then(|c| c.get(1))
+            .map(|m| m.as_str())
+        {
+            return Ok(base.join(raw).ok().map(String::from));
+        }
+    }
+    Ok(None)
+}
+
+fn parse_dongman_list_url(raw: &str) -> Option<String> {
+    let parsed = Url::parse(raw).ok()?;
+    let base = Url::parse(BASE_URL).ok()?;
+    if parsed.host_str() != base.host_str() {
+        return None;
+    }
+    if parsed.path_segments()?.next_back() != Some("list") {
+        return None;
+    }
+    let title_no = parsed
+        .query_pairs()
+        .find(|(k, _)| k == "title_no")
+        .map(|(_, v)| v.into_owned())?;
+    let mut out = base.join(parsed.path()).ok()?;
+    out.query_pairs_mut()
+        .clear()
+        .append_pair("title_no", &title_no);
+    Some(out.to_string())
 }
 
 fn manga_details(document: &Html) -> Result<SManga, SourceError> {
@@ -626,6 +677,7 @@ impl Source for DongmanManhua {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -644,8 +696,9 @@ impl Source for DongmanManhua {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (document, _) = self.get_document(Self::chapter_url(chapter)).await?;
+        let (document, base) = self.get_document(Self::chapter_url(chapter)).await?;
         let image_selector = selector(&PAGE_IMAGE, "div#_imageList > img")?;
+        let music = extract_bgm_url(&document, &base)?;
         Ok(document
             .select(image_selector)
             .enumerate()
@@ -653,6 +706,7 @@ impl Source for DongmanManhua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.attr("data-url").unwrap_or_default().to_owned()),
+                music_key: music.clone(),
             })
             .collect())
     }
@@ -676,6 +730,31 @@ impl Source for DongmanManhua {
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
+    }
+
+    async fn fetch_music(&self, page: &Page) -> Result<Fetched, SourceError> {
+        let url = page
+            .music_key
+            .as_deref()
+            .filter(|u| !u.is_empty())
+            .ok_or(SourceError::NotFound)?;
+        self.fetch_to_file(url).await
+    }
+
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        Ok(parse_dongman_list_url(url).is_some())
+    }
+
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let list_url = parse_dongman_list_url(url).ok_or(SourceError::NotFound)?;
+        let (document, _) = self.get_document(list_url.clone()).await?;
+        let mut manga = manga_details(&document)?;
+        manga.url = strip_domain(&list_url);
+        manga.initialized = true;
+        Ok(ResolvedResource::Manga {
+            manga,
+            chapter: None,
+        })
     }
 }
 

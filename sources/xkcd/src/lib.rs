@@ -889,7 +889,11 @@ impl Source for Xkcd {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -946,11 +950,13 @@ impl Source for Xkcd {
                 index: 0,
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             },
             Page {
                 index: 1,
                 url: String::new(),
                 image_url: Some(text_interceptor_url(&first_text, &second_text)),
+                music_key: None,
             },
         ])
     }

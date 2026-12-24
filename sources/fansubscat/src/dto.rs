@@ -77,6 +77,7 @@ impl PageDto {
             index,
             url: String::new(),
             image_url: Some(self.url),
+            music_key: None,
         }
     }
 }

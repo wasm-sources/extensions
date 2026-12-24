@@ -202,6 +202,7 @@ impl Source for Toon11 {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -238,6 +239,7 @@ impl Source for Toon11 {
                     Some(fallback) => format!("https:{image}#https:{fallback}"),
                     None => format!("https:{image}"),
                 }),
+                music_key: None,
             })
             .collect())
     }

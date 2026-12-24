@@ -267,6 +267,7 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -310,6 +311,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -462,6 +464,7 @@ impl Source for OTranslations {
         Ok(MangaUpdate {
             manga: parse_details(&manga, &doc, &base)?,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -505,6 +508,7 @@ impl Source for OTranslations {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.to_string()),
+                    music_key: None,
                 })
             })
             .collect()

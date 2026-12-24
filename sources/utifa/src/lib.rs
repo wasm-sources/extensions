@@ -378,6 +378,7 @@ impl Source for Utifa {
                 .rev()
                 .map(dto::ChapterDto::to_schapter)
                 .collect(),
+            related: None,
         })
     }
 
@@ -406,6 +407,7 @@ impl Source for Utifa {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{api}{}#{}", file.url, chapter.url)),
+                music_key: None,
             })
             .collect())
     }

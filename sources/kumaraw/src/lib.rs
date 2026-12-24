@@ -303,6 +303,7 @@ fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceEr
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -352,6 +353,7 @@ fn parse_page_list(html: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(image_url),
+            music_key: None,
         });
     }
     Ok(pages)
@@ -509,6 +511,7 @@ impl Source for Kumaraw {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

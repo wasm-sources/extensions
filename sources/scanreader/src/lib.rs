@@ -185,7 +185,11 @@ impl ScanReader {
             Vec::new()
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     pub async fn manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {

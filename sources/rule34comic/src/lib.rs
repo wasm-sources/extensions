@@ -154,6 +154,7 @@ impl Rule34Comic {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         let has_next_page = doc.select(&next_sel).next().is_some();
@@ -238,6 +239,7 @@ impl Rule34Comic {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -419,6 +421,7 @@ impl Source for Rule34Comic {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         };
         let chapter = SChapter {
             url: manga.url,
@@ -427,10 +430,12 @@ impl Source for Rule34Comic {
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -457,6 +462,7 @@ impl Source for Rule34Comic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, link, "href")),
+                music_key: None,
             })
             .collect())
     }

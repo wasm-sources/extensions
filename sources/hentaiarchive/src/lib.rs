@@ -240,6 +240,7 @@ impl Source for HentaiArchive {
         Ok(MangaUpdate {
             manga: m,
             chapters: vec![chapter],
+            related: None,
         })
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -251,6 +252,7 @@ impl Source for HentaiArchive {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(absolute(&base, e, "href")),
+                music_key: None,
             })
             .collect())
     }

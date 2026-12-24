@@ -496,7 +496,11 @@ impl Source for Ninegrid {
             chapters
         };
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -523,6 +527,7 @@ impl Source for Ninegrid {
                 index: page.index,
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }

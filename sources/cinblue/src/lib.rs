@@ -246,6 +246,7 @@ impl Source for CinBlue {
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![to_chapter(&book)],
+            related: None,
         })
     }
 
@@ -272,6 +273,7 @@ impl Source for CinBlue {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.t.clone()),
+                music_key: None,
             })
             .collect())
     }

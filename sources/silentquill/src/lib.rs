@@ -320,6 +320,7 @@ impl Source for SilentQuill {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
     async fn urls(
@@ -346,6 +347,7 @@ impl Source for SilentQuill {
                     index: i32::try_from(i).ok()?,
                     url: String::new(),
                     image_url: Some(format!("{BASE}{}", v["url"].as_str()?)),
+                    music_key: None,
                 })
             })
             .collect())

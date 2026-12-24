@@ -370,6 +370,7 @@ pub fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, Sou
                     index,
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 });
             }
         }
@@ -387,6 +388,7 @@ pub fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, Sou
                     index,
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 });
             }
         }
@@ -412,6 +414,7 @@ pub fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, Sou
                 index,
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             });
         }
     }

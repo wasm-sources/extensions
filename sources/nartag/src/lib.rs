@@ -379,6 +379,7 @@ fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 } else {
                     source
                 }),
+                music_key: None,
             }
         })
         .collect())
@@ -681,6 +682,7 @@ impl Source for Rncalation {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 

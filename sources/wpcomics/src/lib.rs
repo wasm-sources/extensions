@@ -370,7 +370,11 @@ impl Source for WpComics {
     ) -> Result<MangaUpdate, SourceError> {
         if !fetch_details && self.config.use_chapter_list_api {
             let chapters = self.fetch_chapter_list_api(&manga).await?;
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (updated_manga, html_chapters) = {
             let (doc, base) = self.get_doc(self.manga_url(&manga)).await?;
@@ -393,6 +397,7 @@ impl Source for WpComics {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters,
+            related: None,
         })
     }
 

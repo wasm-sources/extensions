@@ -148,6 +148,7 @@ fn page_with_fragment(page_url: &Url, fragment: &str, index: usize) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(url.to_string()),
+        music_key: None,
     }
 }
 

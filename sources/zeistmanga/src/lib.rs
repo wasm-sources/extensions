@@ -319,6 +319,7 @@ impl ZeistManga {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -352,6 +353,7 @@ impl ZeistManga {
         Ok(MangaUpdate {
             manga: details,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -813,6 +815,7 @@ impl Source for ZeistManga {
             return Ok(MangaUpdate {
                 manga: updated_manga,
                 chapters: updated_chapters,
+                related: None,
             });
         }
         let (url, updated_manga, yokai_downloads) = {
@@ -850,6 +853,7 @@ impl Source for ZeistManga {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -880,6 +884,7 @@ impl Source for ZeistManga {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(abs_url(&base, img, "src")),
+                    music_key: None,
                 })
                 .collect());
         }
@@ -902,6 +907,7 @@ impl Source for ZeistManga {
                         index: i32::try_from(index).unwrap_or(i32::MAX),
                         url: String::new(),
                         image_url: Some(blogger_original_size(&abs_url(&base, img, "src"))?),
+                        music_key: None,
                     })
                 })
                 .collect();

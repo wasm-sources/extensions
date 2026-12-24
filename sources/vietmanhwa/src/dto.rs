@@ -51,6 +51,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -125,6 +126,7 @@ impl MangaDetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -185,6 +187,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: self.published_at.unwrap_or(0),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -213,6 +216,7 @@ impl ReaderDto {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect()
     }

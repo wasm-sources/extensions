@@ -189,6 +189,7 @@ impl Source for YaoiMangaOnline {
         Ok(MangaUpdate {
             manga,
             chapters: doc.chapters()?,
+            related: None,
         })
     }
 

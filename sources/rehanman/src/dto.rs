@@ -123,6 +123,7 @@ impl Entry {
                 date_upload: 0,
                 scanlator: None,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             })
             .collect();
         chapters.reverse();

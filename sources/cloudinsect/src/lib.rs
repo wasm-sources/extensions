@@ -167,6 +167,7 @@ impl Source for Cloudinsect {
         Ok(MangaUpdate {
             manga: parse_manga(&body, BASE_URL, &data_attr)?,
             chapters: parse_chapters(&body, &base, &data_attr)?,
+            related: None,
         })
     }
 

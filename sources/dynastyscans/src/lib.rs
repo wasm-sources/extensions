@@ -202,6 +202,7 @@ impl Source for DynastyScans {
                     index,
                     url: String::new(),
                     image_url: Some(absolute(&img.url)?.into()),
+                    music_key: None,
                 })
             })
             .collect()

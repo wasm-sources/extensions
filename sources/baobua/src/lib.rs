@@ -263,6 +263,7 @@ impl Source for BaoBua {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -291,6 +292,7 @@ impl Source for BaoBua {
                     index: i32::try_from(offset + index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url,
+                    music_key: None,
                 });
             }
             let next = document

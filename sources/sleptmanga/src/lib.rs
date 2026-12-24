@@ -169,6 +169,7 @@ impl SeriesChapterDto {
                     .map(|date| date.strip_prefix("$D").unwrap_or(date)),
             ),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -297,6 +298,7 @@ impl SleptManga {
                 } else {
                     format!("{BASE_URL}{}", image.url)
                 }),
+                music_key: None,
             })
             .collect())
     }
@@ -524,6 +526,7 @@ impl Source for SleptManga {
         Ok(MangaUpdate {
             manga: series.to_smanga(&manga),
             chapters: series.to_schapter_list(&encoded_path),
+            related: None,
         })
     }
 

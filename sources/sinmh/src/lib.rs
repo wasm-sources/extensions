@@ -178,6 +178,7 @@ impl Source for SinMh {
         Ok(MangaUpdate {
             manga: parse::details(&document, &base)?,
             chapters: parse::chapters(&document, &base, self.site.reverse_chapters)?,
+            related: None,
         })
     }
 

@@ -92,6 +92,7 @@ impl HManga {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo,
+            ..Default::default()
         }
     }
 }

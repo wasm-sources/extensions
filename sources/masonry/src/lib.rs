@@ -239,6 +239,7 @@ impl Source for Masonry {
                 chapter_number: -1.0,
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 

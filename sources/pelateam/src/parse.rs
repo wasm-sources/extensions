@@ -94,6 +94,7 @@ pub fn parse_series(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceEr
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -169,6 +170,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             date_upload,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -210,6 +212,7 @@ pub fn parse_page_images(doc: &Html, chapter_url: &Url) -> Vec<Page> {
                 .get(1)
                 .and_then(|path| chapter_url.join(path.as_str()).ok())
                 .map(Into::into),
+            music_key: None,
         })
         .collect()
 }

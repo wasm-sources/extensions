@@ -132,6 +132,7 @@ impl DetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -157,6 +158,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: date_upload(self.added_at.as_deref()),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

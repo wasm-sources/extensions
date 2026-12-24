@@ -339,6 +339,7 @@ impl Source for Cuutruyen {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -369,6 +370,7 @@ impl Source for Cuutruyen {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url_with_drm()),
+                music_key: None,
             })
             .collect())
     }

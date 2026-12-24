@@ -180,6 +180,7 @@ fn parse_pages(text: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(resolve_src(&base, image.attr("src").unwrap_or(""))),
+            music_key: None,
         })
         .collect())
 }
@@ -267,10 +268,12 @@ impl Source for BaraMangaOnline {
             scanlator: None,
             date_upload: parse_date(post.date_gmt()),
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 

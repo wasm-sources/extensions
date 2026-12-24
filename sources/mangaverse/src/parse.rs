@@ -114,6 +114,7 @@ pub fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
             index,
             url: String::new(),
             image_url: Some(abs_attr(base, img, "data-src")),
+            music_key: None,
         })
         .collect())
 }

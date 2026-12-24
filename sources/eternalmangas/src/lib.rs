@@ -553,6 +553,7 @@ fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 } else {
                     data_src
                 }),
+                music_key: None,
             }
         })
         .collect())
@@ -631,6 +632,7 @@ impl Source for EternalMangas {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &manga)?,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 

@@ -255,6 +255,7 @@ fn make_manga(title: String, url: &str, thumbnail_url: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -398,6 +399,7 @@ fn parse_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceError>
             chapter_number,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     if chapters.is_empty() {
@@ -497,6 +499,7 @@ impl Source for MangabzTheme {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -535,6 +538,7 @@ impl Source for MangabzTheme {
                 index,
                 url: format!("{prefix}{}#{page_count}", index + 1),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }
@@ -632,6 +636,7 @@ mod tests {
             chapter_number: 2.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         };
         let chapter_id = chapter
             .url

@@ -95,6 +95,7 @@ pub fn browse_page(doc: &Html) -> Result<MangasPage, SourceError> {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     let nav_sel = sel("nav a")?;
@@ -267,5 +268,6 @@ pub fn details(doc: &Html, series: &SeriesLdDto) -> Result<SManga, SourceError> 
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }

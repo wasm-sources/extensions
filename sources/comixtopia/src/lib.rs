@@ -186,6 +186,7 @@ impl ChapterDto {
                 .map_or(0, |date| date.timestamp_millis()),
             scanlator: Some(self.translator.clone()).filter(|value| !value.trim().is_empty()),
             memo,
+            ..Default::default()
         }
     }
 }
@@ -522,6 +523,7 @@ impl Source for ComixTopia {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -558,6 +560,7 @@ impl Source for ComixTopia {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_owned()),
+                music_key: None,
             })
             .collect())
     }

@@ -554,6 +554,7 @@ impl Source for Cookmana {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -578,6 +579,7 @@ impl Source for Cookmana {
                     data.folder3,
                     item.rsplit('/').next().unwrap_or_default()
                 )),
+                music_key: None,
             })
             .collect())
     }

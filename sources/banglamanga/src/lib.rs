@@ -228,6 +228,7 @@ impl Source for BanglaManga {
                 scanlator: None,
                 date_upload: parse_date(&chapter.publish_at),
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect();
         chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
@@ -236,6 +237,7 @@ impl Source for BanglaManga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -307,6 +309,7 @@ impl Source for BanglaManga {
                 index: i32::try_from(idx).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }

@@ -132,6 +132,7 @@ pub fn parse_details(doc: &Html, removed_manga_error: bool) -> Result<SManga, So
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo,
+        ..Default::default()
     })
 }
 
@@ -206,6 +207,7 @@ pub fn parse_pages_html(doc: &Html) -> Result<Vec<Page>, SourceError> {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             }
         })
         .collect())

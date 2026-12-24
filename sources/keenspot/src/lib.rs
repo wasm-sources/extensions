@@ -196,12 +196,14 @@ impl Source for TwoKinds {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let archive = self.fetch_archive().await?;
         Ok(MangaUpdate {
             manga: details,
             chapters: Self::chapter_list(&archive, &manga)?,
+            related: None,
         })
     }
 
@@ -225,6 +227,7 @@ impl Source for TwoKinds {
                 index: 0,
                 url: format!("{BASE_URL}/comic/{page}/"),
                 image_url: None,
+                music_key: None,
             }]);
         }
         let first_page = chapter.url.split_once('-').map_or("", |(_, page)| page);
@@ -241,6 +244,7 @@ impl Source for TwoKinds {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: format!("{BASE_URL}/comic/{}/", page.url),
                 image_url: None,
+                music_key: None,
             })
             .collect())
     }

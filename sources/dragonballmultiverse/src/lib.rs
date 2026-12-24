@@ -133,7 +133,11 @@ impl Source for Dragonballmultiverse {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let document = self
             .fetch_document(format!("{BASE_URL}{}", manga.url))
@@ -141,6 +145,7 @@ impl Source for Dragonballmultiverse {
         Ok(MangaUpdate {
             manga,
             chapters: parse::chapters(&document)?,
+            related: None,
         })
     }
 

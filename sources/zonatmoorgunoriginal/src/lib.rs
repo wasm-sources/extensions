@@ -215,6 +215,7 @@ impl Source for Zonatmoorgunoriginal {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse::chapters(&doc)?,
+            related: None,
         })
     }
 

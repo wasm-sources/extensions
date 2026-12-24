@@ -193,6 +193,7 @@ pub fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
             index,
             url: String::new(),
             image_url: Some(el.attr("src").unwrap_or("").to_owned()),
+            music_key: None,
         });
     }
     Ok(pages)

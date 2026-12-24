@@ -392,6 +392,7 @@ fn parse_chapters(document: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>
                 now,
             ),
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -565,7 +566,11 @@ impl Source for TruyenHentai18 {
         apply_details(&mut manga, &document, &base)?;
         let chapters = parse_chapters(&document, &base, (self.now)())?;
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -592,6 +597,7 @@ impl Source for TruyenHentai18 {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url(&base, image)),
+                music_key: None,
             })
             .collect())
     }

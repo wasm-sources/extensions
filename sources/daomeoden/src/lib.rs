@@ -201,6 +201,7 @@ impl Source for DaoMeoDen {
                     ..manga
                 },
                 chapters,
+                related: None,
             });
         };
         let details = if fetch_details {
@@ -219,6 +220,7 @@ impl Source for DaoMeoDen {
                 ..details
             },
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -252,6 +254,7 @@ impl Source for DaoMeoDen {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.clone(),
                 image_url: Some(image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

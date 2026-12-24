@@ -155,6 +155,7 @@ impl Source for PandaSuki {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

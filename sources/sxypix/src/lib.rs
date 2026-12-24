@@ -390,6 +390,7 @@ impl Source for SxyPix {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         };
         let mut memo = serde_json::Map::new();
         memo.insert(IMAGE_HOST_KEY.to_owned(), Value::String(gallery.image_host));
@@ -404,10 +405,12 @@ impl Source for SxyPix {
             scanlator: None,
             date_upload: gallery.date_upload,
             memo,
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -446,6 +449,7 @@ impl Source for SxyPix {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(picture.original_url),
+                music_key: None,
             })
             .collect())
     }

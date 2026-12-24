@@ -102,6 +102,7 @@ fn empty_manga(url: String, title: String) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -162,6 +163,7 @@ pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -178,6 +180,7 @@ pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: abs_attr(&doc.base, link, "href"),
             image_url: None,
+            music_key: None,
         })
         .collect())
 }

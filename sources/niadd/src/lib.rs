@@ -534,6 +534,7 @@ impl Source for Niadd {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -565,6 +566,7 @@ impl Source for Niadd {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{url}#{chapter_url}|{is_original}|{index}")),
+                music_key: None,
             })
             .collect())
     }
@@ -827,6 +829,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -861,6 +864,7 @@ fn parse_chapters(
             scanlator: None,
             date_upload: parse_date(date.as_deref(), now_ms),
             memo,
+            ..Default::default()
         });
     }
     Ok(chapters)

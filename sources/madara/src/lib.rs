@@ -403,10 +403,48 @@ impl Madara {
         Ok(url)
     }
 
+    fn under_home_archive_path(&self, path: &str) -> String {
+        let Some(archive_path) = self
+            .home_archive_path
+            .lock()
+            .ok()
+            .and_then(|cached| cached.clone())
+        else {
+            return path.to_owned();
+        };
+        let segment = archive_path.trim_matches('/');
+        if segment.is_empty() {
+            return path.to_owned();
+        }
+        first_segment_replaced(path, segment)
+    }
+
+    fn normalize_comic_path(&self, value: &str) -> String {
+        if !self.site.has(Quirk::ComicToMangaPath) {
+            return value.to_owned();
+        }
+        if let Some(rest) = value.strip_prefix("/comic/") {
+            return format!("/manga/{rest}");
+        }
+        if let Some(rest) = value.strip_prefix("https://")
+            && let Some(slash) = rest.find('/')
+            && let Some(after) = rest[slash..].strip_prefix("/comic/")
+        {
+            return format!("https://{}/manga/{after}", &rest[..slash]);
+        }
+        value.to_owned()
+    }
+
+    fn stored_path(&self, manga: &SManga) -> Option<String> {
+        let raw =
+            manga_path(manga).or_else(|| (!numeric(&manga.url)).then_some(manga.url.as_str()))?;
+        let adjusted = self.under_home_archive_path(raw);
+        Some(self.normalize_comic_path(&adjusted))
+    }
+
     fn manga_url(&self, manga: &SManga) -> Result<Url, SourceError> {
-        if let Some(path) =
-            manga_path(manga).or_else(|| (!numeric(&manga.url)).then_some(manga.url.as_str()))
-            && let Ok(url) = self.resolve(path)
+        if let Some(path) = self.stored_path(manga)
+            && let Ok(url) = self.resolve(&path)
         {
             return Ok(url);
         }
@@ -433,11 +471,8 @@ impl Madara {
             .get("mangaPath")
             .and_then(Value::as_str)
             .ok_or_else(|| error("Refresh the chapter list."))?;
-        let path = if self.site.archive_path_from_home {
-            first_segment_replaced(path, &self.site.manga_sub_string)
-        } else {
-            path.to_owned()
-        };
+        let path = self.under_home_archive_path(path);
+        let path = self.normalize_comic_path(&path);
         let base = if self.site.has(Quirk::LocalizedArchivePath) {
             self.base()?.origin().ascii_serialization()
         } else {
@@ -457,15 +492,16 @@ impl Madara {
 
     async fn details_response(&self, manga: &SManga) -> Result<Response, SourceError> {
         let mut id = manga_id(manga).map(str::to_owned);
-        if let Some(path) =
-            manga_path(manga).or_else(|| (!numeric(&manga.url)).then_some(manga.url.as_str()))
-        {
-            let requested = self.resolve(path)?.to_string();
+        if let Some(path) = self.stored_path(manga) {
+            let requested = self.resolve(&path)?.to_string();
             let response = self.send(Request::get(&requested)).await?;
             if (200..300).contains(&response.code)
                 && (response.url == requested || !self.site.supports_post_id)
             {
                 return Ok(response);
+            }
+            if let Ok(mut cached) = self.home_archive_path.lock() {
+                *cached = None;
             }
             if id.is_none() {
                 id = parse::manga_id(&self.document(&response)?, &self.site);
@@ -716,7 +752,11 @@ impl Madara {
             if !fetch_details {
                 let chapters = self.fetch_chapters(path, id).await?;
                 manga.initialized = true;
-                return Ok(MangaUpdate { manga, chapters });
+                return Ok(MangaUpdate {
+                    manga,
+                    chapters,
+                    related: None,
+                });
             }
             let details = async {
                 let doc = self.details_document(&manga).await?;
@@ -726,6 +766,7 @@ impl Madara {
             return Ok(MangaUpdate {
                 manga: manga?,
                 chapters: chapters?,
+                related: None,
             });
         }
         let (mut resolved, path, id, chapters) = {
@@ -759,6 +800,7 @@ impl Madara {
         Ok(MangaUpdate {
             manga: resolved,
             chapters,
+            related: None,
         })
     }
 
@@ -885,12 +927,22 @@ impl Source for Madara {
 
     async fn manga_update(
         &self,
-        manga: SManga,
+        mut manga: SManga,
         chapters: Vec<SChapter>,
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         self.refresh_base().await;
+        if self.site.archive_path_from_home {
+            let _ = self.archive_path().await;
+        }
+        if self.site.has(Quirk::ComicToMangaPath)
+            && let Some(path) = manga_path(&manga)
+                .or_else(|| (!numeric(&manga.url)).then_some(manga.url.as_str()))
+                .map(|p| self.normalize_comic_path(p))
+        {
+            manga.memo.insert("path".to_owned(), Value::String(path));
+        }
         let mut update = self
             .update(manga, chapters, fetch_details, fetch_chapters)
             .await?;
@@ -918,6 +970,9 @@ impl Source for Madara {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         self.refresh_base().await;
+        if self.site.archive_path_from_home {
+            let _ = self.archive_path().await;
+        }
         let chapter_url = self.chapter_url(chapter)?;
         let response = self.fetch_chapter_response(&chapter_url).await?;
         if self.site.has(Quirk::DriveReader) {

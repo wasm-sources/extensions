@@ -184,6 +184,7 @@ impl Chapter {
             scanlator: None,
             date_upload: instant_millis(self.created_at.as_deref()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }

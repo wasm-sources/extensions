@@ -208,7 +208,7 @@ impl Madara {
                 } else {
                     Vec::new()
                 };
-                self.add_filters(&mut form, filters, &genres);
+                Self::add_filters(&mut form, filters, &genres);
             }
         }
         if alternative {
@@ -239,9 +239,8 @@ impl Madara {
         })
     }
 
-    fn add_filters(&self, form: &mut Form, filters: &[FilterChange], genres: &[GenreRoute]) {
+    fn add_filters(form: &mut Form, filters: &[FilterChange], genres: &[GenreRoute]) {
         let mut tax = 0;
-        let mut meta = usize::from(self.site.filter_non_manga_items);
         for (i, taxonomy) in TAXONOMIES.into_iter().enumerate() {
             if let Some(value) = change(filters, i)
                 .and_then(|change| change.text_state.as_ref())
@@ -255,34 +254,29 @@ impl Madara {
         }
         let statuses = selected(filters, 3, STATUS.len());
         if !statuses.is_empty() {
-            form.add(
-                &format!("vars[meta_query][{meta}][key]"),
-                "_wp_manga_status",
-            );
-            form.add(&format!("vars[meta_query][{meta}][compare]"), "IN");
+            form.add("vars[meta_query][status][key]", "_wp_manga_status");
+            form.add("vars[meta_query][status][compare]", "IN");
             for (i, status) in statuses.into_iter().enumerate() {
                 form.add(
-                    &format!("vars[meta_query][{meta}][value][{i}]"),
+                    &format!("vars[meta_query][status][value][{i}]"),
                     STATUS[status].1,
                 );
             }
-            meta += 1;
         }
         add_sort(form, sort(filters, 4));
         match index(filters, 5) {
-            1 | 2 => {
-                form.add(
-                    &format!("vars[meta_query][{meta}][key]"),
-                    "manga_adult_content",
-                );
-                form.add(
-                    &format!("vars[meta_query][{meta}][compare]"),
-                    if index(filters, 5) == 1 {
-                        "not exists"
-                    } else {
-                        "exists"
-                    },
-                );
+            1 => {
+                form.add("vars[meta_query][adult][relation]", "OR");
+                form.add("vars[meta_query][adult][0][key]", "manga_adult_content");
+                form.add("vars[meta_query][adult][0][compare]", "NOT EXISTS");
+                form.add("vars[meta_query][adult][1][key]", "manga_adult_content");
+                form.add("vars[meta_query][adult][1][value]", "yes");
+                form.add("vars[meta_query][adult][1][compare]", "NOT LIKE");
+            }
+            2 => {
+                form.add("vars[meta_query][adult][key]", "manga_adult_content");
+                form.add("vars[meta_query][adult][value]", "yes");
+                form.add("vars[meta_query][adult][compare]", "LIKE");
             }
             _ => {}
         }

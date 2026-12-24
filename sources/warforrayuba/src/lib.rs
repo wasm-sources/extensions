@@ -219,6 +219,7 @@ impl Source for WarForRayuba {
                 ..SManga::default()
             },
             chapters,
+            related: None,
         })
     }
 
@@ -244,6 +245,7 @@ impl Source for WarForRayuba {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: page_url_stem(&page.src),
                 image_url: Some(page.src),
+                music_key: None,
             })
             .collect())
     }

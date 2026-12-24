@@ -267,6 +267,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -370,6 +371,7 @@ impl Source for VisorMangaUnoriginal {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -396,6 +398,7 @@ impl Source for VisorMangaUnoriginal {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, img, "data-src")),
+                music_key: None,
             })
             .collect())
     }

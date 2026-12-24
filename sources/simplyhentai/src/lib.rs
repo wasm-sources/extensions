@@ -458,10 +458,12 @@ impl Source for Simplyhentai {
             date_upload: DateTime::parse_from_rfc3339(&album.data.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -493,6 +495,7 @@ impl Source for Simplyhentai {
                 index: image.page_num,
                 url: String::new(),
                 image_url: Some(image.sizes.full.clone()),
+                music_key: None,
             })
             .collect())
     }

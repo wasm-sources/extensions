@@ -62,6 +62,7 @@ impl GalleryDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 }
@@ -292,6 +293,7 @@ fn parse_cards(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
     }
@@ -481,6 +483,7 @@ impl Source for NakedPics {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         };
         let chapter = SChapter {
             url: manga.url.clone(),
@@ -489,10 +492,12 @@ impl Source for NakedPics {
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: gallery,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -528,6 +533,7 @@ impl Source for NakedPics {
                     abs_attr(link, "href", &base)
                         .ok_or_else(|| SourceError::Other("Photo without a link".to_owned()))?,
                 ),
+                music_key: None,
             });
         }
         Ok(pages)

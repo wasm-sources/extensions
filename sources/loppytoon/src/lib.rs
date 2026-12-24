@@ -288,6 +288,7 @@ impl Source for LoppyToon {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

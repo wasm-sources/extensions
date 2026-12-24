@@ -337,7 +337,11 @@ impl Source for Luxmanga {
             manga = details;
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -364,6 +368,7 @@ impl Source for Luxmanga {
                     index,
                     url: String::new(),
                     image_url: Some(base.join(&path).map_err(|error| other(&error))?.into()),
+                    music_key: None,
                 })
             })
             .collect()

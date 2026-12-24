@@ -100,6 +100,7 @@ impl MangaDetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -242,6 +243,7 @@ impl ChapterDto {
             date_upload: chrono::DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: memo([("mangaSlug", json!(random_manga_slug))]),
+            ..Default::default()
         }
     }
 }

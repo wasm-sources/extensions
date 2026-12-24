@@ -102,9 +102,9 @@ impl YiqiqiManhua {
 
     async fn get_list(&self, url: &str) -> Result<MangasPage, SourceError> {
         let (doc, base) = self.get_doc(url).await?;
-        let articles = selector("article")?;
-        let title_selector = selector(".grid-title a")?;
-        let image_selector = selector("figure img")?;
+        let articles = selector("#main article")?;
+        let title_selector = selector(".entry-title a")?;
+        let image_selector = selector(".gp-grid-cover img")?;
         let next = selector("a.next.page-numbers")?;
         let mangas = doc
             .select(&articles)
@@ -260,7 +260,7 @@ fn secure_thumbnail(image: ElementRef<'_>, base: &Url) -> Option<String> {
     let src = parsed
         .query_pairs()
         .find(|(key, _)| key == "src")
-        .map(|(_, value)| value.into_owned())?;
+        .map_or_else(|| parsed.to_string(), |(_, value)| value.into_owned());
     let mut url = Url::parse(&src).ok()?;
     url.set_scheme("https").ok()?;
     Some(url.into())
@@ -466,6 +466,7 @@ impl Source for YiqiqiManhua {
         Ok(MangaUpdate {
             manga: post_manga_from_post(&post, &manga, &base)?,
             chapters: vec![chapter_from_post(&post, &manga.url)],
+            related: None,
         })
     }
 
@@ -493,6 +494,7 @@ impl Source for YiqiqiManhua {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

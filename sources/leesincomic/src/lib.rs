@@ -181,6 +181,7 @@ fn to_manga(comic: &CatalogComic) -> SManga {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -248,6 +249,7 @@ fn to_chapter(chapter: &Chapter, comic_slug: &str) -> SChapter {
         chapter_number: chapter.number().map_or(-1.0, to_f32),
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -437,6 +439,7 @@ impl Source for LeesinComic {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -482,6 +485,7 @@ impl Source for LeesinComic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(fix_image_host(image)),
+                music_key: None,
             })
             .collect())
     }

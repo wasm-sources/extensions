@@ -504,6 +504,7 @@ impl Source for GigaViewer {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let (hide_locked, hide_unavailable) = self.prefs_snapshot();
@@ -524,6 +525,7 @@ impl Source for GigaViewer {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -574,6 +576,7 @@ impl Source for GigaViewer {
                 } else {
                     src
                 }),
+                music_key: None,
             });
         }
         Ok(pages)

@@ -198,6 +198,7 @@ impl Source for MangAdventure {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

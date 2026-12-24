@@ -519,7 +519,11 @@ impl Source for ManhwaRead {
             })
             .collect();
         chapters.reverse();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let r = self
@@ -557,6 +561,7 @@ impl Source for ManhwaRead {
                     obj["base"].as_str().unwrap_or_default(),
                     p["src"].as_str().unwrap_or_default()
                 )),
+                music_key: None,
             })
             .collect())
     }

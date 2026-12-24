@@ -104,6 +104,7 @@ impl MangaSeries {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo,
+            ..Default::default()
         }
     }
 }
@@ -132,6 +133,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -160,6 +162,7 @@ impl Chapter {
                 .and_then(parse_instant)
                 .unwrap_or(0),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

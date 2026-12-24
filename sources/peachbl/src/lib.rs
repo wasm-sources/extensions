@@ -362,6 +362,7 @@ impl Source for PeachBL {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -429,6 +430,7 @@ impl Source for PeachBL {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.to_string()),
+                music_key: None,
             });
         }
         Ok(pages)

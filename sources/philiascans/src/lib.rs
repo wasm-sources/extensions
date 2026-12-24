@@ -400,6 +400,7 @@ impl Source for XorKeystreamSource {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -457,6 +458,7 @@ impl Source for XorKeystreamSource {
                         "{resolved}#{scrambled};{};{};{};{payload_a};{payload_b};{index}",
                         page.mime, keys.chapter_key_b64, keys.grid_size
                     )),
+                    music_key: None,
                 })
             })
             .collect()

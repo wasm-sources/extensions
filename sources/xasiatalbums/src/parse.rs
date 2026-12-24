@@ -33,6 +33,7 @@ fn album(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 

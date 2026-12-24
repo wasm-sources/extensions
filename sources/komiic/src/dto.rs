@@ -101,6 +101,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: !self.description.is_empty(),
             memo: serde_json::Map::default(),
+            ..Default::default()
         }
     }
 }
@@ -132,6 +133,7 @@ impl ChapterDto {
             scanlator: Some(format!("{}P", self.size)),
             date_upload: crate::date::parse_required(&self.date_created).unwrap_or(0),
             memo: serde_json::Map::default(),
+            ..Default::default()
         }
     }
 }

@@ -149,6 +149,7 @@ impl KomikRealm {
         Ok(MangaUpdate {
             manga: details,
             chapters: series.to_schapters(),
+            related: None,
         })
     }
 
@@ -256,6 +257,7 @@ impl Source for KomikRealm {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

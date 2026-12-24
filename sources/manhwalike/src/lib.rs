@@ -175,7 +175,11 @@ impl Manhwalike {
                 })
             })
             .collect::<Result<Vec<_>, SourceError>>()?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 }
 #[async_trait]
@@ -280,6 +284,7 @@ impl Source for Manhwalike {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: url.clone(),
                 image_url: Some(absolute(&base, e, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -217,6 +217,7 @@ impl Source for Cmanhua {
                 return Ok(MangaUpdate {
                     manga: details,
                     chapters,
+                    related: None,
                 });
             }
             let forms = parse::range_targets(&document)?
@@ -246,6 +247,7 @@ impl Source for Cmanhua {
         Ok(MangaUpdate {
             manga: details,
             chapters: unique,
+            related: None,
         })
     }
 

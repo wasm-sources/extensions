@@ -49,6 +49,7 @@ impl Category {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: false,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 }

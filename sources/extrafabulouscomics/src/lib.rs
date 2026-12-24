@@ -188,6 +188,7 @@ impl ExtraFabulousComics {
                 scanlator: None,
                 date_upload: parse_date(&post.first_published_date),
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect())
     }
@@ -286,6 +287,7 @@ impl Source for ExtraFabulousComics {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -328,6 +330,7 @@ impl Source for ExtraFabulousComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{MEDIA_URL}/{id}")),
+                music_key: None,
             })
             .collect())
     }

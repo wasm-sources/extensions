@@ -115,6 +115,7 @@ impl Gattsu {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 }

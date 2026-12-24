@@ -221,6 +221,7 @@ impl Source for Insanosscan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -262,6 +263,7 @@ impl Source for Insanosscan {
                 } else {
                     url.clone()
                 }),
+                music_key: None,
             })
             .collect())
     }

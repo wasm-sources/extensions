@@ -144,6 +144,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             date_upload: 0,
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -264,12 +265,14 @@ impl Source for Fairiesvstentacles {
             return Ok(MangaUpdate {
                 manga: details,
                 chapters,
+                related: None,
             });
         }
         let (doc, base) = self.get_doc(format!("{BASE_URL}{}", manga.url)).await?;
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -316,6 +319,7 @@ impl Source for Fairiesvstentacles {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

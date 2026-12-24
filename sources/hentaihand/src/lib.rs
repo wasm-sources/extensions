@@ -419,6 +419,7 @@ impl Source for HentaiHand {
             return Ok(MangaUpdate {
                 manga: details.to_smanga_details(),
                 chapters: vec![chapter.to_single_schapter(now_ms)],
+                related: None,
             });
         }
         let updated_manga = if fetch_details {
@@ -442,6 +443,7 @@ impl Source for HentaiHand {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

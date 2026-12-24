@@ -157,6 +157,7 @@ impl ChapterDto {
             date_upload: self.date.as_deref().map_or(0, parse_date),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -307,6 +308,7 @@ impl Animy {
         Ok(MangaUpdate {
             manga: details.to_smanga(),
             chapters,
+            related: None,
         })
     }
 }
@@ -512,6 +514,7 @@ impl Source for Animy {
                 index: page.number - 1,
                 url: String::new(),
                 image_url: Some(page.image_url.clone()),
+                music_key: None,
             })
             .collect())
     }

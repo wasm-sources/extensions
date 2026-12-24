@@ -435,6 +435,7 @@ impl MMRCMS {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -506,6 +507,7 @@ impl MMRCMS {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -532,6 +534,7 @@ impl MMRCMS {
                     chapter_number: -1.0,
                     scanlator: None,
                     memo: Map::new(),
+                    ..Default::default()
                 });
             }
             return Ok(chapters);
@@ -556,6 +559,7 @@ impl MMRCMS {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -934,6 +938,7 @@ impl Source for MMRCMS {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -978,6 +983,7 @@ impl Source for MMRCMS {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(img_url),
+                    music_key: None,
                 }
             })
             .collect();

@@ -234,6 +234,7 @@ fn parse_chapters(doc: &Html, manga_url: &str) -> Result<Vec<SChapter>, SourceEr
             scanlator: None,
             date_upload: published_time(doc)?,
             memo: Map::new(),
+            ..Default::default()
         }]);
     }
     let date = published_time(doc)?;
@@ -293,6 +294,7 @@ fn gallery_chapter(
         scanlator: None,
         date_upload: date,
         memo: Map::new(),
+        ..Default::default()
     }))
 }
 
@@ -399,6 +401,7 @@ impl Source for HoraHentai {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base, &manga.url)?,
             chapters: parse_chapters(&doc, &manga.url)?,
+            related: None,
         })
     }
 
@@ -441,6 +444,7 @@ impl Source for HoraHentai {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 }
             })
             .collect())

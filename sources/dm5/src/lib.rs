@@ -294,7 +294,11 @@ impl Source for Dm5 {
         manga.initialized = true;
         let sort_chapter = self.prefs.lock().is_ok_and(|g| g.sort_chapter);
         let chapters = parse_chapters(&doc, &base, &self.config.name, sort_chapter)?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

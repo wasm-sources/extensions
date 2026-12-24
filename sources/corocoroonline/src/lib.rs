@@ -199,6 +199,7 @@ impl Corocoroonline {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 }
@@ -410,6 +411,7 @@ impl Source for Corocoroonline {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{url}#{}:{}", viewer.key, viewer.iv)),
+                music_key: None,
             })
             .collect())
     }

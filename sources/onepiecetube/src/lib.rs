@@ -415,6 +415,7 @@ impl Source for OnePieceTube {
         Ok(MangaUpdate {
             manga: details,
             chapters: entries.iter().map(|entry| entry.to_schapter()).collect(),
+            related: None,
         })
     }
 
@@ -445,6 +446,7 @@ impl Source for OnePieceTube {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.url),
+                music_key: None,
             })
             .collect())
     }

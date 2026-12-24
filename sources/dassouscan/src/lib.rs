@@ -193,6 +193,7 @@ impl Source for Dassouscan {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

@@ -55,6 +55,7 @@ fn manga_from_card(
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -128,6 +129,7 @@ pub fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -230,6 +232,7 @@ fn chapter_from_element(
         scanlator,
         date_upload,
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -267,6 +270,7 @@ fn page_from_img(index: usize, img: ElementRef<'_>, base: &Url) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(abs_src_or_raw(base, img)),
+        music_key: None,
     }
 }
 
@@ -287,6 +291,7 @@ fn embedded_pages(data: &str) -> Option<Vec<Page>> {
                 index: key - 1,
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
         })
         .collect();

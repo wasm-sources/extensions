@@ -10,7 +10,7 @@ async fn recorded_cases() {
     let mut failed = Vec::new();
     let mut total = 0;
     for lang in [
-        "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant",
+        "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant", "ja", "th",
     ] {
         let dir = manifest_dir.join("../record/toomics").join(lang);
         total += std::fs::read_dir(&dir)

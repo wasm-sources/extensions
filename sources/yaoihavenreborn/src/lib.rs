@@ -153,6 +153,7 @@ fn parse_list(script: &str, base: &Url) -> Result<MangasPage, SourceError> {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo,
+                ..Default::default()
             });
         }
     }
@@ -265,6 +266,7 @@ fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -425,10 +427,12 @@ impl Source for YaoiHavenReborn {
             scanlator: None,
             date_upload: parse_date(info(&doc, "Updated:").as_deref()),
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -458,6 +462,7 @@ impl Source for YaoiHavenReborn {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

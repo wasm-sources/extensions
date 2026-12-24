@@ -201,6 +201,7 @@ impl EpisodeProps {
                 index: entry.page,
                 url: String::new(),
                 image_url: Some(url.into()),
+                music_key: None,
             });
         }
         Ok(pages)
@@ -529,6 +530,7 @@ impl Source for Gorakuweb {
         Ok(MangaUpdate {
             manga: data.to_smanga()?,
             chapters: data.chapters(hide_locked),
+            related: None,
         })
     }
 

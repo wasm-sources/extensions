@@ -471,6 +471,7 @@ impl Source for Naisho {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: serde_json::Map::new(),
+            ..Default::default()
         };
         let date_upload = article
             .select(&parse_selector("time")?)
@@ -484,10 +485,12 @@ impl Source for Naisho {
             scanlator: None,
             date_upload,
             memo: serde_json::Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga: details,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -527,6 +530,7 @@ impl Source for Naisho {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.src),
+                music_key: None,
             })
             .collect())
     }

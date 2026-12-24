@@ -160,6 +160,7 @@ impl Yiimanga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

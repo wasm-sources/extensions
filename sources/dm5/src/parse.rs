@@ -289,6 +289,7 @@ pub fn parse_pages(
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: chapter_url.to_owned(),
                 image_url: Some(abs_url(base, img, "data-src")),
+                music_key: None,
             })
             .collect()
     };
@@ -334,6 +335,7 @@ fn build_chapterfun_pages(
             index: page,
             url: page_url.to_string(),
             image_url: None,
+            music_key: None,
         });
     }
     Ok(pages)
@@ -358,6 +360,7 @@ fn append_comment_pages(
             image_url: Some(format!(
                 "{base_url}/m{cid}/pagerdata.ashx?pageindex={page_index}&pagesize={page_size_str}&tid={tid}&cid={cid}&t=9"
             )),
+            music_key: None,
         });
     }
     Ok(())

@@ -281,6 +281,7 @@ pub fn build_page_list(
                     "{base_url}/media/manga/{}/chapters/{}/{scanlator}/{filename}",
                     series.slug, chapter_dto.folder
                 )),
+                music_key: None,
             })
         })
         .collect()

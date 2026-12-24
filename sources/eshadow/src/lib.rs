@@ -156,6 +156,7 @@ impl Chapter {
             date_upload: self.published_at.as_deref().map_or(0, parse_date),
             memo,
             scanlator: None,
+            ..Default::default()
         })
     }
 }
@@ -260,6 +261,7 @@ impl Source for Eshadow {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -298,6 +300,7 @@ impl Source for Eshadow {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

@@ -143,6 +143,7 @@ fn book_chapters(book: ElementRef<'_>) -> Result<Vec<SChapter>, SourceError> {
             url,
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         });
     }
     chapters.reverse();
@@ -269,6 +270,7 @@ impl Source for Schlockmercenary {
             return Ok(MangaUpdate {
                 manga: updated,
                 chapters,
+                related: None,
             });
         }
         let (doc, _) = self.get_doc(format!("{BASE_URL}{ARCHIVE_URL}")).await?;
@@ -281,6 +283,7 @@ impl Source for Schlockmercenary {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -314,6 +317,7 @@ impl Source for Schlockmercenary {
                     index: i32::try_from(pages.len()).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url),
+                    music_key: None,
                 });
             }
             day += chrono::Duration::days(1);

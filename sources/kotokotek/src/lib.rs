@@ -312,6 +312,7 @@ impl Kotokotek {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(media_url(&media.src)),
+                music_key: None,
             })
             .collect())
     }
@@ -473,6 +474,7 @@ impl Source for Kotokotek {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

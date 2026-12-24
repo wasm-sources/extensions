@@ -288,6 +288,7 @@ impl Source for TeamShadowi {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
     async fn urls(
@@ -318,6 +319,7 @@ impl Source for TeamShadowi {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.to_owned()),
+                music_key: None,
             })
             .collect())
     }

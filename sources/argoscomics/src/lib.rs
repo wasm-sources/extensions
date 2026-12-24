@@ -523,6 +523,7 @@ impl Source for ArgosComics {
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list?,
+            related: None,
         })
     }
 
@@ -549,6 +550,7 @@ impl Source for ArgosComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.src.clone()),
+                music_key: None,
             })
             .collect())
     }

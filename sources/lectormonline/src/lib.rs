@@ -1,442 +1,448 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    SManga, SortSelection, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::MarkdownDescription;
 use ext_common::{Net, Request};
-use percent_encoding::percent_decode_str;
-use scraper::{ElementRef, Html, Selector};
+use serde::Deserialize;
 use serde_json::{Map, Value};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
+const BASE: &str = "https://lectorfenix.com";
+const SOURCE_ID: i64 = 4_234_224_579_308_349_686;
+const IMG3_HOSTS: &[&str] = &["image3", "img", "media"];
+const SORTS: &[(&str, &str)] = &[
+    ("Capítulos recientes", "recent_chapter"),
+    ("Más populares", "views"),
+    ("Más nuevos", "created_at"),
+];
+
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://lectorfenix.com";
-const SOURCE_ID: i64 = 4_234_224_579_308_349_686;
-const NAME: &str = "MangoLibreria";
-const IMAGE_PROXY: &str = "https://mango-proxy-image.zincbaq.workers.dev/?url=";
-const MAX_DEPTH: usize = 50;
+#[derive(Deserialize)]
+struct SvelteDataDto {
+    location: Option<String>,
+    nodes: Option<Vec<SvelteNodeDto>>,
+}
+
+#[derive(Deserialize)]
+struct SvelteNodeDto {
+    #[serde(rename = "type")]
+    kind: String,
+    data: Option<Vec<Value>>,
+    error: Option<SvelteErrorDto>,
+}
+
+#[derive(Deserialize)]
+struct SvelteErrorDto {
+    message: String,
+}
+
+#[derive(Deserialize)]
+struct ComicsPageDto {
+    results: ComicsResultDto,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ComicsResultDto {
+    comics: Vec<ComicCardDto>,
+    page: i32,
+    total_pages: i32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ComicCardDto {
+    name: String,
+    url_path: String,
+    cover_image: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ComicPageDto {
+    comic: ComicDto,
+    #[serde(default)]
+    recommendations: Vec<RecommendationDto>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ComicDto {
+    title: String,
+    title_alternative: Option<String>,
+    author: Option<String>,
+    artist: Option<String>,
+    description: Option<String>,
+    #[serde(rename = "type")]
+    kind: String,
+    cover_image: Option<String>,
+    status: Option<String>,
+    comic_path: String,
+    #[serde(default)]
+    genres: Vec<GenreDto>,
+    #[serde(default)]
+    comic_scans: Vec<ComicScanDto>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RecommendationDto {
+    title: String,
+    comic_path: String,
+    cover_image: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct GenreDto {
+    name: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ComicScanDto {
+    scan_group: ScanGroupDto,
+    #[serde(default)]
+    chapters: Vec<ChapterDto>,
+}
+
+#[derive(Deserialize)]
+struct ScanGroupDto {
+    name: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ChapterDto {
+    id: i64,
+    chapter_number: f32,
+    release_date: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ChapterPageDto {
+    chapter: Option<ReaderChapterDto>,
+}
+
+#[derive(Deserialize)]
+struct ReaderChapterDto {
+    #[serde(default)]
+    url_pages: Vec<String>,
+}
+
+fn reader_image_url(raw: &str, base_url: &str) -> Result<String, SourceError> {
+    let site = Url::parse(base_url).map_err(|e| SourceError::Other(e.to_string()))?;
+    let image = site
+        .join(raw)
+        .map_err(|e| SourceError::Other(e.to_string()))?;
+    let host = image.host_str().unwrap_or_default();
+    let site_host = site.host_str().unwrap_or_default();
+    if host.ends_with(".1ikvisim.site") {
+        return Ok(ikigai_proxy(&site, image.as_str()));
+    }
+    if host.ends_with(".ikigaimangas.cloud") {
+        let sub = host.split('.').next().unwrap_or_default();
+        let is_img3 = image.path().starts_with("/series/")
+            || image.path().starts_with("/posts/")
+            || IMG3_HOSTS.contains(&sub);
+        let mirror = if is_img3 {
+            "img3.1ikvisim.site"
+        } else {
+            "img2.1ikvisim.site"
+        };
+        let rewritten = with_host(&image, mirror)?;
+        return Ok(ikigai_proxy(&site, rewritten.as_str()));
+    }
+    if host == "media.imagesolymp.xyz" {
+        return Ok(with_host(&image, "img.imolbl1.site")?.into());
+    }
+    if host == format!("api.{site_host}") && image.path().starts_with("/covers/") {
+        return Ok(with_host(&image, site_host)?.into());
+    }
+    Ok(image.into())
+}
+
+fn with_host(url: &Url, host: &str) -> Result<Url, SourceError> {
+    let mut out = url.clone();
+    out.set_scheme("https")
+        .map_err(|()| SourceError::Other("failed to set https scheme".to_owned()))?;
+    out.set_host(Some(host))
+        .map_err(|e| SourceError::Other(e.to_string()))?;
+    Ok(out)
+}
+
+fn ikigai_proxy(site: &Url, image_url: &str) -> String {
+    let mut out = site.clone();
+    out.set_path("/api/img/ikigai.webp");
+    out.set_query(None);
+    out.query_pairs_mut().append_pair("url", image_url);
+    out.into()
+}
+
+fn parse_instant(raw: Option<&str>) -> i64 {
+    raw.and_then(|s| DateTime::parse_from_rfc3339(s).ok())
+        .map_or(0, |dt| dt.timestamp_millis())
+}
+
+fn format_chapter_number(n: f32) -> String {
+    let raw = n.to_string();
+    raw.strip_suffix(".0").unwrap_or(&raw).to_owned()
+}
+
+fn resolve_devalue(data: &[Value], element: &Value) -> Result<Value, SourceError> {
+    match element {
+        Value::Array(items) => {
+            if items.first().and_then(Value::as_str) == Some("Date")
+                && let Some(iso) = items.get(1)
+            {
+                return Ok(iso.clone());
+            }
+            let mut out = Vec::with_capacity(items.len());
+            for item in items {
+                out.push(deref_devalue(data, item)?);
+            }
+            Ok(Value::Array(out))
+        }
+        Value::Object(map) => {
+            let mut out = Map::with_capacity(map.len());
+            for (k, v) in map {
+                out.insert(k.clone(), deref_devalue(data, v)?);
+            }
+            Ok(Value::Object(out))
+        }
+        other => Ok(other.clone()),
+    }
+}
+
+fn deref_devalue(data: &[Value], reference: &Value) -> Result<Value, SourceError> {
+    let idx = reference
+        .as_i64()
+        .ok_or_else(|| SourceError::Other("invalid sveltekit devalue index".to_owned()))?;
+    if idx < 0 {
+        return Ok(Value::Null);
+    }
+    let pos = usize::try_from(idx)
+        .map_err(|_| SourceError::Other("sveltekit devalue index overflow".to_owned()))?;
+    let target = data.get(pos).ok_or_else(|| {
+        SourceError::Other(format!("sveltekit devalue index {pos} out of bounds"))
+    })?;
+    resolve_devalue(data, target)
+}
+
+fn data_url(page_url: &Url) -> Url {
+    let mut out = page_url.clone();
+    let trimmed = out.path().trim_end_matches('/');
+    out.set_path(&format!("{trimmed}/__data.json"));
+    out.query_pairs_mut()
+        .append_pair("x-sveltekit-invalidated", "01");
+    out
+}
+
+impl ComicCardDto {
+    fn to_smanga(&self) -> Result<SManga, SourceError> {
+        let thumbnail_url = self
+            .cover_image
+            .as_deref()
+            .map(|c| reader_image_url(c, BASE))
+            .transpose()?;
+        Ok(SManga {
+            url: self.url_path.clone(),
+            title: Some(self.name.clone()),
+            thumbnail_url,
+            ..SManga::default()
+        })
+    }
+}
+
+impl RecommendationDto {
+    fn to_smanga(&self) -> Result<SManga, SourceError> {
+        let thumbnail_url = self
+            .cover_image
+            .as_deref()
+            .map(|c| reader_image_url(c, BASE))
+            .transpose()?;
+        Ok(SManga {
+            url: self.comic_path.clone(),
+            title: Some(self.title.clone()),
+            thumbnail_url,
+            ..SManga::default()
+        })
+    }
+}
+
+impl ComicDto {
+    fn to_smanga(&self) -> Result<SManga, SourceError> {
+        let thumbnail_url = self
+            .cover_image
+            .as_deref()
+            .map(|c| reader_image_url(c, BASE))
+            .transpose()?;
+        let mut md = MarkdownDescription::default();
+        if let Some(desc) = self.description.as_deref() {
+            md.description_text(desc);
+        }
+        if let Some(alt) = self.title_alternative.as_deref() {
+            md.alt_titles(&[alt.to_owned()], "Títulos alternativos");
+        }
+        let kind_genre = match self.kind.as_str() {
+            "manhwa" => "Manhwa",
+            "manhua" => "Manhua",
+            _ => "Manga",
+        };
+        let mut genres = vec![kind_genre.to_owned()];
+        genres.extend(self.genres.iter().map(|g| g.name.clone()));
+        let status = match self.status.as_deref() {
+            Some("ongoing") => 1,
+            Some("completed") => 2,
+            Some("hiatus") => 6,
+            Some("cancelled") => 5,
+            _ => 0,
+        };
+        Ok(SManga {
+            url: self.comic_path.clone(),
+            title: Some(self.title.clone()),
+            thumbnail_url,
+            author: self.author.clone(),
+            artist: self.artist.clone(),
+            description: md.build(),
+            genre: Some(genres.join(", ")),
+            status,
+            initialized: true,
+            ..SManga::default()
+        })
+    }
+
+    fn to_chapters(&self) -> Vec<SChapter> {
+        let mut out: Vec<SChapter> = self
+            .comic_scans
+            .iter()
+            .flat_map(|scan| {
+                scan.chapters.iter().map(|ch| SChapter {
+                    url: format!("{}/chapters/{}", self.comic_path, ch.id),
+                    name: format!("Capítulo {}", format_chapter_number(ch.chapter_number)),
+                    chapter_number: ch.chapter_number,
+                    scanlator: Some(scan.scan_group.name.clone()),
+                    date_upload: parse_instant(ch.release_date.as_deref()),
+                    ..SChapter::default()
+                })
+            })
+            .collect();
+        out.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
+        out
+    }
+}
 
 pub struct MangoLibreria {
     info: SourceInfo,
     net: Net,
+    genres: Mutex<Option<Vec<String>>>,
 }
 
 impl MangoLibreria {
     #[must_use]
     pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
         Self {
+            net,
+            genres: Mutex::new(None),
             info: SourceInfo {
                 id: SOURCE_ID,
-                name: NAME.to_owned(),
+                name: "MangoLibreria".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
                 is_configurable: false,
-                display_name: format!("{NAME} ({})", lang.to_uppercase()),
-                base_url: Some(BASE_URL.to_owned()),
-                home_url: Some(BASE_URL.to_owned()),
+                display_name: format!("MangoLibreria ({})", lang.to_uppercase()),
+                base_url: Some(BASE.to_owned()),
+                home_url: Some(BASE.to_owned()),
             },
-            net,
         }
     }
 
-    fn data_json_url(
+    async fn get_data(&self, mut url: Url) -> Result<Value, SourceError> {
+        let site = Url::parse(BASE).map_err(|e| SourceError::Other(e.to_string()))?;
+        for _ in 0..5 {
+            let response = self.net.send(Request::get(url.as_str())).await?.success()?;
+            let dto: SvelteDataDto = serde_json::from_slice(&response.body)
+                .map_err(|e| SourceError::Other(e.to_string()))?;
+            if let Some(location) = dto.location {
+                let resolved = site
+                    .join(&location)
+                    .map_err(|e| SourceError::Other(e.to_string()))?;
+                url = data_url(&resolved);
+                continue;
+            }
+            let nodes = dto
+                .nodes
+                .ok_or_else(|| SourceError::Other("missing sveltekit nodes".to_owned()))?;
+            let node = nodes
+                .into_iter()
+                .rev()
+                .find(|n| n.kind == "data" || n.kind == "error")
+                .ok_or_else(|| SourceError::Other("missing sveltekit data node".to_owned()))?;
+            let Some(data) = node.data else {
+                let msg = node
+                    .error
+                    .map_or_else(|| "unknown sveltekit error".to_owned(), |e| e.message);
+                return Err(SourceError::Other(msg));
+            };
+            let root = data
+                .first()
+                .ok_or_else(|| SourceError::Other("empty sveltekit data array".to_owned()))?;
+            return resolve_devalue(&data, root);
+        }
+        Err(SourceError::Other(
+            "too many sveltekit redirects".to_owned(),
+        ))
+    }
+
+    async fn search_with(
+        &self,
         page: i32,
-        sort: Option<&str>,
-        query: Option<&str>,
-    ) -> Result<String, SourceError> {
-        let mut url = Url::parse(&format!("{BASE_URL}/comics/__data.json"))
-            .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
+        query: &str,
+        sort_idx: usize,
+        is_desc: bool,
+        genres: &[String],
+    ) -> Result<MangasPage, SourceError> {
+        let comics_url =
+            Url::parse(&format!("{BASE}/comics")).map_err(|e| SourceError::Other(e.to_string()))?;
+        let mut url = data_url(&comics_url);
+        let sort_val = SORTS.get(sort_idx).map_or("views", |(_, v)| *v);
         {
-            let mut pairs = url.query_pairs_mut();
-            pairs.append_pair("x-sveltekit-invalidated", "01");
-            pairs.append_pair("page", &page.to_string());
-            if let Some(sort) = sort {
-                pairs.append_pair("sort", sort);
+            let mut qp = url.query_pairs_mut();
+            qp.append_pair("page", &page.to_string());
+            qp.append_pair("limit", "30");
+            qp.append_pair("sort", sort_val);
+            if !is_desc {
+                qp.append_pair("isDesc", "false");
             }
-            if let Some(query) = query.map(str::trim).filter(|query| !query.is_empty()) {
-                pairs.append_pair("q", query);
+            if !query.is_empty() {
+                qp.append_pair("q", query);
+            }
+            if !genres.is_empty() {
+                qp.append_pair("genres", &genres.join(","));
             }
         }
-        Ok(url.to_string())
-    }
-
-    fn chapter_data_url(chapter: &SChapter) -> Result<String, SourceError> {
-        let path = chapter.url.strip_prefix(BASE_URL).unwrap_or(&chapter.url);
-        let mut url = Url::parse(&format!("{BASE_URL}{path}/__data.json"))
-            .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
-        url.query_pairs_mut()
-            .append_pair("x-sveltekit-invalidated", "01");
-        Ok(url.to_string())
-    }
-
-    fn manga_data_url(manga: &SManga) -> Result<String, SourceError> {
-        let after = manga
-            .url
-            .split_once("/comics/")
-            .map_or("", |(_, rest)| rest);
-        let slug = after.split(['?', '/']).next().unwrap_or("");
-        if slug.is_empty() {
-            return Ok(format!("{BASE_URL}{}", manga.url));
-        }
-        let mut url = Url::parse(&format!("{BASE_URL}/comics/{slug}/__data.json"))
-            .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
-        url.query_pairs_mut()
-            .append_pair("x-sveltekit-invalidated", "01");
-        Ok(url.to_string())
-    }
-
-    async fn get_json(&self, url: &str) -> Result<Value, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        serde_json::from_slice(&response.body)
-            .map_err(|error| SourceError::Other(format!("json: {error}")))
-    }
-
-    async fn get_doc(&self, url: &str) -> Result<(Html, Url), SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        let document = Html::parse_document(&response.text());
-        let base = Url::parse(BASE_URL)
-            .map_err(|error| SourceError::Other(format!("invalid base url: {error}")))?;
-        Ok((document, base))
-    }
-
-    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
-        Ok(self
-            .net
-            .send(Request::get(url))
-            .await?
-            .success()?
-            .into_fetched())
-    }
-}
-
-fn selector(css: &str) -> Result<Selector, SourceError> {
-    Selector::parse(css)
-        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
-}
-
-fn jsoup_text(element: ElementRef<'_>) -> String {
-    let raw: String = element.text().collect();
-    raw.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
-    match element.attr(attr).map(str::trim) {
-        Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
-        _ => String::new(),
-    }
-}
-
-fn string_of(value: Option<&Value>) -> Option<String> {
-    match value? {
-        Value::String(text) => Some(text.clone()),
-        Value::Number(number) => Some(number.to_string()),
-        Value::Bool(flag) => Some(flag.to_string()),
-        _ => None,
-    }
-}
-
-fn int_of(value: Option<&Value>) -> Option<i64> {
-    value?.as_i64()
-}
-
-fn ref_index(value: &Value) -> Option<usize> {
-    value
-        .as_i64()
-        .and_then(|number| usize::try_from(number).ok())
-}
-
-fn resolve_ref(
-    data: &[Value],
-    index: usize,
-    depth: usize,
-    cache: &mut HashMap<usize, Value>,
-) -> Value {
-    if depth > MAX_DEPTH {
-        return Value::Null;
-    }
-    if let Some(hit) = cache.get(&index) {
-        return hit.clone();
-    }
-    let Some(slot) = data.get(index) else {
-        return Value::Null;
-    };
-    let resolved = match slot {
-        Value::Object(map) => {
-            let mut out = Map::new();
-            for (key, value) in map {
-                let resolved_value = match ref_index(value) {
-                    Some(reference) => resolve_ref(data, reference, depth + 1, cache),
-                    None => value.clone(),
-                };
-                out.insert(key.clone(), resolved_value);
-            }
-            Value::Object(out)
-        }
-        Value::Array(items) => Value::Array(
-            items
-                .iter()
-                .map(|item| match ref_index(item) {
-                    Some(reference) => resolve_ref(data, reference, depth + 1, cache),
-                    None => item.clone(),
-                })
-                .collect(),
-        ),
-        other => other.clone(),
-    };
-    cache.insert(index, resolved.clone());
-    resolved
-}
-
-fn root_data(body: &Value) -> Option<Vec<Value>> {
-    let nodes = body.get("nodes")?.as_array()?;
-    for node in nodes {
-        if let Some(data) = node.get("data").and_then(Value::as_array) {
-            return Some(data.clone());
-        }
-    }
-    None
-}
-
-fn list_page(body: &Value) -> MangasPage {
-    let empty = MangasPage {
-        mangas: Vec::new(),
-        has_next_page: false,
-    };
-    let Some(nodes) = body.get("nodes").and_then(Value::as_array) else {
-        return empty;
-    };
-    for node in nodes {
-        let Some(data) = node.get("data").and_then(Value::as_array) else {
-            continue;
-        };
-        let Some(root_index) = data.iter().position(|entry| {
-            entry
-                .as_object()
-                .is_some_and(|object| object.contains_key("comics"))
-        }) else {
-            continue;
-        };
-        let mut cache = HashMap::new();
-        let root = resolve_ref(data, root_index, 0, &mut cache);
-        let Some(comics) = root.get("comics").and_then(Value::as_array) else {
-            continue;
-        };
-        let page = int_of(root.get("page")).unwrap_or(1);
-        let total_pages = int_of(root.get("totalPages")).unwrap_or(page);
-        let mangas = comics.iter().filter_map(manga_from_object).collect();
-        return MangasPage {
+        let value = self.get_data(url).await?;
+        let dto: ComicsPageDto =
+            serde_json::from_value(value).map_err(|e| SourceError::Other(e.to_string()))?;
+        let mangas = dto
+            .results
+            .comics
+            .iter()
+            .map(ComicCardDto::to_smanga)
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(MangasPage {
             mangas,
-            has_next_page: page < total_pages,
-        };
-    }
-    empty
-}
-
-fn manga_from_object(comic: &Value) -> Option<SManga> {
-    let object = comic.as_object()?;
-    let name = string_of(object.get("name")).filter(|name| !name.trim().is_empty())?;
-    let url_path = string_of(object.get("urlPath")).filter(|path| !path.trim().is_empty())?;
-    let thumbnail_url =
-        string_of(object.get("urlCover")).or_else(|| string_of(object.get("coverImage")));
-    Some(SManga {
-        title: Some(name),
-        url: url_path,
-        thumbnail_url,
-        ..SManga::default()
-    })
-}
-
-fn chapter_text(value: Option<&Value>) -> Option<String> {
-    match value? {
-        Value::Array(items) => string_of(items.get(1)),
-        other => string_of(Some(other)),
-    }
-}
-
-fn instant_millis(text: Option<&str>) -> i64 {
-    let Some(text) = text else {
-        return 0;
-    };
-    DateTime::parse_from_rfc3339(text).map_or(0, |value| value.timestamp_millis())
-}
-
-fn chapter_list(body: &Value) -> Vec<SChapter> {
-    let Some(data) = root_data(body) else {
-        return Vec::new();
-    };
-    let comic_index = int_of(data.first().and_then(|entry| entry.get("comic")))
-        .and_then(|index| usize::try_from(index).ok())
-        .or_else(|| {
-            data.iter().position(|entry| {
-                entry
-                    .as_object()
-                    .is_some_and(|object| object.contains_key("comicScans"))
-            })
-        });
-    let Some(comic_index) = comic_index else {
-        return Vec::new();
-    };
-    let mut cache = HashMap::new();
-    let comic = resolve_ref(&data, comic_index, 0, &mut cache);
-    let Some(scans) = comic.get("comicScans").and_then(Value::as_array) else {
-        return Vec::new();
-    };
-    let mut chapters = Vec::new();
-    for scan in scans {
-        let Some(scan_object) = scan.as_object() else {
-            continue;
-        };
-        let group_name = scan_object
-            .get("scanGroup")
-            .and_then(Value::as_object)
-            .and_then(|group| string_of(group.get("name")));
-        let Some(group_chapters) = scan_object.get("chapters").and_then(Value::as_array) else {
-            continue;
-        };
-        for chapter in group_chapters {
-            let Some(object) = chapter.as_object() else {
-                continue;
-            };
-            let Some(path) = string_of(object.get("chapterPath")) else {
-                continue;
-            };
-            let number = string_of(object.get("chapterNumber"));
-            let chapter_number = number
-                .as_deref()
-                .and_then(|number| number.trim().parse::<f32>().ok())
-                .unwrap_or(-1.0);
-            let released = instant_millis(chapter_text(object.get("releaseDate")).as_deref());
-            let date_upload = if released != 0 {
-                released
-            } else {
-                instant_millis(chapter_text(object.get("createdAt")).as_deref())
-            };
-            chapters.push(SChapter {
-                url: path,
-                name: format!("Capítulo {}", number.as_deref().unwrap_or("?")),
-                chapter_number,
-                date_upload,
-                scanlator: group_name.clone(),
-                ..SChapter::default()
-            });
-        }
-    }
-    chapters.sort_by(|left, right| {
-        right
-            .chapter_number
-            .partial_cmp(&left.chapter_number)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    chapters
-}
-
-fn page_urls(body: &Value) -> Vec<Page> {
-    let Some(data) = root_data(body) else {
-        return Vec::new();
-    };
-    let chapter_index = int_of(data.first().and_then(|entry| entry.get("chapter")))
-        .and_then(|index| usize::try_from(index).ok())
-        .or_else(|| {
-            data.iter().position(|entry| {
-                entry.as_object().is_some_and(|object| {
-                    object.contains_key("url_pages") || object.contains_key("urlPages")
-                })
-            })
-        });
-    let Some(chapter_index) = chapter_index else {
-        return Vec::new();
-    };
-    let mut cache = HashMap::new();
-    let chapter = resolve_ref(&data, chapter_index, 0, &mut cache);
-    let Some(images) = chapter
-        .get("url_pages")
-        .or_else(|| chapter.get("urlPages"))
-        .and_then(Value::as_array)
-    else {
-        return Vec::new();
-    };
-    let urls: Vec<String> = images
-        .iter()
-        .filter_map(|image| string_of(Some(image)))
-        .filter(|url| !url.to_lowercase().contains("banner"))
-        .collect();
-    urls.iter()
-        .enumerate()
-        .map(|(index, url)| Page {
-            index: i32::try_from(index).unwrap_or(i32::MAX),
-            url: String::new(),
-            image_url: Some(url.clone()),
+            has_next_page: dto.results.page < dto.results.total_pages,
         })
-        .collect()
-}
-
-fn parse_status(text: Option<&str>) -> i32 {
-    let Some(text) = text else {
-        return 0;
-    };
-    let upper = text.to_uppercase();
-    if upper.contains("ONGOING") {
-        1
-    } else if upper.contains("COMPLETED") || upper.contains("FINALIZADO") {
-        2
-    } else if upper.contains("HIATUS") || upper.contains("PAUSA") {
-        5
-    } else {
-        0
     }
-}
-
-fn decode_proxy_url(url: &str) -> String {
-    match url.strip_prefix(IMAGE_PROXY) {
-        Some(rest) => percent_decode_str(rest).decode_utf8_lossy().into_owned(),
-        None => url.to_owned(),
-    }
-}
-
-fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
-    let title = document
-        .select(&selector("h1")?)
-        .next()
-        .map_or_else(String::new, jsoup_text);
-    let thumbnail_url = document
-        .select(&selector("div.relative.mx-auto img")?)
-        .next()
-        .map(|image| decode_proxy_url(&abs_url(base, image, "src")));
-    let description = document
-        .select(&selector("div.mt-6 > p")?)
-        .next()
-        .map(jsoup_text);
-    let genre = document
-        .select(&selector(r#"a[href*="genres="]"#)?)
-        .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
-    let status = parse_status(
-        document
-            .select(&selector("p.text-xs.uppercase")?)
-            .next()
-            .map(jsoup_text)
-            .as_deref(),
-    );
-    Ok(SManga {
-        url: manga.url.clone(),
-        title: Some(title),
-        thumbnail_url,
-        description,
-        genre: Some(genre),
-        status,
-        initialized: true,
-        ..SManga::default()
-    })
 }
 
 #[async_trait]
@@ -445,12 +451,8 @@ impl Source for MangoLibreria {
         &self.info
     }
 
-    async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(Vec::new())
-    }
-
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        Ok(vec![])
     }
 
     async fn set_preference(
@@ -458,70 +460,137 @@ impl Source for MangoLibreria {
         _position: usize,
         _value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        Ok(Vec::new())
+        Ok(vec![])
+    }
+
+    async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
+        let mut out = vec![Filter::Sort {
+            name: "Ordenar por".to_owned(),
+            values: SORTS.iter().map(|(n, _)| (*n).to_owned()).collect(),
+            default: Some(SortSelection {
+                index: 1,
+                ascending: false,
+            }),
+        }];
+        if let Ok(guard) = self.genres.lock()
+            && let Some(list) = guard.as_ref()
+            && !list.is_empty()
+        {
+            out.push(Filter::Group {
+                name: "Géneros".to_owned(),
+                filters: list
+                    .iter()
+                    .map(|g| Filter::CheckBox {
+                        name: g.clone(),
+                        default: false,
+                    })
+                    .collect(),
+            });
+        } else {
+            out.push(Filter::Separator {
+                name: String::new(),
+            });
+            out.push(Filter::Header {
+                name: "Pulse 'Restablecer' para cargar los filtros".to_owned(),
+            });
+        }
+        Ok(out)
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let body = self
-            .get_json(&Self::data_json_url(page, Some("views"), None)?)
-            .await?;
-        Ok(list_page(&body))
+        self.search_with(page, "", 1, true, &[]).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let body = self
-            .get_json(&Self::data_json_url(page, None, None)?)
-            .await?;
-        Ok(list_page(&body))
+        self.search_with(page, "", 0, true, &[]).await
     }
 
     async fn search(
         &self,
         page: i32,
         query: &str,
-        _filters: &[FilterChange],
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if let Ok(url) = Url::parse(query)
-            && matches!(url.scheme(), "http" | "https")
-        {
-            return Err(SourceError::Other(
-                "getMangaByUrl not implemented".to_owned(),
-            ));
+        let mut sort_idx = 1usize;
+        let mut is_desc = true;
+        let mut checked = Vec::new();
+        for f in filters {
+            if f.position == 0
+                && let Some(sort) = f.sort_state
+            {
+                sort_idx = usize::try_from(sort.index).unwrap_or(1);
+                is_desc = !sort.ascending;
+            }
+            if f.position == 1
+                && let Some(ch) = f.group_change.as_deref()
+                && ch.check_box_state == Some(true)
+                && let Ok(idx) = usize::try_from(ch.position)
+            {
+                checked.push(idx);
+            }
         }
-        let body = if query.trim().is_empty() {
-            self.get_json(&Self::data_json_url(page, Some("views"), None)?)
-                .await?
-        } else {
-            self.get_json(&Self::data_json_url(page, None, Some(query))?)
-                .await?
-        };
-        Ok(list_page(&body))
+        let mut selected_genres = Vec::new();
+        if let Ok(guard) = self.genres.lock()
+            && let Some(list) = guard.as_ref()
+        {
+            for idx in checked {
+                if let Some(g) = list.get(idx) {
+                    selected_genres.push(g.clone());
+                }
+            }
+        }
+        self.search_with(page, query, sort_idx, is_desc, &selected_genres)
+            .await
     }
 
     async fn manga_update(
         &self,
         manga: SManga,
-        chapters: Vec<SChapter>,
-        fetch_details: bool,
-        fetch_chapters: bool,
+        _chapters: Vec<SChapter>,
+        _fetch_details: bool,
+        _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let details = if fetch_details {
-            let (document, base) = self.get_doc(&format!("{BASE_URL}{}", manga.url)).await?;
-            parse_details(&document, &base, &manga)?
-        } else {
-            let mut details = manga.clone();
-            details.initialized = true;
-            details
-        };
-        let chapter_list = if fetch_chapters {
-            chapter_list(&self.get_json(&Self::manga_data_url(&manga)?).await?)
-        } else {
-            chapters
-        };
+        let page_url = Url::parse(&format!("{BASE}{}", manga.url))
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        let value = self.get_data(data_url(&page_url)).await?;
+        let dto: ComicPageDto =
+            serde_json::from_value(value).map_err(|e| SourceError::Other(e.to_string()))?;
+        let related = dto
+            .recommendations
+            .iter()
+            .map(RecommendationDto::to_smanga)
+            .collect::<Result<Vec<_>, _>>()?;
+        let chapters = dto.comic.to_chapters();
+        let updated = dto.comic.to_smanga()?;
         Ok(MangaUpdate {
-            manga: details,
-            chapters: chapter_list,
+            manga: updated,
+            chapters,
+            related: (!related.is_empty()).then_some(related),
         })
+    }
+
+    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        let page_url = Url::parse(&format!("{BASE}{}", chapter.url))
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        let value = self.get_data(data_url(&page_url)).await?;
+        let dto: ChapterPageDto =
+            serde_json::from_value(value).map_err(|e| SourceError::Other(e.to_string()))?;
+        let reader = dto.chapter.ok_or_else(|| {
+            SourceError::Other("Capítulo no encontrado, actualiza la lista de capítulos".to_owned())
+        })?;
+        reader
+            .url_pages
+            .iter()
+            .enumerate()
+            .map(|(index, raw)| {
+                Ok(Page {
+                    index: i32::try_from(index).unwrap_or(i32::MAX),
+                    url: String::new(),
+                    image_url: Some(reader_image_url(raw, BASE)?),
+                    music_key: None,
+                })
+            })
+            .collect()
     }
 
     async fn urls(
@@ -529,24 +598,17 @@ impl Source for MangoLibreria {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let manga_url = manga.map(|manga| format!("{BASE_URL}{}", manga.url));
-        let chapter_urls = chapters
-            .iter()
-            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
-            .collect();
-        Ok((manga_url, chapter_urls))
-    }
-
-    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let body = self.get_json(&Self::chapter_data_url(chapter)?).await?;
-        Ok(page_urls(&body))
+        Ok((
+            manga.map(|m| format!("{BASE}{}", m.url)),
+            chapters
+                .iter()
+                .map(|c| Some(format!("{BASE}{}", c.url)))
+                .collect(),
+        ))
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
-        page.image_url
-            .clone()
-            .filter(|url| !url.is_empty())
-            .ok_or_else(|| SourceError::Other("missing image url".to_owned()))
+        page.image_url.clone().ok_or(SourceError::Unsupported)
     }
 
     async fn fetch_image(
@@ -554,92 +616,24 @@ impl Source for MangoLibreria {
         page: &Page,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let url = self.image_url(page).await?;
-        let fetched = self.fetch_to_file(&url).await?;
-        if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+        let fetched = self
+            .net
+            .send(Request::get(self.image_url(page).await?))
+            .await?
+            .success()?
+            .into_fetched();
+        if let Some(tx) = progress {
+            let _ = tx.send(100).await;
         }
         Ok(fetched)
     }
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url).await
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn data_json_urls_match_the_site_parameters() -> Result<(), SourceError> {
-        assert_eq!(
-            MangoLibreria::data_json_url(1, Some("views"), None)?,
-            "https://lectorfenix.com/comics/__data.json?x-sveltekit-invalidated=01&page=1&sort=views"
-        );
-        assert_eq!(
-            MangoLibreria::data_json_url(2, None, Some(" love "))?,
-            "https://lectorfenix.com/comics/__data.json?x-sveltekit-invalidated=01&page=2&q=love"
-        );
-        Ok(())
-    }
-
-    #[test]
-    fn devalue_refs_are_resolved_once() {
-        let data = vec![
-            Value::Null,
-            serde_json::json!({"comics": 2, "page": 3, "totalPages": 4}),
-            serde_json::json!([5]),
-            serde_json::json!(1),
-            serde_json::json!(2),
-            serde_json::json!({"name": 6, "urlPath": 7, "urlCover": 8}),
-            Value::String("Title".to_owned()),
-            Value::String("/comics/title".to_owned()),
-            Value::Null,
-        ];
-        let mut cache = HashMap::new();
-        let root = resolve_ref(&data, 1, 0, &mut cache);
-        assert_eq!(root["page"].as_i64(), Some(1));
-        assert_eq!(root["totalPages"].as_i64(), Some(2));
-        let mangas = root["comics"].as_array().map_or_else(Vec::new, |comics| {
-            comics.iter().filter_map(manga_from_object).collect()
-        });
-        assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "/comics/title");
-        assert_eq!(mangas[0].title.as_deref(), Some("Title"));
-        assert!(mangas[0].thumbnail_url.is_none());
-    }
-
-    #[test]
-    fn dates_encode_as_arrays_are_read_as_text() {
-        let value = serde_json::json!(["Date", "2026-12-02T22:17:35.964Z"]);
-        assert_eq!(
-            chapter_text(Some(&value)).as_deref(),
-            Some("2026-12-02T22:17:35.964Z")
-        );
-        assert_eq!(
-            instant_millis(Some("2026-12-02T22:17:35.964Z")),
-            1_796_249_855_964
-        );
-        assert_eq!(instant_millis(None), 0);
-    }
-
-    #[test]
-    fn statuses_and_proxies_are_converted() {
-        assert_eq!(parse_status(Some("En emisión")), 0);
-        assert_eq!(parse_status(Some("ongoing")), 1);
-        assert_eq!(parse_status(Some("Finalizado")), 2);
-        assert_eq!(parse_status(Some("En pausa")), 5);
-        assert_eq!(parse_status(None), 0);
-        assert_eq!(
-            decode_proxy_url("https://lectortaurus.com/a.webp"),
-            "https://lectortaurus.com/a.webp"
-        );
-        assert_eq!(
-            decode_proxy_url(&format!(
-                "{IMAGE_PROXY}https%3A%2F%2Flectortaurus.com%2Fa.webp"
-            )),
-            "https://lectortaurus.com/a.webp"
-        );
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }

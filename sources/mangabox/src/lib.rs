@@ -445,6 +445,7 @@ impl MangaBox {
                 chapter_number: ch.chapter_num.unwrap_or(-1.0),
                 scanlator: Some(scanlator.clone()),
                 memo: Map::new(),
+                ..Default::default()
             });
         }
         Ok(out)
@@ -661,6 +662,7 @@ impl Source for MangaBox {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -753,6 +755,7 @@ impl Source for MangaBox {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: location.clone(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

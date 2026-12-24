@@ -481,6 +481,7 @@ impl Source for DeDe {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -514,6 +515,7 @@ impl Source for DeDe {
                     index: i32::try_from(i).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(url),
+                    music_key: None,
                 }
             })
             .collect())

@@ -229,6 +229,7 @@ impl Source for MangaWorld {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

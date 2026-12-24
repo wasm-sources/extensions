@@ -7,6 +7,7 @@ pub mod sites;
 mod wasm;
 
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
@@ -14,7 +15,8 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
 };
-use ext_common::{Net, Request};
+use ext_common::{Net, Request, Response};
+use scraper::{Html, Selector};
 use serde::de::DeserializeOwned;
 use tokio::sync::Mutex as AsyncMutex;
 use tokio::sync::mpsc::Sender;
@@ -54,6 +56,7 @@ pub struct Iken {
     show_locked_chapters: Mutex<bool>,
     skipped_pages: Mutex<HashMap<String, i32>>,
     novel_ids: AsyncMutex<NovelIdsCache>,
+    shield_fetched: AtomicBool,
 }
 
 impl Iken {
@@ -83,6 +86,7 @@ impl Iken {
                 ids: None,
                 fetched_at: 0,
             }),
+            shield_fetched: AtomicBool::new(false),
         }
     }
 
@@ -125,8 +129,23 @@ impl Iken {
         self.genres.lock().ok().and_then(|guard| guard.clone())
     }
 
+    async fn send_with_shield(&self, build: impl Fn() -> Request) -> Result<Response, SourceError> {
+        let response = self.net.send(build()).await?;
+        if response.code == 403 && !self.shield_fetched.swap(true, Ordering::Relaxed) {
+            let _ = self
+                .net
+                .send(Request::get(self.config.base_url.clone()))
+                .await;
+            return self.net.send(build()).await;
+        }
+        Ok(response)
+    }
+
     async fn get_json<T: DeserializeOwned>(&self, url: String) -> Result<T, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
+        let response = self
+            .send_with_shield(|| Request::get(url.clone()))
+            .await?
+            .success()?;
         serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json decode error: {error}")))
     }
@@ -330,6 +349,7 @@ impl Iken {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -495,6 +515,7 @@ impl Source for Iken {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -518,6 +539,17 @@ impl Source for Iken {
             .and_then(serde_json::Value::as_i64)
             .and_then(|value| i32::try_from(value).ok())
             .ok_or_else(|| SourceError::Other("Refresh Chapter List".to_owned()))?;
+        if self.config.chapter_pages_from_html {
+            let chapter_url = self.chapter_url(chapter)?;
+            let response = self
+                .send_with_shield(|| Request::get(chapter_url.clone()))
+                .await?
+                .success()?;
+            let body = response.text();
+            let pages = parse_html_pages(&body, &chapter_url)?;
+            self.update_views(None, Some(id)).await;
+            return Ok(pages);
+        }
         let data = self
             .get_json::<PageResponse>(format!("{}/api/chapter?chapterId={id}", self.api_url))
             .await?
@@ -564,6 +596,31 @@ impl Source for Iken {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url, false).await
     }
+}
+
+fn parse_html_pages(html: &str, chapter_url: &str) -> Result<Vec<Page>, SourceError> {
+    let base = Url::parse(chapter_url)
+        .map_err(|error| SourceError::Other(format!("invalid chapter url: {error}")))?;
+    let selector = Selector::parse("img[data-reader-page-image], .comic-images-wrapper img")
+        .map_err(|error| SourceError::Other(format!("invalid page selector: {error}")))?;
+    let doc = Html::parse_document(html);
+    let mut pages = Vec::new();
+    for (idx, img) in doc.select(&selector).enumerate() {
+        let src = img.value().attr("src").unwrap_or_default().trim();
+        let image_url = if src.is_empty() {
+            String::new()
+        } else {
+            base.join(src)
+                .map_or_else(|_| src.to_owned(), |resolved| resolved.to_string())
+        };
+        pages.push(Page {
+            index: i32::try_from(idx).unwrap_or(i32::MAX),
+            url: String::new(),
+            image_url: Some(image_url),
+            ..Page::default()
+        });
+    }
+    Ok(pages)
 }
 
 #[cfg(test)]

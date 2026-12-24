@@ -182,6 +182,7 @@ impl EpisodeDto {
                 .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
                 .map_or(0, |date| date.timestamp_millis()),
             memo: serde_json::Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -338,6 +339,7 @@ impl Source for Toonjai {
         Ok(MangaUpdate {
             manga: content.to_smanga_details(),
             chapters: content.to_schapters(),
+            related: None,
         })
     }
 
@@ -381,6 +383,7 @@ impl Source for Toonjai {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

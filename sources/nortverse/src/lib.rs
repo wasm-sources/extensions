@@ -237,6 +237,7 @@ impl Source for Nortverse {
             return Ok(MangaUpdate {
                 manga: comic,
                 chapters,
+                related: None,
             });
         }
         let (total_pages, first) = self.comic_strips(1).await?;
@@ -256,6 +257,7 @@ impl Source for Nortverse {
         Ok(MangaUpdate {
             manga: comic,
             chapters: list,
+            related: None,
         })
     }
 
@@ -305,6 +307,7 @@ impl Source for Nortverse {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(without_resize(&absolute)),
+                    music_key: None,
                 }
             })
             .collect())

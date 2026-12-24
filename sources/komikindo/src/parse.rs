@@ -221,6 +221,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
                 index,
                 url: String::new(),
                 image_url: Some(img_attr(base, img)),
+                music_key: None,
             });
         }
     }

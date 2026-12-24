@@ -600,6 +600,7 @@ impl Source for Mycomic {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -626,6 +627,7 @@ impl Source for Mycomic {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_attr(&base, element)),
+                music_key: None,
             })
             .collect())
     }

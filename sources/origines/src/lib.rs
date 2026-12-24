@@ -439,6 +439,7 @@ impl Source for Origines {
         Ok(MangaUpdate {
             manga,
             chapters: chapter_list,
+            related: None,
         })
     }
 

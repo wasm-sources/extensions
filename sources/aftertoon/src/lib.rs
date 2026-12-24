@@ -404,7 +404,11 @@ impl Source for AfterToon {
         let ((series, author), status) =
             tokio::try_join!(self.series(&manga.url), self.status(&manga, fetch_details))?;
         let (manga, chapters) = series.into_parts(author, status);
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -434,6 +438,7 @@ impl Source for AfterToon {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image_url),
+                music_key: None,
             })
             .collect())
     }

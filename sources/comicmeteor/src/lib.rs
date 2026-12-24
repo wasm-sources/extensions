@@ -186,6 +186,7 @@ impl Source for ComicMeteor {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

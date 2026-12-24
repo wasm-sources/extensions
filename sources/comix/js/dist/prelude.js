@@ -2,6 +2,15 @@
   // prelude.ts
   var scope = globalThis;
   scope.navigator = { appCodeName: "Mozilla" };
+  var keyHolders = new Set;
+  scope.__comixHolders = keyHolders;
+  Object.defineProperty = new Proxy(Object.defineProperty, {
+    apply(define, self, args) {
+      const holder = Reflect.apply(define, self, args);
+      keyHolders.add(holder);
+      return holder;
+    }
+  });
   scope.__t = (factory) => {
     let module;
     let pending = factory;

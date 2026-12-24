@@ -62,6 +62,7 @@ pub fn chapter_list(manga_url: &str, last: i32) -> Vec<SChapter> {
             date_upload: 0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect()
 }
@@ -78,6 +79,7 @@ pub fn parse_image_page(doc: &Html, base: &Url, url: &str) -> Result<Vec<Page>, 
         index: 0,
         url: String::new(),
         image_url: Some(image),
+        music_key: None,
     }])
 }
 

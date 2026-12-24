@@ -375,6 +375,7 @@ impl Source for HistoryOfHyrule {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -416,6 +417,7 @@ impl Source for HistoryOfHyrule {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.to_string()),
+                    music_key: None,
                 })
             })
             .collect()

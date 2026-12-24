@@ -278,6 +278,7 @@ impl Projectsuki {
                     scanlator: Some(format!("{group} | {}", capitalize(&chapter.language))),
                     date_upload: chapter.date_added,
                     memo: serde_json::Map::new(),
+                    ..Default::default()
                 })
             })
             .collect()
@@ -351,6 +352,7 @@ impl Projectsuki {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }
@@ -389,6 +391,7 @@ fn mangas_page(books: Vec<Book>, has_next_page: bool) -> Result<MangasPage, Sour
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             })
         })
         .collect::<Result<Vec<_>, SourceError>>()?;
@@ -706,6 +709,7 @@ impl Source for Projectsuki {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

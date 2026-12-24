@@ -147,7 +147,11 @@ impl Source for MangaKuro {
         let (doc, base) = self.get_doc(Self::manga_url(&manga)).await?;
         parse_manga_details(&doc, &base, &mut manga)?;
         let chapters = parse_chapters(&doc, &base, (self.now)())?;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(

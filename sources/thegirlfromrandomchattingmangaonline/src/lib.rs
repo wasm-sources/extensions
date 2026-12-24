@@ -71,6 +71,7 @@ impl ChapterDto {
             date_upload: parse_instant(&self.date),
             scanlator: None,
             memo: serde_json::Map::new(),
+            ..Default::default()
         })
     }
 }
@@ -242,6 +243,7 @@ impl Source for TheGirlFromRandomChattingMangaOnline {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -272,6 +274,7 @@ impl Source for TheGirlFromRandomChattingMangaOnline {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             })
             .collect())
     }

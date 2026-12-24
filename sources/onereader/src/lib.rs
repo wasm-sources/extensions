@@ -278,7 +278,11 @@ impl Source for Onereader {
             .collect();
         let mut manga = to_smanga(&details.work);
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -318,6 +322,7 @@ impl Source for Onereader {
                     encode_path_segment(&number),
                     index + 1
                 )),
+                music_key: None,
             })
             .collect())
     }

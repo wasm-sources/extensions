@@ -179,6 +179,7 @@ impl Source for DBNewHope {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -215,6 +216,7 @@ impl Source for DBNewHope {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             })
             .collect())
     }
@@ -343,6 +345,7 @@ fn chapter_from_card(card: ElementRef<'_>, base: &Url) -> Option<SChapter> {
         scanlator: None,
         date_upload: 0,
         memo: serde_json::Map::new(),
+        ..Default::default()
     })
 }
 

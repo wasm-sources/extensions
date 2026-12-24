@@ -117,6 +117,7 @@ impl ItemDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 
@@ -128,6 +129,7 @@ impl ItemDto {
             scanlator: None,
             date_upload: self.time,
             memo: Map::new(),
+            ..Default::default()
         })
     }
 }

@@ -352,6 +352,7 @@ impl Source for MinusCreators {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

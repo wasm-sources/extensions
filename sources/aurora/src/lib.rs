@@ -108,6 +108,7 @@ fn chapter_from_post(post: ElementRef<'_>) -> Result<SChapter, SourceError> {
         date_upload: parse_start_of_day(&date_text, DATE_FORMAT),
         scanlator: None,
         memo: serde_json::Map::new(),
+        ..Default::default()
     })
 }
 
@@ -180,6 +181,7 @@ impl Source for Aurora {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: true,
                 memo: serde_json::Map::new(),
+                ..Default::default()
             });
         }
         Ok(MangasPage {
@@ -210,7 +212,11 @@ impl Source for Aurora {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let first_url = format!("{BASE_URL}{}", manga.url);
         let first = self.net.send(Request::get(first_url)).await?.success()?;
@@ -234,6 +240,7 @@ impl Source for Aurora {
         Ok(MangaUpdate {
             manga,
             chapters: parse_chapters(&pages)?,
+            related: None,
         })
     }
 
@@ -262,6 +269,7 @@ impl Source for Aurora {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(src.to_owned()),
+                    music_key: None,
                 })
             })
             .collect())

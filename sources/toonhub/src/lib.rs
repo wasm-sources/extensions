@@ -236,6 +236,7 @@ impl Source for Toonhub {
         Ok(MangaUpdate {
             manga: updated,
             chapters: comic.to_schapters(self.is_hiding_locked()),
+            related: None,
         })
     }
 
@@ -271,6 +272,7 @@ impl Source for Toonhub {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(panel.url.clone()),
+                music_key: None,
             })
             .collect())
     }

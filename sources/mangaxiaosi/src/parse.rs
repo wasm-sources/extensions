@@ -166,6 +166,7 @@ pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, Sour
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect();
     chapters.reverse();
@@ -218,6 +219,7 @@ pub fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url),
+                music_key: None,
             }
         })
         .collect())

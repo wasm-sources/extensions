@@ -182,6 +182,7 @@ fn details(doc: &Html, base: &Url, fid: &str) -> Result<SManga, SourceError> {
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -205,6 +206,7 @@ fn chapter_list(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             scanlator: translator.clone(),
             date_upload: dto::long(entry.get(5)) * 1000,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect())
 }
@@ -327,6 +329,7 @@ impl Source for DongManga {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -382,6 +385,7 @@ impl Source for DongManga {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url),
+                music_key: None,
             })
             .collect())
     }

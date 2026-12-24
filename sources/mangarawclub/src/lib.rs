@@ -238,6 +238,7 @@ impl Source for Mangarawclub {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 

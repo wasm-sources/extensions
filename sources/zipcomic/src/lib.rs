@@ -433,7 +433,11 @@ impl Source for ZipComic {
             })
             .collect();
         chapters.reverse();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -444,6 +448,7 @@ impl Source for ZipComic {
                 index,
                 url: String::new(),
                 image_url: Some(abs(&base, img, "src")),
+                music_key: None,
             })
             .collect())
     }

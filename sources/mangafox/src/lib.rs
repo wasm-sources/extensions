@@ -367,6 +367,7 @@ impl Source for MangaFox {
         Ok(MangaUpdate {
             manga: details,
             chapters: parse_chapters(&doc, &base, &date_of)?,
+            related: None,
         })
     }
 
@@ -397,6 +398,7 @@ impl Source for MangaFox {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: abs_attr(&base, image, "data-original"),
+                music_key: None,
             })
             .collect())
     }

@@ -136,6 +136,7 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -161,6 +162,7 @@ impl SeriesDetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -236,6 +238,7 @@ impl ChapterDto {
                 .and_then(parse_istanbul)
                 .unwrap_or_default(),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

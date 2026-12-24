@@ -488,6 +488,7 @@ impl Source for InkStory {
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -529,6 +530,7 @@ impl Source for InkStory {
                 index: i32::try_from(idx).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(page.image),
+                music_key: None,
             })
             .collect())
     }

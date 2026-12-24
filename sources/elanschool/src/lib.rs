@@ -58,6 +58,7 @@ impl ElanSchool {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -82,6 +83,7 @@ impl ElanSchool {
                     scanlator: None,
                     date_upload: 0,
                     memo: Map::new(),
+                    ..Default::default()
                 })
                 .collect();
             if page.is_empty() {
@@ -177,6 +179,7 @@ impl Source for ElanSchool {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -205,6 +208,7 @@ impl Source for ElanSchool {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image.attr("src").unwrap_or_default().to_owned()),
+                music_key: None,
             })
             .collect())
     }

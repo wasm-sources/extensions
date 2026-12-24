@@ -177,7 +177,11 @@ impl Source for Fropi {
                 }
             }
         }
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (slug, id) = chapter
@@ -193,6 +197,7 @@ impl Source for Fropi {
                 index: i32::try_from(i).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(p.url),
+                music_key: None,
             })
             .collect())
     }

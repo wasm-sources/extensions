@@ -10,7 +10,6 @@ mod wasm;
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
 
 use async_trait::async_trait;
 use ext_common::api::{
@@ -23,12 +22,12 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{
-    BrowseDto, BrowseResultDto, ChapterDto, ChapterLikesDto, ChaptersDto, CoverDto, DescriptionDto,
-    FilterTagDto, LdJsonDto, LdScriptDto, MangaPageDto, ReaderChapterDto, TagListDto, TagsDto,
+    ChapterDto, ChapterLikesDto, ChaptersDto, DescriptionDto, FilterTagDto, LdJsonDto,
+    MangaListDto, TagListDto, TagsDto,
 };
 use crate::filters::{build_filter_list, collect_filter_params};
 use crate::markdown::MarkdownDescription;
-use crate::nextjs::{RscDocument, extract_nextjs_response};
+use crate::nextjs::extract_nextjs_html;
 use crate::preferences::{ALL_UPLOADS, ONE_PER_CHAPTER, Settings};
 use crate::slice::{is_sliced_svg, stitch_svg};
 
@@ -38,6 +37,7 @@ const SOURCE_ID: i64 = 3_504_033_188_132_514_684;
 const SOURCE_NAME: &str = "Toonkotsu";
 const SOURCE_LANG: &str = "en";
 const BASE_URL: &str = "https://toonkotsu.com";
+const IMAGE_URL: &str = "https://img.toonkotsu.com";
 
 pub struct Toonkotsu {
     info: SourceInfo,
@@ -67,28 +67,6 @@ impl Toonkotsu {
         }
     }
 
-    async fn fetch_rsc(&self, url: &str) -> Result<Response, SourceError> {
-        let rsc_url = append_rsc(url);
-        self.net
-            .send(Request::get(rsc_url).header("RSC", "1"))
-            .await?
-            .success()
-    }
-
-    async fn fetch_browse(&self, url: &str) -> Result<Option<BrowseResultDto>, SourceError> {
-        let response = self.fetch_rsc(url).await?;
-        let value = extract_nextjs_response(content_type(&response), &response.text(), &|el| {
-            el.as_object()
-                .is_some_and(|obj| obj.contains_key("filters") && obj.contains_key("result"))
-        })?
-        .ok_or_else(|| {
-            SourceError::Other("The site didn't return its catalogue, try again".to_owned())
-        })?;
-        let dto: BrowseDto = serde_json::from_value(value)
-            .map_err(|error| SourceError::Other(format!("invalid browse payload: {error}")))?;
-        Ok(dto.result)
-    }
-
     async fn browse(
         &self,
         page: i32,
@@ -99,19 +77,18 @@ impl Toonkotsu {
             params.push(("page".to_owned(), (page - 1).to_string()));
         }
         let url = build_browse_url(&params)?;
-        let result = if let Some(res) = self.fetch_browse(&url).await? {
-            res
-        } else {
-            tokio::time::sleep(Duration::from_secs(8)).await;
-            self.fetch_browse(&url).await?.ok_or_else(|| {
-                SourceError::Other("The site is not answering right now, try again".to_owned())
-            })?
-        };
+        let response = self
+            .net
+            .send(Request::get(&url).header("Referer", format!("{BASE_URL}/browse")))
+            .await?
+            .success()?;
+        let result: MangaListDto = serde_json::from_slice(&response.body)
+            .map_err(|error| SourceError::Other(format!("invalid browse json: {error}")))?;
         let english = self.settings.english_covers();
         let mangas = result
             .items
             .iter()
-            .map(|item| item.to_smanga(BASE_URL, english, None))
+            .map(|item| item.to_smanga(IMAGE_URL, english))
             .collect();
         Ok(MangasPage {
             mangas,
@@ -187,74 +164,62 @@ impl Toonkotsu {
     }
 
     async fn manga_details(&self, id: &str) -> Result<SManga, SourceError> {
-        let response = self.fetch_rsc(&format!("{BASE_URL}/manga/{id}")).await?;
-        let doc = RscDocument::parse(&response.text());
-        let page_value = doc
-            .find(&|el| {
-                el.as_object().is_some_and(|obj| {
-                    obj.contains_key("manga")
-                        && obj.contains_key("collections")
-                        && obj.contains_key("groups")
-                })
-            })
-            .ok_or_else(|| {
-                SourceError::Other("The site didn't return this title, try again".to_owned())
-            })?;
-        let page: MangaPageDto = serde_json::from_value(page_value)
-            .map_err(|error| SourceError::Other(format!("invalid manga page payload: {error}")))?;
-        let card = &page.manga;
+        let mut titles_url = Url::parse(&format!("{BASE_URL}/api/titles"))
+            .map_err(|error| SourceError::Other(format!("invalid titles url: {error}")))?;
+        titles_url.query_pairs_mut().append_pair("ids", id);
+        let titles_resp = self
+            .net
+            .send(
+                Request::get(titles_url.as_str())
+                    .header("Referer", format!("{BASE_URL}/manga/{id}")),
+            )
+            .await?
+            .success()?;
+        let list: MangaListDto = serde_json::from_slice(&titles_resp.body)
+            .map_err(|error| SourceError::Other(format!("invalid titles json: {error}")))?;
+        let card = list.items.into_iter().next().ok_or_else(|| {
+            SourceError::Other("This title is no longer on the site, migrate it".to_owned())
+        })?;
 
-        let synopsis: Option<DescriptionDto> = doc
-            .find(&|el| {
-                el.as_object()
-                    .is_some_and(|obj| obj.len() == 1 && obj.contains_key("text"))
-            })
-            .and_then(|val| serde_json::from_value(val).ok());
+        let page_resp = self
+            .net
+            .send(Request::get(format!("{BASE_URL}/manga/{id}")))
+            .await?
+            .success()?;
+        let html_body = page_resp.text();
+        if !html_body.contains("self.__next_f") {
+            return Err(SourceError::Other(
+                "The site didn't return this title, try again".to_owned(),
+            ));
+        }
 
-        let tags: Option<TagListDto> = doc
-            .find(&|el| {
-                el.as_object()
-                    .and_then(|obj| obj.get("tags"))
-                    .and_then(Value::as_array)
-                    .and_then(|items| items.first())
-                    .and_then(Value::as_object)
-                    .is_some_and(|first| first.contains_key("spoiler"))
-            })
-            .and_then(|val| serde_json::from_value(val).ok());
+        let synopsis: Option<DescriptionDto> = extract_nextjs_html(&html_body, &|el| {
+            el.as_object()
+                .is_some_and(|obj| obj.len() == 1 && obj.contains_key("text"))
+        })?
+        .and_then(|val| serde_json::from_value(val).ok());
 
-        let ld_json: Option<LdJsonDto> = doc
-            .find(&|el| {
-                el.as_object()
-                    .and_then(|obj| obj.get("type"))
-                    .and_then(Value::as_str)
-                    == Some("application/ld+json")
-            })
-            .and_then(|val| serde_json::from_value::<LdScriptDto>(val).ok())
-            .and_then(|script| serde_json::from_str::<LdJsonDto>(&script.content.json).ok());
+        let tags: Option<TagListDto> = extract_nextjs_html(&html_body, &|el| {
+            el.as_object()
+                .and_then(|obj| obj.get("tags"))
+                .and_then(Value::as_array)
+                .and_then(|items| items.first())
+                .and_then(Value::as_object)
+                .is_some_and(|first| first.contains_key("spoiler"))
+        })?
+        .and_then(|val| serde_json::from_value(val).ok());
 
-        let trackers = doc.find(&|el| {
+        let trackers = extract_nextjs_html(&html_body, &|el| {
             el.as_object()
                 .and_then(|obj| obj.get("data-links"))
                 .and_then(Value::as_str)
                 == Some("trackers")
-        });
+        })?;
 
-        let cover: Option<CoverDto> = doc
-            .find(&|el| {
-                el.as_object().is_some_and(|obj| {
-                    obj.get("mangaId").and_then(Value::as_str) == Some(id)
-                        && obj.get("editions").is_some_and(Value::is_object)
-                })
-            })
-            .and_then(|val| serde_json::from_value(val).ok());
+        let ld_json = extract_ld_json(&html_body);
 
         let show_spoilers = self.settings.spoiler_tags();
-        let mut manga = card.to_smanga(
-            BASE_URL,
-            self.settings.english_covers(),
-            cover.as_ref().and_then(|item| item.editions.as_ref()),
-        );
-
+        let mut manga = card.to_smanga(IMAGE_URL, self.settings.english_covers());
         let mut combined_genres = card.genres();
         if let Some(tag_list) = tags {
             for tag in tag_list.tags {
@@ -270,7 +235,7 @@ impl Toonkotsu {
             .collect();
         manga.genre = (!deduped_genres.is_empty()).then(|| deduped_genres.join(", "));
         manga.description = build_manga_description(
-            card,
+            &card,
             synopsis.as_ref().map(|item| item.text.as_str()),
             trackers.as_ref(),
             ld_json.as_ref(),
@@ -279,7 +244,7 @@ impl Toonkotsu {
         Ok(manga)
     }
 
-    async fn chapter_list(&self, id: &str) -> Result<Vec<SChapter>, SourceError> {
+    async fn fetch_chapters(&self, id: &str) -> Result<ChaptersDto, SourceError> {
         let response = self
             .net
             .send(
@@ -288,32 +253,33 @@ impl Toonkotsu {
             )
             .await?
             .success()?;
-        let data: ChaptersDto = serde_json::from_slice(&response.body)
-            .map_err(|error| SourceError::Other(format!("invalid chapters json: {error}")))?;
+        serde_json::from_slice(&response.body)
+            .map_err(|error| SourceError::Other(format!("invalid chapters json: {error}")))
+    }
+
+    async fn chapter_list(&self, id: &str) -> Result<Vec<SChapter>, SourceError> {
+        let data = self.fetch_chapters(id).await?;
         let hidden = self.settings.hidden_groups();
-        let shown: Vec<&ChapterDto> = data
+        let uploads: Vec<&ChapterDto> = data
             .chapters
             .iter()
             .filter(|chapter| !hidden.iter().any(|group| chapter.is_from_group(group)))
             .collect();
+        let listed: Vec<&ChapterDto> = uploads
+            .iter()
+            .copied()
+            .filter(|chapter| !chapter.alt)
+            .collect();
 
         let mode = self.settings.chapter_list();
-        if mode == ALL_UPLOADS {
-            return Ok(shown
-                .into_iter()
-                .rev()
-                .flat_map(|chapter| {
-                    std::iter::once(chapter.to_schapter()).chain(chapter.other_uploads())
-                })
-                .collect());
-        }
-
         let selected: Vec<&ChapterDto> = if mode == ONE_PER_CHAPTER {
             let preferred = self.settings.preferred_groups();
             let likes = self.fetch_chapter_likes(id).await;
-            select_one_per_chapter(&shown, data.numbers_reset, &preferred, &likes)
+            select_one_per_chapter(&listed, data.numbers_reset, &preferred, &likes)
+        } else if mode == ALL_UPLOADS {
+            uploads
         } else {
-            shown
+            listed
         };
 
         Ok(selected
@@ -493,16 +459,24 @@ fn find_links(element: &Value) -> Vec<(String, Option<String>)> {
     }
 }
 
-fn append_rsc(url: &str) -> String {
-    if url.contains('?') {
-        format!("{url}&_rsc")
-    } else {
-        format!("{url}?_rsc")
-    }
+fn content_type(response: &Response) -> &str {
+    response
+        .headers
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case("content-type"))
+        .map_or("", |(_, v)| v.as_str())
+}
+
+fn extract_ld_json(html: &str) -> Option<LdJsonDto> {
+    let doc = scraper::Html::parse_document(html);
+    let sel = scraper::Selector::parse("script[type='application/ld+json']").ok()?;
+    let script = doc.select(&sel).next()?;
+    let raw: String = script.text().collect();
+    serde_json::from_str(&raw).ok()
 }
 
 fn build_browse_url(params: &[(String, String)]) -> Result<String, SourceError> {
-    let mut url = Url::parse(&format!("{BASE_URL}/browse"))
+    let mut url = Url::parse(&format!("{BASE_URL}/api/browse"))
         .map_err(|error| SourceError::Other(format!("invalid browse url: {error}")))?;
     {
         let mut pairs = url.query_pairs_mut();
@@ -534,14 +508,6 @@ fn is_site_url(url: &Url) -> bool {
         .ok()
         .and_then(|base| base.host_str().map(str::to_owned))
         .is_some_and(|base_host| host == base_host)
-}
-
-fn content_type(response: &Response) -> &str {
-    response
-        .headers
-        .iter()
-        .find(|(key, _)| key.eq_ignore_ascii_case("content-type"))
-        .map_or("", |(_, val)| val.as_str())
 }
 
 #[async_trait]
@@ -621,6 +587,7 @@ impl Source for Toonkotsu {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -651,29 +618,24 @@ impl Source for Toonkotsu {
         let pages = if let Some(count) = chapter.memo.get("pages").and_then(Value::as_i64) {
             i32::try_from(count).unwrap_or(0)
         } else {
-            let response = self
-                .fetch_rsc(&format!("{BASE_URL}/read/{}", chapter.url))
-                .await?;
-            let value =
-                extract_nextjs_response(content_type(&response), &response.text(), &|el| {
-                    el.as_object().is_some_and(|obj| {
-                        obj.get("id").and_then(Value::as_str) == Some(chapter.url.as_str())
-                            && obj.contains_key("pages")
-                    })
-                })?
+            let series_id = chapter.url.split('~').next().unwrap_or_default();
+            self.fetch_chapters(series_id)
+                .await?
+                .chapters
+                .into_iter()
+                .find(|item| item.id == chapter.url)
+                .map(|item| item.pages)
                 .ok_or_else(|| {
                     SourceError::Other("This upload is no longer available".to_owned())
-                })?;
-            let dto: ReaderChapterDto = serde_json::from_value(value)
-                .map_err(|error| SourceError::Other(format!("invalid reader payload: {error}")))?;
-            dto.pages
+                })?
         };
         let count = usize::try_from(pages).unwrap_or(0);
         Ok((0..count)
             .map(|index| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(format!("{BASE_URL}/api/page/{}/data/{index}", chapter.url)),
+                image_url: Some(format!("{IMAGE_URL}/api/page/{}/data/{index}", chapter.url)),
+                music_key: None,
             })
             .collect())
     }

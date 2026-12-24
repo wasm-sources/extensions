@@ -371,6 +371,7 @@ impl Source for NatsuId {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

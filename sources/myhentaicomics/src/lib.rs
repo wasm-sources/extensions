@@ -360,6 +360,7 @@ impl Source for MyHentaiComics {
             return Ok(MangaUpdate {
                 manga,
                 chapters: Vec::new(),
+                related: None,
             });
         };
         let comic_id = comic_id(&first_page);
@@ -372,6 +373,7 @@ impl Source for MyHentaiComics {
                 date_upload: 0,
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 
@@ -426,6 +428,7 @@ impl Source for MyHentaiComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(encode_spaces(&format!("{image_base}{page:03}.{extension}"))),
+                music_key: None,
             })
             .collect())
     }

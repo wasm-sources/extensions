@@ -445,6 +445,7 @@ impl Source for MangaSwat {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -472,6 +473,7 @@ impl Source for MangaSwat {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_app_host(&page.image)),
+                music_key: None,
             })
             .collect())
     }

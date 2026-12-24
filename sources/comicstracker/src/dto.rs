@@ -42,6 +42,7 @@ impl EditionCardDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -87,6 +88,7 @@ impl EditionPageDto {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -102,6 +104,7 @@ impl EditionPageDto {
                 "folder".to_owned(),
                 serde_json::Value::String(self.edition.link.clone()),
             )]),
+            ..Default::default()
         }
     }
 }

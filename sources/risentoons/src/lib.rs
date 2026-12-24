@@ -428,6 +428,7 @@ impl Source for Risentoons {
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,
+            related: None,
         })
     }
 
@@ -465,6 +466,7 @@ impl Source for Risentoons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}{}", entry.image_url)),
+                music_key: None,
             })
             .collect())
     }

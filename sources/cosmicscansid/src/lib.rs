@@ -21,7 +21,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://04.cosmicscans.to";
 const API_URL: &str = "https://cdncid.csmcscns.id/v1/manga";
-const PAGE_HOST: &str = "cosmicscans.invalid";
+const IMAGE_ENDPOINT: &str = "https://cdncid.csmcscns.id/v1/manga/img/r";
 const SOURCE_ID: i64 = 6_559_481_336_553_833_282;
 const PAGE_SIZE: i32 = 24;
 
@@ -326,6 +326,7 @@ impl ChapterDto {
             date_upload: parse_instant(self.time.as_deref()),
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -655,6 +656,7 @@ impl Source for CosmicScansID {
         Ok(MangaUpdate {
             manga: response.data.to_smanga(&slug),
             chapters,
+            related: None,
         })
     }
 
@@ -695,7 +697,8 @@ impl Source for CosmicScansID {
             .map(|index| Page {
                 index,
                 url: String::new(),
-                image_url: Some(format!("https://{PAGE_HOST}/{slug}/{index}")),
+                image_url: Some(format!("{IMAGE_ENDPOINT}#{slug}:{index}")),
+                music_key: None,
             })
             .collect())
     }

@@ -220,6 +220,7 @@ impl Source for MangaLotus {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

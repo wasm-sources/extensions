@@ -340,6 +340,7 @@ impl Source for CiaoPlus {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -390,6 +391,7 @@ impl Source for CiaoPlus {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{image_url}#{fragment}={}", result.scramble_seed)),
+                music_key: None,
             })
             .collect())
     }
@@ -469,6 +471,7 @@ impl TitleDetail {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -512,6 +515,7 @@ impl WebTitle {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -573,6 +577,7 @@ impl Episode {
             scanlator: None,
             date_upload: parse_date(self.start_time.as_deref()),
             memo,
+            ..Default::default()
         }
     }
 }

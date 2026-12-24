@@ -140,6 +140,7 @@ fn gallery_card(base: &Url, card: ElementRef<'_>) -> Result<SManga, SourceError>
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -294,12 +295,14 @@ impl Source for HentaiPaw {
                 update_strategy: UpdateStrategy::OnlyFetchOnce,
                 initialized: true,
                 memo: Map::new(),
+                ..Default::default()
             },
             chapters: vec![SChapter {
                 url: format!("/viewer?articleId={id}&page=1"),
                 name: "Chapter".to_owned(),
                 ..SChapter::default()
             }],
+            related: None,
         })
     }
 
@@ -338,6 +341,7 @@ impl Source for HentaiPaw {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(slide.src.clone()),
+                music_key: None,
             })
             .collect())
     }

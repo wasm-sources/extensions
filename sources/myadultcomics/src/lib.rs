@@ -348,6 +348,7 @@ impl Source for MyAdultComics {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &page_paths, &manga)?,
             chapters: vec![parse_chapter_list(&url, &page_paths)],
+            related: None,
         })
     }
 
@@ -384,6 +385,7 @@ impl Source for MyAdultComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}{path}")),
+                music_key: None,
             })
             .collect())
     }

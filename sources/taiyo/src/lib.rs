@@ -585,6 +585,7 @@ fn to_chapter(item: &ChapterDto) -> SChapter {
             .and_then(parse_instant)
             .unwrap_or(0),
         memo: Map::new(),
+        ..Default::default()
     }
 }
 
@@ -721,6 +722,7 @@ impl Source for Taiyo {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -758,6 +760,7 @@ impl Source for Taiyo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(item.url.clone()),
+                music_key: None,
             })
             .collect())
     }

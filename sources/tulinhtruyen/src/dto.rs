@@ -109,6 +109,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::default(),
+            ..Default::default()
         }
     }
 
@@ -231,6 +232,7 @@ impl ChapterDto {
             scanlator: self.uploader_name(),
             date_upload: parse_instant(self.attributes.publish_at.as_deref()),
             memo: Map::default(),
+            ..Default::default()
         }
     }
 

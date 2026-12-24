@@ -409,6 +409,7 @@ impl Source for HentaiBox {
         Ok(MangaUpdate {
             manga: parse_details(&doc, &base, &manga.url)?,
             chapters: parse_chapters(&doc, &base, now)?,
+            related: None,
         })
     }
 
@@ -435,6 +436,7 @@ impl Source for HentaiBox {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

@@ -111,6 +111,25 @@ impl Coolmic {
         })
     }
 
+    async fn episode_images(&self, id: &str) -> Result<Vec<Url>, SourceError> {
+        if id.is_empty() || !id.bytes().all(|b| b.is_ascii_digit()) {
+            return Err(SourceError::NotFound);
+        }
+        let request = Request::get(format!("{API_URL}/viewer/comic/episodes/{id}"))
+            .header("X-Requested-With", "XMLHttpRequest")
+            .header("Referer", format!("{BASE_URL}/episodes/{id}"));
+        let response = self.net.send(request).await?.success()?;
+        let result: ViewerResponse = serde_json::from_slice(&response.body)
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        let images = result.image_data.ok_or_else(|| {
+            SourceError::Other("Log in via WebView and purchase this chapter to read.".into())
+        })?;
+        images
+            .into_iter()
+            .map(|img| Url::parse(&img.path).map_err(|e| SourceError::Other(e.to_string())))
+            .collect()
+    }
+
     async fn csrf_token(&self, refresh: bool) -> Result<String, SourceError> {
         if refresh && let Ok(mut guard) = self.csrf_token.lock() {
             *guard = None;
@@ -247,17 +266,14 @@ fn chapter_from_episode(episode: &dto::Episode) -> SChapter {
 }
 
 fn manga_from_title(title: &dto::Title) -> SManga {
-    let mut description = String::new();
+    let mut description = ext_common::markdown::MarkdownDescription::default();
     if let Some(summary) = &title.summary {
-        description.push_str(summary);
+        description.description_text(summary);
     }
-    if let Some(agency) = &title.agency {
-        description.push_str("\n\nPublisher: ");
-        description.push_str(agency);
-    }
-    if title.is_mature == Some(true) {
-        description.push_str("\n\nRating: 18+");
-    }
+    description.field("Publisher", title.agency.as_deref());
+    let mature = title.is_mature == Some(true);
+    description.field("Rating", mature.then_some("18+"));
+    let genres = title.genres();
     SManga {
         title: Some(title.name.clone()),
         artist: title.artists.as_ref().map(|artists| {
@@ -267,8 +283,10 @@ fn manga_from_title(title: &dto::Title) -> SManga {
                 .collect::<Vec<_>>()
                 .join(", ")
         }),
-        description: Some(description),
-        genre: Some(title.genres().join(", ")),
+        description: description.build(),
+        content_rating: mature.then_some(ext_common::api::ContentRating::Adults),
+        genre: Some(genres.join(", ")),
+        genres,
         status: if title.is_completed == Some(true) {
             2
         } else {
@@ -365,6 +383,7 @@ impl Source for Coolmic {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
 
@@ -382,33 +401,29 @@ impl Source for Coolmic {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let result: ViewerResponse = self
-            .get_json(format!(
-                "{API_URL}/viewer/comic/secure_episodes/{}",
-                chapter.url
-            ))
-            .await?;
-        let Some(images) = result.image_data else {
-            return Err(SourceError::Other(
-                "Log in via WebView and purchase this chapter to read.".to_owned(),
-            ));
-        };
-        if images.is_empty() {
-            return Err(SourceError::Other(
-                "Log in via WebView and purchase this chapter to read.".to_owned(),
-            ));
-        }
-        Ok(images
+        self.episode_images(&chapter.url)
+            .await?
             .into_iter()
-            .map(|image| Page {
-                index: i32::try_from(image.num - 1).unwrap_or(0),
-                url: image.path,
-                image_url: None,
+            .enumerate()
+            .map(|(index, mut url)| {
+                url.set_fragment(Some(&chapter.url));
+                Ok(Page {
+                    index: i32::try_from(index)
+                        .map_err(|_| SourceError::Other("Too many pages".into()))?,
+                    url: String::new(),
+                    image_url: Some(url.into()),
+                    music_key: None,
+                })
             })
-            .collect())
+            .collect()
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
+        if let Some(url) = &page.image_url
+            && !url.is_empty()
+        {
+            return Ok(url.clone());
+        }
         let response = self
             .net
             .send(Request::get(page.url.clone()).header("X-Requested-With", "XMLHttpRequest"))
@@ -428,15 +443,26 @@ impl Source for Coolmic {
         page: &Page,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let url = match &page.image_url {
-            Some(url) if !url.is_empty() => url.clone(),
-            _ => self.image_url(page).await?,
-        };
-        let response = self.net.send(Request::get(url.clone())).await?.success()?;
-        let key = Url::parse(&url)
-            .ok()
-            .and_then(|url| url.fragment().map(str::to_owned))
-            .and_then(|fragment| fragment.strip_prefix("key=").map(str::to_owned));
+        let mut url = Url::parse(&self.image_url(page).await?)
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        let fragment = url.fragment().map(str::to_owned);
+        url.set_fragment(None);
+        let mut response = self.net.send(Request::get(url.as_str())).await?;
+        if response.code == 403
+            && let Some(id) = fragment
+                .as_deref()
+                .filter(|v| v.bytes().all(|b| b.is_ascii_digit()))
+        {
+            let fresh = self
+                .episode_images(id)
+                .await?
+                .into_iter()
+                .find(|image| image.path() == url.path())
+                .ok_or(SourceError::NotFound)?;
+            response = self.net.send(Request::get(fresh.as_str())).await?;
+        }
+        let response = response.success()?;
+        let key = fragment.as_deref().and_then(|v| v.strip_prefix("key="));
         let fetched = match key {
             Some(key) => {
                 let parsed: PageResponse = serde_json::from_str(&response.text())
@@ -444,7 +470,7 @@ impl Source for Coolmic {
                 Fetched {
                     content_type: "image/jpeg".to_owned(),
                     body: image::decrypt_page(
-                        &key,
+                        key,
                         &parsed.salt,
                         &parsed.iv,
                         parsed.iterations,

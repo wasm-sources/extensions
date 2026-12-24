@@ -286,6 +286,7 @@ impl Source for ZonatmoTo {
                 ..details
             },
             chapters: updated,
+            related: None,
         })
     }
 
@@ -323,6 +324,7 @@ impl Source for ZonatmoTo {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(Self::cdn_image_url(details.jit(), image)),
+                music_key: None,
             })
             .collect())
     }

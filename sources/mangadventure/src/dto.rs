@@ -128,6 +128,7 @@ impl MaPage {
             index: self.number,
             url: String::new(),
             image_url: Some(self.image),
+            music_key: None,
         }
     }
 }

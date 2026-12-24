@@ -33,6 +33,22 @@ A login prompt for a paid chapter does not by itself block public chapters. Simi
 
 ## Port log
 
+### 2026-12-24 alternate-title retries at `216ab6d473`
+
+Of the 43 packages updated in `c9ff76cf5`, 40 have at least one nonempty recorded page list. The JVM originals and Rust ports passed 103 fresh cases across Coolmic (10 pages), Karikari (76), MechaComic (10), Naver Comic (65), NiceOppai (16) and WarForRayuba (11). GitHub rate-limited the WarForRayuba catalog, so the recorder used a known title from the previous listing. Page counts measure returned URLs, not image downloads.
+
+Three retries kept their previous recordings.
+
+- `id/cosmicscansid` passed 17 JVM cases locally, including 105 page URLs. The portable recording stays unchanged because the image session requires private local state. Rust still lacks the image-session flow.
+- `es/homocdrs` returned empty lists for both popular pages and an alternate search.
+- `es/tmohentaiunoriginal` returned HTTP 403 even with Byparr. The browser response displayed the Cloudflare block page.
+
+#### Local CosmicScansID replay
+
+The original generates two fresh EC key pairs for each image session. The tape matches the complete POST body, and the response belongs to the recording's key exchange. The recorder uses a dedicated Java process for `tachiyomi-id.cosmicscansid-v1.6.5.jar`. Its local provider delegates key generation to SunEC, saves only the session pairs from the pinned extension's generator and restores them for offline playback. The generator class name is specific to this build. Check it again when updating the JAR.
+
+On a POSIX machine with JDK 21, `python3 sources/record/record.py replay cosmicscansid` selects the private recording when present. Without it, the command uses the older portable fixture. The private recording lives in `sources/record/.local-replay/` with directory permissions 0700 and key permissions 0600. Keep this directory local. Never publish its contents. A new authorized recording via `python3 sources/record/record.py record cosmicscansid` replaces the private session and generates fresh keys. The ordinary Rust case suite uses only the portable fixture.
+
 ### 2026-12-19 sync (`b33ebd8cff`..`d39460e4fa`, 77 upstream commits, recorded with Byparr)
 
 - **Theme engines updated (7)**: `koi` (removed artificial JVM stack limit after upstream possessive regex fix; added `WpRestPages` quirk for `tusachxinhxinh`; re-recorded `soaicacomic`, `medamtruyen`, `tusachxinhxinh`), `gigaviewer` (`shonenjumpplus` magazine support + ASCII whitespace fix), `mangak` (`initialChapter.pages` fallback), `natsuid` (`kiryuu` v8 domain + `customBaseUrl` preference + `<br>` wholeText + empty author/artist parity), `madara` (`truyentranhdammy` domain, `gedecomix` redesign, `topcomicporno` `madara-quill` redesign, new `th/mangasuper` with `ThaiRelativeDates`), `mangathemesia` (removed `tr/gafeland`), `blossomscans` (converted to shared theme engine with `sites/blossomscans.json` on `.fr` and new `sites/noblescans.json`).

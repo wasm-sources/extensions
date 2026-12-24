@@ -76,6 +76,7 @@ impl Clowncorps {
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 
@@ -196,6 +197,7 @@ impl Source for Clowncorps {
             return Ok(MangaUpdate {
                 manga: Self::manga(),
                 chapters,
+                related: None,
             });
         }
         let (total_pages, first_page) = {
@@ -228,12 +230,14 @@ impl Source for Clowncorps {
                 scanlator: None,
                 date_upload: chapter.date_upload,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect::<Vec<_>>();
         chapters.sort_by_key(|chapter| std::cmp::Reverse(chapter.date_upload));
         Ok(MangaUpdate {
             manga: Self::manga(),
             chapters,
+            related: None,
         })
     }
 
@@ -263,6 +267,7 @@ impl Source for Clowncorps {
             index: 0,
             url: String::new(),
             image_url: Some(url),
+            music_key: None,
         }];
         if self.authors_notes_enabled() {
             let title = image.attr("title").unwrap_or_default();
@@ -278,6 +283,7 @@ impl Source for Clowncorps {
                 index: 1,
                 url: String::new(),
                 image_url: Some(local_url),
+                music_key: None,
             });
         }
         Ok(pages)

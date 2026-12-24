@@ -74,6 +74,7 @@ fn manga(url: String, block: ElementRef<'_>, base: &Url) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -129,6 +130,7 @@ pub fn original_block(block: ElementRef<'_>, base: &Url) -> Result<SManga, Sourc
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -163,6 +165,7 @@ pub fn default_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             }
         })
         .collect())
@@ -185,6 +188,7 @@ pub fn awkward_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceE
             chapter_number,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
@@ -206,6 +210,7 @@ pub fn witchy_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceE
             chapter_number: -1.0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         })
         .collect())
 }
@@ -230,6 +235,7 @@ pub fn ssss_chapters(doc: &Html, request: &Url, now_ms: i64) -> Result<Vec<SChap
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             });
         }
     }
@@ -258,5 +264,6 @@ fn page(index: usize, image_url: String) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),
         image_url: Some(image_url),
+        music_key: None,
     }
 }

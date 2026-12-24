@@ -6,8 +6,8 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterThumbnail, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
 use serde::Deserialize;
@@ -220,6 +220,8 @@ struct ChapterDto {
     title: Option<String>,
     #[serde(rename = "createdAt", default)]
     created_at: Option<String>,
+    #[serde(rename = "thumbnailUrl", default)]
+    thumbnail_url: Option<String>,
 }
 
 impl ChapterDto {
@@ -240,6 +242,9 @@ impl ChapterDto {
             name: format!("Chapter {formatted}{suffix}"),
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
             chapter_number: formatted.parse::<f32>().unwrap_or(-1.0),
+            thumbnail: self.thumbnail_url.as_deref().and_then(|path| {
+                ChapterThumbnail::clamped(format!("{BASE_URL}{path}"), 202.0 / 120.0)
+            }),
             ..SChapter::default()
         }
     }
@@ -461,6 +466,7 @@ impl Source for StoneScape {
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
+            related: None,
         })
     }
 
@@ -504,6 +510,7 @@ impl Source for StoneScape {
                 },
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}{}", page.url)),
+                music_key: None,
             })
             .collect())
     }
@@ -588,6 +595,7 @@ mod tests {
             chapter_number: "79.50".to_owned(),
             title: None,
             created_at: Some("2026-02-26T16:21:10.229Z".to_owned()),
+            thumbnail_url: None,
         };
         let converted = chapter.to_schapter("plaything");
         assert_eq!(converted.name, "Chapter 79.5");

@@ -150,7 +150,11 @@ impl Pashup {
             .chain(volumes)
             .map(|(_, chapter)| chapter)
             .collect();
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn fetch_pages(&self, content_url: &str) -> Result<Vec<Page>, SourceError> {
@@ -221,6 +225,7 @@ impl Pashup {
                 index: entry.index,
                 url: String::new(),
                 image_url: Some(format!("{image_url}#{fragment}")),
+                music_key: None,
             });
         }
         Ok(pages)

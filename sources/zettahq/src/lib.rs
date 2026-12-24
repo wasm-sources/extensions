@@ -223,6 +223,7 @@ impl Source for ZettaHQ {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -249,6 +250,7 @@ impl Source for ZettaHQ {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")).filter(|url| !url.is_empty()),
+                music_key: None,
             })
             .collect())
     }

@@ -132,6 +132,7 @@ impl MangaDetailsDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }
@@ -145,6 +146,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_instant(&self.created_at),
             memo: Map::new(),
+            ..Default::default()
         }
     }
 }

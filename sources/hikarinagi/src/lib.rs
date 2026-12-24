@@ -548,6 +548,7 @@ impl Source for Hikarinagi {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -615,6 +616,7 @@ impl Source for Hikarinagi {
                         "{BASE_URL}/api/v3/reader/mangas/{cid}/chapters/{}/pages/{pid}/content#{mime}",
                         chapter.url
                     )),
+                    music_key: None,
                 })
             })
             .collect()

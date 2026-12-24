@@ -575,6 +575,7 @@ impl Source for ArabsHentai {
         Ok(MangaUpdate {
             manga: parse_details(content, info, &base, manga),
             chapters: parse_chapters(root, &base, scanlator.as_deref())?,
+            related: None,
         })
     }
 

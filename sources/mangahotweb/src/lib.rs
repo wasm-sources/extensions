@@ -183,6 +183,7 @@ impl MangaHotWeb {
                 date_upload: 0,
                 scanlator: None,
                 memo: if locked { locked_memo() } else { Map::new() },
+                ..Default::default()
             });
         }
         chapters.reverse();
@@ -311,6 +312,7 @@ impl Source for MangaHotWeb {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -355,6 +357,7 @@ impl Source for MangaHotWeb {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{BASE_URL}/app_img{file}#{PUZZLE_FRAGMENT}")),
+                music_key: None,
             })
             .collect())
     }

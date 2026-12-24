@@ -598,6 +598,7 @@ impl Source for VoyceMe {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -631,6 +632,7 @@ impl Source for VoyceMe {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: BASE_URL.to_owned(),
                 image_url: Some(format!("{STATIC_URL}{}", image.image)),
+                music_key: None,
             })
             .collect())
     }

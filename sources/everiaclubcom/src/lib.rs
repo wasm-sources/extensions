@@ -309,10 +309,12 @@ impl Source for EveriaClubCom {
             date_upload: 0,
             scanlator: None,
             memo: Map::new(),
+            ..Default::default()
         };
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -341,6 +343,7 @@ impl Source for EveriaClubCom {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: img_src(image),
+                music_key: None,
             })
             .collect())
     }

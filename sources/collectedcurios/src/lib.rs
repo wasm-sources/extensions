@@ -83,6 +83,7 @@ impl Collectedcurios {
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: false,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect()
     }
@@ -149,12 +150,20 @@ impl Source for Collectedcurios {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, _) = self.get_doc(format!("{BASE_URL}{}", manga.url)).await?;
         let last = last_chapter(&doc)?;
         let chapters = chapter_list(&manga.url, last);
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     async fn urls(
@@ -175,6 +184,7 @@ impl Source for Collectedcurios {
             index: 0,
             url: format!("{BASE_URL}{}", chapter.url),
             image_url: None,
+            music_key: None,
         }])
     }
 

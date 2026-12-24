@@ -222,6 +222,7 @@ impl Source for Vietmanhwa {
         Ok(MangaUpdate {
             manga: detailed,
             chapters: details.chapter_list(&manga.url),
+            related: None,
         })
     }
 

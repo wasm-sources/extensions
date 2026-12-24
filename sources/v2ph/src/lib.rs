@@ -300,6 +300,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         chapter_number: -1.0,
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     }])
 }
 
@@ -468,6 +469,7 @@ impl Source for V2ph {
         Ok(MangaUpdate {
             manga,
             chapters: parse_chapters(&doc, &base)?,
+            related: None,
         })
     }
 
@@ -511,6 +513,7 @@ impl Source for V2ph {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(url.clone()),
+                music_key: None,
             })
             .collect();
         let max_page = (photos + 9) / 10;
@@ -522,6 +525,7 @@ impl Source for V2ph {
                 index,
                 url: String::new(),
                 image_url: Some(image),
+                music_key: None,
             }));
         }
         Ok(pages)

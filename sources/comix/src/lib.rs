@@ -721,6 +721,7 @@ impl Source for Comix {
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -764,6 +765,7 @@ impl Source for Comix {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(image_url.to_string()),
+                music_key: None,
             });
         }
         Ok(out)

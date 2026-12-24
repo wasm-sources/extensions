@@ -304,6 +304,7 @@ impl Dorotoons {
                 scanlator: None,
                 date_upload,
                 memo: Map::default(),
+                ..Default::default()
             });
         }
         Ok(chapters)
@@ -650,6 +651,7 @@ impl Source for Dorotoons {
         Ok(MangaUpdate {
             manga: details,
             chapters: self.parse_chapters(&document, &base)?,
+            related: None,
         })
     }
 
@@ -675,6 +677,7 @@ impl Source for Dorotoons {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{url}#{}", chapter.url)),
+                music_key: None,
             })
             .collect())
     }

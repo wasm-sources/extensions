@@ -202,6 +202,7 @@ impl Source for MundoHentai {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 

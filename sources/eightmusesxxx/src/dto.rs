@@ -78,6 +78,7 @@ impl ComicDto {
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),
+                ..Default::default()
             })
             .collect()
     }

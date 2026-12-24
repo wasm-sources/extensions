@@ -214,6 +214,7 @@ pub fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(url.to_owned()),
+            music_key: None,
         })
         .collect())
 }

@@ -177,6 +177,7 @@ impl MangaParkPublisher {
                         .next()
                         .map_or(0, |span| parse_date(&jsoup_text(span))),
                     memo,
+                    ..Default::default()
                 })
             })
             .collect::<Result<Vec<_>, SourceError>>()?;
@@ -325,6 +326,7 @@ impl Source for MangaParkPublisher {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -367,6 +369,7 @@ impl Source for MangaParkPublisher {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
                     image_url: Some(image_url.into()),
+                    music_key: None,
                 })
             })
             .collect()

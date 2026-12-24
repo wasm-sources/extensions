@@ -9,7 +9,7 @@ async fn recorded_cases() {
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut failed = Vec::new();
     let mut total = 0;
-    for lang in ["de", "en", "es", "fr", "it"] {
+    for lang in ["de", "en", "es", "fr", "it", "pt-BR"] {
         let dir = manifest_dir.join("../record/fsicomics").join(lang);
         total += std::fs::read_dir(&dir)
             .expect("record dir")

@@ -129,6 +129,7 @@ fn to_manga(
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -326,6 +327,7 @@ pub fn chapter_list(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
                 chapter_number: -1.0,
                 scanlator: None,
                 memo: Map::new(),
+                ..Default::default()
             })
         })
         .collect()
@@ -341,6 +343,7 @@ pub fn page_list(doc: &Document) -> Result<Vec<ext_common::api::Page>, SourceErr
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(abs_attr(&doc.base, img, "src")),
+            music_key: None,
         })
         .collect())
 }

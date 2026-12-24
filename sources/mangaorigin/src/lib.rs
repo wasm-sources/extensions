@@ -386,7 +386,11 @@ impl Source for MangaOrigin {
             } else {
                 chapters
             };
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let entry = self.get_entry(BASE_URL, &manga.url, "default").await?;
         let label = match reader_label {
@@ -416,6 +420,7 @@ impl Source for MangaOrigin {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -447,6 +452,7 @@ impl Source for MangaOrigin {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(to_original_size(&abs_url(image, "src", Some(READER_URL)))),
+                music_key: None,
             })
             .collect())
     }

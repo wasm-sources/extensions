@@ -145,6 +145,7 @@ fn chapter_from_element(element: ElementRef<'_>) -> Result<SChapter, SourceError
         chapter_number: -1.0,
         scanlator: None,
         memo: Map::new(),
+        ..Default::default()
     })
 }
 
@@ -236,12 +237,17 @@ impl Source for RealLifeComics {
     ) -> Result<MangaUpdate, SourceError> {
         manga.initialized = true;
         if !fetch_chapters {
-            return Ok(MangaUpdate { manga, chapters });
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
         }
         let (doc, _) = self.get_doc(format!("{BASE_URL}{}", manga.url)).await?;
         Ok(MangaUpdate {
             manga,
             chapters: parse_chapters(&doc)?,
+            related: None,
         })
     }
 
@@ -268,6 +274,7 @@ impl Source for RealLifeComics {
             index: 0,
             url: String::new(),
             image_url: Some(image),
+            music_key: None,
         }])
     }
 

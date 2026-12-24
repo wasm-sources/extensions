@@ -221,7 +221,11 @@ impl MangaThemesia {
             };
         }
         manga.initialized = true;
-        Ok(MangaUpdate { manga, chapters })
+        Ok(MangaUpdate {
+            manga,
+            chapters,
+            related: None,
+        })
     }
 
     pub(crate) async fn post_reader(&self, url: String) -> Result<Document, SourceError> {

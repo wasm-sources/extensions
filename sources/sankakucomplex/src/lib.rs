@@ -359,6 +359,7 @@ impl Source for SankakuComplex {
             return Ok(MangaUpdate {
                 manga: updated,
                 chapters: series.to_s_chapter_list(),
+                related: None,
             });
         }
         let pool = self.fetch_pool(id).await?;
@@ -367,6 +368,7 @@ impl Source for SankakuComplex {
         Ok(MangaUpdate {
             manga: updated,
             chapters: vec![pool.to_s_chapter()],
+            related: None,
         })
     }
 
@@ -406,6 +408,7 @@ impl Source for SankakuComplex {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: post.file_url.clone(),
+                music_key: None,
             })
             .collect())
     }

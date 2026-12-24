@@ -313,6 +313,7 @@ impl Source for Arvenscansnet {
         Ok(MangaUpdate {
             manga: updated,
             chapters: updated_chapters,
+            related: None,
         })
     }
 
@@ -348,6 +349,7 @@ impl Source for Arvenscansnet {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{API_URL}{path}")),
+                music_key: None,
             })
             .collect())
     }

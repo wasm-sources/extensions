@@ -446,6 +446,7 @@ impl Source for MiMiHentai {
         Ok(MangaUpdate {
             manga: updated,
             chapters,
+            related: None,
         })
     }
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
@@ -456,6 +457,7 @@ impl Source for MiMiHentai {
                 index,
                 url: String::new(),
                 image_url: Some(image(&base, e)),
+                music_key: None,
             })
             .collect())
     }

@@ -151,6 +151,7 @@ impl ElVosque {
                     scanlator: None,
                     date_upload,
                     memo: serde_json::Map::new(),
+                    ..Default::default()
                 }
             })
             .collect();
@@ -323,6 +324,7 @@ impl Source for ElVosque {
         Ok(MangaUpdate {
             manga: details,
             chapters,
+            related: None,
         })
     }
 
@@ -354,6 +356,7 @@ impl Source for ElVosque {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, image, "src")),
+                music_key: None,
             })
             .collect())
     }

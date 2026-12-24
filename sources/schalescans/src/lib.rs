@@ -336,6 +336,7 @@ impl ChapterDto {
                 .map_or_else(|| timestamp(&self.created_at), timestamp),
             scanlator: None,
             memo: memo(series_slug, is_r18, Some(&number)),
+            ..Default::default()
         }
     }
 }
@@ -776,6 +777,7 @@ impl Source for Schalescans {
         Ok(MangaUpdate {
             manga: details,
             chapters: series.chapters(),
+            related: None,
         })
     }
 
@@ -834,6 +836,7 @@ impl Source for Schalescans {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(format!("{image_host}/{}", page.object_key)),
+                music_key: None,
             })
             .collect())
     }

@@ -308,6 +308,7 @@ impl Source for XyzComics {
         Ok(MangaUpdate {
             manga,
             chapters: vec![chapter],
+            related: None,
         })
     }
 
@@ -337,6 +338,7 @@ impl Source for XyzComics {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
                 image_url: Some(abs_url(&base, link, "href")),
+                music_key: None,
             })
             .collect())
     }

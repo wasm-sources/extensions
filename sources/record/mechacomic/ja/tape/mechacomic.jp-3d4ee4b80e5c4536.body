@@ -254,6 +254,13 @@
         font-size: 1.4rem;
       }
 
+      /* 「独占・先行・オリジナル」は文言が長く、画面幅が狭いと行落ちするため文字サイズを小さくする */
+      @media (max-width: 374px) {
+        .p-linkList .p-linkList_item-exclusive {
+          font-size: 1.2rem;
+        }
+      }
+
       .p-linkList a {
         display: block;
         border-bottom: 1px solid #DDDDDD;
@@ -605,7 +612,7 @@
     <section class="c-content u-mb32">
       <h2 class="c-contentTitle">コンテンツ</h2>
       <ul class="p-linkList p-linkList-simple p-linkList-col2 p-linkList-border-top u-clearfix">
-        <li class="p-linkList_item">
+        <li class="p-linkList_item p-linkList_item-exclusive">
           <a href="/books/exclusive_top">独占・先行・オリジナル</a>
         </li>
         <li class="p-linkList_item">

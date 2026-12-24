@@ -16,6 +16,9 @@ type JsonObject = dict[str, JsonValue]
 
 
 class ExtConf(TypedDict):
+    manga_index: NotRequired[int]
+    chapter_index: NotRequired[int]
+    fallback_manga: NotRequired[dict[str, str]]
     jar: str
     langs: list[str]
     query: str
@@ -1647,7 +1650,13 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "warforrayuba": {
-        "jar": "tachiyomi-en.warforrayuba-v1.6.5.jar",
+        "jar": "tachiyomi-en.warforrayuba-v1.6.6.jar",
+        "fallback_manga": {
+            "title": "master-list-2.json",
+            "url": "https://raw.githubusercontent.com/xrabohrok/WarMap/main/tools/master-list-2.json",
+        },
+        "manga_index": 1,
+        "chapter_index": -2,
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1797,7 +1806,9 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "niceoppai": {
-        "jar": "tachiyomi-th.niceoppai-v1.6.32.jar",
+        "jar": "tachiyomi-th.niceoppai-v1.6.33.jar",
+        "manga_index": 1,
+        "chapter_index": -1,
         "langs": ["th"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -2817,7 +2828,9 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "navercomic": {
-        "jar": "tachiyomi-ko.navercomic-v1.6.2.jar",
+        "jar": "tachiyomi-ko.navercomic-v1.6.3.jar",
+        "manga_index": 1,
+        "chapter_index": -1,
         "langs": ["ko"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -3141,7 +3154,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "lmtoonline": {
-        "jar": "tachiyomi-es.lmtoonline-v1.6.3.jar",
+        "jar": "tachiyomi-es.lmtoonline-v1.6.4.jar",
         "langs": ["es"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4913,8 +4926,8 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "fsicomics": {
-        "jar": "tachiyomi-all.fsicomics-v1.6.3.jar",
-        "langs": ["de", "en", "es", "fr", "it"],
+        "jar": "tachiyomi-all.fsicomics-v1.6.4.jar",
+        "langs": ["de", "en", "es", "fr", "it", "pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
@@ -5671,7 +5684,9 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "karikari": {
-        "jar": "tachiyomi-pt.karikari-v1.6.1.jar",
+        "jar": "tachiyomi-pt.karikari-v1.6.2.jar",
+        "manga_index": 2,
+        "chapter_index": -2,
         "langs": ["pt-BR"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5809,7 +5824,9 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "coolmic": {
-        "jar": "tachiyomi-en.coolmic-v1.6.3.jar",
+        "jar": "tachiyomi-en.coolmic-v1.6.4.jar",
+        "manga_index": 1,
+        "chapter_index": -1,
         "langs": ["en"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5917,7 +5934,9 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mechacomic": {
-        "jar": "tachiyomi-ja.mechacomic-v1.6.5.jar",
+        "jar": "tachiyomi-ja.mechacomic-v1.6.6.jar",
+        "manga_index": 1,
+        "chapter_index": -1,
         "langs": ["ja"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -6625,7 +6644,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "toomics": {
-        "jar": "tachiyomi-all.toomics-v1.6.1.jar",
+        "jar": "tachiyomi-all.toomics-v1.6.2.jar",
         "langs": [
             "de",
             "en",
@@ -6634,6 +6653,8 @@ EXTS: dict[str, ExtConf] = {
             "fr",
             "it",
             "pt-BR",
+            "ja",
+            "th",
             "zh-Hans",
             "zh-Hant",
         ],
@@ -8146,12 +8167,21 @@ def scenario(
                         ],
                     )
                 break
-    if not isinstance(popular, dict):
+    mangas = popular.get("mangas") if isinstance(popular, dict) else None
+    manga_index = conf.get("manga_index", 0)
+    if isinstance(mangas, list) and 0 <= manga_index < len(mangas):
+        manga = mangas[manga_index]
+    elif (fallback := conf.get("fallback_manga")) is not None:
+        manga = {
+            "title": fallback["title"],
+            "url": fallback["url"],
+            "status": 0,
+            "initialized": False,
+            "update_strategy": "ALWAYS_UPDATE",
+            "memo": dict[str, JsonValue](),
+        }
+    else:
         return
-    mangas = popular.get("mangas")
-    if not isinstance(mangas, list) or not mangas:
-        return
-    manga = mangas[0]
     if not isinstance(manga, dict):
         return
     update = case(
@@ -8165,8 +8195,9 @@ def scenario(
     raw_chapters = update.get("chapters") if isinstance(update, dict) else None
     chapters = raw_chapters if isinstance(raw_chapters, list) else []
     case("11-urls", "source.urls", manga=manga, chapters=chapters[:3])
-    if chapters:
-        pages = case("12-page-list", "source.pageList", chapter=chapters[0])
+    chapter_index = conf.get("chapter_index", 0)
+    if -len(chapters) <= chapter_index < len(chapters):
+        pages = case("12-page-list", "source.pageList", chapter=chapters[chapter_index])
         if (
             isinstance(pages, list)
             and pages

@@ -1,21 +1,21 @@
 # Unported upstream extensions
 
-**306 of 1,734 upstream extensions still need a Rust implementation.** The other 1,428 have a Rust port (82.4%). Three of those use a different package ID, so 309 upstream packages lack an exact ID match.
+**283 of 1,734 upstream extensions still need a Rust implementation.** The other 1,451 have a Rust port (83.7%). Three of those use a different package ID, so 286 upstream packages lack an exact ID match.
 
 Compared [upstream main at `d39460e4fa`](https://github.com/keiyoushi/extensions-source/tree/d39460e4fa) with local `sources/` on 2026-12-19, after the sync from `b33ebd8cff` (77 upstream commits).
 
 | Implementation status | Extensions |
 |---|---:|
-| Standalone Rust port with matching package ID | 756 |
-| Shared Rust engine with matching package ID | 669 |
+| Standalone Rust port with matching package ID | 770 |
+| Shared Rust engine with matching package ID | 678 |
 | Shared Rust engine with a different package ID | 3 |
-| Missing standalone port | 214 |
-| Missing theme site | 77 |
+| Missing standalone port | 201 |
+| Missing theme site | 67 |
 | **Total** | **1,734** |
 
 ## Port feasibility
 
-**Start with the 95 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 67 have an account or browser dependency in the upstream workflow.
+**Start with the 95 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 44 have an account or browser dependency in the upstream workflow.
 
 | Status | Count | What to do |
 |---|---:|---|
@@ -23,15 +23,25 @@ Compared [upstream main at `d39460e4fa`](https://github.com/keiyoushi/extensions
 | Limited | 88 | Target public content first. Expect gaps such as locked chapters, bookmarks or browser history. |
 | Check | 41 | Verify guest access, server setup or a conditional challenge before deciding. |
 | Account | 6 | Defer anonymous use. The source expects credentials or a signed-in session. |
-| WebView | 55 | Defer full parity without browser support. The source uses browser rendering, storage or verification. |
+| WebView | 32 | Defer full parity without browser support. The source uses browser rendering, storage or verification. |
 | Both | 6 | Defer until both account access and a browser session are available. |
-| **Total** | **291** | |
+| **Total** | **268** | |
 
 These are estimates from the upstream Kotlin code and shared themes. “Doable” means no identified account or browser blocker. The site may still be offline or fail replay. A browser challenge may only occur on some requests. FlareSolverr does not provide account access or replace browser-dependent readers.
 
 A login prompt for a paid chapter does not by itself block public chapters. Similarly, only sites that use a shared browser helper inherit that dependency. For example, `all/manhwadashraw` calls Madara’s `renderChapterDocument`. Other Madara sites do not automatically get the WebView label.
 
 ## Port log
+
+### 2026-12-27 WebView sweep (23 extensions ported across 16 crates)
+
+Audited all 55 WebView-classified upstream extensions against `216ab6d473` (using Byparr where Cloudflare challenges applied) and ported all 23 recordable extensions across 16 crates (420 verified original-host cases plus `TapeWebView` and crypto unit tests):
+
+- **Shared WebView theme engines (2 crates, 9 sites)**: [crunchyscanst](../sources/crunchyscanst) (`fr/crunchyscanunoriginal`, `fr/japscanst`, `fr/kanakonohast`, `fr/mangadraftst`, `fr/mangasoriginesst`, `fr/sushiscanst`, `fr/universotakust` — 80 recorded cases across 5 live sites) and [imperiomanhwa](../sources/imperiomanhwa) (`en/coffeemangaunoriginal`, `es/emperorscan` — 17 recorded cases).
+- **Standalone WebView crates (13 crates)**: [tr/araznovel](../sources/araznovel) (15 cases), [es/yupmanga](../sources/yupmanga) (12), [all/comikey](../sources/comikey) (64 across 4 languages), [vi/hentaicube](../sources/hentaicube) (18 — standalone WebView crate so `sources/madara` stays v3-only), [es/codearc](../sources/codearc) (19), [en/allanime](../sources/allanime) (17), [fr/japscan](../sources/japscan) (12), [vi/lxhentai](../sources/lxhentai) (14), [en/reimanga](../sources/reimanga) (17), [en/spyfakku](../sources/spyfakku) (18, including page list), [ar/procomic](../sources/procomic) (12), [en/webtoonlib](../sources/webtoonlib) (15), and [zh/bilimanga](../sources/bilimanga) (78).
+- **Pure v3 crypto crate (1 crate)**: [ar/dilar](../sources/dilar) (14 cases) — upstream migrated to pure HTTP with P-256 ECIES/AES-GCM decryption and no longer requires WebView.
+- **WASM and store status**: All 15 WebView crates import `suwayomi:extension/webview@0.1.0` and export `suwayomi:extension/source-v3@0.1.0`; `dilar`, `yiimanga` and `madara` remain v3-only with no WebView import leak. Per [ADR-021](DECISIONS.md#adr-021-opt-in-webview-for-browser-dependent-readers), the 15 new WebView crates remain out of `VERIFIED_WEBVIEW` in `sources/store/src/main.rs` until live CDP verification completes.
+- **Remaining 32 unported WebView extensions**: 2 `pam` sites require Android `DisplayManager` virtual displays and touch `MotionEvent` swipes; 11 hang headless JVM recording inside `runWebViewBlocking` / WebView interceptors; 10 hit Cloudflare WAF hard blocks, geo-blocks (HTTP 451 / regional block), or AWS WAF 202 challenges even with Byparr; 7 fail live capture with DNS/TLS/404/connection/runtime errors; and 2 are missing from the upstream revision or Keiyoushi repo index.
 
 ### 2026-12-26 Mangaraw.best verified
 
@@ -266,16 +276,16 @@ Recordings alone do not count as implementations. This inventory measures code c
 
 | Directory | Upstream | Implemented | Missing standalone | Missing theme sites | Total missing |
 |---|---:|---:|---:|---:|---:|
-| [all](#all-34) | 196 | 162 | 34 | 0 | 34 |
-| [ar](#ar-5) | 62 | 57 | 5 | 0 | 5 |
+| [all](#all-33) | 196 | 163 | 33 | 0 | 33 |
+| [ar](#ar-3) | 62 | 59 | 3 | 0 | 3 |
 | bg | 1 | 1 | 0 | 0 | 0 |
 | bn | 1 | 1 | 0 | 0 | 0 |
 | ca | 2 | 2 | 0 | 0 | 0 |
 | cs | 2 | 2 | 0 | 0 | 0 |
 | [de](#de-1) | 2 | 1 | 1 | 0 | 1 |
-| [en](#en-53) | 479 | 426 | 37 | 16 | 53 |
-| [es](#es-26) | 134 | 108 | 20 | 6 | 26 |
-| [fr](#fr-22) | 63 | 41 | 10 | 12 | 22 |
+| [en](#en-48) | 479 | 431 | 33 | 15 | 48 |
+| [es](#es-23) | 134 | 111 | 18 | 5 | 23 |
+| [fr](#fr-14) | 63 | 49 | 9 | 5 | 14 |
 | hi | 1 | 1 | 0 | 0 | 0 |
 | [id](#id-9) | 96 | 87 | 7 | 2 | 9 |
 | [it](#it-1) | 20 | 19 | 1 | 0 | 1 |
@@ -284,13 +294,13 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [pt](#pt-29) | 133 | 104 | 21 | 8 | 29 |
 | [ru](#ru-16) | 33 | 17 | 5 | 11 | 16 |
 | [th](#th-3) | 54 | 51 | 2 | 1 | 3 |
-| [tr](#tr-16) | 98 | 82 | 9 | 7 | 16 |
+| [tr](#tr-15) | 98 | 83 | 8 | 7 | 15 |
 | [uk](#uk-1) | 7 | 6 | 0 | 1 | 1 |
-| [vi](#vi-15) | 84 | 69 | 12 | 3 | 15 |
-| [zh](#zh-23) | 83 | 60 | 15 | 8 | 23 |
-| **Total** | **1,728** | **1,437** | **214** | **77** | **291** |
+| [vi](#vi-13) | 84 | 71 | 11 | 2 | 13 |
+| [zh](#zh-22) | 83 | 61 | 14 | 8 | 22 |
+| **Total** | **1,728** | **1,460** | **201** | **67** | **268** |
 
-### all (34)
+### all (33)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -326,18 +336,15 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`all/yabai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/yabai) | Yabai | Standalone | Check | Browser challenge fallback |
 | [`all/bookorbit`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/bookorbit) | BookOrbit | Standalone | Account | API credentials required |
 | [`all/jellyfin`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/jellyfin) | Jellyfin | Standalone | Account | API credentials required |
-| [`all/comikey`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/comikey) | Comikey | Standalone | WebView | Browser rendering or verification |
-| [`all/lunaranime`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/lunaranime) | Lunar Manga | Standalone | WebView | Browser rendering or verification |
+| [`all/lunaranime`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/all/lunaranime) | Lunar Manga | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in `runWebViewBlocking` interceptor. |
 
-### ar (5)
+### ar (3)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`ar/stellarsaber`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/stellarsaber) | StellarSaber | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ar/duskoryvile`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/duskoryvile) | Duskoryvile | Standalone | Check | Session or credential check on request |
 | [`ar/mangatek`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/mangatek) | MangaTek | Standalone | Check | Turnstile on protected overlays |
-| [`ar/dilar`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/dilar) | Dilar | Standalone | WebView | Browser rendering or verification |
-| [`ar/procomic`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/procomic) | ProComic | Standalone | WebView | Turnstile verification |
 
 ### de (1)
 
@@ -345,7 +352,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`de/mangatube`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/de/mangatube) | Manga Tube | Standalone | Doable | Retry 2026-12-15: HTTP 503 and an unexpected response on popular. |
 
-### en (53)
+### en (48)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -389,21 +396,16 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`en/webnovel`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/webnovel) | WebNovel | Standalone | Check | Manual browser or cookie prompt |
 | [`en/xlecx`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/xlecx) | XlecX | Standalone | Check | Manual browser or cookie prompt |
 | [`en/madokami`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/madokami) | Madokami | Standalone | Account | API credentials required |
-| [`en/allanime`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/allanime) | AllManga | Standalone | WebView | Browser rendering or verification |
-| [`en/batcave`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/batcave) | BatCave | Standalone | WebView | Browser rendering or verification |
-| [`en/coffeemangaunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/coffeemangaunoriginal) | Coffee Manga (Unoriginal) | imperiomanhwa | WebView | Turnstile verification |
-| [`en/dreammanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/dreammanga) | Dream-Manga | Standalone | WebView | Browser rendering or verification |
-| [`en/infinityscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/infinityscans) | InfinityScans | Standalone | WebView | Browser rendering or verification |
-| [`en/mangabay`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangabay) | Manga-Bay | Standalone | WebView | Browser rendering or verification |
-| [`en/mangacloud`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangacloud) | MangaCloud | Standalone | WebView | Turnstile verification |
-| [`en/reimanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/reimanga) | ReiManga | Standalone | WebView | Turnstile verification |
-| [`en/spyfakku`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/spyfakku) | SpyFakku | Standalone | WebView | Browser rendering or verification |
-| [`en/templescan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/templescan) | Temple Scan | Standalone | WebView | Browser rendering or verification |
-| [`en/webtoonlib`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/webtoonlib) | WebtoonLib | Standalone | WebView | Turnstile verification |
+| [`en/batcave`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/batcave) | BatCave | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in DLE Guard `runWebViewBlocking` interceptor. |
+| [`en/dreammanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/dreammanga) | Dream-Manga | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in guard `runWebViewBlocking` interceptor. |
+| [`en/infinityscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/infinityscans) | InfinityScans | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in `runWebViewBlocking` interceptor. |
+| [`en/mangabay`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangabay) | Manga-Bay | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in DLE Guard `runWebViewBlocking` interceptor. |
+| [`en/mangacloud`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangacloud) | MangaCloud | Standalone | WebView | Blocked 2026-12-27: `NullPointerException` on popular during recording. |
+| [`en/templescan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/templescan) | Temple Scan | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in `SitePages` WebView loader. |
 | [`en/theblank`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/theblank) | The Blank | Standalone | Both | Signed-in WebView session for API calls |
 | [`en/toptoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/toptoon) | Toptoon | Standalone | Both | Reader needs session and browser device ID |
 
-### es (26)
+### es (23)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -425,16 +427,13 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`es/ritto`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/ritto) | Ritto | Standalone | Limited | Restricted titles or chapters |
 | [`es/taurusfansub`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/taurusfansub) | Taurus Fansub | madara | Limited | Restricted titles or chapters |
 | [`es/onfmangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/onfmangas) | ONF MANGAS | Standalone | Check | Manual browser or cookie prompt |
-| [`es/capibaratraductor`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/capibaratraductor) | CapibaraTraductor | Standalone | WebView | Browser rendering or verification |
-| [`es/catmanhwas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/catmanhwas) | Catoons | Standalone | WebView | Browser rendering or verification |
-| [`es/codearc`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/codearc) | Code Arc Mangas | Standalone | WebView | Turnstile verification |
-| [`es/emperorscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/emperorscan) | Emperor Scan | imperiomanhwa | WebView | Turnstile verification |
-| [`es/ikigaimangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/ikigaimangas) | Ikigai Mangas | Standalone | WebView | Browser rendering or verification |
-| [`es/komiwa`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/komiwa) | Komiwa | Standalone | WebView | Browser rendering or verification |
-| [`es/kumanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/kumanga) | Kumanga | Standalone | WebView | Browser rendering or verification |
-| [`es/yupmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/yupmanga) | Yupmanga | Standalone | WebView | Browser rendering or verification |
+| [`es/capibaratraductor`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/capibaratraductor) | CapibaraTraductor | Standalone | WebView | Blocked 2026-12-27: missing from upstream `extensions-source` at `216ab6d473`. |
+| [`es/catmanhwas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/catmanhwas) | Catoons | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in `runWebView` chunk discovery on latest and manga updates. |
+| [`es/ikigaimangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/ikigaimangas) | Ikigai Mangas | Standalone | WebView | Blocked 2026-12-27: DNS resolution failed for `visor.ikigaiweb.lat`. |
+| [`es/komiwa`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/komiwa) | Komiwa | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
+| [`es/kumanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/es/kumanga) | Kumanga | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
 
-### fr (22)
+### fr (14)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -446,20 +445,12 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`fr/mangahubfr`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/mangahubfr) | MangaHub.fr | madara | Limited | Locked, paid or VIP content |
 | [`fr/poseidonscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/poseidonscans) | Poseidon Scans | Standalone | Limited | Restricted titles or chapters |
 | [`fr/solarisscans`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/solarisscans) | Solaris Scans | Standalone | Limited | Restricted titles or chapters |
-| [`fr/crunchyscanunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/crunchyscanunoriginal) | CrunchyScan (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/epsilonscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/epsilonscan) | Epsilon Scan | pam | WebView | Browser rendering or verification |
-| [`fr/japscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/japscan) | Japscan | Standalone | WebView | Browser rendering or verification |
-| [`fr/japscanst`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/japscanst) | Japscan (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/kanakonohast`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/kanakonohast) | Kana Konoha (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/mangadraftst`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/mangadraftst) | Mangadraft (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/mangasoriginesst`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/mangasoriginesst) | Mangas Origines (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/onlyyaoiscantrad`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/onlyyaoiscantrad) | Only Yaoi Scan Trad | oyst | WebView | Turnstile verification |
-| [`fr/onlyyuriscantrad`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/onlyyuriscantrad) | Only Yuri Scan Trad | oyst | WebView | Turnstile verification |
-| [`fr/ono`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/ono) | Ono | Standalone | WebView | Browser rendering or verification |
-| [`fr/scanmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/scanmanga) | Scan-Manga | Standalone | WebView | Browser rendering or verification |
-| [`fr/softepsilonscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/softepsilonscan) | Soft Epsilon Scan | pam | WebView | Browser rendering or verification |
-| [`fr/sushiscanst`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/sushiscanst) | Sushiscan (unoriginal) | crunchyscanst | WebView | Turnstile verification |
-| [`fr/universotakust`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/universotakust) | Univers Otaku (unoriginal) | crunchyscanst | WebView | Turnstile verification |
+| [`fr/epsilonscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/epsilonscan) | Epsilon Scan | pam | WebView | Blocked 2026-12-27: `pam` theme requires Android `DisplayManager` virtual displays and touch `MotionEvent` swipes unsupported by CDP WebView WIT. |
+| [`fr/onlyyaoiscantrad`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/onlyyaoiscantrad) | Only Yaoi Scan Trad | oyst | WebView | Blocked 2026-12-27: HTTP 451 geo-blocked from recording egress IP. |
+| [`fr/onlyyuriscantrad`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/onlyyuriscantrad) | Only Yuri Scan Trad | oyst | WebView | Blocked 2026-12-27: HTTP 451 geo-blocked from recording egress IP. |
+| [`fr/ono`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/ono) | Ono | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in WAF `runWebViewBlocking` interceptor. |
+| [`fr/scanmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/scanmanga) | Scan-Manga | Standalone | WebView | Blocked 2026-12-27: HTTP 404 on popular. |
+| [`fr/softepsilonscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/fr/softepsilonscan) | Soft Epsilon Scan | pam | WebView | Blocked 2026-12-27: `pam` theme requires Android `DisplayManager` virtual displays and touch `MotionEvent` swipes unsupported by CDP WebView WIT. |
 
 ### id (9)
 
@@ -472,8 +463,8 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`id/natsu`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/natsu) | Natsu | natsuid | Doable | Retry 2026-12-15: `10-manga-update` request not found in tape. |
 | [`id/pramramadhan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/pramramadhan) | Pramramadhan | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`id/westmanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/westmanga) | West Manga | Standalone | Limited | Browser account state for extra access |
-| [`id/softkomik`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/softkomik) | Softkomik | Standalone | WebView | Browser rendering or verification |
-| [`id/voratoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/voratoon) | VoraToon | Standalone | WebView | Browser rendering or verification |
+| [`id/softkomik`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/softkomik) | Softkomik | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in `runWebViewBlocking` API auth interceptor. |
+| [`id/voratoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/id/voratoon) | VoraToon | Standalone | WebView | Blocked 2026-12-27: absent from Keiyoushi repo index (no official JAR). |
 
 ### it (1)
 
@@ -512,7 +503,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ja/yanmaga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/yanmaga) | Weekly Young Magazine | Standalone | Limited | Restricted titles or chapters |
 | [`ja/zebrack`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/zebrack) | Zebrack | Standalone | Limited | Browser account state for extra access |
 | [`ja/rawfree`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/rawfree) | Rawfree | zing | Check | Manual browser or cookie prompt |
-| [`ja/bookwalkerjp`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/bookwalkerjp) | BookWalker Japan | Standalone | WebView | Browser rendering or verification |
+| [`ja/bookwalkerjp`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/bookwalkerjp) | BookWalker Japan | Standalone | WebView | Blocked 2026-12-27: HTTP 202 AWS WAF challenge (`x-amzn-waf-action: challenge`) returns empty listings even with Byparr. |
 
 ### ko (9)
 
@@ -526,7 +517,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ko/wolfdotcom`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/wolfdotcom) | Wolf.com | Standalone | Doable | Retry 2026-12-15: `04-popular-1` request not found in tape. |
 | [`ko/lezhincomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/lezhincomics) | Lezhin Comics | Standalone | Limited | Restricted titles or chapters |
 | [`ko/ridibooks`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/ridibooks) | RidiBooks | Standalone | Limited | Restricted titles or chapters |
-| [`ko/sbxh`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/sbxh) | Newtoki (SBXH) | Standalone | WebView | Browser rendering or verification |
+| [`ko/sbxh`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ko/sbxh) | Newtoki (SBXH) | Standalone | WebView | Blocked 2026-12-27: TLS hostname mismatch (`sbxh9.com`). |
 
 ### pt (29)
 
@@ -556,9 +547,9 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`pt/rfdragonscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/rfdragonscan) | RF Dragon Scan | Standalone | Check | Login redirect or access guard, test guest reading |
 | [`pt/kuromangas`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/kuromangas) | KuroMangas | Standalone | Account | Login via settings or browser |
 | [`pt/mediocretoons`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mediocretoons) | Mediocre Toons | Standalone | Account | API credentials required |
-| [`pt/mangadash`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangadash) | MangaDash | Standalone | WebView | Turnstile verification |
-| [`pt/mangalivre`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangalivre) | ToonLivre | Standalone | WebView | Turnstile verification |
-| [`pt/xxxyaoi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/xxxyaoi) | XXX Yaoi | Standalone | WebView | Turnstile verification |
+| [`pt/mangadash`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangadash) | MangaDash | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) on `/manga/` detail pages even with Byparr. |
+| [`pt/mangalivre`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/mangalivre) | ToonLivre | Standalone | WebView | Blocked 2026-12-27: `RuntimeException` on popular during recording. |
+| [`pt/xxxyaoi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/xxxyaoi) | XXX Yaoi | Standalone | WebView | Blocked 2026-12-27: geo-restricted to BR/PT/AO/MZ/CV even with Byparr. |
 | [`pt/argosscan`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/argosscan) | Argos Scan | Standalone | Both | Discord login through WebView for API access |
 | [`pt/gibiverso`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/pt/gibiverso) | Gibiverso | Standalone | Both | Catalog and reader API require a WebView login session |
 
@@ -581,7 +572,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ru/usagi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/usagi) | Usagi | grouple | Limited | Protected chapters may require login or unlock |
 | [`ru/allhentai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/allhentai) | AllHentai | grouple | Check | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`ru/rutoki`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/rutoki) | Rutoki | Standalone | Check | Manual browser or cookie prompt |
-| [`ru/comx`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/comx) | Com-X | Standalone | WebView | Browser rendering or verification |
+| [`ru/comx`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ru/comx) | Com-X | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in DLE Guard `runWebViewBlocking` interceptor. |
 
 ### th (3)
 
@@ -591,7 +582,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`th/whytoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/th/whytoon) | WhyToon | Standalone | Limited | Restricted titles or chapters |
 | [`th/readtoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/th/readtoon) | ReadToon | Standalone | Check | Manual browser or cookie prompt |
 
-### tr (16)
+### tr (15)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -609,8 +600,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`tr/mangakutuphanem`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/mangakutuphanem) | Manga Kütüphanem | Standalone | Check | Reader may ask user to open site |
 | [`tr/niverafansub`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/niverafansub) | Nivera Fansub | madara | Check | Login redirect or access guard, test guest reading |
 | [`tr/opiatoon`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/opiatoon) | Opiatoon | madara | Check | Login redirect or access guard, test guest reading |
-| [`tr/araznovel`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/araznovel) | ArazNovel | Standalone | WebView | Browser rendering or verification |
-| [`tr/golgebahcesi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/golgebahcesi) | Gölge Bahçesi | Standalone | WebView | Turnstile verification |
+| [`tr/golgebahcesi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/tr/golgebahcesi) | Gölge Bahçesi | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
 
 ### uk (1)
 
@@ -618,7 +608,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`uk/mangarama`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/uk/mangarama) | Mangarama | madara | Limited | Locked, paid or VIP content |
 
-### vi (15)
+### vi (13)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -629,16 +619,14 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`vi/truyenqqvn`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/truyenqqvn) | TruyenQQ VN | Standalone | Limited | Restricted titles or chapters |
 | [`vi/tuitruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/tuitruyen) | TuiTruyen | bfang | Limited | Protected chapters may require login or unlock |
 | [`vi/vitruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/vitruyen) | ViTruyen | Standalone | Limited | Browser account state for extra access |
-| [`vi/damconuong`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/damconuong) | DamCoNuong | Standalone | WebView | Browser rendering or verification |
-| [`vi/dualeotruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/dualeotruyen) | Dua Leo Truyen | Standalone | WebView | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
-| [`vi/goctruyentranhvui`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/goctruyentranhvui) | Goc Truyen Tranh Vui | Standalone | WebView | Browser rendering or verification |
-| [`vi/hentaicube`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/hentaicube) | CBHentai | madara | WebView | Turnstile verification |
-| [`vi/hv2tcomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/hv2tcomics) | Học Viện 2Ten | Standalone | WebView | Browser rendering or verification |
-| [`vi/lxhentai`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/lxhentai) | LXManga | Standalone | WebView | Turnstile verification |
+| [`vi/damconuong`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/damconuong) | DamCoNuong | Standalone | WebView | Blocked 2026-12-27: connection failed during recording. |
+| [`vi/dualeotruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/dualeotruyen) | Dua Leo Truyen | Standalone | WebView | Blocked 2026-12-27: connection failed during recording. |
+| [`vi/goctruyentranhvui`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/goctruyentranhvui) | Goc Truyen Tranh Vui | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
+| [`vi/hv2tcomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/hv2tcomics) | Học Viện 2Ten | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
 | [`vi/yurigarden`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurigarden) | YuriGarden | Standalone | Both | Reader needs browser account token |
 | [`vi/yurineko`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurineko) | YuriNeko | Standalone | Both | Reader needs browser account token |
 
-### zh (23)
+### zh (22)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -663,5 +651,4 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`zh/tibiucomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/tibiucomics) | TIBIU Comics | mccms | Check | Search may prompt for browser CAPTCHA |
 | [`zh/wnacg`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/wnacg) | WNACG | Standalone | Check | Reader may ask user to open site |
 | [`zh/picacomic`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/picacomic) | Picacomic | Standalone | Account | API credentials required |
-| [`zh/bilimanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/bilimanga) | BiliManga | Standalone | WebView | Browser rendering or verification |
-| [`zh/bookwalkertw`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/bookwalkertw) | BookWalker Taiwan | Standalone | WebView | Browser rendering or verification |
+| [`zh/bookwalkertw`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/bookwalkertw) | BookWalker Taiwan | Standalone | WebView | Blocked 2026-12-27: headless JVM recording hangs in AWS WAF `runWebViewBlocking` search interceptor. |

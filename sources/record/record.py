@@ -18,6 +18,7 @@ type JsonObject = dict[str, JsonValue]
 class ExtConf(TypedDict):
     manga_index: NotRequired[int]
     chapter_index: NotRequired[int]
+    skip_page_list: NotRequired[bool]
     fallback_manga: NotRequired[dict[str, str]]
     jar: str
     langs: list[str]
@@ -5294,7 +5295,8 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangarawbest": {
-        "jar": "tachiyomi-ja.mangarawbest-v1.6.1.jar",
+        "skip_page_list": True,
+        "jar": "tachiyomi-ja.mangarawbest-v1.6.2.jar",
         "langs": ["ja"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -8201,7 +8203,9 @@ def scenario(
     chapters = raw_chapters if isinstance(raw_chapters, list) else []
     case("11-urls", "source.urls", manga=manga, chapters=chapters[:3])
     chapter_index = conf.get("chapter_index", 0)
-    if -len(chapters) <= chapter_index < len(chapters):
+    if not conf.get("skip_page_list", False) and -len(chapters) <= chapter_index < len(
+        chapters
+    ):
         pages = case("12-page-list", "source.pageList", chapter=chapters[chapter_index])
         if (
             isinstance(pages, list)

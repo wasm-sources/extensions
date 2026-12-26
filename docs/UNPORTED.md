@@ -1,21 +1,21 @@
 # Unported upstream extensions
 
-**307 of 1,734 upstream extensions still need a Rust implementation.** The other 1,427 have a Rust port (82.3%). Three of those use a different package ID, so 310 upstream packages lack an exact ID match.
+**306 of 1,734 upstream extensions still need a Rust implementation.** The other 1,428 have a Rust port (82.4%). Three of those use a different package ID, so 309 upstream packages lack an exact ID match.
 
 Compared [upstream main at `d39460e4fa`](https://github.com/keiyoushi/extensions-source/tree/d39460e4fa) with local `sources/` on 2026-12-19, after the sync from `b33ebd8cff` (77 upstream commits).
 
 | Implementation status | Extensions |
 |---|---:|
-| Standalone Rust port with matching package ID | 755 |
+| Standalone Rust port with matching package ID | 756 |
 | Shared Rust engine with matching package ID | 669 |
 | Shared Rust engine with a different package ID | 3 |
-| Missing standalone port | 215 |
+| Missing standalone port | 214 |
 | Missing theme site | 77 |
 | **Total** | **1,734** |
 
 ## Port feasibility
 
-**Start with the 95 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 68 have an account or browser dependency in the upstream workflow.
+**Start with the 95 Doable extensions.** Another 88 are candidates for partial ports. Check guest access on 41 before committing to a port. The remaining 67 have an account or browser dependency in the upstream workflow.
 
 | Status | Count | What to do |
 |---|---:|---|
@@ -23,15 +23,19 @@ Compared [upstream main at `d39460e4fa`](https://github.com/keiyoushi/extensions
 | Limited | 88 | Target public content first. Expect gaps such as locked chapters, bookmarks or browser history. |
 | Check | 41 | Verify guest access, server setup or a conditional challenge before deciding. |
 | Account | 6 | Defer anonymous use. The source expects credentials or a signed-in session. |
-| WebView | 56 | Defer full parity without browser support. The source uses browser rendering, storage or verification. |
+| WebView | 55 | Defer full parity without browser support. The source uses browser rendering, storage or verification. |
 | Both | 6 | Defer until both account access and a browser session are available. |
-| **Total** | **292** | |
+| **Total** | **291** | |
 
 These are estimates from the upstream Kotlin code and shared themes. “Doable” means no identified account or browser blocker. The site may still be offline or fail replay. A browser challenge may only occur on some requests. FlareSolverr does not provide account access or replace browser-dependent readers.
 
 A login prompt for a paid chapter does not by itself block public chapters. Similarly, only sites that use a shared browser helper inherit that dependency. For example, `all/manhwadashraw` calls Madara’s `renderChapterDocument`. Other Madara sites do not automatically get the WebView label.
 
 ## Port log
+
+### 2026-12-26 Mangaraw.best verified
+
+The [ja/mangarawbest port](../sources/mangarawbest) matches all 19 HTTP cases recorded with v1.6.2. The headless JVM cannot run the reader. Live [ADR-021 verification](DECISIONS.md#adr-021-opt-in-webview-for-browser-dependent-readers) on Koma v0.4.0 confirmed 19 ordered pages, JPEG downloads and tab cleanup after success and failure. The store now includes this package.
 
 ### 2026-12-24 alternate-title retries at `216ab6d473`
 
@@ -275,7 +279,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | hi | 1 | 1 | 0 | 0 | 0 |
 | [id](#id-9) | 96 | 87 | 7 | 2 | 9 |
 | [it](#it-1) | 20 | 19 | 1 | 0 | 1 |
-| [ja](#ja-29) | 158 | 129 | 27 | 2 | 29 |
+| [ja](#ja-28) | 158 | 130 | 26 | 2 | 28 |
 | [ko](#ko-9) | 19 | 10 | 9 | 0 | 9 |
 | [pt](#pt-29) | 133 | 104 | 21 | 8 | 29 |
 | [ru](#ru-16) | 33 | 17 | 5 | 11 | 16 |
@@ -284,7 +288,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [uk](#uk-1) | 7 | 6 | 0 | 1 | 1 |
 | [vi](#vi-15) | 84 | 69 | 12 | 3 | 15 |
 | [zh](#zh-23) | 83 | 60 | 15 | 8 | 23 |
-| **Total** | **1,728** | **1,436** | **215** | **77** | **292** |
+| **Total** | **1,728** | **1,437** | **214** | **77** | **291** |
 
 ### all (34)
 
@@ -477,7 +481,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`it/hentaizone`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/it/hentaizone) | Hentai Zone | Standalone | Limited | Restricted titles or chapters |
 
-### ja (29)
+### ja (28)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -509,7 +513,6 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ja/zebrack`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/zebrack) | Zebrack | Standalone | Limited | Browser account state for extra access |
 | [`ja/rawfree`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/rawfree) | Rawfree | zing | Check | Manual browser or cookie prompt |
 | [`ja/bookwalkerjp`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/bookwalkerjp) | BookWalker Japan | Standalone | WebView | Browser rendering or verification |
-| [`ja/mangarawbest`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/mangarawbest) | Mangaraw.best | Standalone | WebView | Browser rendering or verification |
 
 ### ko (9)
 

@@ -6,6 +6,7 @@ use ed25519_dalek::{Signer, SigningKey};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
+const VERIFIED_WEBVIEW: &[&str] = &["mangarawbest"];
 const ENGINE: u32 = 1;
 const LIB: &str = "1.6";
 const LANDING_HTML: &str = include_str!("../index.html");
@@ -47,10 +48,22 @@ struct Paths {
     base_url: String,
 }
 
-fn publish_wasm(paths: &Paths, krate: &str) -> Result<(String, String)> {
-    let bytes = std::fs::read(paths.wasm.join(format!("{krate}.wasm")))
-        .map_err(|error| format!("{krate}.wasm: {error}"))?;
-    let digest = sha256_hex(&bytes);
+fn imports_webview(bytes: &[u8]) -> Result<bool> {
+    for payload in wasmparser::Parser::new(0).parse_all(bytes) {
+        if let wasmparser::Payload::ComponentImportSection(imports) = payload.map_err(fail)? {
+            for import in imports {
+                let name = import.map_err(fail)?.name.name;
+                if name.split('@').next() == Some("suwayomi:extension/webview") {
+                    return Ok(true);
+                }
+            }
+        }
+    }
+    Ok(false)
+}
+
+fn publish_wasm(paths: &Paths, bytes: &[u8]) -> Result<(String, String)> {
+    let digest = sha256_hex(bytes);
     let dir = paths.out.join("wasm");
     std::fs::create_dir_all(&dir).map_err(fail)?;
     std::fs::write(dir.join(format!("{digest}.wasm")), bytes).map_err(fail)?;
@@ -126,7 +139,14 @@ fn crate_entries(paths: &Paths, krate: &Path) -> Result<Vec<Value>> {
     if !has_wasm || !(standalone.is_file() || sites.is_dir()) {
         return Ok(Vec::new());
     }
-    let wasm = publish_wasm(paths, &name)?;
+    let bytes = std::fs::read(paths.wasm.join(format!("{name}.wasm")))
+        .map_err(|error| format!("{name}.wasm: {error}"))?;
+    if !VERIFIED_WEBVIEW.contains(&name.as_str())
+        && imports_webview(&bytes).map_err(|error| format!("{name}.wasm: {error}"))?
+    {
+        return Ok(Vec::new());
+    }
+    let wasm = publish_wasm(paths, &bytes)?;
     if standalone.is_file() {
         let file = read_json(&standalone)?;
         return Ok(vec![entry(
@@ -242,18 +262,42 @@ mod tests {
 
     use super::*;
 
+    fn component(name: &str) -> Vec<u8> {
+        use wasm_encoder::{
+            Component, ComponentImportSection, ComponentTypeRef, ComponentTypeSection,
+            CustomSection, InstanceType,
+        };
+
+        let mut component = Component::new();
+        if matches!(name, "mangarawbest" | "achymanga") {
+            let mut types = ComponentTypeSection::new();
+            types.instance(&InstanceType::new());
+            component.section(&types);
+            let mut imports = ComponentImportSection::new();
+            imports.import(
+                "suwayomi:extension/webview@0.1.0",
+                ComponentTypeRef::Instance(0),
+            );
+            component.section(&imports);
+        }
+        component.section(&CustomSection {
+            name: "crate".into(),
+            data: name.as_bytes().into(),
+        });
+        component.finish()
+    }
+
     #[test]
     fn index_keeps_64_bit_ids_and_verifies() {
         let out = std::env::temp_dir().join(format!("store-test-{}", std::process::id()));
         std::fs::create_dir_all(&out).unwrap();
         let wasm = out.join("in");
         std::fs::create_dir_all(&wasm).unwrap();
-        std::fs::write(wasm.join("yiimanga.wasm"), b"engine").unwrap();
         let rust = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
         for krate in std::fs::read_dir(&rust).unwrap().flatten() {
             let name = krate.file_name().to_string_lossy().into_owned();
-            if name != "yiimanga" && krate.path().join("src/wasm.rs").is_file() {
-                std::fs::write(wasm.join(format!("{name}.wasm")), name).unwrap();
+            if krate.path().join("src/wasm.rs").is_file() {
+                std::fs::write(wasm.join(format!("{name}.wasm")), component(&name)).unwrap();
             }
         }
         let paths = Paths {
@@ -273,6 +317,21 @@ mod tests {
         );
         let index: Value = serde_json::from_str(&text).unwrap();
         let entries = index["extensionList"]["extensions"].as_array().unwrap();
+        let pilot = sha256_hex(&component("mangarawbest"));
+        let published = entries
+            .iter()
+            .find(|entry| entry["packageName"] == "eu.kanade.tachiyomi.extension.ja.mangarawbest")
+            .unwrap();
+        assert_eq!(published["sha256"], pilot);
+        assert_eq!(published["wasm"], format!("wasm/{pilot}.wasm"));
+        assert!(out.join(format!("wasm/{pilot}.wasm")).is_file());
+        assert!(
+            !entries
+                .iter()
+                .any(|entry| entry["packageName"] == "eu.kanade.tachiyomi.extension.all.achymanga")
+        );
+        let unverified = sha256_hex(&component("achymanga"));
+        assert!(!out.join(format!("wasm/{unverified}.wasm")).exists());
         let manhwaddict = entries
             .iter()
             .find(|e| e["packageName"] == "eu.kanade.tachiyomi.extension.en.manhwaddict")
@@ -281,9 +340,9 @@ mod tests {
             manhwaddict["descriptor"]["sites"][0]["id"],
             json!(562_792_527_363_909_585_i64)
         );
-        assert_eq!(manhwaddict["sha256"], sha256_hex(b"engine"));
+        assert_eq!(manhwaddict["sha256"], sha256_hex(&component("yiimanga")));
         assert!(
-            out.join(format!("wasm/{}.wasm", sha256_hex(b"engine")))
+            out.join(format!("wasm/{}.wasm", sha256_hex(&component("yiimanga"))))
                 .is_file()
         );
         for entry in entries {

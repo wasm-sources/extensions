@@ -36,7 +36,9 @@ jobs:
           echo "WASI_SDK_PATH=$RUNNER_TEMP/wasi-sdk-25.0-x86_64-linux" >> "$GITHUB_ENV"
           echo "CC_wasm32_wasip2=$RUNNER_TEMP/wasi-sdk-25.0-x86_64-linux/bin/clang" >> "$GITHUB_ENV"
       - name: Test
-        run: cargo test -p store -p hentaifox -p comix -p yiimanga
+        run: |
+          cargo test -p ext-common --all-features
+          cargo test -p store -p hentaifox -p comix -p yiimanga -p mangarawbest
       - name: Build every extension
         run: |
           crates=$(for c in sources/*/src/wasm.rs; do

@@ -108,3 +108,28 @@ Consequences: Extensions cannot touch the user's files or secrets. A lost or lea
 ## ADR-020: Challenges: Cloudflare in the server, site shields in ext-common
 Status: accepted (2026-12-06); supersedes the "no FlareSolverr" part of ADR-006
 Decision: Cloudflare and Turnstile are solved by the server (server ADR-031: FlareSolverr-compatible service in `HostHttp`); extensions never handle them. Site-specific JS shields (Sucuri, WebShield, Imunify360, DDoS-Guard) get small `ext-common` helpers, pure Rust or rquickjs, only when a ported site needs one. Sites blocked under ADR-014 by Cloudflare are re-recorded once a solver is available.
+
+## ADR-021: Opt-in WebView for browser-dependent readers
+Status: accepted (2026-12-26)
+
+A reader can depend on JavaScript that changes independently of its HTML. Mangaraw.best runs a rotating decoder and writes the image URLs to the DOM. Reimplementing that decoder would couple the extension to each revision.
+
+Enable the `webview` feature on `ext-common` and use `export_webview_extension!` or `export_webview_engine!` for these sources. The `extension-v4` world imports `suwayomi:extension/webview@0.1.0` alongside HTTP and keeps the `suwayomi:extension/source-v3@0.1.0` export. Existing v3 packages continue to work on hosts without WebView. Browser sessions run in the host. ADR-020 still governs Cloudflare and Turnstile.
+
+Use `ext_common::webview` for HTML rendering, page evaluation, request capture, origin storage and cookies. For multi-step flows, `with_session` closes the session on success and error. It preserves the operation error if close also fails. Mangaraw.best blocks image loads and off-site HTTP requests, waits for the site's script to return a page array or an error, then downloads images through host HTTP.
+
+The workspace uses the published `suwayomi-source-api` 0.4.0 from `koma-server` at `e3530da` without a local Cargo patch.
+
+### Verification
+
+- The store skips components that import WebView unless their crate is in `VERIFIED_WEBVIEW` in `sources/store/src/main.rs`. Add a crate only after original-host replay and live CDP verification both pass. The first verified crate is `mangarawbest`.
+- Native offline tests use `webview_tape`. Each JSON session holds its open options, optional open error and ordered calls with arguments and `Ok` or `Err` outcomes. `RecordingWebView` delegates to a browser and exposes an in-memory snapshot via `tape()`. `TapeWebView` checks exact arguments and order per session. Call `verify()` after the test to catch unused sessions and steps and the first mismatch even if the caller handled the error. Transcripts can contain cookies, storage and response bodies. Keep live captures private.
+- Check release components with `wasm-tools component wit`. Build a v3 package alongside the pilot to check that Cargo feature unification does not give that package a WebView import.
+- For live verification use an isolated server root and a Chromium host connected via the Chrome DevTools Protocol (CDP). Open a real chapter, confirm the DOM produces ordered URLs and a nonempty image download, and confirm sessions close on both success and failure. Check the browser user agent, cookies and same-site script requests against the Kotlin behavior. The WIT interface provides blocking and capture but cannot proxy individual requests through the extension's HTTP client.
+- Synthetic transcripts test the guest contract. Original-host replay under ADR-003 and live CDP verification are separate evidence. The headless JVM host cannot run Kotlin’s `runWebView`. For Mangaraw.best v1.6.2, `skip_page_list` skips the browser step and its dependent image lookup. The JVM and Rust replay all 19 HTTP cases, including both missing-title errors.
+
+### Mangaraw.best verification on 2026-12-26
+
+Koma v0.4.0 (`e3530da`) and Chrome 159 over CDP returned 28 popular titles and 899 chapters for Kingdom. Chapter 898 produced 19 distinct HTTPS URLs in DOM order from `1.jpg` through `19.jpg`. The second page returned HTTP 200 with 429,336 bytes of `image/jpeg`. A missing chapter returned HTTP 404 and timed out waiting for the JavaScript condition. Both reader tabs closed. The shared remote context persisted until server shutdown, then Chrome reported zero isolated contexts.
+
+The document and same-host scripts used the host HTTP user agent and cookies without an Android package header. Chrome blocked off-site scripts. One site XHR set `X-Requested-With: XMLHttpRequest`. Unlike the Kotlin client proxy, Chromium sends allowed requests directly. No browser transcripts or cookie values are stored in the fixtures.

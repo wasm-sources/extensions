@@ -1,10 +1,11 @@
 # Extensions to Rust: map
 
-Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). Decisions: [DECISIONS.md](DECISIONS.md) ADR-001..016 (scope ADR-011, waves ADR-012, theme proof ADR-013, bulk agent ADR-015). Terms: [GLOSSARY.md](GLOSSARY.md). Research: research/.
+Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). Decisions: [DECISIONS.md](DECISIONS.md) ADR-001..021 (scope ADR-011, waves ADR-012, theme proof ADR-013, bulk agent ADR-015). Terms: [GLOSSARY.md](GLOSSARY.md). Research: research/.
 
 ## Units
 | Unit | State |
 |---|---|
+| WebView (ADR-021) | Verified 2026-12-26. `ja/mangarawbest` v1.6.2 passed 19/19 JVM and Rust HTTP cases and read Kingdom chapter 898 through Koma v0.4.0 and Chrome CDP. The store publishes this v4 component. Unverified WebView imports remain excluded. |
 | server: source-api crate (server ADR-024) | done (server c192d9a6) |
 | recording: host record/replay of site responses (ADR-003) | done: 59 cases (hentaifox en/all, comix en), replay 59/59 four times |
 | hentaifox | done 2026-12-05: 33/33 recorded cases (en, all), clippy pedantic clean, mutation check fails as it should; not yet wired into the server |
@@ -40,4 +41,4 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 After each wave (ADR-016).
 
 ## Out of scope for now
-WebView, Turnstile and JS-engine extensions (last wave, ADR-011); sites that override theme code (later units).
+Further WebView ports under ADR-021, Turnstile and JS-engine extensions (last wave, ADR-011); sites that override theme code (later units).

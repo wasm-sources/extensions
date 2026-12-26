@@ -10,3 +10,7 @@ pub mod markdown;
 pub mod nextjs;
 mod rate_limit;
 pub use rate_limit::RateLimit;
+#[cfg(feature = "webview")]
+pub mod webview;
+#[cfg(all(feature = "webview", not(target_arch = "wasm32")))]
+pub mod webview_tape;

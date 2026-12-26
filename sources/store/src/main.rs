@@ -6,7 +6,15 @@ use ed25519_dalek::{Signer, SigningKey};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
-const VERIFIED_WEBVIEW: &[&str] = &["mangarawbest"];
+const VERIFIED_WEBVIEW: &[&str] = &[
+    "imperiomanhwa",
+    "mangarawbest",
+    "procomic",
+    "reimanga",
+    "spyfakku",
+    "webtoonlib",
+    "yupmanga",
+];
 const ENGINE: u32 = 1;
 const LIB: &str = "1.6";
 const LANDING_HTML: &str = include_str!("../index.html");
@@ -269,7 +277,7 @@ mod tests {
         };
 
         let mut component = Component::new();
-        if matches!(name, "mangarawbest" | "achymanga") {
+        if VERIFIED_WEBVIEW.contains(&name) || matches!(name, "achymanga" | "allanime") {
             let mut types = ComponentTypeSection::new();
             types.instance(&InstanceType::new());
             component.section(&types);
@@ -330,8 +338,34 @@ mod tests {
                 .iter()
                 .any(|entry| entry["packageName"] == "eu.kanade.tachiyomi.extension.all.achymanga")
         );
-        let unverified = sha256_hex(&component("achymanga"));
-        assert!(!out.join(format!("wasm/{unverified}.wasm")).exists());
+        for pkg in [
+            "eu.kanade.tachiyomi.extension.ar.dilar",
+            "eu.kanade.tachiyomi.extension.ar.procomic",
+            "eu.kanade.tachiyomi.extension.en.coffeemangaunoriginal",
+            "eu.kanade.tachiyomi.extension.en.reimanga",
+            "eu.kanade.tachiyomi.extension.en.spyfakku",
+            "eu.kanade.tachiyomi.extension.en.webtoonlib",
+            "eu.kanade.tachiyomi.extension.es.emperorscan",
+            "eu.kanade.tachiyomi.extension.es.yupmanga",
+        ] {
+            let found = entries
+                .iter()
+                .find(|entry| entry["packageName"] == pkg)
+                .unwrap_or_else(|| panic!("missing verified package {pkg}"));
+            assert_eq!(
+                found["resources"]["iconUrl"],
+                format!("https://example.org/store/icon/{pkg}.png")
+            );
+        }
+        assert!(
+            !entries
+                .iter()
+                .any(|entry| entry["packageName"] == "eu.kanade.tachiyomi.extension.en.allanime")
+        );
+        for crate_name in ["achymanga", "allanime"] {
+            let unverified = sha256_hex(&component(crate_name));
+            assert!(!out.join(format!("wasm/{unverified}.wasm")).exists());
+        }
         let manhwaddict = entries
             .iter()
             .find(|e| e["packageName"] == "eu.kanade.tachiyomi.extension.en.manhwaddict")

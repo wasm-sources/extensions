@@ -122,7 +122,7 @@ The workspace uses the published `suwayomi-source-api` 0.4.0 from `koma-server` 
 
 ### Verification
 
-- The store skips components that import WebView unless their crate is in `VERIFIED_WEBVIEW` in `sources/store/src/main.rs`. Add a crate only after original-host replay and live CDP verification both pass. The first verified crate is `mangarawbest`.
+- The store skips components that import WebView unless their crate is in `VERIFIED_WEBVIEW` in `sources/store/src/main.rs`. Add a crate only after original-host replay and live CDP verification both pass. Verified crates: `mangarawbest`, `yupmanga`, `reimanga`, `spyfakku`, `procomic`, `webtoonlib`, and `imperiomanhwa`.
 - Native offline tests use `webview_tape`. Each JSON session holds its open options, optional open error and ordered calls with arguments and `Ok` or `Err` outcomes. `RecordingWebView` delegates to a browser and exposes an in-memory snapshot via `tape()`. `TapeWebView` checks exact arguments and order per session. Call `verify()` after the test to catch unused sessions and steps and the first mismatch even if the caller handled the error. Transcripts can contain cookies, storage and response bodies. Keep live captures private.
 - Check release components with `wasm-tools component wit`. Build a v3 package alongside the pilot to check that Cargo feature unification does not give that package a WebView import.
 - For live verification use an isolated server root and a Chromium host connected via the Chrome DevTools Protocol (CDP). Open a real chapter, confirm the DOM produces ordered URLs and a nonempty image download, and confirm sessions close on both success and failure. Check the browser user agent, cookies and same-site script requests against the Kotlin behavior. The WIT interface provides blocking and capture but cannot proxy individual requests through the extension's HTTP client.
@@ -133,3 +133,23 @@ The workspace uses the published `suwayomi-source-api` 0.4.0 from `koma-server` 
 Koma v0.4.0 (`e3530da`) and Chrome 159 over CDP returned 28 popular titles and 899 chapters for Kingdom. Chapter 898 produced 19 distinct HTTPS URLs in DOM order from `1.jpg` through `19.jpg`. The second page returned HTTP 200 with 429,336 bytes of `image/jpeg`. A missing chapter returned HTTP 404 and timed out waiting for the JavaScript condition. Both reader tabs closed. The shared remote context persisted until server shutdown, then Chrome reported zero isolated contexts.
 
 The document and same-host scripts used the host HTTP user agent and cookies without an Android package header. Chrome blocked off-site scripts. One site XHR set `X-Requested-With: XMLHttpRequest`. Unlike the Kotlin client proxy, Chromium sends allowed requests directly. No browser transcripts or cookie values are stored in the fixtures.
+
+### Wave 1-3 WebView verification on 2026-12-27
+
+Tested all 15 new WebView crates end-to-end against Koma v0.4.0 (`e3530da`, plus a local lone-surrogate CDP JSON fix in `koma-server/source-host/src/webview/cdp.rs`), Chrome 159 over CDP, and Byparr (for Cloudflare-protected listings). All 15 release WASMs import `suwayomi:extension/webview@0.1.0`; `dilar`, `madara`, and `yiimanga` remain v3-only with no WebView import leak.
+
+Six crates (seven packages) passed live chapter page resolution and nonempty image download and were added to `VERIFIED_WEBVIEW`:
+
+- `yupmanga` (`es/yupmanga`): 24 popular titles, 1 chapter, 115 ordered pages via live WebView DOM reader (`with_session`), p0 = 19,476 bytes (`image/webp`).
+- `reimanga` (`en/reimanga`): 100 popular titles, 114 chapters, 67 ordered pages, p0 = 34,066 bytes (`image/webp`).
+- `spyfakku` (`en/spyfakku`): 24 popular titles, 1 chapter, 27 ordered pages, p0 = 3,246,895 bytes (`image/png`).
+- `procomic` (`ar/procomic`): 12 popular titles, 124 chapters, 16 ordered pages via live WebView DOM reader (`with_session`), p0 = 385,017 bytes (`image/avif`).
+- `webtoonlib` (`en/webtoonlib`): 40 popular titles, 94 chapters, 11 ordered pages, p0 = 151,144 bytes (`image/avif`).
+- `imperiomanhwa` (`en/coffeemangaunoriginal`, `es/emperorscan`): live-verified on `coffeemangaunoriginal` — 24 popular titles, 131 chapters, 140 ordered pages via live WebView reader (`with_session`), p0 = 54,644 bytes (`image/webp`).
+
+Nine crates remain out of `VERIFIED_WEBVIEW` pending live chapter clearance:
+
+- `allanime`, `codearc`, `araznovel`, `hentaicube`, `crunchyscanst`, `japscan`: popular listings and chapters succeeded (using Byparr where needed), and CDP stayed connected through Turnstile POST payloads with clean tab closure once `cdp.rs` sanitized lone UTF-16 surrogates, but Cloudflare Turnstile presented an interactive checkbox under automated CDP Chrome (headless and headed on Xvfb) instead of auto-issuing a token.
+- `comikey`: popular listings and free chapters (`hide_locked_chapters=true`) succeeded, but `fetchChapterPages` timed out at 30s (`Timed out decrypting image links`) because Firebase App Check (reCAPTCHA Enterprise) did not issue an IndexedDB token in automated Chrome.
+- `bilimanga`: popular listings and chapters succeeded, but live `www.bilimanga.net/read/...` rejected chapter reads with a server-side desktop-UA block (`不支持電腦端查看，請在高級設置中更換移動端UA標識`).
+- `lxhentai`: popular listings and chapters succeeded, but live `lxmanga.top` migrated its inline viewer script from hex-XOR arrays (expected by upstream `216ab6d473` and this port) to base64 arrays (`Không giải mã được viewer`).

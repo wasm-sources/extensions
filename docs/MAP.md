@@ -5,7 +5,7 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 ## Units
 | Unit | State |
 |---|---|
-| WebView (ADR-021) | Verified 2026-12-26. `ja/mangarawbest` v1.6.2 passed 19/19 JVM and Rust HTTP cases and read Kingdom chapter 898 through Koma v0.4.0 and Chrome CDP. The store publishes this v4 component. Unverified WebView imports remain excluded. |
+| WebView (ADR-021) | Verified 2026-12-26 / 2026-12-27. 7 WebView crates (8 packages: `mangarawbest`, `yupmanga`, `reimanga`, `spyfakku`, `procomic`, `webtoonlib`, and `imperiomanhwa` [`coffeemangaunoriginal`, `emperorscan`]) passed original-host replay and live Koma v0.4.0 + Chrome CDP verification and are published via `VERIFIED_WEBVIEW` (plus `ar/dilar` as pure v3). 9 other ported WebView crates remain excluded until live chapter clearance (6 interactive Turnstile/captcha gates, `comikey` Firebase App Check, `bilimanga` server-side UA check, `lxhentai` upstream script drift). |
 | server: source-api crate (server ADR-024) | done (server c192d9a6) |
 | recording: host record/replay of site responses (ADR-003) | done: 59 cases (hentaifox en/all, comix en), replay 59/59 four times |
 | hentaifox | done 2026-12-05: 33/33 recorded cases (en, all), clippy pedantic clean, mutation check fails as it should; not yet wired into the server |

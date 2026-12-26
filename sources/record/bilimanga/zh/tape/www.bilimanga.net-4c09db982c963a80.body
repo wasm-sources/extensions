@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>周点击榜-漫畫排行榜_嗶哩漫畫</title>
+<meta name="keywords" content="周点击榜排行榜,漫畫排行榜">
+<meta name="description" content="最新熱門漫畫排行榜是用戶推舉的漫畫排行榜,包含各類漫畫排行榜,漫畫排行榜上都是受用戶歡迎的漫畫作品,精彩盡在嗶哩漫畫。">
+<meta name="applicable-device" content="mobile" />
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width" />
+<meta name="theme-color" content="#232323" media="(prefers-color-scheme: dark)" />
+<link rel="alternate" hreflang="zh-Hans" href="https://www.bilicomic.net/top/weekvisit/1.html" />
+<link rel="stylesheet" href="https://www.bilimanga.net/themes/mobile/css/rank.css">
+<script src="https://www.bilimanga.net/themes/mobile/js/jquery.min.3.4.js"></script>
+<script type="text/javascript" src="/scripts/darkmode.js"></script>
+<!-- <script src="https://www.bilimanga.net/themes/mobile/js/main.js"></script> -->
+<script src="https://www.bilimanga.net/themes/mobile/js/core.js"></script>
+<script async src="https://www.bilimanga.net/themes/mobile/js/lazysizes.min.js"></script>
+<style>.pagelink a{background:#e4dddd;padding:0.2rem 0.5rem;color:#fff;font-size:.8rem;}.pagelink .first{background:#ff5722;margin-right:5px;}.pagelink strong{background:#f44336;display:inline-block;padding:0.2rem 0.3rem;color:#fff;font-size:.85rem;}.pagelink .last{background:#ff5722;margin-left:5px;}.sp-dark-mode .pagelink a{background:#9c2e3e;}@media (prefers-color-scheme:dark){.pagelink a{background:#9c2e3e;}}</style>
+</head>
+<body>
+<script data-ignore="true" src="https://www.bilimanga.net/themes/mobile/js/sprite.js"></script>
+<div class="page page-toplist">
+	<div class="content">
+		<!-- 公用頭部 S -->
+		<header id="header" class="header">
+		<a href="javascript:history.go(-1)" class="header-back jsBack">
+		<svg class="icon icon-arrow-l"><title>返回</title><use xlink:href="#icon-arrow-l"></use></svg>
+		</a>
+		<h1 class="header-back-title">周点击榜</h1>
+		<div class="header-operate">
+			<a id="openSearchPopup" href="javascript:" class="icon icon-search" title="搜索">
+			<svg><use xlink:href="#icon-search"></use></svg>
+			</a>
+			<a id="openGuide" href="javascript:" class="icon icon-more" title="更多" data-rel="guide"></a>
+		</div>
+		</header>
+		<!-- 更多內容的導航 S -->
+<div id="guide" class="guide">
+	<i id="guideOverlay1" class="guide-overlay"></i>
+	<div class="guide-content">
+		<nav class="guide-nav">
+		<a href="/" class="guide-nav-a">
+		<i class="icon icon-home"></i>
+		<h4 class="guide-nav-h">首頁</h4>
+		</a>
+		<a href="/alltopics" class="guide-nav-a">
+		<i class="icon icon-sort"></i>
+		<h4 class="guide-nav-h">圈子</h4>
+		</a>
+		<a href="/top.html" class="guide-nav-a">
+		<i class="icon icon-rank"></i>
+		<h4 class="guide-nav-h">排行榜</h4>
+		</a>
+		<a href="/filter/" class="guide-nav-a">
+		<i class="icon icon-fuli"></i>
+		<h4 class="guide-nav-h">漫畫</h4>
+		</a>
+		<a href="/topfull/postdate/1.html" class="guide-nav-a">
+		<i class="icon icon-end"></i>
+		<h4 class="guide-nav-h">完本</h4>
+		</a>
+		<a href="/user.php" class="guide-nav-a ">
+		<i class="icon icon-account"></i>
+		<h4 class="guide-nav-h">會員</h4>
+		</a>
+		</nav>
+		<div class="guide-footer">
+		<a href="/bookcase.php" class="btn-primary" data-size="14">漫畫收藏</a>
+		</div>
+	</div>
+</div>
+<!-- 更多內容的導航 E -->
+<!-- 公用頭部 E -->
+		<div class="module module-merge">
+			<div class="module-rank-nav" id="rankNav">
+	
+	
+	<a href="/top/monthvisit/1.html" class="rank-btn-tag"><h4 class="rank-list">月点击榜</h4></a>
+	
+	
+	
+	<a href="/top/weekvisit/1.html" class="rank-btn-tag active"><h4 class="rank-list">周点击榜</h4></a>
+	
+	
+	
+	<a href="/top/monthvote/1.html" class="rank-btn-tag"><h4 class="rank-list">月推荐榜</h4></a>
+	
+	
+	
+	<a href="/top/weekvote/1.html" class="rank-btn-tag"><h4 class="rank-list">周推荐榜</h4></a>
+	
+	
+	
+	<a href="/top/monthflower/1.html" class="rank-btn-tag"><h4 class="rank-list">月鲜花榜</h4></a>
+	
+	
+	
+	<a href="/top/weekflower/1.html" class="rank-btn-tag"><h4 class="rank-list">周鲜花榜</h4></a>
+	
+	
+	
+	<a href="/top/monthegg/1.html" class="rank-btn-tag"><h4 class="rank-list">月鸡蛋榜</h4></a>
+	
+	
+	
+	<a href="/top/weekegg/1.html" class="rank-btn-tag"><h4 class="rank-list">周鸡蛋榜</h4></a>
+	
+	
+	
+	<a href="/top/lastupdate/1.html" class="rank-btn-tag"><h4 class="rank-list">最近更新</h4></a>
+	
+	
+	
+	<a href="/top/postdate/1.html" class="rank-btn-tag"><h4 class="rank-list">最新入库</h4></a>
+	
+	
+	
+	<a href="/top/goodnum/1.html" class="rank-btn-tag"><h4 class="rank-list">收藏榜</h4></a>
+	
+	
+	
+	
+	
+	<a href="/top/newhot/1.html" class="rank-btn-tag"><h4 class="rank-list">新书榜</h4></a>
+	
+	
+			</div>
+			<div class="module-rank-booklist active">
+				<ol class="jsBooks" id="list_content">
+					
+					<li class="book-li">
+		<a href="/detail/917.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">1</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/917/917s.jpg?1796827346" class="lazyload" data-expand='50' alt="學生會也有洞！">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">學生會也有洞！</h4>
+	<p class="book-intro">高一的文藝青年水之江梅的文學造詣相當精深，但是物理化學數學等等理科的成績卻完全毀滅性的差，因此......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="無知麻呂"><use xlink:href="#icon-human"></use></svg>無知麻呂
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/159.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">2</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/159/159s.jpg?1786195051" class="lazyload" data-expand='50' alt="碧藍之海">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">碧藍之海</h4>
+	<p class="book-intro">以上大學為契機，北原伊織開始在沿海城鎮居住。
+他在那裡遇見的是美貌出眾的女孩、以及喜愛喝酒與水......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="吉岡公威"><use xlink:href="#icon-human"></use></svg>吉岡公威
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1806.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">3</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1806/1806s.jpg?1797880568" class="lazyload" data-expand='50' alt="夏洛特的五個徒弟">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">夏洛特的五個徒弟</h4>
+	<p class="book-intro">大魔法師夏洛特打敗惡魔拯救世界之後，收了五個弟子，並將他們全都培養成了優秀的魔法師。
+臨死前她......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="용용"><use xlink:href="#icon-human"></use></svg>용용
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1804.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">4</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1804/1804s.jpg?1797697598" class="lazyload" data-expand='50' alt="波斯的幻術師">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">波斯的幻術師</h4>
+	<p class="book-intro">日本文學巨匠司馬遼太郎，以女性為主角的神祕出道作「改編漫畫版」
+
+13世紀，以勢如破竹的姿態席捲......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="蔵西"><use xlink:href="#icon-human"></use></svg>蔵西
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1805.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">5</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1805/1805s.jpg?1797867579" class="lazyload" data-expand='50' alt="嫁過來的妻子總是在諂笑">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">嫁過來的妻子總是在諂笑</h4>
+	<p class="book-intro">武士由依宗次郎娶到了一位超級美人──千夜，她立如芍藥，坐若牡丹，行猶百合花，不但家事萬能，姿態也......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="マツモトケンゴ"><use xlink:href="#icon-human"></use></svg>マツモトケンゴ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/921.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">6</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/921/921s.jpg?1779197884" class="lazyload" data-expand='50' alt="躲在超市後門抽菸的兩人">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">躲在超市後門抽菸的兩人</h4>
+	<p class="book-intro">每天過著辛苦社畜生活的上班族－佐佐木，少數的療癒就是他常去的超市的收銀員－山田。
+上班上得很累......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="地主"><use xlink:href="#icon-human"></use></svg>地主
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1613.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">7</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1613/1613s.jpg?1792592017" class="lazyload" data-expand='50' alt="關於幫助了其他學校的冰姬後開始當朋友這件事">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">關於幫助了其他學校的冰姬後開始當朋友這件事</h4>
+	<p class="book-intro">她的那份可愛，只展現給身為「朋友」的你。
+有著【冰姬】之稱的美少女東雲凪，總是態度冷淡，拒人於......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="椀田くろ"><use xlink:href="#icon-human"></use></svg>椀田くろ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1803.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">8</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1803/1803s.jpg?1797697417" class="lazyload" data-expand='50' alt="金田一少年敢死之行">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">金田一少年敢死之行</h4>
+	<p class="book-intro">日本推理漫畫巨作「金田一少年之事件簿」終於推出精華版！將單一事件完整收錄於一冊之中，讓讀者能夠......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="佐藤文也"><use xlink:href="#icon-human"></use></svg>佐藤文也
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1802.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">9</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1802/1802s.jpg?1797690885" class="lazyload" data-expand='50' alt="男子高校生的日常">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">男子高校生的日常</h4>
+	<p class="book-intro">就讀和尚高中、正當青春叛逆期的秀則、忠邦和吉武一群男高中生，在日常生活當中為打發無聊時間所做的......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="山內泰延"><use xlink:href="#icon-human"></use></svg>山內泰延
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/92.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">10</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/92/92s.jpg?1791883611" class="lazyload" data-expand='50' alt="魔都精兵的奴隸">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">魔都精兵的奴隸</h4>
+	<p class="book-intro">日本各地出現了異空間「魔都」──由於只有女性能從魔都的「桃」得到特異的能力，因此便由女兵組成了「......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="TAKAHIRO"><use xlink:href="#icon-human"></use></svg>TAKAHIRO
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1807.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">11</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1807/1807s.jpg?1798129147" class="lazyload" data-expand='50' alt="姊姊">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">姊姊</h4>
+	<p class="book-intro">在意外中失去父母，輾轉流離於親戚家的孤獨少年──夕。
+有一天，突然有位異形美女出現在他的面前。
+......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="飯田ぽち。"><use xlink:href="#icon-human"></use></svg>飯田ぽち。
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1257.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">12</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1257/1257s.jpg?1794650858" class="lazyload" data-expand='50' alt="一人之下">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">一人之下</h4>
+	<p class="book-intro">大學生張楚嵐清明回鄉，遭遇神秘少女馮寶寶。
+素未謀面的馮寶寶卻對張楚嵐異常熟悉，並將其帶去自己......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="米二"><use xlink:href="#icon-human"></use></svg>米二
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/323.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">13</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/323/323s.jpg?1781295397" class="lazyload" data-expand='50' alt="ONE PIECE ～海賊王～ (全彩版)">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">ONE PIECE ～海賊王～ (全彩版)</h4>
+	<p class="book-intro">崇拜海賊的少年魯夫，因為誤食了惡魔的果實，成了身體能無限伸長的橡皮人，卻也使他一輩子無法游泳。......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="尾田栄一郎"><use xlink:href="#icon-human"></use></svg>尾田栄一郎
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1809.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">14</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1809/1809s.jpg?1798131604" class="lazyload" data-expand='50' alt="無職英雄 我才不需要什麼技能 ～毫無才能的崛起～">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">無職英雄 我才不需要什麼技能 ～毫無才能的崛起～</h4>
+	<p class="book-intro">在這個世界，十歲時被授予的「職業」與「技能的有無」將會大大左右一個人的人生──。
+『劍姬』法菈與......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="名苗秋緒"><use xlink:href="#icon-human"></use></svg>名苗秋緒
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/3.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">15</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/3/3s.jpg?1794919783" class="lazyload" data-expand='50' alt="關於我在無意間被隔壁的天使變成廢柴這件事">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">關於我在無意間被隔壁的天使變成廢柴這件事</h4>
+	<p class="book-intro">甜蜜，焦躁，心急。兩個人的愛情步步走近。 籐宮周公寓隔壁住著學校第一的美少女椎名真晝。 本無任何......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="芝田わん"><use xlink:href="#icon-human"></use></svg>芝田わん
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/707.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">16</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/707/707s.jpg?1782710525" class="lazyload" data-expand='50' alt="死神 (全彩版)">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">死神 (全彩版)</h4>
+	<p class="book-intro">黑崎一護，15歲‧可以看見幽靈的人。
+雖然具有那種特異體質，卻過著平凡無奇的日子的一護，突然遇見......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="久保帶人"><use xlink:href="#icon-human"></use></svg>久保帶人
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/523.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">17</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/523/523s.jpg?1790238182" class="lazyload" data-expand='50' alt="拜託請穿上，鷹峰同學">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">拜託請穿上，鷹峰同學</h4>
+	<p class="book-intro">校園女神鷹峰和一點都不起眼的白田雖然從小同校，但從來沒有什麼交流可言。
+某日，白田在陰錯陽差下......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="柊裕一"><use xlink:href="#icon-human"></use></svg>柊裕一
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/467.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">18</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/467/467s.jpg?1790257315" class="lazyload" data-expand='50' alt="薰香花朵凜然綻放">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">薰香花朵凜然綻放</h4>
+	<p class="book-intro">家裡開蛋糕店的凜太郎，因為高大的體型與兇狠的外表，從他小時候周圍的人都對他抱有嚴重的偏見。某天......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="三香見SAKA"><use xlink:href="#icon-human"></use></svg>三香見SAKA
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/20.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">19</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/20/20s.jpg?1793090769" class="lazyload" data-expand='50' alt="我想成為影之強者">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">我想成為影之強者</h4>
+	<p class="book-intro">少年希德從小憧憬的是既非主角又非最終BOSS，而是暗藏於陰影中的「影之實力者」。
+轉生到異世界後，......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="阪野杏梨"><use xlink:href="#icon-human"></use></svg>阪野杏梨
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/137.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">20</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/137/137s.jpg?1781631828" class="lazyload" data-expand='50' alt="葯屋少女的呢喃">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">葯屋少女的呢喃</h4>
+	<p class="book-intro">位於大陸中央的某大國，原在花街從事藥師工作的少女「貓貓」，被賣進宮中成為下女。
+得知了皇帝的年......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="ねこクラゲ"><use xlink:href="#icon-human"></use></svg>ねこクラゲ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/142.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">21</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/142/142s.jpg?1762194800" class="lazyload" data-expand='50' alt="咒術迴戰">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">咒術迴戰</h4>
+	<p class="book-intro">虎杖悠仁是一位體育萬能的高中生，某天他為了從「咒物」危機中解救學長姊，而吞下了詛咒的手指，讓「......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="芥見下々"><use xlink:href="#icon-human"></use></svg>芥見下々
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/492.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">22</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/492/492s.jpg?1787066559" class="lazyload" data-expand='50' alt="別當歐尼醬了！">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">別當歐尼醬了！</h4>
+	<p class="book-intro">平時足不出戶自稱自宅警衛的廢宅尼特族‧緒山真尋某天一覺醒來後發現自己變成女生了！一問之下才得知......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="貓豆腐"><use xlink:href="#icon-human"></use></svg>貓豆腐
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/800.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">23</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/800/800s.jpg?1798126249" class="lazyload" data-expand='50' alt="可以一起住嗎？">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">可以一起住嗎？</h4>
+	<p class="book-intro">夢想「幸福家庭」的園田寬美不但失業，又被同居的女朋友甩了，變的沒家沒錢又沒女友…。而在這種時候......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="流石景"><use xlink:href="#icon-human"></use></svg>流石景
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">24</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/1/1s.jpg?1787738592" class="lazyload" data-expand='50' alt="葬送的芙莉蓮">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">葬送的芙莉蓮</h4>
+	<p class="book-intro">在勇者死後仍舊活著的精靈魔法使·芙莉蓮。
+她再次沿著過去與勇者們一起冒險的旅途前進。
+替過去與......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="山田鐘人"><use xlink:href="#icon-human"></use></svg>山田鐘人
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/2.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">25</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/2/2s.jpg?1766597285" class="lazyload" data-expand='50' alt="【我推的孩子】">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">【我推的孩子】</h4>
+	<p class="book-intro">「在演藝圈(這個世界)里，謊言就是武器。」
+
+在地方都市的婦產科當醫生的五郎過著與演藝圈無緣的每......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="赤坂アカ"><use xlink:href="#icon-human"></use></svg>赤坂アカ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1801.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">26</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1801/1801s.jpg?1797261267" class="lazyload" data-expand='50' alt="歸屬的水平線">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">歸屬的水平線</h4>
+	<p class="book-intro">『因為我們還是孩子。我們並沒有錯。』在靠海的城市，遼馬跟祖父一起經營公共澡堂。就像往常一樣放學......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="渡部大羊"><use xlink:href="#icon-human"></use></svg>渡部大羊
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1412.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">27</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1412/1412s.jpg?1778660347" class="lazyload" data-expand='50' alt="王者天下">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">王者天下</h4>
+	<p class="book-intro">時值紀元前──。
+至此未曾經歷大一統的中原大陸，正處於長達５００年的春秋戰國時代。生於嚴苛的戰亂......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="原泰久"><use xlink:href="#icon-human"></use></svg>原泰久
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1810.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">28</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1810/1810s.jpg?1798215538" class="lazyload" data-expand='50' alt="嫁給邊境無名貴族的反派千金，其實是個超能幹的完美妻子？">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">嫁給邊境無名貴族的反派千金，其實是個超能幹的完美妻子？</h4>
+	<p class="book-intro">能將身為「惡役千金」的嬌妻從毀滅路線中拯救出來的，只有我——!?
+邊境貴族的繼承人拉格納，是一名原......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="朝倉はやて"><use xlink:href="#icon-human"></use></svg>朝倉はやて
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1799.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">29</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1799/1799s.jpg?1797338867" class="lazyload" data-expand='50' alt="深夜心頻率">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">深夜心頻率</h4>
+	<p class="book-intro">認真勤奮的學生會長‧梟森未明，以及異想天開、行事有自己步調的同班同學‧水尾海月，兩人的共通興趣是......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="ヤマノエイ"><use xlink:href="#icon-human"></use></svg>ヤマノエイ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/262.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">30</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/262/262s.jpg?1778697310" class="lazyload" data-expand='50' alt="果然我的青春戀愛喜劇搞錯了 @comic">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">果然我的青春戀愛喜劇搞錯了 @comic</h4>
+	<p class="book-intro">比企谷八幡就讀於知名升學高中──千葉市立總武高中二年F班，國文成績排名全學年第三。
+八幡雖然本身......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="伊緒直道"><use xlink:href="#icon-human"></use></svg>伊緒直道
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/6.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">31</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/6/6s.jpg?1780945776" class="lazyload" data-expand='50' alt="香格里拉・開拓異境 ～糞作獵手挑戰神作～">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">香格里拉・開拓異境 ～糞作獵手挑戰神作～</h4>
+	<p class="book-intro">最強、無與倫比的糞作玩家來了！
+但為什麼要頭戴鳥面赤裸上身？
+對興趣認真有錯嗎？
+玩什麼都能夠......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="不二涼介"><use xlink:href="#icon-human"></use></svg>不二涼介
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/272.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">32</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/272/272s.jpg?1779197923" class="lazyload" data-expand='50' alt="膽大黨">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">膽大黨</h4>
+	<p class="book-intro">認為幽靈存在但不相信外星人存在，喜歡演員高倉健的綾瀨桃，班上有一個相信外星人存在但不相信幽靈存......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="龍幸伸"><use xlink:href="#icon-human"></use></svg>龍幸伸
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/103.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">33</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/103/103s.jpg?1788549664" class="lazyload" data-expand='50' alt="異世界迷宮裡的後宮生活">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">異世界迷宮裡的後宮生活</h4>
+	<p class="book-intro">我要得到這個女孩!!!!!!
+少年穿越到達的地方是什麼事情都可能發生的異世界!?
+
+在詭異的網站設定遊......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="冰樹一世"><use xlink:href="#icon-human"></use></svg>冰樹一世
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/905.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">34</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/905/905s.jpg?1792414307" class="lazyload" data-expand='50' alt="我和女友的妹妹接吻了。">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">我和女友的妹妹接吻了。</h4>
+	<p class="book-intro">女友失散多年的妹妹，竟然突然成了我的義妹!?
+和初戀的女友——晴香交往一個月，終於牽起了她的手。就......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="海空りく"><use xlink:href="#icon-human"></use></svg>海空りく
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/78.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">35</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/78/78s.jpg?1782911594" class="lazyload" data-expand='50' alt="鏈鋸人">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">鏈鋸人</h4>
+	<p class="book-intro">淀治是個背負了父親遺留下的龐大債務，因此過著極端負窮生活的少年，他救了惡魔波奇塔，並與牠一起以......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="藤本樹"><use xlink:href="#icon-human"></use></svg>藤本樹
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1792.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">36</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1792/1792s.jpg?1797151662" class="lazyload" data-expand='50' alt="拼命回避團滅結局，沒想到卻全員病嬌化。">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">拼命回避團滅結局，沒想到卻全員病嬌化。</h4>
+	<p class="book-intro">犧牲自己拯救了夥伴們之後——大家的感情（執念）實在太沈重了!?
+從日本轉生而來的冒險者沃爾卡，在迷......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="縞"><use xlink:href="#icon-human"></use></svg>縞
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/7.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">37</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/7/7s.jpg?1783455060" class="lazyload" data-expand='50' alt="七龍珠 (全彩文傳版)">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">七龍珠 (全彩文傳版)</h4>
+	<p class="book-intro">傳說中，地球四處散落著7顆龍珠。如果誰將他們收集起來就可以實現自己的願望，人們為了得到它而不斷......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="鳥山明"><use xlink:href="#icon-human"></use></svg>鳥山明
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1601.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">38</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1601/1601s.jpg?1787470581" class="lazyload" data-expand='50' alt="ELDEN RING 黃金樹之路">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">ELDEN RING 黃金樹之路</h4>
+	<p class="book-intro">褪色者──褪夫一貧如洗地被丟到交界地：寧姆格福。
+交界地那嚴苛至極的環境讓褪夫氣餒不已，此時謎之......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="飛田ニキイチ"><use xlink:href="#icon-human"></use></svg>飛田ニキイチ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/751.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">39</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/751/751s.jpg?1770737159" class="lazyload" data-expand='50' alt="為遍體鱗傷的精靈調製幸福配方的賣藥郎">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">為遍體鱗傷的精靈調製幸福配方的賣藥郎</h4>
+	<p class="book-intro">在一個鄉村聚落中經營著小小工坊的藥販商男子。
+某天，他在採買回來的路上被熟識的當舖老闆叫住。
+......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="ぎばちゃん"><use xlink:href="#icon-human"></use></svg>ぎばちゃん
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/145.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">40</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/145/145s.jpg?1780945754" class="lazyload" data-expand='50' alt="一拳超人">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">一拳超人</h4>
+	<p class="book-intro">現在是莫名其妙會冒出怪人的時代，人們無不期盼著英雄降臨拯救蒼生……
+此時，他出現了！頂著一個光頭......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="村田雄介"><use xlink:href="#icon-human"></use></svg>村田雄介
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/31.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">41</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/31/31s.jpg?1791210433" class="lazyload" data-expand='50' alt="無職轉生 ～到了異世界就拿出真本事～">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">無職轉生 ～到了異世界就拿出真本事～</h4>
+	<p class="book-intro">「真是一段不正經的人生啊…
+如果能讓我重新度過一次人生…」
+
+34歲的無職處男慘遭卡車輾斃。
+理應......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="フジカワ ユカ"><use xlink:href="#icon-human"></use></svg>フジカワ ユカ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/706.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">42</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/706/706s.jpg?1782710497" class="lazyload" data-expand='50' alt="死神">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">死神</h4>
+	<p class="book-intro">黑崎一護，15歲‧可以看見幽靈的人。
+雖然具有那種特異體質，卻過著平凡無奇的日子的一護，突然遇見......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="久保帶人"><use xlink:href="#icon-human"></use></svg>久保帶人
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/1416.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">43</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/1/1416/1416s.jpg?1778661020" class="lazyload" data-expand='50' alt="魔法學院的閃現天才">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">魔法學院的閃現天才</h4>
+	<p class="book-intro">主角百流雪（Baek Yu-seol）穿越進入了一款高難度的遊戲世界，成為了其中由於無法使用魔法而被視為“......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="서유"><use xlink:href="#icon-human"></use></svg>서유
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/8.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">44</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/8/8s.jpg?1792406354" class="lazyload" data-expand='50' alt="安達與島村 (重製版)">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">安達與島村 (重製版)</h4>
+	<p class="book-intro">★這是兩位女孩彼此交付心意的故事──
+★人氣純愛百合輕小說漫畫化
+
+逃課之後相遇的兩名女高中生──安......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="柚原もけ"><use xlink:href="#icon-human"></use></svg>柚原もけ
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/117.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">45</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/117/117s.jpg?1783858446" class="lazyload" data-expand='50' alt="古見同學是溝通魯蛇。">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">古見同學是溝通魯蛇。</h4>
+	<p class="book-intro">萬人迷的美少女古見同學患有社交恐懼症。
+她極不擅長與人溝通，總是苦惱著
+「該如何開口跟人交談？......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="小田智仁"><use xlink:href="#icon-human"></use></svg>小田智仁
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/161.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">46</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/161/161s.jpg?1794821042" class="lazyload" data-expand='50' alt="我內心的糟糕念頭">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">我內心的糟糕念頭</h4>
+	<p class="book-intro">個性陰沉、凡事都往負面想的陰鬱少年男主角·市川京太郎，因為很看不慣高高在上的美少女，也是站在校......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="桜井紀雄"><use xlink:href="#icon-human"></use></svg>桜井紀雄
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/169.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">47</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/169/169s.jpg?1778697348" class="lazyload" data-expand='50' alt="藍色監獄">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">藍色監獄</h4>
+	<p class="book-intro">2018年日本在世界盃又敗在16強賽，為了培養出能打破這個僵局的「攻擊手」，日本足球聯盟決定採用一個......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="ノ村優介"><use xlink:href="#icon-human"></use></svg>ノ村優介
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/774.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">48</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/774/774s.jpg?1797844530" class="lazyload" data-expand='50' alt="出包王女DARKNESS">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">出包王女DARKNESS</h4>
+	<p class="book-intro">梨斗出包連連的每一天回來了。
+菈菈的雙胞胎妹妹‧茉茉與娜娜轉學到彩南高中。
+為了幫助梨斗變成肉......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="矢吹健太朗"><use xlink:href="#icon-human"></use></svg>矢吹健太朗
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/886.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">49</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/886/886s.jpg?1757702256" class="lazyload" data-expand='50' alt="夫婦以上，戀人未滿">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">夫婦以上，戀人未滿</h4>
+	<p class="book-intro">辣妹Ｘ非現充的
+擬似夫婦生活愛情喜劇開幕！
+
+其貌不揚的男高中生藥院次郎在名為【夫婦實習】的課......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="金丸祐基"><use xlink:href="#icon-human"></use></svg>金丸祐基
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+					<li class="book-li">
+		<a href="/detail/653.html" class="book-layout">
+<div class="book-cover">
+	<span class="top-number">50</span>
+		<img src="https://www.bilimanga.net/themes/mobile/images/book-cover-no.svg" data-src="https://www.bilimanga.net/files/cartoon/image/0/653/653s.jpg?1797442426" class="lazyload" data-expand='50' alt="銀魂">
+</div>
+<div class="book-cell">
+	<span class="month-number"></span>
+	<h4 class="book-title">銀魂</h4>
+	<p class="book-intro">在江戶，因為突然從宇宙來的異人「天人」勢力的抬頭加上頒布廢刀令，使得武士走上衰退的道路。但是有......</p>
+	<div class="book-meta">
+		<div class="book-meta-l">
+			<span class="book-author">
+			<svg class="icon icon-human" role="img" title="空知英秋"><use xlink:href="#icon-human"></use></svg>空知英秋
+			</span>
+		</div>
+	</div>
+</div>
+</a></li>
+				</ol>
+				
+			<br></div>
+		</div>
+		<!-- 頁面內容 E -->
+<div id="searchPopup" class="search-popup" style="display: none;">
+  <header class="header">
+	<form id="searchForm" method="post" action="https://www.bilimanga.net/search.html" class="search-form">
+	  <div class="search-area">
+		<svg class="icon icon-search">
+		  <use xlink:href="#icon-search"></use>
+		</svg>
+		<input id="searchkey" type="text" name="searchkey" class="search-input" value="" autocomplete="off">
+		<button id="clearSearchKeyword" type="button" class="search-reset" hidden>
+		  <i class="icon icon-clear">
+			<svg>
+			  <use xlink:href="#icon-clear"></use>
+			</svg>
+		  </i>
+		</button>
+	  </div>
+	  <a id="closeSearchPopup" href="javascript:" class="search-cancel">取消</a></form>
+  </header>
+  <div id="searchHotHistory" class="search-hot-history">
+	<div id="searchPopularWords" class="search-popular loading-animation" style="overflow:hidden;transition:height .2s ease 0s;height:300px">
+	  <div class="search-title-bar">
+		<h5 class="search-title">大家都在搜</h5></div>
+	  <div class="search-tags">
+				<a href="/detail/1.html" class="btn-line-gray jsSearchLink">葬送的芙莉蓮</a>
+
+				<a href="/detail/2.html" class="btn-line-gray jsSearchLink">【我推的孩子】</a>
+
+				<a href="/detail/3.html" class="btn-line-gray jsSearchLink">關於我在無意間被隔壁的天使變成廢柴這件事</a>
+
+				<a href="/detail/4.html" class="btn-line-gray jsSearchLink">轉生成蜘蛛又怎樣！</a>
+
+				<a href="/detail/5.html" class="btn-line-gray jsSearchLink">冰菓</a>
+
+				<a href="/detail/6.html" class="btn-line-gray jsSearchLink">香格里拉・開拓異境 ～糞作獵手挑戰神作～</a>
+
+				<a href="/detail/7.html" class="btn-line-gray jsSearchLink">七龍珠 (全彩文傳版)</a>
+
+				<a href="/detail/8.html" class="btn-line-gray jsSearchLink">安達與島村 (重製版)</a>
+</div></div>
+	</div>
+  </div>
+</div>
+</div>
+
+<script>
+			start();
+			var clock;
+			$(window).on('scroll',function(){
+				if(clock){
+					clearTimeout(clock);
+				}
+				clock = setTimeout(function(){
+					start()
+				},10)
+			})
+			function start(){
+				 $('.jsBooks img').not('[data-isLoading]').each(function () {
+					if (isShow($(this))) {
+						loadImg($(this));
+					}
+				})
+			}
+			function isShow($node){
+				return $node.offset().top <= $(window).height()+$(window).scrollTop();
+			}
+			function loadImg($img){
+					$img.attr('src', $img.attr('data-original'));
+					$img.attr('data-isLoading',1);
+			}
+
+</script>
+</body>
+</html>

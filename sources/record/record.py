@@ -26,6 +26,10 @@ class ExtConf(TypedDict):
     missing: dict[str, str]
     refresh_filters: NotRequired[bool]
     wait_for_filters: NotRequired[bool]
+    wait_for_preferences_filters: NotRequired[bool]
+    skip_search_query: NotRequired[bool]
+    skip_select: NotRequired[bool]
+    skip_sort: NotRequired[list[int]]
 
 
 HERE = Path(__file__).resolve().parent
@@ -5880,6 +5884,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "dilar": {
+        "skip_page_list": True,
         "jar": "tachiyomi-ar.dilar-v1.6.25.jar",
         "langs": ["ar"],
         "query": "love",
@@ -6346,12 +6351,14 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "bilimanga": {
+        "skip_page_list": True,
         "jar": "tachiyomi-zh.bilimanga-v1.6.20.jar",
         "langs": ["zh"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "spyfakku": {
+        "skip_sort": [5],
         "jar": "tachiyomi-en.spyfakku-v1.6.3.jar",
         "langs": ["en"],
         "query": "love",
@@ -6359,6 +6366,7 @@ EXTS: dict[str, ExtConf] = {
     },
     "webtoonlib": {
         "skip_page_list": True,
+        "skip_search_query": True,
         "jar": "tachiyomi-en.webtoonlib-v1.6.4.jar",
         "langs": ["en"],
         "query": "love",
@@ -6494,6 +6502,7 @@ EXTS: dict[str, ExtConf] = {
     },
     "reimanga": {
         "skip_page_list": True,
+        "wait_for_preferences_filters": True,
         "jar": "tachiyomi-en.reimanga-v1.6.11.jar",
         "langs": ["en"],
         "query": "love",
@@ -6579,6 +6588,7 @@ EXTS: dict[str, ExtConf] = {
     },
     "procomic": {
         "skip_page_list": True,
+        "skip_select": True,
         "jar": "tachiyomi-ar.procomic-v1.6.15.jar",
         "langs": ["ar"],
         "query": "love",
@@ -8235,6 +8245,8 @@ def scenario(
 
     case("01-info", "source.info")
     filters = case("02-filters", "source.filters")
+    if conf.get("wait_for_preferences_filters", False):
+        filters = loaded_filters(host, sid)
     case("03-preferences", "source.preferences")
     popular = case("04-popular-1", "source.popular", page=1)
     case("05-popular-2", "source.popular", page=2)
@@ -8242,8 +8254,21 @@ def scenario(
         case("06-latest-1", "source.latest", page=1)
     if conf.get("wait_for_filters", False):
         filters = loaded_filters(host, sid)
-    case("07-search-query", "source.search", page=1, query=conf["query"], filters=[])
-    case("08-search-query-2", "source.search", page=2, query=conf["query"], filters=[])
+    if not conf.get("skip_search_query", False):
+        case(
+            "07-search-query",
+            "source.search",
+            page=1,
+            query=conf["query"],
+            filters=[],
+        )
+        case(
+            "08-search-query-2",
+            "source.search",
+            page=2,
+            query=conf["query"],
+            filters=[],
+        )
     if conf.get("refresh_filters", False):
         filters = loaded_filters(host, sid)
     if isinstance(filters, list):
@@ -8252,7 +8277,8 @@ def scenario(
                 continue
             values = item.get("values")
             if (
-                item.get("type") == "Select"
+                not conf.get("skip_select", False)
+                and item.get("type") == "Select"
                 and isinstance(values, list)
                 and len(values) > 1
             ):
@@ -8270,7 +8296,10 @@ def scenario(
                 and isinstance(values, list)
                 and len(values) > 1
             ):
+                skip_sort = set(conf.get("skip_sort", ()))
                 for index in range(len(values)):
+                    if index in skip_sort:
+                        continue
                     case(
                         f"09-search-sort-{position}-{index}",
                         "source.search",

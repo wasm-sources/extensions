@@ -1,0 +1,61 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 6495630445796108150
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Tìm theo",
+   "values": [
+    "Tên truyện",
+    "Tác giả",
+    "Doujinshi"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Sắp xếp",
+   "values": [
+    "Mới cập nhật",
+    "Mới nhất",
+    "Cũ nhất",
+    "Xem nhiều",
+    "A-Z",
+    "Z-A"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Tình trạng",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Đang tiến hành",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Hoàn thành",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "Tạm dừng",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798305790452
+}

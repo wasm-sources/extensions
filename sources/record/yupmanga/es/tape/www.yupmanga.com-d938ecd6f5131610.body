@@ -1,0 +1,1470 @@
+ <!DOCTYPE html>
+<html lang="es" class="dark" data-theme="oscuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark light"><style>html{background:#18181b;color-scheme:dark}html[data-theme="claro"]{background:#f4f4f5;color-scheme:light}</style>        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Red de seguridad de imágenes rotas. Va en <head> para estar escuchando antes de que se
+         pinte el <body>; solo actúa en imágenes sin onerror propio. Lo normal es que el servidor
+         ya evite la imagen (avatar_public_src, ArticleFormatter); esto cubre lo que pinta JS.
+         - avatar de usuario (/uploads/avatars/) → la inicial (Glicinia 900 + letra 200);
+         - portada de lista (/uploads/listas*) → /img/no-cover.svg;
+         - bandera, imagen de artículo, de banner o de privado → se quita (no hay nada que poner). -->
+    <script>
+    window.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG' || img.hasAttribute('onerror') || !img.parentNode) return;
+        var src = img.getAttribute('src') || '';
+        if (/uploads\/listas/.test(src)) { img.src = '/img/no-cover.svg'; return; }
+        if (/img\/pais\/|uploads\/(articles|publicidad|private_messages)\//.test(src)) { img.style.display = 'none'; return; }
+        if (src.indexOf('uploads/avatars/') === -1) return;
+        var name = img.getAttribute('data-username') || ((img.getAttribute('alt') || '').match(/^Avatar de (.+)$/) || [])[1] || '';
+        var box = document.createElement('span');
+        box.className = (img.className || '').replace(/\bobject-cover\b/g, '') + ' bg-purple-900 text-purple-200 font-bold flex items-center justify-center';
+        if (!/\brounded/.test(box.className)) box.className += ' rounded-md';
+        if (!/\b[wh]-\d/.test(box.className) && img.width) { box.style.width = img.width + 'px'; box.style.height = img.height + 'px'; }
+        box.setAttribute('aria-hidden', 'true');
+        box.textContent = name ? name.charAt(0).toUpperCase() : '';
+        img.parentNode.replaceChild(box, img);
+    }, true);
+    </script>
+    <!-- PWA Tags -->
+    <link rel="manifest" href="/manifest.json?v=1.1.5&r=3">
+    <meta name="theme-color" content="#111111">
+    <script>(function(){try{if(!window.matchMedia)return;var q=window.matchMedia("(prefers-color-scheme: light)"),b={"claro":"#e6e6e9","oscuro":"#111111"};function a(){if(/(?:^|;\s*)ym_tema=(claro|oscuro)/.test(document.cookie))return;var t=q.matches?"claro":"oscuro";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",b[t]);}a();if(q.addEventListener)q.addEventListener("change",a);else if(q.addListener)q.addListener(a);}catch(e){}})();</script>    <meta name="mobile-web-app-capable" content="yes">
+    <!-- iOS PWA Tags (apple-mobile-web-app-capable necesario para Safari iOS) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="YupManga">
+    <!-- Fin PWA Tags -->
+    
+    <title>Adicto al acoso en Español - Leer Manhwa Online | YupManga</title>
+    <meta name="description" content="In-chan sobrevive a sus años de instituto marcado por el acoso y termina convirtiéndose en un hacker capaz de moverse con total libertad en la industria…">
+
+        <!-- SEO Tags generados por seo_generator.php -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="thumbnail" content="https://www.yupmanga.com/image-proxy-v2.php?chapter=368160BCA7964D&amp;page=1&amp;context=cover">
+    <link rel="canonical" href="https://www.yupmanga.com/series.php?id=0HL9Q3K101U96">
+<!-- Open Graph -->
+    <meta property="og:type" content="book">
+    <meta property="og:url" content="https://www.yupmanga.com/series.php?id=0HL9Q3K101U96">
+    <meta property="og:title" content="Adicto al acoso en Español - YupManga">
+    <meta property="og:description" content="In-chan sobrevive a sus años de instituto marcado por el acoso y termina convirtiéndose en un hacker capaz de moverse con total libertad en la industria digital, un mundo donde por fin controla las reglas. Su rutina se rompe cuando Jeyeon se muda a.">
+    <meta property="og:image" content="https://www.yupmanga.com/image-proxy-v2.php?chapter=368160BCA7964D&amp;page=1&amp;context=cover">
+    <meta property="og:image:secure_url" content="https://www.yupmanga.com/image-proxy-v2.php?chapter=368160BCA7964D&amp;page=1&amp;context=cover">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:site_name" content="YupManga">
+    <meta property="og:locale" content="es_ES">
+<!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adicto al acoso en Español - YupManga">
+    <meta name="twitter:description" content="In-chan sobrevive a sus años de instituto marcado por el acoso y termina convirtiéndose en un hacker capaz de moverse con total libertad en la industria digital, un mundo donde por fin controla las reglas. Su rutina se rompe cuando Jeyeon se muda a.">
+    <meta name="twitter:image" content="https://www.yupmanga.com/image-proxy-v2.php?chapter=368160BCA7964D&amp;page=1&amp;context=cover">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ComicSeries",
+    "name": "Adicto al acoso",
+    "description": "In-chan sobrevive a sus años de instituto marcado por el acoso y termina convirtiéndose en un hacker capaz de moverse con total libertad en la industria digital, un mundo donde por fin controla las reglas. Su rutina se rompe cuando Jeyeon se muda a la casa de al lado: alguien que, a diferencia de los demás, le trata con amabilidad y despierta en él un primer amor tan intenso como retorcido. Incapaz de acercarse de forma normal, In-chan empieza a espiar la vida íntima de su vecino a través de un agujero en la pared, alimentando una obsesión silenciosa que le da sus únicos momentos de felicidad. Pero la burbuja se rompe cuando, en una de esas noches de vigilancia, Jeyeon levanta la vista y sus miradas se encuentran: lo que hasta entonces era un secreto se convierte en un juego de tensión, deseo y peligro entre dos personas que no deberían estar tan cerca. Un relato corto de obsesión, voyeurismo y deseo prohibido.",
+    "url": "https://www.yupmanga.com/series.php?id=0HL9Q3K101U96",
+    "image": "https://www.yupmanga.com/image-proxy-v2.php?chapter=368160BCA7964D\u0026page=1\u0026context=cover",
+    "inLanguage": "es",
+    "publisher": {
+        "@type": "Organization",
+        "name": "YupManga",
+        "url": "https://www.yupmanga.com",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.yupmanga.com/img/logo-google.png",
+            "width": 600,
+            "height": 600
+        }
+    },
+    "genre": [
+        "drama",
+        "josei",
+        "psicológico",
+        "romance",
+        "yaoi (boys' love)"
+    ],
+    "numberOfEpisodes": 1,
+    "creativeWorkStatus": "Completed",
+    "contentRating": "R",
+    "isFamilyFriendly": false,
+    "creator": {
+        "@type": "Person",
+        "name": "Desconocido"
+    },
+    "episode": [
+        {
+            "@type": "Chapter",
+            "name": "Tomo - 01",
+            "datePublished": "2026-12-01T16:56:54+01:00",
+            "position": 1
+        }
+    ],
+    "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": 8.4,
+        "bestRating": 10,
+        "worstRating": 1,
+        "ratingCount": 333
+    }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://www.yupmanga.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Manhwa",
+            "item": "https://www.yupmanga.com/tipo/manhwa"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Adicto al acoso",
+            "item": "https://www.yupmanga.com/series.php?id=0HL9Q3K101U96"
+        }
+    ]
+}
+</script>    
+    
+    
+        <link rel="icon" type="image/png" href="/img/favicon-32.png?r=4" sizes="32x32">
+    <link rel="shortcut icon" href="/favicon.ico?r=4">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?r=3" sizes="180x180">
+
+        <!-- Preload logo: corto (< 380px), móvil (380-575px) y escritorio (>= 576px) -->
+    <link rel="preload" href="/img/fiestas/logo-yupmanga-short.webp?v=1798112579" as="image" type="image/webp" media="(max-width: 379px)" fetchpriority="high">
+    <link rel="preload" href="/img/fiestas/logo-yupmanga-m.webp?v=1798112579" as="image" type="image/webp" media="(min-width: 380px) and (max-width: 575px)" fetchpriority="high">
+    <link rel="preload" href="/img/fiestas/logo-yupmanga.webp?v=1798112580" as="image" type="image/webp" media="(min-width: 576px)" fetchpriority="high">
+
+        <!-- Font Awesome ya no se carga (30/11/2026): los iconos son máscaras SVG de css/ym-iconos.css, sin fuente -->
+    <!-- Figtree (texto, subconjunto latino: español incluido); misma URL que el @font-face de Tailwind -->
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind-complete-final.css?v=1798136384&r=19">
+
+    <link rel="stylesheet" href="/css/public-shared.css?v=1.1.5&r=61">
+    <!-- Iconos (propios «dúo» + logos de marca): generado por tools/iconos/generar.js; sustituye a Font Awesome dentro de .ym-iconos -->
+    <link rel="stylesheet" href="/css/ym-iconos.css?v=1.1.5&r=8">
+    <!-- lazy-loading.css y premium-avatar.css van dentro de public-shared.css (dos peticiones menos) -->
+    <script src="/js/premium-comment-anim.js?v=1.1.5&r=3" defer></script>
+
+
+    <script src="/js/native-lazy-init.js?v=1.1.5&r=1" defer></script>
+    <!-- PWA Service Worker Registration -->
+    <!-- Service Worker Initialization (External Script) -->
+    <script src="/js/service-worker-init.js?v=1.1.5&r=4" defer></script>
+    <!-- Fin PWA Service Worker Registration -->
+    
+    <script>window.addEventListener('pageshow',function(e){var s=document.body.getAttribute('data-logged-in');if(e.persisted){if(localStorage.getItem('yup_auth')!==s)location.reload();return}localStorage.setItem('yup_auth',s)});</script>
+</head>
+<body class="bg-zinc-900 text-white overflow-x-hidden ym-iconos" data-logged-in="false">
+<nav class="bg-black h-14 relative w-full">
+        <div class="h-full w-full px-2 sm:px-4 lg:px-8 mx-auto container">
+            <!-- Barra de búsqueda móvil expandible -->
+            <div id="mobileSearch"
+                 class="absolute left-0 top-0 w-full h-14 bg-black transform transition-all duration-200 -translate-y-full lg:hidden z-20">
+                <div class="flex items-center h-full px-2">
+                    <div class="relative flex-1">
+                        <input type="text"
+                               id="searchInputMobile"
+                               autocomplete="off" spellcheck="false"
+                               placeholder="Escribe aqui la serie que buscas..."
+                               class="w-full min-h-[40px] min-w-[200px] px-3 py-2 pr-10 text-sm text-white bg-zinc-800 rounded-lg
+                                      border border-zinc-700 focus:border-purple-500 focus:ring-2
+                                      focus:ring-purple-500 focus:outline-none">
+                        <!-- Botón de búsqueda avanzada móvil -->
+                        <button id="searchButtonMobile" 
+                                class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 text-zinc-400 hover:text-white 
+                                       hover:bg-zinc-700 rounded transition-all duration-200 opacity-0 pointer-events-none"
+                                aria-label="Ver más resultados"
+                                title="Ver más resultados">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                        <div id="searchResultsMobile"
+                             class="absolute left-0 right-0 mt-1 bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden z-50 max-h-96 overflow-y-auto hidden">
+                        </div>
+                    </div>
+                    <button id="closeMobileSearch"
+                            class="ml-2 p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Cerrar búsqueda">
+                        <span class="icon-container"><i class="fas fa-times text-lg"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between h-full gap-2 sm:gap-4">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="/" class="header-brand">
+                                                <picture class="header-logo header-logo--oscuro">
+                            <source media="(max-width: 379px)" srcset="/img/fiestas/logo-yupmanga-short.webp?v=1798112579" type="image/webp">
+                            <source media="(min-width: 380px) and (max-width: 575px)" srcset="/img/fiestas/logo-yupmanga-m.webp?v=1798112579" type="image/webp">
+                            <img src="/img/fiestas/logo-yupmanga.webp?v=1798112580"
+                                 alt="YupManga"
+                                 width="133" height="50" style="height:50px"                                 class="w-auto"                                 onerror="if(this.dataset.logoFb)return;this.dataset.logoFb='1';this.removeAttribute('srcset');this.src='/img/fiestas/logo-yupmanga.png';">
+                        </picture>
+                                                <picture class="header-logo header-logo--claro">
+                            <source media="(max-width: 379px)" srcset="/img/fiestas/logo-yupmanga-short-claro.webp?v=1798112579" type="image/webp">
+                            <source media="(min-width: 380px) and (max-width: 575px)" srcset="/img/fiestas/logo-yupmanga-m-claro.webp?v=1798112579" type="image/webp">
+                            <img src="/img/fiestas/logo-yupmanga-claro.webp?v=1798112578"
+                                 alt="YupManga"
+                                 width="133" height="50" style="height:50px"                                 class="w-auto" loading="lazy"                                 onerror="if(this.dataset.logoFb)return;this.dataset.logoFb='1';this.removeAttribute('srcset');this.src='/img/fiestas/logo-yupmanga-claro.png';">
+                        </picture>
+                                            </a>
+                </div>
+
+                <!-- Barra de búsqueda escritorio (visible en lg+) -->
+                <div class="hidden lg:block flex-1 max-w-2xl mx-4 relative">
+                    <div class="relative min-w-[200px]">
+                        <input type="text" 
+                               id="searchInput"
+                               autocomplete="off" spellcheck="false"
+                               placeholder="Escribe aqui la serie que buscas..." 
+                               class="w-full min-h-[40px] min-w-[200px] px-3 py-2 pr-10 text-sm text-white bg-zinc-800 rounded-lg
+                                      border border-zinc-700 focus:border-purple-500 focus:ring-2
+                                      focus:ring-purple-500 focus:outline-none">
+                        <!-- Botón de búsqueda avanzada escritorio -->
+                        <button id="searchButton" 
+                                class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 text-zinc-400 hover:text-white 
+                                       hover:bg-zinc-700 rounded transition-all duration-200 opacity-0 pointer-events-none"
+                                aria-label="Ver más resultados"
+                                title="Ver más resultados">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <!-- Botones móviles -->
+                <div class="header-mobile-actions flex items-center gap-3 min-[576px]:hidden">
+                    <button id="mobileSearchButton" 
+                            class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Buscar">
+                        <span class="icon-container"><i class="fas fa-search"></i></span>
+                    </button>
+                                            <a href="/login" 
+                           class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                  transition-colors duration-200 hover:bg-zinc-700
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500"
+                           aria-label="Iniciar sesión">
+                            <span class="icon-container"><i class="fas fa-sign-in-alt"></i></span>
+                        </a>
+                                        <a href="/comunidad"
+                       class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                              transition-colors duration-200 hover:bg-zinc-700
+                              focus:outline-none focus:ring-2 focus:ring-purple-500 relative"
+                       aria-label="Comunidad">
+                        <span class="icon-container"><i class="fas fa-comments"></i></span>
+                    </a>
+                                        <button id="menuButton" 
+                            class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Menú principal">
+                        <span class="icon-container"><i class="fas fa-bars"></i></span>
+                    </button>
+                </div>
+
+                <!-- Enlaces desktop -->
+                <div class="hidden min-[576px]:flex items-center gap-4">
+                    <!-- Botón de búsqueda (visible solo en resoluciones <1024px) -->
+                    <button id="desktopSearchButton"
+                            class="lg:hidden flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white rounded-lg
+                                   border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 hover:border-zinc-600
+                                   transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Buscar">
+                        <span class="icon-container"><i class="fas fa-search text-center"></i></span>
+                    </button>
+                    <a href="/"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200 
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-home text-center"></i></span>
+                        <span class="hidden 2xl:inline ml-2">Inicio</span>
+                    </a>
+                    <a href="/categorias"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-th-large text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Categorías</span>
+                    </a>
+                    <a href="/listas"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-list text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Listas</span>
+                    </a>
+                    <a href="/comunidad"
+                       class="relative group flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-comments text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Chat</span>
+                    </a>
+
+                    <!-- Enlaces que se muestran solo en MD y superiores -->
+                    <div class="hidden md:flex items-center gap-4">
+                        <a href="/busqueda-avanzada"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-search text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Búsqueda</span>
+                        </a>
+                        <a href="/usuarios"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-user-circle text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Usuarios</span>
+                        </a>
+                        <a href="/articulos"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-newspaper text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Artículos</span>
+                        </a>
+                                                <a href="/historias"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-book-open text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Historias</span>
+                        </a>
+                                                <a href="/puntuaciones"
+                           class="flex items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-star text-center"></i></span>
+                        </a>
+                        <a href="/comentarios"
+                           class="flex items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-comment text-center"></i></span>
+                        </a>
+                        <a href="/suerte"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-random text-center"></i></span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Menú hamburguesa para Small/Medium/Large (visible para todos) -->
+                    <div class="relative">
+                        <button id="smallMenuButton"
+                                class="flex items-center justify-center w-10 h-10 rounded-lg text-sm border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 hover:border-zinc-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                aria-label="Abrir menú rápido"
+                                aria-expanded="false"
+                                aria-haspopup="true">
+                            <span class="icon-container"><i class="fas fa-bars text-center"></i></span>
+                        </button>
+                        <!-- Menú desplegable para Small/Medium -->
+                        <div id="smallMenu"
+                             class="absolute right-0 mt-2 w-48 py-2 bg-zinc-800 border border-zinc-700 rounded-lg hidden z-[9999]">
+                            <a href="/busqueda-avanzada" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-search"></i></span><span>Búsqueda avanzada</span>
+                            </a>
+                            <a href="/suerte" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-random"></i></span><span>Aleatorio</span>
+                            </a>
+                                                        <a href="/juegos" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-dice"></i></span><span>Juegos</span>
+                            </a>
+                                    <a href="/puntuaciones" class="md:hidden flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-star"></i></span><span>Puntuaciones</span>
+                            </a>
+                            <a href="/comentarios" class="md:hidden flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-comment"></i></span><span>Comentarios</span>
+                            </a>
+                            <a href="/usuarios" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-user-circle"></i></span><span>Usuarios</span>
+                            </a>
+                            <a href="/articulos" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-newspaper"></i></span><span>Artículos</span>
+                            </a>
+                                                        <a href="/historias" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book-open"></i></span><span>Historias</span>
+                            </a>
+                                                        <a href="/tutoriales" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-play-circle"></i></span><span>Tutoriales</span>
+                            </a>
+                            <a href="/buzon" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-inbox"></i></span><span>Buzón</span>
+                            </a>
+                                                                                    <a href="/comic" class="flex items-center px-4 py-2 mb-0 text-sm text-green-300 hover:bg-zinc-700 transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book"></i></span><span>Comic</span>
+                            </a>
+                                                                                    <a href="/biblioteca" class="flex items-center px-4 py-2 mb-0 text-sm header-menu-libro-accent hover:bg-zinc-700 transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book-open"></i></span><span>Biblioteca</span>
+                            </a>
+                                                        <a href="/subir-serie" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-upload"></i></span><span>Subir serie</span>
+                            </a>
+                                                        <div class="border-t border-zinc-700 my-2"></div>
+                            <button type="button" data-ym-tema-toggle class="w-full flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-circle-half-stroke"></i></span><span data-ym-tema-texto>Modo claro</span>
+                            </button>
+                                                    </div>
+                    </div>
+
+                                            <a href="/login" class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                                  text-white bg-purple-800 hover:bg-purple-900 border border-purple-700 rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <span class="icon-container"><i class="fas fa-sign-in-alt text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Iniciar sesión</span>
+                        </a>
+                                    </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil overlay -->
+        <div id="mobileMenu" 
+             class="ym-backdrop fixed inset-0 lg:hidden z-50 hidden"
+             aria-label="Menú móvil">
+            <div id="menuPanel"
+                 class="fixed right-0 top-0 w-64 h-full bg-zinc-900 border-l border-zinc-700 transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto">
+                <div class="p-5 space-y-4">
+                    <!-- Cabecera con botón cerrar -->
+                    <div class="flex items-center justify-between pb-2 border-b border-zinc-700">
+                        <span class="text-sm font-medium text-zinc-400">Menú</span>
+                        <button id="closeMenuButton"
+                                class="flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white rounded-lg
+                                       transition-colors duration-200 hover:bg-zinc-700
+                                       focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                aria-label="Cerrar menú">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+                                        <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Explorar</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-home mr-2"></i></span>
+                                <span>Inicio</span>
+                            </a>
+                            <a href="/categorias"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-tags mr-2"></i></span>
+                                <span>Categorías</span>
+                            </a>
+                            <a href="/busqueda-avanzada"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-search mr-2"></i></span>
+                                <span>Buscar</span>
+                            </a>
+                            <a href="/listas"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-list mr-2"></i></span>
+                                <span>Listas</span>
+                            </a>
+                            <a href="/suerte"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-random mr-2"></i></span>
+                                <span>Aleatorio</span>
+                            </a>
+                                                        <a href="/juegos"                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-dice mr-2"></i></span>
+                                <span>Juegos</span>
+                            </a>
+                                                                                                <a href="/biblioteca"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600
+                                      header-menu-libro-accent">
+                                <span class="icon-container"><i class="fas fa-book-open mr-2"></i></span>
+                                <span>Biblioteca</span>
+                            </a>
+                                                                                    <a href="/comic"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600
+                                      text-green-300">
+                                <span class="icon-container"><i class="fas fa-book mr-2"></i></span>
+                                <span>Comic</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Comunidad</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/puntuaciones"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-star mr-2"></i></span>
+                                <span>Puntuaciones</span>
+                            </a>
+                            <a href="/comentarios"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-comment mr-2"></i></span>
+                                <span>Comentarios</span>
+                            </a>
+                            <a href="/usuarios"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-user-circle mr-2"></i></span>
+                                <span>Usuarios</span>
+                            </a>
+                            <a href="/articulos"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-newspaper mr-2"></i></span>
+                                <span>Artículos</span>
+                            </a>
+                                                        <a href="/historias"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-book-open mr-2"></i></span>
+                                <span>Historias</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Más</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/tutoriales"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-play-circle mr-2"></i></span>
+                                <span>Tutoriales</span>
+                            </a>
+                            <a href="/buzon"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-inbox mr-2"></i></span>
+                                <span>Buzón</span>
+                            </a>
+                            <a href="/subir-serie"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-upload mr-2"></i></span>
+                                <span>Subir serie</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                                                        <button type="button" data-ym-tema-toggle
+                               class="flex items-center w-full px-3.5 py-3 text-sm font-medium text-left
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-circle-half-stroke mr-2"></i></span>
+                                <span data-ym-tema-texto>Modo claro</span>
+                            </button>
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Navigation Script (External) -->
+        <script src="/js/header-navigation.js?v=1.1.5&r=6" defer></script>
+                <script src="/js/tema-web.js?v=1.1.5&r=5" defer></script>    <link rel="stylesheet" href="/css/series.css?v=1795685229&r=3">
+<main>
+    <div class="container mx-auto px-2 sm:px-4 lg:px-8 mt-4">
+    <div class="flex flex-col sm:flex-col md:flex-col lg:flex-row sm:justify-start md:justify-start lg:justify-between sm:items-start md:items-start lg:items-center mb-2 sm:mb-2 md:mb-2 lg:mb-4 gap-2 sm:gap-2 md:gap-2 lg:gap-0">
+        <h1 class="text-xl sm:text-2xl font-bold text-white leading-[1.15]">
+            Adicto al acoso        </h1>
+    </div>
+
+    <!-- Estado, Editorial y Orden de lectura -->
+    <div class="flex flex-wrap gap-4 text-[14px] xl:text-[16px] 2xl:text-[16px] text-zinc-300 mb-2 sm:mb-2 md:mb-2 lg:mb-4">
+                            <span class="text-green-300 flex items-center gap-2">
+                <i class="fas fa-circle-check" title="Estado"></i>
+                FINALIZADO            </span>
+        
+                                <span class="text-zinc-300 flex items-center gap-2">
+                <i class="fas fa-user text-zinc-400" title="Autor"></i>
+                <span class="hidden sm:inline">Desconocido</span>
+                <span class="sm:hidden">Desconocido</span>
+            </span>
+                    
+                            <span class="text-zinc-300 flex items-center gap-2">
+                <i class="fas fa-arrow-down text-zinc-400" title="Dirección de lectura"></i>
+                <span class="hidden sm:inline">Webtoon</span>
+                <span class="sm:hidden">Webtoon</span>
+            </span>
+            </div>
+
+    <!-- Géneros y Etiquetas -->
+    <div class="mb-2">
+                <div class="flex flex-wrap gap-2 series-tags-clamp" id="genres-tags-container">
+                            <span class="inline-block bg-red-950 border border-red-800 text-red-200 text-[13px] xl:text-[15px] 2xl:text-[15px] px-2 py-1 rounded-md">
+                    <i class="fas fa-exclamation-triangle"></i> +18
+                </span>
+            
+                            <a href="/genero/drama"
+                   class="series-tag-chip genre-tag inline-block bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    drama                </a>
+                            <a href="/genero/josei"
+                   class="series-tag-chip genre-tag inline-block bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    josei                </a>
+                            <a href="/genero/psicol%C3%B3gico"
+                   class="series-tag-chip genre-tag inline-block bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    psicológico                </a>
+                            <a href="/genero/romance"
+                   class="series-tag-chip genre-tag inline-block bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    romance                </a>
+                            <a href="/genero/yaoi%20%28boys%27%20love%29"
+                   class="series-tag-chip genre-tag inline-block bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    yaoi (boys&#039; love)                </a>
+            
+                            <a href="/tag/amor+obsesivo+y+violento"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    amor obsesivo y violento                </a>
+                            <a href="/tag/ciberacoso"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    ciberacoso                </a>
+                            <a href="/tag/doble+vida+secreta"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    doble vida secreta                </a>
+                            <a href="/tag/fanservice"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    fanservice                </a>
+                            <a href="/tag/identidad+oculta"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    identidad oculta                </a>
+                            <a href="/tag/personaje+dominante"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    personaje dominante                </a>
+                            <a href="/tag/relaciones+t%C3%B3xicas"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    relaciones tóxicas                </a>
+                            <a href="/tag/tecnolog%C3%ADa+avanzada"
+                   class="series-tag-chip tag-item inline-block bg-zinc-800 border border-zinc-700 text-zinc-200 text-[13px] xl:text-[16px] 2xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md transition-colors">
+                    tecnología avanzada                </a>
+            
+                        <button type="button"
+                    id="openSeriesTagsDrawer"
+                    class="series-tags-more-chip inline-flex items-center bg-zinc-900 border border-purple-800 text-purple-300 text-[13px] xl:text-[16px] px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md"
+                    aria-expanded="false"
+                    aria-controls="seriesTagsDrawer">
+                <span class="series-tags-more-label">+ más</span>
+            </button>
+                    </div>
+    </div>
+
+            <div class="mb-4">
+        <div class="relative">
+            <div class="relative">
+                <div class="synopsis-container relative">
+                    <p class="text-zinc-300 text-[14px] xl:text-[15px] 2xl:text-[15px] leading-relaxed synopsis-text transition-all duration-300 line-clamp-3 lg:line-clamp-none mb-1" id="synopsisText">
+                        In-chan sobrevive a sus años de instituto marcado por el acoso y termina convirtiéndose en un hacker capaz de moverse con total libertad en la industria digital, un mundo donde por fin controla las reglas. Su rutina se rompe cuando Jeyeon se muda a la casa de al lado: alguien que, a diferencia de los demás, le trata con amabilidad y despierta en él un primer amor tan intenso como retorcido. Incapaz de acercarse de forma normal, In-chan empieza a espiar la vida íntima de su vecino a través de un agujero en la pared, alimentando una obsesión silenciosa que le da sus únicos momentos de felicidad. Pero la burbuja se rompe cuando, en una de esas noches de vigilancia, Jeyeon levanta la vista y sus miradas se encuentran: lo que hasta entonces era un secreto se convierte en un juego de tensión, deseo y peligro entre dos personas que no deberían estar tan cerca. Un relato corto de obsesión, voyeurismo y deseo prohibido.                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 mt-1">
+                <!-- Botón expandir/contraer para móvil -->
+                <button id="toggleSynopsis" class="flex items-center gap-1 text-purple-400 hover:text-purple-300 text-sm lg:hidden relative z-10">
+                    <span class="toggle-text">Mostrar más</span>
+                    <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                </button>
+                <button type="button" id="openSeriesInfoDrawer" class="ml-auto flex-shrink-0 inline-flex items-center gap-1.5 text-sm text-purple-400 hover:text-purple-300 cursor-pointer" aria-controls="seriesInfoDrawer" aria-expanded="false"><i class="fas fa-info-circle -top-px" aria-hidden="true"></i><span>Ficha</span></button>            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Incluir botones de compartir en redes sociales -->
+    
+
+<div id="series-actions-bar" class="flex items-center mb-4">
+    <button id="ratingButton"
+            type="button"
+            data-series-id="0HL9Q3K101U96"
+            aria-label="Puntuación media 8,4"
+            class="series-action-icon series-action-score ym-nota ym-nota-azul has-rating bg-zinc-900 rounded-md transition-colors cursor-pointer leading-none border">
+        8,4    </button>
+
+    <button id="favButtonDesktop"
+            type="button"
+            class="series-action-icon series-action-fav bg-zinc-800 border-zinc-700 text-zinc-300 rounded-md transition-colors border"
+            data-series-id="0HL9Q3K101U96"
+            data-is-favorite="0"
+            data-logged-in="0"
+            aria-label="Añadir a favoritos, 114 favoritos">
+        <i class="fas fa-heart "></i>
+        <span class="fav-count fav-count-mobile">114</span>
+        <span class="series-action-label series-action-label-short">Añadir</span>
+        <span class="series-action-label series-action-label-long">Añadir favoritos</span>
+        <span class="fav-count-sep" aria-hidden="true">|</span>
+        <span class="fav-count fav-count-desktop">114</span>
+    </button>
+
+    <button id="readLaterButtonDesktop"
+            type="button"
+            class="series-action-icon bg-zinc-800 border-zinc-700 text-zinc-300 rounded-md transition-colors border"
+            data-series-id="0HL9Q3K101U96"
+            data-is-read-later="0"
+            data-logged-in="0"
+            data-user-rank="0"
+            aria-label="Leer más tarde">
+        <i class="fas fa-bookmark"></i>
+        <span class="series-action-label series-action-label-short">Más tarde</span>
+        <span class="series-action-label series-action-label-long">Leer más tarde</span>
+    </button>
+
+        <button id="shareButton"
+            type="button"
+            data-series-id="0HL9Q3K101U96"
+            aria-label="Compartir"
+            class="series-action-icon bg-zinc-800 text-zinc-300 rounded-md transition-colors border border-zinc-700 cursor-pointer">
+        <i class="fas fa-share-alt pointer-events-none"></i>
+        <span class="series-action-label series-action-label-from-sm pointer-events-none">Compártelo</span>
+    </button>
+    
+        <a href="/buzon?nuevo=serie&amp;serie=0HL9Q3K101U96" rel="nofollow"
+       aria-label="Reportar problema"
+       class="series-action-icon series-action-report bg-zinc-800 text-zinc-300 rounded-md transition-colors border border-zinc-700">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span class="series-action-label series-action-label-short">Reportar</span>
+        <span class="series-action-label series-action-label-long">Reportar problema</span>
+    </a>
+
+    <a href="/review.php?serie_id=0HL9Q3K101U96"
+       aria-label="18 comentarios"
+       class="comments-btn series-action-comments bg-zinc-800 text-zinc-300 rounded-md transition-colors border border-zinc-700">
+        <i class="fas fa-comment comments-icon"></i>
+        <span class="comments-count">18</span>
+        <span class="comments-text">18 comentarios</span>
+    </a>
+</div>
+
+<!-- Share Drawer -->
+<div id="shareDrawer"
+     class="series-bottom-drawer fixed bottom-0 left-0 right-0 w-full bg-zinc-950 border border-zinc-800 z-50 rounded-t-lg"
+     style="max-height: 90vh; overflow-y: auto; transform: translateY(100%); transition: transform 300ms ease-in-out;">
+    <div class="p-4">
+        <!-- Layout principal con portada y contenido -->
+        <div class="flex gap-4 mb-6">
+            <!-- Portada -->
+            <div class="w-1/4">
+                <img src="/image-proxy-v2.php?chapter=368160BCA7964D&amp;page=1&amp;context=cover"
+                     alt="Adicto al acoso"
+                     width="200"
+                     height="300"
+                     loading="lazy"
+                     class="w-full rounded-md aspect-[2/3] object-cover bg-zinc-800">
+            </div>
+
+            <!-- Contenido derecho -->
+            <div class="w-3/4">
+                <!-- Header -->
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-zinc-300">Compartir</h3>
+                    <button id="closeShareDrawer" class="text-zinc-400" aria-label="Cerrar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Social Buttons -->
+                <div class="grid grid-cols-4 gap-3">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.yupmanga.com%2Fseries.php%3Fid%3D0HL9Q3K101U96"
+                       target="_blank"
+                       class="group flex flex-col items-center gap-1 text-center">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 group-hover:bg-zinc-700 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <span class="text-xs text-zinc-300">Facebook</span>
+                    </a>
+
+                    <!-- Twitter -->
+                    <a href="https://twitter.com/intent/tweet?text=Lee+Adicto+al+acoso+en+esta+p%C3%A1gina+https%3A%2F%2Fwww.yupmanga.com%2Fseries.php%3Fid%3D0HL9Q3K101U96"
+                       target="_blank"
+                       class="group flex flex-col items-center gap-1 text-center">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 group-hover:bg-zinc-700 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <span class="text-xs text-zinc-300">Twitter</span>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/?text=Lee+Adicto+al+acoso+en+esta+p%C3%A1gina+https%3A%2F%2Fwww.yupmanga.com%2Fseries.php%3Fid%3D0HL9Q3K101U96"
+                       target="_blank"
+                       class="group flex flex-col items-center gap-1 text-center">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 group-hover:bg-zinc-700 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <span class="text-xs text-zinc-300">WhatsApp</span>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/share/url?url=https%3A%2F%2Fwww.yupmanga.com%2Fseries.php%3Fid%3D0HL9Q3K101U96&text=Lee+Adicto+al+acoso"
+                       target="_blank"
+                       class="group flex flex-col items-center gap-1 text-center">
+                        <div class="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 group-hover:bg-zinc-700 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                            <i class="fab fa-telegram-plane"></i>
+                        </div>
+                        <span class="text-xs text-zinc-300">Telegram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- URL Copy Section -->
+        <div class="mt-4 bg-zinc-900 border border-zinc-800 rounded-md p-2 flex items-center gap-2 min-w-0">
+            <input type="text"
+                   id="shareUrl"
+                   value="https://www.yupmanga.com/series.php?id=0HL9Q3K101U96"
+                   class="bg-transparent text-zinc-300 flex-1 outline-none text-sm px-2 min-w-0 overflow-hidden"
+                   readonly
+                   title="https://www.yupmanga.com/series.php?id=0HL9Q3K101U96">
+            <button id="copyUrlButton"
+                    class="bg-purple-600 text-white px-4 py-2 rounded-md transition-colors text-sm">
+                Copiar
+            </button>
+        </div>
+    </div>
+</div>
+    
+
+<!-- Cargar el JavaScript del drawer -->
+<script defer src="/js/share_drawer.js?v=1787586527&r=1"></script>
+
+        <div id="seriesTagsDrawer"
+         class="series-bottom-drawer fixed bottom-0 left-0 right-0 w-full bg-zinc-950 border border-zinc-800 z-50 rounded-t-lg"
+         style="max-height: 90vh; overflow-y: auto; transform: translateY(100%); transition: transform 300ms ease-in-out;"
+         aria-hidden="true"
+         inert>
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-zinc-300">Géneros y etiquetas</h3>
+                <button type="button" id="closeSeriesTagsDrawer" class="text-zinc-400" aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+                        <h4 class="text-sm font-semibold text-purple-300 mb-2">Géneros</h4>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                                <a href="/genero/drama"
+                   class="flex items-center justify-between min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">drama</span>
+                                        <span class="text-xs text-zinc-400 flex-shrink-0 ml-1">1.441</span>
+                                    </a>
+                                <a href="/genero/josei"
+                   class="flex items-center justify-between min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">josei</span>
+                                        <span class="text-xs text-zinc-400 flex-shrink-0 ml-1">774</span>
+                                    </a>
+                                <a href="/genero/psicol%C3%B3gico"
+                   class="flex items-center justify-between min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">psicológico</span>
+                                        <span class="text-xs text-zinc-400 flex-shrink-0 ml-1">492</span>
+                                    </a>
+                                <a href="/genero/romance"
+                   class="flex items-center justify-between min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">romance</span>
+                                        <span class="text-xs text-zinc-400 flex-shrink-0 ml-1">1.410</span>
+                                    </a>
+                                <a href="/genero/yaoi%20%28boys%27%20love%29"
+                   class="flex items-center justify-between min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">yaoi (boys&#039; love)</span>
+                                        <span class="text-xs text-zinc-400 flex-shrink-0 ml-1">663</span>
+                                    </a>
+                            </div>
+                                    <h4 class="text-sm font-semibold text-zinc-300 mb-2">Etiquetas</h4>
+            <div class="grid grid-cols-2 gap-2">
+                                <a href="/tag/amor+obsesivo+y+violento"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">amor obsesivo y violento</span>
+                </a>
+                                <a href="/tag/ciberacoso"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">ciberacoso</span>
+                </a>
+                                <a href="/tag/doble+vida+secreta"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">doble vida secreta</span>
+                </a>
+                                <a href="/tag/fanservice"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">fanservice</span>
+                </a>
+                                <a href="/tag/identidad+oculta"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">identidad oculta</span>
+                </a>
+                                <a href="/tag/personaje+dominante"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">personaje dominante</span>
+                </a>
+                                <a href="/tag/relaciones+t%C3%B3xicas"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">relaciones tóxicas</span>
+                </a>
+                                <a href="/tag/tecnolog%C3%ADa+avanzada"
+                   class="flex items-center min-w-0 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors">
+                    <span class="text-xs text-zinc-300 truncate">tecnología avanzada</span>
+                </a>
+                            </div>
+                    </div>
+    </div>
+    <noscript>
+    <style>
+    #genres-tags-container.series-tags-clamp {
+        max-height: none;
+        overflow: visible;
+    }
+    </style>
+    </noscript>
+    
+        <div id="seriesInfoDrawer"
+         class="series-bottom-drawer fixed bottom-0 left-0 right-0 w-full bg-zinc-950 border border-zinc-800 z-50 rounded-t-lg"
+         style="max-height: 90vh; overflow-y: auto; transform: translateY(100%); transition: transform 300ms ease-in-out;"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="seriesInfoDrawerTitle"
+         aria-hidden="true"
+         inert>
+        <div class="max-w-3xl mx-auto p-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="seriesInfoDrawerTitle" class="text-lg font-semibold text-zinc-100 flex items-center gap-2">
+                    <i class="fas fa-info-circle text-purple-400" aria-hidden="true"></i>
+                    <span>Ficha técnica y actividad</span>
+                </h3>
+                <button type="button" id="closeSeriesInfoDrawer" class="text-zinc-400 hover:text-purple-300" aria-label="Cerrar ficha">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="mb-4 bg-zinc-900 border border-zinc-800 rounded-md p-3 text-xs">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <dt class="text-zinc-400">Título</dt>
+                        <dd class="text-zinc-200 font-medium">Adicto al acoso</dd>
+                    </div>
+                    <div>
+                        <dt class="text-zinc-400">Formato y estado</dt>
+                        <dd class="text-zinc-200 font-medium">MANHWA · Finalizado</dd>
+                    </div>
+                    <div>
+                        <dt class="text-zinc-400">Capítulos publicados</dt>
+                        <dd class="text-zinc-200 font-medium">1</dd>
+                    </div>
+                    <div>
+                        <dt class="text-zinc-400">Valoración comunitaria</dt>
+                        <dd class="text-purple-300 font-medium">8.4/10 (333 votos)</dd>
+                    </div>
+                                        <div>
+                        <dt class="text-zinc-400">Autor / Editorial</dt>
+                        <dd class="text-zinc-200 font-medium">Desconocido</dd>
+                    </div>
+                                        <div>
+                        <dt class="text-zinc-400">Géneros</dt>
+                        <dd class="text-zinc-300">drama, josei, psicológico, romance, yaoi (boys&#039; love)</dd>
+                    </div>
+                </dl>
+                                <div class="border-t border-zinc-800 pt-2 mt-2">
+                    <span class="text-zinc-400">Etiquetas: </span>
+                    <span class="text-zinc-300">amor obsesivo y violento, ciberacoso, doble vida secreta, fanservice, identidad oculta, personaje dominante, relaciones tóxicas, tecnología avanzada</span>
+                </div>
+                            </div>
+
+                        <div class="mb-4">
+                <h4 class="text-sm font-semibold text-purple-300 mb-2 flex items-center gap-2">
+                    <i class="fas fa-book-open text-purple-400" aria-hidden="true"></i>
+                    <span>Últimos capítulos publicados</span>
+                </h4>
+                <ul class="bg-zinc-900 border border-zinc-800 rounded-md p-3 space-y-2 text-xs">
+                                        <li class="flex justify-between items-center gap-2 ">
+                        <span class="text-zinc-200">
+                            Tomo - 01                        </span>
+                                                <span class="text-zinc-400 whitespace-nowrap">2026-12-01</span>
+                                            </li>
+                                    </ul>
+            </div>
+            
+                        <div>
+                <h4 class="text-sm font-semibold text-purple-300 mb-2 flex items-center gap-2">
+                    <i class="fas fa-comments text-purple-400" aria-hidden="true"></i>
+                    <span>Opiniones de la comunidad</span>
+                </h4>
+                <div class="space-y-2">
+                                        <div class="bg-zinc-900 border border-zinc-800 rounded-md p-3 text-xs">
+                        <div class="flex justify-between items-center gap-2 mb-1">
+                            <span class="font-semibold text-zinc-200">Kikitop</span>
+                                                        <span class="text-zinc-400">2026-12-21</span>
+                                                    </div>
+                        <p class="text-zinc-300">Lo único que me gustó fue el arte, la historia es solo violacion y nada de desarrollo, yo creo que la temática se podia haber utilizado d mejor manera y dado un mejor desarrollo yy idk👀</p>
+                    </div>
+                                        <div class="bg-zinc-900 border border-zinc-800 rounded-md p-3 text-xs">
+                        <div class="flex justify-between items-center gap-2 mb-1">
+                            <span class="font-semibold text-zinc-200">Akane89</span>
+                                                        <span class="text-zinc-400">2026-12-07</span>
+                                                    </div>
+                        <p class="text-zinc-300">Gracias lindas personas me había llamado la atención, pero ya se que no lo voy a leer thanks 🫰</p>
+                    </div>
+                                        <div class="bg-zinc-900 border border-zinc-800 rounded-md p-3 text-xs">
+                        <div class="flex justify-between items-center gap-2 mb-1">
+                            <span class="font-semibold text-zinc-200">Naho94</span>
+                                                        <span class="text-zinc-400">2026-12-07</span>
+                                                    </div>
+                        <p class="text-zinc-300">Gracias a los comentarios se que es una basura de BL que solo romantizar la violencia, el abuso sexual, el secuestro y prácticamente todo lo toxico, el simple hecho de decir que es parecido a Killing Stalking se que es…</p>
+                    </div>
+                                    </div>
+            </div>
+                    </div>
+    </div>
+    
+    <!-- Lista de capítulos -->
+    <div id="chapters-section" class="mt-3 mb-12">
+        <div class="flex justify-between items-center gap-3 mb-4">
+            <h2 class="text-lg font-semibold text-zinc-300">
+                1 Capítulo            </h2>
+            <div class="flex items-center gap-2">
+                <label for="orderBy" class="text-zinc-300 text-sm">
+                    <span class="sm:hidden">Orden</span>
+                    <span class="hidden sm:inline">Ordenar por:</span>
+                </label>
+                <div class="relative inline-block">
+                    <select id="orderBy" onchange="loadChapters(1, true)"
+                    class="block w-full bg-zinc-800 text-zinc-300 text-sm font-medium rounded-md pl-4 pr-10 py-1.5 border border-zinc-700 focus:ring-1 focus:ring-purple-500 focus:outline-none cursor-pointer"
+                            style="appearance: none; -webkit-appearance: none; -moz-appearance: none">
+                        <option value="oldest_first" selected>Primeros</option>
+                        <option value="newest_first" >Últimos</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3">
+                        <svg class="h-4 w-4 text-zinc-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                                                                <button id="ymuGateBtn" type="button" class="ymu-pick-btn" hidden
+                        data-gate="visitor">
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    <span class="ymu-pick-txt" data-ymu-label>Descargar</span>
+                </button>
+                                            </div>
+        </div>
+        <div id="chapters-grid" class="grid grid-cols-3 min-[576px]:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-8 2xl:grid-cols-8 gap-2 sm:gap-3">
+                        <!-- Skeleton loader para capítulos -->
+                        <div class="chapters-skeleton comic-card group animate-pulse">
+                <div class="block relative">
+                    <div class="aspect-[2/3] overflow-hidden bg-zinc-900">
+                        <!-- Contador de páginas skeleton -->
+                        <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-700 h-[18px] px-[4px] flex items-center justify-center">
+                            <div class="w-5 h-[10px] bg-zinc-700"></div>
+                        </div>
+                        
+                        <!-- Imagen skeleton (fondo plano sin bordes redondeados) -->
+                        <div class="w-full h-full bg-zinc-800"></div>
+                        
+                        <!-- Overlay con información skeleton -->
+                        <div class="absolute inset-x-0 bottom-0 ym-franja-neutra h-[15%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                            <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center z-20">
+                                <!-- Título skeleton -->
+                                <div class="h-[13px] min-[576px]:h-[14px] xl:h-[13px] bg-zinc-700 rounded mx-auto mb-[0.7px] min-[576px]:mb-1" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                </div>
+        <div id="chapters-pagination"></div>
+        
+        <!-- Botón para borrar el historial de lectura (solo si hay progreso real o JS lo muestra tras leer) -->
+                
+    </div>
+    <!-- FIN de chapters-section -->
+    <!-- Al acercarse aquí se cargan «Leído recientemente», artículos y series similares (js/series.js) -->
+    <div id="series-secondary-sentinel" style="height:1px" aria-hidden="true"></div>
+
+
+    <!-- Wrapper Leído Recientemente con su línea divisoria -->
+    <div id="last-readers-wrapper" class="hidden">
+        <!-- Línea divisoria 1 (Entre Capítulos y Leído recientemente) -->
+        <div class="pt-1 border-t border-zinc-800 my-8"></div>
+
+        <!-- Sección Leído Recientemente -->
+        <div id="last-readers-section" class="px-1">
+            <!-- Título siempre arriba y a la izquierda -->
+            <div class="flex items-center justify-start gap-2 mb-3">
+                <i class="fas fa-eye text-zinc-400"></i>
+                <h3 class="text-lg font-semibold text-zinc-300">Leído recientemente</h3>
+            </div>
+            <!-- Contenedor de Avatares (scroll horizontal) -->
+            <div id="last-readers-container"
+                 class="overflow-x-auto readers-scroll-container">
+                <!-- Indicador de carga se añadirá por JS si está vacío -->
+            </div>
+        </div>
+    </div>
+
+    
+    
+        <!-- Wrapper Artículos Relacionados con su línea divisoria -->
+    <div id="related-articles-wrapper" class="hidden" data-sin-articulos="1">
+        <!-- Línea divisoria 2 (Entre sección anterior y Artículos relacionados) -->
+        <div class="pt-1 border-t border-zinc-800 my-8"></div>
+
+        <!-- Sección de Artículos Relacionados -->
+        <section id="related-articles" class="px-1">
+        <h2 class="text-lg font-semibold text-zinc-300 mb-4 flex items-center gap-2">
+            <i class="fas fa-newspaper text-zinc-400"></i>
+            Artículos relacionados
+        </h2>
+        <div id="articles-container">
+            <!-- Indicador de carga se añadirá por JS si está vacío -->
+        </div>
+        <div id="articles-pagination" class="mt-4">
+            <!-- La paginación se cargará aquí mediante AJAX -->
+        </div>
+        </section>
+    </div>
+
+            <!-- Wrapper Series Similares con su línea divisoria (pintado en el servidor) -->
+    <div id="similar-series-wrapper">
+        <div class="pt-1 border-t border-zinc-800 my-8"></div>
+
+        <section id="similar-series" class="px-1">
+        <h2 class="text-lg font-semibold text-zinc-300 mb-4 flex items-center gap-2">
+            <i class="fas fa-layer-group text-zinc-400"></i>
+            Series similares
+        </h2>
+        <div id="similar-series-container" data-ssr="1">
+                        <div class="grid grid-cols-3 min-[576px]:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-8 2xl:grid-cols-8 gap-2 sm:gap-3">
+                <div class="comic-card group"><a href="/series.php?id=RISWTZQUTMSWK" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=B0B86E61C2E149&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="El último viaje" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">El último viaje</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=ZSJPIGFGSFW8M" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">3</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=A15D77B74D3144&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="La sangre del sol (Tear of Solaris)" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">La sangre del sol (Tear of Solaris)</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=HDHHUPU8Q2D4T" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=575249AEFCC240&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="Rómpete (Break Me)" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">Rómpete (Break Me)</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=0M024MXDYMHWP" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">19</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=0M024MXDYMHWQ&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="Abrázame Fuerte" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">Abrázame Fuerte</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=GKZFQ1YHM1BG6" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">5</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=54FD73F9483545&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="Rellenito pero jugocito" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">Rellenito pero jugocito</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=7OSA5SXRUCGFX" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=F42EC30B15AC43&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="Un consejero sin rostro" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">Un consejero sin rostro</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=VF23J9GL0RI2E" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=0A4D5BD98AFC4D&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="El alfa es demasiado" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">El alfa es demasiado</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div><div class="comic-card group"><a href="/series.php?id=SQS3YYCF29F3M" class="block relative"><div class="aspect-[2/3] overflow-hidden bg-zinc-900"><div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center"><span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">6</span></div><div class="placeholder"></div><img src="/image-proxy-v2.php?chapter=D677B1C3F1D443&amp;page=1&amp;context=cover" width="200" height="300" loading="lazy" alt="Llamada Privada" class="w-full h-full object-cover relative z-10" onerror="this.onerror=null;this.src='/img/no-cover.svg'"><div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20"><div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center"><h3 class="text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 !leading-none mb-[0.7px] min-[576px]:mb-1">Llamada Privada</h3><div class="flex flex-wrap gap-1 justify-center"><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">MANHWA</span><span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-700 text-green-300">FINALIZADO</span></div></div></div></div></a></div>            </div>
+                    </div>
+        </section>
+    </div>
+    
+        <input type="hidden" id="csrf_token" value="59ffe0fa35117f3aef41e2a467d46985f4da707071aaf25f9786a0a10064cf1a">
+
+    <meta name="ym-pk" content="930"><meta name="ym-ctx" content="702"><span data-ym-pk="944" hidden aria-hidden="true"></span><style>[id="qsqwvwjr"] .h0g42{flex:16 5;order:21}#qsqwvwjr>.x7pm0:nth-child(9){flex:19 7}div#qsqwvwjr .vyi3q:not(.q35t4){flex:13 4}#qsqwvwjr[hidden] .v9yms.e22ch{order:70;flex-shrink:var(--torq0);flex-grow:21}#qsqwvwjr[hidden] [class~="qhrwg"]{flex-grow:var(--vlm1y);flex-shrink:var(--h7tmt);order:var(--vli6u)}[id="qsqwvwjr"] span.igzlw{order:var(--vb5ek)}[id="qsqwvwjr"] .uhw9c{flex-shrink:7;order:81;flex-grow:19}#qsqwvwjr>.vyi3q:not(.keiaa){flex-grow:2;/*}*/flex-shrink:7}div#qsqwvwjr .q35t4.vyi3q{flex-grow:5;flex-shrink:8}#qsqwvwjr>.xb1ku.gz0sd{flex-grow:var(--vsgpl);flex-shrink:0}#qsqwvwjr[hidden] .tyxr1:not(.zteo4){flex:24 3!important;/*}*/order:-33!important}#qsqwvwjr[hidden] .xb1ku:nth-child(4){order:var(--r7w2u)}[id="qsqwvwjr"]{--vb5ek:15;--npkop:-18;--el6q9:83}#qsqwvwjr[hidden] .x7pm0{order:var(--npkop)}[id="qsqwvwjr"] i.tyxr1{flex-shrink:9!important;order:-15!important;flex-grow:11!important}#qsqwvwjr > .h0g42:not(.uhw9c){order:var(--lvuy9);flex-shrink:1;flex-grow:1}#qsqwvwjr .vyi3q:not(.q35t4){flex:24 7!important}#qsqwvwjr[hidden] .qhrwg.r1hq1{order:/**/-35;flex-shrink:8;flex-grow:var(--jww9x)}[id="qsqwvwjr"] .l0lyy.df3c9{order:var(--y222c);/*}*/flex-shrink:var(--c5k2c);flex-grow:12}#qsqwvwjr .h1ptx{flex-grow:var(--fvlya);/**/flex-shrink:5}#qsqwvwjr[hidden] .\78 94ns.ol5s8{flex-shrink:var(--e0gad)!important;flex-grow:2!important}#qsqwvwjr > i.x94ns.ol5s8{flex-grow:12;flex-shrink:/**/9}#qsqwvwjr[hidden] .tbn4z.k9405{order:58!important}[id="qsqwvwjr"] .g0imp.uhw9c{flex:8 4!important;order:var(--shc2m)!important}#qsqwvwjr>.o5783.t6vjk{flex-grow:13!important;flex-shrink:var(--t8lg5)!important}div#qsqwvwjr{--m0tdm:-74;--h7tmt:6;--hgt00:7}#qsqwvwjr[hidden] .gz0sd.xb1ku{order:-37;order:-5}#qsqwvwjr[hidden] .ny73y.k9405{order:-90}div#qsqwvwjr .q7fv3{order:2!important;/* ; */order:33!important}#qsqwvwjr>.hmi2n.x7pm0{order:55}[id="qsqwvwjr"] i.gz0sd{flex-shrink:5;flex-grow:11}#qsqwvwjr[hidden] [class~="tyxr1"]{order:42;flex:22 0}div#qsqwvwjr .m0vik{flex:11 2}#qsqwvwjr .kwxa8:not(.qnh7k){order:-53;flex-grow:7;/**/flex-shrink:/**/5}#qsqwvwjr>[class~="x7pm0"].mu6vu{flex:14 3!important}[id="qsqwvwjr"] .qhrwg{flex-grow:/**/1;order:1;flex-shrink:1}div#qsqwvwjr .\78 7pm0.mu6vu{order:30}div#qsqwvwjr{--kny2n:3;--vlm1y:13;--t4xva:2}#qsqwvwjr > .l0lyy:nth-child(21){flex-shrink:var(--m29k6);/* ; */flex-grow:var(--kny2n);order:/**/17}#qsqwvwjr>.x94ns:nth-child(25){order:33}#qsqwvwjr > span.q35t4.vyi3q{order:71}#qsqwvwjr{--lvuy9:76;--vli6u:88;--fvlya:17}div#qsqwvwjr .h1ptx:not(.t6vjk){flex:5 5}[id="qsqwvwjr"] .\69 gzlw{order:var(--m0tdm)}#qsqwvwjr > [class~="q7fv3"]{order:-31!important}div#qsqwvwjr [class~="q35t4"].vyi3q{order:var(--el6q9)}#qsqwvwjr u.tnqzp.pmmtj{order:17;flex-shrink:var(--hhuds);flex-grow:9;/*}*/order:5}#qsqwvwjr > .q7fv3:not(.dgpri){order:6}[id="qsqwvwjr"]{--torq0:1;--shc2m:7;--e0gad:9}#qsqwvwjr[hidden] .k9405{flex:7 1}[id="qsqwvwjr"] b.ol5s8{order:var(--iaz1n)!important}[id="qsqwvwjr"] .x94ns{flex:2 2}div#qsqwvwjr .k9405:nth-child(23){flex-grow:9;flex-shrink:/**/0}#qsqwvwjr[hidden]{--iaz1n:20;--ymi0j:53;--t8lg5:9}[id="qsqwvwjr"] [class~="t6vjk"].h1ptx{flex-shrink:8;/* ; */flex-grow:11}#qsqwvwjr[hidden] .gz0sd:not(.xb1ku){order:/**/3}[id="qsqwvwjr"]{--m29k6:0;--vsgpl:8;--g4xkh:19}div#qsqwvwjr .e22ch:nth-child(4){flex-grow:5!important;order:86!important;flex-shrink:3!important}[id="qsqwvwjr"] .h1ptx{flex-shrink:var(--t4xva);flex-grow:17}#qsqwvwjr>i.ol5s8{order:var(--ymi0j)}#qsqwvwjr[hidden] [class~="zteo4"].tyxr1{order:9;order:var(--g4xkh);flex-grow:18;flex-shrink:/**/9}[id="qsqwvwjr"] .m0vik:nth-child(8){order:-13}#qsqwvwjr>i.ol5s8{order:39;/*}*/order:-9}#qsqwvwjr[hidden] .pmmtj:not(.tnqzp){flex-grow:14!important;order:42!important;/* ; */flex-shrink:var(--hgt00)!important}#qsqwvwjr>.ytcrq.x94ns{flex:10 6}#qsqwvwjr>span.igzlw{flex:4 7}#qsqwvwjr .e22ch{flex:20 9!important;order:16!important}#qsqwvwjr[hidden] .xb1ku{flex-grow:4;flex-shrink:/**/9}#qsqwvwjr{--c5k2c:0;--jww9x:11;--y222c:-10}div#qsqwvwjr{--hhuds:1;--uwwsz:5;--r7w2u:89}[id="qsqwvwjr"] .h0g42.uhw9c{order:26;flex:13 4}#qsqwvwjr[hidden] .badyq.x94ns{flex-shrink:8!important;flex-grow:20!important}[id="qsqwvwjr"] .k9405:nth-child(11){flex-grow:var(--uwwsz)!important;flex-shrink:0!important}#qsqwvwjr .tnqzp.pmmtj{order:-12;flex-grow:22;flex-shrink:5}#qsqwvwjr>.h1ptx{order:18}div#qsqwvwjr .gwhe8.m0vik{order:83}#qsqwvwjr .t6vjk{order:39}</style><div id="qsqwvwjr" hidden aria-hidden="true"><u class='zteo4 tyxr1'></u><u class="r1hq1 qhrwg"></u><!--</div>--><div class="kwxa8 e22ch"></div><s class='gz0sd xb1ku'></s><span class='q35t4 vyi3q' style="order:-26"><div></div></span><!--</div>--><b class="uhw9c h0g42"><div></div></b><u class="pmmtj tnqzp"></u><span class='igzlw m0vik'></span><s class="mu6vu x7pm0" id="z6drx"></s><span class="h1ptx t6vjk" id="vy6wa"></span><!--</div>--><b class='k9405 q7fv3'></b><s class='l0lyy df3c9' style="order:12;flex-grow:7;flex-shrink:0"><div></div></s><i class='ol5s8 x94ns'></i></div>
+    <!-- Inicialización de variables para series.js -->
+    <script>
+        window.currentSeriesId = "0HL9Q3K101U96";
+    </script>
+    <!-- Cargar el archivo JavaScript modularizado -->
+    <script>
+        // Definir la URL base para las llamadas AJAX
+        window.BASE_URL = '/';
+    </script>
+        <script defer src="/js/yup_toast.js?v=1&r=2"></script>
+    <script defer src="/js/series.js?v=1&r=54"></script>
+    <script defer src="/js/series_history.js?v=1&r=1"></script>
+    <script defer src="/js/rating_modal.js?v=1&r=9"></script>
+
+            <link rel="stylesheet" href="/css/offline-ui.css?v=1&r=3">
+    <script defer src="/js/offline/offline-gate.js?v=1&r=1"></script>
+    
+    <!-- Navegación por swipe (móvil/tablet): derecha→izquierda va a comentarios -->
+    <script defer src="/js/swipe-navigation.js?v=1&r=1"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof SwipeNavigation !== 'undefined' && window.currentSeriesId) {
+                SwipeNavigation.init({
+                    rightToLeft: '/review.php?serie_id=' + encodeURIComponent(window.currentSeriesId)
+                });
+            }
+        });
+    </script>
+
+<!-- Modal para confirmar el borrado del historial -->
+<div id="deleteHistoryModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="fixed inset-0 bg-black"></div>
+    <div class="relative bg-zinc-950 border border-zinc-800 rounded-lg p-6 w-[94%] max-w-md mx-auto z-10">
+        <div class="text-center">
+            <div class="text-red-300 text-4xl mb-4">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold leading-tight text-zinc-300 mb-4">
+                ¿Quieres eliminar el historial de lectura de esta serie?
+            </h3>
+            <p class="mb-5 text-zinc-400 text-sm leading-relaxed">
+                Esta acción eliminará todos los registros de lectura de todos los capítulos de esta serie y no se puede deshacer, es útil para empezar a leer la serie de nuevo.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="cancelDelete" class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-800 text-zinc-300 text-sm font-medium rounded-md transition-colors border border-zinc-700">
+                    Cancelar
+                </button>
+                <button id="confirmDelete" class="inline-flex items-center gap-2 px-4 py-2 bg-red-950 text-red-200 text-sm font-medium rounded-md transition-colors border border-red-800">
+                    <i class="fas fa-trash-alt text-red-300"></i>
+                    Limpiar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal de Puntuación de Serie - Estilo Mockup 9 -->
+<div id="ratingModal" class="hidden fixed inset-0 ym-backdrop z-50 flex items-center justify-center px-4 sm:p-4">
+    <!-- Desktop: max-width 440px (10% más que móvil ~400px) -->
+    <div class="bg-zinc-950 rounded-lg w-full max-w-[440px] max-h-[90vh] overflow-y-auto border border-zinc-800">
+
+        <!-- Header del modal -->
+        <div class="sticky top-0 bg-zinc-950 border-b border-zinc-800 px-3 py-3 flex items-center justify-between z-10">
+            <h2 class="text-lg font-bold text-white">Puntuación</h2>
+            <button id="closeRatingModal" class="text-zinc-400 hover:text-white transition-colors p-2 -mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Contenido del Modal -->
+        <div class="p-3">
+
+            <!-- Loading State -->
+            <div id="ratingModalLoading" class="flex flex-col items-center justify-center py-8">
+                <i class="fas fa-spinner animate-spin text-3xl mb-4 text-zinc-400" aria-hidden="true"></i>
+                <p class="text-zinc-400">Cargando datos...</p>
+            </div>
+
+            <!-- Contenido Principal (oculto inicialmente) -->
+            <div id="ratingModalContent" class="hidden">
+
+                <!-- Header estilo Mockup 9: Carátula + Título/Votos + Puntuación -->
+                <div id="ratingModalHeader" class="flex gap-3 mb-3">
+                    <!-- Carátula -->
+                    <a href="#" id="ratingModalSeriesLink" class="flex-shrink-0">
+                        <img id="ratingModalCover"
+                             src=""
+                             alt=""
+                             class="w-14 h-20 rounded-lg object-cover hover:opacity-80 transition-opacity">
+                    </a>
+
+                    <!-- Título y votos -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-center">
+                        <h3 id="ratingModalTitle" class="text-base font-bold text-white truncate"></h3>
+                        <span id="ratingModalVotesCount" class="text-xs text-zinc-500 mt-0.5"></span>
+                    </div>
+
+                    <!-- Puntuación grande (se llena con JS) -->
+                    <div id="ratingModalScoreBox" class="flex items-center justify-center flex-shrink-0 w-[60px]">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Notas por categoría en tres columnas -->
+                <div id="ratingModalBars" class="grid grid-cols-3 gap-2 mb-3">
+                    <!-- Se llenará dinámicamente con JavaScript -->
+                </div>
+
+                <!-- Línea divisoria -->
+                <div class="border-t border-zinc-800 my-4"></div>
+
+                <!-- Últimos Votantes -->
+                <div id="ratingModalVotersWrapper" class="hidden">
+                    <h4 class="text-white font-semibold mb-2">Últimas puntuaciones</h4>
+                    <div id="ratingModalVoters" class="[&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-zinc-800">
+                        <!-- Se llenará dinámicamente con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando no hay votantes -->
+                <div id="ratingModalNoVoters" class="hidden text-center py-6">
+                    <i class="fas fa-star text-4xl text-zinc-600 mb-3"></i>
+                    <p class="text-zinc-400">Aún no hay votaciones para esta serie</p>
+                </div>
+
+            </div>
+
+            <!-- Error State -->
+            <div id="ratingModalError" class="hidden text-center py-8">
+                <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                <p class="text-red-400">Error al cargar los datos</p>
+                <p class="text-zinc-500 text-sm mt-2">Por favor, inténtalo de nuevo más tarde</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+    </div>
+</main>
+
+
+<!-- Footer -->
+<footer class="bg-zinc-900 text-zinc-300 pt-12 pb-8 mt-8 border-t border-zinc-800">
+    <div class="container mx-auto px-2 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-[23fr_17fr_20fr] gap-8">
+            <!-- Columna de Información -->
+            <div class="md:border-r border-zinc-800 pr-8">
+                <h2 class="text-white text-lg font-semibold mb-4">Información</h2>
+                <ul class="space-y-2 2xl:space-y-0 2xl:grid 2xl:grid-cols-2 2xl:gap-2">
+                    <li><a href="/ventajas" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-all duration-200"><i class="fas fa-star w-4 mr-3 text-purple-400"></i><span class="text-sm">Ventajas de Yupmanga</span></a></li>
+                    <li><a href="/faq" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-question-circle w-4 mr-3 text-purple-400"></i><span class="text-sm">Preguntas frecuentes</span></a></li>
+                    <li><a href="/tutoriales" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-play-circle w-4 mr-3 text-purple-400"></i><span class="text-sm">Videotutoriales</span></a></li>
+                    <li><a href="/instalar-app.php" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-mobile-alt w-4 mr-3 text-purple-400"></i><span class="text-sm">Tutorial app</span></a></li>
+                    <li><a href="/contacto" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-envelope w-4 mr-3 text-purple-400"></i><span class="text-sm">Contacto</span></a></li>
+                    <li><a href="/buzon" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-inbox w-4 mr-3 text-purple-400"></i><span class="text-sm">Buzón de ideas y fallos</span></a></li>
+                    <li><a href="/subir-serie" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-upload w-4 mr-3 text-purple-400"></i><span class="text-sm">Compartir tu serie</span></a></li>
+                    <li><a href="/aportes" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-handshake w-4 mr-3 text-purple-400"></i><span class="text-sm">Aportes de la comunidad</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Columna de Enlaces -->
+            <div class="md:border-r border-zinc-800 pr-8">
+                <h2 class="text-white text-lg font-semibold mb-4">Enlaces</h2>
+                <ul class="space-y-2">
+                     <!-- Botón de Instalación PWA -->
+                    <li id="installPwaContainer" class="hidden">
+                        <button id="installPwaButton" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-green-800 hover:border-zinc-600 text-left">
+                            <i class="fas fa-mobile-alt text-lg mr-3 text-green-300"></i>
+                            <div class="flex flex-col text-left">
+                                <span class="text-sm">Instalar la app Yupmanga</span>
+                                <span class="text-xs text-zinc-400">Disponible para instalar</span>
+                            </div>
+                        </button>
+                    </li>
+                    <li><a href="https://t.me/+BU6o-vr3ytY5MzM0" target="_blank" rel="noopener noreferrer" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-zinc-700 hover:border-zinc-600">
+                        <i class="fab fa-telegram text-lg mr-3 text-zinc-300"></i>
+                        <div class="flex flex-col">
+                            <span class="text-sm">Nuestro Telegram</span>
+                            <span class="text-xs text-zinc-400">Únete a la comunidad</span>
+                        </div>
+                    </a></li>
+                    <li><a href="/contenido-falso" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-amber-800 hover:border-amber-600">
+                        <i class="fas fa-shield-alt text-lg mr-3 text-amber-500"></i>
+                        <div class="flex flex-col text-left">
+                            <span class="text-sm">Apps o contenido falso</span>
+                            <span class="text-xs text-zinc-400">Ten cuidado con impostores</span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>
+
+
+            <!-- Columna del Logo, Ventajas y Changelog -->
+            <div class="flex flex-col pr-8">
+                <div class="mb-4">
+                                                                                <img src="/img/logo-yupmanga.webp?v=1791402523"
+                         alt="YupManga" width="131" height="32" loading="lazy" class="h-8 w-auto footer-logo footer-logo--oscuro">
+                                                            <img src="/img/logo-yupmanga-claro.webp?v=1791402523"
+                         alt="YupManga" width="131" height="32" loading="lazy" class="h-8 w-auto footer-logo footer-logo--claro">
+                                    </div>
+                <p class="text-[0.8125rem] text-zinc-400">
+                    Cuando lees en YUPMANGA lo notas: <b class="text-white">ningún anuncio rompe el capítulo</b>, nada se cuela entre páginas. Solo lectura limpia, de principio a fin.
+                </p>
+                <div class="flex flex-col gap-2 mt-4">
+                                                            <a href="/changelog" class="group flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-all duration-200">
+                        <i class="fas fa-history w-4 mr-3 text-purple-400"></i>
+                        <div class="flex flex-col text-left">
+                            <span class="text-sm text-zinc-300">Cambios recientes</span>
+                            <span class="text-xs text-zinc-400 group-hover:text-zinc-300">Lo último que hemos añadido</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enlaces para SEO y Sitemaps -->
+        <div class="mt-8 pt-8 border-t border-zinc-800 text-center">
+            <div class="text-xs text-zinc-400">
+                <a href="/sitemap.xml" class="hover:text-zinc-300 transition-colors">Sitemap</a>
+                <span class="mx-2">|</span>
+                <a href="/robots.txt" class="hover:text-zinc-300 transition-colors">Robots.txt</a>
+            </div>
+        </div>
+    </div>
+
+        
+        <!-- Botón Scroll to Top -->
+    <button id="scrollToTop" aria-label="Volver arriba" class="fixed bottom-8 right-8 z-20 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Función para scroll to top con animación suave
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mostrar/ocultar botón basado en el scroll
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                scrollButton.classList.remove('opacity-0', 'invisible');
+                scrollButton.classList.add('opacity-100');
+            } else {
+                scrollButton.classList.add('opacity-0', 'invisible');
+                scrollButton.classList.remove('opacity-100');
+            }
+        });
+    </script>
+    <!-- Script para lógica del botón de instalación PWA -->
+    </footer>
+    
+    <script src="/js/update-notifier.js?v=1.1.5&r=2" defer></script>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"64e4ce126e124606967415dd247e04c5","spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a701b3717e4cff81',t:'MTc5ODMwNTA0Nw==',u:'01a2b35563fe72e78e0ab62da6affc61',ut:'CqLI7W0y6eRZFIb7zNVpz9gEe43JcdHygQV0_Lv_kXo3gcgv83uD8PZPYqkMQ6NEgDJyPOXdoMynnpQ72QfebYqpcMYtk81rdMjawuWdfkw_vn-eyIlnRGxp7s5AmSvR822V8W4Wa3d5YNcPo7ZAowEIuUxQmxngAy0jicelL1R217kdolA02hOKU3wksSZ5oA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a701b3717e4cff81',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

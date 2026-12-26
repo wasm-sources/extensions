@@ -1,0 +1,1950 @@
+ <!DOCTYPE html>
+<html lang="es" class="dark" data-theme="oscuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark light"><style>html{background:#18181b;color-scheme:dark}html[data-theme="claro"]{background:#f4f4f5;color-scheme:light}</style>        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Red de seguridad de imágenes rotas. Va en <head> para estar escuchando antes de que se
+         pinte el <body>; solo actúa en imágenes sin onerror propio. Lo normal es que el servidor
+         ya evite la imagen (avatar_public_src, ArticleFormatter); esto cubre lo que pinta JS.
+         - avatar de usuario (/uploads/avatars/) → la inicial (Glicinia 900 + letra 200);
+         - portada de lista (/uploads/listas*) → /img/no-cover.svg;
+         - bandera, imagen de artículo, de banner o de privado → se quita (no hay nada que poner). -->
+    <script>
+    window.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.tagName !== 'IMG' || img.hasAttribute('onerror') || !img.parentNode) return;
+        var src = img.getAttribute('src') || '';
+        if (/uploads\/listas/.test(src)) { img.src = '/img/no-cover.svg'; return; }
+        if (/img\/pais\/|uploads\/(articles|publicidad|private_messages)\//.test(src)) { img.style.display = 'none'; return; }
+        if (src.indexOf('uploads/avatars/') === -1) return;
+        var name = img.getAttribute('data-username') || ((img.getAttribute('alt') || '').match(/^Avatar de (.+)$/) || [])[1] || '';
+        var box = document.createElement('span');
+        box.className = (img.className || '').replace(/\bobject-cover\b/g, '') + ' bg-purple-900 text-purple-200 font-bold flex items-center justify-center';
+        if (!/\brounded/.test(box.className)) box.className += ' rounded-md';
+        if (!/\b[wh]-\d/.test(box.className) && img.width) { box.style.width = img.width + 'px'; box.style.height = img.height + 'px'; }
+        box.setAttribute('aria-hidden', 'true');
+        box.textContent = name ? name.charAt(0).toUpperCase() : '';
+        img.parentNode.replaceChild(box, img);
+    }, true);
+    </script>
+    <!-- PWA Tags -->
+    <link rel="manifest" href="/manifest.json?v=1.1.5&r=3">
+    <meta name="theme-color" content="#111111">
+    <script>(function(){try{if(!window.matchMedia)return;var q=window.matchMedia("(prefers-color-scheme: light)"),b={"claro":"#e6e6e9","oscuro":"#111111"};function a(){if(/(?:^|;\s*)ym_tema=(claro|oscuro)/.test(document.cookie))return;var t=q.matches?"claro":"oscuro";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",b[t]);}a();if(q.addEventListener)q.addEventListener("change",a);else if(q.addListener)q.addListener(a);}catch(e){}})();</script>    <meta name="mobile-web-app-capable" content="yes">
+    <!-- iOS PWA Tags (apple-mobile-web-app-capable necesario para Safari iOS) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="YupManga">
+    <!-- Fin PWA Tags -->
+    
+    <title>Leer Manhwa y Manga Online en Español | YupManga</title>
+    <meta name="description" content="Descubre y lee miles de mangas y manhwas en español. Únete a la comunidad YupManga.">
+
+            <meta name="robots" content="noindex, follow">
+    
+        <link rel="canonical" href="https://www.yupmanga.com/search.php?q=love">
+    
+        <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.yupmanga.com/search.php?q=love&amp;page=2">
+    <meta property="og:title" content="Leer Manhwa y Manga Online en Español | YupManga">
+    <meta property="og:description" content="Descubre y lee miles de mangas y manhwas en español. Únete a la comunidad YupManga.">
+    <meta property="og:image" content="https://www.yupmanga.com/img/og-yupmanga.jpg">
+    <meta property="og:image:secure_url" content="https://www.yupmanga.com/img/og-yupmanga.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+        <meta property="og:site_name" content="YupManga">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Leer Manhwa y Manga Online en Español | YupManga">
+    <meta name="twitter:description" content="Descubre y lee miles de mangas y manhwas en español. Únete a la comunidad YupManga.">
+    <meta name="twitter:image" content="https://www.yupmanga.com/img/og-yupmanga.jpg">
+    
+    
+        <link rel="icon" type="image/png" href="/img/favicon-32.png?r=4" sizes="32x32">
+    <link rel="shortcut icon" href="/favicon.ico?r=4">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?r=3" sizes="180x180">
+
+        <!-- Preload logo: corto (< 380px), móvil (380-575px) y escritorio (>= 576px) -->
+    <link rel="preload" href="/img/fiestas/logo-yupmanga-short.webp?v=1798112579" as="image" type="image/webp" media="(max-width: 379px)" fetchpriority="high">
+    <link rel="preload" href="/img/fiestas/logo-yupmanga-m.webp?v=1798112579" as="image" type="image/webp" media="(min-width: 380px) and (max-width: 575px)" fetchpriority="high">
+    <link rel="preload" href="/img/fiestas/logo-yupmanga.webp?v=1798112580" as="image" type="image/webp" media="(min-width: 576px)" fetchpriority="high">
+
+        <!-- Font Awesome ya no se carga (30/11/2026): los iconos son máscaras SVG de css/ym-iconos.css, sin fuente -->
+    <!-- Figtree (texto, subconjunto latino: español incluido); misma URL que el @font-face de Tailwind -->
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind-complete-final.css?v=1798136384&r=19">
+
+    <link rel="stylesheet" href="/css/public-shared.css?v=1.1.5&r=61">
+    <!-- Iconos (propios «dúo» + logos de marca): generado por tools/iconos/generar.js; sustituye a Font Awesome dentro de .ym-iconos -->
+    <link rel="stylesheet" href="/css/ym-iconos.css?v=1.1.5&r=8">
+    <!-- lazy-loading.css y premium-avatar.css van dentro de public-shared.css (dos peticiones menos) -->
+    <script src="/js/premium-comment-anim.js?v=1.1.5&r=3" defer></script>
+
+
+    <script src="/js/native-lazy-init.js?v=1.1.5&r=1" defer></script>
+    <!-- PWA Service Worker Registration -->
+    <!-- Service Worker Initialization (External Script) -->
+    <script src="/js/service-worker-init.js?v=1.1.5&r=4" defer></script>
+    <!-- Fin PWA Service Worker Registration -->
+    
+    <script>window.addEventListener('pageshow',function(e){var s=document.body.getAttribute('data-logged-in');if(e.persisted){if(localStorage.getItem('yup_auth')!==s)location.reload();return}localStorage.setItem('yup_auth',s)});</script>
+</head>
+<body class="bg-zinc-900 text-white overflow-x-hidden ym-iconos" data-logged-in="false">
+<nav class="bg-black h-14 relative w-full">
+        <div class="h-full w-full px-2 sm:px-4 lg:px-8 mx-auto container">
+            <!-- Barra de búsqueda móvil expandible -->
+            <div id="mobileSearch"
+                 class="absolute left-0 top-0 w-full h-14 bg-black transform transition-all duration-200 -translate-y-full lg:hidden z-20">
+                <div class="flex items-center h-full px-2">
+                    <div class="relative flex-1">
+                        <input type="text"
+                               id="searchInputMobile"
+                               autocomplete="off" spellcheck="false"
+                               placeholder="Escribe aqui la serie que buscas..."
+                               class="w-full min-h-[40px] min-w-[200px] px-3 py-2 pr-10 text-sm text-white bg-zinc-800 rounded-lg
+                                      border border-zinc-700 focus:border-purple-500 focus:ring-2
+                                      focus:ring-purple-500 focus:outline-none">
+                        <!-- Botón de búsqueda avanzada móvil -->
+                        <button id="searchButtonMobile" 
+                                class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 text-zinc-400 hover:text-white 
+                                       hover:bg-zinc-700 rounded transition-all duration-200 opacity-0 pointer-events-none"
+                                aria-label="Ver más resultados"
+                                title="Ver más resultados">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                        <div id="searchResultsMobile"
+                             class="absolute left-0 right-0 mt-1 bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden z-50 max-h-96 overflow-y-auto hidden">
+                        </div>
+                    </div>
+                    <button id="closeMobileSearch"
+                            class="ml-2 p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Cerrar búsqueda">
+                        <span class="icon-container"><i class="fas fa-times text-lg"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between h-full gap-2 sm:gap-4">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="/" class="header-brand">
+                                                <picture class="header-logo header-logo--oscuro">
+                            <source media="(max-width: 379px)" srcset="/img/fiestas/logo-yupmanga-short.webp?v=1798112579" type="image/webp">
+                            <source media="(min-width: 380px) and (max-width: 575px)" srcset="/img/fiestas/logo-yupmanga-m.webp?v=1798112579" type="image/webp">
+                            <img src="/img/fiestas/logo-yupmanga.webp?v=1798112580"
+                                 alt="YupManga"
+                                 width="133" height="50" style="height:50px"                                 class="w-auto"                                 onerror="if(this.dataset.logoFb)return;this.dataset.logoFb='1';this.removeAttribute('srcset');this.src='/img/fiestas/logo-yupmanga.png';">
+                        </picture>
+                                                <picture class="header-logo header-logo--claro">
+                            <source media="(max-width: 379px)" srcset="/img/fiestas/logo-yupmanga-short-claro.webp?v=1798112579" type="image/webp">
+                            <source media="(min-width: 380px) and (max-width: 575px)" srcset="/img/fiestas/logo-yupmanga-m-claro.webp?v=1798112579" type="image/webp">
+                            <img src="/img/fiestas/logo-yupmanga-claro.webp?v=1798112578"
+                                 alt="YupManga"
+                                 width="133" height="50" style="height:50px"                                 class="w-auto" loading="lazy"                                 onerror="if(this.dataset.logoFb)return;this.dataset.logoFb='1';this.removeAttribute('srcset');this.src='/img/fiestas/logo-yupmanga-claro.png';">
+                        </picture>
+                                            </a>
+                </div>
+
+                <!-- Barra de búsqueda escritorio (visible en lg+) -->
+                <div class="hidden lg:block flex-1 max-w-2xl mx-4 relative">
+                    <div class="relative min-w-[200px]">
+                        <input type="text" 
+                               id="searchInput"
+                               autocomplete="off" spellcheck="false"
+                               placeholder="Escribe aqui la serie que buscas..." 
+                               class="w-full min-h-[40px] min-w-[200px] px-3 py-2 pr-10 text-sm text-white bg-zinc-800 rounded-lg
+                                      border border-zinc-700 focus:border-purple-500 focus:ring-2
+                                      focus:ring-purple-500 focus:outline-none">
+                        <!-- Botón de búsqueda avanzada escritorio -->
+                        <button id="searchButton" 
+                                class="absolute right-2 top-1/2 transform -translate-y-1/2 p-1.5 text-zinc-400 hover:text-white 
+                                       hover:bg-zinc-700 rounded transition-all duration-200 opacity-0 pointer-events-none"
+                                aria-label="Ver más resultados"
+                                title="Ver más resultados">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </button>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <!-- Botones móviles -->
+                <div class="header-mobile-actions flex items-center gap-3 min-[576px]:hidden">
+                    <button id="mobileSearchButton" 
+                            class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Buscar">
+                        <span class="icon-container"><i class="fas fa-search"></i></span>
+                    </button>
+                                            <a href="/login" 
+                           class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                  transition-colors duration-200 hover:bg-zinc-700
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500"
+                           aria-label="Iniciar sesión">
+                            <span class="icon-container"><i class="fas fa-sign-in-alt"></i></span>
+                        </a>
+                                        <a href="/comunidad"
+                       class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                              transition-colors duration-200 hover:bg-zinc-700
+                              focus:outline-none focus:ring-2 focus:ring-purple-500 relative"
+                       aria-label="Comunidad">
+                        <span class="icon-container"><i class="fas fa-comments"></i></span>
+                    </a>
+                                        <button id="menuButton" 
+                            class="p-2 min-h-[40px] min-w-[40px] text-zinc-400 hover:text-white rounded-lg
+                                   transition-colors duration-200 hover:bg-zinc-700
+                                   focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Menú principal">
+                        <span class="icon-container"><i class="fas fa-bars"></i></span>
+                    </button>
+                </div>
+
+                <!-- Enlaces desktop -->
+                <div class="hidden min-[576px]:flex items-center gap-4">
+                    <!-- Botón de búsqueda (visible solo en resoluciones <1024px) -->
+                    <button id="desktopSearchButton"
+                            class="lg:hidden flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white rounded-lg
+                                   border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 hover:border-zinc-600
+                                   transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            aria-label="Buscar">
+                        <span class="icon-container"><i class="fas fa-search text-center"></i></span>
+                    </button>
+                    <a href="/"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200 
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-home text-center"></i></span>
+                        <span class="hidden 2xl:inline ml-2">Inicio</span>
+                    </a>
+                    <a href="/categorias"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-th-large text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Categorías</span>
+                    </a>
+                    <a href="/listas"
+                       class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-list text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Listas</span>
+                    </a>
+                    <a href="/comunidad"
+                       class="relative group flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                              border rounded-lg transition-all duration-200
+                              focus:outline-none focus:ring-2 focus:ring-purple-500
+                              text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                        <span class="icon-container"><i class="fas fa-comments text-center"></i></span>
+                        <span class="hidden xl:inline ml-2">Chat</span>
+                    </a>
+
+                    <!-- Enlaces que se muestran solo en MD y superiores -->
+                    <div class="hidden md:flex items-center gap-4">
+                        <a href="/busqueda-avanzada"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-search text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Búsqueda</span>
+                        </a>
+                        <a href="/usuarios"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-user-circle text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Usuarios</span>
+                        </a>
+                        <a href="/articulos"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-newspaper text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Artículos</span>
+                        </a>
+                                                <a href="/historias"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  text-zinc-300 border-zinc-700 hover:text-white hover:bg-zinc-700 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-book-open text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Historias</span>
+                        </a>
+                                                <a href="/puntuaciones"
+                           class="flex items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-star text-center"></i></span>
+                        </a>
+                        <a href="/comentarios"
+                           class="flex items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-comment text-center"></i></span>
+                        </a>
+                        <a href="/suerte"
+                           class="hidden items-center justify-center w-10 h-10 text-sm font-medium
+                                  border rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500
+                                  border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                            <span class="icon-container"><i class="fas fa-random text-center"></i></span>
+                        </a>
+                        
+                    </div>
+
+                    <!-- Menú hamburguesa para Small/Medium/Large (visible para todos) -->
+                    <div class="relative">
+                        <button id="smallMenuButton"
+                                class="flex items-center justify-center w-10 h-10 rounded-lg text-sm border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 hover:border-zinc-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                aria-label="Abrir menú rápido"
+                                aria-expanded="false"
+                                aria-haspopup="true">
+                            <span class="icon-container"><i class="fas fa-bars text-center"></i></span>
+                        </button>
+                        <!-- Menú desplegable para Small/Medium -->
+                        <div id="smallMenu"
+                             class="absolute right-0 mt-2 w-48 py-2 bg-zinc-800 border border-zinc-700 rounded-lg hidden z-[9999]">
+                            <a href="/busqueda-avanzada" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-search"></i></span><span>Búsqueda avanzada</span>
+                            </a>
+                            <a href="/suerte" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-random"></i></span><span>Aleatorio</span>
+                            </a>
+                                                        <a href="/juegos" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-dice"></i></span><span>Juegos</span>
+                            </a>
+                                    <a href="/puntuaciones" class="md:hidden flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-star"></i></span><span>Puntuaciones</span>
+                            </a>
+                            <a href="/comentarios" class="md:hidden flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-comment"></i></span><span>Comentarios</span>
+                            </a>
+                            <a href="/usuarios" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-user-circle"></i></span><span>Usuarios</span>
+                            </a>
+                            <a href="/articulos" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-newspaper"></i></span><span>Artículos</span>
+                            </a>
+                                                        <a href="/historias" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book-open"></i></span><span>Historias</span>
+                            </a>
+                                                        <a href="/tutoriales" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-play-circle"></i></span><span>Tutoriales</span>
+                            </a>
+                            <a href="/buzon" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-inbox"></i></span><span>Buzón</span>
+                            </a>
+                                                                                    <a href="/comic" class="flex items-center px-4 py-2 mb-0 text-sm text-green-300 hover:bg-zinc-700 transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book"></i></span><span>Comic</span>
+                            </a>
+                                                                                    <a href="/biblioteca" class="flex items-center px-4 py-2 mb-0 text-sm header-menu-libro-accent hover:bg-zinc-700 transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-book-open"></i></span><span>Biblioteca</span>
+                            </a>
+                                                        <a href="/subir-serie" class="flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-upload"></i></span><span>Subir serie</span>
+                            </a>
+                                                        <div class="border-t border-zinc-700 my-2"></div>
+                            <button type="button" data-ym-tema-toggle class="w-full flex items-center px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
+                                <span class="icon-container w-6 flex-shrink-0"><i class="fas fa-circle-half-stroke"></i></span><span data-ym-tema-texto>Modo claro</span>
+                            </button>
+                                                    </div>
+                    </div>
+
+                                            <a href="/login" class="flex items-center justify-center xl:justify-start w-10 xl:w-auto xl:px-3 h-10 text-sm font-medium
+                                  text-white bg-purple-800 hover:bg-purple-900 border border-purple-700 rounded-lg transition-all duration-200
+                                  focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <span class="icon-container"><i class="fas fa-sign-in-alt text-center"></i></span>
+                            <span class="hidden xl:inline ml-2">Iniciar sesión</span>
+                        </a>
+                                    </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil overlay -->
+        <div id="mobileMenu" 
+             class="ym-backdrop fixed inset-0 lg:hidden z-50 hidden"
+             aria-label="Menú móvil">
+            <div id="menuPanel"
+                 class="fixed right-0 top-0 w-64 h-full bg-zinc-900 border-l border-zinc-700 transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto">
+                <div class="p-5 space-y-4">
+                    <!-- Cabecera con botón cerrar -->
+                    <div class="flex items-center justify-between pb-2 border-b border-zinc-700">
+                        <span class="text-sm font-medium text-zinc-400">Menú</span>
+                        <button id="closeMenuButton"
+                                class="flex items-center justify-center w-10 h-10 text-zinc-400 hover:text-white rounded-lg
+                                       transition-colors duration-200 hover:bg-zinc-700
+                                       focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                aria-label="Cerrar menú">
+                            <i class="fas fa-times text-lg"></i>
+                        </button>
+                    </div>
+                                        <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Explorar</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-home mr-2"></i></span>
+                                <span>Inicio</span>
+                            </a>
+                            <a href="/categorias"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-tags mr-2"></i></span>
+                                <span>Categorías</span>
+                            </a>
+                            <a href="/busqueda-avanzada"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-search mr-2"></i></span>
+                                <span>Buscar</span>
+                            </a>
+                            <a href="/listas"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-list mr-2"></i></span>
+                                <span>Listas</span>
+                            </a>
+                            <a href="/suerte"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-random mr-2"></i></span>
+                                <span>Aleatorio</span>
+                            </a>
+                                                        <a href="/juegos"                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-dice mr-2"></i></span>
+                                <span>Juegos</span>
+                            </a>
+                                                                                                <a href="/biblioteca"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600
+                                      header-menu-libro-accent">
+                                <span class="icon-container"><i class="fas fa-book-open mr-2"></i></span>
+                                <span>Biblioteca</span>
+                            </a>
+                                                                                    <a href="/comic"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600
+                                      text-green-300">
+                                <span class="icon-container"><i class="fas fa-book mr-2"></i></span>
+                                <span>Comic</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Comunidad</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/puntuaciones"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-star mr-2"></i></span>
+                                <span>Puntuaciones</span>
+                            </a>
+                            <a href="/comentarios"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-comment mr-2"></i></span>
+                                <span>Comentarios</span>
+                            </a>
+                            <a href="/usuarios"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-user-circle mr-2"></i></span>
+                                <span>Usuarios</span>
+                            </a>
+                            <a href="/articulos"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-newspaper mr-2"></i></span>
+                                <span>Artículos</span>
+                            </a>
+                                                        <a href="/historias"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-book-open mr-2"></i></span>
+                                <span>Historias</span>
+                            </a>
+                                                    </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <p class="ym-menu-grupo-titulo">Más</p>
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                            <a href="/tutoriales"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-play-circle mr-2"></i></span>
+                                <span>Tutoriales</span>
+                            </a>
+                            <a href="/buzon"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-inbox mr-2"></i></span>
+                                <span>Buzón</span>
+                            </a>
+                            <a href="/subir-serie"
+                               class="flex items-center px-3.5 py-3 text-sm font-medium
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-upload mr-2"></i></span>
+                                <span>Subir serie</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ym-menu-grupo">
+                        <div class="ym-menu-links flex flex-col space-y-2">
+                                                        <button type="button" data-ym-tema-toggle
+                               class="flex items-center w-full px-3.5 py-3 text-sm font-medium text-left
+                                      border rounded-md transition-all duration-200
+                                      focus:outline-none focus:ring-2 focus:ring-purple-500
+                                      border-zinc-700 hover:bg-zinc-800 hover:border-zinc-600">
+                                <span class="icon-container"><i class="fas fa-circle-half-stroke mr-2"></i></span>
+                                <span data-ym-tema-texto>Modo claro</span>
+                            </button>
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Navigation Script (External) -->
+        <script src="/js/header-navigation.js?v=1.1.5&r=6" defer></script>
+                <script src="/js/tema-web.js?v=1.1.5&r=5" defer></script>    <main>
+    <div class="container mx-auto px-2 sm:px-4 lg:px-8 mt-4">
+
+    <!-- Título de resultados -->
+    <div class="bg-black border border-zinc-800 rounded-lg p-4 mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="flex-1 text-left">
+                <h1 class="text-lg font-semibold text-zinc-300 mb-1">
+                    Búsqueda: <span class="text-purple-400">"love"</span>
+                </h1>
+                                    <p class="text-zinc-400 text-sm sm:text-base">
+                        <span class="font-medium">124</span>
+                        series encontradas                                                    - Página 2 de 4                                            </p>
+                            </div>
+
+            <!-- Filtros de tipo (solo se muestran los que tienen resultados) -->
+                        <div class="flex items-center gap-2 flex-wrap">
+                                    <a href="?q=love"
+                       class="filter-btn active px-3 py-1.5 text-sm font-medium text-white rounded-md transition-colors flex items-center gap-2">
+                        <i class="fas fa-globe"></i>
+                        <span>Todos</span>
+                    </a>
+                                    <a href="?q=love&type=MANGA"
+                       class="filter-btn  px-3 py-1.5 text-sm font-medium text-white rounded-md transition-colors flex items-center gap-2">
+                        <i class="fas fa-book"></i>
+                        <span>Manga</span>
+                    </a>
+                                    <a href="?q=love&type=MANHWA"
+                       class="filter-btn  px-3 py-1.5 text-sm font-medium text-white rounded-md transition-colors flex items-center gap-2">
+                        <i class="fas fa-book-open"></i>
+                        <span>Manhwa</span>
+                    </a>
+                                    <a href="?q=love&type=NOVELA"
+                       class="filter-btn  px-3 py-1.5 text-sm font-medium text-white rounded-md transition-colors flex items-center gap-2">
+                        <i class="fas fa-font"></i>
+                        <span>Novela</span>
+                    </a>
+                            </div>
+                    </div>
+    </div>
+
+    
+    
+    <!-- Grid de series - Solo mostrar si la búsqueda es válida -->
+        <div class="grid grid-cols-3 min-[576px]:grid-cols-4 md:grid-cols-5 lg:grid-cols-5 xl:grid-cols-8 2xl:grid-cols-8 gap-2 sm:gap-3">
+                <div class="comic-card group">
+            <a href="/series.php?id=ZMJMRURVN8QJF" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">8</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=D5FFE0E2CFFF47&page=1&context=cover"
+                         width="200"
+                         height="300"
+                         fetchpriority="high"                         loading="eager"
+                         alt="El Amor Gana (Love Wins)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El Amor Gana (Love Wins)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=8NEK9PV9K2PYP" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">5</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=354F36D1FD3846&page=1&context=cover"
+                         width="200"
+                         height="300"
+                         fetchpriority="high"                         loading="eager"
+                         alt="Recuperando a mi esposa (The Loaned Lover)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Recuperando a mi esposa (The Loaned Lover)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0M1D37EBD3TNJ" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0M1D37EBD3TNK&page=1&context=cover"
+                         width="200"
+                         height="300"
+                         fetchpriority="high"                         loading="eager"
+                         alt="Amantes Lunáticos (Lunatic Lover&#039;s)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Amantes Lunáticos (Lunatic Lover&#039;s)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0K4E960ZTMHKG" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">15</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0K4E962EEMK8Z&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="eager"
+                         alt="Amantes del Destino (Destiny Lovers)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Amantes del Destino (Destiny Lovers)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=8BWRQJOA9I880" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">7</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=51EC0CE3DDE24A&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="eager"
+                         alt="Los Amantes de la Mala Suerte (The Jinx&#039;s Lover)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Los Amantes de la Mala Suerte (The Jinx&#039;s Lover)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0J9CFPC3VZSEG" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">18</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0J9CFPC3VZSEH&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="eager"
+                         alt="To Love Ru (とらぶる)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                To Love Ru (とらぶる)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0J65EE3ZKZGV3" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">8</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0J65EE3ZQZT3D&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Osananajimi Ga Zettai Ni Makenai Love Comedy (La Comedia Romántica en la que Mi Amiga de la Infancia No Puede Perder)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Osananajimi Ga Zettai Ni Makenai Love Comedy (La Comedia Romántica en la que Mi Amiga de la Infancia No Puede Perder)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-orange-600 text-orange-400">
+                                        ACTIVO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=UHXNL7W4WZKZU" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">2</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=AA14E6225B464F&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Esta Comedia Romántica Triangular tiene la Obligación de ser Feliz (Kono Sankaku Love Come Wa Shiawase Ni Naru Gimu Ga Aru)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Esta Comedia Romántica Triangular tiene la Obligación de ser Feliz (Kono Sankaku Love Come Wa Shiawase Ni Naru Gimu Ga Aru)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=2JWZ967BQSOUY" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">6</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=FC92F3B47E7140&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="La Comedia Romántica del Héroe y la Reina Demonio (The Hero and the Demon King&#039;s Love Comedy)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                La Comedia Romántica del Héroe y la Reina Demonio (The Hero and the Demon King&#039;s Love Comedy)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0J9CFPC3ZZMVF" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">18</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0J9CFPC3ZZMVG&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="To Love Ru Darkness"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                To Love Ru Darkness                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0HPB8PWAMKR53" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0HPB8PWAMKR54&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Mi querida dama (My Beloved Lady)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Mi querida dama (My Beloved Lady)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-orange-600 text-orange-400">
+                                        ACTIVO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=S340YWY17O3TC" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">40</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=B662833AE94343&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Gun x Clover"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Gun x Clover                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0HKP8W7VB7TWQ" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0HKP8W8677GAS&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="En la Noche de los Tiempos - Gou Tanabe (H.P. Lovecraft)"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                En la Noche de los Tiempos - Gou Tanabe (H.P. Lovecraft)                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=VLRWDOIOXXZF7" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=ADAF30DD8FA440&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Amor casi familiar"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Amor casi familiar                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=V7IDED7I11D4M" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=5A5FDE9CD17646&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Es difícil de domar"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Es difícil de domar                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=EHCV23NMHMGMO" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">3</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=E3A2874EA56241&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Advertencia de lluvia"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Advertencia de lluvia                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=DUD2Y51VNRCJD" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=BADFB017208046&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Mi adorable peludo"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Mi adorable peludo                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=3DETPZYCJVM3T" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">10</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=4A7978F9C60645&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="No Digas Que Me Amas"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                No Digas Que Me Amas                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=PREEVJPXJC0JH" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">3</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=112BEF1AE9E146&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="La reina: el amor es una ilusión"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                La reina: el amor es una ilusión                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=FZ6Y7FYL6RMF8" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=5CBB5A7A3B1245&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Primer encuentro amoroso"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Primer encuentro amoroso                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=37XLXBYS8G4HD" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">12</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=45E0E1A85AD942&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Un Yakuza Enamorado"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Un Yakuza Enamorado                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=NPCKEYQPOAEUP" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=4273A1A61CB64E&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Instituto de Investigación de La Silla del Amor"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Instituto de Investigación de La Silla del Amor                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=6AI9ZRH0IT6H2" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=56FF45989CE245&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Fuegos artificiales"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Fuegos artificiales                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=E2NJRQJC9ULPJ" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=E6ECF8AE63DE4F&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Amor Envenenado"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Amor Envenenado                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=9U7S4Y2LB4VHK" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=00577A32D53445&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="El ruiseñor de primavera"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El ruiseñor de primavera                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=9EOOO4WQ22F24" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=FDC40FF7244D42&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="El amor de Tamao"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El amor de Tamao                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=FUIZOO17J5LM1" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">2</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=EEFC0AEF0D5E41&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Amor equilibrado"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Amor equilibrado                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=4HYD43CXERDEJ" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">2</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=27DDC6D749D74F&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Mi primer amor es una sirena"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Mi primer amor es una sirena                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=OAIDW6FYUSGQA" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=6B5790CD782348&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="El medidor de amor del destino"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El medidor de amor del destino                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0J6GG823ZZM7M" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">9</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0J6GG8247ZPH0&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="La Forma Correcta de Salvar al Pobre Omega"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                La Forma Correcta de Salvar al Pobre Omega                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0MAPXM62DEQVY" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">10</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=0MAPXM62HEQ30&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="El Sobrino Del Protagonista Masculino Me Quiere Mucho"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El Sobrino Del Protagonista Masculino Me Quiere Mucho                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=C522YIXXYO1EB" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">6</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=FCD2B9D06C5341&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="La aterradora historia de amor de Gongchan Seol"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                La aterradora historia de amor de Gongchan Seol                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=UH9CJ29CAI8FY" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">5</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=70E49450198F45&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Opium"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Opium                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=3LVW7FN7X5HDZ" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">8</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=3A6C0815C3EB42&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Vestuario de chicas"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Vestuario de chicas                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=0MV1DO3ZAEBR4" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">1</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=E812E589163E41&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="El comando de amor del príncipe popular"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manga h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                El comando de amor del príncipe popular                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-blue-800 text-blue-300">
+                                        MANGA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+                <div class="comic-card group">
+            <a href="/series.php?id=MSYZWM3X31JD0" class="block relative">
+                <div class="aspect-[2/3] overflow-hidden bg-zinc-800">
+                                        <!-- Contador de capítulos -->
+                    <div class="absolute top-0 left-0 z-20 bg-black border border-zinc-800 h-[18px] px-[4px] flex items-center justify-center">
+                         <span class="text-white text-[11px] min-[576px]:text-[11px] md:text-[11px] lg:text-[12px] xl:text-[14px] 2xl:text-[14px] font-medium leading-none">12</span>
+                    </div>
+                                        
+                    <div class="placeholder"></div>
+                                        <img src="/image-proxy-v2.php?chapter=C98DBEA9493545&page=1&context=cover"
+                         width="200"
+                         height="300"
+                                                  loading="lazy"
+                         alt="Sin importar el amor"
+                         class="w-full h-full object-cover relative z-10"
+                         onerror="this.onerror=null;this.src='/img/no-cover.svg'">
+                         
+                    <!-- Overlay con información -->
+                    <div class="absolute inset-x-0 bottom-0 ym-franja-manhwa h-[28%] opacity-100 xl:opacity-0 xl:group-hover:opacity-100 transition-opacity duration-200 z-20">
+                        <div class="absolute bottom-0 left-0 right-0 p-[0.225rem] min-[576px]:p-1 text-center">
+                            <h3 class="!leading-none text-[13px] min-[576px]:text-sm xl:text-[13px] 2xl:text-[13px] font-semibold text-white line-clamp-2 mb-[0.7px] min-[576px]:mb-1">
+                                Sin importar el amor                            </h3>
+                            <div class="flex flex-wrap gap-1 justify-center">
+                                                                    <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-purple-800 text-purple-300">
+                                        MANHWA                                    </span>
+                                                                                                                                        <span class="hidden lg:inline-block text-[10px] xl:text-[9px] 2xl:text-[9px] px-1.5 py-0.5 bg-zinc-900 border border-green-800 text-green-300">
+                                        FINALIZADO                                    </span>
+                                                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+            </div>
+    
+    <!-- Paginación - Solo mostrar si la búsqueda es válida y hay múltiples páginas -->
+            <div class="flex justify-center items-center gap-2 my-8">
+            
+                            <a href="?q=love&page=1"
+                   class="hidden sm:inline-flex ym-pag">
+                    <i class="fas fa-chevron-left mr-1"></i> Anterior
+                </a>
+            
+                            <a href="?q=love&page=1"
+                   class="ym-pag">
+                    1                </a>
+                            <a href="?q=love&page=2"
+                   class="ym-pag ym-pag-activa" aria-current="page">
+                    2                </a>
+                            <a href="?q=love&page=3"
+                   class="ym-pag">
+                    3                </a>
+                            <a href="?q=love&page=4"
+                   class="ym-pag">
+                    4                </a>
+            
+                            <a href="?q=love&page=3"
+                   class="hidden sm:inline-flex ym-pag">
+                    Siguiente <i class="fas fa-chevron-right ml-1"></i>
+                </a>
+                    </div>
+    
+    <!-- Scripts de lazy loading -->
+    <script src="/js/main.min.js?v=1770802874" defer></script>
+</div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-zinc-900 text-zinc-300 pt-12 pb-8 mt-8 border-t border-zinc-800">
+    <div class="container mx-auto px-2 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-[23fr_17fr_20fr] gap-8">
+            <!-- Columna de Información -->
+            <div class="md:border-r border-zinc-800 pr-8">
+                <h2 class="text-white text-lg font-semibold mb-4">Información</h2>
+                <ul class="space-y-2 2xl:space-y-0 2xl:grid 2xl:grid-cols-2 2xl:gap-2">
+                    <li><a href="/ventajas" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-all duration-200"><i class="fas fa-star w-4 mr-3 text-purple-400"></i><span class="text-sm">Ventajas de Yupmanga</span></a></li>
+                    <li><a href="/faq" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-question-circle w-4 mr-3 text-purple-400"></i><span class="text-sm">Preguntas frecuentes</span></a></li>
+                    <li><a href="/tutoriales" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-play-circle w-4 mr-3 text-purple-400"></i><span class="text-sm">Videotutoriales</span></a></li>
+                    <li><a href="/instalar-app.php" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-mobile-alt w-4 mr-3 text-purple-400"></i><span class="text-sm">Tutorial app</span></a></li>
+                    <li><a href="/contacto" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-envelope w-4 mr-3 text-purple-400"></i><span class="text-sm">Contacto</span></a></li>
+                    <li><a href="/buzon" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-inbox w-4 mr-3 text-purple-400"></i><span class="text-sm">Buzón de ideas y fallos</span></a></li>
+                    <li><a href="/subir-serie" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-upload w-4 mr-3 text-purple-400"></i><span class="text-sm">Compartir tu serie</span></a></li>
+                    <li><a href="/aportes" class="flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 transition-all duration-200"><i class="fas fa-handshake w-4 mr-3 text-purple-400"></i><span class="text-sm">Aportes de la comunidad</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Columna de Enlaces -->
+            <div class="md:border-r border-zinc-800 pr-8">
+                <h2 class="text-white text-lg font-semibold mb-4">Enlaces</h2>
+                <ul class="space-y-2">
+                     <!-- Botón de Instalación PWA -->
+                    <li id="installPwaContainer" class="hidden">
+                        <button id="installPwaButton" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-green-800 hover:border-zinc-600 text-left">
+                            <i class="fas fa-mobile-alt text-lg mr-3 text-green-300"></i>
+                            <div class="flex flex-col text-left">
+                                <span class="text-sm">Instalar la app Yupmanga</span>
+                                <span class="text-xs text-zinc-400">Disponible para instalar</span>
+                            </div>
+                        </button>
+                    </li>
+                    <li><a href="https://t.me/+BU6o-vr3ytY5MzM0" target="_blank" rel="noopener noreferrer" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-zinc-700 hover:border-zinc-600">
+                        <i class="fab fa-telegram text-lg mr-3 text-zinc-300"></i>
+                        <div class="flex flex-col">
+                            <span class="text-sm">Nuestro Telegram</span>
+                            <span class="text-xs text-zinc-400">Únete a la comunidad</span>
+                        </div>
+                    </a></li>
+                    <li><a href="/contenido-falso" class="group flex items-center w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-medium transition-all duration-200 ease-in-out border border-amber-800 hover:border-amber-600">
+                        <i class="fas fa-shield-alt text-lg mr-3 text-amber-500"></i>
+                        <div class="flex flex-col text-left">
+                            <span class="text-sm">Apps o contenido falso</span>
+                            <span class="text-xs text-zinc-400">Ten cuidado con impostores</span>
+                        </div>
+                    </a></li>
+                </ul>
+            </div>
+
+
+            <!-- Columna del Logo, Ventajas y Changelog -->
+            <div class="flex flex-col pr-8">
+                <div class="mb-4">
+                                                                                <img src="/img/logo-yupmanga.webp?v=1791402523"
+                         alt="YupManga" width="131" height="32" loading="lazy" class="h-8 w-auto footer-logo footer-logo--oscuro">
+                                                            <img src="/img/logo-yupmanga-claro.webp?v=1791402523"
+                         alt="YupManga" width="131" height="32" loading="lazy" class="h-8 w-auto footer-logo footer-logo--claro">
+                                    </div>
+                <p class="text-[0.8125rem] text-zinc-400">
+                    Cuando lees en YUPMANGA lo notas: <b class="text-white">ningún anuncio rompe el capítulo</b>, nada se cuela entre páginas. Solo lectura limpia, de principio a fin.
+                </p>
+                <div class="flex flex-col gap-2 mt-4">
+                                                            <a href="/changelog" class="group flex items-center py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-all duration-200">
+                        <i class="fas fa-history w-4 mr-3 text-purple-400"></i>
+                        <div class="flex flex-col text-left">
+                            <span class="text-sm text-zinc-300">Cambios recientes</span>
+                            <span class="text-xs text-zinc-400 group-hover:text-zinc-300">Lo último que hemos añadido</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enlaces para SEO y Sitemaps -->
+        <div class="mt-8 pt-8 border-t border-zinc-800 text-center">
+            <div class="text-xs text-zinc-400">
+                <a href="/sitemap.xml" class="hover:text-zinc-300 transition-colors">Sitemap</a>
+                <span class="mx-2">|</span>
+                <a href="/robots.txt" class="hover:text-zinc-300 transition-colors">Robots.txt</a>
+            </div>
+        </div>
+    </div>
+
+        
+        <!-- Botón Scroll to Top -->
+    <button id="scrollToTop" aria-label="Volver arriba" class="fixed bottom-8 right-8 z-20 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Función para scroll to top con animación suave
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Mostrar/ocultar botón basado en el scroll
+        window.addEventListener('scroll', function() {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                scrollButton.classList.remove('opacity-0', 'invisible');
+                scrollButton.classList.add('opacity-100');
+            } else {
+                scrollButton.classList.add('opacity-0', 'invisible');
+                scrollButton.classList.remove('opacity-100');
+            }
+        });
+    </script>
+    <!-- Script para lógica del botón de instalación PWA -->
+        <script src="/js/pwa-install-button.js?v=1.1.5&r=1" defer></script>
+    </footer>
+    
+    <script src="/js/banner_handler.js?v=1.1.5&r=1" defer></script>
+    <script src="/js/update-notifier.js?v=1.1.5&r=2" defer></script>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"64e4ce126e124606967415dd247e04c5","spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a701b3693835ff81',t:'MTc5ODMwNTA0NQ==',u:'01a2b3555ecc77be8d0f897309494beb',ut:'CqAyZsgUTyj8xSJ1fPESuuyn8Wzb-oK6VuusKz0hJozYSko3IHR2ACI6DT4zdKH0p1Dk63iSvURzoAy51ek46o29HobHMcHkfJKaj3zi_qTOhD5uvUN57j7B7gJbM3ZqMZxgQs1AB4yuTGVRZBIAkgbhGct5v6I-oT1XcRXGx2PEcYqsc37l6-aNvNT6IPfD1Q',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a701b3693835ff81',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

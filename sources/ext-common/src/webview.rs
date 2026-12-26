@@ -103,3 +103,72 @@ pub async fn cookies_for_url(
     })
     .await
 }
+
+const DEFAULT_TURNSTILE_TIMEOUT_MS: u32 = 120_000;
+const TURNSTILE_POLL: &str = "window.__turnstileResult || null";
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TurnstileOptions {
+    pub action: Option<String>,
+    pub c_data: Option<String>,
+    pub user_agent: Option<String>,
+    pub timeout_ms: u32,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+enum TurnstileOutcome {
+    Ok(String),
+    Err(String),
+}
+
+pub async fn turnstile_token(
+    webview: &dyn WebView,
+    url: &str,
+    site_key: &str,
+    options: TurnstileOptions,
+) -> Result<String, SourceError> {
+    let timeout = if options.timeout_ms == 0 {
+        DEFAULT_TURNSTILE_TIMEOUT_MS
+    } else {
+        options.timeout_ms
+    };
+    let mut open = OpenOptions::default().timeout_ms(timeout);
+    if let Some(ua) = options.user_agent {
+        open = open.user_agent(ua);
+    }
+    let html = turnstile_html(
+        site_key,
+        options.action.as_deref(),
+        options.c_data.as_deref(),
+    )?;
+    let raw = with_session(webview, open, |session| async move {
+        session.load_html(url, &html).await?;
+        session.wait_for_js(TURNSTILE_POLL, timeout).await
+    })
+    .await?;
+    let outcome: TurnstileOutcome = serde_json::from_str(&raw)
+        .map_err(|error| SourceError::Other(format!("Invalid Turnstile result: {error}")))?;
+    match outcome {
+        TurnstileOutcome::Ok(token) => Ok(token),
+        TurnstileOutcome::Err(code) => Err(SourceError::Other(format!(
+            "Captcha Failed! (code: {code})"
+        ))),
+    }
+}
+
+fn turnstile_html(
+    site_key: &str,
+    action: Option<&str>,
+    c_data: Option<&str>,
+) -> Result<String, SourceError> {
+    let key =
+        serde_json::to_string(site_key).map_err(|error| SourceError::Other(error.to_string()))?;
+    let action =
+        serde_json::to_string(&action).map_err(|error| SourceError::Other(error.to_string()))?;
+    let c_data =
+        serde_json::to_string(&c_data).map_err(|error| SourceError::Other(error.to_string()))?;
+    Ok(format!(
+        r##"<!DOCTYPE html><html><head><link rel="icon" href="data:,"></head><body><div id="challenge"></div><script>function onTurnstileLoad(){{const o={{sitekey:{key},appearance:"interaction-only",callback:t=>{{window.__turnstileResult={{ok:t}};}},"error-callback":e=>{{window.__turnstileResult={{err:String(e||"unknown")}};}},"expired-callback":()=>{{window.__turnstileResult={{err:"expired"}};}},"timeout-callback":()=>{{window.__turnstileResult={{err:"timeout"}};}}}};const a={action};if(a!==null)o.action=a;const c={c_data};if(c!==null)o.cData=c;turnstile.render("#challenge",o);}}</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onTurnstileLoad" onerror="window.__turnstileResult={{err:script_load_failed}}"></script></body></html>"##
+    ))
+}

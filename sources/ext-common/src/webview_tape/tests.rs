@@ -3,7 +3,8 @@ use serde_json::json;
 use super::{WebViewCall as Call, *};
 use crate::api::UnsupportedWebView;
 use crate::webview::{
-    capture_request, cookies_for_url, eval_on_page, local_storage_item, render_html,
+    TurnstileOptions, capture_request, cookies_for_url, eval_on_page, local_storage_item,
+    render_html, turnstile_token,
 };
 
 const URL: &str = "https://example.org/reader";
@@ -447,5 +448,77 @@ async fn close_runs_on_failure_and_preserves_primary_error() -> Result<(), Sourc
             Err(SourceError::Other(error.into()))
         );
     }
+    view.verify()
+}
+
+#[tokio::test]
+async fn turnstile_token_returns_token_and_maps_error() -> Result<(), SourceError> {
+    let expected_html = r##"<!DOCTYPE html><html><head><link rel="icon" href="data:,"></head><body><div id="challenge"></div><script>function onTurnstileLoad(){const o={sitekey:"site-key",appearance:"interaction-only",callback:t=>{window.__turnstileResult={ok:t};},"error-callback":e=>{window.__turnstileResult={err:String(e||"unknown")};},"expired-callback":()=>{window.__turnstileResult={err:"expired"};},"timeout-callback":()=>{window.__turnstileResult={err:"timeout"};}};const a="read";if(a!==null)o.action=a;const c=null;if(c!==null)o.cData=c;turnstile.render("#challenge",o);}</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onTurnstileLoad" onerror="window.__turnstileResult={err:script_load_failed}"></script></body></html>"##;
+    let view = TapeWebView::new(WebViewTape {
+        sessions: vec![
+            WebViewSessionTranscript {
+                options: OpenOptions::default().timeout_ms(120_000),
+                open_error: None,
+                steps: vec![
+                    ok(
+                        Call::LoadHtml {
+                            base_url: URL.into(),
+                            html: expected_html.into(),
+                        },
+                        (),
+                    ),
+                    ok(
+                        Call::WaitForJs {
+                            expression: "window.__turnstileResult || null".into(),
+                            timeout_ms: 120_000,
+                        },
+                        r#"{"ok":"tok-123"}"#,
+                    ),
+                    ok(Call::Close, ()),
+                ],
+            },
+            WebViewSessionTranscript {
+                options: OpenOptions::default().timeout_ms(5_000),
+                open_error: None,
+                steps: vec![
+                    ok(
+                        Call::LoadHtml {
+                            base_url: URL.into(),
+                            html: expected_html.into(),
+                        },
+                        (),
+                    ),
+                    ok(
+                        Call::WaitForJs {
+                            expression: "window.__turnstileResult || null".into(),
+                            timeout_ms: 5_000,
+                        },
+                        r#"{"err":"timeout"}"#,
+                    ),
+                    ok(Call::Close, ()),
+                ],
+            },
+        ],
+    });
+    let opts = TurnstileOptions {
+        action: Some("read".into()),
+        ..TurnstileOptions::default()
+    };
+    assert_eq!(
+        turnstile_token(&view, URL, "site-key", opts.clone()).await?,
+        "tok-123"
+    );
+    let err = turnstile_token(
+        &view,
+        URL,
+        "site-key",
+        TurnstileOptions {
+            timeout_ms: 5_000,
+            ..opts
+        },
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(err.to_string(), "Captcha Failed! (code: timeout)");
     view.verify()
 }

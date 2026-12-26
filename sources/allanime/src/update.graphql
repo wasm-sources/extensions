@@ -1,0 +1,40 @@
+
+    query ($id: String!, $showId: String!, $search: SearchInput) {
+        manga(_id: $id, search: $search) {
+            _id
+            name
+            englishName
+            nativeName
+            altNames
+            thumbnail
+            banner
+            description
+            authors
+            genres
+            tags
+            status
+            countryOfOrigin
+            airedStart
+            magazine
+            isAdult
+            malId
+            aniListId
+            relatedMangas
+            pageStatus {
+                views
+                userScoreCount
+                userScoreAverValue
+            }
+            availableChaptersDetail
+        }
+        episodeInfos(
+            showId: $showId
+            episodeNumStart: 0
+            episodeNumEnd: 9999
+        ) {
+            episodeIdNum
+            notes
+            uploadDates
+            thumbnails
+        }
+    }

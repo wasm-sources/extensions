@@ -1,0 +1,39 @@
+
+    query (
+        $ids: [String!]!
+        $search: SearchInput
+        $fewerGenresSearch: SearchInput
+        $size: Int
+        $translationType: VaildTranslationTypeMangaEnumType
+    ) {
+      mangas(
+          search: $search
+          limit: $size
+          translationType: $translationType
+      ) {
+        edges {
+          _id
+          name
+          thumbnail
+          englishName
+        }
+      }
+      fewerGenresSearch: mangas(
+          search: $fewerGenresSearch
+          limit: $size
+          translationType: $translationType
+      ) {
+        edges {
+          _id
+          name
+          thumbnail
+          englishName
+        }
+      }
+      mangasWithIds(ids: $ids) {
+        _id
+        name
+        thumbnail
+        englishName
+      }
+    }

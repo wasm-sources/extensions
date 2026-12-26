@@ -1,0 +1,23 @@
+
+    query (
+        $search: SearchInput
+        $size: Int
+        $page: Int
+        $translationType: VaildTranslationTypeMangaEnumType
+        $countryOrigin: VaildCountryOriginEnumType
+    ) {
+        mangas(
+            search: $search
+            limit: $size
+            page: $page
+            translationType: $translationType
+            countryOrigin: $countryOrigin
+        ) {
+            edges {
+                _id
+                name
+                thumbnail
+                englishName
+            }
+        }
+    }

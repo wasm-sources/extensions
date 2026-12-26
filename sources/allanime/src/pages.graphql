@@ -1,0 +1,25 @@
+
+    query (
+        $mangaId: String!
+        $translationType: VaildTranslationTypeMangaEnumType!
+        $chapterString: String!
+        $limit: Int!
+        $offset: Int
+    ) {
+        chapterPages(
+            mangaId: $mangaId
+            translationType: $translationType
+            chapterString: $chapterString
+            limit: $limit
+            offset: $offset
+        ) {
+            edges {
+                pictureUrls
+                pictureUrlHead
+            }
+            manga {
+                _id
+                countryOfOrigin
+            }
+        }
+    }

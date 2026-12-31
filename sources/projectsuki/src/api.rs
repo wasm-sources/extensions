@@ -65,7 +65,6 @@ pub fn simple_search_mangas_page(books: &[(String, String)], query: &str) -> Vec
 
 fn word_regex() -> &'static regex::Regex {
     static REGEX: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        // INFALLIBLE: constant valid word regex
         #[expect(clippy::expect_used, reason = "constant valid word regex")]
         regex::Regex::new(r"[0-9A-Za-z]+").expect("static word regex")
     });

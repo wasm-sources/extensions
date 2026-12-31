@@ -175,7 +175,6 @@ impl MangaDex {
             prefs: Mutex::new(Prefs::default()),
             author_ids: Mutex::new(HashMap::new()),
             at_home_hosts: Mutex::new(HashMap::new()),
-            // INFALLIBLE: constant valid uuid regex
             #[expect(clippy::expect_used, reason = "constant valid uuid regex")]
             uuid_regex: Regex::new(
                 "[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",

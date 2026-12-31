@@ -8,19 +8,16 @@ use scraper::{Html, Selector};
 use serde_json::{Map, Value};
 
 static NEXT_F_REGEX: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid regex
     #[expect(clippy::unwrap_used, reason = "constant valid regex")]
     Regex::new(r"(?s)self\.__next_f\.push\(\s*(\[.*\])\s*\)\s*;?\s*$").unwrap()
 });
 
 static SCRIPT_INLINE_SEL: LazyLock<Selector> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid selector
     #[expect(clippy::unwrap_used, reason = "constant valid selector")]
     Selector::parse("script:not([src])").unwrap()
 });
 
 static NEXT_DATA_SEL: LazyLock<Selector> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid selector
     #[expect(clippy::unwrap_used, reason = "constant valid selector")]
     Selector::parse("script#__NEXT_DATA__").unwrap()
 });

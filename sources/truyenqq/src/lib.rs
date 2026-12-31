@@ -226,7 +226,6 @@ fn parse_dd_mm_yyyy(raw: &str) -> i64 {
 fn manga_slug_regex() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
-        // INFALLIBLE: static regex pattern
         #[expect(clippy::expect_used, reason = "static regex pattern")]
         Regex::new(r"^.+-\d+$").expect("static manga slug regex")
     })
@@ -235,7 +234,6 @@ fn manga_slug_regex() -> &'static Regex {
 fn chapter_slug_regex() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
-        // INFALLIBLE: static regex pattern
         #[expect(clippy::expect_used, reason = "static regex pattern")]
         Regex::new(r"^(.+-\d+)-chap-.+$").expect("static chapter slug regex")
     })

@@ -5,14 +5,12 @@ use scraper::{ElementRef, Node, Selector};
 use url::Url;
 
 pub fn selector(css: &str) -> Selector {
-    // INFALLIBLE: only called with constant valid CSS selectors
     #[expect(clippy::expect_used, reason = "constant valid selector")]
     Selector::parse(css).expect("static selector")
 }
 
 pub fn display_none_regex() -> &'static Regex {
     static REGEX: LazyLock<Regex> = LazyLock::new(|| {
-        // INFALLIBLE: constant valid display:none regex
         #[expect(clippy::expect_used, reason = "constant valid display:none regex")]
         Regex::new(r"(?i)display: ?none;?").expect("static display:none regex")
     });

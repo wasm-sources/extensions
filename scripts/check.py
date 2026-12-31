@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 import argparse
 import pathlib
-import re
 import shutil
 import string
 import subprocess
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-ALLOWED_RS = re.compile(r"^//\s*(INFALLIBLE|SAFETY):\s*\S")
 IDENT_CHARS = frozenset(string.ascii_letters + string.digits + "_")
 
 
@@ -27,8 +25,7 @@ def scan_rs(path: pathlib.Path) -> list[str]:
             end = text.find("\n", i)
             if end == -1:
                 end = n
-            if not ALLOWED_RS.match(text[i:end]):
-                out.append(f"{path}:{line}: forbidden comment")
+            out.append(f"{path}:{line}: forbidden comment")
             i = end
         elif ch == "/" and i + 1 < n and text[i + 1] == "*":
             start_line = line

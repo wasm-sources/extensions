@@ -4,7 +4,6 @@ use chrono::{DateTime, Months, TimeDelta, Utc};
 use regex::Regex;
 
 static RELATIVE_DATE_REGEX: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid regex
     #[expect(clippy::unwrap_used, reason = "constant valid regex")]
     Regex::new(r"([0-9]+)\s*(\p{L}+)").unwrap()
 });

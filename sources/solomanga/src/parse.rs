@@ -10,19 +10,14 @@ use crate::sites::{Quirk, Site};
 
 #[expect(clippy::expect_used)]
 static CHAPTER_NUMBER: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: The chapter pattern is a fixed, valid regex.
     Regex::new(r"Chapter(?-u:\s)+([0-9]+(?:\.[0-9]+)?)").expect("chapter number regex")
 });
 #[expect(clippy::expect_used)]
-static KAIJI_CHAPTER: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: The Kaiji pattern is a fixed, valid regex.
-    Regex::new(r"/manga/(.+)-chapter-([0-9]+)/?$").expect("Kaiji chapter regex")
-});
+static KAIJI_CHAPTER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"/manga/(.+)-chapter-([0-9]+)/?$").expect("Kaiji chapter regex"));
 #[expect(clippy::expect_used)]
-static MAID_SAMA_SPECIAL: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: The special pattern is a fixed, valid regex.
-    Regex::new(r"Oneshot Special ([0-9]+)").expect("Maid Sama special regex")
-});
+static MAID_SAMA_SPECIAL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"Oneshot Special ([0-9]+)").expect("Maid Sama special regex"));
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)

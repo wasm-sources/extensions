@@ -57,13 +57,11 @@ const LETTERS: &[&str] = &[
 ];
 
 static BUNDLE_LINK_SEL: LazyLock<Selector> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid selector
     #[expect(clippy::unwrap_used, reason = "constant valid selector")]
     Selector::parse("link[rel=modulepreload][href*='/chapter-viewer-']").unwrap()
 });
 
 static VAULT_SEL: LazyLock<Selector> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid selector
     #[expect(clippy::unwrap_used, reason = "constant valid selector")]
     Selector::parse("#cw-reader-vault").unwrap()
 });

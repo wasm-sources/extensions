@@ -14,13 +14,11 @@ use crate::html::{
 use crate::manifest::{decode_urls, parse_manifest};
 
 static MANIFEST_KEY_REGEX: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid regex
     #[expect(clippy::unwrap_used, reason = "constant valid regex")]
     Regex::new(r"CLAVE_XOR\s*=\s*'([^']+)'").unwrap()
 });
 
 static PERMUTATION_REGEX: LazyLock<Regex> = LazyLock::new(|| {
-    // INFALLIBLE: constant valid regex
     #[expect(clippy::unwrap_used, reason = "constant valid regex")]
     Regex::new(r"PERMUTACION_16\s*=\s*\[([\d,\s]+)]").unwrap()
 });

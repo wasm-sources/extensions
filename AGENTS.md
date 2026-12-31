@@ -2,10 +2,11 @@
 Check `docs/MAP.md` for porting progress and `docs/UNPORTED.md` for remaining extensions. Consult accepted ADRs in `docs/DECISIONS.md` and terms in `docs/GLOSSARY.md` before reopening a decision. Extension briefs live in `docs/agents/` and supporting research in `docs/research/`.
 
 ## Standing Rules
-- **No comments.** Only `// INFALLIBLE: <why>`, `// SAFETY: <why>`, and `#!` shebangs are permitted.
+- **No comments.** No comments are permitted in Rust or Python source files (except `#!` shebangs).
 - **Do not loosen lints.** Preserve `Cargo.toml`, `clippy.toml`, `pyproject.toml`, and the Biome and strict TypeScript settings in `sources/comix/js/`. New crates must set `workspace = true` under `[lints]`. Use `#[expect(...)]` with a reason, never `#[allow(...)]`.
-- **Rust.** No `unsafe`. Keep functions under 100 lines. No production `unwrap`, `expect`, or `panic!` without `// INFALLIBLE:` justification. Use `cargo add` and `cargo remove` for dependencies.
+- **Rust.** No `unsafe`. Keep functions under 100 lines. No production `unwrap`, `expect`, `panic!`, or `unreachable!` without `#[expect(..., reason = "...")]`. Use `cargo add` and `cargo remove` for dependencies.
 - **Python.** Use Ruff and ty exclusively. No mypy or Pyright.
+- **Error handling:** do not silently drop `Result`s (`let _ = ...`, `.ok()`, `.unwrap_or_default()`) on stateful/persistence paths, and propagate typed errors (`?` / `Error::from`) instead of erasing to `String`.
 - **Porting proof (ADR-003).** Before starting a port, run `python3 sources/record/record.py replay <ext>` and verify that the original passes. The Rust port must match the same cases. Never edit cases or tapes by hand. Record them again when necessary.
 
 ## Known Toolchain & Crate Gotchas
@@ -22,3 +23,8 @@ python3 scripts/check.py
 ## Resume Checklist
 1. Run `git status` and confirm the current branch.
 2. Review `docs/MAP.md` and the relevant ADRs, research, and extension brief. Check `docs/UNPORTED.md` when choosing a port.
+
+## Knowledge Graph (graphify)
+- A prebuilt knowledge graph lives in `graphify-out/` (`GRAPH_REPORT.md`, `graph.json`, `graph.html`).
+- For architectural, cross-module, or "what calls/connects to X?" questions, check `graphify-out/GRAPH_REPORT.md` or run `graphify query "<question>"` (or `graphify path "<A>" "<B>"` / `graphify explain "<node>"`) before grepping raw files.
+- Code changes auto-refresh the graph via the git `post-commit` hook; for doc changes, run `/graphify . --update`.

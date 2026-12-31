@@ -91,7 +91,7 @@ mod tests {
         assert_eq!(uzay.version_id, 3);
         assert_eq!(
             uzay.cdn_url.as_deref(),
-            Some("https://cdn-u.efsaneler2.can.re")
+            Some("https://cdn-u.efsanelerden.men")
         );
 
         let kulesi = site("mangakulesi").unwrap();

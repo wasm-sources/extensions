@@ -149,6 +149,7 @@ fn cache_parameter(host: &str, path: &str) -> Option<&'static str> {
                 && segments[2] == "chapters";
             chapters.then_some("cv")
         }
+        "hipapi1.s3file.top" => matches!(path, "/v1/mangas" | "/v1/manga/chapters").then_some("_"),
         "astral-manga.fr" => (first == "manga").then_some("_"),
         "www.xasiat.com" => (path == "/search/search" || first == "albums").then_some("_"),
         _ => None,
@@ -207,7 +208,7 @@ fn cached_recording(dir: &std::path::Path, request: &Request) -> Option<String> 
         .collect();
     matches.sort();
     let (first, status) = matches.first()?.clone();
-    if status != 200 && status != 404 {
+    if !(matches!(status, 200 | 404) || host == "hipapi1.s3file.top" && status == 400) {
         return None;
     }
     let body = std::fs::read(dir.join(format!("{first}.body"))).ok()?;
@@ -286,6 +287,15 @@ mod tests {
             cache_key("https://api.mangak.io/titles/abc/chapters?cv=1797306643912&page=2")
                 .as_deref(),
             Some("api.mangak.io/titles/abc/chapters?page=2")
+        );
+        assert_eq!(
+            cache_key("https://hipapi1.s3file.top/v1/manga/chapters?mid=a&page=2&_=1797306643912")
+                .as_deref(),
+            Some("hipapi1.s3file.top/v1/manga/chapters?mid=a&page=2")
+        );
+        assert_eq!(
+            cache_key("https://hipapi1.s3file.top/v1/manga?_=1797306643912"),
+            None
         );
         assert_eq!(cache_key("https://www.xasiat.com/albums/x?_=123"), None);
         assert_eq!(

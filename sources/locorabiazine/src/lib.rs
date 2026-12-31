@@ -107,7 +107,7 @@ fn chapter_project_url(chapter: &SChapter) -> Result<String, SourceError> {
     let slug = chapter
         .url
         .rsplit_once('/')
-        .map_or_else(|| chapter.url.as_str(), |(rest, _)| rest)
+        .map_or(chapter.url.as_str(), |(rest, _)| rest)
         .trim_start_matches('/');
     page_url(slug)
 }

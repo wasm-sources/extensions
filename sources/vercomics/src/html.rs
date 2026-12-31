@@ -8,7 +8,10 @@ pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
 }
 
 pub fn jsoup_text(el: ElementRef<'_>) -> String {
-    let raw: String = el.text().collect();
+    let raw = el
+        .text()
+        .collect::<String>()
+        .replace(['\u{200b}', '\u{ad}'], "");
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
@@ -40,7 +43,9 @@ pub fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
-            let mut out = parsed.path().to_owned();
+            let mut out = percent_encoding::percent_decode_str(parsed.path())
+                .decode_utf8_lossy()
+                .into_owned();
             if let Some(query) = parsed.query() {
                 out.push('?');
                 out.push_str(query);

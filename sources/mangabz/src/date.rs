@@ -38,7 +38,7 @@ pub fn parse_date(source: &str, now_ms: i64) -> i64 {
     {
         return parsed;
     }
-    NaiveDate::parse_from_str(source, "%Y-%m-%d").map_or_else(|_| 0, midnight)
+    NaiveDate::parse_from_str(source, "%Y-%m-%d").map_or(0, midnight)
 }
 
 fn parse_recent(source: &str, today: NaiveDate, zone: FixedOffset) -> Option<i64> {

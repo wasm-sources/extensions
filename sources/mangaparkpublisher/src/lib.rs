@@ -100,7 +100,7 @@ impl MangaParkPublisher {
         })
     }
 
-    fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
+    fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let title_info_selector = selector("div.titleMain div.titleInfo")?;
         let title_info = doc
             .select(&title_info_selector)
@@ -129,7 +129,6 @@ impl MangaParkPublisher {
             _ => 0,
         };
         Ok(SManga {
-            url: manga.url.clone(),
             title: Some(jsoup_text(title)),
             author: title_info.select(&author_selector).next().map(jsoup_text),
             description: doc.select(&description_selector).next().map(jsoup_text),
@@ -321,7 +320,7 @@ impl Source for MangaParkPublisher {
     ) -> Result<MangaUpdate, SourceError> {
         let url = format!("{BASE_URL}{}", manga.url);
         let (doc, base) = self.get_doc(url).await?;
-        let details = Self::details(&doc, &base, &manga)?;
+        let details = Self::details(&doc, &base)?;
         let chapters = Self::chapters(&doc, &manga)?;
         Ok(MangaUpdate {
             manga: details,

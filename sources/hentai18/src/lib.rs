@@ -94,7 +94,7 @@ impl Hentai18 {
             .await?
             .success()?;
         match parse_read_page(&response.text(), &response.url, url.path())? {
-            ReadPage::Details(details) => Ok(Some(details)),
+            ReadPage::Details(details) => Ok(Some(*details)),
             ReadPage::Series(series_path) => {
                 let manga = SManga {
                     url: series_path,

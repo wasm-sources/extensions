@@ -126,6 +126,7 @@ pub fn parse_details(
     })?;
     let mut manga = SManga {
         url: manga_url.to_owned(),
+        title: Some(String::new()),
         ..SManga::default()
     };
     let mut discovered = Vec::new();

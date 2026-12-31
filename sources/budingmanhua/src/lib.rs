@@ -8,6 +8,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::MarkdownDescription;
 use ext_common::{Net, Request};
 use scraper::{Html, Selector};
 use tokio::sync::mpsc::Sender;
@@ -171,6 +172,10 @@ impl BudingManhua {
                 .map(jsoup_text)
                 .filter(|genre| !genre.is_empty()),
         );
+        let mut description = MarkdownDescription::default();
+        if let Some(element) = doc.select(&parse_selector("p.detail-desc")?).next() {
+            description.description_text(&jsoup_text(element));
+        }
         Ok(SManga {
             url: manga.url.clone(),
             title: Some(jsoup_text(title)),
@@ -179,10 +184,7 @@ impl BudingManhua {
                 .next()
                 .map(|image| abs_url(base, image, "data-original")),
             genre: Some(genres.join(", ")),
-            description: doc
-                .select(&parse_selector("p.detail-desc")?)
-                .next()
-                .map(jsoup_text),
+            description: description.build(),
             ..SManga::default()
         })
     }

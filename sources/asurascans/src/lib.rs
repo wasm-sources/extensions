@@ -409,9 +409,9 @@ fn page_image_url(page: &PageDto) -> String {
         return page.url.clone();
     };
     let data = serde_json::json!({
-        "tiles": tiles,
         "tileCols": page.tile_cols.unwrap_or(4),
         "tileRows": page.tile_rows.unwrap_or(5),
+        "tiles": tiles,
     });
     match url::Url::parse(&page.url) {
         Ok(mut parsed) => {

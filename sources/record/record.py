@@ -413,7 +413,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "uzaymanga": {
-        "jar": "tachiyomi-tr.uzaymanga-v1.6.49.jar",
+        "jar": "tachiyomi-tr.uzaymanga-v1.6.50.jar",
         "langs": ["tr"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -1511,7 +1511,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "momonga": {
-        "jar": "tachiyomi-ja.momonga-v1.6.2.jar",
+        "jar": "tachiyomi-ja.momonga-v1.6.3.jar",
         "langs": ["ja"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -2227,7 +2227,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "vcpvmp": {
-        "jar": "tachiyomi-es.vcpvmp-v1.6.9.jar",
+        "jar": "tachiyomi-es.vcpvmp-v1.6.10.jar",
         "langs": ["es"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -4121,7 +4121,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "xipimanhua": {
-        "jar": "tachiyomi-zh.xipimanhua-v1.6.5.jar",
+        "jar": "tachiyomi-zh.xipimanhua-v1.6.4.jar",
         "langs": ["zh"],
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
@@ -5318,6 +5318,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "mangaparkpublisher": {
+        "chapter_index": -1,
         "jar": "tachiyomi-ja.mangaparkpublisher-v1.6.3.jar",
         "langs": ["ja"],
         "query": "love",
@@ -5767,6 +5768,7 @@ EXTS: dict[str, ExtConf] = {
         "missing": {"url": "AUTO", "title": "missing"},
     },
     "roxinha": {
+        "skip_page_list": True,
         "jar": "tachiyomi-pt.roxinha-v1.6.2.jar",
         "langs": ["pt-BR"],
         "query": "love",

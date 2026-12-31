@@ -87,7 +87,7 @@ fn largest_image(element: ElementRef<'_>, base: &Url) -> Option<String> {
 
 pub enum ReadPage {
     Series(String),
-    Details(SManga),
+    Details(Box<SManga>),
 }
 
 pub fn parse_read_page(
@@ -107,7 +107,7 @@ pub fn parse_read_page(
     }
     let mut details = parse_details(&doc, &base, path)?;
     details.initialized = true;
-    Ok(ReadPage::Details(details))
+    Ok(ReadPage::Details(Box::new(details)))
 }
 
 pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {

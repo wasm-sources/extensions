@@ -114,14 +114,11 @@ impl Mangakingdom {
         for element in document.select(&selector) {
             mangas.push(Self::manga_from_element(&base, element)?);
         }
-        let has_next_page = if has_next {
-            document
+        let has_next_page = has_next
+            && document
                 .select(&parse_selector(".paging--next")?)
                 .next()
-                .is_some()
-        } else {
-            false
-        };
+                .is_some();
         Ok(MangasPage {
             mangas,
             has_next_page,

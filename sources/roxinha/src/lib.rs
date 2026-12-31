@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, SortSelection, Source, SourceError, SourceInfo,
+    SManga, SortSelection, Source, SourceError, SourceInfo, WebView,
 };
 use ext_common::{Net, Request};
 use serde::Deserialize;
@@ -196,9 +196,18 @@ impl Manga {
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
         description.alt_titles(&self.alt_title_list(), "Títulos alternativos");
-        let genres: Vec<&str> = [self.kind.as_deref(), self.genres.as_deref()]
+        let genres: Vec<&str> = self
+            .kind
+            .as_deref()
             .into_iter()
-            .flatten()
+            .chain(
+                self.genres
+                    .as_deref()
+                    .unwrap_or_default()
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|name| !name.is_empty()),
+            )
             .collect();
         let genre = (!genres.is_empty()).then(|| genres.join(", "));
         SManga {
@@ -310,6 +319,7 @@ struct Credentials {
 pub struct Roxinha {
     info: SourceInfo,
     net: Net,
+    webview: Option<Arc<dyn WebView>>,
     credentials: Mutex<Credentials>,
     token: Mutex<Option<String>>,
 }
@@ -317,18 +327,28 @@ pub struct Roxinha {
 impl Roxinha {
     #[must_use]
     pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
+        Self::build(lang, net, None)
+    }
+
+    #[must_use]
+    pub fn with_webview(lang: &str, net: Net, webview: Arc<dyn WebView>) -> Self {
+        Self::build(lang, net, Some(webview))
+    }
+
+    fn build(lang: &str, net: Net, webview: Option<Arc<dyn WebView>>) -> Self {
         Self {
             info: SourceInfo {
                 id: SOURCE_ID,
                 name: "Roxinha".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
-                is_configurable: true,
+                is_configurable: webview.is_none(),
                 display_name: format!("Roxinha ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            webview,
             credentials: Mutex::new(Credentials {
                 email: String::new(),
                 password: String::new(),
@@ -346,6 +366,9 @@ impl Roxinha {
     }
 
     fn build_preferences(&self) -> Vec<Preference> {
+        if self.webview.is_some() {
+            return Vec::new();
+        }
         let (email, password) = self.credentials.lock().map_or_else(
             |_| (String::new(), String::new()),
             |guard| (guard.email.clone(), guard.password.clone()),
@@ -378,6 +401,15 @@ impl Roxinha {
         ]
     }
 
+    fn login_required(&self) -> SourceError {
+        let message = if self.webview.is_some() {
+            LOGIN_MESSAGE
+        } else {
+            LOGIN_HINT
+        };
+        SourceError::Other(message.to_owned())
+    }
+
     fn cached_token(&self) -> Option<String> {
         self.token.lock().ok().and_then(|guard| guard.clone())
     }
@@ -401,13 +433,10 @@ impl Roxinha {
             .header("Content-Type", "application/json");
         let response = self.net.send(request).await?;
         if response.code < 200 || response.code >= 300 {
-            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
+            return Err(self.login_required());
         }
         let login: LoginResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("json: {error}")))?;
-        if let Ok(mut guard) = self.token.lock() {
-            *guard = Some(login.token.clone());
-        }
         Ok(Some(login.token))
     }
 
@@ -453,18 +482,30 @@ impl Roxinha {
         chapter_url: &str,
         referer: &str,
     ) -> Result<(String, String), SourceError> {
-        if let Some(cached) = self.cached_token()
-            && let Some(ticket) = self.access_ticket(chapter_url, referer, &cached).await?
+        let cached = self.cached_token();
+        if let Some(token) = cached.as_deref()
+            && let Some(ticket) = self.access_ticket(chapter_url, referer, token).await?
         {
-            return Ok((cached, ticket));
+            return Ok((token.to_owned(), ticket));
         }
         self.clear_token();
-        let Some(fresh) = self.login_token().await? else {
-            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
+        let fresh = match &self.webview {
+            Some(view) => {
+                ext_common::webview::local_storage_item(view.as_ref(), BASE_URL, "token", 10_000)
+                    .await?
+                    .filter(|value| !value.is_empty() && Some(value) != cached.as_ref())
+            }
+            None => self.login_token().await?,
+        };
+        let Some(fresh) = fresh else {
+            return Err(self.login_required());
         };
         let Some(ticket) = self.access_ticket(chapter_url, referer, &fresh).await? else {
-            return Err(SourceError::Other(LOGIN_MESSAGE.to_owned()));
+            return Err(self.login_required());
         };
+        if let Ok(mut guard) = self.token.lock() {
+            *guard = Some(fresh.clone());
+        }
         Ok((fresh, ticket))
     }
 
@@ -547,7 +588,8 @@ impl Source for Roxinha {
         position: usize,
         value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        if let PrefValue::Text(text) = value
+        if self.webview.is_none()
+            && let PrefValue::Text(text) = value
             && let Ok(mut guard) = self.credentials.lock()
         {
             match position {
@@ -784,7 +826,7 @@ mod tests {
             author: Some("Author".to_owned()),
             description: Some("Hello *world*".to_owned()),
             status: Some("em_andamento".to_owned()),
-            genres: Some("Action, Drama".to_owned()),
+            genres: Some("Action,Drama, ".to_owned()),
             kind: Some("Manhwa".to_owned()),
             title_original: Some("Original  Title".to_owned()),
             alt_titles: Some(r#"["Main Title", "Alt One", "alt one"]"#.to_owned()),

@@ -104,7 +104,11 @@ impl ContentDto {
             reason = "rating counts are small integers"
         )]
         let total = self.rating_total as f64;
-        let rating = (self.rating_total > 0).then(|| self.rating_value / total);
+        let rating = if self.rating_total > 0 {
+            Some(self.rating_value / total)
+        } else {
+            None
+        };
         let mut description = MarkdownBuilder::new();
         description.rating(rating, 5.0, Some(self.rating_total));
         if let Some(html) = &self.description {

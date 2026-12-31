@@ -611,8 +611,7 @@ impl Source for NebulaScans {
         let pages = list
             .into_iter()
             .next()
-            .map(|ctx| ctx.chapter.pages)
-            .unwrap_or_default();
+            .map_or_default(|ctx| ctx.chapter.pages);
         Ok(pages
             .into_iter()
             .enumerate()

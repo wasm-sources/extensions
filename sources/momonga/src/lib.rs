@@ -23,7 +23,7 @@ use crate::parse::{
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://momon-ga.com";
+const BASE_URL: &str = "https://momon-ga.la";
 const SOURCE_ID: i64 = 5_332_628_982_027_198_645;
 const CATEGORY_FILTER: &str = "カテゴリーグループ";
 
@@ -236,19 +236,19 @@ mod tests {
     fn search_urls_use_the_query_or_the_category_path() {
         assert_eq!(
             MomonGA::search_url(1, "love", "fanzine").ok().as_deref(),
-            Some("https://momon-ga.com/?s=love")
+            Some("https://momon-ga.la/?s=love")
         );
         assert_eq!(
             MomonGA::search_url(2, "love", "fanzine").ok().as_deref(),
-            Some("https://momon-ga.com/page/2/?s=love")
+            Some("https://momon-ga.la/page/2/?s=love")
         );
         assert_eq!(
             MomonGA::search_url(1, "", "fanzine").ok().as_deref(),
-            Some("https://momon-ga.com/fanzine/")
+            Some("https://momon-ga.la/fanzine/")
         );
         assert_eq!(
             MomonGA::search_url(3, "", "trend").ok().as_deref(),
-            Some("https://momon-ga.com/trend/page/3/")
+            Some("https://momon-ga.la/trend/page/3/")
         );
     }
 

@@ -225,7 +225,7 @@ impl Source for VerComics {
             url: manga.url.clone(),
             ..SChapter::default()
         };
-        let updated_manga = if fetch_details {
+        let mut updated_manga = if fetch_details {
             let (doc, _) = self.get_doc(self.manga_url(&manga)).await?;
             let (details, discovered) = parse_details(
                 &doc,
@@ -245,6 +245,7 @@ impl Source for VerComics {
         } else {
             manga
         };
+        updated_manga.initialized = true;
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: vec![chapter],
@@ -318,11 +319,11 @@ mod tests {
 
         assert_eq!(
             vcp.popular_url(1),
-            "https://vercomicsporno.com/sex-comics/page/1"
+            "https://vercomicsporno.com/sex-comixxx/page/1"
         );
         assert_eq!(
             vcp.search_query_url(2, "love")?.as_str(),
-            "https://vercomicsporno.com/sex-comics/page/2?s=love"
+            "https://vercomicsporno.com/sex-comixxx/page/2?s=love"
         );
         assert_eq!(
             vcp.genre_search_url(1, "anal")?.as_str(),

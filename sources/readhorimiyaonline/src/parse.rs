@@ -84,7 +84,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         let date_upload = link
             .select(&date_sel)
             .next()
-            .map_or_else(|| 0, |el| parse_date(&jsoup_text(el)));
+            .map_or(0, |el| parse_date(&jsoup_text(el)));
         chapters.push(SChapter {
             url: crate::strip_domain(&abs_url(base, link, "href")),
             name,

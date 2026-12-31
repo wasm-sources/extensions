@@ -174,16 +174,12 @@ fn build_description(data: &ComicData, alt_titles: &[String], base_url: &str) ->
 
     let mut has_extra = false;
     let year_str = data.year.filter(|&y| y > 0).map(|y| y.to_string());
-    let publishers: Vec<String> = data
-        .manga_updates
-        .as_ref()
-        .map(|mu| {
-            mu.publishers
-                .iter()
-                .map(|p| p.publisher.title.clone())
-                .collect()
-        })
-        .unwrap_or_default();
+    let publishers: Vec<String> = data.manga_updates.as_ref().map_or_default(|mu| {
+        mu.publishers
+            .iter()
+            .map(|p| p.publisher.title.clone())
+            .collect()
+    });
     let pub_str = (!publishers.is_empty()).then(|| publishers.join(", "));
     let anime_start = json_str(data.anime.as_ref(), "start");
     let anime_end = json_str(data.anime.as_ref(), "end");

@@ -114,7 +114,7 @@ mod tests {
         assert_eq!(vcp.id, 8_472_215_287_946_707_583);
         assert_eq!(vcp.name, "VCP");
         assert_eq!(vcp.base_url, "https://vercomicsporno.com");
-        assert_eq!(vcp.url_suffix, "sex-comics");
+        assert_eq!(vcp.url_suffix, "sex-comixxx");
         assert_eq!(vcp.genre_suffix, "tags");
         assert!(vcp.use_suffix_on_search);
         assert_eq!(vcp.genres.len(), 20);

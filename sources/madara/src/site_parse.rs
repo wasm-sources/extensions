@@ -210,8 +210,7 @@ fn apply_topcomicporno_details(manga: &mut SManga, doc: &Document, site: &Site) 
         let mut existing: Vec<String> = manga
             .genre
             .take()
-            .map(|g| g.split(", ").map(str::to_owned).collect())
-            .unwrap_or_default();
+            .map_or_default(|g| g.split(", ").map(str::to_owned).collect());
         for part in text(eyebrow)
             .split(',')
             .map(str::trim)

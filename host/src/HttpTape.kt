@@ -92,6 +92,10 @@ class HttpTape(
                 if (!url.encodedPath.matches(Regex("/titles/[^/]+/chapters"))) return null
                 "cv"
             }
+            "hipapi1.s3file.top" -> {
+                if (url.encodedPath !in setOf("/v1/mangas", "/v1/manga/chapters")) return null
+                "_"
+            }
             "astral-manga.fr" -> {
                 if (url.pathSegments.first() != "manga") return null
                 "_"
@@ -118,7 +122,7 @@ class HttpTape(
             file.nameWithoutExtension to meta.getValue("code").jsonPrimitive.int
         }.sortedBy { it.first }
         val (first, status) = matches.firstOrNull() ?: return null
-        if (status != 200 && status != 404) return null
+        if (status != 200 && status != 404 && !(request.url.host == "hipapi1.s3file.top" && status == 400)) return null
         val body = File(dir, "$first.body").toPath()
         for ((name, code) in matches.drop(1)) {
             if (code != status || java.nio.file.Files.mismatch(body, File(dir, "$name.body").toPath()) != -1L) return null

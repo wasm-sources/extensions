@@ -153,6 +153,7 @@ def workspace_tests() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify the extensions workspace.")
     parser.add_argument("--comments-only", action="store_true")
+    parser.add_argument("hook_args", nargs="*", help=argparse.SUPPRESS)
     args = parser.parse_args()
     check_comments()
     if args.comments_only:

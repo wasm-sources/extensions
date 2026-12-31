@@ -94,7 +94,7 @@ mod tests {
             ..
         } = &preferences[0]
         else {
-            unreachable!()
+            panic!("expected ListPreference")
         };
         assert_eq!(key.as_deref(), Some(MIRROR_KEY));
         assert_eq!(

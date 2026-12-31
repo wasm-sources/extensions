@@ -18,8 +18,9 @@ impl PathPattern {
             segments: segments
                 .iter()
                 .map(|pattern| {
-                    Regex::new(&format!("(?i)^{pattern}$"))
-                        .unwrap_or_else(|_| unreachable!("static path pattern"))
+                    // INFALLIBLE: only called with constant valid path patterns
+                    #[expect(clippy::expect_used, reason = "constant valid path pattern")]
+                    Regex::new(&format!("(?i)^{pattern}$")).expect("static path pattern")
                 })
                 .collect(),
         }

@@ -151,12 +151,16 @@ impl Webtoons {
             now,
             prefs: Mutex::new(Prefs::default()),
             audio_urls: Mutex::new(HashMap::new()),
+            // INFALLIBLE: constant valid episode regex
+            #[expect(clippy::expect_used, reason = "constant valid episode regex")]
             episode_regex: Regex::new(
                 r"(?i)(?:(s(eason)?|saison|part|vol(ume)?)\s*\.?\s*(\d+).*?)?(.*?(mini|bonus|special).*?)?(e(p(isode)?)?|ch(apter)?)\s*\.?\s*(\d+(\.\d+)?)",
             )
-            .unwrap_or_else(|_| unreachable!("static episode regex")),
+            .expect("static episode regex"),
+            // INFALLIBLE: constant valid bgm list regex
+            #[expect(clippy::expect_used, reason = "constant valid bgm list regex")]
             bgm_list_regex: Regex::new(r"episodeBgmList:\s*(\[(?:\{.*?\})?\])")
-                .unwrap_or_else(|_| unreachable!("static bgm list regex")),
+                .expect("static bgm list regex"),
         }
     }
 
@@ -668,7 +672,9 @@ fn parse_mangas(document: &Html, base: &Url, css: &str) -> Result<Vec<SManga>, S
 }
 
 fn selector(css: &str) -> Selector {
-    Selector::parse(css).unwrap_or_else(|_| unreachable!("static selector"))
+    // INFALLIBLE: only called with constant valid CSS selectors
+    #[expect(clippy::expect_used, reason = "constant valid selector")]
+    Selector::parse(css).expect("static selector")
 }
 
 fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {

@@ -77,7 +77,7 @@ mod tests {
             ..
         } = &settings.preferences()[0]
         else {
-            unreachable!()
+            panic!("expected SwitchPreference")
         };
         assert_eq!(key.as_deref(), Some("englishTitlePref"));
         assert_eq!(*current_value, Some(true));

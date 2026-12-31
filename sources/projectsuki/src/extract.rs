@@ -665,8 +665,10 @@ fn parse_row(
 
 fn chapter_number_regex() -> &'static Regex {
     static REGEX: LazyLock<Regex> = LazyLock::new(|| {
+        // INFALLIBLE: constant valid chapter regex
+        #[expect(clippy::expect_used, reason = "constant valid chapter regex")]
         Regex::new(r"(?i)(?:chapter|ch\.?)\s*(\d+)(?:\s*[.,-]\s*(\d+)?)?")
-            .unwrap_or_else(|_| unreachable!("static chapter regex"))
+            .expect("static chapter regex")
     });
     &REGEX
 }
@@ -699,10 +701,12 @@ pub fn chapter_number_value(number: ChapterNumber) -> f32 {
 
 fn relative_date_regex() -> &'static Regex {
     static REGEX: LazyLock<Regex> = LazyLock::new(|| {
+        // INFALLIBLE: constant valid relative date regex
+        #[expect(clippy::expect_used, reason = "constant valid relative date regex")]
         Regex::new(
             r"(?i)^(\d+)\s+(years?|months?|weeks?|days?|hours?|mins?|minutes?|seconds?|sec)\s+ago$",
         )
-        .unwrap_or_else(|_| unreachable!("static relative date regex"))
+        .expect("static relative date regex")
     });
     &REGEX
 }

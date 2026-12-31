@@ -360,7 +360,7 @@ mod tests {
     use super::*;
 
     fn base() -> Url {
-        Url::parse("https://example.com").unwrap_or_else(|_| unreachable!())
+        Url::parse("https://example.com").expect("valid test base url")
     }
 
     #[test]

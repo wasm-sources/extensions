@@ -106,7 +106,7 @@ mod tests {
             ..
         } = &preferences[0]
         else {
-            unreachable!()
+            panic!("expected EditTextPreference")
         };
         assert_eq!(key.as_deref(), Some("overrideBaseUrl"));
         assert_eq!(summary.as_deref(), Some("https://example.org"));

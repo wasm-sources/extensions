@@ -105,8 +105,9 @@ impl Peppercarrot {
             },
             net,
             prefs: Mutex::new(Prefs::default()),
-            date_regex: Regex::new(r"\d{4}-\d{2}-\d{2}")
-                .unwrap_or_else(|_| unreachable!("static date regex")),
+            // INFALLIBLE: constant valid date regex
+            #[expect(clippy::expect_used, reason = "constant valid date regex")]
+            date_regex: Regex::new(r"\d{4}-\d{2}-\d{2}").expect("static date regex"),
         }
     }
 
@@ -486,7 +487,9 @@ impl Peppercarrot {
 }
 
 fn selector(css: &str) -> Selector {
-    Selector::parse(css).unwrap_or_else(|_| unreachable!("static selector"))
+    // INFALLIBLE: only called with constant valid CSS selectors
+    #[expect(clippy::expect_used, reason = "constant valid selector")]
+    Selector::parse(css).expect("static selector")
 }
 
 fn has_class(element: ElementRef<'_>, class: &str) -> bool {

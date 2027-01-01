@@ -8074,7 +8074,7 @@ class Host:
     def __init__(self, tape: Path, mode: str, data_root: Path, log: TextIO) -> None:
         env = dict(os.environ, HOST_HTTP_TAPE=str(tape), HOST_HTTP_TAPE_MODE=mode)
         jvm_props: list[str] = []
-        flare_url = os.environ.get("FLARESOLVERR_URL")
+        flare_url = os.environ.get("FLARESOLVERR_URL") or os.environ.get("BYPARR_URL")
         if flare_url is not None and flare_url != "" and mode == "record":
             jvm_props.extend(
                 [
@@ -8094,7 +8094,7 @@ class Host:
                 "java",
                 *jvm_props,
                 "-cp",
-                f"{SERVER_JAR}{SEP}{HOST_JAR}",
+                f"{HOST_JAR}{SEP}{SERVER_JAR}",
                 entry,
                 str(data_root),
             ],

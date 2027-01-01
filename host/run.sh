@@ -15,4 +15,4 @@ case "$(uname -s)" in
     *) SEP=':' ;;
 esac
 
-exec java -cp "$SERVER_JAR$SEP$HOST_JAR" suwayomi.tachidesk.host.MainKt "$DATA_ROOT"
+exec java -cp "$HOST_JAR$SEP$SERVER_JAR" suwayomi.tachidesk.host.MainKt "$DATA_ROOT"

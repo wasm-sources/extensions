@@ -220,9 +220,15 @@ class Host(
                 params["fetchDetails"]?.optBool() ?: false,
                 params["fetchChapters"]?.optBool() ?: false,
             )
+        val resolvedManga = update.resolveManga()
+        val resolvedChapters = update.resolveChapters()
+        val resolvedRelated = update.resolveRelated()
         return buildJsonObject {
-            put("manga", smangaToJson(update.manga))
-            put("chapters", chaptersToJson(update.chapters))
+            put("manga", smangaToJson(resolvedManga))
+            put("chapters", chaptersToJson(resolvedChapters))
+            resolvedRelated?.let { list ->
+                put("related", buildJsonArray { list.forEach { add(smangaToJson(it)) } })
+            }
         }
     }
 
